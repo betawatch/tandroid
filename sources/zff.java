@@ -1,23 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class zff {
-    public final inf a;
-    public final xff b;
-    public final dff c;
-    public final flf d;
-    public final tlf e;
-    public final qlf f;
-    public final a3e g;
+public final class zff extends dpf {
+    private static final zff zzb;
+    private int zzd;
+    private long zzf;
+    private long zzg;
+    private int zzi;
+    private boolean zzj;
+    private long zzl;
+    private long zzm;
+    private String zze = "";
+    private lpf zzh = zqf.d;
+    private String zzk = "";
 
-    public /* synthetic */ zff(ef4 ef4Var) {
-        this.a = (inf) ef4Var.a;
-        this.b = (xff) ef4Var.b;
-        this.c = (dff) ef4Var.c;
-        this.d = (flf) ef4Var.d;
-        this.e = (tlf) ef4Var.e;
-        this.f = (qlf) ef4Var.f;
-        this.g = (a3e) ef4Var.h;
+    static {
+        zff zffVar = new zff();
+        zzb = zffVar;
+        dpf.e(zff.class, zffVar);
+    }
+
+    @Override // dpf
+    public final Object h(int i, dpf dpfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new arf(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", wff.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
+        }
+        if (i2 == 3) {
+            return new zff();
+        }
+        if (i2 == 4) {
+            return new eje(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

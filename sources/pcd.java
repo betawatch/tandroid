@@ -1,13 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class pcd {
-    public final qcd a;
-    public final whb b;
+    public final hdd a;
+    public final int b;
+    public final w25 c;
 
-    public pcd(qcd qcdVar, whb whbVar) {
-        this.a = qcdVar;
-        this.b = whbVar;
+    public pcd(hdd hddVar, int i, w25 w25Var) {
+        this.a = hddVar;
+        this.b = i;
+        this.c = w25Var;
     }
 }

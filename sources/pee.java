@@ -1,58 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class pee {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+public final class pee implements hv7 {
+    public static final pee a = new pee();
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (obj instanceof pee) {
-            byte[] bArr = ((kee) this).b;
-            int length = bArr.length << 3;
-            byte[] bArr2 = ((kee) ((pee) obj)).b;
-            if (length == (bArr2.length << 3)) {
-                if (bArr.length == bArr2.length) {
-                    z = true;
-                    for (int i = 0; i < bArr.length; i++) {
-                        z &= bArr[i] == bArr2[i];
-                    }
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    return true;
-                }
-            }
-        }
-        return false;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final int hashCode() {
-        byte[] bArr = ((kee) this).b;
-        if ((bArr.length << 3) >= 32) {
-            int length = bArr.length;
-            if (length >= 4) {
-                return (bArr[0] & 255) | ((bArr[1] & 255) << 8) | ((bArr[2] & 255) << 16) | ((bArr[3] & 255) << 24);
-            }
-            qmb.g(zaf.a("HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", Integer.valueOf(length)));
-            return 0;
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i = bArr[0] & 255;
-        for (int i2 = 1; i2 < bArr.length; i2++) {
-            i |= (bArr[i2] & 255) << (i2 << 3);
-        }
-        return i;
-    }
-
-    public final String toString() {
-        byte[] bArr = ((kee) this).b;
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b : bArr) {
-            char[] cArr = a;
-            sb.append(cArr[(b >> 4) & 15]);
-            sb.append(cArr[b & 15]);
-        }
-        return sb.toString();
+        throw null;
     }
 }

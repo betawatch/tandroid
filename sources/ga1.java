@@ -5,15 +5,15 @@ import java.lang.annotation.Annotation;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class ga1 implements f06, Serializable {
+public abstract class ga1 implements e06, Serializable {
     public static final Object NO_RECEIVER = fa1.a;
     private final boolean isTopLevel;
     private final String name;
     private final Class owner;
     protected final Object receiver;
-    private transient f06 reflected;
+    private transient e06 reflected;
     private final String signature;
 
     public ga1(Object obj, Class cls, String str, String str2, boolean z) {
@@ -24,32 +24,32 @@ public abstract class ga1 implements f06, Serializable {
         this.isTopLevel = z;
     }
 
-    @Override // f06
+    @Override // e06
     public Object call(Object... objArr) {
         return getReflected().call(objArr);
     }
 
-    @Override // f06
+    @Override // e06
     public Object callBy(Map map) {
         return getReflected().callBy(map);
     }
 
-    public f06 compute() {
-        f06 f06Var = this.reflected;
-        if (f06Var != null) {
-            return f06Var;
+    public e06 compute() {
+        e06 e06Var = this.reflected;
+        if (e06Var != null) {
+            return e06Var;
         }
-        f06 computeReflected = computeReflected();
+        e06 computeReflected = computeReflected();
         this.reflected = computeReflected;
         return computeReflected;
     }
 
-    public f06 computeReflected() {
-        ld9.a.getClass();
+    public e06 computeReflected() {
+        md9.a.getClass();
         return this;
     }
 
-    @Override // e06
+    @Override // d06
     public List<Annotation> getAnnotations() {
         return getReflected().getAnnotations();
     }
@@ -62,27 +62,27 @@ public abstract class ga1 implements f06, Serializable {
         return this.name;
     }
 
-    public g06 getOwner() {
+    public f06 getOwner() {
         Class cls = this.owner;
         if (cls == null) {
             return null;
         }
         if (!this.isTopLevel) {
-            return ld9.a(cls);
+            return md9.a(cls);
         }
-        ld9.a.getClass();
-        return new wy7(cls);
+        md9.a.getClass();
+        return new xy7(cls);
     }
 
-    @Override // f06
+    @Override // e06
     public List<Object> getParameters() {
         return getReflected().getParameters();
     }
 
-    public abstract f06 getReflected();
+    public abstract e06 getReflected();
 
-    @Override // f06
-    public k06 getReturnType() {
+    @Override // e06
+    public j06 getReturnType() {
         getReflected().getReturnType();
         return null;
     }
@@ -91,27 +91,27 @@ public abstract class ga1 implements f06, Serializable {
         return this.signature;
     }
 
-    @Override // f06
+    @Override // e06
     public List<Object> getTypeParameters() {
         return getReflected().getTypeParameters();
     }
 
-    @Override // f06
-    public l06 getVisibility() {
+    @Override // e06
+    public k06 getVisibility() {
         return getReflected().getVisibility();
     }
 
-    @Override // f06
+    @Override // e06
     public boolean isAbstract() {
         return getReflected().isAbstract();
     }
 
-    @Override // f06
+    @Override // e06
     public boolean isFinal() {
         return getReflected().isFinal();
     }
 
-    @Override // f06
+    @Override // e06
     public boolean isOpen() {
         return getReflected().isOpen();
     }

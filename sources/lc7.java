@@ -15,7 +15,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lc7 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -29,8 +29,8 @@ public final /* synthetic */ class lc7 implements Runnable {
     public final /* synthetic */ Object r;
     public final /* synthetic */ Object s;
 
-    public /* synthetic */ lc7(sd4 sd4Var, boolean z, String str, boolean z2, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, lf4 lf4Var) {
-        this.e = sd4Var;
+    public /* synthetic */ lc7(rd4 rd4Var, boolean z, String str, boolean z2, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, kf4 kf4Var) {
+        this.e = rd4Var;
         this.b = z;
         this.c = str;
         this.d = z2;
@@ -38,13 +38,13 @@ public final /* synthetic */ class lc7 implements Runnable {
         this.h = inputEncryptedFile;
         this.n = bArr;
         this.r = bArr2;
-        this.s = lf4Var;
+        this.s = kf4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        lf4 lf4Var;
-        lf4 lf4Var2;
+        kf4 kf4Var;
+        kf4 kf4Var2;
         String str;
         TLRPC.TL_secureData tL_secureData;
         switch (this.a) {
@@ -80,7 +80,7 @@ public final /* synthetic */ class lc7 implements Runnable {
                                 gl.u1(eVar.getFragmentView());
                                 int i = fg7Var.currentAccount;
                                 long j = user.id;
-                                x4d b = x4d.b(i, j, j, tL_botMenuButton.text, tL_botMenuButton.url, 2, 0, 0L, null, false, str2, user, 0, z, z2);
+                                z4d b = z4d.b(i, j, j, tL_botMenuButton.text, tL_botMenuButton.url, 2, 0, 0L, null, false, str2, user, 0, z, z2);
                                 LaunchActivity launchActivity = LaunchActivity.H1;
                                 if (launchActivity == null || launchActivity.O() == null || LaunchActivity.H1.O().l(b) == null) {
                                     ix0 ix0Var = new ix0(eVar.getContext(), eVar.getResourceProvider());
@@ -92,7 +92,7 @@ public final /* synthetic */ class lc7 implements Runnable {
                                     break;
                                 }
                             } else {
-                                eVar.presentFragment(ov1.fa(user.id));
+                                eVar.presentFragment(ov1.ga(user.id));
                                 break;
                             }
                         } else {
@@ -106,7 +106,7 @@ public final /* synthetic */ class lc7 implements Runnable {
                                 eVar = ((ActionBarLayout) eVar.getParentLayout()).getSheetFragment();
                             }
                             gl.u1(eVar.getFragmentView());
-                            x4d b2 = x4d.b(fg7Var.currentAccount, j2, user.id, null, null, 4, 0, 0L, null, false, str2, user, 0, z, z2);
+                            z4d b2 = z4d.b(fg7Var.currentAccount, j2, user.id, null, null, 4, 0, 0L, null, false, str2, user, 0, z, z2);
                             LaunchActivity launchActivity2 = LaunchActivity.H1;
                             if (launchActivity2 == null || launchActivity2.O() == null || LaunchActivity.H1.O().l(b2) == null) {
                                 ix0 ix0Var2 = new ix0(eVar.getContext(), eVar.getResourceProvider());
@@ -122,7 +122,7 @@ public final /* synthetic */ class lc7 implements Runnable {
                 }
                 break;
             case 1:
-                sd4 sd4Var = (sd4) this.e;
+                rd4 rd4Var = (rd4) this.e;
                 boolean z3 = this.b;
                 String str3 = (String) this.c;
                 boolean z4 = this.d;
@@ -130,86 +130,86 @@ public final /* synthetic */ class lc7 implements Runnable {
                 TLRPC.InputEncryptedFile inputEncryptedFile = (TLRPC.InputEncryptedFile) this.h;
                 byte[] bArr = (byte[]) this.n;
                 byte[] bArr2 = (byte[]) this.r;
-                lf4 lf4Var3 = (lf4) this.s;
-                vd4 vd4Var = sd4Var.d;
+                kf4 kf4Var3 = (kf4) this.s;
+                ud4 ud4Var = rd4Var.d;
                 if (z3) {
-                    vd4Var.n.remove(str3);
+                    ud4Var.n.remove(str3);
                 } else {
-                    vd4Var.h.remove(str3);
+                    ud4Var.h.remove(str3);
                 }
-                vd4 vd4Var2 = sd4Var.d;
+                ud4 ud4Var2 = rd4Var.d;
                 if (z4) {
-                    int i2 = vd4Var2.s - 1;
-                    vd4Var2.s = i2;
-                    if (i2 < 1 && (lf4Var2 = (lf4) vd4Var2.f.poll()) != null) {
-                        sd4Var.d.s++;
-                        lf4Var2.c();
+                    int i2 = ud4Var2.s - 1;
+                    ud4Var2.s = i2;
+                    if (i2 < 1 && (kf4Var2 = (kf4) ud4Var2.f.poll()) != null) {
+                        rd4Var.d.s++;
+                        kf4Var2.c();
                     }
                 } else {
-                    int i3 = vd4Var2.r - 1;
-                    vd4Var2.r = i3;
-                    if (i3 < 1 && (lf4Var = (lf4) vd4Var2.e.poll()) != null) {
-                        sd4Var.d.r++;
-                        lf4Var.c();
+                    int i3 = ud4Var2.r - 1;
+                    ud4Var2.r = i3;
+                    if (i3 < 1 && (kf4Var = (kf4) ud4Var2.e.poll()) != null) {
+                        rd4Var.d.r++;
+                        kf4Var.c();
                     }
                 }
-                sp5 sp5Var = sd4Var.d.F;
-                if (sp5Var != null) {
-                    Utilities.d.c(new ms0(sp5Var, sp5Var.a, str3, inputFile, inputEncryptedFile, bArr, bArr2, lf4Var3.t));
+                rp5 rp5Var = rd4Var.d.F;
+                if (rp5Var != null) {
+                    Utilities.d.c(new ms0(rp5Var, rp5Var.a, str3, inputFile, inputEncryptedFile, bArr, bArr2, kf4Var3.t));
                     break;
                 }
                 break;
             case 2:
-                pq7 pq7Var = (pq7) this.e;
+                qq7 qq7Var = (qq7) this.e;
                 boolean z5 = this.b;
                 boolean z6 = this.d;
-                zg7 zg7Var = (zg7) this.f;
+                ah7 ah7Var = (ah7) this.f;
                 String str4 = (String) this.c;
-                a87 a87Var = (a87) this.h;
+                z77 z77Var = (z77) this.h;
                 CharacterStyle characterStyle = (CharacterStyle) this.n;
                 t96 t96Var = (t96) this.r;
                 ArrayList arrayList = (ArrayList) this.s;
                 if (z5 && !z6) {
-                    zg7Var.run();
+                    ah7Var.run();
                     y01.p(str4);
                     break;
-                } else if (!pq7Var.c(a87Var, characterStyle)) {
-                    pq7Var.f(t96Var, a87Var, arrayList, characterStyle, true);
+                } else if (!qq7Var.c(z77Var, characterStyle)) {
+                    qq7Var.f(t96Var, z77Var, arrayList, characterStyle, true);
                     break;
                 }
                 break;
             default:
-                j58 j58Var = (j58) this.e;
+                l58 l58Var = (l58) this.e;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
-                d48 d48Var = (d48) this.h;
+                e48 e48Var = (e48) this.h;
                 boolean z7 = this.b;
                 TLRPC.TL_secureRequiredType tL_secureRequiredType = (TLRPC.TL_secureRequiredType) this.n;
                 TLRPC.TL_secureRequiredType tL_secureRequiredType2 = (TLRPC.TL_secureRequiredType) this.r;
                 boolean z8 = this.d;
                 ArrayList arrayList2 = (ArrayList) this.c;
-                a48 a48Var = (a48) this.s;
+                b48 b48Var = (b48) this.s;
                 String str5 = null;
                 if (tL_error == null) {
                     if (!z7) {
                         if (z8) {
-                            j58Var.J1(tL_secureRequiredType2);
+                            l58Var.K1(tL_secureRequiredType2);
                         }
-                        j58Var.J1(tL_secureRequiredType);
+                        l58Var.K1(tL_secureRequiredType);
                     } else if (tL_secureRequiredType != null) {
-                        j58Var.J1(tL_secureRequiredType);
+                        l58Var.K1(tL_secureRequiredType);
                     } else {
-                        j58Var.J1(tL_secureRequiredType2);
+                        l58Var.K1(tL_secureRequiredType2);
                     }
-                    if (j58Var.b == 8) {
-                        i58 i58Var = (i58) j58Var.r1.remove(tL_secureRequiredType2);
-                        if (i58Var != null) {
-                            j58Var.d0.removeView(i58Var);
-                            View childAt = j58Var.d0.getChildAt(r1.getChildCount() - 6);
-                            if (childAt instanceof i58) {
-                                ((i58) childAt).setNeedDivider(false);
+                    if (l58Var.b == 8) {
+                        k58 k58Var = (k58) l58Var.r1.remove(tL_secureRequiredType2);
+                        if (k58Var != null) {
+                            l58Var.d0.removeView(k58Var);
+                            View childAt = l58Var.d0.getChildAt(r1.getChildCount() - 6);
+                            if (childAt instanceof k58) {
+                                ((k58) childAt).setNeedDivider(false);
                             }
                         }
-                        j58Var.T1();
+                        l58Var.U1();
                     } else {
                         if (tL_secureRequiredType == null || arrayList2 == null || arrayList2.size() <= 1) {
                             str = null;
@@ -221,10 +221,10 @@ public final /* synthetic */ class lc7 implements Runnable {
                                     str = null;
                                 } else {
                                     TLRPC.TL_secureRequiredType tL_secureRequiredType3 = (TLRPC.TL_secureRequiredType) arrayList2.get(i4);
-                                    TLRPC.TL_secureValue k1 = j58Var.k1(tL_secureRequiredType3, false);
-                                    if (k1 != null) {
-                                        TLRPC.TL_secureData tL_secureData2 = k1.data;
-                                        str = tL_secureData2 != null ? j58.Z0(tL_secureData2.data, j58Var.a1(tL_secureData2.secret, tL_secureData2.data_hash), k1.data.data_hash) : null;
+                                    TLRPC.TL_secureValue l1 = l58Var.l1(tL_secureRequiredType3, false);
+                                    if (l1 != null) {
+                                        TLRPC.TL_secureData tL_secureData2 = l1.data;
+                                        str = tL_secureData2 != null ? l58.a1(tL_secureData2.data, l58Var.b1(tL_secureData2.secret, tL_secureData2.data_hash), l1.data.data_hash) : null;
                                         tL_secureRequiredType = tL_secureRequiredType3;
                                     } else {
                                         i4++;
@@ -236,27 +236,27 @@ public final /* synthetic */ class lc7 implements Runnable {
                             }
                         }
                         if (z8) {
-                            j58Var.N1(tL_secureRequiredType2, null, null, tL_secureRequiredType, str, z7, arrayList2 != null ? arrayList2.size() : 0);
+                            l58Var.O1(tL_secureRequiredType2, null, null, tL_secureRequiredType, str, z7, arrayList2 != null ? arrayList2.size() : 0);
                         } else {
                             String str6 = str;
                             TLRPC.TL_secureRequiredType tL_secureRequiredType4 = tL_secureRequiredType;
-                            TLRPC.TL_secureValue k12 = j58Var.k1(tL_secureRequiredType2, false);
-                            if (k12 != null && (tL_secureData = k12.data) != null) {
-                                str5 = j58.Z0(tL_secureData.data, j58Var.a1(tL_secureData.secret, tL_secureData.data_hash), k12.data.data_hash);
+                            TLRPC.TL_secureValue l12 = l58Var.l1(tL_secureRequiredType2, false);
+                            if (l12 != null && (tL_secureData = l12.data) != null) {
+                                str5 = l58.a1(tL_secureData.data, l58Var.b1(tL_secureData.secret, tL_secureData.data_hash), l12.data.data_hash);
                             }
-                            j58Var.N1(tL_secureRequiredType2, null, str5, tL_secureRequiredType4, str6, z7, arrayList2 != null ? arrayList2.size() : 0);
+                            l58Var.O1(tL_secureRequiredType2, null, str5, tL_secureRequiredType4, str6, z7, arrayList2 != null ? arrayList2.size() : 0);
                         }
                     }
-                    if (a48Var != null) {
-                        a48Var.run();
+                    if (b48Var != null) {
+                        b48Var.run();
                         break;
                     }
                 } else {
-                    if (d48Var != null) {
+                    if (e48Var != null) {
                         String str7 = tL_error.text;
-                        d48Var.b.z1();
+                        e48Var.b.A1();
                     }
-                    j58Var.O1(ve6.M0(R.string.AppName, null), tL_error.text);
+                    l58Var.P1(ue6.M0(R.string.AppName, null), tL_error.text);
                     break;
                 }
                 break;
@@ -275,27 +275,27 @@ public final /* synthetic */ class lc7 implements Runnable {
         this.s = botInfoArr;
     }
 
-    public /* synthetic */ lc7(pq7 pq7Var, boolean z, boolean z2, zg7 zg7Var, Activity activity, String str, a87 a87Var, CharacterStyle characterStyle, t96 t96Var, ArrayList arrayList) {
-        this.e = pq7Var;
+    public /* synthetic */ lc7(qq7 qq7Var, boolean z, boolean z2, ah7 ah7Var, Activity activity, String str, z77 z77Var, CharacterStyle characterStyle, t96 t96Var, ArrayList arrayList) {
+        this.e = qq7Var;
         this.b = z;
         this.d = z2;
-        this.f = zg7Var;
+        this.f = ah7Var;
         this.c = str;
-        this.h = a87Var;
+        this.h = z77Var;
         this.n = characterStyle;
         this.r = t96Var;
         this.s = arrayList;
     }
 
-    public /* synthetic */ lc7(j58 j58Var, TLRPC.TL_error tL_error, d48 d48Var, boolean z, TLRPC.TL_secureRequiredType tL_secureRequiredType, TLRPC.TL_secureRequiredType tL_secureRequiredType2, boolean z2, ArrayList arrayList, a48 a48Var) {
-        this.e = j58Var;
+    public /* synthetic */ lc7(l58 l58Var, TLRPC.TL_error tL_error, e48 e48Var, boolean z, TLRPC.TL_secureRequiredType tL_secureRequiredType, TLRPC.TL_secureRequiredType tL_secureRequiredType2, boolean z2, ArrayList arrayList, b48 b48Var) {
+        this.e = l58Var;
         this.f = tL_error;
-        this.h = d48Var;
+        this.h = e48Var;
         this.b = z;
         this.n = tL_secureRequiredType;
         this.r = tL_secureRequiredType2;
         this.d = z2;
         this.c = arrayList;
-        this.s = a48Var;
+        this.s = b48Var;
     }
 }

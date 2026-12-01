@@ -1,111 +1,34 @@
 // default package
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class o1d {
-    public String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public int f;
-    public TLRPC.TL_wallPaper g;
-    public float h;
-    public final boolean i;
-    public final boolean j;
-    public TLRPC.WallPaper k;
-    public Bitmap l;
+public final class o1d extends View {
+    public int a;
+    public final /* synthetic */ WallpapersListActivity b;
 
-    public o1d(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i6 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i6;
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.f = i6 == 0 ? 45 : i5;
-        this.h = f;
-        this.i = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o1d(WallpapersListActivity wallpapersListActivity, Context context) {
+        super(context);
+        this.b = wallpapersListActivity;
     }
 
-    public final String a() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.valueOf(this.b));
-        sb.append(this.c);
-        sb.append(this.d);
-        sb.append(this.e);
-        sb.append(this.f);
-        sb.append(this.h);
-        String str = this.a;
-        if (str == null) {
-            str = "";
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        WallpapersListActivity wallpapersListActivity = this.b;
+        wallpapersListActivity.s.setColor(this.a);
+        canvas.drawCircle(gl.M(25.0f), gl.M(31.0f), gl.M(18.0f), wallpapersListActivity.s);
+        if (this.a == etb.w0(null, etb.d6, false)) {
+            canvas.drawCircle(gl.M(25.0f), gl.M(31.0f), gl.M(18.0f), wallpapersListActivity.w);
         }
-        sb.append(str);
-        return Utilities.a(sb.toString());
     }
 
-    public final String b() {
-        int i = this.c;
-        String lowerCase = i != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & nr7.d4))).toLowerCase() : null;
-        int i2 = this.b;
-        String lowerCase2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & nr7.d4))).toLowerCase();
-        int i3 = this.d;
-        String lowerCase3 = i3 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & nr7.d4))).toLowerCase() : null;
-        int i4 = this.e;
-        String lowerCase4 = i4 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & nr7.d4))).toLowerCase() : null;
-        if (lowerCase != null) {
-            if (lowerCase3 == null) {
-                String q = of4.q(lowerCase2, "-", lowerCase);
-                if (this.g != null) {
-                    StringBuilder l = m00.l(q, "&rotation=");
-                    l.append(gl.r1(this.f, true));
-                    lowerCase2 = l.toString();
-                } else {
-                    StringBuilder l2 = m00.l(q, "?rotation=");
-                    l2.append(gl.r1(this.f, true));
-                    lowerCase2 = l2.toString();
-                }
-            } else if (lowerCase4 != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(lowerCase2);
-                sb.append("~");
-                sb.append(lowerCase);
-                sb.append("~");
-                sb.append(lowerCase3);
-                lowerCase2 = m00.k(sb, "~", lowerCase4);
-            } else {
-                lowerCase2 = lowerCase2 + "~" + lowerCase + "~" + lowerCase3;
-            }
-        }
-        TLRPC.TL_wallPaper tL_wallPaper = this.g;
-        int i5 = bgc.t0;
-        if (tL_wallPaper == null) {
-            return sw6.p(fg7.s1(i5).N2, "/bg/", lowerCase2, new StringBuilder("https://"));
-        }
-        String str = "https://" + fg7.s1(i5).N2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase2;
-        return this.i ? str.concat("&mode=motion") : str;
-    }
-
-    public o1d(int i, int i2, int i3, int i4, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        this.c = i2 == 0 ? 0 : i2 | (-16777216);
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.h = 1.0f;
-        this.j = true;
-    }
-
-    public o1d(int i, int i2, int i3, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i4;
-        this.f = i4 == 0 ? 0 : i3;
-        this.h = 1.0f;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(gl.M(50.0f), gl.M(62.0f));
     }
 }

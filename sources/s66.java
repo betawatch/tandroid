@@ -1,34 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s66 implements ValueAnimator.AnimatorUpdateListener {
+public final class s66 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v66 b;
+    public final /* synthetic */ t66 b;
     public final /* synthetic */ u66 c;
 
-    public /* synthetic */ s66(v66 v66Var, u66 u66Var, byte b) {
+    public /* synthetic */ s66(u66 u66Var, t66 t66Var, byte b) {
         this.a = b;
-        this.b = v66Var;
         this.c = u66Var;
+        this.b = t66Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
         u66 u66Var = this.c;
-        v66 v66Var = this.b;
+        t66 t66Var = this.b;
         switch (b) {
             case 0:
-                u66Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v66Var.invalidate();
+                t66Var.f = null;
+                u66Var.a();
                 break;
             default:
-                v66Var.getClass();
-                u66Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v66Var.invalidate();
+                t66Var.f = null;
+                u66Var.a();
                 break;
         }
     }

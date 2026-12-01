@@ -2,7 +2,7 @@
 
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xc7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class xc7 implements Runnable {
                     int keyAt = sparseArray.keyAt(i);
                     long[] jArr = (long[]) sparseArray.valueAt(i);
                     fg7Var.getSendMessagesHelper().c0((int) jArr[1]);
-                    nr7 notificationCenter = fg7Var.getNotificationCenter();
+                    or7 notificationCenter = fg7Var.getNotificationCenter();
                     Integer valueOf = Integer.valueOf((int) jArr[1]);
                     Integer valueOf2 = Integer.valueOf(keyAt);
                     Long valueOf3 = Long.valueOf(jArr[0]);
@@ -43,7 +43,7 @@ public final /* synthetic */ class xc7 implements Runnable {
                     objArr[5] = -1;
                     objArr[6] = bool;
                     notificationCenter.k(21, objArr);
-                    nr7 notificationCenter2 = fg7Var.getNotificationCenter();
+                    or7 notificationCenter2 = fg7Var.getNotificationCenter();
                     Integer valueOf4 = Integer.valueOf((int) jArr[1]);
                     Integer valueOf5 = Integer.valueOf(keyAt);
                     Long valueOf6 = Long.valueOf(jArr[0]);
@@ -65,7 +65,7 @@ public final /* synthetic */ class xc7 implements Runnable {
                     int keyAt2 = sparseArray.keyAt(i2);
                     long[] jArr2 = (long[]) sparseArray.valueAt(i2);
                     fg7Var.getSendMessagesHelper().c0((int) jArr2[1]);
-                    nr7 notificationCenter3 = fg7Var.getNotificationCenter();
+                    or7 notificationCenter3 = fg7Var.getNotificationCenter();
                     Integer valueOf7 = Integer.valueOf((int) jArr2[1]);
                     Integer valueOf8 = Integer.valueOf(keyAt2);
                     Long valueOf9 = Long.valueOf(jArr2[0]);

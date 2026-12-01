@@ -1,41 +1,43 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class p2a extends TLObject {
-    public int a;
-    public TLRPC.TL_decryptedMessageLayer b;
-    public TLRPC.EncryptedFile c;
-    public boolean d;
-    public byte e;
+public final /* synthetic */ class p2a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r2a b;
+    public final /* synthetic */ ArrayList c;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        inputSerializedData.readInt64(z);
-        this.a = inputSerializedData.readInt32(z);
-        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (inputSerializedData.readBool(z)) {
-            this.c = TLRPC.EncryptedFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.d = inputSerializedData.readBool(z);
+    public /* synthetic */ p2a(r2a r2aVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = r2aVar;
+        this.c = arrayList;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(TLRPC.TL_message_secret_layer72.constructor);
-        outputSerializedData.writeInt64(0L);
-        outputSerializedData.writeInt32(this.a);
-        this.b.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.c != null);
-        TLRPC.EncryptedFile encryptedFile = this.c;
-        if (encryptedFile != null) {
-            encryptedFile.serializeToStream(outputSerializedData);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        r2a r2aVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    z77 z77Var = new z77(r2aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
+                    z77Var.C0 = true;
+                    r2aVar.getSendMessagesHelper().j0(0L, z77Var, true);
+                }
+                break;
+            default:
+                r2aVar.getClass();
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    z77 z77Var2 = (z77) r2aVar.getMessagesController().T.f(((Long) arrayList.get(i2)).longValue());
+                    if (z77Var2 != null) {
+                        z77Var2.Z = true;
+                    }
+                }
+                break;
         }
-        outputSerializedData.writeBool(this.d);
     }
 }

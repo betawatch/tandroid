@@ -1,193 +1,142 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.os.HandlerThread;
-import java.util.ArrayList;
-import java.util.Iterator;
-import org.webrtc.EglBase;
-import org.webrtc.GlTextureFrameBuffer;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import org.telegram.tgnet.TLObject;
+import org.webrtc.GlUtil;
 import org.webrtc.Logging;
 import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class voc implements VideoSink {
-    public VideoFrame E;
-    public final Object F;
-    public float G;
-    public boolean H;
-    public int I;
-    public final GlTextureFrameBuffer J;
-    public final uoc K;
-    public final uoc L;
-    public boolean a;
-    public final String b;
-    public final Object c;
-    public d1 d;
-    public final ArrayList e;
-    public final Object f;
-    public long h;
-    public long n;
-    public qoc r;
-    public final trc s;
-    public tpc w;
-    public final Matrix x;
-    public final Object y;
+public final /* synthetic */ class voc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yoc b;
 
-    public voc(String str) {
-        trc trcVar = new trc();
-        this.c = new Object();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.x = new Matrix();
-        this.y = new Object();
-        this.F = new Object();
-        this.J = new GlTextureFrameBuffer(6408);
-        this.K = new uoc(this, false);
-        this.L = new uoc(this, true);
-        this.b = str;
-        this.s = trcVar;
+    public /* synthetic */ voc(yoc yocVar, byte b) {
+        this.a = b;
+        this.b = yocVar;
     }
 
-    public final void a(SurfaceTexture surfaceTexture, boolean z) {
-        if (!z) {
-            this.K.a(surfaceTexture);
-            e(this.K);
-            return;
-        }
-        this.L.a(surfaceTexture);
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.post(this.L);
-            } else {
-                ae4.b("can't create background surface. render thread is null");
-            }
-        }
-    }
-
-    public final void b(EglBase.Context context, int[] iArr, tpc tpcVar) {
-        synchronized (this.c) {
-            if (this.d != null) {
-                throw new IllegalStateException(this.b + "Already initialized");
-            }
-            c("Initializing VoIPEglRenderer");
-            this.w = tpcVar;
-            this.a = false;
-            HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
-            handlerThread.start();
-            d1 d1Var = new d1(handlerThread.getLooper(), (Object) new toc((dsb) this), (byte) 14);
-            this.d = d1Var;
-            d1Var.post(new jyb((dsb) this, context, iArr, (byte) 19));
-            this.d.post(this.K);
-        }
-    }
-
-    public final void c(String str) {
-        Logging.d("VoIPEglRenderer", this.b + str);
-    }
-
-    public final void d(boolean z) {
-        ArrayList arrayList = this.e;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        Matrix matrix = this.x;
-        matrix.reset();
-        matrix.preTranslate(0.5f, 0.5f);
-        matrix.preRotate(this.I);
-        matrix.preScale(this.H ? -1.0f : 1.0f, 1.0f);
-        matrix.preScale(1.0f, -1.0f);
-        matrix.preTranslate(-0.5f, -0.5f);
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            if (it.next() != null) {
-                kic.d();
-            } else {
-                if (!z) {
-                    throw null;
-                }
-                it.remove();
-                throw null;
-            }
-        }
-    }
-
-    public final void e(Runnable runnable) {
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.post(runnable);
-            }
-        }
-    }
-
-    public final void f(uo3 uo3Var, boolean z) {
-        this.K.a(null);
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.removeCallbacks(this.K);
-                this.d.postAtFrontOfQueue(new zu6((Object) this, z, (Object) uo3Var, (byte) 28));
-            } else if (uo3Var != null) {
-                uo3Var.run();
-            }
-        }
-    }
-
-    public void g(float f) {
-        long j;
-        c("setFpsReduction: " + f);
-        synchronized (this.f) {
-            long j2 = this.n;
-            if (f <= 0.0f) {
-                j = Long.MAX_VALUE;
-                this.n = Long.MAX_VALUE;
-            } else {
-                j = (long) (1.0E9f / f);
-                this.n = j;
-            }
-            if (j != j2) {
-                this.h = System.nanoTime();
-            }
-        }
-    }
-
-    public final void h(boolean z) {
-        c("setMirrorHorizontally: " + z);
-        synchronized (this.F) {
-            this.H = z;
-        }
-    }
-
-    public final void i(int i) {
-        synchronized (this.F) {
-            this.I = i;
-        }
-    }
-
-    @Override // org.webrtc.VideoSink
-    public void onFrame(VideoFrame videoFrame) {
-        synchronized (this.c) {
-            if (this.d == null) {
-                c("Dropping frame - Not initialized or already released.");
-                return;
-            }
-            synchronized (this.y) {
-                try {
-                    VideoFrame videoFrame2 = this.E;
-                    if (videoFrame2 != null) {
-                        videoFrame2.release();
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        float f;
+        float f2;
+        float f3;
+        EGLSurface eGLSurface;
+        byte b = this.a;
+        yoc yocVar = this.b;
+        switch (b) {
+            case 0:
+                synchronized (yocVar.y) {
+                    VideoFrame videoFrame = yocVar.E;
+                    if (videoFrame == null) {
+                        return;
                     }
-                    this.E = videoFrame;
-                    videoFrame.retain();
-                    this.d.post(new soc(this, (byte) 0));
-                } catch (Throwable th) {
-                    throw th;
+                    yocVar.E = null;
+                    uoc uocVar = yocVar.r;
+                    if (uocVar == null || !uocVar.hasSurface()) {
+                        yocVar.c("Dropping frame - No surface");
+                        return;
+                    }
+                    synchronized (yocVar.f) {
+                        long j = yocVar.n;
+                        if (j != Long.MAX_VALUE) {
+                            if (j > 0) {
+                                long nanoTime = System.nanoTime();
+                                long j2 = yocVar.h;
+                                if (nanoTime >= j2) {
+                                    long j3 = j2 + yocVar.n;
+                                    yocVar.h = j3;
+                                    yocVar.h = Math.max(j3, nanoTime);
+                                }
+                            }
+                            z = true;
+                        }
+                        z = false;
+                    }
+                    System.nanoTime();
+                    boolean z2 = Math.abs(yocVar.I) == 90 || Math.abs(yocVar.I) == 270;
+                    float rotatedHeight = (z2 ? videoFrame.getRotatedHeight() : videoFrame.getRotatedWidth()) / (z2 ? videoFrame.getRotatedWidth() : videoFrame.getRotatedHeight());
+                    synchronized (yocVar.F) {
+                        f = yocVar.G;
+                        if (f == 0.0f) {
+                            f = rotatedHeight;
+                        }
+                    }
+                    if (rotatedHeight > f) {
+                        f3 = f / rotatedHeight;
+                        f2 = 1.0f;
+                    } else {
+                        f2 = rotatedHeight / f;
+                        f3 = 1.0f;
+                    }
+                    yocVar.x.reset();
+                    yocVar.x.preTranslate(0.5f, 0.5f);
+                    yocVar.x.preRotate(yocVar.I);
+                    yocVar.x.preScale(yocVar.H ? -1.0f : 1.0f, 1.0f);
+                    yocVar.x.preScale(f3, f2);
+                    yocVar.x.preTranslate(-0.5f, -0.5f);
+                    if (z) {
+                        try {
+                            try {
+                                yocVar.s.a(videoFrame, yocVar.w, yocVar.x, yocVar.r.surfaceWidth(), yocVar.r.surfaceHeight(), z2, false);
+                                uoc uocVar2 = yocVar.r;
+                                EGLSurface eGLSurface2 = uocVar2.e;
+                                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
+                                    uocVar2.c(eGLSurface2);
+                                    yocVar.s.a(videoFrame, yocVar.w, yocVar.x, yocVar.r.surfaceWidth(), yocVar.r.surfaceHeight(), z2, true);
+                                    yocVar.r.e(true);
+                                    yocVar.r.makeCurrent();
+                                }
+                                System.nanoTime();
+                                yocVar.r.e(false);
+                                if (!yocVar.a) {
+                                    yocVar.a = true;
+                                    gl.d3(new pbb((fsb) yocVar, (byte) 25));
+                                }
+                            } catch (GlUtil.GlOutOfMemoryException e) {
+                                Logging.e("VoIPEglRenderer", yocVar.b + "Error while drawing frame", e);
+                                yocVar.w.d();
+                                vrc vrcVar = yocVar.s;
+                                urc urcVar = vrcVar.d;
+                                urcVar.a = null;
+                                int[] iArr = urcVar.b;
+                                if (iArr != null) {
+                                    GLES20.glDeleteTextures(3, iArr, 0);
+                                    urcVar.b = null;
+                                }
+                                vrcVar.e = null;
+                                yocVar.J.release();
+                            }
+                        } finally {
+                            videoFrame.release();
+                        }
+                    }
+                    yocVar.d(z);
+                    return;
                 }
-            }
+            default:
+                uoc uocVar3 = yocVar.r;
+                if (uocVar3 != null && uocVar3.hasSurface()) {
+                    yocVar.c("clearSurface");
+                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                    GLES20.glClear(TLObject.FLAG_14);
+                    yocVar.r.e(false);
+                }
+                uoc uocVar4 = yocVar.r;
+                if (uocVar4 == null || (eGLSurface = uocVar4.e) == EGL14.EGL_NO_SURFACE) {
+                    return;
+                }
+                uocVar4.c(eGLSurface);
+                yocVar.c("clearSurface in background");
+                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                GLES20.glClear(TLObject.FLAG_14);
+                yocVar.r.e(true);
+                yocVar.r.makeCurrent();
+                return;
         }
     }
 }

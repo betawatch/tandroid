@@ -7,33 +7,33 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class nh9 extends edc {
+public final class nh9 extends gdc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        edc.h(new nh9());
+        gdc.h(new nh9());
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         mh9 mh9Var;
         oh9 oh9Var = (oh9) view;
-        TL_stars.StarGift starGift = (TL_stars.StarGift) fdcVar.H;
-        String str = (String) fdcVar.m;
-        boolean z2 = fdcVar.e;
-        u69 u69Var = oh9Var.c;
+        TL_stars.StarGift starGift = (TL_stars.StarGift) hdcVar.H;
+        String str = (String) hdcVar.m;
+        boolean z2 = hdcVar.e;
+        w69 w69Var = oh9Var.c;
         TLRPC.Document document = starGift.getDocument();
         if (document != null && ((mh9Var = oh9Var.b0) == null || oh9Var.a0 != document.id)) {
             oh9Var.a0 = document.id;
             if (mh9Var != null) {
-                mh9Var.o(u69Var);
+                mh9Var.o(w69Var);
             }
             oh9Var.b0 = new mh9(3, oh9Var.W, document);
         }
-        if (oh9Var.b0 != null && u69Var.isAttachedToWindow()) {
-            oh9Var.b0.b(u69Var);
+        if (oh9Var.b0 != null && w69Var.isAttachedToWindow()) {
+            oh9Var.b0.b(w69Var);
         }
         CharSequence charSequence = starGift.title;
         if (charSequence == null) {
@@ -46,16 +46,16 @@ public final class nh9 extends edc {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
             spannableStringBuilder.append((CharSequence) "  ");
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) ve6.E(starGift.availability_resale, ','));
-            spannableStringBuilder.setSpan(new cdc(gl.o()), length, spannableStringBuilder.length(), 33);
+            spannableStringBuilder.append((CharSequence) ue6.E(starGift.availability_resale, ','));
+            spannableStringBuilder.setSpan(new edc(gl.o()), length, spannableStringBuilder.length(), 33);
             charSequence = spannableStringBuilder;
         }
         oh9Var.j(charSequence, 0, oh9Var.b0);
         oh9Var.setChecked(z2);
     }
 
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new oh9(i, ysbVar, context);
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new oh9(i, atbVar, context);
     }
 }

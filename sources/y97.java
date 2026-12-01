@@ -1,48 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class y97 extends cc2 {
-    public Runnable W;
+public final class y97 extends yc2 {
+    public int Md;
+    public int Nd;
+    public int Od;
+    public final /* synthetic */ z97 Pd;
 
-    @Override // cc2, fd3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            gl.r(runnable);
-            this.W = null;
-        }
-        x97 x97Var = new x97(this, (byte) 0);
-        this.W = x97Var;
-        gl.d3(x97Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y97(z97 z97Var, Context context, int i, atb atbVar) {
+        super(context, i, true, null, atbVar);
+        this.Pd = z97Var;
+        this.Md = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Nd = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Od = -1;
     }
 
-    @Override // cc2
-    public final void V() {
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            gl.r(runnable);
-            this.W = null;
-        }
-        if (r11.a) {
-            ae4.b("chatItemAnimator disable notifications");
-        }
+    @Override // yc2
+    public final lua Y2() {
+        return lua.d(1, this, this.Pd.F);
     }
 
-    @Override // cc2, fd3, gc9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            gl.r(runnable);
-        }
-        x97 x97Var = new x97(this, (byte) 1);
-        this.W = x97Var;
-        gl.d3(x97Var);
+    @Override // android.view.View
+    public final boolean isPressed() {
+        return false;
     }
 
-    @Override // fd3
-    public final void F() {
+    @Override // yc2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.vb.x0 || i2 == 0 || this.Md == Integer.MAX_VALUE || i4 == 0 || this.Nd == Integer.MAX_VALUE) {
+            return;
+        }
+        if (this.Od == (getMessageObject() == null ? 0 : getMessageObject().e1())) {
+            if (!this.Pd.A0) {
+                setTranslationY(-(i2 - this.Md));
+                animate().translationY(0.0f).setDuration(320L).setInterpolator(q53.h).start();
+            }
+            this.Md = getTop();
+            this.Nd = getBottom();
+            this.Od = getMessageObject() != null ? getMessageObject().e1() : 0;
+        }
     }
 }

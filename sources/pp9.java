@@ -1,176 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
 import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class pp9 extends vo9 {
-    public final yp9 Z;
-    public final yp9[] a0;
-    public final boolean b0;
-    public int c0;
-    public int d0;
-    public int e0;
+public final class pp9 implements em7 {
+    public final qp9 a;
+    public final wnb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pp9(zp9 zp9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
-        super(zp9Var, rect, i);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.e0 = -1;
-        Layout.Alignment alignment2 = Layout.Alignment.ALIGN_CENTER;
-        this.b0 = false;
-        yp9 yp9Var = new yp9(zp9Var, spannableStringBuilder, this.c, alignment);
-        this.Z = yp9Var;
-        this.a0 = new yp9[]{yp9Var};
+    public pp9(qp9 qp9Var, wnb wnbVar) {
+        this.a = qp9Var;
+        this.b = wnbVar;
     }
 
-    @Override // vo9
-    public final int I() {
-        return this.c0;
-    }
-
-    @Override // vo9
-    public int J() {
-        Rect rect = this.b;
-        return this.Z.b.getHeight() + rect.top + this.c0 + this.d0 + rect.bottom;
-    }
-
-    @Override // vo9
-    public final int K() {
-        Rect rect = this.b;
-        return this.Z.q() + rect.left + rect.right;
-    }
-
-    @Override // vo9
-    public final int L() {
-        Rect rect = this.b;
-        return this.Z.r() + rect.left + rect.right;
-    }
-
-    @Override // vo9
-    public final orb[] M() {
-        return this.a0;
-    }
-
-    @Override // vo9
-    public final void U() {
-        this.Z.k(this.Y);
-    }
-
-    @Override // vo9
-    public final void W() {
-        this.Z.h(this.Y);
-    }
-
-    @Override // vo9
-    public void X(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, this.c0);
-        int j0 = j0();
-        yp9 yp9Var = this.Z;
-        if (j0 != 0) {
-            yp9Var.c = (this.b.left + j0) - yp9Var.f;
-            canvas.save();
-            canvas.translate(j0, 0.0f);
-            yp9Var.d(canvas, yp9Var.T);
-            canvas.restore();
-        } else {
-            yp9Var.d(canvas, yp9Var.T);
-        }
-        canvas.restore();
-    }
-
-    @Override // vo9
-    public final void Y(Canvas canvas, int i, float f) {
-        canvas.save();
-        canvas.translate(0.0f, this.c0);
-        int j0 = j0();
-        yp9 yp9Var = this.Z;
-        if (j0 != 0) {
-            yp9Var.c = (this.b.left + j0) - yp9Var.f;
-            canvas.save();
-            canvas.translate(j0, 0.0f);
-            yp9Var.m(canvas, i, f);
-            canvas.restore();
-        } else {
-            yp9Var.m(canvas, i, f);
-        }
-        canvas.restore();
-    }
-
-    @Override // vo9
-    public boolean Z(MotionEvent motionEvent) {
-        int j0 = j0();
-        motionEvent.offsetLocation(-j0, -this.c0);
-        boolean t = this.Z.t(motionEvent);
-        motionEvent.offsetLocation(j0, this.c0);
-        return t;
-    }
-
-    @Override // vo9, em7
+    @Override // em7
     public final Layout a() {
-        return this.Z.b;
-    }
-
-    @Override // vo9
-    public final void a0(int i, int i2, int i3) {
-        super.a0(i, i2 + this.c0, i3);
-        int j0 = j0();
-        if (j0 != 0) {
-            yp9 yp9Var = this.Z;
-            yp9Var.c = (i + j0) - yp9Var.f;
+        vnb vnbVar = this.b.b;
+        if (vnbVar == null) {
+            return null;
         }
+        return vnbVar.a();
     }
 
-    public final int j0() {
-        int M;
-        int r;
-        Rect rect = this.b;
-        yp9 yp9Var = this.Z;
-        boolean z = this.b0;
-        zp9 zp9Var = this.a;
-        if (z) {
-            M = (((zp9Var.C + zp9Var.T) - zp9Var.S) - yp9Var.r()) / 2;
-            r = rect.left;
-        } else {
-            if (!zp9Var.H()) {
-                return 0;
-            }
-            M = (((zp9Var.C + zp9Var.T) - gl.M(14.0f)) - rect.right) - rect.left;
-            r = yp9Var.r();
-        }
-        return M - r;
+    @Override // em7
+    public final boolean e() {
+        return this.a.N;
     }
 
-    public final void k0(int i, int i2) {
-        this.c0 = i;
-        this.d0 = i2;
-        h0();
+    @Override // em7
+    public final View f() {
+        return null;
     }
 
-    @Override // vo9
-    public final void m(SpannableStringBuilder spannableStringBuilder) {
-        vo9.n(spannableStringBuilder, this.Z, this.a0);
-    }
-
-    @Override // vo9
-    public final boolean v(CharacterStyle characterStyle, int i, no9 no9Var) {
-        if (!this.Z.o(characterStyle, no9Var)) {
-            return false;
-        }
-        Rect rect = this.b;
-        no9Var.e = (j0() + rect.left) - r0.f;
-        no9Var.f = i + rect.top + this.c0;
-        return true;
-    }
-
-    @Override // vo9
-    public final boolean w() {
-        return this.b0;
+    @Override // em7
+    public final String g() {
+        return this.a.M;
     }
 }

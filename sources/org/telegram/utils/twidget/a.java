@@ -11,7 +11,7 @@ import java.security.MessageDigest;
 import java.util.concurrent.ExecutorService;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class a extends b {
     @Override // org.telegram.utils.twidget.b
@@ -21,21 +21,21 @@ public final class a extends b {
         int i2;
         AssetManager assetManager;
         if (!WidgetSandboxNative.available()) {
-            qmb.g("libtwidget is missing");
+            rmb.g("libtwidget is missing");
             return 0L;
         }
         int i3 = 0;
         WidgetSandboxNative.conformance(false);
         WidgetSandboxNative.attackScan(false);
         WidgetSandboxNative.limits(null);
-        ExecutorService executorService = p6d.a;
-        synchronized (p6d.class) {
-            file = p6d.b;
+        ExecutorService executorService = q6d.a;
+        synchronized (q6d.class) {
+            file = q6d.b;
             if (file == null) {
                 AssetManager assets = context.getApplicationContext().getAssets();
                 InputStream open = assets.open("WidgetSandbox/manifest.txt");
                 try {
-                    String a = p6d.a(open);
+                    String a = q6d.a(open);
                     open.close();
                     byte[] digest = MessageDigest.getInstance("SHA-256").digest(a.getBytes(StandardCharsets.UTF_8));
                     StringBuilder sb = new StringBuilder();
@@ -128,7 +128,7 @@ public final class a extends b {
                         } finally {
                         }
                     }
-                    p6d.b = file2;
+                    q6d.b = file2;
                     file = file2;
                 } finally {
                 }

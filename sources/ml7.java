@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ml7 implements ej7 {
     public final float a;
     public final float b;
 
     public ml7(float f, float f2) {
-        x1f.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
+        y1f.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
         this.a = f;
         this.b = f2;
     }
 
     @Override // ej7
-    public final kq4 a() {
+    public final jq4 a() {
         return null;
     }
 
@@ -44,6 +44,6 @@ public final class ml7 implements ej7 {
     }
 
     @Override // ej7
-    public final void b(pw6 pw6Var) {
+    public final void b(ow6 ow6Var) {
     }
 }

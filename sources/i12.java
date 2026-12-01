@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class i12 implements gv0 {
     public ValueAnimator a;
@@ -46,7 +46,7 @@ public final class i12 implements gv0 {
     @Override // gv0
     public final boolean h() {
         int i = this.e.N2;
-        ov6 d0 = ov6.d0(i);
+        nv6 d0 = nv6.d0(i);
         long j = this.d;
         return d0.l(j) || fg7.s1(i).T3.contains(Long.valueOf(j));
     }
@@ -88,7 +88,7 @@ public final class i12 implements gv0 {
         if (z) {
             hd hdVar = new hd(3, null, j22Var.getContext());
             hdVar.q(150L);
-            i2b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new tc(hdVar, (byte) 4), new gy1(e32Var, str, (byte) 3));
+            j2b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new tc(hdVar, (byte) 4), new gy1(e32Var, str, (byte) 3));
             gl.u1(e32Var);
             return;
         }
@@ -102,11 +102,11 @@ public final class i12 implements gv0 {
         if (pVar != null) {
             e32Var.V();
             gl.u1(e32Var);
-            sy7 sy7Var = new sy7(eVar.getParentActivity());
-            sy7Var.show();
-            pVar.a1 = new he((Object) sy7Var, (Object) e32Var, (Object) str, (byte) 21);
+            ty7 ty7Var = new ty7(eVar.getParentActivity());
+            ty7Var.show();
+            pVar.a1 = new he((Object) ty7Var, (Object) e32Var, (Object) str, (byte) 21);
             pVar.Z0 = j22Var.a;
-            sy7Var.c(pVar);
+            ty7Var.c(pVar);
         }
     }
 
@@ -136,7 +136,7 @@ public final class i12 implements gv0 {
                 hnVar.setTextColor(i2);
                 hnVar.setEmojiColor(i2);
                 boolean z5 = cw0.R0;
-                hnVar.setBackground(ctb.g0(i, yn2.h(i) >= 0.30000001192092896d ? 301989888 : 385875967));
+                hnVar.setBackground(etb.g0(i, yn2.h(i) >= 0.30000001192092896d ? 301989888 : 385875967));
                 if (j22Var.H2 != z) {
                     j22Var.H2 = z;
                     ValueAnimator valueAnimator = this.a;
@@ -190,7 +190,7 @@ public final class i12 implements gv0 {
     @Override // gv0
     public final void u(int i, int i2, boolean z) {
         j22 j22Var = this.e;
-        ysb ysbVar = j22Var.a;
+        atb atbVar = j22Var.a;
         if (z) {
             i = -1;
         }
@@ -203,9 +203,9 @@ public final class i12 implements gv0 {
         }
         int i3 = j22Var.J4.b;
         dw0 dw0Var = new dw0();
-        dw0Var.c(dw0Var.a, j22Var.b1 ? i3 : 0, ysbVar);
+        dw0Var.c(dw0Var.a, j22Var.b1 ? i3 : 0, atbVar);
         j22Var.b1 = z;
-        dw0Var.c(dw0Var.b, z ? i2 : 0, ysbVar);
+        dw0Var.c(dw0Var.b, z ? i2 : 0, atbVar);
         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(200L);
         duration.setInterpolator(q53.f);
         duration.addUpdateListener(new x02(this, i3, i2, e32Var, z, dw0Var));
@@ -219,7 +219,7 @@ public final class i12 implements gv0 {
         if (isEmpty) {
             e eVar = j22Var.k1;
             if (eVar instanceof ov1) {
-                ((ov1) eVar).a0.setFieldText("@" + ogc.p(user) + " " + str);
+                ((ov1) eVar).a0.setFieldText("@" + rgc.p(user) + " " + str);
             }
             j22Var.W(true);
             return;
@@ -234,10 +234,10 @@ public final class i12 implements gv0 {
         bundle.putBoolean("allowChannels", arrayList.contains("channels"));
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
         yk3 yk3Var = new yk3(bundle);
-        sy7 sy7Var = new sy7(j22Var.getContext());
-        yk3Var.E2 = new nt((Object) this, (Object) user, (Object) sy7Var, str, (byte) 5);
-        sy7Var.show();
-        sy7Var.c(yk3Var);
+        ty7 ty7Var = new ty7(j22Var.getContext());
+        yk3Var.E2 = new nt((Object) this, (Object) user, (Object) ty7Var, str, (byte) 5);
+        ty7Var.show();
+        ty7Var.c(yk3Var);
     }
 
     @Override // gv0

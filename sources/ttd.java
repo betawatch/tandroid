@@ -1,23 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ttd implements Runnable {
-    public final bzd a;
-    public final hxd b;
+public final class ttd {
+    public static final ttd c;
+    public static final ttd d;
+    public final boolean a;
+    public final RuntimeException b;
 
-    public ttd(bzd bzdVar, hxd hxdVar) {
-        this.a = bzdVar;
-        this.b = hxdVar;
+    static {
+        if (lud.f) {
+            d = null;
+            c = null;
+        } else {
+            d = new ttd(false, null);
+            c = new ttd(true, null);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a.a == this) {
-            hxd hxdVar = this.b;
-            if (kud.h.f(this.a, this, bzd.h(hxdVar))) {
-                bzd.j(this.a);
-            }
-        }
+    public ttd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

@@ -12,7 +12,7 @@ import android.text.style.CharacterStyle;
 import android.view.ViewConfiguration;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class u96 {
     public static final ArrayList s = new ArrayList();
@@ -35,9 +35,9 @@ public final class u96 {
     public long p = -1;
     public final boolean r = !mb6.e(360928);
 
-    public u96(CharacterStyle characterStyle, ysb ysbVar, float f, float f2, int i) {
+    public u96(CharacterStyle characterStyle, atb atbVar, float f, float f2, int i) {
         this.i = characterStyle;
-        d(ctb.v0(ctb.Ce, ysbVar));
+        d(etb.v0(etb.Ce, atbVar));
         this.j = f;
         this.k = f2;
         this.q = (long) Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
@@ -114,43 +114,40 @@ public final class u96 {
             for (int i2 = z; i2 < this.h; i2++) {
                 canvas.drawPath((Path) arrayList.get(i2), this.d);
             }
+            return z;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.o;
+        if (j < 0) {
+            this.o = elapsedRealtime;
+            j = elapsedRealtime;
+        }
+        float interpolation = q53.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
+        float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
+        this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
+        this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * gl.M(5.0f));
+        for (int i3 = z; i3 < this.h; i3++) {
+            ((j96) arrayList.get(i3)).a();
+            canvas.drawPath((Path) arrayList.get(i3), this.c);
+        }
+        this.d.setAlpha((int) (this.f * 0.8f * min));
+        this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * gl.M(5.0f));
+        if (interpolation < 1.0f) {
+            float f4 = interpolation * this.n;
+            canvas.save();
+            this.l.reset();
+            this.l.addCircle(f, f2, f4, Path.Direction.CW);
+            canvas.clipPath(this.l);
+            for (int i4 = z; i4 < this.h; i4++) {
+                canvas.drawPath((Path) arrayList.get(i4), this.d);
+            }
+            canvas.restore();
         } else {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = this.o;
-            if (j < 0) {
-                this.o = elapsedRealtime;
-                j = elapsedRealtime;
-            }
-            float interpolation = q53.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
-            float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
-            this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
-            this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * gl.M(5.0f));
-            for (int i3 = z; i3 < this.h; i3++) {
-                ((j96) arrayList.get(i3)).a();
-                canvas.drawPath((Path) arrayList.get(i3), this.c);
-            }
-            this.d.setAlpha((int) (this.f * 0.8f * min));
-            this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * gl.M(5.0f));
-            if (interpolation < 1.0f) {
-                float f4 = interpolation * this.n;
-                canvas.save();
-                this.l.reset();
-                this.l.addCircle(f, f2, f4, Path.Direction.CW);
-                canvas.clipPath(this.l);
-                for (int i4 = z; i4 < this.h; i4++) {
-                    canvas.drawPath((Path) arrayList.get(i4), this.d);
-                }
-                canvas.restore();
-            } else {
-                for (int i5 = z; i5 < this.h; i5++) {
-                    canvas.drawPath((Path) arrayList.get(i5), this.d);
-                }
-            }
-            if (interpolation < 1.0f || this.p >= 0) {
-                return z3;
+            for (int i5 = z; i5 < this.h; i5++) {
+                canvas.drawPath((Path) arrayList.get(i5), this.d);
             }
         }
-        return z;
+        return (interpolation < 1.0f || this.p >= 0) ? z3 : z;
     }
 
     public final j96 b() {

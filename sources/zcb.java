@@ -1,47 +1,70 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zcb implements adb, c1d {
+public final /* synthetic */ class zcb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
+    public final /* synthetic */ ddb b;
+    public final /* synthetic */ vl7 c;
 
-    public /* synthetic */ zcb(File file, byte b) {
+    public /* synthetic */ zcb(ddb ddbVar, vl7 vl7Var, byte b) {
         this.a = b;
-        this.b = file;
+        this.b = ddbVar;
+        this.c = vl7Var;
     }
 
-    @Override // c1d
-    public final InputStream b() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        zcb zcbVar;
         byte b = this.a;
-        File file = this.b;
+        vl7 vl7Var = this.c;
+        ddb ddbVar = this.b;
         switch (b) {
-            case 3:
-                if (file.exists()) {
-                    break;
+            case 0:
+                vl7Var.a(ddbVar.d1);
+                return;
+            default:
+                ddbVar.getClass();
+                byte b2 = 0;
+                try {
+                    try {
+                        cdb cdbVar = ddbVar.d1;
+                        if (cdbVar == null) {
+                            cdbVar = new cdb();
+                            ddbVar.d1 = cdbVar;
+                        }
+                        MediaExtractor mediaExtractor = new MediaExtractor();
+                        mediaExtractor.setDataSource(ddbVar.L.getAbsolutePath());
+                        int t = MediaController.t(mediaExtractor, false);
+                        mediaExtractor.selectTrack(t);
+                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(t);
+                        if (trackFormat.containsKey("color-transfer")) {
+                            cdbVar.b = trackFormat.getInteger("color-transfer");
+                        }
+                        if (trackFormat.containsKey("color-standard")) {
+                            cdbVar.a = trackFormat.getInteger("color-standard");
+                        }
+                        if (trackFormat.containsKey("color-range")) {
+                            trackFormat.getInteger("color-range");
+                        }
+                        ddbVar.d1 = ddbVar.d1;
+                        zcbVar = new zcb(ddbVar, vl7Var, b2);
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                        ddbVar.d1 = ddbVar.d1;
+                        zcbVar = new zcb(ddbVar, vl7Var, b2);
+                    }
+                    gl.d3(zcbVar);
+                    return;
+                } catch (Throwable th) {
+                    ddbVar.d1 = ddbVar.d1;
+                    gl.d3(new zcb(ddbVar, vl7Var, b2));
+                    throw th;
                 }
-                break;
-            case 4:
-                if (file.exists()) {
-                    break;
-                }
-                break;
         }
-        return new FileInputStream(file);
-    }
-
-    @Override // adb
-    public final Bitmap h(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-        }
-        return BitmapFactory.decodeFile(file.getPath(), options);
     }
 }

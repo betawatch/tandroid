@@ -14,9 +14,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class lu extends FrameLayout implements drb {
+public final class lu extends FrameLayout implements frb {
     public final eu a;
     public final iu b;
     public aw c;
@@ -46,11 +46,11 @@ public final class lu extends FrameLayout implements drb {
         iu iuVar = new iu(this);
         this.b = iuVar;
         euVar.setAdapter(iuVar);
-        addView(euVar, uxe.c(-2.0f, -1));
+        addView(euVar, vxe.c(-2.0f, -1));
         setWillNotDraw(false);
     }
 
-    @Override // drb
+    @Override // frb
     public final void k(ArrayList arrayList) {
         aw awVar = this.c;
         if (awVar != null) {
@@ -116,7 +116,7 @@ public final class lu extends FrameLayout implements drb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ve6.M0(2131754891, null));
+        StringBuilder sb = new StringBuilder(ue6.M0(2131754891, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -151,7 +151,7 @@ public final class lu extends FrameLayout implements drb {
                 int M2 = gl.M(18.0f) + gl.M(r15 * 14);
                 this.e = M2;
                 this.f = M2;
-                i3 = yo8.B(18.0f, M2, size);
+                i3 = zo8.B(18.0f, M2, size);
                 M = i3;
             } else {
                 this.e = 0;
@@ -176,7 +176,7 @@ public final class lu extends FrameLayout implements drb {
             if (n != null) {
                 int height = luVar.c.d.getHeight() + gl.M(4.0f);
                 luVar.n = height;
-                measuredHeight = mm9.v(4.0f, height, measuredHeight);
+                measuredHeight = nm9.v(4.0f, height, measuredHeight);
                 aw awVar = luVar.c;
                 awVar.s = luVar.f;
                 awVar.w = luVar.h;
@@ -186,7 +186,7 @@ public final class lu extends FrameLayout implements drb {
             TL_iv.pageBlockCollage pageblockcollage3 = luVar.s;
             TL_iv.RichText richText2 = pageblockcollage3.caption.credit;
             if (luVar.x.H) {
-                alignment = m5b.a();
+                alignment = n5b.a();
             }
             aw n2 = o.n(oVar, luVar, null, richText2, M, 0, pageblockcollage3, alignment, 0, luVar.x);
             luVar.d = n2;

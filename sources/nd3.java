@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nd3 implements okb {
+public final /* synthetic */ class nd3 implements pkb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,16 +11,16 @@ public final /* synthetic */ class nd3 implements okb {
         this.b = obj;
     }
 
-    @Override // okb
+    @Override // pkb
     public final Object get() {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 try {
-                    return (y27) ((Class) obj).getConstructor(null).newInstance(null);
+                    return (x27) ((Class) obj).getConstructor(null).newInstance(null);
                 } catch (Exception e) {
-                    vka.k(e);
+                    wka.k(e);
                     return null;
                 }
             case 1:
@@ -30,7 +30,7 @@ public final /* synthetic */ class nd3 implements okb {
             case 3:
                 return (ud3) obj;
             default:
-                return (iw9) obj;
+                return (jw9) obj;
         }
     }
 }

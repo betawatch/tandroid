@@ -6,7 +6,7 @@ import android.text.TextWatcher;
 import android.text.style.ImageSpan;
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class h12 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final class h12 implements TextWatcher {
         switch (b) {
             case 0:
                 j22 j22Var = (j22) callback;
-                ysb ysbVar = j22Var.a;
+                atb atbVar = j22Var.a;
                 hn hnVar = j22Var.B0;
                 g12 g12Var = j22Var.N1;
                 hn hnVar2 = j22Var.A0;
@@ -44,7 +44,7 @@ public final class h12 implements TextWatcher {
                     for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                         editable.removeSpan(imageSpan);
                     }
-                    zw3.l(editable, g12Var.getEditText().getPaint().getFontMetricsInt(), false);
+                    yw3.l(editable, g12Var.getEditText().getPaint().getFontMetricsInt(), false);
                     this.b = false;
                 }
                 int codePointCount = Character.codePointCount(editable, 0, editable.length());
@@ -60,7 +60,7 @@ public final class h12 implements TextWatcher {
                         i = -9999;
                     }
                     long j = i;
-                    hnVar2.c(ve6.E(j, ','), hnVar2.getVisibility() == 0, true);
+                    hnVar2.c(ue6.E(j, ','), hnVar2.getVisibility() == 0, true);
                     if (hnVar2.getVisibility() != 0) {
                         hnVar2.setVisibility(0);
                         hnVar2.setAlpha(0.0f);
@@ -70,13 +70,13 @@ public final class h12 implements TextWatcher {
                     hnVar2.animate().setListener(null).cancel();
                     hnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
                     if (i < 0) {
-                        aub.U(hnVar2, ctb.p7, ysbVar);
+                        cub.U(hnVar2, etb.p7, atbVar);
                         z = false;
                     } else {
-                        aub.U(hnVar2, ctb.y6, ysbVar);
+                        cub.U(hnVar2, etb.y6, atbVar);
                         z = true;
                     }
-                    hnVar.c(ve6.E(j, ','), false, true);
+                    hnVar.c(ue6.E(j, ','), false, true);
                     hnVar.setAlpha(1.0f);
                 }
                 if (j22Var.d2 != z) {
@@ -92,9 +92,9 @@ public final class h12 implements TextWatcher {
                 j22Var.P(true);
                 return;
             default:
-                mzc mzcVar = (mzc) callback;
+                ozc ozcVar = (ozc) callback;
                 if (!this.b) {
-                    mzcVar.f(editable);
+                    ozcVar.f(editable);
                     return;
                 }
                 this.b = false;
@@ -102,7 +102,7 @@ public final class h12 implements TextWatcher {
                 try {
                     editable.append('.');
                     this.c = false;
-                    mzcVar.c.setSelection(editable.length());
+                    ozcVar.c.setSelection(editable.length());
                     return;
                 } catch (Throwable th) {
                     this.c = false;
@@ -117,10 +117,10 @@ public final class h12 implements TextWatcher {
             case 0:
                 break;
             default:
-                mzc mzcVar = (mzc) this.d;
-                izc izcVar = mzcVar.c;
-                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && izcVar.getLayout() != null) {
-                    mzcVar.O = izcVar.getLayout().getLineLeft(0) - izcVar.getScrollX();
+                ozc ozcVar = (ozc) this.d;
+                kzc kzcVar = ozcVar.c;
+                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && kzcVar.getLayout() != null) {
+                    ozcVar.O = kzcVar.getLayout().getLineLeft(0) - kzcVar.getScrollX();
                     break;
                 }
                 break;
@@ -149,19 +149,19 @@ public final class h12 implements TextWatcher {
                 break;
             default:
                 this.b = i3 > 0 && TextUtils.equals(charSequence, "0");
-                mzc mzcVar = (mzc) callback;
-                if (!mzcVar.S && !this.c) {
+                ozc ozcVar = (ozc) callback;
+                if (!ozcVar.S && !this.c) {
                     if (i2 != 0 || i3 != 0) {
-                        ixc ixcVar = mzcVar.d;
+                        jxc jxcVar = ozcVar.d;
                         boolean z = i3 > 0 && i3 >= i2;
-                        if (ixcVar.y && ixcVar.r && ixcVar.E == -1) {
-                            u69 u69Var = ixcVar.h;
-                            if (u69Var == null) {
-                                ixcVar.e0 = nsb.f(ixcVar.e0, z ? -160.0f : 160.0f, 360.0f, -360.0f);
+                        if (jxcVar.y && jxcVar.r && jxcVar.E == -1) {
+                            w69 w69Var = jxcVar.h;
+                            if (w69Var == null) {
+                                jxcVar.e0 = psb.f(jxcVar.e0, z ? -160.0f : 160.0f, 360.0f, -360.0f);
                                 break;
-                            } else if (!u69Var.b()) {
-                                ixcVar.h.setProgress(0.0f);
-                                ixcVar.h.d();
+                            } else if (!w69Var.b()) {
+                                jxcVar.h.setProgress(0.0f);
+                                jxcVar.h.d();
                                 break;
                             }
                         }

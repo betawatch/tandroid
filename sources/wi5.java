@@ -1,160 +1,189 @@
 // default package
 
+import android.util.Pair;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wi5 implements l94 {
-    public n94 b;
-    public ic3 c;
-    public bi2 d;
-    public ll7 e;
-    public int g;
-    public long h;
-    public int i;
-    public final m28 a = new m28(16);
-    public long j = -1;
-    public byte f = 0;
+public final class wi5 implements k94 {
+    public final /* synthetic */ byte a;
+    public final lra b;
+    public m94 c;
+    public k94 d;
+    public Pair e;
+    public final k94 f;
 
-    @Override // l94
-    public final int b(m94 m94Var, h21 h21Var) {
-        while (true) {
-            byte b = this.f;
-            if (b == 0) {
-                int i = this.i;
-                m28 m28Var = this.a;
-                if (i == 0) {
-                    if (!((ic3) m94Var).c(m28Var.a, 0, 8, true)) {
-                        n94 n94Var = this.b;
-                        n94Var.getClass();
-                        n94Var.B();
-                        this.b.f0(new ad0(-9223372036854775807L));
-                        this.f = (byte) 4;
-                        return -1;
-                    }
-                    this.i = 8;
-                    m28Var.N(0);
-                    this.h = m28Var.C();
-                    this.g = m28Var.m();
-                }
-                long j = this.h;
-                if (j == 1) {
-                    ((ic3) m94Var).c(m28Var.a, 8, 8, false);
-                    this.i += 8;
-                    j = m28Var.G();
-                    this.h = j;
-                }
-                if (this.g == 1836086884) {
-                    long j2 = ((ic3) m94Var).d;
-                    this.j = j2;
-                    long j3 = this.i;
-                    al7 al7Var = new al7(0L, j2 - j3, -9223372036854775807L, j2, j - j3);
-                    n94 n94Var2 = this.b;
-                    n94Var2.getClass();
-                    a7c c0 = n94Var2.c0(1024, 4);
-                    jq4 jq4Var = new jq4();
-                    jq4Var.r = pj7.n("image/heic");
-                    jq4Var.l = new gj7(al7Var);
-                    nsb.w(jq4Var, c0);
-                    this.f = (byte) 2;
-                } else {
-                    this.f = (byte) 1;
-                }
-            } else if (b == 1) {
-                ((ic3) m94Var).l((int) (this.h - this.i), false);
-                this.i = 0;
-                this.f = (byte) 0;
-            } else {
-                if (b != 2) {
-                    if (b != 3) {
-                        if (b == 4) {
-                            return -1;
-                        }
-                        qmb.c();
-                        return 0;
-                    }
-                    if (this.d == null || m94Var != this.c) {
-                        ic3 ic3Var = (ic3) m94Var;
-                        this.c = ic3Var;
-                        this.d = new bi2(ic3Var, this.j);
-                    }
-                    ll7 ll7Var = this.e;
-                    ll7Var.getClass();
-                    int b2 = ll7Var.b(this.d, h21Var);
-                    if (b2 == 1) {
-                        h21Var.a += this.j;
-                    }
-                    return b2;
-                }
-                if (this.e == null) {
-                    this.e = new ll7(sjb.B, 8);
-                }
-                bi2 bi2Var = new bi2((ic3) m94Var, this.j);
-                this.d = bi2Var;
-                if (this.e.c(bi2Var)) {
-                    ll7 ll7Var2 = this.e;
-                    long j4 = this.j;
-                    n94 n94Var3 = this.b;
-                    n94Var3.getClass();
-                    ll7Var2.f(new bi2(j4, n94Var3, (byte) 8));
-                    this.f = (byte) 3;
-                } else {
-                    n94 n94Var4 = this.b;
-                    n94Var4.getClass();
-                    n94Var4.B();
-                    this.b.f0(new ad0(-9223372036854775807L));
-                    this.f = (byte) 4;
-                }
-            }
+    public wi5(int i, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new lra(65496, 2, "image/jpeg");
+                this.f = (i & 1) == 0 ? new qz5() : null;
+                break;
+            default:
+                this.b = new lra(-1, -1, "image/heif");
+                this.f = (i & 1) != 0 ? null : new vi5();
+                break;
         }
     }
 
-    @Override // l94
-    public final boolean c(m94 m94Var) {
-        return bue.a((ic3) m94Var, true);
-    }
-
-    @Override // l94
-    public final void d(long j, long j2) {
-        if (j != 0) {
-            if (this.f == 3) {
-                ll7 ll7Var = this.e;
-                ll7Var.getClass();
-                ll7Var.d(j, j2);
-                return;
-            }
-            return;
-        }
-        this.f = (byte) 0;
-        this.i = 0;
-        this.j = -1L;
-        if (this.e != null) {
-            this.e = null;
-        }
-    }
-
-    @Override // l94
-    public final List e() {
-        nr5 nr5Var = pr5.b;
-        return ce9.e;
-    }
-
-    @Override // l94
-    public final void f(n94 n94Var) {
-        this.b = n94Var;
-    }
-
-    @Override // l94
-    public final void release() {
-        ll7 ll7Var = this.e;
-        if (ll7Var != null) {
-            ll7Var.getClass();
-            this.e = null;
-        }
-    }
-
-    @Override // l94
-    public final l94 a() {
+    @Override // k94
+    public final k94 a() {
+        byte b = this.a;
         return this;
+    }
+
+    @Override // k94
+    public final int b(l94 l94Var, h21 h21Var) {
+        byte b = this.a;
+        k94 k94Var = this.b;
+        k94 k94Var2 = this.f;
+        switch (b) {
+            case 0:
+                k94 k94Var3 = this.d;
+                if (k94Var3 == null) {
+                    k94 k94Var4 = (vi5) k94Var2;
+                    y1f.p(k94Var3 == null);
+                    k94Var4.getClass();
+                    if (k94Var4.c(l94Var)) {
+                        k94Var = k94Var4;
+                    }
+                    this.d = k94Var;
+                    ((ic3) l94Var).f = 0;
+                    Pair pair = this.e;
+                    if (pair != null) {
+                        k94Var.d(((Long) pair.first).longValue(), ((Long) this.e.second).longValue());
+                        this.e = null;
+                    }
+                    k94 k94Var5 = this.d;
+                    m94 m94Var = this.c;
+                    m94Var.getClass();
+                    k94Var5.f(m94Var);
+                }
+                break;
+            default:
+                k94 k94Var6 = this.d;
+                if (k94Var6 == null) {
+                    k94 k94Var7 = (qz5) k94Var2;
+                    y1f.p(k94Var6 == null);
+                    k94Var7.getClass();
+                    if (k94Var7.c(l94Var)) {
+                        k94Var = k94Var7;
+                    }
+                    this.d = k94Var;
+                    ((ic3) l94Var).f = 0;
+                    Pair pair2 = this.e;
+                    if (pair2 != null) {
+                        k94Var.d(((Long) pair2.first).longValue(), ((Long) this.e.second).longValue());
+                        this.e = null;
+                    }
+                    k94 k94Var8 = this.d;
+                    m94 m94Var2 = this.c;
+                    m94Var2.getClass();
+                    k94Var8.f(m94Var2);
+                }
+                break;
+        }
+        return this.d.b(l94Var, h21Var);
+    }
+
+    @Override // k94
+    public final boolean c(l94 l94Var) {
+        byte b = this.a;
+        k94 k94Var = this.f;
+        switch (b) {
+            case 0:
+                if (((vi5) k94Var) != null && cue.a((ic3) l94Var, true)) {
+                    return true;
+                }
+                ic3 ic3Var = (ic3) l94Var;
+                ic3Var.f = 0;
+                return cue.a(ic3Var, false);
+            default:
+                qz5 qz5Var = (qz5) k94Var;
+                if (qz5Var != null && qz5Var.c(l94Var)) {
+                    return true;
+                }
+                ((ic3) l94Var).f = 0;
+                return this.b.c(l94Var);
+        }
+    }
+
+    @Override // k94
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
+                k94 k94Var = this.d;
+                if (k94Var == null) {
+                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
+                    break;
+                } else {
+                    k94Var.d(j, j2);
+                    break;
+                }
+            default:
+                k94 k94Var2 = this.d;
+                if (k94Var2 == null) {
+                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
+                    break;
+                } else {
+                    k94Var2.d(j, j2);
+                    break;
+                }
+        }
+    }
+
+    @Override // k94
+    public final List e() {
+        byte b = this.a;
+        mr5 mr5Var = or5.b;
+        return de9.e;
+    }
+
+    @Override // k94
+    public final void f(m94 m94Var) {
+        byte b = this.a;
+        lra lraVar = this.b;
+        k94 k94Var = this.f;
+        switch (b) {
+            case 0:
+                this.c = m94Var;
+                if (((vi5) k94Var) == null) {
+                    this.d = lraVar;
+                    lraVar.f(m94Var);
+                    break;
+                }
+                break;
+            default:
+                this.c = m94Var;
+                if (((qz5) k94Var) == null) {
+                    this.d = lraVar;
+                    lraVar.f(m94Var);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // k94
+    public final void release() {
+        byte b = this.a;
+        k94 k94Var = this.f;
+        switch (b) {
+            case 0:
+                vi5 vi5Var = (vi5) k94Var;
+                if (vi5Var != null) {
+                    vi5Var.release();
+                    break;
+                }
+                break;
+            default:
+                qz5 qz5Var = (qz5) k94Var;
+                if (qz5Var != null) {
+                    qz5Var.release();
+                    break;
+                }
+                break;
+        }
     }
 }

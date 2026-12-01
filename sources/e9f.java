@@ -1,25 +1,19 @@
 // default package
 
-import org.xmlpull.v1.XmlPullParser;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class e9f {
-    public static String a(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            if (xmlPullParser.getAttributeName(i).equals(str)) {
-                return xmlPullParser.getAttributeValue(i);
-            }
+public final class e9f implements hv7 {
+    public static final e9f a = new e9f();
+
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
+    }
+
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return null;
-    }
-
-    public static boolean b(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
+        throw null;
     }
 }

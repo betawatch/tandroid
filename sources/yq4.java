@@ -1,46 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public abstract class yq4 implements a7c {
-    public final a7c a;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.Build;
 
-    public yq4(a7c a7cVar) {
-        this.a = a7cVar;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class yq4 extends o51 implements y94 {
+    public final qm0 m0;
+    public final atb n0;
+    public boolean o0;
+
+    public yq4(Context context, atb atbVar) {
+        super(atbVar, context, true);
+        this.m0 = new qm0(0, this, q53.h, 320L, true);
+        this.n0 = atbVar;
+        f();
+        setOutlineProvider(fnc.b);
     }
 
-    @Override // a7c
-    public void a(long j, int i, int i2, int i3, z6c z6cVar) {
-        this.a.a(j, i, i2, i3, z6cVar);
+    public final int m(int i) {
+        atb atbVar = this.n0;
+        return atbVar != null ? atbVar.i(i) : etb.w0(null, i, false);
     }
 
-    @Override // a7c
-    public void b(m28 m28Var, int i, int i2) {
-        this.a.b(m28Var, i, i2);
+    @Override // o51, xsb
+    public final void updateColors() {
+        super.updateColors();
+        qm0 qm0Var = this.m0;
+        if (qm0Var == null || !this.o0) {
+            return;
+        }
+        try {
+            float f = qm0Var.e;
+            int f2 = yn2.f(f, m(etb.d6), m(etb.Fi));
+            Drawable background = getBackground();
+            if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
+                ((ShapeDrawable) background).getPaint().setColor(f2);
+                background.invalidateSelf();
+            }
+            setTextColor(yn2.f(f, m(etb.q7), m(etb.Ji)));
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 
-    @Override // a7c
-    public int c(f83 f83Var, int i, boolean z) {
-        return this.a.c(f83Var, i, z);
+    @Override // y94
+    public final void v(int i, float f, float f2, z94 z94Var) {
+        this.o0 = true;
+        atb atbVar = this.n0;
+        boolean b = atbVar != null ? atbVar.b() : etb.I.o();
+        float f3 = this.m0.e;
+        setElevation((1.0f - f3) * gl.M(1.0f));
+        setColor(yn2.f(f3, m(etb.d6), m(etb.Fi)));
+        setTextColor(yn2.f(f3, m(etb.q7), m(etb.Ji)));
+        if (Build.VERSION.SDK_INT >= 28) {
+            if (b) {
+                setOutlineAmbientShadowColor(553648127);
+                setOutlineSpotShadowColor(553648127);
+            } else {
+                setOutlineAmbientShadowColor(1610612736);
+                setOutlineSpotShadowColor(1610612736);
+            }
+        }
     }
 
-    @Override // a7c
-    public final void d(long j) {
-        this.a.d(j);
-    }
-
-    @Override // a7c
-    public void e(int i, m28 m28Var) {
-        this.a.e(i, m28Var);
-    }
-
-    @Override // a7c
-    public int f(f83 f83Var, int i, boolean z) {
-        return this.a.f(f83Var, i, z);
-    }
-
-    @Override // a7c
-    public void g(kq4 kq4Var) {
-        this.a.g(kq4Var);
+    @Override // y94
+    public final void D(float f, int i) {
     }
 }

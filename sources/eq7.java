@@ -1,47 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_feed;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class eq7 {
-    public float a;
-    public float b;
-    public tua c;
-    public boolean d;
-    public boolean e;
-    public final /* synthetic */ gq7 f;
-
-    public eq7(gq7 gq7Var, float f, float f2) {
-        this.f = gq7Var;
-        this.a = f;
-        this.b = f2;
-    }
-
-    public final void a(float f) {
-        this.b = f;
-        if (this.c == null) {
-            tua tuaVar = new tua(new wm4(this.a));
-            this.c = tuaVar;
-            tuaVar.m = pp1.j(f, 460.0f, 1.0f);
-            this.c.f(0.001f);
-            this.c.b(new s10(this, (byte) 7));
-            this.c.a(new tw0(this, (byte) 6));
-        }
-        tua tuaVar2 = this.c;
-        if (!tuaVar2.f) {
-            float f2 = this.a;
-            if (f2 == f) {
-                return;
-            }
-            tuaVar2.b = f2;
-            tuaVar2.c = true;
-        }
-        boolean z = f > this.a;
-        this.d = z;
-        tuaVar2.c(z ? f + 0.004f : f - 0.004f);
-    }
-
-    public final boolean b() {
-        tua tuaVar = this.c;
-        return tuaVar != null && tuaVar.f;
-    }
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public long E;
+    public TL_feed.FeedPosition F;
+    public TL_feed.FeedPosition G;
+    public op7 H;
+    public dq7 g;
+    public kz6 h;
+    public wp7 i;
+    public FrameLayout j;
+    public bw8 k;
+    public LinearLayout l;
+    public ImageView m;
+    public TextView n;
+    public Boolean o;
+    public ViewGroup p;
+    public rm4 q;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public final ArrayList a = new ArrayList();
+    public final HashSet b = new HashSet();
+    public final IdentityHashMap c = new IdentityHashMap();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashSet f = new HashSet();
+    public int r = Utilities.b.nextInt(3);
+    public final HashMap I = new HashMap();
 }

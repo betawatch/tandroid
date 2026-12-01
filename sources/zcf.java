@@ -1,38 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class zcf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = kdf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ue6.j(mm9.j(i2, "negative size: "));
-                    return;
-                }
-                a = kdf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+public final class zcf extends dpf {
+    private static final hpf zzb = new tmd();
+    private static final zcf zzd;
+    private int zze;
+    private sdf zzf;
+    private nif zzg;
+    private lpf zzh = zqf.d;
+    private gpf zzi = epf.d;
+
+    static {
+        zcf zcfVar = new zcf();
+        zzd = zcfVar;
+        dpf.e(zcf.class, zcfVar);
+    }
+
+    public static wcf l() {
+        return (wcf) zzd.j();
+    }
+
+    public static /* synthetic */ void m(zcf zcfVar, sdf sdfVar) {
+        zcfVar.zzf = sdfVar;
+        zcfVar.zze |= 1;
+    }
+
+    public static void n(zcf zcfVar, ArrayList arrayList) {
+        List list = zcfVar.zzi;
+        if (!((tnf) list).a) {
+            int size = list.size();
+            int i = size == 0 ? 10 : size << 1;
+            epf epfVar = (epf) list;
+            if (i < epfVar.c) {
+                af8.d();
+                return;
             }
-            throw new IndexOutOfBoundsException(a);
+            zcfVar.zzi = new epf(Arrays.copyOf(epfVar.b, i), epfVar.c, true);
+        }
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ((epf) zcfVar.zzi).zzh(((tbf) obj).a);
         }
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : kdf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // dpf
+    public final Object h(int i, dpf dpfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return kdf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        if (i2 == 2) {
+            return new arf(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", hif.class, "zzi", r9f.E});
         }
-        if (i2 >= 0) {
-            return kdf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 3) {
+            return new zcf();
         }
-        ue6.j(mm9.j(i2, "negative size: "));
-        return null;
+        if (i2 == 4) {
+            return new wcf(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

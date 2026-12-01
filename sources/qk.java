@@ -10,9 +10,9 @@ import java.util.Collections;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qk implements khc {
+public final /* synthetic */ class qk implements nhc {
     public final /* synthetic */ SpannableStringBuilder a;
     public final /* synthetic */ byte b;
     public final /* synthetic */ boolean c;
@@ -27,7 +27,7 @@ public final /* synthetic */ class qk implements khc {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // khc
+    @Override // nhc
     public final Object run() {
         int i;
         boolean z;
@@ -52,7 +52,7 @@ public final /* synthetic */ class qk implements khc {
                         break;
                     }
                     URLSpan uRLSpan = uRLSpanArr[length];
-                    if (!(uRLSpan instanceof ldc) || z2) {
+                    if (!(uRLSpan instanceof ndc) || z2) {
                         spannableStringBuilder.removeSpan(uRLSpan);
                     }
                     length--;
@@ -147,7 +147,7 @@ public final /* synthetic */ class qk implements khc {
                             for (int i16 = i; i16 < uRLSpanArr2.length; i16++) {
                                 URLSpan uRLSpan2 = uRLSpanArr2[i16];
                                 spannableStringBuilder.removeSpan(uRLSpan2);
-                                if (!(uRLSpan2 instanceof ldc) || z2) {
+                                if (!(uRLSpan2 instanceof ndc) || z2) {
                                     spannableStringBuilder.removeSpan(uRLSpan2);
                                 }
                             }

@@ -8,9 +8,9 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rz1 extends lj5 {
+public final class rz1 extends kj5 {
     public final RectF X0;
     private final Path Y0;
     private final Path Z0;
@@ -49,7 +49,7 @@ public final class rz1 extends lj5 {
         path.cubicTo((f3 * tan2) + f8, (f4 * tan2) + f9, f10 - (f5 * tan2), f11 - (f6 * tan2), f10, f11);
     }
 
-    @Override // lj5
+    @Override // kj5
     public final void c(Canvas canvas, float f) {
         if (-1 != this.e1) {
             this.e1 = -1;
@@ -151,7 +151,7 @@ public final class rz1 extends lj5 {
         canvas.drawPath(this.Z0, paint);
     }
 
-    @Override // lj5
+    @Override // kj5
     public final void p(float f, float f2) {
         this.d1 = f2;
         super.p(f, f2);

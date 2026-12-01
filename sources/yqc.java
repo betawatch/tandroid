@@ -2,37 +2,40 @@
 
 import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yqc implements RequestDelegate {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yqc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ String f;
 
-    public /* synthetic */ yqc(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ yqc(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = voIPService;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        String str = this.f;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        ArrayList arrayList3 = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (vqc) obj, tLObject, tL_error);
+                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
                 break;
             default:
-                gl.d3(new iz4(obj3, obj2, tLObject, (TLObject) obj, tL_error, (byte) 5));
+                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
                 break;
         }
     }

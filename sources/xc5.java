@@ -1,55 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
 import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public abstract class xc5 extends bc9 implements GroupCallMessagesController.CallMessageListener {
-    public List c;
-    public boolean d;
-    public int e;
-    public TLRPC.InputGroupCall f;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xc5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ GroupCallMessagesController b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ GroupCallMessage d;
 
-    @Override // bc9
-    public final int b() {
-        List list = this.c;
-        if (list != null) {
-            return list.size();
-        }
-        return 0;
+    public /* synthetic */ xc5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessagesController;
+        this.c = j;
+        this.d = groupCallMessage;
     }
 
-    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
-    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
-        if (this.c == null) {
-            this.c = new ArrayList();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.d;
+        long j = this.c;
+        GroupCallMessagesController groupCallMessagesController = this.b;
+        switch (b) {
+            case 0:
+                groupCallMessagesController.lambda$processUpdate$0(j, groupCallMessage);
+                break;
+            case 1:
+                groupCallMessagesController.lambda$processUpdate$1(j, groupCallMessage);
+                break;
+            default:
+                groupCallMessagesController.lambda$processUpdate$2(j, groupCallMessage);
+                break;
         }
-        this.c.add(0, groupCallMessage);
-        i(0);
-    }
-
-    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
-    public final void onPopGroupCallMessage() {
-        List list = this.c;
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        int size = this.c.size() - 1;
-        this.c.remove(size);
-        s(size);
-    }
-
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
-        vc5 vc5Var = (vc5) yc9Var;
-        List list = this.c;
-        if (list == null || list.size() <= i) {
-            return;
-        }
-        ((wc5) vc5Var.a).set((GroupCallMessage) this.c.get(i));
     }
 }

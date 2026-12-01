@@ -13,25 +13,25 @@ import j$.util.Objects;
 import java.util.HashSet;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class d00 {
-    public static final ce9 e;
+    public static final de9 e;
     public static final d00 f;
-    public static final ce9 g;
-    public static final tr5 h;
+    public static final de9 g;
+    public static final sr5 h;
     public final SparseArray a = new SparseArray();
     public final int b;
-    public final pr5 c;
-    public final pr5 d;
+    public final or5 c;
+    public final or5 d;
 
     static {
-        ce9 u = pr5.u(12);
+        de9 u = or5.u(12);
         e = u;
-        f = new d00(pr5.u(c00.d), u, ce9.e);
+        f = new d00(or5.u(c00.d), u, de9.e);
         Object[] objArr = {2, 5, 6};
-        n0f.a(3, objArr);
-        g = pr5.o(3, objArr);
+        o0f.a(3, objArr);
+        g = or5.o(3, objArr);
         jp jpVar = new jp(4);
         jpVar.x(5, 6);
         jpVar.x(17, 6);
@@ -44,9 +44,9 @@ public final class d00 {
         h = jpVar.e(true);
     }
 
-    public d00(ce9 ce9Var, pr5 pr5Var, List list) {
-        for (int i = 0; i < ce9Var.d; i++) {
-            c00 c00Var = (c00) ce9Var.get(i);
+    public d00(de9 de9Var, or5 or5Var, List list) {
+        for (int i = 0; i < de9Var.d; i++) {
+            c00 c00Var = (c00) de9Var.get(i);
             this.a.put(c00Var.a, c00Var);
         }
         int i2 = 0;
@@ -54,12 +54,12 @@ public final class d00 {
             i2 = Math.max(i2, ((c00) this.a.valueAt(i3)).b);
         }
         this.b = i2;
-        this.c = pr5.q(pr5Var);
-        this.d = pr5.q(list);
+        this.c = or5.q(or5Var);
+        this.d = or5.q(list);
     }
 
-    public static ce9 a(int[] iArr, int i) {
-        mr5 p = pr5.p();
+    public static de9 a(int[] iArr, int i) {
+        lr5 p = or5.p();
         if (iArr == null) {
             iArr = new int[0];
         }
@@ -81,22 +81,22 @@ public final class d00 {
         if (audioDeviceInfo == null) {
             audioDeviceInfo = Build.VERSION.SDK_INT >= 33 ? t4.e(e2, a00Var) : null;
         }
-        pr5 b = audioDeviceInfo != null ? mta.b(audioDeviceInfo) : e;
-        if (Build.VERSION.SDK_INT >= 33 && (jhc.Q(context) || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive"))) {
+        or5 b = audioDeviceInfo != null ? nta.b(audioDeviceInfo) : e;
+        if (Build.VERSION.SDK_INT >= 33 && (mhc.Q(context) || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive"))) {
             return t4.d(e2, a00Var, b, list);
         }
         for (AudioDeviceInfo audioDeviceInfo2 : audioDeviceInfo == null ? e2.getDevices(2) : new AudioDeviceInfo[]{audioDeviceInfo}) {
-            if (goe.a(audioDeviceInfo2.getType())) {
-                return new d00(pr5.u(c00.d), b, list);
+            if (hoe.a(audioDeviceInfo2.getType())) {
+                return new d00(or5.u(c00.d), b, list);
             }
         }
-        as5 as5Var = new as5(4);
-        as5Var.c(2);
-        if (Build.VERSION.SDK_INT >= 29 && (jhc.Q(context) || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive"))) {
-            ce9 f2 = qr.f(a00Var);
+        zr5 zr5Var = new zr5(4);
+        zr5Var.c(2);
+        if (Build.VERSION.SDK_INT >= 29 && (mhc.Q(context) || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive"))) {
+            de9 f2 = qr.f(a00Var);
             f2.getClass();
-            as5Var.d(f2);
-            return new d00(a(vve.e(as5Var.g()), 10), b, list);
+            zr5Var.d(f2);
+            return new d00(a(wve.e(zr5Var.g()), 10), b, list);
         }
         ContentResolver contentResolver = context.getContentResolver();
         boolean z = Settings.Global.getInt(contentResolver, "use_external_surround_sound_flag", 0) == 1;
@@ -106,20 +106,20 @@ public final class d00 {
             }
         }
         if (Settings.Global.getInt(contentResolver, "external_surround_sound_enabled", 0) == 1) {
-            ce9 ce9Var = g;
-            ce9Var.getClass();
-            as5Var.d(ce9Var);
+            de9 de9Var = g;
+            de9Var.getClass();
+            zr5Var.d(de9Var);
         }
         if (intent == null || z || intent.getIntExtra("android.media.extra.AUDIO_PLUG_STATE", 0) != 1) {
-            return new d00(a(vve.e(as5Var.g()), 10), b, list);
+            return new d00(a(wve.e(zr5Var.g()), 10), b, list);
         }
         int[] intArrayExtra = intent.getIntArrayExtra("android.media.extra.ENCODINGS");
         if (intArrayExtra != null) {
-            List a = vve.a(intArrayExtra);
+            List a = wve.a(intArrayExtra);
             a.getClass();
-            as5Var.d(a);
+            zr5Var.d(a);
         }
-        return new d00(a(vve.e(as5Var.g()), intent.getIntExtra("android.media.extra.MAX_CHANNEL_COUNT", 10)), b, list);
+        return new d00(a(wve.e(zr5Var.g()), intent.getIntExtra("android.media.extra.MAX_CHANNEL_COUNT", 10)), b, list);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:43:0x00ca, code lost:
@@ -131,53 +131,53 @@ public final class d00 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Pair c(a00 a00Var, kq4 kq4Var) {
-        String str = kq4Var.t;
-        int i = kq4Var.O;
-        int i2 = kq4Var.N;
+    public final Pair c(a00 a00Var, jq4 jq4Var) {
+        String str = jq4Var.t;
+        int i = jq4Var.O;
+        int i2 = jq4Var.N;
         str.getClass();
-        int c = pj7.c(str, kq4Var.l);
+        int c = pj7.c(str, jq4Var.l);
         Integer valueOf = Integer.valueOf(c);
-        tr5 tr5Var = h;
-        if (!tr5Var.containsKey(valueOf)) {
+        sr5 sr5Var = h;
+        if (!sr5Var.containsKey(valueOf)) {
             return null;
         }
         int i3 = 6;
         SparseArray sparseArray = this.a;
-        if (c == 18 && !jhc.k(sparseArray, 18)) {
+        if (c == 18 && !mhc.k(sparseArray, 18)) {
             c = 6;
-        } else if ((c == 8 && !jhc.k(sparseArray, 8)) || (c == 30 && !jhc.k(sparseArray, 30))) {
+        } else if ((c == 8 && !mhc.k(sparseArray, 8)) || (c == 30 && !mhc.k(sparseArray, 30))) {
             c = 7;
         }
-        if (!jhc.k(sparseArray, c)) {
+        if (!mhc.k(sparseArray, c)) {
             return null;
         }
         c00 c00Var = (c00) sparseArray.get(c);
         c00Var.getClass();
         int i4 = c00Var.b;
-        bs5 bs5Var = c00Var.c;
+        as5 as5Var = c00Var.c;
         boolean z = false;
         if (i2 == -1 || c == 18) {
-            int i5 = kq4Var.P;
+            int i5 = jq4Var.P;
             if (i5 == -1) {
                 i5 = 48000;
             }
             int i6 = c00Var.a;
-            if (bs5Var == null) {
+            if (as5Var == null) {
                 if (Build.VERSION.SDK_INT >= 29) {
                     i4 = qr.h(i6, i5, a00Var);
                 } else {
-                    Object obj = tr5Var.get(Integer.valueOf(i6));
+                    Object obj = sr5Var.get(Integer.valueOf(i6));
                     i4 = ((Integer) (obj != null ? obj : 0)).intValue();
                 }
             }
         } else {
-            if (!kq4Var.t.equals("audio/vnd.dts.uhd;profile=p2") || Build.VERSION.SDK_INT >= 33) {
+            if (!jq4Var.t.equals("audio/vnd.dts.uhd;profile=p2") || Build.VERSION.SDK_INT >= 33) {
                 c00 c00Var2 = c00.d;
-                if (bs5Var != null) {
-                    int t = i != -1 ? i : jhc.t(i2);
+                if (as5Var != null) {
+                    int t = i != -1 ? i : mhc.t(i2);
                     if (t != 0) {
-                        z = bs5Var.contains(Integer.valueOf(t));
+                        z = as5Var.contains(Integer.valueOf(t));
                     }
                 } else if (i2 <= i4) {
                     z = true;
@@ -198,12 +198,12 @@ public final class d00 {
                 if (i4 != 4) {
                 }
             }
-            HashSet hashSet = kw6.a;
+            HashSet hashSet = jw6.a;
             if (i7 <= 26 && "fugu".equals(Build.DEVICE) && i3 == 1) {
                 i3 = 2;
             }
             if (i != -1 || i2 != i3) {
-                i = jhc.t(i3);
+                i = mhc.t(i3);
             }
             if (i != 0) {
                 return null;
@@ -211,13 +211,13 @@ public final class d00 {
             return Pair.create(Integer.valueOf(c), Integer.valueOf(i));
         }
         i3 = i4;
-        HashSet hashSet2 = kw6.a;
+        HashSet hashSet2 = jw6.a;
         if (i7 <= 26) {
             i3 = 2;
         }
         if (i != -1) {
         }
-        i = jhc.t(i3);
+        i = mhc.t(i3);
         if (i != 0) {
         }
     }
@@ -230,11 +230,11 @@ public final class d00 {
             return false;
         }
         d00 d00Var = (d00) obj;
-        return jhc.m(this.a, d00Var.a) && this.b == d00Var.b && Objects.equals(this.c, d00Var.c) && Objects.equals(this.d, d00Var.d);
+        return mhc.m(this.a, d00Var.a) && this.b == d00Var.b && Objects.equals(this.c, d00Var.c) && Objects.equals(this.d, d00Var.d);
     }
 
     public final int hashCode() {
-        return Objects.hashCode(this.d) + ((Objects.hashCode(this.c) + ((jhc.n(this.a) + (this.b * 31)) * 31)) * 31);
+        return Objects.hashCode(this.d) + ((Objects.hashCode(this.c) + ((mhc.n(this.a) + (this.b * 31)) * 31)) * 31);
     }
 
     public final String toString() {

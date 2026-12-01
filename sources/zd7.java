@@ -9,7 +9,7 @@ import java.util.Iterator;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zd7 implements Runnable {
     public final /* synthetic */ fg7 a;
@@ -73,10 +73,10 @@ public final /* synthetic */ class zd7 implements Runnable {
         final fg7 fg7Var = this.a;
         ConcurrentHashMap concurrentHashMap = fg7Var.Q;
         ConcurrentHashMap concurrentHashMap2 = fg7Var.P;
-        final gl6 gl6Var = new gl6();
-        final gl6 gl6Var2 = new gl6();
-        gl6 gl6Var3 = new gl6();
-        gl6 gl6Var4 = new gl6();
+        final fl6 fl6Var = new fl6();
+        final fl6 fl6Var2 = new fl6();
+        fl6 fl6Var3 = new fl6();
+        fl6 fl6Var4 = new fl6();
         Integer num3 = 0;
         int i4 = 0;
         while (true) {
@@ -85,12 +85,12 @@ public final /* synthetic */ class zd7 implements Runnable {
                 break;
             }
             TLRPC.User user2 = tL_messages_dialogs.users.get(i4);
-            gl6Var3.k(user2.id, user2);
+            fl6Var3.k(user2.id, user2);
             i4++;
         }
         for (int i5 = 0; i5 < tL_messages_dialogs.chats.size(); i5++) {
             TLRPC.Chat chat2 = tL_messages_dialogs.chats.get(i5);
-            gl6Var4.k(chat2.id, chat2);
+            fl6Var4.k(chat2.id, chat2);
         }
         ArrayList arrayList4 = this.c;
         if (arrayList4 != null) {
@@ -113,7 +113,7 @@ public final /* synthetic */ class zd7 implements Runnable {
             ArrayList arrayList6 = arrayList4;
             long j = peer.channel_id;
             if (j != 0) {
-                TLRPC.Chat chat3 = (TLRPC.Chat) gl6Var4.f(j);
+                TLRPC.Chat chat3 = (TLRPC.Chat) fl6Var4.f(j);
                 if (chat3 == null || !chat3.left) {
                     arrayList2 = arrayList5;
                     i3 = i7;
@@ -126,30 +126,30 @@ public final /* synthetic */ class zd7 implements Runnable {
                     }
                 }
                 arrayList3 = arrayList2;
-                a87 a87Var = new a87(fg7Var.currentAccount, message2, gl6Var3, gl6Var4, false, false);
-                arrayList3.add(a87Var);
-                B0 = a87.B0(a87Var.k);
-                if (gl6Var2.d(B0)) {
+                z77 z77Var = new z77(fg7Var.currentAccount, message2, fl6Var3, fl6Var4, false, false);
+                arrayList3.add(z77Var);
+                B0 = z77.B0(z77Var.k);
+                if (fl6Var2.d(B0)) {
                     ArrayList arrayList7 = new ArrayList(1);
-                    arrayList7.add(a87Var);
-                    gl6Var2.k(B0, arrayList7);
+                    arrayList7.add(z77Var);
+                    fl6Var2.k(B0, arrayList7);
                 } else {
-                    ((ArrayList) gl6Var2.f(B0)).add(a87Var);
+                    ((ArrayList) fl6Var2.f(B0)).add(z77Var);
                 }
             } else {
                 arrayList2 = arrayList5;
                 i3 = i7;
                 long j3 = peer.chat_id;
                 if (j3 != 0) {
-                    TLRPC.Chat chat4 = (TLRPC.Chat) gl6Var4.f(j3);
+                    TLRPC.Chat chat4 = (TLRPC.Chat) fl6Var4.f(j3);
                     if (chat4 != null) {
                     }
                 }
                 arrayList3 = arrayList2;
-                a87 a87Var2 = new a87(fg7Var.currentAccount, message2, gl6Var3, gl6Var4, false, false);
-                arrayList3.add(a87Var2);
-                B0 = a87.B0(a87Var2.k);
-                if (gl6Var2.d(B0)) {
+                z77 z77Var2 = new z77(fg7Var.currentAccount, message2, fl6Var3, fl6Var4, false, false);
+                arrayList3.add(z77Var2);
+                B0 = z77.B0(z77Var2.k);
+                if (fl6Var2.d(B0)) {
                 }
             }
             i7 = i3 + 1;
@@ -175,11 +175,11 @@ public final /* synthetic */ class zd7 implements Runnable {
                 } else {
                     i = i8;
                 }
-                if (dialog.last_message_date == 0 && (arrayList = (ArrayList) gl6Var2.f(dialog.id)) != null) {
+                if (dialog.last_message_date == 0 && (arrayList = (ArrayList) fl6Var2.f(dialog.id)) != null) {
                     int i9 = TLObject.FLAG_31;
                     for (int i10 = 0; i10 < arrayList.size(); i10++) {
-                        a87 a87Var3 = (a87) arrayList.get(i10);
-                        if (a87Var3 != null && (message = a87Var3.k) != null && i9 < (i2 = message.date)) {
+                        z77 z77Var3 = (z77) arrayList.get(i10);
+                        if (z77Var3 != null && (message = z77Var3.k) != null && i9 < (i2 = message.date)) {
                             i9 = i2;
                         }
                     }
@@ -190,7 +190,7 @@ public final /* synthetic */ class zd7 implements Runnable {
                 boolean x = bh3.x(dialog);
                 long j6 = dialog.id;
                 if (x) {
-                    TLRPC.Chat chat5 = (TLRPC.Chat) gl6Var4.f(-j6);
+                    TLRPC.Chat chat5 = (TLRPC.Chat) fl6Var4.f(-j6);
                     if (chat5 != null && chat5.left) {
                         long j7 = fg7Var.s2;
                         if (j7 != 0) {
@@ -199,7 +199,7 @@ public final /* synthetic */ class zd7 implements Runnable {
                         }
                     }
                     fg7Var.P0.put(-dialog.id, dialog.pts);
-                    gl6Var.k(dialog.id, dialog);
+                    fl6Var.k(dialog.id, dialog);
                     num = (Integer) concurrentHashMap2.get(Long.valueOf(dialog.id));
                     if (num == null) {
                         num = num5;
@@ -211,9 +211,9 @@ public final /* synthetic */ class zd7 implements Runnable {
                     }
                     concurrentHashMap.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(num2.intValue(), dialog.read_outbox_max_id)));
                 } else {
-                    if (j6 < 0 && (chat = (TLRPC.Chat) gl6Var4.f(-j6)) != null && chat.migrated_to != null) {
+                    if (j6 < 0 && (chat = (TLRPC.Chat) fl6Var4.f(-j6)) != null && chat.migrated_to != null) {
                     }
-                    gl6Var.k(dialog.id, dialog);
+                    fl6Var.k(dialog.id, dialog);
                     num = (Integer) concurrentHashMap2.get(Long.valueOf(dialog.id));
                     if (num == null) {
                     }
@@ -227,11 +227,11 @@ public final /* synthetic */ class zd7 implements Runnable {
         }
         final TLRPC.TL_messages_dialogs tL_messages_dialogs2 = this.d;
         if (tL_messages_dialogs2 != null && !tL_messages_dialogs2.dialogs.isEmpty()) {
-            iq5.S(tL_messages_dialogs2.messages);
+            hq5.S(tL_messages_dialogs2.messages);
             for (int i11 = 0; i11 < tL_messages_dialogs2.messages.size(); i11++) {
                 TLRPC.Message message3 = tL_messages_dialogs2.messages.get(i11);
                 TLRPC.MessageAction messageAction = message3.action;
-                if ((messageAction instanceof TLRPC.TL_messageActionChatDeleteUser) && (user = (TLRPC.User) gl6Var3.f(messageAction.user_id)) != null && user.bot) {
+                if ((messageAction instanceof TLRPC.TL_messageActionChatDeleteUser) && (user = (TLRPC.User) fl6Var3.f(messageAction.user_id)) != null && user.bot) {
                     message3.reply_markup = new TLRPC.TL_replyKeyboardHide();
                     message3.flags |= 64;
                 }
@@ -273,12 +273,12 @@ public final /* synthetic */ class zd7 implements Runnable {
                 ke7 ke7Var = this;
                 fg7 fg7Var5 = fg7.this;
                 ArrayList arrayList12 = fg7Var5.y;
-                dac dacVar = fg7Var5.j4;
+                gac gacVar = fg7Var5.j4;
                 SparseArray sparseArray3 = fg7Var5.J0;
-                gl6 gl6Var5 = fg7Var5.S;
-                gl6 gl6Var6 = fg7Var5.T;
+                fl6 fl6Var5 = fg7Var5.S;
+                fl6 fl6Var6 = fg7Var5.T;
                 SparseArray sparseArray4 = fg7Var5.V;
-                gl6 gl6Var7 = fg7Var5.R;
+                fl6 fl6Var7 = fg7Var5.R;
                 byte b4 = b;
                 boolean z = true;
                 if (b4 != 2) {
@@ -301,11 +301,11 @@ public final /* synthetic */ class zd7 implements Runnable {
                     if (z2) {
                         fg7Var5.K4();
                     }
-                    Collections.sort(fg7Var5.G0, new jc6((byte) 21));
+                    Collections.sort(fg7Var5.G0, new ic6((byte) 21));
                     fg7Var5.j4(arrayList10, true);
                     fg7Var5.c4(arrayList11, true);
                     fg7Var5.L0 = true;
-                    fg7Var5.getNotificationCenter().k(nr7.N2, new Object[0]);
+                    fg7Var5.getNotificationCenter().k(or7.N2, new Object[0]);
                     if (b4 == 0) {
                         fg7Var5.k3(false, null);
                     }
@@ -333,13 +333,13 @@ public final /* synthetic */ class zd7 implements Runnable {
                     }
                     int i17 = 0;
                     while (true) {
-                        gl6 gl6Var8 = gl6Var;
-                        if (i17 >= gl6Var8.m()) {
+                        fl6 fl6Var8 = fl6Var;
+                        if (i17 >= fl6Var8.m()) {
                             break;
                         }
-                        long j8 = gl6Var8.j(i17);
-                        TLRPC.Dialog dialog2 = (TLRPC.Dialog) gl6Var8.n(i17);
-                        TLRPC.Dialog dialog3 = (TLRPC.Dialog) gl6Var7.f(j8);
+                        long j8 = fl6Var8.j(i17);
+                        TLRPC.Dialog dialog2 = (TLRPC.Dialog) fl6Var8.n(i17);
+                        TLRPC.Dialog dialog3 = (TLRPC.Dialog) fl6Var7.f(j8);
                         if (tL_messages_dialogs4 == null || !tL_messages_dialogs4.dialogs.contains(dialog2)) {
                             tL_messages_dialogs3 = tL_messages_dialogs4;
                             b3 = b4;
@@ -354,53 +354,53 @@ public final /* synthetic */ class zd7 implements Runnable {
                                 dialog3.notify_settings = dialog2.notify_settings;
                             }
                         }
-                        ArrayList arrayList14 = (ArrayList) gl6Var2.f(dialog2.id);
+                        ArrayList arrayList14 = (ArrayList) fl6Var2.f(dialog2.id);
                         if (dialog3 == null) {
-                            gl6Var7.k(j8, dialog2);
-                            gl6Var5.k(j8, arrayList14);
+                            fl6Var7.k(j8, dialog2);
+                            fl6Var5.k(j8, arrayList14);
                             if (arrayList14 != null) {
                                 for (int i18 = 0; i18 < arrayList14.size(); i18++) {
-                                    a87 a87Var4 = (a87) arrayList14.get(i18);
-                                    if (a87Var4 != null && a87Var4.k.peer_id.channel_id == 0) {
-                                        sparseArray4.put(a87Var4.e1(), a87Var4);
-                                        long j9 = a87Var4.k.random_id;
+                                    z77 z77Var4 = (z77) arrayList14.get(i18);
+                                    if (z77Var4 != null && z77Var4.k.peer_id.channel_id == 0) {
+                                        sparseArray4.put(z77Var4.e1(), z77Var4);
+                                        long j9 = z77Var4.k.random_id;
                                         if (j9 != 0) {
-                                            gl6Var6.k(j9, a87Var4);
+                                            fl6Var6.k(j9, z77Var4);
                                         }
                                     }
                                 }
                             }
-                            dacVar.c(j8);
+                            gacVar.c(j8);
                             fg7Var3 = fg7Var5;
                             i13 = i17;
                         } else {
                             dialog3.pinned = dialog2.pinned;
                             dialog3.pinnedNum = dialog2.pinnedNum;
-                            ArrayList arrayList15 = (ArrayList) gl6Var5.f(j8);
+                            ArrayList arrayList15 = (ArrayList) fl6Var5.f(j8);
                             int i19 = 0;
                             while (arrayList15 != null) {
                                 i13 = i17;
                                 if (i19 < arrayList15.size()) {
-                                    if (arrayList15.get(i19) == null || !((a87) arrayList15.get(i19)).Z) {
+                                    if (arrayList15.get(i19) == null || !((z77) arrayList15.get(i19)).Z) {
                                         i19++;
                                         i17 = i13;
                                     }
                                 } else if (dialog3.top_message <= 0) {
-                                    gl6Var7.k(j8, dialog2);
-                                    gl6Var5.k(j8, arrayList14);
+                                    fl6Var7.k(j8, dialog2);
+                                    fl6Var5.k(j8, arrayList14);
                                     int i20 = 0;
                                     while (i20 < arrayList15.size()) {
-                                        a87 a87Var5 = (a87) arrayList15.get(i20);
-                                        if (a87Var5 == null) {
+                                        z77 z77Var5 = (z77) arrayList15.get(i20);
+                                        if (z77Var5 == null) {
                                             fg7Var4 = fg7Var5;
                                         } else {
                                             fg7Var4 = fg7Var5;
-                                            if (a87Var5.k.peer_id.channel_id == 0) {
-                                                sparseArray4.remove(a87Var5.e1());
+                                            if (z77Var5.k.peer_id.channel_id == 0) {
+                                                sparseArray4.remove(z77Var5.e1());
                                             }
-                                            long j10 = a87Var5.k.random_id;
+                                            long j10 = z77Var5.k.random_id;
                                             if (j10 != 0) {
-                                                gl6Var6.l(j10);
+                                                fl6Var6.l(j10);
                                             }
                                         }
                                         i20++;
@@ -409,29 +409,29 @@ public final /* synthetic */ class zd7 implements Runnable {
                                     fg7Var3 = fg7Var5;
                                     if (arrayList14 != null) {
                                         for (int i21 = 0; i21 < arrayList14.size(); i21++) {
-                                            a87 a87Var6 = (a87) arrayList14.get(i21);
-                                            if (a87Var6 != null && a87Var6.k.peer_id.channel_id == 0) {
+                                            z77 z77Var6 = (z77) arrayList14.get(i21);
+                                            if (z77Var6 != null && z77Var6.k.peer_id.channel_id == 0) {
                                                 int i22 = 0;
                                                 while (true) {
                                                     if (i22 >= arrayList15.size()) {
                                                         break;
                                                     }
-                                                    a87 a87Var7 = (a87) arrayList15.get(i22);
-                                                    if (a87Var7 != null && a87Var7.e1() == a87Var6.e1()) {
-                                                        a87Var6.Z = a87Var7.Z;
+                                                    z77 z77Var7 = (z77) arrayList15.get(i22);
+                                                    if (z77Var7 != null && z77Var7.e1() == z77Var6.e1()) {
+                                                        z77Var6.Z = z77Var7.Z;
                                                         break;
                                                     }
                                                     i22++;
                                                 }
-                                                sparseArray4.put(a87Var6.e1(), a87Var6);
-                                                long j11 = a87Var6.k.random_id;
+                                                sparseArray4.put(z77Var6.e1(), z77Var6);
+                                                long j11 = z77Var6.k.random_id;
                                                 if (j11 != 0) {
-                                                    gl6Var6.k(j11, a87Var6);
+                                                    fl6Var6.k(j11, z77Var6);
                                                 }
                                             }
                                         }
                                     }
-                                    dacVar.c(j8);
+                                    gacVar.c(j8);
                                 }
                                 fg7Var3 = fg7Var5;
                                 break;
@@ -448,47 +448,47 @@ public final /* synthetic */ class zd7 implements Runnable {
                                     }
                                 }
                             }
-                            gl6Var7.k(j8, dialog2);
-                            gl6Var5.k(j8, arrayList14);
+                            fl6Var7.k(j8, dialog2);
+                            fl6Var5.k(j8, arrayList14);
                             if (arrayList15 != null) {
                                 for (int i23 = 0; i23 < arrayList15.size(); i23++) {
-                                    a87 a87Var8 = (a87) arrayList15.get(i23);
-                                    if (a87Var8 != null) {
-                                        if (a87Var8.k.peer_id.channel_id == 0) {
-                                            sparseArray4.remove(a87Var8.e1());
+                                    z77 z77Var8 = (z77) arrayList15.get(i23);
+                                    if (z77Var8 != null) {
+                                        if (z77Var8.k.peer_id.channel_id == 0) {
+                                            sparseArray4.remove(z77Var8.e1());
                                         }
-                                        long j12 = a87Var8.k.random_id;
+                                        long j12 = z77Var8.k.random_id;
                                         if (j12 != 0) {
-                                            gl6Var6.l(j12);
+                                            fl6Var6.l(j12);
                                         }
                                     }
                                 }
                             }
                             if (arrayList14 != null) {
                                 for (int i24 = 0; i24 < arrayList14.size(); i24++) {
-                                    a87 a87Var9 = (a87) arrayList14.get(i24);
-                                    if (a87Var9 != null && a87Var9.k.peer_id.channel_id == 0) {
+                                    z77 z77Var9 = (z77) arrayList14.get(i24);
+                                    if (z77Var9 != null && z77Var9.k.peer_id.channel_id == 0) {
                                         int i25 = 0;
                                         while (true) {
                                             if (arrayList15 == null || i25 >= arrayList15.size()) {
                                                 break;
                                             }
-                                            a87 a87Var10 = (a87) arrayList15.get(i25);
-                                            if (a87Var10 != null && a87Var10.e1() == a87Var9.e1()) {
-                                                a87Var9.Z = a87Var10.Z;
+                                            z77 z77Var10 = (z77) arrayList15.get(i25);
+                                            if (z77Var10 != null && z77Var10.e1() == z77Var9.e1()) {
+                                                z77Var9.Z = z77Var10.Z;
                                                 break;
                                             }
                                             i25++;
                                         }
-                                        sparseArray4.put(a87Var9.e1(), a87Var9);
-                                        long j13 = a87Var9.k.random_id;
+                                        sparseArray4.put(z77Var9.e1(), z77Var9);
+                                        long j13 = z77Var9.k.random_id;
                                         if (j13 != 0) {
-                                            gl6Var6.k(j13, a87Var9);
+                                            fl6Var6.k(j13, z77Var9);
                                         }
                                     }
                                 }
                             }
-                            dacVar.c(j8);
+                            gacVar.c(j8);
                         }
                         i17 = i13 + 1;
                         ke7Var = this;
@@ -499,10 +499,10 @@ public final /* synthetic */ class zd7 implements Runnable {
                     fg7 fg7Var6 = fg7Var5;
                     b2 = b4;
                     arrayList12.clear();
-                    int m = gl6Var7.m();
+                    int m = fl6Var7.m();
                     int i26 = 0;
                     while (i26 < m) {
-                        TLRPC.Dialog dialog4 = (TLRPC.Dialog) gl6Var7.n(i26);
+                        TLRPC.Dialog dialog4 = (TLRPC.Dialog) fl6Var7.n(i26);
                         fg7 fg7Var7 = fg7Var6;
                         if (fg7Var7.u0.h(dialog4.id) < 0) {
                             arrayList12.add(dialog4);
@@ -513,7 +513,7 @@ public final /* synthetic */ class zd7 implements Runnable {
                     fg7Var2 = fg7Var6;
                     fg7Var2.h5(null);
                     i12 = 0;
-                    fg7Var2.getNotificationCenter().k(nr7.r, new Object[0]);
+                    fg7Var2.getNotificationCenter().k(or7.r, new Object[0]);
                 } else {
                     fg7Var2 = fg7Var5;
                     b2 = b4;
@@ -522,7 +522,7 @@ public final /* synthetic */ class zd7 implements Runnable {
                 if (b2 != 0) {
                     fg7Var2.getUserConfig().Q = true;
                     fg7Var2.getUserConfig().u(i12);
-                    fg7Var2.getNotificationCenter().k(nr7.Q2, new Object[i12]);
+                    fg7Var2.getNotificationCenter().k(or7.Q2, new Object[i12]);
                 }
                 fg7Var2.q3();
                 Runnable runnable2 = runnable;

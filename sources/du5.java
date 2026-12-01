@@ -1,52 +1,27 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public abstract class du5 extends FrameLayout {
-    public static final /* synthetic */ int e = 0;
-    public yt5 a;
-    public cu5 b;
-    public bu5 c;
-    public boolean d;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class du5 extends c4 {
+    public static final Parcelable.Creator<du5> CREATOR = new laf(8);
+    public String a;
+    public String b;
+    public int c;
 
-    public abstract View getButtonsLayout();
-
-    public abstract au5 getCameraContainer();
-
-    public abstract RectF getCameraRect();
-
-    public abstract View getMuteImageView();
-
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(yt5 yt5Var) {
-        this.a = yt5Var;
-    }
-
-    public abstract void setInternalPadding(int i);
-
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(bu5 bu5Var) {
-        this.c = bu5Var;
-        if (bu5Var != null) {
-            boolean z = this.d;
-            as1 as1Var = ((ov1) ((yl6) bu5Var).b).a0;
-            if (as1Var != null) {
-                as1Var.setRoundVideoUiFrameClockActive(z);
-            }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 2, this.a);
+        y3f.l(parcel, 3, this.b);
+        int i2 = this.c;
+        if (i2 != 1 && i2 != 2 && i2 != 3) {
+            i2 = 0;
         }
-    }
-
-    public final void setTrimCallback(cu5 cu5Var) {
-        this.b = cu5Var;
+        y3f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        y3f.s(parcel, r);
     }
 }

@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class wa1 extends ViewGroup {
     Path a;
@@ -40,7 +40,7 @@ public final class wa1 extends ViewGroup {
         za1 za1Var = this.b;
         Paint paint = za1Var.r;
         Paint paint2 = za1Var.n;
-        if (!za1Var.e0() || view != za1Var.d) {
+        if (!za1Var.f0() || view != za1Var.d) {
             return drawChild;
         }
         float min = Math.min(1.0f, Math.max(0.0f, (SystemClock.elapsedRealtime() - za1Var.N) / 75.0f));
@@ -53,7 +53,7 @@ public final class wa1 extends ViewGroup {
         gl.W1(min, rectF, rectF2, rectF3);
         if (za1Var.d0 < 1.0f) {
             if (za1Var.e0 == null) {
-                za1Var.l0();
+                za1Var.m0();
             }
             gl.W1(za1Var.d0, za1Var.e0, rectF3, rectF3);
         }
@@ -168,12 +168,12 @@ public final class wa1 extends ViewGroup {
             int i8 = measuredHeight - M;
             za1Var.b.layout(gl.M(36.0f), i8, za1Var.b.getMeasuredWidth() + gl.M(36.0f), za1Var.b.getMeasuredHeight() + i8);
             if (b == 3) {
-                int v = mm9.v(8.0f, za1Var.b.getMeasuredHeight(), i8);
+                int v = nm9.v(8.0f, za1Var.b.getMeasuredHeight(), i8);
                 za1Var.c.layout(gl.M(36.0f), v, za1Var.c.getMeasuredWidth() + gl.M(36.0f), za1Var.c.getMeasuredHeight() + v);
             }
             za1Var.h.layout(0, getMeasuredHeight() - za1Var.h.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
             int measuredWidth2 = (i5 / 2) - (za1Var.w.getMeasuredWidth() / 2);
-            int M2 = gl.M(80.0f) + yo8.g(i6, min, 2, min);
+            int M2 = gl.M(80.0f) + zo8.g(i6, min, 2, min);
             ImageView imageView = za1Var.w;
             imageView.layout(measuredWidth2, M2, imageView.getMeasuredWidth() + measuredWidth2, za1Var.w.getMeasuredHeight() + M2);
         }
@@ -183,7 +183,7 @@ public final class wa1 extends ViewGroup {
             TextView textView = za1Var.c;
             textView.layout(i10, i9, textView.getMeasuredWidth() + i10, za1Var.c.getMeasuredHeight() + i9);
         }
-        za1Var.l0();
+        za1Var.m0();
     }
 
     @Override // android.view.View
@@ -205,10 +205,10 @@ public final class wa1 extends ViewGroup {
         } else if (cameraView != null) {
             cameraView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (size * 0.704f), TLObject.FLAG_30));
         }
-        za1Var.b.measure(yo8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+        za1Var.b.measure(zo8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
         TextView textView = za1Var.c;
         if (b == 3) {
-            textView.measure(yo8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+            textView.measure(zo8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
         } else {
             textView.measure(View.MeasureSpec.makeMeasureSpec((int) (size * 0.9f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
         }

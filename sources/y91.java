@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class y91 {
     public static boolean a;
@@ -24,22 +24,22 @@ public abstract class y91 {
             yd2 yd2Var2 = sharedInstance.groupCall;
             TLRPC.GroupCallParticipant groupCallParticipant = yd2Var2 != null ? (TLRPC.GroupCallParticipant) yd2Var2.d.f(sharedInstance.getSelfId()) : null;
             boolean z2 = (groupCallParticipant == null || groupCallParticipant.raise_hand_rating == 0) ? false : true;
-            arrayList2.add(new x91(new wi8(1, R.drawable.msg_voice_muted, ve6.M0(z2 ? 2131743038 : 2131742934, null), !z2), 100, 0));
+            arrayList2.add(new x91(new xi8(1, R.drawable.msg_voice_muted, ue6.M0(z2 ? 2131743036 : 2131742932, null), !z2), 100, 0));
         } else if (sharedInstance.isMicMute()) {
-            arrayList2.add(new x91(new wi8(1, R.drawable.msg_voice_muted, ve6.M0(2131742874, null), true), 100, 0));
+            arrayList2.add(new x91(new xi8(1, R.drawable.msg_voice_muted, ue6.M0(2131742872, null), true), 100, 0));
         } else {
-            arrayList2.add(new x91(new wi8(1, R.drawable.msg_voice_unmuted, ve6.M0(2131742937, null), true), 100, 0));
+            arrayList2.add(new x91(new xi8(1, R.drawable.msg_voice_unmuted, ue6.M0(2131742935, null), true), 100, 0));
         }
         int videoState = sharedInstance.getVideoState(false);
         if (videoState == 2) {
-            arrayList2.add(new x91(new wi8(2, R.drawable.pip_camera_on, ve6.M0(2131742881, null), true), 90, 1));
+            arrayList2.add(new x91(new xi8(2, R.drawable.pip_camera_on, ue6.M0(2131742879, null), true), 90, 1));
         } else if (a || videoState == 1) {
-            arrayList2.add(new x91(new wi8(2, R.drawable.pip_camera_off, ve6.M0(2131742882, null), a.b.checkSelfPermission("android.permission.CAMERA") == 0 && (!z || ((yd2Var = sharedInstance.groupCall) != null && yd2Var.c()))), 60, 1));
+            arrayList2.add(new x91(new xi8(2, R.drawable.pip_camera_off, ue6.M0(2131742880, null), a.b.checkSelfPermission("android.permission.CAMERA") == 0 && (!z || ((yd2Var = sharedInstance.groupCall) != null && yd2Var.c()))), 60, 1));
         }
-        arrayList2.add(new x91(new wi8(3, R.drawable.msg_endcall, ve6.M0(z ? 2131743008 : 2131743056, null), true), 80, 2));
+        arrayList2.add(new x91(new xi8(3, R.drawable.msg_endcall, ue6.M0(z ? 2131743006 : 2131743054, null), true), 80, 2));
         Collections.sort(arrayList2, new sa((byte) 15));
         while (arrayList2.size() > i) {
-            of4.w(1, arrayList2);
+            nf4.w(1, arrayList2);
         }
         Collections.sort(arrayList2, new sa((byte) 16));
         int size = arrayList2.size();
@@ -55,15 +55,15 @@ public abstract class y91 {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {
             if (r11.a) {
-                StringBuilder l = mm9.l(i, "call pip: action ", ", camera ");
+                StringBuilder l = nm9.l(i, "call pip: action ", ", camera ");
                 l.append(sharedInstance.getVideoState(false));
                 l.append(", mic muted ");
                 l.append(sharedInstance.isMicMute());
-                ae4.b(l.toString());
+                zd4.b(l.toString());
             }
             if (i == 1) {
                 if (z && sharedInstance.mutedByAdmin()) {
-                    sharedInstance.editCallMember(bgc.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
+                    sharedInstance.editCallMember(dgc.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
                     return;
                 } else {
                     sharedInstance.setMicMute(!sharedInstance.isMicMute(), false, true);

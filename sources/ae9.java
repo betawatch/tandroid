@@ -1,16 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ae9 extends c4 {
-    public static final Parcelable.Creator<ae9> CREATOR = new q07((byte) 16);
+public final class ae9 {
+    public me9 a;
+    public me9 b;
+    public eb6 c;
+    public ga4[] d;
+    public boolean e;
+    public short f;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        x3f.s(parcel, x3f.r(parcel, 20293));
+    public final zo4 a() {
+        x1f.a("Must set register function", this.a != null);
+        x1f.a("Must set unregister function", this.b != null);
+        x1f.a("Must set holder", this.c != null);
+        cb6 cb6Var = this.c.b;
+        x1f.i(cb6Var, "Key must not be null");
+        return new zo4((Object) new rcd(this, this.c, this.d, this.e, this.f), (Object) new xhb(this, cb6Var, (byte) 9), (byte) 22);
     }
 }

@@ -3,9 +3,9 @@
 import android.os.Bundle;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class t9 implements i66 {
+public final class t9 implements h66 {
     public final /* synthetic */ String a;
     public final /* synthetic */ r9 b;
     public final /* synthetic */ s9 c;
@@ -18,17 +18,17 @@ public final class t9 implements i66 {
         this.c = s9Var;
     }
 
-    @Override // i66
-    public final void b(l66 l66Var, b66 b66Var) {
-        boolean equals = b66.ON_START.equals(b66Var);
+    @Override // h66
+    public final void b(k66 k66Var, a66 a66Var) {
+        boolean equals = a66.ON_START.equals(a66Var);
         String str = this.a;
         mr2 mr2Var = this.d;
         if (!equals) {
-            if (b66.ON_STOP.equals(b66Var)) {
+            if (a66.ON_STOP.equals(a66Var)) {
                 mr2Var.e.remove(str);
                 return;
             } else {
-                if (b66.ON_DESTROY.equals(b66Var)) {
+                if (a66.ON_DESTROY.equals(a66Var)) {
                     mr2Var.e(str);
                     return;
                 }

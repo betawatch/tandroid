@@ -1,58 +1,15 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class us3 {
-    public final int a;
-    public final z27 b;
-    public final CopyOnWriteArrayList c;
+public interface us3 {
+    void I(int i, y27 y27Var);
 
-    public us3(CopyOnWriteArrayList copyOnWriteArrayList, int i, z27 z27Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = z27Var;
-    }
+    void N(int i, y27 y27Var, tk2 tk2Var);
 
-    public final void a(tk2 tk2Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ts3 ts3Var = (ts3) it.next();
-            jhc.X(ts3Var.a, new kw2(this, ts3Var.b, tk2Var, (byte) 15));
-        }
-    }
+    void h(int i, y27 y27Var, Exception exc);
 
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ts3 ts3Var = (ts3) it.next();
-            jhc.X(ts3Var.a, new ss3(this, ts3Var.b, (byte) 1));
-        }
-    }
+    void n(int i, y27 y27Var, int i2);
 
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ts3 ts3Var = (ts3) it.next();
-            jhc.X(ts3Var.a, new qd4((Object) this, (Object) ts3Var.b, i, (byte) 2));
-        }
-    }
-
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ts3 ts3Var = (ts3) it.next();
-            jhc.X(ts3Var.a, new kw2(this, ts3Var.b, exc, (byte) 14));
-        }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            ts3 ts3Var = (ts3) it.next();
-            jhc.X(ts3Var.a, new ss3(this, ts3Var.b, (byte) 0));
-        }
-    }
+    void y(int i, y27 y27Var);
 }

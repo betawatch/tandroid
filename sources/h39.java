@@ -1,36 +1,38 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public final class h39 {
-    public static final h39[] f = new h39[4];
-    public final int a;
-    public TLRPC.TL_shareThemeBackdrops b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
+    public static final h39 a;
+    public static final /* synthetic */ h39[] b;
 
-    public h39(int i) {
-        this.a = i;
-        String string = fg7.s1(i).Y3.getString("qrBackdrops", null);
-        if (TextUtils.isEmpty(string)) {
-            return;
-        }
-        try {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-            if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
-                this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
-            }
-            serializedData.cleanup();
-        } catch (Exception e) {
-            ae4.g(e, true);
-        }
+    static {
+        h39 h39Var = new h39("DEFAULT", 0);
+        a = h39Var;
+        h39 h39Var2 = new h39("UNMETERED_ONLY", 1);
+        h39 h39Var3 = new h39("UNMETERED_OR_DAILY", 2);
+        h39 h39Var4 = new h39("FAST_IF_RADIO_AWAKE", 3);
+        h39 h39Var5 = new h39("NEVER", 4);
+        h39 h39Var6 = new h39("UNRECOGNIZED", 5);
+        b = new h39[]{h39Var, h39Var2, h39Var3, h39Var4, h39Var5, h39Var6};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, h39Var);
+        sparseArray.put(1, h39Var2);
+        sparseArray.put(2, h39Var3);
+        sparseArray.put(3, h39Var4);
+        sparseArray.put(4, h39Var5);
+        sparseArray.put(-1, h39Var6);
+    }
+
+    public static h39 valueOf(String str) {
+        return (h39) Enum.valueOf(h39.class, str);
+    }
+
+    public static h39[] values() {
+        return (h39[]) b.clone();
     }
 }

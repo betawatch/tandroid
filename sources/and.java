@@ -1,286 +1,327 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.util.Log;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import com.google.android.gms.common.data.DataHolder;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.Set;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class and extends m9d implements IInterface {
-    public static final ph6 i = new ph6("MediaRouterProxy", null);
-    public final pz6 b;
-    public final zd1 c;
-    public final HashMap d;
-    public final iod e;
-    public final boolean f;
+public final /* synthetic */ class and implements Runnable {
+    public final /* synthetic */ byte a;
+    public Object b;
 
-    public and(Context context, pz6 pz6Var, zd1 zd1Var, oc4 oc4Var) {
-        super("com.google.android.gms.cast.framework.internal.IMediaRouter", (byte) 4);
-        this.d = new HashMap();
-        this.b = pz6Var;
-        this.c = zd1Var;
-        int i2 = Build.VERSION.SDK_INT;
-        boolean z = false;
-        ph6 ph6Var = i;
-        if (i2 <= 32) {
-            Log.i(ph6Var.a, ph6Var.d("Don't need to set MediaRouterParams for Android S v2 or below", new Object[0]));
-            return;
-        }
-        ph6Var.b("Set up MediaRouterParams based on module flag and CastOptions for Android T or above", new Object[0]);
-        this.e = new iod(zd1Var);
-        Intent intent = new Intent(context, (Class<?>) s37.class);
-        intent.setPackage(context.getPackageName());
-        boolean isEmpty = context.getPackageManager().queryBroadcastReceivers(intent, 0).isEmpty();
-        this.f = !isEmpty;
-        if (!isEmpty) {
-            qff.a(sbf.b0);
-        }
-        oc4Var.m(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new pob(this, zd1Var, z, (byte) 13));
+    public /* synthetic */ and(apf apfVar) {
+        this.a = (byte) 8;
+        yff yffVar = yff.b;
+        this.b = apfVar;
     }
 
-    public final void T(v07 v07Var) {
-        this.b.getClass();
-        pz6.b();
-        q25 c = pz6.c();
-        c.D = v07Var;
-        vn3 vn3Var = v07Var != null ? new vn3((Object) c, (Object) v07Var, (byte) 6) : null;
-        vn3 vn3Var2 = c.C;
-        if (vn3Var2 != null) {
-            vn3Var2.o();
-        }
-        c.C = vn3Var;
-        if (vn3Var != null) {
-            c.l();
-        }
-    }
-
-    public final void U(hz6 hz6Var, int i2) {
-        Set set = (Set) this.d.get(hz6Var);
-        if (set != null) {
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                this.b.a(hz6Var, (iz6) it.next(), i2);
-            }
-        }
-    }
-
-    public final void V(hz6 hz6Var) {
-        Set set = (Set) this.d.get(hz6Var);
-        if (set != null) {
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                this.b.h((iz6) it.next());
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // m9d
-    public final boolean d(int i2, Parcel parcel, Parcel parcel2) {
-        vid vidVar = null;
-        Bundle bundle = null;
-        HashMap hashMap = this.d;
-        int i3 = 0;
-        pz6 pz6Var = this.b;
-        switch (i2) {
+    /* JADX WARN: Finally extract failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        ixd ixdVar;
+        wtd wtdVar;
+        double d = 75.0d;
+        int i = 3;
+        m3 m3Var = null;
+        long j = 0;
+        switch (this.a) {
+            case 0:
+                hnd hndVar = (hnd) this.b;
+                fi0 fi0Var = hndVar.e;
+                fi0Var.k(0);
+                ri0 ri0Var = bud.i;
+                fi0Var.j(24, hndVar.d, ri0Var);
+                hndVar.c(ri0Var);
+                return;
             case 1:
-                Bundle bundle2 = (Bundle) sqd.a(parcel, Bundle.CREATOR);
-                IBinder readStrongBinder = parcel.readStrongBinder();
-                if (readStrongBinder != null) {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.internal.IMediaRouterCallback");
-                    vidVar = queryLocalInterface instanceof vid ? (vid) queryLocalInterface : new vid(readStrongBinder, "com.google.android.gms.cast.framework.internal.IMediaRouterCallback", (byte) 3);
+                czd czdVar = (czd) this.b;
+                if (czdVar == null || (ixdVar = czdVar.n) == null) {
+                    return;
                 }
-                sqd.b(parcel);
-                hz6 b = hz6.b(bundle2);
-                if (b != null) {
-                    if (!hashMap.containsKey(b)) {
-                        hashMap.put(b, new HashSet());
-                    }
-                    ((Set) hashMap.get(b)).add(new akd(vidVar));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 2:
-                Bundle bundle3 = (Bundle) sqd.a(parcel, Bundle.CREATOR);
-                int readInt = parcel.readInt();
-                sqd.b(parcel);
-                hz6 b2 = hz6.b(bundle3);
-                if (b2 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        U(b2, readInt);
-                    } else {
-                        new ud9(Looper.getMainLooper(), (byte) 3).post(new iq((Object) this, (Object) b2, readInt, (byte) 6));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                Bundle bundle4 = (Bundle) sqd.a(parcel, Bundle.CREATOR);
-                sqd.b(parcel);
-                hz6 b3 = hz6.b(bundle4);
-                if (b3 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        V(b3);
-                    } else {
-                        new ud9(Looper.getMainLooper(), (byte) 3).post(new wu4((Object) this, (Object) b3, (byte) 19));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                Bundle bundle5 = (Bundle) sqd.a(parcel, Bundle.CREATOR);
-                int readInt2 = parcel.readInt();
-                sqd.b(parcel);
-                hz6 b4 = hz6.b(bundle5);
-                if (b4 != null) {
-                    pz6Var.getClass();
-                    pz6.b();
-                    q25 c = pz6.c();
-                    ArrayList arrayList = c.j;
-                    if (!b4.d()) {
-                        if ((readInt2 & 2) != 0 || !c.p) {
-                            rz6 rz6Var = c.u;
-                            Object[] objArr = rz6Var != null && rz6Var.c && c.f();
-                            int size = arrayList.size();
-                            for (int i4 = 0; i4 < size; i4++) {
-                                nz6 nz6Var = (nz6) arrayList.get(i4);
-                                if (((readInt2 & 1) != 0 && nz6Var.d()) || ((objArr != false && !nz6Var.d() && nz6Var.c() != c.r) || !nz6Var.h(b4))) {
+                this.b = null;
+                if (ixdVar.isDone()) {
+                    Object obj = czdVar.a;
+                    if (obj == null) {
+                        if (ixdVar.isDone()) {
+                            if (lud.h.f(czdVar, null, czd.h(ixdVar))) {
+                                czd.j(czdVar);
+                                return;
+                            }
+                            return;
+                        }
+                        utd utdVar = new utd(czdVar, ixdVar);
+                        if (lud.h.f(czdVar, null, utdVar)) {
+                            try {
+                                ixdVar.c(utdVar, lvd.a);
+                                return;
+                            } catch (Throwable th) {
+                                try {
+                                    wtdVar = new wtd(th);
+                                } catch (Error | Exception unused) {
+                                    wtdVar = wtd.b;
                                 }
+                                lud.h.f(czdVar, utdVar, wtdVar);
+                                return;
                             }
                         }
-                        i3 = 1;
+                        obj = czdVar.a;
                     }
+                    if (obj instanceof ttd) {
+                        ixdVar.cancel(((ttd) obj).a);
+                        return;
+                    }
+                    return;
                 }
-                parcel2.writeNoException();
-                parcel2.writeInt(i3);
-                return true;
+                try {
+                    ScheduledFuture scheduledFuture = czdVar.r;
+                    czdVar.r = null;
+                    String str = "Timed out";
+                    if (scheduledFuture != null) {
+                        try {
+                            long abs = Math.abs(scheduledFuture.getDelay(TimeUnit.MILLISECONDS));
+                            if (abs > 10) {
+                                str = "Timed out (timeout delayed by " + abs + " ms after scheduled time)";
+                            }
+                        } catch (Throwable th2) {
+                            if (lud.h.f(czdVar, null, new wtd(new qyd(str)))) {
+                                czd.j(czdVar);
+                            }
+                            throw th2;
+                        }
+                    }
+                    if (lud.h.f(czdVar, null, new wtd(new qyd(str + ": " + ixdVar.toString())))) {
+                        czd.j(czdVar);
+                    }
+                    ixdVar.cancel(true);
+                    return;
+                } catch (Throwable th3) {
+                    ixdVar.cancel(true);
+                    throw th3;
+                }
+            case 2:
+                List list = ((yyd) this.b).e;
+                if (list != null) {
+                    list.isEmpty();
+                }
+                throw null;
+            case 3:
+                o2f o2fVar = (o2f) this.b;
+                w6f w6fVar = o2fVar.g;
+                if (w6fVar != null) {
+                    o2fVar.a.a((hef) o2fVar.c.b(w6fVar).a(), or7.z3);
+                }
+                o2fVar.e();
+                return;
+            case 4:
+                rff rffVar = (rff) this.b;
+                HashSet hashSet = rffVar.f;
+                SharedPreferences sharedPreferences = rffVar.b;
+                HashSet hashSet2 = rffVar.g;
+                if (hashSet.isEmpty()) {
+                    return;
+                }
+                long j2 = true != hashSet2.equals(hashSet) ? 86400000L : 172800000L;
+                long currentTimeMillis = System.currentTimeMillis();
+                long j3 = rffVar.h;
+                if (j3 == 0 || currentTimeMillis - j3 >= j2) {
+                    rff.i.b("Upload the feature usage report.", new Object[0]);
+                    pdf l = sdf.l();
+                    String str2 = rff.j;
+                    l.c();
+                    sdf.n((sdf) l.b, str2);
+                    String str3 = rffVar.c;
+                    l.c();
+                    sdf.m((sdf) l.b, str3);
+                    sdf sdfVar = (sdf) l.a();
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.addAll(hashSet);
+                    wcf l2 = zcf.l();
+                    l2.c();
+                    zcf.n((zcf) l2.b, arrayList);
+                    l2.c();
+                    zcf.m((zcf) l2.b, sdfVar);
+                    zcf zcfVar = (zcf) l2.a();
+                    fef m = hef.m();
+                    m.c();
+                    hef.s((hef) m.b, zcfVar);
+                    rffVar.a.a((hef) m.a(), or7.R3);
+                    SharedPreferences.Editor edit = sharedPreferences.edit();
+                    if (!hashSet2.equals(hashSet)) {
+                        hashSet2.clear();
+                        hashSet2.addAll(hashSet);
+                        Iterator it = hashSet2.iterator();
+                        while (it.hasNext()) {
+                            String num = Integer.toString(((tbf) it.next()).a);
+                            String i2 = m00.i("feature_usage_timestamp_reported_feature_", num);
+                            if (!sharedPreferences.contains(i2)) {
+                                i2 = m00.i("feature_usage_timestamp_detected_feature_", num);
+                            }
+                            String i3 = m00.i("feature_usage_timestamp_reported_feature_", num);
+                            if (!TextUtils.equals(i2, i3)) {
+                                long j4 = j;
+                                long j5 = sharedPreferences.getLong(i2, j4);
+                                edit.remove(i2);
+                                if (j5 != j4) {
+                                    edit.putLong(i3, j5);
+                                }
+                                j = j4;
+                            }
+                        }
+                    }
+                    rffVar.h = currentTimeMillis;
+                    edit.putLong("feature_usage_last_report_time", currentTimeMillis).apply();
+                    return;
+                }
+                return;
             case 5:
-                String readString = parcel.readString();
-                sqd.b(parcel);
-                ph6 ph6Var = i;
-                ph6Var.b("select route with routeId = %s", readString);
-                pz6Var.getClass();
-                pz6.b();
-                ArrayList arrayList2 = pz6.c().j;
-                int size2 = arrayList2.size();
-                int i5 = 0;
-                while (true) {
-                    if (i5 < size2) {
-                        Object obj = arrayList2.get(i5);
-                        i5++;
-                        nz6 nz6Var2 = (nz6) obj;
-                        if (nz6Var2.c.equals(readString)) {
-                            ph6Var.b("media route is found and selected", new Object[0]);
-                            pz6.b();
-                            pz6.c().i(nz6Var2, 3);
-                        }
+                ief iefVar = (ief) this.b;
+                o3f o3fVar = o3f.f;
+                HashMap hashMap = iefVar.j;
+                vhd vhdVar = (vhd) hashMap.get(o3fVar);
+                if (vhdVar != null) {
+                    vhd vhdVar2 = vhdVar;
+                    pfd pfdVar = vhdVar2.a;
+                    if (pfdVar == null) {
+                        vhd vhdVar3 = vhdVar2;
+                        pfd pfdVar2 = new pfd(vhdVar3, vhdVar3.c);
+                        vhdVar2.a = pfdVar2;
+                        pfdVar = pfdVar2;
                     }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                pz6Var.getClass();
-                pz6.b();
-                nz6 nz6Var3 = pz6.c().v;
-                if (nz6Var3 == null) {
-                    qmb.g("There is no default route.  The media router has not yet been fully initialized.");
-                    return false;
-                }
-                pz6.b();
-                pz6.c().i(nz6Var3, 3);
-                parcel2.writeNoException();
-                return true;
-            case 7:
-                pz6Var.getClass();
-                pz6.b();
-                nz6 nz6Var4 = pz6.c().v;
-                if (nz6Var4 == null) {
-                    qmb.g("There is no default route.  The media router has not yet been fully initialized.");
-                    return false;
-                }
-                boolean equals = pz6.f().c.equals(nz6Var4.c);
-                parcel2.writeNoException();
-                int i6 = sqd.a;
-                parcel2.writeInt(equals ? 1 : 0);
-                return true;
-            case 8:
-                String readString2 = parcel.readString();
-                sqd.b(parcel);
-                pz6Var.getClass();
-                pz6.b();
-                ArrayList arrayList3 = pz6.c().j;
-                int size3 = arrayList3.size();
-                int i7 = 0;
-                while (true) {
-                    if (i7 < size3) {
-                        Object obj2 = arrayList3.get(i7);
-                        i7++;
-                        nz6 nz6Var5 = (nz6) obj2;
-                        if (nz6Var5.c.equals(readString2)) {
-                            bundle = nz6Var5.s;
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                if (bundle == null) {
-                    parcel2.writeInt(0);
-                    return true;
-                }
-                parcel2.writeInt(1);
-                bundle.writeToParcel(parcel2, 1);
-                return true;
-            case 9:
-                pz6Var.getClass();
-                String str = pz6.f().c;
-                parcel2.writeNoException();
-                parcel2.writeString(str);
-                return true;
-            case 10:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
-            case 11:
-                Iterator it = hashMap.values().iterator();
-                while (it.hasNext()) {
-                    Iterator it2 = ((Set) it.next()).iterator();
+                    Iterator it2 = pfdVar.iterator();
                     while (it2.hasNext()) {
-                        pz6Var.h((iz6) it2.next());
+                        Object next = it2.next();
+                        Object obj2 = (Collection) vhdVar.c.get(next);
+                        if (obj2 == null) {
+                            obj2 = new ArrayList(3);
+                        }
+                        List list2 = (List) obj2;
+                        ArrayList arrayList2 = new ArrayList(list2 instanceof RandomAccess ? new wfd(vhdVar, next, list2, null) : new m3(vhdVar, next, list2, (m3) null));
+                        Collections.sort(arrayList2);
+                        rze rzeVar = new rze();
+                        int size = arrayList2.size();
+                        long j6 = 0;
+                        int i4 = 0;
+                        while (i4 < size) {
+                            Object obj3 = arrayList2.get(i4);
+                            i4++;
+                            j6 = ((Long) obj3).longValue() + j6;
+                        }
+                        rzeVar.c = Long.valueOf((j6 / arrayList2.size()) & Long.MAX_VALUE);
+                        rzeVar.a = Long.valueOf(ief.a(arrayList2, 100.0d) & Long.MAX_VALUE);
+                        rzeVar.f = Long.valueOf(ief.a(arrayList2, d) & Long.MAX_VALUE);
+                        rzeVar.e = Long.valueOf(ief.a(arrayList2, 50.0d) & Long.MAX_VALUE);
+                        rzeVar.d = Long.valueOf(ief.a(arrayList2, 25.0d) & Long.MAX_VALUE);
+                        rzeVar.b = Long.valueOf(ief.a(arrayList2, 0.0d) & Long.MAX_VALUE);
+                        d0f d0fVar = new d0f(rzeVar);
+                        int size2 = arrayList2.size();
+                        dp dpVar = new dp();
+                        dpVar.c = d3f.b;
+                        nxd nxdVar = new nxd((byte) 1);
+                        nxdVar.c = Integer.valueOf(size2 & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                        nxdVar.b = (lzd) next;
+                        nxdVar.d = d0fVar;
+                        dpVar.f = new xzd(nxdVar);
+                        psb.c(1, new rd1(iefVar, new px(dpVar, 0), o3fVar, iefVar.b(), (byte) 4));
+                        d = 75.0d;
                     }
+                    hashMap.remove(o3fVar);
+                    return;
                 }
-                hashMap.clear();
-                parcel2.writeNoException();
-                return true;
-            case 12:
-                pz6Var.getClass();
-                pz6.b();
-                nz6 nz6Var6 = pz6.c().w;
-                if (nz6Var6 != null && pz6.f().c.equals(nz6Var6.c)) {
-                    i3 = 1;
-                }
-                parcel2.writeNoException();
-                int i8 = sqd.a;
-                parcel2.writeInt(i3);
-                return true;
-            case 13:
-                int readInt3 = parcel.readInt();
-                sqd.b(parcel);
-                pz6Var.getClass();
-                pz6.j(readInt3);
-                parcel2.writeNoException();
-                return true;
+                return;
+            case 6:
+                ((sqf) this.b).g(false);
+                return;
+            case 7:
+                DataHolder dataHolder = (DataHolder) this.b;
+                int i5 = dataHolder.e;
+                dataHolder.close();
+                return;
             default:
-                return false;
+                apf apfVar = (apf) this.b;
+                yff yffVar = yff.O1;
+                HashMap hashMap2 = apfVar.j;
+                dsf dsfVar = (dsf) hashMap2.get(yffVar);
+                if (dsfVar != null) {
+                    dsf dsfVar2 = dsfVar;
+                    gaf gafVar = dsfVar2.a;
+                    if (gafVar == null) {
+                        dsf dsfVar3 = dsfVar2;
+                        gaf gafVar2 = new gaf(dsfVar3, dsfVar3.c);
+                        dsfVar2.a = gafVar2;
+                        gafVar = gafVar2;
+                    }
+                    Iterator it3 = gafVar.iterator();
+                    while (it3.hasNext()) {
+                        Object next2 = it3.next();
+                        Object obj4 = (Collection) dsfVar.c.get(next2);
+                        if (obj4 == null) {
+                            obj4 = new ArrayList(i);
+                        }
+                        List list3 = (List) obj4;
+                        ArrayList arrayList3 = new ArrayList(list3 instanceof RandomAccess ? new ilf(dsfVar, next2, list3, m3Var) : new m3(dsfVar, next2, list3, m3Var));
+                        Collections.sort(arrayList3);
+                        rze rzeVar2 = new rze();
+                        int size3 = arrayList3.size();
+                        long j7 = 0;
+                        int i6 = 0;
+                        while (i6 < size3) {
+                            Object obj5 = arrayList3.get(i6);
+                            i6++;
+                            j7 = ((Long) obj5).longValue() + j7;
+                        }
+                        rzeVar2.c = Long.valueOf((j7 / arrayList3.size()) & Long.MAX_VALUE);
+                        rzeVar2.a = Long.valueOf(apf.a(arrayList3, 100.0d) & Long.MAX_VALUE);
+                        rzeVar2.f = Long.valueOf(apf.a(arrayList3, 75.0d) & Long.MAX_VALUE);
+                        rzeVar2.e = Long.valueOf(apf.a(arrayList3, 50.0d) & Long.MAX_VALUE);
+                        rzeVar2.d = Long.valueOf(apf.a(arrayList3, 25.0d) & Long.MAX_VALUE);
+                        rzeVar2.b = Long.valueOf(apf.a(arrayList3, 0.0d) & Long.MAX_VALUE);
+                        mdf mdfVar = new mdf(rzeVar2);
+                        int size4 = arrayList3.size();
+                        df4 df4Var = new df4();
+                        df4Var.c = eff.b;
+                        nxd nxdVar2 = new nxd((byte) 3);
+                        nxdVar2.c = Integer.valueOf(size4 & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                        nxdVar2.b = (r2e) next2;
+                        nxdVar2.d = mdfVar;
+                        df4Var.h = new b3e(nxdVar2);
+                        apf apfVar2 = apfVar;
+                        yff yffVar2 = yffVar;
+                        psb.c(1, new rd1(apfVar2, new px(df4Var, 0), yffVar2, apfVar.c(), (byte) 5));
+                        yffVar = yffVar2;
+                        apfVar = apfVar2;
+                        i = 3;
+                        m3Var = null;
+                    }
+                    hashMap2.remove(yffVar);
+                    return;
+                }
+                return;
         }
+    }
+
+    public /* synthetic */ and(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    public and(qfd qfdVar, DataHolder dataHolder) {
+        this.a = (byte) 7;
+        this.b = dataHolder;
+    }
+
+    public /* synthetic */ and() {
+        this.a = (byte) 1;
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class in7 implements hb1, utc {
+public final class in7 implements hb1, wtc {
     public final jb1 a;
     public final /* synthetic */ jn7 b;
 
@@ -11,16 +11,16 @@ public final class in7 implements hb1, utc {
         this.a = jb1Var;
     }
 
-    @Override // utc
-    public final void a(b4a b4aVar, int i) {
-        this.a.a(b4aVar, i);
+    @Override // wtc
+    public final void a(c4a c4aVar, int i) {
+        this.a.a(c4aVar, i);
     }
 
     @Override // hb1
-    public final yd3 b(Object obj, ju4 ju4Var) {
+    public final yd3 b(Object obj, iu4 iu4Var) {
         jn7 jn7Var = this.b;
         ib1 ib1Var = new ib1(jn7Var, this);
-        yd3 E = this.a.E((jec) obj, ib1Var);
+        yd3 E = this.a.E((lec) obj, ib1Var);
         if (E != null) {
             jn7.h.set(jn7Var, null);
         }

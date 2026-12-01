@@ -1,22 +1,31 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public abstract class j6f {
-    public static int a(jpf jpfVar) {
-        jpfVar.getClass();
-        return Math.max(1, (int) Math.ceil(0.5f * gl.p)) + (((int) Math.ceil(1.9f * gl.p)) << 1);
-    }
-
-    public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
-        int min = Math.min(i, bitmap.getWidth());
-        int i4 = (int) f;
-        int i5 = (int) f2;
-        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            s2c.a(view, charSequence);
+            return;
+        }
+        u2c u2cVar = u2c.w;
+        if (u2cVar != null && u2cVar.a == view) {
+            u2c.b(null);
+        }
+        if (!TextUtils.isEmpty(charSequence)) {
+            new u2c(view, charSequence);
+            return;
+        }
+        u2c u2cVar2 = u2c.x;
+        if (u2cVar2 != null && u2cVar2.a == view) {
+            u2cVar2.a();
+        }
+        view.setOnLongClickListener(null);
+        view.setLongClickable(false);
+        view.setOnHoverListener(null);
     }
 }

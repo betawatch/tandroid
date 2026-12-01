@@ -3,7 +3,7 @@
 import android.location.Location;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class e52 implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,16 +36,16 @@ public final /* synthetic */ class e52 implements Runnable {
                 gl.d3(new e52(p52Var, (byte) 7));
                 break;
             case 5:
-                cg6 cg6Var = p52Var.f0;
+                bg6 bg6Var = p52Var.f0;
                 p52Var.r0();
                 if (!p52Var.C0) {
-                    n35 n35Var = p52Var.V;
-                    if (n35Var != null && (location = p52Var.A0) != null) {
-                        location.setLatitude(((bn5) n35Var.d().b).a);
-                        p52Var.A0.setLongitude(((bn5) p52Var.V.d().b).b);
+                    m35 m35Var = p52Var.V;
+                    if (m35Var != null && (location = p52Var.A0) != null) {
+                        location.setLatitude(((an5) m35Var.d().b).a);
+                        p52Var.A0.setLongitude(((an5) p52Var.V.d().b).b);
                     }
-                    cg6Var.L(p52Var.A0);
-                    cg6Var.H();
+                    bg6Var.L(p52Var.A0);
+                    bg6Var.H();
                     break;
                 } else {
                     p52Var.C0 = false;

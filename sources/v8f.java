@@ -1,21 +1,19 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class v8f {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            mpa.t(window);
-        } else if (i >= 30) {
-            mpa.s(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+public final class v8f implements hv7 {
+    public static final v8f a = new v8f();
+
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
+    }
+
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

@@ -1,34 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class uvc extends edc {
-    public static final /* synthetic */ int b = 0;
+public final class uvc extends CharacterStyle implements UpdateAppearance {
+    public int a;
 
-    static {
-        edc.h(new uvc());
-    }
-
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        ((vvc) view).a(fdcVar.k, fdcVar.m, fdcVar.n);
-    }
-
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new vvc(context, ysbVar);
-    }
-
-    @Override // edc
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // edc
-    public final boolean g() {
-        return true;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(this.a);
     }
 }

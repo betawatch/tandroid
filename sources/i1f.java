@@ -1,35 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class i1f {
-    public static final s1f a = new s1f();
-    public static final g2f b = new g2f();
+public final class i1f implements hv7 {
+    public static final i1f a = new i1f();
 
-    public abstract void a(wxe wxeVar, wxe wxeVar2, long j);
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
+    }
 
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) raf.l(obj, j);
-        if (list instanceof n1f) {
-            unmodifiableList = ((n1f) list).zze();
-        } else {
-            if (s1f.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof g6f) && (list instanceof tze)) {
-                tze tzeVar = (tze) list;
-                if (tzeVar.zza()) {
-                    tzeVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        raf.d(j, obj, unmodifiableList);
+        throw null;
     }
 }

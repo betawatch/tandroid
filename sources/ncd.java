@@ -1,49 +1,75 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
+import android.os.Bundle;
 import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.RemoteException;
+import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class ncd {
-    static {
-        ncd.class.getClassLoader();
-    }
+public final class ncd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v2c b;
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
+    public ncd(v2c v2cVar, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                Objects.requireNonNull(v2cVar);
+                this.b = v2cVar;
+                break;
+            default:
+                Objects.requireNonNull(v2cVar);
+                this.b = v2cVar;
+                break;
         }
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
+    public final int a() {
+        switch (this.a) {
+            case 0:
+                return 1;
+            default:
+                return 5;
         }
     }
 
-    public static void d(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+    public final void b() {
+        byte b = this.a;
+        v2c v2cVar = this.b;
+        switch (b) {
+            case 0:
+                is9 is9Var = (is9) v2cVar.b;
+                rt rtVar = (rt) is9Var.b;
+                t6f t6fVar = (t6f) is9Var.c;
+                try {
+                    Bundle bundle = new Bundle();
+                    Parcel R = t6fVar.R();
+                    crd.b(R, bundle);
+                    t6fVar.V(R, 2);
+                    yrd.b(bundle, null);
+                    Parcel Q = t6fVar.Q(t6fVar.R(), 8);
+                    ao5 T = jv7.T(Q.readStrongBinder());
+                    Q.recycle();
+                    is9Var.d = (View) jv7.U(T);
+                    rtVar.removeAllViews();
+                    rtVar.addView((View) is9Var.d);
+                    break;
+                } catch (RemoteException e) {
+                    u5d.k(e);
+                    return;
+                }
+            default:
+                is9 is9Var2 = (is9) v2cVar.b;
+                is9Var2.getClass();
+                try {
+                    t6f t6fVar2 = (t6f) is9Var2.c;
+                    t6fVar2.V(t6fVar2.R(), 3);
+                    break;
+                } catch (RemoteException e2) {
+                    u5d.k(e2);
+                }
         }
-        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
-        sb.append("Parcel data not fully consumed, unread size: ");
-        sb.append(dataAvail);
-        throw new BadParcelableException(sb.toString());
     }
 }

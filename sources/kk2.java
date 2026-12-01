@@ -4,23 +4,23 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class kk2 {
     public static final /* synthetic */ int e = 0;
-    public final xwb a;
+    public final zwb a;
     public final List b;
-    public final r25 c;
+    public final q25 c;
     public final String d;
 
     static {
         DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    public kk2(xwb xwbVar, List list, r25 r25Var, String str) {
-        this.a = xwbVar;
+    public kk2(zwb zwbVar, List list, q25 q25Var, String str) {
+        this.a = zwbVar;
         this.b = list;
-        this.c = r25Var;
+        this.c = q25Var;
         this.d = str;
     }
 }

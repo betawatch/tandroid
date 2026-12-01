@@ -19,9 +19,9 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rk3 extends vra {
+public final class rk3 extends wra {
     public final Paint m0;
     public int n0;
     public int o0;
@@ -38,7 +38,7 @@ public final class rk3 extends vra {
         this.u0 = yk3Var;
         this.m0 = new Paint(1);
         this.r0 = new Rect();
-        this.t0 = new fk2(new m25(this));
+        this.t0 = new fk2(new l25(this));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x002e, code lost:
@@ -47,35 +47,35 @@ public final class rk3 extends vra {
      */
     /* JADX WARN: Code restructure failed: missing block: B:13:0x003c, code lost:
     
-        r13 = nr7.H2;
+        r13 = or7.H2;
      */
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0039, code lost:
     
-        r13 = nr7.s3;
+        r13 = or7.s3;
      */
     /* JADX WARN: Code restructure failed: missing block: B:19:0x0037, code lost:
     
-        if (ctb.I.o() == false) goto L17;
+        if (etb.I.o() == false) goto L17;
      */
-    @Override // vra
+    @Override // wra
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void H(Canvas canvas, float f, Rect rect, Paint paint, boolean z) {
         int i;
-        ysb ysbVar;
-        ysb ysbVar2;
+        atb atbVar;
+        atb atbVar2;
         int i2;
-        ysb ysbVar3;
-        if (Build.VERSION.SDK_INT >= 29 && vja.f()) {
+        atb atbVar3;
+        if (Build.VERSION.SDK_INT >= 29 && wja.f()) {
             yk3 yk3Var = this.u0;
             if (yk3Var.r4 != null) {
                 i = ((e) yk3Var).currentAccount;
-                ysbVar = ((e) yk3Var).resourceProvider;
-                if (hzd.d(i, ysbVar)) {
-                    ysbVar2 = ((e) yk3Var).resourceProvider;
-                    if (ysbVar2 != null) {
-                        ysbVar3 = ((e) yk3Var).resourceProvider;
+                atbVar = ((e) yk3Var).resourceProvider;
+                if (izd.d(i, atbVar)) {
+                    atbVar2 = ((e) yk3Var).resourceProvider;
+                    if (atbVar2 != null) {
+                        atbVar3 = ((e) yk3Var).resourceProvider;
                     }
                     canvas.save();
                     canvas.translate(0.0f, -f);
@@ -92,17 +92,17 @@ public final class rk3 extends vra {
         canvas.drawRect(rect, paint);
     }
 
-    @Override // vra
+    @Override // wra
     public final void J(Canvas canvas, ArrayList arrayList) {
         fk3 fk3Var;
-        tb9 m;
+        ub9 m;
         yk3 yk3Var = this.u0;
         if (yk3Var.s3 && (fk3Var = yk3Var.D0) != null && fk3Var.getVisibility() == 0) {
             fk3 fk3Var2 = yk3Var.D0;
             View[] viewArr = fk3Var2.e;
             for (int i = 0; i < viewArr.length; i++) {
                 View view = viewArr[i];
-                if (view != null && view.getVisibility() == 0 && (m = xnc.m(viewArr[i])) != null) {
+                if (view != null && view.getVisibility() == 0 && (m = boc.m(viewArr[i])) != null) {
                     for (int i2 = 0; i2 < m.getChildCount(); i2++) {
                         View childAt = m.getChildAt(i2);
                         if (childAt.getY() < gl.M(100.0f) + gl.M(203.0f)) {
@@ -117,15 +117,15 @@ public final class rk3 extends vra {
         }
     }
 
-    @Override // vra
+    @Override // wra
     public final void K() {
-        k15 k15Var;
+        j15 j15Var;
         super.K();
-        k15Var = ((e) this.u0).glassEngine;
-        k15Var.g();
+        j15Var = ((e) this.u0).glassEngine;
+        j15Var.g();
     }
 
-    @Override // vra
+    @Override // wra
     public final boolean N() {
         return true;
     }
@@ -146,7 +146,7 @@ public final class rk3 extends vra {
             if (Math.abs(xk3VarArr[1].getTranslationX()) < 1.0f) {
                 yk3Var.f0[0].setTranslationX(r0.getMeasuredWidth() * (yk3Var.k3 ? -1 : 1));
                 yk3Var.f0[1].setTranslationX(0.0f);
-                yk3Var.i5(true);
+                yk3Var.j5(true);
                 animatorSet = yk3Var.i3;
                 if (animatorSet != null) {
                 }
@@ -157,7 +157,7 @@ public final class rk3 extends vra {
         if (Math.abs(xk3VarArr[0].getTranslationX()) < 1.0f) {
             yk3Var.f0[0].setTranslationX(0.0f);
             yk3Var.f0[1].setTranslationX(r0[0].getMeasuredWidth() * (yk3Var.k3 ? 1 : -1));
-            yk3Var.i5(true);
+            yk3Var.j5(true);
             animatorSet = yk3Var.i3;
             if (animatorSet != null) {
                 animatorSet.cancel();
@@ -176,16 +176,16 @@ public final class rk3 extends vra {
         qj3 qj3Var = yk3Var.H3;
         float f = (qj3Var == null || !qj3Var.c()) ? 0.0f : yk3Var.H3.e;
         if (yk3Var.L) {
-            height = of4.A(1.0f, yk3Var.w3, (1.0f - f) * (1.0f - yk3Var.z1) * gl.M(81.0f), height);
+            height = nf4.A(1.0f, yk3Var.w3, (1.0f - f) * (1.0f - yk3Var.z1) * gl.M(81.0f), height);
         }
-        return (int) of4.A(1.0f, f, (1.0f - yk3Var.z1) * (1.0f - yk3Var.w3) * gl.M(48.0f), height + yk3Var.U);
+        return (int) nf4.A(1.0f, f, (1.0f - yk3Var.z1) * (1.0f - yk3Var.w3) * gl.M(48.0f), height + yk3Var.U);
     }
 
     public final int Z() {
         yk3 yk3Var = this.u0;
         float f = yk3Var.O;
         qj3 qj3Var = yk3Var.H3;
-        return (int) of4.A(1.0f, yk3Var.z1, of4.z(1.0f, (qj3Var == null || !qj3Var.c()) ? 0.0f : yk3Var.H3.e, 1.0f - yk3Var.w3, f), -getY());
+        return (int) nf4.A(1.0f, yk3Var.z1, nf4.z(1.0f, (qj3Var == null || !qj3Var.c()) ? 0.0f : yk3Var.H3.e, 1.0f - yk3Var.w3, f), -getY());
     }
 
     public final boolean a0(MotionEvent motionEvent, boolean z) {
@@ -207,8 +207,8 @@ public final class rk3 extends vra {
         xk3Var.h = i;
         xk3Var.setVisibility(0);
         yk3Var.k3 = z;
-        yk3Var.i5(false);
-        yk3Var.m5(true);
+        yk3Var.j5(false);
+        yk3Var.n5(true);
         xk3[] xk3VarArr = yk3Var.f0;
         if (z) {
             xk3VarArr[1].setTranslationX(xk3VarArr[0].getMeasuredWidth());
@@ -229,12 +229,12 @@ public final class rk3 extends vra {
     /* JADX WARN: Removed duplicated region for block: B:146:0x01ea  */
     /* JADX WARN: Removed duplicated region for block: B:83:0x01e8  */
     /* JADX WARN: Removed duplicated region for block: B:86:0x0200  */
-    @Override // vra, android.view.ViewGroup, android.view.View
+    @Override // wra, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void dispatchDraw(Canvas canvas) {
-        k15 k15Var;
+        j15 j15Var;
         boolean z;
         float f;
         boolean z2;
@@ -251,11 +251,11 @@ public final class rk3 extends vra {
         qj3 qj3Var2;
         yk3 yk3Var = this.u0;
         Paint paint = yk3Var.h1;
-        k15Var = ((e) yk3Var).glassEngine;
-        k15Var.g();
+        j15Var = ((e) yk3Var).glassEngine;
+        j15Var.g();
         if (yk3Var.R && (((qj3Var2 = yk3Var.H3) == null || !qj3Var2.c()) && yk3Var.w3 == 0.0f)) {
             yk3Var.R = false;
-            int i = (yk3Var.x3() && yk3Var.f0[0].s == 0) ? 1 : 0;
+            int i = (yk3Var.y3() && yk3Var.f0[0].s == 0) ? 1 : 0;
             uk3 uk3Var = yk3Var.f0[0].a;
             boolean z3 = yk3Var.S;
             if (z3) {
@@ -265,7 +265,7 @@ public final class rk3 extends vra {
                         z3 = false;
                     }
                     if (z3) {
-                        yc9 M = uk3Var.M(0, false);
+                        zc9 M = uk3Var.M(0, false);
                         if (M == null) {
                             yk3Var.S = false;
                         } else {
@@ -282,23 +282,23 @@ public final class rk3 extends vra {
                 }
                 i = 0;
             }
-            yc9 M2 = uk3Var.M(i, false);
+            zc9 M2 = uk3Var.M(i, false);
             if (M2 != null) {
                 float paddingTop = uk3Var.getPaddingTop() - M2.a.getTop();
                 if (paddingTop >= 0.0f) {
                     float f5 = -paddingTop;
-                    float f6 = -yk3Var.p3();
+                    float f6 = -yk3Var.q3();
                     if (f5 < f6) {
                         f5 = f6;
                     } else if (f5 > 0.0f) {
                         f5 = 0.0f;
                     }
-                    yk3Var.V4(f5);
+                    yk3Var.W4(f5);
                 } else {
-                    yk3Var.V4(0.0f);
+                    yk3Var.W4(0.0f);
                 }
             } else {
-                yk3Var.V4(-yk3Var.p3());
+                yk3Var.W4(-yk3Var.q3());
             }
         }
         int Y = Y();
@@ -312,9 +312,9 @@ public final class rk3 extends vra {
         if (z4) {
             float f7 = yk3Var.z1;
             if (f7 == 1.0f) {
-                paint2.setColor(yk3Var.getThemedColor(ctb.d6));
+                paint2.setColor(yk3Var.getThemedColor(etb.d6));
             } else if (f7 == 0.0f && (lk3Var2 = yk3Var.Y) != null) {
-                lk3Var2.setTranslationY(yk3Var.t3() + yk3Var.O);
+                lk3Var2.setTranslationY(yk3Var.u3() + yk3Var.O);
             }
             rect.set(0, Z, getMeasuredWidth(), i2 - gl.M(yk3Var.z1 * 2.0f));
             float f8 = yk3Var.z1;
@@ -331,7 +331,7 @@ public final class rk3 extends vra {
             }
             float f9 = yk3Var.z1;
             if (f9 > 0.0f && f9 < f) {
-                paint2.setColor(yk3Var.getThemedColor(ctb.d6));
+                paint2.setColor(yk3Var.getThemedColor(etb.d6));
                 if (!yk3Var.s3 && yk3Var.t3) {
                     rect.set(0, Z, getMeasuredWidth(), i2 - gl.M(yk3Var.z1 * f4));
                     H(canvas, 0.0f, this.r0, paint2, true);
@@ -340,7 +340,7 @@ public final class rk3 extends vra {
                 if (lk3Var3 != null) {
                     aVar = ((e) yk3Var).actionBar;
                     int height = aVar.getHeight();
-                    lk3Var3.setTranslationY(yk3Var.t3() + (i2 - (height + (yk3Var.A0 != null ? r3.getMeasuredHeight() : 0))));
+                    lk3Var3.setTranslationY(yk3Var.u3() + (i2 - (height + (yk3Var.A0 != null ? r3.getMeasuredHeight() : 0))));
                 }
             }
         } else {
@@ -348,7 +348,7 @@ public final class rk3 extends vra {
             z2 = ((e) yk3Var).inPreviewMode;
             if (!z2) {
                 if (yk3Var.w3 > 0.0f) {
-                    paint2.setColor(yk3Var.getThemedColor(ctb.d6));
+                    paint2.setColor(yk3Var.getThemedColor(etb.d6));
                     rect.set(0, Math.max(0, Z), getMeasuredWidth(), i2 - gl.M(yk3Var.z1 * 2.0f));
                     canvas2 = canvas;
                     H(canvas2, 0.0f, this.r0, paint2, true);
@@ -365,9 +365,9 @@ public final class rk3 extends vra {
                 qj3Var = yk3Var.H3;
                 if (qj3Var == null && qj3Var.c()) {
                     float f10 = yk3Var.H3.e;
-                    float p3 = yk3Var.z3 - ((yk3Var.p3() + yk3Var.O) * f10);
-                    yk3Var.z3 = p3;
-                    yk3Var.y3 = p3;
+                    float q3 = yk3Var.z3 - ((yk3Var.q3() + yk3Var.O) * f10);
+                    yk3Var.z3 = q3;
+                    yk3Var.y3 = q3;
                     float i3 = yk3Var.H0 ? f - Utilities.i(f10 / 0.5f, f, 0.0f) : f;
                     mk3 mk3Var = yk3Var.A0;
                     if (mk3Var != null && mk3Var.getVisibility() == 0) {
@@ -375,7 +375,7 @@ public final class rk3 extends vra {
                     }
                     lk3 lk3Var4 = yk3Var.Y;
                     if (lk3Var4 != null) {
-                        lk3Var4.setTranslationY(yk3Var.t3() + gl.S1(yk3Var.O + yk3Var.z3, -gl.M(yk3Var.L ? 81.0f : 0.0f), f10));
+                        lk3Var4.setTranslationY(yk3Var.u3() + gl.S1(yk3Var.O + yk3Var.z3, -gl.M(yk3Var.L ? 81.0f : 0.0f), f10));
                     }
                     if (yk3Var.E) {
                         float f11 = yk3Var.F ? 0.0f : yk3Var.O;
@@ -392,10 +392,10 @@ public final class rk3 extends vra {
                     }
                     f2 = f;
                 }
-                yk3Var.n5();
-                yk3Var.C5(f2);
+                yk3Var.o5();
+                yk3Var.D5(f2);
                 super.dispatchDraw(canvas);
-                yk3Var.k3(canvas2, i2);
+                yk3Var.l3(canvas2, i2);
                 sbVar = yk3Var.L0;
                 if (sbVar != null && sbVar.getVisibility() == 0) {
                     alpha = yk3Var.L0.getAlpha();
@@ -412,7 +412,7 @@ public final class rk3 extends vra {
                     }
                 }
                 if (!yk3Var.X && yk3Var.a3 == 0) {
-                    gl.P(canvas2, this, yk3Var.getThemedColor(ctb.d6), yk3Var.m4, f);
+                    gl.P(canvas2, this, yk3Var.getThemedColor(etb.d6), yk3Var.m4, f);
                 }
                 yk3Var.W = true;
             }
@@ -430,10 +430,10 @@ public final class rk3 extends vra {
         if (lk3Var != null) {
         }
         f2 = f;
-        yk3Var.n5();
-        yk3Var.C5(f2);
+        yk3Var.o5();
+        yk3Var.D5(f2);
         super.dispatchDraw(canvas);
-        yk3Var.k3(canvas2, i2);
+        yk3Var.l3(canvas2, i2);
         sbVar = yk3Var.L0;
         if (sbVar != null) {
             alpha = yk3Var.L0.getAlpha();
@@ -442,7 +442,7 @@ public final class rk3 extends vra {
             }
         }
         if (!yk3Var.X) {
-            gl.P(canvas2, this, yk3Var.getThemedColor(ctb.d6), yk3Var.m4, f);
+            gl.P(canvas2, this, yk3Var.getThemedColor(etb.d6), yk3Var.m4, f);
         }
         yk3Var.W = true;
     }
@@ -460,7 +460,7 @@ public final class rk3 extends vra {
         if (view == yk3Var.L0) {
             return true;
         }
-        if (vra.l0) {
+        if (wra.l0) {
             return super.drawChild(canvas, view, j);
         }
         xk3[] xk3VarArr = yk3Var.f0;
@@ -474,7 +474,7 @@ public final class rk3 extends vra {
                 if (yk3Var.e4) {
                     canvas.translate((1.0f - yk3Var.d4) * gl.M(40.0f) * (-1), 0.0f);
                 } else {
-                    float B = sw6.B(1.0f, f, 0.05f, 1.0f);
+                    float B = rw6.B(1.0f, f, 0.05f, 1.0f);
                     canvas.translate((1.0f - yk3Var.d4) * (-gl.M(4.0f)), 0.0f);
                     canvas.scale(B, B, 0.0f, (-getY()) + yk3Var.O + Y());
                 }
@@ -491,7 +491,7 @@ public final class rk3 extends vra {
         if (yk3Var.e4) {
             canvas.translate((1.0f - yk3Var.d4) * gl.M(40.0f) * (-1), 0.0f);
         } else {
-            float B2 = sw6.B(1.0f, yk3Var.d4, 0.05f, 1.0f);
+            float B2 = rw6.B(1.0f, yk3Var.d4, 0.05f, 1.0f);
             canvas.translate((1.0f - yk3Var.d4) * (-gl.M(4.0f)), 0.0f);
             aVar2 = ((e) yk3Var).actionBar;
             canvas.scale(B2, B2, 0.0f, (a.getCurrentActionBarHeight() / 2.0f) + (aVar2.getOccupyStatusBar() ? gl.m : 0));
@@ -506,7 +506,7 @@ public final class rk3 extends vra {
         return false;
     }
 
-    @Override // vra, android.view.ViewGroup, android.view.View
+    @Override // wra, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         tl tlVar = this.u0.F3;
@@ -515,7 +515,7 @@ public final class rk3 extends vra {
         }
     }
 
-    @Override // vra, android.view.ViewGroup, android.view.View
+    @Override // wra, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         tl tlVar = this.u0.F3;
@@ -546,7 +546,7 @@ public final class rk3 extends vra {
     /* JADX WARN: Removed duplicated region for block: B:66:0x0106  */
     /* JADX WARN: Removed duplicated region for block: B:71:0x0130  */
     /* JADX WARN: Removed duplicated region for block: B:75:0x0079  */
-    @Override // vra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // wra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -585,7 +585,7 @@ public final class rk3 extends vra {
                 if (i13 == -1) {
                     i13 = 51;
                 }
-                int i14 = i13 & nr7.w1;
+                int i14 = i13 & or7.w1;
                 int i15 = i13 & 7;
                 if (i15 == 1) {
                     i5 = ((measuredWidth - measuredWidth2) / 2) + layoutParams.leftMargin;
@@ -684,8 +684,8 @@ public final class rk3 extends vra {
             fk3Var.setKeyboardHeight(Q);
         }
         R();
-        yk3Var.t5();
-        yk3Var.n5();
+        yk3Var.u5();
+        yk3Var.o5();
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -751,7 +751,7 @@ public final class rk3 extends vra {
                             yk3Var.D0.s0.setKeyboardHeight(Q);
                             int makeMeasureSpec3 = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
                             int makeMeasureSpec4 = View.MeasureSpec.makeMeasureSpec(gl.M(b) + View.MeasureSpec.getSize(i2), TLObject.FLAG_30);
-                            yk3Var.b3(true);
+                            yk3Var.c3(true);
                             childAt.measure(makeMeasureSpec3, makeMeasureSpec4);
                             childAt.setPivotX(childAt.getMeasuredWidth() / 2.0f);
                             Rect rect = gl.Q;
@@ -796,11 +796,11 @@ public final class rk3 extends vra {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        xn5 xn5Var;
+        wn5 wn5Var;
         mk3 mk3Var;
-        xn5 xn5Var2;
-        xn5 xn5Var3;
-        xn5 xn5Var4;
+        wn5 wn5Var2;
+        wn5 wn5Var3;
+        wn5 wn5Var4;
         float f;
         float f2;
         a aVar;
@@ -810,20 +810,20 @@ public final class rk3 extends vra {
         int i2;
         bb2 bb2Var;
         yk3 yk3Var = this.u0;
-        xn5Var = ((e) yk3Var).parentLayout;
+        wn5Var = ((e) yk3Var).parentLayout;
         Object[] objArr = 0;
-        if (xn5Var != null && (mk3Var = yk3Var.A0) != null && !mk3Var.n && !yk3Var.l2 && !yk3Var.H3.c()) {
-            xn5Var2 = ((e) yk3Var).parentLayout;
-            if (!((ActionBarLayout) xn5Var2).h()) {
-                xn5Var3 = ((e) yk3Var).parentLayout;
-                if (!((ActionBarLayout) xn5Var3).w()) {
-                    xn5Var4 = ((e) yk3Var).parentLayout;
-                    if (!((ActionBarLayout) xn5Var4).n && (motionEvent == null || yk3Var.o3 || (motionEvent.getY() > Y() + Z() && ((bb2Var = yk3Var.A1) == null || bb2Var.getVisibility() != 0 || motionEvent.getY() < yk3Var.A1.getY())))) {
+        if (wn5Var != null && (mk3Var = yk3Var.A0) != null && !mk3Var.n && !yk3Var.l2 && !yk3Var.H3.c()) {
+            wn5Var2 = ((e) yk3Var).parentLayout;
+            if (!((ActionBarLayout) wn5Var2).h()) {
+                wn5Var3 = ((e) yk3Var).parentLayout;
+                if (!((ActionBarLayout) wn5Var3).w()) {
+                    wn5Var4 = ((e) yk3Var).parentLayout;
+                    if (!((ActionBarLayout) wn5Var4).n && (motionEvent == null || yk3Var.o3 || (motionEvent.getY() > Y() + Z() && ((bb2Var = yk3Var.A1) == null || bb2Var.getVisibility() != 0 || motionEvent.getY() < yk3Var.A1.getY())))) {
                         if (yk3Var.T0 != 3) {
                             i = ((e) yk3Var).currentAccount;
-                            if (vja.m(i) != 5) {
+                            if (wja.m(i) != 5) {
                                 i2 = ((e) yk3Var).currentAccount;
-                                if (vja.m(i2) == 2) {
+                                if (wja.m(i2) == 2) {
                                     xk3 xk3Var = yk3Var.f0[0];
                                     if (xk3Var != null) {
                                         int i3 = xk3Var.d.h;
@@ -863,7 +863,7 @@ public final class rk3 extends vra {
                                     yk3Var.l3 = xk3Var3.getTranslationX();
                                     yk3Var.A0.j(1.0f, yk3Var.f0[0].h);
                                     yk3Var.A0.j(yk3Var.l3 / r10[0].getMeasuredWidth(), yk3Var.f0[1].h);
-                                    yk3Var.m5(true);
+                                    yk3Var.n5(true);
                                     yk3Var.f0[0].d.getClass();
                                     yk3Var.f0[1].d.getClass();
                                 }
@@ -879,7 +879,7 @@ public final class rk3 extends vra {
                                     yk3Var.l3 = xk3Var5.getTranslationX();
                                     yk3Var.A0.j(1.0f, yk3Var.f0[0].h);
                                     yk3Var.A0.j((-yk3Var.l3) / r10[0].getMeasuredWidth(), yk3Var.f0[1].h);
-                                    yk3Var.m5(true);
+                                    yk3Var.n5(true);
                                     yk3Var.f0[0].d.getClass();
                                     yk3Var.f0[1].d.getClass();
                                 } else {
@@ -985,7 +985,7 @@ public final class rk3 extends vra {
                                     }
                                 } else {
                                     measuredWidth = yk3Var.f0[0].getMeasuredWidth() - Math.abs(x4);
-                                    yk3Var.E5(yk3Var.f0[1].h, true);
+                                    yk3Var.F5(yk3Var.f0[1].h, true);
                                     boolean z6 = yk3Var.k3;
                                     AnimatorSet animatorSet2 = yk3Var.i3;
                                     if (z6) {
@@ -998,7 +998,7 @@ public final class rk3 extends vra {
                                 int measuredWidth2 = getMeasuredWidth();
                                 float f4 = measuredWidth2 / 2;
                                 float J = (gl.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth2)) * f4) + f4;
-                                yk3Var.i3.setDuration(Math.max(nr7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r5) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
+                                yk3Var.i3.setDuration(Math.max(or7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r5) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
                                 yk3Var.i3.addListener(new rh2(this, (byte) 11));
                                 yk3Var.i3.start();
                                 yk3Var.j3 = true;

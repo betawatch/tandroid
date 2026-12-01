@@ -2,17 +2,17 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class do0 implements gj, xra, j92, f54 {
+public final /* synthetic */ class do0 implements gj, yra, j92, e54 {
     public final /* synthetic */ lo0 a;
 
     public /* synthetic */ do0(lo0 lo0Var) {
         this.a = lo0Var;
     }
 
-    @Override // xra
-    public final void j(int i) {
+    @Override // yra
+    public final void l(int i) {
         lo0 lo0Var = this.a;
         int i2 = lo0Var.Y1;
         int i3 = ao0.w;
@@ -31,9 +31,9 @@ public final /* synthetic */ class do0 implements gj, xra, j92, f54 {
         int V0 = lo0Var.V0();
         for (int i4 = 0; i4 < vm0Var.f.getChildCount(); i4++) {
             View childAt = vm0Var.f.getChildAt(i4);
-            if (childAt instanceof wjb) {
-                hn hnVar = ((wjb) childAt).r;
-                String G = V0 <= 0 ? "" : ve6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
+            if (childAt instanceof xjb) {
+                hn hnVar = ((xjb) childAt).r;
+                String G = V0 <= 0 ? "" : ue6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
                 hnVar.a();
                 hnVar.c(G, true, true);
             }
@@ -42,9 +42,9 @@ public final /* synthetic */ class do0 implements gj, xra, j92, f54 {
                 int F = vm0Var.F(k92Var.getChat());
                 boolean V = ae2.V(k92Var.x);
                 if (k92Var.y) {
-                    k92Var.setSubtitle(F >= 1 ? ve6.G(F, V ? "Subscribers" : "Members", new Object[0]) : ve6.M0(V ? 2131751347 : 2131754872, null));
+                    k92Var.setSubtitle(F >= 1 ? ue6.G(F, V ? "Subscribers" : "Members", new Object[0]) : ue6.M0(V ? 2131751347 : 2131754872, null));
                 } else {
-                    k92Var.setSubtitle(ve6.G(V0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
+                    k92Var.setSubtitle(ue6.G(V0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
                 }
             }
         }
@@ -59,7 +59,7 @@ public final /* synthetic */ class do0 implements gj, xra, j92, f54 {
         lo0Var.a1(false, true);
     }
 
-    @Override // xra
-    public final void m() {
+    @Override // yra
+    public final void n() {
     }
 }

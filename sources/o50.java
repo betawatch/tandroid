@@ -4,13 +4,13 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class o50 extends c4 {
-    public static final Parcelable.Creator<o50> CREATOR = new kaf(2);
+    public static final Parcelable.Creator<o50> CREATOR = new laf(2);
     public final ny a;
     public final Boolean b;
-    public final xgc c;
+    public final ahc c;
     public final ki9 d;
 
     public o50(String str, Boolean bool, String str2, String str3) {
@@ -20,13 +20,13 @@ public final class o50 extends c4 {
         } else {
             try {
                 a = ny.a(str);
-            } catch (ji9 | my | pmd e) {
+            } catch (ji9 | my | qmd e) {
                 throw new IllegalArgumentException(e);
             }
         }
         this.a = a;
         this.b = bool;
-        this.c = str2 == null ? null : xgc.a(str2);
+        this.c = str2 == null ? null : ahc.a(str2);
         this.d = str3 != null ? ki9.a(str3) : null;
     }
 
@@ -50,7 +50,7 @@ public final class o50 extends c4 {
             return false;
         }
         o50 o50Var = (o50) obj;
-        return r0f.a(this.a, o50Var.a) && r0f.a(this.b, o50Var.b) && r0f.a(this.c, o50Var.c) && r0f.a(b(), o50Var.b());
+        return s0f.a(this.a, o50Var.a) && s0f.a(this.b, o50Var.b) && s0f.a(this.c, o50Var.c) && s0f.a(b(), o50Var.b());
     }
 
     public final int hashCode() {
@@ -61,7 +61,7 @@ public final class o50 extends c4 {
         String valueOf = String.valueOf(this.a);
         String valueOf2 = String.valueOf(this.c);
         String valueOf3 = String.valueOf(this.d);
-        StringBuilder p = yo8.p("AuthenticatorSelectionCriteria{\n attachment=", valueOf, ", \n requireResidentKey=");
+        StringBuilder p = zo8.p("AuthenticatorSelectionCriteria{\n attachment=", valueOf, ", \n requireResidentKey=");
         p.append(this.b);
         p.append(", \n requireUserVerification=");
         p.append(valueOf2);
@@ -71,14 +71,14 @@ public final class o50 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
+        int r = y3f.r(parcel, 20293);
         ny nyVar = this.a;
-        x3f.l(parcel, 2, nyVar == null ? null : nyVar.a);
-        x3f.a(parcel, 3, this.b);
-        xgc xgcVar = this.c;
-        x3f.l(parcel, 4, xgcVar == null ? null : xgcVar.a);
+        y3f.l(parcel, 2, nyVar == null ? null : nyVar.a);
+        y3f.a(parcel, 3, this.b);
+        ahc ahcVar = this.c;
+        y3f.l(parcel, 4, ahcVar == null ? null : ahcVar.a);
         ki9 b = b();
-        x3f.l(parcel, 5, b != null ? b.a : null);
-        x3f.s(parcel, r);
+        y3f.l(parcel, 5, b != null ? b.a : null);
+        y3f.s(parcel, r);
     }
 }

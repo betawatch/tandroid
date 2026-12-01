@@ -9,7 +9,7 @@ import android.os.SystemClock;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class qb1 extends Drawable {
     public static final ob1 H = new ob1((byte) 0);
@@ -45,7 +45,7 @@ public final class qb1 extends Drawable {
     public int A = -1;
     public float E = 1.0f;
     public final gs0 F = new gs0(this, 19);
-    public int G = nr7.d4;
+    public int G = or7.d4;
 
     public qb1() {
         pb1 pb1Var = new pb1();
@@ -70,7 +70,7 @@ public final class qb1 extends Drawable {
     }
 
     public static int e(int i) {
-        return i != 0 ? i != 1 ? i != 3 ? ctb.w0(null, ctb.Sh, false) : yn2.f(0.5f, yn2.f(0.5f, ctb.w0(null, ctb.Zh, false), ctb.w0(null, ctb.ai, false)), ctb.w0(null, ctb.bi, false)) : yn2.f(0.5f, ctb.w0(null, ctb.Qh, false), ctb.w0(null, ctb.Rh, false)) : yn2.f(0.5f, ctb.w0(null, ctb.Oh, false), ctb.w0(null, ctb.Ph, false));
+        return i != 0 ? i != 1 ? i != 3 ? etb.w0(null, etb.Sh, false) : yn2.f(0.5f, yn2.f(0.5f, etb.w0(null, etb.Zh, false), etb.w0(null, etb.ai, false)), etb.w0(null, etb.bi, false)) : yn2.f(0.5f, etb.w0(null, etb.Qh, false), etb.w0(null, etb.Rh, false)) : yn2.f(0.5f, etb.w0(null, etb.Oh, false), etb.w0(null, etb.Ph, false));
     }
 
     public final void a(int i) {
@@ -107,7 +107,7 @@ public final class qb1 extends Drawable {
         float f7 = (f5 * f6) + f4;
         float f8 = 1.0f;
         float f9 = 0.0f;
-        float A = nsb.A(f6, 1.0f, 0.0f, this.d * pb1Var.e);
+        float A = psb.A(f6, 1.0f, 0.0f, this.d * pb1Var.e);
         float[] fArr = pb1Var.u;
         float[] fArr2 = pb1Var.v;
         float[] fArr3 = pb1Var.w;
@@ -130,7 +130,7 @@ public final class qb1 extends Drawable {
                     float f13 = (fArr[i6 == 0 ? i2 - 1 : i6 - 1] + fArr[i7 == i2 ? 0 : i7]) * 0.5f;
                     float f14 = f9;
                     float f15 = fArr[i6];
-                    fArr2[i6] = of4.A(f13, f15, f11, f15);
+                    fArr2[i6] = nf4.A(f13, f15, f11, f15);
                     i6 = i7;
                     f8 = f12;
                     f9 = f14;
@@ -313,8 +313,8 @@ public final class qb1 extends Drawable {
         float f7 = 1.0f - (this.v * 0.7f);
         float f8 = pb1Var2.f;
         float f9 = this.e;
-        float A = nsb.A((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
-        float A2 = nsb.A((float) Math.sin(this.s + pb1Var.b), 0.5f, 0.5f, f9 * pb1Var.f * f7);
+        float A = psb.A((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
+        float A2 = psb.A((float) Math.sin(this.s + pb1Var.b), 0.5f, 0.5f, f9 * pb1Var.f * f7);
         c(canvas, this.q, exactCenterX, exactCenterY, A);
         c(canvas, this.r, exactCenterX, exactCenterY, A2);
         if (this.E < 1.0f) {

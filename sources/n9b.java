@@ -1,34 +1,59 @@
 // default package
 
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class n9b extends FrameLayout implements vsb {
-    public ysb a;
-    public ShapeDrawable b;
-    public View c;
+public final class n9b extends mx5 {
+    public int f;
+    public final /* synthetic */ u9b g;
 
-    @Override // vsb
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.b;
-            if (shapeDrawable != null) {
-                ctb.A1(ctb.p1(0.12f, ctb.v0(ctb.Ef, this.a)), shapeDrawable);
-                View view = this.c;
-                if (view != null) {
-                    view.invalidate();
-                }
+    public n9b(u9b u9bVar) {
+        this.g = u9bVar;
+        this.e = (byte) 15;
+        this.f = -1;
+    }
+
+    @Override // kx5
+    public final boolean o(RecyclerView recyclerView, zc9 zc9Var, zc9 zc9Var2) {
+        int i = zc9Var.f;
+        if (i == 3 || i != zc9Var2.f) {
+            return false;
+        }
+        u9b u9bVar = this.g;
+        if (u9bVar.I1 == null) {
+            return false;
+        }
+        int b = zc9Var.b();
+        int b2 = zc9Var2.b();
+        u9bVar.I1.documents.add(b2, u9bVar.I1.documents.remove(b));
+        u9bVar.j1.j(b, b2);
+        this.f = b2;
+        return true;
+    }
+
+    @Override // kx5
+    public final void q(zc9 zc9Var, int i) {
+        u9b u9bVar = this.g;
+        if (i != 0 || u9bVar.l1 == null || this.f <= 0) {
+            if (i == 2) {
+                u9bVar.l1 = ((y7b) zc9Var.a).getSticker();
             }
-        } catch (Exception e) {
-            ae4.g(e, true);
+        } else {
+            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
+            tL_stickers_changeStickerPosition.position = this.f;
+            tL_stickers_changeStickerPosition.sticker = nv6.c0(u9bVar.l1, "").document;
+            this.f = -1;
+            u9bVar.l1 = null;
         }
     }
 
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // kx5
+    public final void r(zc9 zc9Var) {
+    }
+
+    @Override // kx5
+    public final void p(RecyclerView recyclerView, zc9 zc9Var, zc9 zc9Var2, int i, int i2, int i3) {
     }
 }

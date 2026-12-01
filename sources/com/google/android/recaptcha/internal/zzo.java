@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzo extends alb implements hu4 {
+final class zzo extends blb implements gu4 {
     int zza;
     final /* synthetic */ zzq zzb;
     final /* synthetic */ long zzc;
@@ -24,24 +24,24 @@ final class zzo extends alb implements hu4 {
         return zzoVar;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzo) create((zzgr) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzo) create((zzgr) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     @Override // ag0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        l3f.b(obj);
+        m3f.b(obj);
         if (i == 0) {
             zzn zznVar = new zzn(this.zzb, (zzgr) this.zze, this.zzc, this.zzd, null);
             this.zza = 1;
-            Object b = ike.b(zznVar, this);
+            Object b = jke.b(zznVar, this);
             zy2 zy2Var = zy2.a;
             if (b == zy2Var) {
                 return zy2Var;
             }
         }
-        return jec.a;
+        return lec.a;
     }
 }

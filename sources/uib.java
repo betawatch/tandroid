@@ -1,90 +1,25 @@
 // default package
 
-import java.net.InetAddress;
-import java.net.Socket;
-import java.security.NoSuchAlgorithmException;
-import java.util.Arrays;
-import java.util.HashSet;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSocket;
-import javax.net.ssl.SSLSocketFactory;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class uib extends SSLSocketFactory {
-    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
-    public final boolean b;
-    public final boolean c;
+public abstract class uib extends Exception {
+    public final String a;
 
-    public uib() {
-        String[] strArr;
-        try {
-            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
-        } catch (NoSuchAlgorithmException unused) {
-            strArr = new String[0];
-        }
-        boolean z = false;
-        boolean z2 = false;
-        for (String str : strArr) {
-            if (str.equals("TLSv1.1")) {
-                z = true;
-            } else if (str.equals("TLSv1.2")) {
-                z2 = true;
-            }
-        }
-        this.b = z;
-        this.c = z2;
+    public uib(String str, String str2) {
+        super(str, null);
+        this.a = str2;
     }
 
-    public final Socket a(Socket socket) {
-        if (!(socket instanceof SSLSocket)) {
-            return socket;
-        }
-        SSLSocket sSLSocket = (SSLSocket) socket;
-        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
-        if (this.b) {
-            hashSet.add("TLSv1.1");
-        }
-        if (this.c) {
-            hashSet.add("TLSv1.2");
-        }
-        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
-        return sSLSocket;
+    @Override // java.lang.Throwable
+    public final String toString() {
+        String str = this.a;
+        return m00.k(new StringBuilder(), super.toString(), str != null ? m00.i("; request-id: ", str) : "");
     }
 
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
-        return a(this.a.createSocket(socket, str, i, z));
-    }
-
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final String[] getDefaultCipherSuites() {
-        return this.a.getDefaultCipherSuites();
-    }
-
-    @Override // javax.net.ssl.SSLSocketFactory
-    public final String[] getSupportedCipherSuites() {
-        return this.a.getSupportedCipherSuites();
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(String str, int i) {
-        return a(this.a.createSocket(str, i));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
-        return a(this.a.createSocket(str, i, inetAddress, i2));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(InetAddress inetAddress, int i) {
-        return a(this.a.createSocket(inetAddress, i));
-    }
-
-    @Override // javax.net.SocketFactory
-    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
-        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
+    public uib(String str, String str2, IOException iOException) {
+        super(str, iOException);
+        this.a = str2;
     }
 }

@@ -1,51 +1,45 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class ptd extends wsd {
-    public final /* synthetic */ xtd s;
+public abstract class ptd {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ptd(xtd xtdVar) {
-        super((byte) 4);
-        this.s = xtdVar;
-    }
-
-    @Override // wsd
-    public final gsd B() {
-        return new jtd(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (!(obj instanceof Map.Entry)) {
-            return false;
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw new gvd("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            }
+            if ((0 - 0) + length > Integer.MAX_VALUE) {
+                throw gvd.a();
+            }
+        } catch (gvd e) {
+            throw new IllegalArgumentException(e);
         }
-        Map.Entry entry = (Map.Entry) obj;
-        Object obj2 = this.s.get(entry.getKey());
-        return obj2 != null && obj2.equals(entry.getValue());
     }
 
-    @Override // wsd, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return pbf.a(this.s.entrySet());
+    public static gtd a(Object obj, Object obj2) {
+        gtd gtdVar = (gtd) ((sjd) obj);
+        etd etdVar = (etd) gtdVar.a(5);
+        etdVar.a(gtdVar);
+        sjd sjdVar = (sjd) obj2;
+        if (etdVar.a.getClass().isInstance(sjdVar)) {
+            etdVar.a((gtd) sjdVar);
+            return etdVar.c();
+        }
+        te6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.s.d.size();
-    }
-
-    @Override // t9d
-    public final yec u() {
-        return A().listIterator(0);
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

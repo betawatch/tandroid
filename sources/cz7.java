@@ -1,51 +1,54 @@
 // default package
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
-import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public abstract class cz7 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class cz7 extends tb9 {
+    public v47 c;
+    public Integer d;
+    public sb e;
+    public boolean f;
+    public int h;
 
-    public void a(hnc hncVar, Object obj) {
-        hncVar.removeView(((lv) obj).b);
-    }
-
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
-    }
-
-    public CharSequence d(int i) {
-        return null;
-    }
-
-    public abstract Object e(hnc hncVar, int i);
-
-    public boolean f(View view, Object obj) {
-        return ((lv) obj).b == view;
-    }
-
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
-            }
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
+        if (zc9Var.b() == 0) {
+            return false;
         }
-        this.a.notifyChanged();
+        return this.c.D(zc9Var);
     }
 
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
+    @Override // cc9
+    public final int b() {
+        v47 v47Var = this.c;
+        int K = v47Var.K();
+        v47Var.N0 = K;
+        return K + 1;
+    }
+
+    @Override // cc9
+    public final int d(int i) {
+        if (i == 0) {
+            return -983904;
+        }
+        return this.c.d(i - 1);
+    }
+
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
+        if (i > 0) {
+            this.c.t(zc9Var, i - 1);
         }
     }
 
-    public void h(int i) {
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        if (i != -983904) {
+            return this.c.x(viewGroup, i);
+        }
+        sb sbVar = new sb((byte) 23, viewGroup.getContext(), this);
+        this.e = sbVar;
+        return new eb9(sbVar);
     }
 }

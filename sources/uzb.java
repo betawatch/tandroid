@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum uzb extends v1c {
+public enum uzb extends x1c {
     public uzb() {
-        super("ScriptDataEscapedDash", 22);
+        super("ScriptDataEscapeStartDash", 20);
     }
 
-    @Override // v1c
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        if (wk1Var.j()) {
-            fzbVar.l(this);
-            fzbVar.c = v1c.a;
-            return;
-        }
-        char d = wk1Var.d();
-        tzb tzbVar = v1c.L;
-        if (d == 0) {
-            fzbVar.m(this);
-            fzbVar.f((char) 65533);
-            fzbVar.c = tzbVar;
-        } else if (d == '-') {
-            fzbVar.f(d);
-            fzbVar.c = v1c.N;
-        } else if (d == '<') {
-            fzbVar.c = v1c.O;
+    @Override // x1c
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        if (!wk1Var.m('-')) {
+            hzbVar.c = x1c.f;
         } else {
-            fzbVar.f(d);
-            fzbVar.c = tzbVar;
+            hzbVar.f('-');
+            hzbVar.a(x1c.N);
         }
     }
 }

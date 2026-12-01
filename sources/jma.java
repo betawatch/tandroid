@@ -5,13 +5,13 @@ import android.view.View;
 import android.widget.ImageView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class jma extends n7 {
-    public final /* synthetic */ eoa a;
+    public final /* synthetic */ foa a;
 
-    public jma(eoa eoaVar) {
-        this.a = eoaVar;
+    public jma(foa foaVar) {
+        this.a = foaVar;
     }
 
     @Override // n7
@@ -21,16 +21,16 @@ public final class jma extends n7 {
 
     @Override // n7
     public final void h() {
-        eoa eoaVar = this.a;
-        yla ylaVar = eoaVar.M0;
-        ImageView imageView = eoaVar.u0;
-        eoaVar.Y0 = false;
-        eoaVar.Z0 = null;
-        r7 r7Var = eoaVar.p0;
+        foa foaVar = this.a;
+        yla ylaVar = foaVar.M0;
+        ImageView imageView = foaVar.u0;
+        foaVar.Y0 = false;
+        foaVar.Z0 = null;
+        r7 r7Var = foaVar.p0;
         if (r7Var != null) {
             r7Var.setVisibility(0);
         }
-        if (imageView != null && eoaVar.U(0.0f) > 0.5f) {
+        if (imageView != null && foaVar.U(0.0f) > 0.5f) {
             imageView.setVisibility(0);
         }
         if (ylaVar != null) {
@@ -38,7 +38,7 @@ public final class jma extends n7 {
             ylaVar.h = 0L;
             ylaVar.g(false);
         }
-        mma mmaVar = eoaVar.W;
+        mma mmaVar = foaVar.W;
         if (mmaVar != null) {
             vv1 vv1Var = mmaVar.a;
             fv1 fv1Var = vv1Var.nd;
@@ -47,52 +47,52 @@ public final class jma extends n7 {
             }
             vv1Var.H3 = false;
             vv1Var.r0 = false;
-            vv1Var.Nc(false);
-            vv1Var.od();
+            vv1Var.Oc(false);
+            vv1Var.pd();
         }
-        eoaVar.X0 = false;
-        eoaVar.setSearchItemVisibility(0);
-        eoaVar.j0.G(null, true);
-        eoaVar.l0.G(null, true);
-        eoaVar.k0.G(null, true);
-        eoaVar.m0.F(null, true);
-        qna qnaVar = eoaVar.V;
-        if (qnaVar != null) {
-            qnaVar.E(null, null);
+        foaVar.X0 = false;
+        foaVar.setSearchItemVisibility(0);
+        foaVar.j0.G(null, true);
+        foaVar.l0.G(null, true);
+        foaVar.k0.G(null, true);
+        foaVar.m0.F(null, true);
+        rna rnaVar = foaVar.V;
+        if (rnaVar != null) {
+            rnaVar.E(null, null);
         }
-        eoaVar.R0(false);
-        u69 u69Var = eoaVar.v0;
-        if (u69Var != null) {
-            u69Var.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setDuration(320L).setInterpolator(q53.h).start();
+        foaVar.R0(false);
+        w69 w69Var = foaVar.v0;
+        if (w69Var != null) {
+            w69Var.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setDuration(320L).setInterpolator(q53.h).start();
         }
-        if (eoaVar.C0) {
-            eoaVar.C0 = false;
+        if (foaVar.C0) {
+            foaVar.C0 = false;
         } else {
-            eoaVar.z1(false);
+            foaVar.z1(false);
         }
     }
 
     @Override // n7
     public final void i() {
-        eoa eoaVar = this.a;
-        eoaVar.Y0 = true;
-        yla ylaVar = eoaVar.M0;
+        foa foaVar = this.a;
+        foaVar.Y0 = true;
+        yla ylaVar = foaVar.M0;
         if (ylaVar != null) {
-            ylaVar.g((eoaVar.getSelectedTab() == 11 || eoaVar.getSelectedTab() == 12) && ylaVar.a());
+            ylaVar.g((foaVar.getSelectedTab() == 11 || foaVar.getSelectedTab() == 12) && ylaVar.a());
         }
-        ImageView imageView = eoaVar.u0;
+        ImageView imageView = foaVar.u0;
         if (imageView != null) {
             imageView.setVisibility(8);
         }
-        r7 r7Var = eoaVar.p0;
+        r7 r7Var = foaVar.p0;
         if (r7Var != null) {
             r7Var.setVisibility(8);
         }
-        eoaVar.setSearchItemVisibility(8);
-        eoaVar.R0(true);
-        u69 u69Var = eoaVar.v0;
-        if (u69Var != null) {
-            u69Var.animate().scaleX(0.6f).scaleY(0.6f).alpha(0.0f).setDuration(320L).setInterpolator(q53.h).start();
+        foaVar.setSearchItemVisibility(8);
+        foaVar.R0(true);
+        w69 w69Var = foaVar.v0;
+        if (w69Var != null) {
+            w69Var.animate().scaleX(0.6f).scaleY(0.6f).alpha(0.0f).setDuration(320L).setInterpolator(q53.h).start();
         }
     }
 
@@ -100,16 +100,16 @@ public final class jma extends n7 {
     public final void k(EditTextBoldCursor editTextBoldCursor) {
         mma mmaVar = this.a.W;
         if (mmaVar != null) {
-            mmaVar.a.K7();
+            mmaVar.a.L7();
         }
     }
 
     @Override // n7
     public final void l(EditTextBoldCursor editTextBoldCursor) {
-        qna qnaVar;
+        rna rnaVar;
         String obj = editTextBoldCursor.getText().toString();
-        eoa eoaVar = this.a;
-        mma mmaVar = eoaVar.W;
+        foa foaVar = this.a;
+        mma mmaVar = foaVar.W;
         if (mmaVar != null) {
             vv1 vv1Var = mmaVar.a;
             r7 r7Var = vv1Var.k0;
@@ -117,7 +117,7 @@ public final class jma extends n7 {
                 vv1Var.I3 = obj;
                 r7Var.P(obj, false);
             }
-            if (TextUtils.isEmpty(obj) && eoaVar.Z0 == null) {
+            if (TextUtils.isEmpty(obj) && foaVar.Z0 == null) {
                 vv1 vv1Var2 = mmaVar.a;
                 fv1 fv1Var = vv1Var2.nd;
                 if (fv1Var != null) {
@@ -125,16 +125,16 @@ public final class jma extends n7 {
                 }
                 vv1Var2.H3 = false;
                 vv1Var2.r0 = false;
-                vv1Var2.Nc(false);
-                vv1Var2.od();
+                vv1Var2.Oc(false);
+                vv1Var2.pd();
             }
         }
-        eoaVar.setSearchItemVisibility(8);
-        eoaVar.X0 = (obj.length() == 0 && eoaVar.Z0 == null) ? false : true;
-        eoaVar.post(new w0a(this, (byte) 25));
-        int i = eoaVar.n0[0].F;
+        foaVar.setSearchItemVisibility(8);
+        foaVar.X0 = (obj.length() == 0 && foaVar.Z0 == null) ? false : true;
+        foaVar.post(new n0a(this, (byte) 27));
+        int i = foaVar.n0[0].F;
         if (i == 1) {
-            bna bnaVar = eoaVar.j0;
+            bna bnaVar = foaVar.j0;
             if (bnaVar != null) {
                 bnaVar.G(obj, true);
                 return;
@@ -142,7 +142,7 @@ public final class jma extends n7 {
             return;
         }
         if (i == 3) {
-            bna bnaVar2 = eoaVar.l0;
+            bna bnaVar2 = foaVar.l0;
             if (bnaVar2 != null) {
                 bnaVar2.G(obj, true);
                 return;
@@ -150,7 +150,7 @@ public final class jma extends n7 {
             return;
         }
         if (i == 4) {
-            bna bnaVar3 = eoaVar.k0;
+            bna bnaVar3 = foaVar.k0;
             if (bnaVar3 != null) {
                 bnaVar3.G(obj, true);
                 return;
@@ -158,16 +158,16 @@ public final class jma extends n7 {
             return;
         }
         if (i == 7) {
-            xma xmaVar = eoaVar.m0;
+            xma xmaVar = foaVar.m0;
             if (xmaVar != null) {
                 xmaVar.F(obj, true);
                 return;
             }
             return;
         }
-        if (i != 11 || (qnaVar = eoaVar.V) == null) {
+        if (i != 11 || (rnaVar = foaVar.V) == null) {
             return;
         }
-        qnaVar.E(eoaVar.Z0, obj);
+        rnaVar.E(foaVar.Z0, obj);
     }
 }

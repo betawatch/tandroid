@@ -1,42 +1,29 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class pj5 extends ti2 {
-    public byte[] s;
-    public volatile boolean w;
-    public byte[] x;
+public final class pj5 extends bh0 {
+    public final List d;
+    public final long e;
 
-    @Override // ud6
-    public final void a() {
-        try {
-            this.r.open(this.b);
-            int i = 0;
-            int i2 = 0;
-            while (i != -1 && !this.w) {
-                byte[] bArr = this.s;
-                if (bArr.length < i2 + TLObject.FLAG_14) {
-                    bArr = Arrays.copyOf(bArr, bArr.length + TLObject.FLAG_14);
-                    this.s = bArr;
-                }
-                i = this.r.read(bArr, i2, TLObject.FLAG_14);
-                if (i != -1) {
-                    i2 += i;
-                }
-            }
-            if (!this.w) {
-                this.x = Arrays.copyOf(this.s, i2);
-            }
-        } finally {
-            cne.a(this.r);
-        }
+    public pj5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
     }
 
-    @Override // ud6
-    public final void e() {
-        this.w = true;
+    @Override // lp6
+    public final long a() {
+        b();
+        return this.e + ((dk5) this.d.get((int) this.c)).e;
+    }
+
+    @Override // lp6
+    public final long i() {
+        b();
+        dk5 dk5Var = (dk5) this.d.get((int) this.c);
+        return this.e + dk5Var.e + dk5Var.c;
     }
 }

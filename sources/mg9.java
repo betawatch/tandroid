@@ -7,7 +7,7 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class mg9 {
     public final double a;
@@ -17,18 +17,18 @@ public final class mg9 {
     public final int e;
     public final ArrayBlockingQueue f;
     public final ThreadPoolExecutor g;
-    public final jac h;
+    public final mac h;
     public final jl4 i;
     public int j;
     public long k;
 
-    public mg9(jac jacVar, ega egaVar, jl4 jl4Var) {
-        double d = egaVar.d;
-        double d2 = egaVar.e;
+    public mg9(mac macVar, fga fgaVar, jl4 jl4Var) {
+        double d = fgaVar.d;
+        double d2 = fgaVar.e;
         this.a = d;
         this.b = d2;
-        this.c = egaVar.f * 1000;
-        this.h = jacVar;
+        this.c = fgaVar.f * 1000;
+        this.h = macVar;
         this.i = jl4Var;
         this.d = SystemClock.elapsedRealtime();
         int i = (int) d;
@@ -60,6 +60,6 @@ public final class mg9 {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", str, null);
         }
-        this.h.a(new z90(null, n80Var.a, gr8.c, null), new zf((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) n80Var, (byte) 6));
+        this.h.a(new z90(null, n80Var.a, hr8.c, null), new zf((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) n80Var, (byte) 6));
     }
 }

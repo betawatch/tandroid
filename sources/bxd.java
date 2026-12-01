@@ -1,34 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class bxd {
-    public static final int a(qs qsVar, Object obj, int i) {
-        int i2 = qsVar.c;
-        if (i2 == 0) {
-            return -1;
-        }
+    public static void a(Appendable appendable, char c) {
         try {
-            int a = xr3.a(i2, i, qsVar.a);
-            if (a < 0 || vu5.a(obj, qsVar.b[a])) {
-                return a;
-            }
-            int i3 = a + 1;
-            while (i3 < i2 && qsVar.a[i3] == i) {
-                if (vu5.a(obj, qsVar.b[i3])) {
-                    return i3;
-                }
-                i3++;
-            }
-            for (int i4 = a - 1; i4 >= 0 && qsVar.a[i4] == i; i4--) {
-                if (vu5.a(obj, qsVar.b[i4])) {
-                    return i4;
-                }
-            }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            ag.b();
-            return 0;
+            appendable.append(c);
+        } catch (IOException e) {
+            rmb.h(e);
         }
     }
 }

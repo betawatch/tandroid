@@ -1,71 +1,48 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class pqa implements da6, bg3 {
-    public final View a;
-    public boolean b;
-    public float c = 1.0f;
-    public float d = 1.0f;
-    public float e = 1.0f;
+public final /* synthetic */ class pqa implements ba6, m7 {
+    public final /* synthetic */ rqa a;
 
-    public pqa(View view) {
-        this.a = view;
+    public /* synthetic */ pqa(rqa rqaVar) {
+        this.a = rqaVar;
     }
 
-    @Override // bg3
-    public final void a() {
-        View view = this.a;
-        if (qqa.g(view)) {
-            return;
+    @Override // ba6
+    public final void F() {
+        rqa rqaVar = this.a;
+        rqaVar.d();
+        rqaVar.a.invalidate();
+    }
+
+    @Override // m7
+    public final void k(int i) {
+        d6 d6Var = this.a.a.k0;
+        if (d6Var != null) {
+            d6Var.b(i);
         }
-        if (view instanceof rqa) {
-            ((rqa) view).X();
-        } else {
-            view.setVisibility(8);
-        }
-        c(1.0f, 1.0f);
     }
 
-    @Override // da6
-    public final int b(boolean z) {
-        return 0;
+    @Override // ba6
+    public final boolean p() {
+        return false;
     }
 
-    public final void c(float f, float f2) {
-        float f3 = this.c;
-        if (f3 == f && this.d == f2) {
-            return;
-        }
-        View view = this.a;
-        if (f3 == 1.0f) {
-            this.e = view.getAlpha();
-        }
-        this.c = f;
-        this.d = f2;
-        view.setAlpha(this.e * f);
-        float min = Math.min(gl.S1(0.6f, 1.0f, f), f2);
-        view.setScaleX(min);
-        view.setScaleY(min);
+    @Override // ba6
+    public final boolean q(float f) {
+        return false;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof pqa) && ((pqa) obj).a == this.a;
+    @Override // ba6
+    public final void d() {
     }
 
-    @Override // da6
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
+    @Override // ba6
+    public final void t() {
     }
 
-    @Override // da6
-    public final int getWidth() {
-        return qqa.e(this.a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // ba6
+    public final void l(boolean z) {
     }
 }

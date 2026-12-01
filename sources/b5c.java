@@ -1,30 +1,57 @@
 // default package
 
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class b5c extends ja {
-    public final TLRPC.TL_forumTopic c;
+public final class b5c implements ib9 {
+    public final /* synthetic */ e5c a;
 
-    public b5c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, false);
-        this.c = tL_forumTopic;
+    public b5c(e5c e5cVar) {
+        this.a = e5cVar;
     }
 
-    public final boolean equals(Object obj) {
-        TLRPC.TL_forumTopic tL_forumTopic;
-        if (this == obj) {
-            return true;
+    @Override // ib9
+    public final void c(int i, View view) {
+        e5c e5cVar = this.a;
+        ArrayList arrayList = e5cVar.d;
+        if (((d5c) arrayList.get(i)).a == 1) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -e5cVar.c);
+            bundle.putBoolean("for_select", true);
+            y4c y4cVar = new y4c(bundle);
+            y4cVar.B0 = e5cVar.e;
+            y4cVar.w = new z4c(this);
+            e5cVar.presentFragment(y4cVar);
         }
-        if (obj == null || b5c.class != obj.getClass()) {
-            return false;
+        if (((d5c) arrayList.get(i)).a == 2) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((d5c) arrayList.get(i)).c;
+            Bundle bundle2 = new Bundle();
+            bundle2.putLong("dialog_id", e5cVar.c);
+            bundle2.putLong("topic_id", tL_forumTopic.id);
+            bundle2.putBoolean("exception", false);
+            sz8 sz8Var = new sz8(bundle2, null);
+            sz8Var.s = new a5c(this, tL_forumTopic);
+            e5cVar.presentFragment(sz8Var);
         }
-        b5c b5cVar = (b5c) obj;
-        if (this.a != b5cVar.a) {
-            return false;
+        if (((d5c) arrayList.get(i)).a == 4) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(e5cVar.getParentActivity());
+            String M0 = ue6.M0(2131747630, null);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = M0;
+            hdVar.U = ue6.M0(2131747631, null);
+            alertDialog$Builder.j(ue6.M0(2131751555, null), new z4c(this));
+            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+            e5cVar.showDialog(hdVar);
+            TextView textView = (TextView) hdVar.c(-1);
+            if (textView != null) {
+                cub.X(textView, etb.q7, null);
+            }
         }
-        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
-        return tL_forumTopic2 == null || (tL_forumTopic = b5cVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id;
     }
 }

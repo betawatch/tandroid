@@ -1,34 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class s4d extends bo {
-    public final /* synthetic */ byte e;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ s4d(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class s4d {
+    public static final boolean a;
+    public static final WeakHashMap b;
+
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    @Override // co
-    public final boolean b() {
-        switch (this.e) {
-            case 0:
-                if (!super.b() || !t4d.a("MULTI_PROCESS")) {
-                    return false;
-                }
-                boolean z = q4d.a;
-                if (t4d.b.b()) {
-                    return u4d.a.getStatics().isMultiProcessEnabled();
-                }
-                kic.f("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
-            default:
-                if (t4d.a("MULTI_PROFILE")) {
-                    return super.b();
-                }
-                return false;
+    public static void a(WebView webView, String str, Set set, r4d r4dVar) {
+        if (!v4d.c.b()) {
+            nic.f("This method is not supported by the current version of the framework and the current WebView APK");
+            return;
         }
+        x4d c = c(webView);
+        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new az0(new jc9(r4dVar, (byte) 22)));
+    }
+
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    }
+
+    public static x4d c(WebView webView) {
+        if (!v4d.e.b() || !a) {
+            return new x4d(w4d.a.createWebView(webView));
+        }
+        WeakHashMap weakHashMap = b;
+        x4d x4dVar = (x4d) weakHashMap.get(webView);
+        if (x4dVar != null) {
+            return x4dVar;
+        }
+        x4d x4dVar2 = new x4d(w4d.a.createWebView(webView));
+        weakHashMap.put(webView, x4dVar2);
+        return x4dVar2;
     }
 }

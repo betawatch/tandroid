@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class q21 implements Runnable {
     public final /* synthetic */ byte a = 3;
@@ -19,9 +19,9 @@ public final /* synthetic */ class q21 implements Runnable {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ q21(r21 r21Var, m99 m99Var, boolean z, int i, int i2) {
+    public /* synthetic */ q21(r21 r21Var, o99 o99Var, boolean z, int i, int i2) {
         this.e = r21Var;
-        this.f = m99Var;
+        this.f = o99Var;
         this.d = z;
         this.b = i;
         this.c = i2;
@@ -49,12 +49,12 @@ public final /* synthetic */ class q21 implements Runnable {
         switch (b) {
             case 0:
                 r21 r21Var = (r21) obj2;
-                m99 m99Var = (m99) obj;
+                o99 o99Var = (o99) obj;
                 e Q = LaunchActivity.Q();
-                long j = m99Var.g;
-                int i3 = bgc.t0;
+                long j = o99Var.g;
+                int i3 = dgc.t0;
                 if (j == 0) {
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ov6.d0(i3).r.get(m99Var.f);
+                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) nv6.d0(i3).r.get(o99Var.f);
                     if (tL_availableReaction != null) {
                         e = tL_availableReaction.activate_animation;
                     }
@@ -68,16 +68,16 @@ public final /* synthetic */ class q21 implements Runnable {
                 break;
             case 1:
                 ov1 ov1Var = (ov1) obj2;
-                y89 y89Var = (y89) obj;
+                a99 a99Var = (a99) obj;
                 m8 m8Var = ov1Var.i9;
                 if (m8Var != null && ov1Var.fragmentView != null && !m8Var.isShowing()) {
                     Activity parentActivity = ov1Var.getParentActivity();
                     Typeface typeface = gl.a;
                     if (parentActivity != null && !parentActivity.isDestroyed() && !parentActivity.isFinishing()) {
                         ov1Var.i9.showAtLocation(ov1Var.A0, 51, i2, i);
-                        ov1Var.l8(ov1Var.i9);
-                        if (z && y89Var != null) {
-                            y89Var.p(true);
+                        ov1Var.m8(ov1Var.i9);
+                        if (z && a99Var != null) {
+                            a99Var.p(true);
                         }
                         gl.e3(new un1(ov1Var, (byte) 16), 420L);
                         break;
@@ -102,39 +102,39 @@ public final /* synthetic */ class q21 implements Runnable {
                         break;
                     } else if (c.b(str2, c.D(i2).y())) {
                         c.D(i2).B().i(tL_starGiftUnique);
-                        i2b.v(i2, false).b0(tL_starGiftUnique);
-                        i2b.v(i2, false).M(bgc.h(i2).e());
+                        j2b.v(i2, false).b0(tL_starGiftUnique);
+                        j2b.v(i2, false).M(dgc.h(i2).e());
                         break;
                     }
                 }
                 int i4 = i + 1;
-                if (i4 < px7.c.length) {
+                if (i4 < qx7.c.length) {
                     gl.e3(new bp1(i2, i4, str, z), r0[i4]);
                     break;
                 }
                 break;
             default:
-                nca ncaVar = (nca) obj2;
+                oca ocaVar = (oca) obj2;
                 TLRPC.Message message = (TLRPC.Message) obj;
-                ncaVar.getMediaDataController().x0(message.dialog_id);
-                ncaVar.getNotificationCenter().k(21, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
-                ncaVar.getNotificationCenter().k(22, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
-                ncaVar.c0(i2);
-                ncaVar.h0(i2, z);
+                ocaVar.getMediaDataController().x0(message.dialog_id);
+                ocaVar.getNotificationCenter().k(21, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
+                ocaVar.getNotificationCenter().k(22, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
+                ocaVar.c0(i2);
+                ocaVar.h0(i2, z);
                 break;
         }
     }
 
-    public /* synthetic */ q21(ov1 ov1Var, int i, int i2, boolean z, y89 y89Var) {
+    public /* synthetic */ q21(ov1 ov1Var, int i, int i2, boolean z, a99 a99Var) {
         this.e = ov1Var;
         this.b = i;
         this.c = i2;
         this.d = z;
-        this.f = y89Var;
+        this.f = a99Var;
     }
 
-    public /* synthetic */ q21(nca ncaVar, TLRPC.Message message, int i, int i2, boolean z) {
-        this.e = ncaVar;
+    public /* synthetic */ q21(oca ocaVar, TLRPC.Message message, int i, int i2, boolean z) {
+        this.e = ocaVar;
         this.f = message;
         this.b = i;
         this.c = i2;

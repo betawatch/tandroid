@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ba2 implements ed, qi7, xf6, ni7 {
+public final /* synthetic */ class ba2 implements ed, pi7, wf6, mi7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ha2 b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class ba2 implements ed, qi7, xf6, ni7 {
         this.b = ha2Var;
     }
 
-    @Override // xf6
+    @Override // wf6
     public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
         tL_channelLocation.address = messageMedia.address;
@@ -22,14 +22,14 @@ public final /* synthetic */ class ba2 implements ed, qi7, xf6, ni7 {
         TLRPC.ChatFull chatFull = ha2Var.y0;
         chatFull.location = tL_channelLocation;
         chatFull.flags |= 32768;
-        ha2Var.t0(false, true);
+        ha2Var.u0(false, true);
         ha2Var.getMessagesController().e3(0, ha2Var.w0, true);
     }
 
-    @Override // ni7
+    @Override // mi7
     public final void i(boolean z) {
         boolean P1 = gl.P1();
-        int i = nr7.s;
+        int i = or7.s;
         ha2 ha2Var = this.b;
         if (P1) {
             ha2Var.getNotificationCenter().k(i, Long.valueOf(-ha2Var.w0));
@@ -37,7 +37,7 @@ public final /* synthetic */ class ba2 implements ed, qi7, xf6, ni7 {
             ha2Var.getNotificationCenter().k(i, new Object[0]);
         }
         ha2Var.finishFragment();
-        ha2Var.getNotificationCenter().k(nr7.J2, Long.valueOf(-ha2Var.x0.id), null, ha2Var.x0, Boolean.valueOf(z));
+        ha2Var.getNotificationCenter().k(or7.J2, Long.valueOf(-ha2Var.x0.id), null, ha2Var.x0, Boolean.valueOf(z));
     }
 
     @Override // ed
@@ -46,13 +46,13 @@ public final /* synthetic */ class ba2 implements ed, qi7, xf6, ni7 {
         ha2 ha2Var = this.b;
         switch (b) {
             case 0:
-                ha2Var.n0();
+                ha2Var.o0();
                 break;
             case 1:
                 ha2Var.finishFragment();
                 break;
             case 2:
-                ha2Var.n0();
+                ha2Var.o0();
                 break;
             default:
                 ha2Var.finishFragment();
@@ -60,13 +60,13 @@ public final /* synthetic */ class ba2 implements ed, qi7, xf6, ni7 {
         }
     }
 
-    @Override // qi7
+    @Override // pi7
     public final void run(long j) {
         byte b = this.a;
         ha2 ha2Var = this.b;
         switch (b) {
             case 4:
-                ha2Var.x0(Long.valueOf(j));
+                ha2Var.y0(Long.valueOf(j));
                 break;
             default:
                 if (j != 0) {
@@ -77,7 +77,7 @@ public final /* synthetic */ class ba2 implements ed, qi7, xf6, ni7 {
                     if (chatFull != null) {
                         chatFull.hidden_prehistory = true;
                     }
-                    ha2Var.n0();
+                    ha2Var.o0();
                     break;
                 } else {
                     ha2Var.O0 = false;

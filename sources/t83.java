@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class t83 {
     public static final /* synthetic */ int i = 0;
@@ -20,14 +20,14 @@ public final class t83 {
     public final byte h;
 
     static {
-        kw6.a("media3.datasource");
+        jw6.a("media3.datasource");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public t83(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
-        x1f.f(j >= 0);
-        x1f.f(j >= 0);
-        x1f.f(j2 > 0 || j2 == -1);
+        y1f.f(j >= 0);
+        y1f.f(j >= 0);
+        y1f.f(j2 > 0 || j2 == -1);
         uri.getClass();
         this.a = uri;
         this.b = i2;
@@ -71,7 +71,7 @@ public final class t83 {
             str = "POST";
         } else {
             if (b != 3) {
-                qmb.c();
+                rmb.c();
                 return null;
             }
             str = "HEAD";
@@ -86,7 +86,7 @@ public final class t83 {
         sb.append(", ");
         sb.append(this.g);
         sb.append(", ");
-        return mm9.k(sb, this.h, "]");
+        return nm9.k(sb, this.h, "]");
     }
 
     public t83(long j, Uri uri) {

@@ -1,54 +1,85 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.Map;
+import android.app.Activity;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class dj8 {
-    public byte a;
-    public Object b;
-    public Object c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class dj8 extends TextureView implements TextureView.SurfaceTextureListener {
+    public SurfaceTexture a;
+    public TextureView.SurfaceTextureListener b;
+    public Runnable c;
+    public long d;
 
-    public dj8() {
-        this.b = DesugarCollections.synchronizedMap(new os(0));
-        this.a = (byte) 0;
+    public dj8(Activity activity) {
+        super(activity);
+        setOpaque(false);
+        super.setSurfaceTextureListener(this);
     }
 
-    public final void a(String str, f66 f66Var) {
-        Map map = (Map) this.b;
-        if (map.containsKey(str)) {
-            ue6.j(sw6.p("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
-            return;
+    @Override // android.view.TextureView, android.view.View
+    public final void onAttachedToWindow() {
+        if (this.a != null) {
+            SurfaceTexture surfaceTexture = getSurfaceTexture();
+            SurfaceTexture surfaceTexture2 = this.a;
+            if (surfaceTexture != surfaceTexture2) {
+                setSurfaceTexture(surfaceTexture2);
+            }
         }
-        map.put(str, f66Var);
-        if (this.a > 0) {
-            new ud9(Looper.getMainLooper(), (byte) 4).post(new jz1(this, f66Var, str, (byte) 4));
+        super.onAttachedToWindow();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.a = surfaceTexture;
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
         }
     }
 
-    public final void b(Bundle bundle) {
-        this.a = (byte) 1;
-        this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
-            ((f66) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (surfaceTexture == this.a) {
+            post(new n68(this, surfaceTexture, (byte) 19));
+            return false;
+        }
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
         }
     }
 
-    public final void c(Bundle bundle) {
-        if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
-                Bundle bundle2 = new Bundle();
-                ((f66) entry.getValue()).onSaveInstanceState(bundle2);
-                bundle.putBundle((String) entry.getKey(), bundle2);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        if (this.c != null) {
+            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
+                Runnable runnable = this.c;
+                this.c = null;
+                runnable.run();
             }
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public dj8(int i) {
-        this.a = i;
+    public void setFirstFrameCallback(Runnable runnable) {
+        this.c = runnable;
+        SurfaceTexture surfaceTexture = this.a;
+        this.d = surfaceTexture != null ? surfaceTexture.getTimestamp() : 0L;
+    }
+
+    @Override // android.view.TextureView
+    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = surfaceTextureListener;
     }
 }

@@ -2,7 +2,7 @@
 
 import android.graphics.Color;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class yn2 {
     public static final ThreadLocal a = new ThreadLocal();
@@ -113,7 +113,7 @@ public abstract class yn2 {
 
     public static void d(int i, int i2, int i3, double[] dArr) {
         if (dArr.length != 3) {
-            ue6.j("outXyz must have a length of 3.");
+            te6.i("outXyz must have a length of 3.");
             return;
         }
         double d = i / 255.0d;
@@ -141,7 +141,7 @@ public abstract class yn2 {
 
     public static double g(int i, int i2) {
         if (Color.alpha(i2) != 255) {
-            x22.d(Integer.toHexString(i2), "background can not be translucent: #");
+            x22.b(Integer.toHexString(i2), "background can not be translucent: #");
             return 0.0d;
         }
         if (Color.alpha(i) < 255) {
@@ -165,13 +165,13 @@ public abstract class yn2 {
 
     public static int i(float f, int i, int i2) {
         int alpha = Color.alpha(i2);
-        int i3 = nr7.d4;
+        int i3 = or7.d4;
         if (alpha != 255) {
-            x22.d(Integer.toHexString(i2), "background can not be translucent: #");
+            x22.b(Integer.toHexString(i2), "background can not be translucent: #");
             return 0;
         }
         double d = f;
-        if (g(o(i, nr7.d4), i2) < d) {
+        if (g(o(i, or7.d4), i2) < d) {
             return -1;
         }
         int i4 = 0;
@@ -192,7 +192,7 @@ public abstract class yn2 {
         double d2 = dArr[1];
         double d3 = dArr[2];
         if (dArr.length != 3) {
-            ue6.j("outLab must have a length of 3.");
+            te6.i("outLab must have a length of 3.");
             return;
         }
         double n = n(d / 95.047d);
@@ -206,7 +206,7 @@ public abstract class yn2 {
     public static int k(int i, int i2) {
         int alpha = Color.alpha(i2);
         int alpha2 = Color.alpha(i);
-        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / nr7.d4);
+        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / or7.d4);
         return Color.argb(i3, l(Color.red(i), alpha2, Color.red(i2), alpha, i3), l(Color.green(i), alpha2, Color.green(i2), alpha, i3), l(Color.blue(i), alpha2, Color.blue(i2), alpha, i3));
     }
 
@@ -214,14 +214,14 @@ public abstract class yn2 {
         if (i5 == 0) {
             return 0;
         }
-        return pp1.h(nr7.d4, i2, i3 * i4, (i * nr7.d4) * i2) / (i5 * nr7.d4);
+        return pp1.h(or7.d4, i2, i3 * i4, (i * or7.d4) * i2) / (i5 * or7.d4);
     }
 
     public static int m(int i) {
         if (i < 0) {
             return 0;
         }
-        return Math.min(i, nr7.d4);
+        return Math.min(i, or7.d4);
     }
 
     public static double n(double d) {
@@ -232,7 +232,7 @@ public abstract class yn2 {
         if (i2 >= 0 && i2 <= 255) {
             return (i & 16777215) | (i2 << 24);
         }
-        ue6.j("alpha must be between 0 and 255.");
+        te6.i("alpha must be between 0 and 255.");
         return 0;
     }
 }

@@ -3,41 +3,41 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class hx3 extends pnc {
+public final class hx3 extends tnc {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ Context b;
-    public final /* synthetic */ jy3 c;
+    public final /* synthetic */ iy3 c;
 
-    public hx3(jy3 jy3Var, boolean z, Context context) {
-        this.c = jy3Var;
+    public hx3(iy3 iy3Var, boolean z, Context context) {
+        this.c = iy3Var;
         this.a = z;
         this.b = context;
     }
 
-    @Override // pnc
+    @Override // tnc
     public final void b(View view, int i, int i2) {
-        tx3 tx3Var = (tx3) view;
+        sx3 sx3Var = (sx3) view;
         if (this.a) {
             i = 1;
         }
-        tx3Var.a(i);
+        sx3Var.a(i);
     }
 
-    @Override // pnc
+    @Override // tnc
     public final View d(int i) {
         Context context = this.b;
-        jy3 jy3Var = this.c;
-        return i == 1 ? new sx3(jy3Var, context) : new yx3(jy3Var, context);
+        iy3 iy3Var = this.c;
+        return i == 1 ? new rx3(iy3Var, context) : new xx3(iy3Var, context);
     }
 
-    @Override // pnc
+    @Override // tnc
     public final int e() {
         return this.a ? 1 : 3;
     }
 
-    @Override // pnc
+    @Override // tnc
     public final int h(int i) {
         return (i == 0 || i == 1) ? 0 : 1;
     }

@@ -6,7 +6,7 @@ import j$.util.Objects;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class y11 implements View.OnLayoutChangeListener {
     public final /* synthetic */ boolean a;
@@ -27,8 +27,8 @@ public final class y11 implements View.OnLayoutChangeListener {
             l21Var.onShow();
             e eVar = h31Var.g;
             boolean z = this.a;
-            if (z && (eVar instanceof knc)) {
-                eVar = ((knc) eVar).b0();
+            if (z && (eVar instanceof onc)) {
+                eVar = ((onc) eVar).c0();
             }
             FrameLayout frameLayout = h31Var.h;
             if (eVar == null || (d21Var = eVar.getBulletinDelegate()) == null) {
@@ -46,8 +46,8 @@ public final class y11 implements View.OnLayoutChangeListener {
                 d21Var = new jg0(eVar, b);
                 h31Var.q = d21Var;
             }
-            tua tuaVar = h31Var.d;
-            if (tuaVar == null || !tuaVar.f) {
+            uua uuaVar = h31Var.d;
+            if (uuaVar == null || !uuaVar.f) {
                 h31Var.p = d21Var != null ? d21Var.e(h31Var.a) : 0;
             }
             d21 d21Var2 = h31Var.q;

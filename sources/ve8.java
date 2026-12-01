@@ -1,64 +1,31 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ve8 implements Runnable {
+public final /* synthetic */ class ve8 implements qjc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
-    public final /* synthetic */ Bitmap c;
+    public final /* synthetic */ tr6 b;
 
-    public /* synthetic */ ve8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
+    public /* synthetic */ ve8(tr6 tr6Var, byte b) {
         this.a = b;
-        this.b = photoViewer;
-        this.c = bitmap;
+        this.b = tr6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qjc
+    public final void a(qh4 qh4Var) {
         byte b = this.a;
-        Bitmap bitmap = this.c;
-        PhotoViewer photoViewer = this.b;
+        tr6 tr6Var = this.b;
         switch (b) {
             case 0:
                 Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.f(bitmap);
-                gl.d3(new ve8(photoViewer, bitmap, (byte) 5));
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                photoViewer.f(bitmap);
-                gl.d3(new ve8(photoViewer, bitmap, (byte) 4));
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.e9;
-                photoViewer.f(bitmap);
-                gl.d3(new ve8(photoViewer, bitmap, (byte) 6));
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.e9;
-                photoViewer.f(bitmap);
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.e9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.e9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
+                qh4Var.c(new sq3(tr6Var));
                 break;
             default:
-                Drawable[] drawableArr7 = PhotoViewer.e9;
-                photoViewer.B4.f0(bitmap);
-                photoViewer.s5.setUndoCutState(true);
-                photoViewer.k2(true, true);
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                qh4Var.c(new sq3(tr6Var));
                 break;
         }
     }

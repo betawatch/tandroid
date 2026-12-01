@@ -1,67 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class ha4 extends c4 {
-    public static final Parcelable.Creator<ha4> CREATOR = new ujd(18);
-    public final String a;
-    public final int b;
-    public final long c;
-    public final boolean d;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class ha4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ ja4 a;
 
-    public ha4(String str, int i, long j, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public ha4(ja4 ja4Var) {
+        this.a = ja4Var;
     }
 
-    public final long b() {
-        long j = this.c;
-        return j == -1 ? this.b : j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ha4) {
-            ha4 ha4Var = (ha4) obj;
-            if (r0f.a(this.a, ha4Var.a) && b() == ha4Var.b() && this.d == ha4Var.d) {
-                return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ja4 ja4Var = this.a;
+        fp8 fp8Var = ja4Var.n;
+        TextView textView = ja4Var.h;
+        n09 n09Var = ja4Var.f;
+        if (ja4Var.x) {
+            n09Var.setVisibility(4);
+            textView.setVisibility(4);
+            fp8Var.setVisibility(0);
+        } else {
+            if (ja4Var.w) {
+                n09Var.setVisibility(4);
+            } else {
+                textView.setVisibility(4);
             }
+            fp8Var.setVisibility(8);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        ap4 ap4Var = new ap4(this);
-        ap4Var.a(this.a, "name");
-        ap4Var.a(Long.valueOf(b()), "version");
-        ap4Var.a(Boolean.valueOf(this.d), "is_fully_rolled_out");
-        return ap4Var.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 1, this.a);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        long b = b();
-        x3f.q(parcel, 3, 8);
-        parcel.writeLong(b);
-        x3f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        x3f.s(parcel, r);
-    }
-
-    public ha4(String str, long j) {
-        this(str, -1, j, false);
     }
 }

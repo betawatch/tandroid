@@ -1,149 +1,713 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
 import android.opengl.GLUtils;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.TextureView;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import javax.microedition.khronos.egl.EGL10;
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.egl.EGLContext;
 import javax.microedition.khronos.egl.EGLDisplay;
 import javax.microedition.khronos.egl.EGLSurface;
 import javax.microedition.khronos.opengles.GL10;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class gv4 extends Thread {
-    public final SurfaceTexture a;
-    public volatile boolean b;
-    public boolean c;
-    public final /* synthetic */ hv4 d;
+public class gv4 extends TextureView implements TextureView.SurfaceTextureListener, xsb {
+    public volatile int E;
+    public int F;
+    public int G;
+    public volatile boolean H;
+    public volatile boolean I;
+    public boolean J;
+    public volatile fv4 K;
+    public final int L;
+    public final short M;
+    public boolean N;
+    public final byte O;
+    public int P;
+    public final ArrayList Q;
+    public boolean R;
+    public e0b S;
+    public final byte T;
+    public volatile boolean U;
+    public final int[] V;
+    public final int[] W;
+    public boolean a;
+    public volatile boolean a0;
+    public wu4 b;
+    public volatile Runnable b0;
+    public SurfaceTexture c;
+    public final GestureDetector c0;
+    public final Object d;
+    public ValueAnimator d0;
+    public wu4 e;
+    public AnimatorSet e0;
+    public EGLDisplay f;
+    public final cv4 f0;
+    public final yu4 g0;
+    public EGLSurface h;
+    public final yu4 h0;
+    public final yu4 i0;
+    public EGLContext n;
+    public EGL10 r;
+    public EGLConfig s;
+    public GL10 w;
+    public long x;
+    public volatile int y;
 
-    public gv4(hv4 hv4Var, SurfaceTexture surfaceTexture) {
-        this.d = hv4Var;
-        this.a = surfaceTexture;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v11, types: [int, short] */
+    /* JADX WARN: Type inference failed for: r2v5, types: [yu4] */
+    /* JADX WARN: Type inference failed for: r2v6, types: [yu4] */
+    /* JADX WARN: Type inference failed for: r2v7, types: [yu4] */
+    public gv4(Context context, int i, int i2) {
+        super(context);
+        this.d = new Object();
+        this.H = true;
+        int i3 = 0;
+        this.I = false;
+        this.J = false;
+        this.N = true;
+        this.Q = new ArrayList();
+        this.V = new int[1];
+        this.W = new int[1];
+        this.e0 = new AnimatorSet();
+        final byte b = 0;
+        this.f0 = new cv4(this, (byte) 0);
+        this.g0 = new ValueAnimator.AnimatorUpdateListener(this) { // from class: yu4
+            public final /* synthetic */ gv4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b2 = b;
+                gv4 gv4Var = this.b;
+                switch (b2) {
+                    case 0:
+                        gv4Var.b.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        break;
+                    case 1:
+                        gv4Var.b.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        break;
+                    default:
+                        gv4Var.b.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        break;
+                }
+            }
+        };
+        final byte b2 = 1;
+        this.h0 = new ValueAnimator.AnimatorUpdateListener(this) { // from class: yu4
+            public final /* synthetic */ gv4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b22 = b2;
+                gv4 gv4Var = this.b;
+                switch (b22) {
+                    case 0:
+                        gv4Var.b.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        break;
+                    case 1:
+                        gv4Var.b.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        break;
+                    default:
+                        gv4Var.b.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        break;
+                }
+            }
+        };
+        final byte b3 = 2;
+        this.i0 = new ValueAnimator.AnimatorUpdateListener(this) { // from class: yu4
+            public final /* synthetic */ gv4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b22 = b3;
+                gv4 gv4Var = this.b;
+                switch (b22) {
+                    case 0:
+                        gv4Var.b.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        break;
+                    case 1:
+                        gv4Var.b.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        break;
+                    default:
+                        gv4Var.b.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        break;
+                }
+            }
+        };
+        this.T = i2;
+        this.O = (i2 == 1 || i2 == 4 || i2 == 3) ? (byte) 1 : (byte) 5;
+        this.M = (int) (i2 == 4 ? 0L : 2000L);
+        setOpaque(false);
+        setRenderer(new wu4(context, i, i2));
+        this.L = (int) gl.r;
+        setSurfaceTextureListener(this);
+        GestureDetector gestureDetector = new GestureDetector(context, new bv4(this, i2));
+        this.c0 = gestureDetector;
+        gestureDetector.setIsLongpressEnabled(true);
+        while (true) {
+            byte b4 = this.O;
+            ArrayList arrayList = this.Q;
+            if (i3 >= b4) {
+                Collections.shuffle(arrayList);
+                return;
+            }
+            i3 = nf4.g(i3, i3, 1, arrayList);
+        }
     }
 
     public final void a() {
-        hv4 hv4Var;
-        xu4 xu4Var;
-        hv4 hv4Var2 = this.d;
-        EGL10 egl10 = (EGL10) EGLContext.getEGL();
-        hv4Var2.r = egl10;
-        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
-        hv4Var2.f = eglGetDisplay;
-        EGLDisplay eGLDisplay = EGL10.EGL_NO_DISPLAY;
-        EGL10 egl102 = hv4Var2.r;
-        if (eglGetDisplay == eGLDisplay) {
-            kic.e(GLUtils.getEGLErrorString(egl102.eglGetError()), "eglGetDisplay failed ");
-            return;
+        ValueAnimator valueAnimator = this.d0;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.d0.cancel();
+            this.d0 = null;
         }
-        if (!egl102.eglInitialize(eglGetDisplay, new int[2])) {
-            kic.e(GLUtils.getEGLErrorString(hv4Var2.r.eglGetError()), "eglInitialize failed ");
-            return;
-        }
-        byte b = 1;
-        int[] iArr = new int[1];
-        EGLConfig[] eGLConfigArr = new EGLConfig[1];
-        int[] iArr2 = l44.l(hv4Var2.getContext()).h() ? new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12344} : new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12326, 0, 12338, 1, 12337, hv4Var2.getMsaaSamples(), 12344};
-        hv4Var2.s = null;
-        if (!l44.l(hv4Var2.getContext()).h() && hv4Var2.r.eglChooseConfig(hv4Var2.f, iArr2, eGLConfigArr, 1, iArr) && iArr[0] != 0) {
-            hv4Var2.s = eGLConfigArr[0];
-        } else if (!hv4Var2.r.eglChooseConfig(hv4Var2.f, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12326, 0, 12344}, eGLConfigArr, 1, iArr)) {
-            x22.d(GLUtils.getEGLErrorString(hv4Var2.r.eglGetError()), "eglChooseConfig failed ");
-            return;
-        } else if (iArr[0] > 0) {
-            hv4Var2.s = eGLConfigArr[0];
-        }
-        EGLConfig eGLConfig = hv4Var2.s;
-        if (eGLConfig == null) {
-            kk4.j("eglConfig not initialized");
-            return;
-        }
-        int i = hv4Var2.T == 4 ? 3 : 2;
-        EGL10 egl103 = hv4Var2.r;
-        EGLDisplay eGLDisplay2 = hv4Var2.f;
-        EGLContext eGLContext = EGL10.EGL_NO_CONTEXT;
-        EGLContext eglCreateContext = egl103.eglCreateContext(eGLDisplay2, eGLConfig, eGLContext, new int[]{12440, i, 12344});
-        hv4Var2.n = eglCreateContext;
-        if (eglCreateContext == null || eglCreateContext == eGLContext) {
-            s5d.g(hv4Var2.r.eglGetError(), "eglCreateContext failed: ");
-            return;
-        }
-        hv4Var2.c();
-        hv4Var2.h = hv4Var2.r.eglCreateWindowSurface(hv4Var2.f, hv4Var2.s, hv4Var2.c, null);
-        hv4Var2.c();
-        EGLSurface eGLSurface = hv4Var2.h;
-        if (eGLSurface == null || eGLSurface == EGL10.EGL_NO_SURFACE) {
-            int eglGetError = hv4Var2.r.eglGetError();
-            if (eglGetError != 12299) {
-                kic.e(GLUtils.getEGLErrorString(eglGetError), "eglCreateWindowSurface failed ");
-                return;
-            }
-            ae4.d("eglCreateWindowSurface returned EGL10.EGL_BAD_NATIVE_WINDOW");
-        } else if (!hv4Var2.r.eglMakeCurrent(hv4Var2.f, eGLSurface, eGLSurface, hv4Var2.n)) {
-            kic.e(GLUtils.getEGLErrorString(hv4Var2.r.eglGetError()), "eglMakeCurrent failed ");
-            return;
-        } else {
-            hv4Var2.c();
-            hv4Var2.w = (GL10) hv4Var2.n.getGL();
-            hv4Var2.c();
-        }
-        this.d.d();
-        long nanoTime = System.nanoTime();
-        while (!this.b) {
-            synchronized (this.d) {
-                if (this.d.I && (xu4Var = (hv4Var = this.d).b) != null) {
-                    hv4Var.f(xu4Var);
-                    this.d.I = false;
-                }
-            }
-            hv4 hv4Var3 = this.d;
-            if (hv4Var3.b != null && !hv4Var3.H) {
-                long nanoTime2 = System.nanoTime();
-                this.d.e((nanoTime2 - nanoTime) / 1.0E9f);
-                if (!this.c) {
-                    this.c = true;
-                    gl.d3(new fv4(this, b));
-                }
-                nanoTime = nanoTime2;
-            }
-            try {
-                hv4 hv4Var4 = this.d;
-                if (hv4Var4.b == null || hv4Var4.H) {
-                    Thread.sleep(100L);
-                } else {
-                    long nanoTime3 = this.d.x - (System.nanoTime() - nanoTime);
-                    if (nanoTime3 > 0) {
-                        Thread.sleep(nanoTime3 / 1000000, (int) (nanoTime3 % 1000000));
-                    }
-                }
-            } catch (InterruptedException unused) {
-            }
+        AnimatorSet animatorSet = this.e0;
+        if (animatorSet != null) {
+            animatorSet.removeAllListeners();
+            this.e0.cancel();
+            this.e0 = null;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v4, types: [hv4] */
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        synchronized (this.d.d) {
-            if (this.b) {
-                return;
+    public final void b() {
+        if (this.n.equals(this.r.eglGetCurrentContext()) && this.h.equals(this.r.eglGetCurrentSurface(12377))) {
+            return;
+        }
+        c();
+        EGL10 egl10 = this.r;
+        EGLDisplay eGLDisplay = this.f;
+        EGLSurface eGLSurface = this.h;
+        if (egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.n)) {
+            c();
+        } else {
+            nic.e(GLUtils.getEGLErrorString(this.r.eglGetError()), "eglMakeCurrent failed ");
+        }
+    }
+
+    public final void c() {
+        if (this.r.eglGetError() != 12288) {
+            zd4.d("cannot swap buffers!");
+        }
+    }
+
+    public final void d() {
+        int glGetError = this.w.glGetError();
+        if (glGetError == 0 || this.T != 4) {
+            return;
+        }
+        a95.n(Integer.toHexString(glGetError), "Diamond GL error: 0x");
+    }
+
+    public final synchronized void e(float f) {
+        int i;
+        b();
+        if (this.b != null) {
+            int i2 = this.E;
+            int i3 = this.y;
+            if (this.U) {
+                this.r.eglQuerySurface(this.f, this.h, 12375, this.V);
+                this.r.eglQuerySurface(this.f, this.h, 12374, this.W);
+                int i4 = this.V[0];
+                if (i4 > 0 && (i = this.W[0]) > 0 && (i4 != i2 || i != i3)) {
+                    this.c.setDefaultBufferSize(i2, i3);
+                    i2 = this.V[0];
+                    i3 = this.W[0];
+                }
             }
-            hv4 hv4Var = this.d;
-            hv4Var.c = this.a;
-            hv4Var.I = true;
+            if (i2 != this.F || i3 != this.G) {
+                this.F = i2;
+                this.G = i3;
+                this.b.onSurfaceChanged(this.w, i2, i3);
+            }
+            wu4 wu4Var = this.b;
+            wu4Var.G = f;
+            wu4Var.onDrawFrame(this.w);
+        }
+        d();
+        if (!this.r.eglSwapBuffers(this.f, this.h) && this.T == 4) {
+            throw new IllegalStateException("Diamond buffer swap failed: " + this.r.eglGetError());
+        }
+    }
+
+    public final synchronized void f(wu4 wu4Var) {
+        if (wu4Var != null) {
+            this.e = wu4Var;
+            wu4Var.onSurfaceCreated(this.w, this.s);
+            this.F = this.E;
+            int i = this.y;
+            this.G = i;
+            wu4Var.onSurfaceChanged(this.w, this.F, i);
+        }
+    }
+
+    public int getMaxFrameRate() {
+        return this.T == 4 ? wja.o() == 2 ? 60 : 30 : this.L;
+    }
+
+    public int getMsaaSamples() {
+        return 4;
+    }
+
+    public float getRenderScale() {
+        return 1.0f;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x001b, code lost:
+    
+        if (r2 != null) goto L18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0028, code lost:
+    
+        r6.e = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x002a, code lost:
+    
+        r2 = r6.r;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x002c, code lost:
+    
+        if (r2 == null) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x002e, code lost:
+    
+        r3 = r6.f;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x0030, code lost:
+    
+        if (r3 == null) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0034, code lost:
+    
+        if (r3 == javax.microedition.khronos.egl.EGL10.EGL_NO_DISPLAY) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x0036, code lost:
+    
+        r4 = javax.microedition.khronos.egl.EGL10.EGL_NO_SURFACE;
+        r5 = javax.microedition.khronos.egl.EGL10.EGL_NO_CONTEXT;
+        r2.eglMakeCurrent(r3, r4, r4, r5);
+        r2 = r6.h;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x003f, code lost:
+    
+        if (r2 == null) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0041, code lost:
+    
+        if (r2 == r4) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0043, code lost:
+    
+        r6.r.eglDestroySurface(r6.f, r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x004a, code lost:
+    
+        r2 = r6.n;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x004c, code lost:
+    
+        if (r2 == null) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x004e, code lost:
+    
+        if (r2 == r5) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0050, code lost:
+    
+        r6.r.eglDestroyContext(r6.f, r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0067, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0068, code lost:
+    
+        r6.h = null;
+        r6.n = null;
+        r6.f = null;
+        r6.w = null;
+        r6.c = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x0072, code lost:
+    
+        throw r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0058, code lost:
+    
+        r2 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x0059, code lost:
+    
+        zd4.g(r2, true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0026, code lost:
+    
+        r2.c = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x0024, code lost:
+    
+        if (r2 == null) goto L19;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void i() {
+        wu4 wu4Var;
+        no5 no5Var;
+        try {
             try {
-                try {
-                    a();
-                } catch (Exception e) {
-                    if (!this.b) {
-                        ae4.g(e, true);
-                        gl.d3(new fv4(this, (byte) 0));
+                wu4 wu4Var2 = this.e;
+                if (wu4Var2 != null && (no5Var = wu4Var2.c) != null) {
+                    ym3 ym3Var = no5Var.a;
+                    if (ym3Var != null) {
+                        ym3Var.b();
+                        no5Var.a = null;
+                    } else {
+                        GLES20.glDeleteProgram(no5Var.f);
                     }
                 }
-            } finally {
-                this.d.i();
+                wu4Var = this.e;
+            } catch (Exception e) {
+                zd4.g(e, true);
+                wu4Var = this.e;
             }
+        } catch (Throwable th) {
+            wu4 wu4Var3 = this.e;
+            if (wu4Var3 != null) {
+                wu4Var3.c = null;
+            }
+            this.e = null;
+            throw th;
         }
+    }
+
+    public final void j(long j) {
+        cv4 cv4Var = this.f0;
+        gl.r(cv4Var);
+        if (this.J || !this.N) {
+            return;
+        }
+        gl.e3(cv4Var, j);
+    }
+
+    public final void k(SurfaceTexture surfaceTexture, int i, int i2) {
+        float renderScale = getRenderScale();
+        this.U = renderScale < 1.0f;
+        if (renderScale < 1.0f && i > 0 && i2 > 0) {
+            i = Math.max(1, Math.round(i * renderScale));
+            i2 = Math.max(1, Math.round(i2 * renderScale));
+            surfaceTexture.setDefaultBufferSize(i, i2);
+        }
+        this.E = i;
+        this.y = i2;
+    }
+
+    public final void l() {
+        a();
+        wu4 wu4Var = this.b;
+        float f = wu4Var.d;
+        float f2 = wu4Var.i;
+        float f3 = wu4Var.e;
+        float f4 = f + f2;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+        this.d0 = ofFloat;
+        ofFloat.addUpdateListener(new zu4(this, f, f3, f2, (byte) 0));
+        this.d0.setDuration(600L);
+        this.d0.setInterpolator(new OvershootInterpolator());
+        this.d0.start();
+        e0b e0bVar = this.S;
+        if (e0bVar != null) {
+            e0bVar.b(Math.abs(f4));
+        }
+        j(this.M);
+    }
+
+    public final void m(long j) {
+        wu4 wu4Var = this.b;
+        if (wu4Var != null) {
+            wu4Var.d = -180.0f;
+            gl.e3(new cv4(this, (byte) 1), j);
+        }
+    }
+
+    public void n() {
+        if (this.R && this.N) {
+            int i = this.P;
+            ArrayList arrayList = this.Q;
+            int intValue = ((Integer) arrayList.get(i)).intValue();
+            int i2 = this.P + 1;
+            this.P = i2;
+            if (i2 >= arrayList.size()) {
+                Collections.shuffle(arrayList);
+                this.P = 0;
+            }
+            yu4 yu4Var = this.i0;
+            yu4 yu4Var2 = this.h0;
+            if (intValue == 0) {
+                int abs = Math.abs(Utilities.b.nextInt() % 4);
+                this.e0 = new AnimatorSet();
+                byte b = this.T;
+                if (b == 4) {
+                    float f = this.b.d;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 360.0f + f);
+                    ofFloat.addUpdateListener(yu4Var2);
+                    ofFloat.setDuration(12000L);
+                    ofFloat.setInterpolator(new LinearInterpolator());
+                    this.e0.playTogether(ofFloat);
+                } else if (abs != 0 || b == 1 || b == 3) {
+                    int i3 = (b == 1 || b == 3) ? 360 : 485;
+                    if (abs == 2) {
+                        i3 = -i3;
+                    }
+                    float f2 = i3;
+                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.b.i, f2);
+                    ofFloat2.addUpdateListener(yu4Var2);
+                    ofFloat2.setDuration(3000L);
+                    ofFloat2.setInterpolator(q53.h);
+                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(f2, 0.0f);
+                    ofFloat3.addUpdateListener(yu4Var2);
+                    ofFloat3.setDuration(1000L);
+                    ofFloat3.setStartDelay(3000L);
+                    ofFloat3.setInterpolator(gl.H);
+                    this.e0.playTogether(ofFloat2, ofFloat3);
+                } else {
+                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(this.b.i, 48.0f);
+                    ofFloat4.addUpdateListener(yu4Var);
+                    ofFloat4.setDuration(2300L);
+                    ofFloat4.setInterpolator(q53.h);
+                    ValueAnimator ofFloat5 = ValueAnimator.ofFloat(48.0f, 0.0f);
+                    ofFloat5.addUpdateListener(yu4Var);
+                    ofFloat5.setDuration(500L);
+                    ofFloat5.setStartDelay(2300L);
+                    ofFloat5.setInterpolator(gl.H);
+                    this.e0.playTogether(ofFloat4, ofFloat5);
+                }
+                this.e0.addListener(new dv4(this, (byte) 1));
+                this.e0.start();
+                return;
+            }
+            if (intValue == 1) {
+                this.e0 = new AnimatorSet();
+                ValueAnimator ofFloat6 = ValueAnimator.ofFloat(this.b.d, 360.0f);
+                ofFloat6.addUpdateListener(yu4Var2);
+                ofFloat6.setDuration(8000L);
+                ofFloat6.setInterpolator(q53.f);
+                this.e0.playTogether(ofFloat6);
+                this.e0.addListener(new dv4(this, (byte) 0));
+                this.e0.start();
+                return;
+            }
+            if (intValue != 2) {
+                this.e0 = new AnimatorSet();
+                ValueAnimator ofFloat7 = ValueAnimator.ofFloat(this.b.d, 180.0f);
+                ofFloat7.addUpdateListener(yu4Var2);
+                ofFloat7.setDuration(600L);
+                q53 q53Var = q53.f;
+                ofFloat7.setInterpolator(q53Var);
+                ValueAnimator ofFloat8 = ValueAnimator.ofFloat(180.0f, 360.0f);
+                ofFloat8.addUpdateListener(yu4Var2);
+                ofFloat8.setDuration(600L);
+                ofFloat8.setStartDelay(2000L);
+                ofFloat8.setInterpolator(q53Var);
+                this.e0.playTogether(ofFloat7, ofFloat8);
+                this.e0.addListener(new dv4(this, (byte) 2));
+                this.e0.start();
+                return;
+            }
+            this.e0 = new AnimatorSet();
+            ValueAnimator ofFloat9 = ValueAnimator.ofFloat(this.b.d, 184.0f);
+            ofFloat9.addUpdateListener(yu4Var2);
+            ofFloat9.setDuration(600L);
+            q53 q53Var2 = q53.g;
+            ofFloat9.setInterpolator(q53Var2);
+            ValueAnimator ofFloat10 = ValueAnimator.ofFloat(this.b.i, 50.0f);
+            ofFloat10.addUpdateListener(yu4Var);
+            ofFloat10.setDuration(600L);
+            ofFloat10.setInterpolator(q53Var2);
+            ValueAnimator ofFloat11 = ValueAnimator.ofFloat(180.0f, 0.0f);
+            ofFloat11.addUpdateListener(yu4Var2);
+            ofFloat11.setDuration(800L);
+            ofFloat11.setStartDelay(10000L);
+            OvershootInterpolator overshootInterpolator = gl.H;
+            ofFloat11.setInterpolator(overshootInterpolator);
+            ValueAnimator ofFloat12 = ValueAnimator.ofFloat(60.0f, 0.0f);
+            ofFloat12.addUpdateListener(yu4Var);
+            ofFloat12.setDuration(800L);
+            ofFloat12.setStartDelay(10000L);
+            ofFloat12.setInterpolator(overshootInterpolator);
+            ValueAnimator ofFloat13 = ValueAnimator.ofFloat(0.0f, 2.0f, -3.0f, 2.0f, -1.0f, 2.0f, -3.0f, 2.0f, -1.0f, 0.0f);
+            ofFloat13.addUpdateListener(this.g0);
+            ofFloat13.setDuration(10000L);
+            ofFloat13.setInterpolator(new LinearInterpolator());
+            this.e0.playTogether(ofFloat9, ofFloat10, ofFloat11, ofFloat12, ofFloat13);
+            this.e0.addListener(new dv4(this, (byte) 3));
+            this.e0.start();
+        }
+    }
+
+    public final void o() {
+        fv4 fv4Var = this.K;
+        this.K = null;
+        this.a0 = false;
+        if (fv4Var != null) {
+            fv4Var.b = true;
+            fv4Var.interrupt();
+        }
+    }
+
+    @Override // android.view.TextureView, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.R = true;
+        this.I = true;
+        j(this.M);
+    }
+
+    @Override // android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        a();
+        wu4 wu4Var = this.b;
+        if (wu4Var != null) {
+            wu4Var.d = 0.0f;
+            wu4Var.i = 0.0f;
+            wu4Var.e = 0.0f;
+        }
+        this.R = false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        o();
+        this.a0 = false;
+        this.K = new fv4(this, surfaceTexture);
+        k(surfaceTexture, i, i2);
+        this.x = 1000000000 / Math.max(1, Math.min(this.L, getMaxFrameRate()));
+        this.K.start();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        this.a0 = false;
+        o();
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        k(surfaceTexture, i, i2);
+    }
+
+    @Override // android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            this.a = false;
+            l();
+            getParent().requestDisallowInterceptTouchEvent(false);
+        }
+        return this.c0.onTouchEvent(motionEvent);
+    }
+
+    public void setBackgroundBitmap(Bitmap bitmap) {
+        wu4 wu4Var = this.b;
+        no5 no5Var = wu4Var.c;
+        if (no5Var != null && no5Var.a == null) {
+            no5Var.Z = bitmap;
+        }
+        wu4Var.r = bitmap;
+    }
+
+    public void setDialogVisible(boolean z) {
+        this.J = z;
+        if (!z) {
+            j(this.M);
+        } else {
+            gl.r(this.f0);
+            l();
+        }
+    }
+
+    public void setIdleAnimationEnabled(boolean z) {
+        this.N = z;
+        if (z) {
+            j(this.M);
+        } else {
+            gl.r(this.f0);
+            a();
+        }
+    }
+
+    public void setPaused(boolean z) {
+        boolean z2 = this.H;
+        this.H = z;
+        if (!z2 || z || this.K == null) {
+            return;
+        }
+        this.K.interrupt();
+    }
+
+    public synchronized void setRenderer(wu4 wu4Var) {
+        this.b = wu4Var;
+        this.I = true;
+    }
+
+    public void setStarParticlesView(e0b e0bVar) {
+        this.S = e0bVar;
+    }
+
+    @Override // xsb
+    public final void updateColors() {
+        try {
+            wu4 wu4Var = this.b;
+            if (wu4Var != null) {
+                wu4Var.b();
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    public void g() {
+    }
+
+    public void h() {
+    }
+
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

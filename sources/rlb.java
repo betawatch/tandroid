@@ -1,49 +1,12 @@
 // default package
 
-import java.nio.ByteBuffer;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class rlb extends bqb {
+    public static final /* synthetic */ int M = 0;
+    public byte L;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class rlb extends h2 {
-    public static final /* synthetic */ mi4 f;
-    public static final /* synthetic */ mi4 h;
-    public long[] e;
-
-    static {
-        ba4 ba4Var = new ba4(rlb.class, "SyncSampleBox.java");
-        ba4Var.e(ba4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
-        f = ba4Var.e(ba4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
-        h = ba4Var.e(ba4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
-    }
-
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = e1e.a(wve.g(byteBuffer));
-        this.e = new long[a];
-        for (int i = 0; i < a; i++) {
-            this.e[i] = wve.g(byteBuffer);
-        }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.length);
-        for (long j : this.e) {
-            byteBuffer.putInt((int) j);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e.length << 2) + 8;
-    }
-
-    public final String toString() {
-        d4d b = ba4.b(f, this, this);
-        ug9.a().getClass();
-        ug9.b(b);
-        return mm9.k(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
+    public int getType() {
+        return this.L;
     }
 }

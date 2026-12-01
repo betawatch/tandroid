@@ -1,21 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class n3b implements jr7 {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ yx0[] b;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-    public n3b(boolean[] zArr, yx0[] yx0VarArr) {
-        this.a = zArr;
-        this.b = yx0VarArr;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class n3b extends ClickableSpan {
+    public final /* synthetic */ q2b a;
+
+    public n3b(q2b q2bVar) {
+        this.a = q2bVar;
     }
 
-    @Override // jr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        yx0 yx0Var;
-        if (i == nr7.B3 && this.a[0] && (yx0Var = this.b[0]) != null) {
-            yx0Var.dismiss();
-        }
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a.run();
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

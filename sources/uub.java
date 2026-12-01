@@ -1,36 +1,117 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import android.view.View;
+import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class uub extends FrameLayout {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ Rect b;
-    public final /* synthetic */ svb c;
+public final class uub implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public int b = 0;
+    public final /* synthetic */ uvb c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uub(svb svbVar, Context context, int i, Rect rect) {
-        super(context);
-        this.c = svbVar;
-        this.a = i;
-        this.b = rect;
+    public /* synthetic */ uub(uvb uvbVar, byte b) {
+        this.a = b;
+        this.c = uvbVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        svb svbVar = this.c;
-        Drawable drawable = svbVar.r;
-        Rect rect = this.b;
-        if (this.a == 0) {
-            drawable.setBounds(svbVar.X.getLeft() - rect.left, 0, svbVar.X.getRight() + rect.right, getMeasuredHeight());
-        } else {
-            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        uvb uvbVar = this.c;
+        switch (b) {
+            case 0:
+                uvbVar.H0.setRotation(this.b);
+                this.b -= 45;
+                uvbVar.H0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(q53.g).start();
+                kvb[] kvbVarArr = uvbVar.y0;
+                kvb kvbVar = kvbVarArr[0];
+                if (kvbVar != null) {
+                    Drawable background = kvbVar.getBackground();
+                    if (background instanceof tk7) {
+                        ((tk7) background).v(false);
+                    } else {
+                        ctb ctbVar = uvbVar.w;
+                        if (uvbVar.b == 2) {
+                            uvbVar.j1 += 45;
+                            while (true) {
+                                int i = uvbVar.j1;
+                                if (i >= 360) {
+                                    uvbVar.j1 = i - 360;
+                                } else {
+                                    uvbVar.f1(uvbVar.b1, 0, true);
+                                }
+                            }
+                        } else if (ctbVar != null) {
+                            ctbVar.n += 45;
+                            while (true) {
+                                int i2 = ctbVar.n;
+                                if (i2 >= 360) {
+                                    ctbVar.n = i2 - 360;
+                                } else {
+                                    etb.r1(false, false);
+                                }
+                            }
+                        }
+                    }
+                }
+                kvb kvbVar2 = kvbVarArr[1];
+                if (kvbVar2 != null) {
+                    Drawable background2 = kvbVar2.getBackground();
+                    if (background2 instanceof tk7) {
+                        ((tk7) background2).v(false);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ssb ssbVar = uvbVar.T;
+                uvbVar.I0.setRotation(this.b);
+                this.b -= 45;
+                uvbVar.I0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(q53.g).start();
+                ctb ctbVar2 = uvbVar.w;
+                if (!ctbVar2.i) {
+                    int i3 = ctbVar2.h;
+                    int i4 = ctbVar2.e;
+                    if (i3 != 0) {
+                        if (i4 == 0) {
+                            i4 = ctbVar2.c;
+                        }
+                        ctbVar2.e = ctbVar2.f;
+                        ctbVar2.f = ctbVar2.g;
+                        ctbVar2.g = i3;
+                        ctbVar2.h = i4;
+                        i3 = i4;
+                    } else {
+                        if (i4 == 0) {
+                            i4 = ctbVar2.c;
+                        }
+                        ctbVar2.e = ctbVar2.f;
+                        ctbVar2.f = ctbVar2.g;
+                        ctbVar2.g = i4;
+                    }
+                    uvbVar.X.e(i3, 3);
+                    uvbVar.X.e(ctbVar2.g, 2);
+                    uvbVar.X.e(ctbVar2.f, 1);
+                    p pVar = uvbVar.X;
+                    int i5 = ctbVar2.e;
+                    if (i5 == 0) {
+                        i5 = ctbVar2.c;
+                    }
+                    pVar.e(i5, 0);
+                    uvbVar.M0[1].b(0, ctbVar2.e);
+                    uvbVar.M0[1].b(1, ctbVar2.f);
+                    uvbVar.M0[1].b(2, ctbVar2.g);
+                    uvbVar.M0[1].b(3, ctbVar2.h);
+                    etb.r1(true, true);
+                    uvbVar.w0.l1();
+                    break;
+                } else if (ssbVar.j() != null) {
+                    ssbVar.j().v(false);
+                    break;
+                }
+                break;
         }
-        svbVar.r.draw(canvas);
     }
 }

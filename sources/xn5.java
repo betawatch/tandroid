@@ -1,65 +1,14 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.FrameLayout;
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public interface xn5 {
-    e getBackgroundFragment();
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class xn5 implements zn5 {
+    public IBinder a;
 
-    yx0 getBottomSheet();
-
-    List getFragmentStack();
-
-    e getLastFragment();
-
-    z67 getMessageDrawableOutMediaStart();
-
-    z67 getMessageDrawableOutStart();
-
-    FrameLayout getOverlayContainerView();
-
-    Activity getParentActivity();
-
-    List getPulledDialogs();
-
-    e getSafeLastFragment();
-
-    float getThemeAnimationValue();
-
-    ViewGroup getView();
-
-    Window getWindow();
-
-    void setBackgroundView(View view);
-
-    void setDelegate(tn5 tn5Var);
-
-    void setDrawerLayoutContainer(ls3 ls3Var);
-
-    void setFragmentPanTranslationOffset(int i);
-
-    void setFragmentStack(List list);
-
-    void setHighlightActionButtons(boolean z);
-
-    void setInBubbleMode(boolean z);
-
-    void setIsSheet(boolean z);
-
-    void setNavigationBarColor(int i);
-
-    void setPulledDialogs(List list);
-
-    void setRemoveActionBarExtraHeight(boolean z);
-
-    void setUseAlphaAnimations(boolean z);
-
-    void setWindow(Window window);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

@@ -1,22 +1,334 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class rl4 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public byte e;
-    public byte f;
-    public float g;
-    public float h;
-    public short i;
-    public float j;
-    public float k;
-    public final /* synthetic */ sl4 l;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.View;
+import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-    public rl4(sl4 sl4Var) {
-        this.l = sl4Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public class rl4 extends View {
+    public static final byte E;
+    public static final int[] F;
+    public static final int[] G;
+    public static final int[] H;
+    public static final Paint[] s;
+    public static Drawable[] w;
+    public static Drawable[] x;
+    public static final byte y;
+    public final RectF a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public float e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public final ArrayList r;
+
+    static {
+        y = wja.o() == 0 ? (byte) 50 : (byte) 60;
+        E = wja.o() == 0 ? (byte) 20 : (byte) 30;
+        F = new int[]{-13845272, -6421296, -79102, -187561, -14185218, -10897300};
+        G = new int[]{-1944197, -10498574, -9623, -2399389, -1870160};
+        H = new int[]{-14778113, -15677815, -42601, -26844, -13639175};
+        s = new Paint[6];
+        int i = 0;
+        while (true) {
+            Paint[] paintArr = s;
+            if (i >= paintArr.length) {
+                return;
+            }
+            Paint paint = new Paint(1);
+            paintArr[i] = paint;
+            paint.setColor(F[i]);
+            i++;
+        }
+    }
+
+    public rl4(Context context) {
+        super(context);
+        this.a = new RectF();
+        this.e = 1.0f;
+        this.r = new ArrayList(y + E);
+    }
+
+    private int getHeightForAnimation() {
+        return getMeasuredHeight() == 0 ? ((View) getParent()).getHeight() : getMeasuredHeight();
+    }
+
+    private int getWidthForAnimation() {
+        return getMeasuredWidth() == 0 ? ((View) getParent()).getWidth() : getMeasuredWidth();
+    }
+
+    public final ql4 a(boolean z) {
+        ql4 ql4Var = new ql4(this);
+        try {
+            SecureRandom secureRandom = Utilities.b;
+            byte nextInt = (byte) secureRandom.nextInt(2);
+            ql4Var.a = nextInt;
+            if (this.h && nextInt == 0) {
+                ql4Var.a = (byte) 2;
+                ql4Var.b = (byte) secureRandom.nextInt(G.length);
+            } else if (this.n && secureRandom.nextBoolean()) {
+                ql4Var.a = (byte) 2;
+                ql4Var.b = (byte) secureRandom.nextInt(H.length);
+            } else {
+                ql4Var.b = (byte) secureRandom.nextInt(F.length);
+            }
+            ql4Var.c = (byte) secureRandom.nextInt(2);
+            ql4Var.f = (byte) (secureRandom.nextInt(2) + 1);
+            byte b = ql4Var.a;
+            if (b == 0 || b == 2) {
+                ql4Var.d = (byte) ((secureRandom.nextFloat() * 2.0f) + 4.0f);
+            } else {
+                ql4Var.d = (byte) ((secureRandom.nextFloat() * 4.0f) + 4.0f);
+            }
+            if (z) {
+                ql4Var.h = (-secureRandom.nextFloat()) * getHeightForAnimation() * 1.2f;
+                ql4Var.g = gl.M(5.0f) + secureRandom.nextInt(Math.max(1, getWidthForAnimation() - gl.M(10.0f)));
+                ql4Var.e = ql4Var.f;
+                return ql4Var;
+            }
+            int M = gl.M(secureRandom.nextInt(10) + 4);
+            int heightForAnimation = getHeightForAnimation() / 4;
+            if (ql4Var.c == 0) {
+                ql4Var.g = -M;
+            } else {
+                ql4Var.g = getWidthForAnimation() + M;
+            }
+            ql4Var.j = ((secureRandom.nextFloat() * gl.M(4.0f)) + gl.M(1.2f)) * (ql4Var.c == 0 ? 1 : -1);
+            ql4Var.k = -((secureRandom.nextFloat() * gl.M(4.0f)) + gl.M(4.0f));
+            ql4Var.h = (heightForAnimation / 2) + secureRandom.nextInt(Math.max(1, heightForAnimation << 1));
+            return ql4Var;
+        } catch (Exception e) {
+            zd4.g(e, true);
+            return ql4Var;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x002d, code lost:
+    
+        if (r4 != 14) goto L6;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void c(boolean z) {
+        this.n = z;
+        setLayerType(2, null);
+        boolean z2 = true;
+        this.c = true;
+        this.d = false;
+        this.f = 0;
+        this.e = 1.0f;
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(System.currentTimeMillis());
+        int i = calendar.get(5);
+        if (calendar.get(2) == 1) {
+            boolean z3 = r11.a;
+        }
+        z2 = false;
+        this.h = z2;
+        if (z2) {
+            if (w == null) {
+                w = new Drawable[G.length];
+                int i2 = 0;
+                while (true) {
+                    Drawable[] drawableArr = w;
+                    if (i2 >= drawableArr.length) {
+                        break;
+                    }
+                    drawableArr[i2] = m00.e(a.b, R.drawable.heart_confetti);
+                    w[i2].setColorFilter(new PorterDuffColorFilter(G[i2], PorterDuff.Mode.MULTIPLY));
+                    i2++;
+                }
+            }
+        } else if (z && x == null) {
+            x = new Drawable[H.length];
+            int i3 = 0;
+            while (true) {
+                Drawable[] drawableArr2 = x;
+                if (i3 >= drawableArr2.length) {
+                    break;
+                }
+                drawableArr2[i3] = m00.e(a.b, R.drawable.msg_settings_premium);
+                x[i3].setColorFilter(new PorterDuffColorFilter(H[i3], PorterDuff.Mode.MULTIPLY));
+                i3++;
+            }
+        }
+        byte b = y;
+        int j = Utilities.j(b - this.r.size(), b, b / 3);
+        for (int i4 = 0; i4 < j; i4++) {
+            this.r.add(a(false));
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b;
+        float f;
+        float f2;
+        float B;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        int i = (int) (elapsedRealtime - this.b);
+        this.b = elapsedRealtime;
+        if (i > 18) {
+            i = 16;
+        }
+        ArrayList arrayList = this.r;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (true) {
+            b = 2;
+            if (i2 >= size) {
+                break;
+            }
+            ql4 ql4Var = (ql4) arrayList.get(i2);
+            rl4 rl4Var = ql4Var.l;
+            byte b2 = ql4Var.a;
+            Paint[] paintArr = s;
+            if (b2 == 0) {
+                f = 2.0f;
+                canvas.drawCircle(ql4Var.g, ql4Var.h, gl.M(ql4Var.d), paintArr[ql4Var.b]);
+                f2 = 16.0f;
+            } else {
+                f = 2.0f;
+                if (b2 == 1) {
+                    RectF rectF = rl4Var.a;
+                    f2 = 16.0f;
+                    rectF.set(ql4Var.g - gl.M(ql4Var.d), ql4Var.h - gl.M(2.0f), ql4Var.g + gl.M(ql4Var.d), ql4Var.h + gl.M(2.0f));
+                    canvas.save();
+                    canvas.rotate(ql4Var.i, rectF.centerX(), rectF.centerY());
+                    canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paintArr[ql4Var.b]);
+                    canvas.restore();
+                } else {
+                    f2 = 16.0f;
+                    if (b2 == 2) {
+                        Drawable[] drawableArr = x;
+                        Drawable drawable = drawableArr != null ? drawableArr[ql4Var.b] : null;
+                        Drawable[] drawableArr2 = w;
+                        if (drawableArr2 != null) {
+                            drawable = drawableArr2[ql4Var.b];
+                        }
+                        if (drawable != null) {
+                            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
+                            int intrinsicHeight = drawable.getIntrinsicHeight() / 2;
+                            int i3 = (int) ql4Var.g;
+                            int i4 = (int) ql4Var.h;
+                            drawable.setBounds(i3 - intrinsicWidth, i4 - intrinsicHeight, i3 + intrinsicWidth, i4 + intrinsicHeight);
+                            canvas.save();
+                            canvas.rotate(ql4Var.i, ql4Var.g, ql4Var.h);
+                            float f3 = ql4Var.d / 6.0f;
+                            canvas.scale(f3, f3, ql4Var.g, ql4Var.h);
+                            drawable.draw(canvas);
+                            canvas.restore();
+                        }
+                    }
+                }
+            }
+            rl4 rl4Var2 = ql4Var.l;
+            float f4 = i / f2;
+            float f5 = ql4Var.g;
+            float f6 = ql4Var.j;
+            ql4Var.g = (f6 * f4) + f5;
+            ql4Var.h = (ql4Var.k * f4) + ql4Var.h;
+            if (ql4Var.e != 0) {
+                float M = gl.M(1.0f) * 0.5f;
+                byte b3 = ql4Var.e;
+                float f7 = ql4Var.j;
+                if (b3 == 1) {
+                    float x2 = m00.x(M, f4, 0.05f, f7);
+                    ql4Var.j = x2;
+                    if (x2 >= M) {
+                        ql4Var.e = (byte) 2;
+                    }
+                } else {
+                    float v = pp1.v(M, f4, 0.05f, f7);
+                    ql4Var.j = v;
+                    if (v <= (-M)) {
+                        ql4Var.e = (byte) 1;
+                    }
+                }
+            } else if (ql4Var.c == 0) {
+                if (f6 > 0.0f) {
+                    float f8 = f6 - (0.05f * f4);
+                    ql4Var.j = f8;
+                    if (f8 <= 0.0f) {
+                        ql4Var.j = 0.0f;
+                        ql4Var.e = ql4Var.f;
+                    }
+                }
+            } else if (f6 < 0.0f) {
+                float f9 = (0.05f * f4) + f6;
+                ql4Var.j = f9;
+                if (f9 >= 0.0f) {
+                    ql4Var.j = 0.0f;
+                    ql4Var.e = ql4Var.f;
+                }
+            }
+            float f10 = (-gl.M(1.0f)) / f;
+            float f11 = ql4Var.k;
+            boolean z = f11 < f10;
+            if (f11 > f10) {
+                B = ((gl.M(1.0f) / 3.0f) * f4 * rl4Var2.e) + f11;
+                ql4Var.k = B;
+            } else {
+                B = m00.B(gl.M(1.0f), 3.0f, f4, f11);
+                ql4Var.k = B;
+            }
+            if (z && B > f10) {
+                rl4Var2.f++;
+            }
+            byte b4 = ql4Var.a;
+            if (b4 == 1 || b4 == 2) {
+                short s2 = (short) ((f4 * 10.0f) + ql4Var.i);
+                ql4Var.i = s2;
+                if (s2 > 360) {
+                    ql4Var.i = (short) (s2 - 360);
+                }
+            }
+            if (ql4Var.h >= rl4Var2.getHeightForAnimation()) {
+                arrayList.remove(i2);
+                i2--;
+                size--;
+            }
+            i2++;
+        }
+        if (this.f >= y / 2 && this.e > 0.2f) {
+            if (!this.d) {
+                this.d = true;
+                for (int i5 = 0; i5 < E; i5++) {
+                    arrayList.add(a(true));
+                }
+            }
+            float x3 = nm9.x(i, 16.0f, 0.15f, this.e);
+            this.e = x3;
+            if (x3 < 0.2f) {
+                this.e = 0.2f;
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            invalidate();
+            return;
+        }
+        this.c = false;
+        gl.d3(new lj4(this, b));
+        b();
+    }
+
+    public void b() {
     }
 }

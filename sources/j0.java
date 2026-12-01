@@ -6,7 +6,7 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class j0 extends ReplacementSpan {
     public final Paint a;
@@ -59,7 +59,7 @@ public final class j0 extends ReplacementSpan {
         Paint paint2 = this.a;
         paint2.setColor(color);
         canvas.save();
-        mm9.m(this.n, 2.0f, i4, (this.f / 2.0f) + f, canvas);
+        nm9.m(this.n, 2.0f, i4, (this.f / 2.0f) + f, canvas);
         canvas.drawPath(this.b, paint2);
         canvas.restore();
     }

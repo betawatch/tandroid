@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class fo7 extends yx0 {
     public final vr1 h1;
@@ -19,8 +19,8 @@ public final class fo7 extends yx0 {
     public Integer l1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fo7(Context context, ysb ysbVar, View... viewArr) {
-        super(1, ysbVar, context, true);
+    public fo7(Context context, atb atbVar, View... viewArr) {
+        super(1, atbVar, context, true);
         List asList = Arrays.asList(viewArr);
         ArrayList arrayList = new ArrayList();
         this.i1 = arrayList;
@@ -33,7 +33,7 @@ public final class fo7 extends yx0 {
         this.h1 = vr1Var;
         int i = this.s0;
         vr1Var.setPadding(i, 0, i, gl.n);
-        do7Var.addView(vr1Var, uxe.e(-1, -1, nr7.D1));
+        do7Var.addView(vr1Var, vxe.e(-1, -1, or7.D1));
     }
 
     @Override // yx0
@@ -48,11 +48,11 @@ public final class fo7 extends yx0 {
             this.k1 = frameLayout2;
             frameLayout2.setClipChildren(false);
             this.k1.setClipToPadding(false);
-            this.b.addView(this.k1, uxe.e(-1, -2, 80));
+            this.b.addView(this.k1, vxe.e(-1, -2, 80));
         } else {
             frameLayout.removeAllViews();
         }
-        this.k1.addView(linearLayout, uxe.e(-1, -2, 80));
+        this.k1.addView(linearLayout, vxe.e(-1, -2, 80));
         vr1 vr1Var = this.h1;
         int i = this.s0;
         vr1Var.setPadding(i, 0, i, 0);

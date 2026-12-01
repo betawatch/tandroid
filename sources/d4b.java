@@ -1,130 +1,93 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class d4b extends edc {
-    public static final /* synthetic */ int b = 0;
+public final class d4b extends zy0 implements kr7 {
+    public final FrameLayout O1;
+    public qec P1;
+    public boolean Q1;
 
-    static {
-        edc.h(new d4b());
+    public d4b(Context context, atb atbVar) {
+        super(context, null, false, false, atbVar);
+        ub9 ub9Var = this.j1;
+        int i = this.s0;
+        ub9Var.setPadding(i, 0, i, 0);
+        this.j1.setOnItemClickListener(new l89(this, (byte) 14));
+        fd3 fd3Var = new fd3();
+        fd3Var.m = false;
+        fd3Var.C = false;
+        fd3Var.o(q53.h);
+        fd3Var.n(350L);
+        this.j1.setItemAnimator(fd3Var);
+        int i2 = etb.d6;
+        p0(i2);
+        I(i2);
+        this.k1.setTitle(ue6.M0(2131744798, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.O1 = frameLayout;
+        t96 t96Var = new t96(context, atbVar);
+        frameLayout.setPadding(0, gl.M(11.0f), 0, gl.M(11.0f));
+        t96Var.setTextSize(1, 12.0f);
+        cub.X(t96Var, etb.B6, atbVar);
+        cub.G(t96Var, etb.Xc, atbVar);
+        t96Var.setText(gl.O2(ue6.M0(2131744614, null), -1, 0, new ona((Object) this, (byte) 20), null));
+        t96Var.setGravity(17);
+        t96Var.setMaxWidth(kj5.a(t96Var.getText(), t96Var.getPaint()));
+        frameLayout.addView(t96Var, vxe.e(-2, -1, 17));
+        cub.h(etb.h5, atbVar, frameLayout);
+        this.b.addView(new rl4(getContext()), vxe.c(-1.0f, -1));
+        qec qecVar = this.P1;
+        if (qecVar != null) {
+            qecVar.O(false);
+        }
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        String r;
-        boolean z2;
-        boolean z3;
-        long j;
-        e4b e4bVar = (e4b) view;
-        TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) fdcVar.H;
-        dra draVar = e4bVar.d;
-        ne0 ne0Var = e4bVar.c;
-        ysb ysbVar = e4bVar.b;
-        TextView textView = e4bVar.f;
-        TextView textView2 = e4bVar.e;
-        TextView textView3 = e4bVar.h;
-        TextView textView4 = e4bVar.n;
-        long n = bh3.n(starsSubscription.peer);
-        e4bVar.r = !TextUtils.isEmpty(starsSubscription.title);
-        int i = e4bVar.a;
-        if (n < 0) {
-            TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-n));
-            bc0 bc0Var = new bc0((ysb) null);
-            bc0Var.p(M0);
-            ne0Var.g(M0, bc0Var);
-            r = M0 != null ? M0.title : null;
-            z2 = false;
-        } else {
-            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(n));
-            bc0 bc0Var2 = new bc0((ysb) null);
-            bc0Var2.q(X1);
-            ne0Var.g(X1, bc0Var2);
-            r = ogc.r(X1);
-            z2 = !ogc.v(X1);
+    @Override // zy0
+    public final tb9 B0(ub9 ub9Var) {
+        qec qecVar = new qec(this.j1, getContext(), this.a, 0, true, new cn8(this, (byte) 28), this.H0);
+        this.P1 = qecVar;
+        qecVar.r = false;
+        return qecVar;
+    }
+
+    @Override // zy0
+    public final CharSequence E0() {
+        return ue6.M0(2131744798, null);
+    }
+
+    @Override // yx0
+    public final void F() {
+        super.F();
+        or7.f(this.a).n(this, or7.w3);
+        or7.f(this.a).n(this, or7.z3);
+    }
+
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        qec qecVar;
+        if ((i == or7.w3 || i == or7.z3) && (qecVar = this.P1) != null) {
+            qecVar.O(true);
         }
-        long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-        draVar.l(m00.f(draVar, r, false, null, 0), false);
-        if (TextUtils.isEmpty(starsSubscription.title)) {
-            z3 = z2;
-            j = currentTime;
-            textView2.setVisibility(8);
-        } else {
-            textView2.setVisibility(0);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            if (starsSubscription.photo != null) {
-                rq5 rq5Var = new rq5(14.0f, i, textView2);
-                rq5Var.a(4.0f);
-                rq5Var.f = false;
-                SpannableString spannableString = new SpannableString("x");
-                z3 = z2;
-                j = currentTime;
-                spannableString.setSpan(rq5Var, 0, 1, 33);
-                rq5Var.b.d0(jq5.p(b3d.c(starsSubscription.photo)), "14_14", null, null, 0, 0);
-                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
-            } else {
-                z3 = z2;
-                j = currentTime;
-            }
-            spannableStringBuilder.append(m00.f(draVar, starsSubscription.title, false, null, 0));
-            textView2.setText(spannableStringBuilder);
-        }
-        textView.setTextSize(1, e4bVar.r ? 13.0f : 14.0f);
-        if (starsSubscription.canceled || starsSubscription.bot_canceled) {
-            long j2 = starsSubscription.until_date;
-            textView.setText(ve6.a0(null, null, j2 >= j ? 2131744633 : 2131744639, ve6.u(j2, false)));
-            textView3.setVisibility(8);
-            aub.X(textView4, ctb.nk, ysbVar);
-            textView4.setText(ve6.M0(starsSubscription.bot_canceled ? z3 ? 2131744624 : 2131744623 : 2131744622, null));
-        } else {
-            long j3 = starsSubscription.until_date;
-            if (j3 < j) {
-                textView.setText(ve6.a0(null, null, 2131744639, ve6.u(j3, false)));
-                textView3.setVisibility(8);
-                yo8.x(textView4, ctb.nk, ysbVar, null, 2131744621);
-            } else {
-                textView.setText(ve6.a0(null, null, 2131744626, ve6.u(j3, false)));
-                textView3.setVisibility(0);
-                textView3.setText(l4b.a1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
-                aub.X(textView4, ctb.z6, ysbVar);
-                int i2 = starsSubscription.pricing.period;
-                if (i2 == 2592000) {
-                    textView4.setText(ve6.M0(2131744705, null));
-                } else if (i2 == 60) {
-                    textView4.setText("per minute");
-                } else if (i2 == 300) {
-                    textView4.setText("per 5 minutes");
-                }
+    }
+
+    @Override // yx0, android.app.Dialog
+    public final void show() {
+        as1 as1Var;
+        long j = j2b.v(this.a, false).m().amount;
+        e Q = LaunchActivity.Q();
+        if (Q instanceof ov1) {
+            ov1 ov1Var = (ov1) Q;
+            if (ov1Var.X7() && (as1Var = ov1Var.a0) != null) {
+                as1Var.V();
             }
         }
-        e4bVar.s = z;
-        e4bVar.setWillNotDraw(!z);
-    }
-
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new e4b(i, ysbVar, context);
-    }
-
-    @Override // edc
-    public final boolean e(fdc fdcVar, fdc fdcVar2) {
-        Object obj = fdcVar.H;
-        if (!(obj instanceof TL_stars.StarsSubscription)) {
-            return false;
-        }
-        Object obj2 = fdcVar2.H;
-        if (obj2 instanceof TL_stars.StarsSubscription) {
-            return TextUtils.equals(((TL_stars.StarsSubscription) obj).id, ((TL_stars.StarsSubscription) obj2).id);
-        }
-        return false;
+        super.show();
+        or7.f(this.a).b(this, or7.w3);
+        or7.f(this.a).b(this, or7.z3);
     }
 }

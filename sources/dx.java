@@ -4,7 +4,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class dx {
     public static final /* synthetic */ Unsafe a;
@@ -37,7 +37,7 @@ public abstract /* synthetic */ class dx {
         try {
             a = (Unsafe) field.get(null);
         } catch (IllegalAccessException e2) {
-            qmb.h(e2);
+            rmb.h(e2);
         }
     }
 

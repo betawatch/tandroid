@@ -1,58 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class ahb implements d21 {
-    public final float[] a = new float[2];
-    public final /* synthetic */ bhb b;
+public final class ahb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ chb b;
 
-    public ahb(bhb bhbVar) {
-        this.b = bhbVar;
+    public /* synthetic */ ahb(chb chbVar, byte b) {
+        this.a = b;
+        this.b = chbVar;
     }
 
-    @Override // d21
-    public final boolean a() {
-        return true;
-    }
-
-    @Override // d21
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // d21
-    public final int e(int i) {
-        nhb nhbVar = this.b.y0;
-        xa8 w = nhbVar.w();
-        if (w == null) {
-            return 0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        chb chbVar = this.b;
+        switch (b) {
+            case 0:
+                ohb ohbVar = chbVar.y0;
+                ohbVar.Y = 0.0f;
+                ohbVar.V();
+                break;
+            default:
+                ohb ohbVar2 = chbVar.y0;
+                ohbVar2.X = 0.0f;
+                ohbVar2.a0 = 0.0f;
+                ohbVar2.V();
+                break;
         }
-        ca8 ca8Var = w.S0;
-        bhb bhbVar = nhbVar.s;
-        float[] fArr = this.a;
-        gl.q1(ca8Var, bhbVar, fArr);
-        return (int) (r3.getMeasuredHeight() - (fArr[1] + ca8Var.getMeasuredHeight()));
-    }
-
-    @Override // d21
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // d21
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override // d21
-    public final void b(float f) {
-    }
-
-    @Override // d21
-    public final void c(h31 h31Var) {
-    }
-
-    @Override // d21
-    public final void g(h31 h31Var) {
     }
 }

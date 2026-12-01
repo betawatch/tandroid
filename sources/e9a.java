@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class e9a extends tu4 implements hu4 {
-    public static final e9a a = new e9a(2, g9a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+public final /* synthetic */ class e9a extends su4 implements gu4 {
+    public static final e9a a = new e9a(2, h9a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-    @Override // hu4
+    @Override // gu4
     public final Object invoke(Object obj, Object obj2) {
-        int i = g9a.a;
-        return new h9a(((Number) obj).longValue(), (h9a) obj2, 0);
+        int i = h9a.a;
+        return new i9a(((Number) obj).longValue(), (i9a) obj2, 0);
     }
 }

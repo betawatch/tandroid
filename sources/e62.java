@@ -9,7 +9,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class e62 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -56,7 +56,7 @@ public final class e62 extends AnimatorListenerAdapter {
                 }
                 break;
             default:
-                j9d j9dVar = chatAttachAlertPhotoLayout.x0;
+                k9d k9dVar = chatAttachAlertPhotoLayout.x0;
                 chatAttachAlertPhotoLayout.u1.e();
                 chatAttachAlertPhotoLayout.B1 = false;
                 chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
@@ -76,9 +76,9 @@ public final class e62 extends AnimatorListenerAdapter {
                 if (ycVar != null) {
                     ycVar.setVisibility(8);
                 }
-                if (j9dVar != null) {
-                    j9dVar.setVisibility(8);
-                    j9dVar.setTag(null);
+                if (k9dVar != null) {
+                    k9dVar.setVisibility(8);
+                    k9dVar.setTag(null);
                 }
                 f62 f62Var3 = chatAttachAlertPhotoLayout.K;
                 if (f62Var3 != null) {

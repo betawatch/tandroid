@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a32 implements yt3 {
+public final /* synthetic */ class a32 implements xt3 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ float b;
     public final /* synthetic */ Object c;
@@ -13,8 +13,8 @@ public final /* synthetic */ class a32 implements yt3 {
         this.b = f;
     }
 
-    @Override // yt3
-    public final void a(tua tuaVar, boolean z, float f, float f2) {
+    @Override // xt3
+    public final void a(uua uuaVar, boolean z, float f, float f2) {
         byte b = this.a;
         float f3 = this.b;
         Object obj = this.c;
@@ -31,23 +31,23 @@ public final /* synthetic */ class a32 implements yt3 {
                     break;
                 }
             case 1:
-                wv9 wv9Var = (wv9) obj;
-                xv9 xv9Var = wv9Var.P;
-                if (xv9Var.l0 == tuaVar) {
-                    xv9Var.l0 = null;
+                xv9 xv9Var = (xv9) obj;
+                yv9 yv9Var = xv9Var.P;
+                if (yv9Var.l0 == uuaVar) {
+                    yv9Var.l0 = null;
                     if (!z) {
-                        wv9Var.k(f3);
+                        xv9Var.k(f3);
                         break;
                     }
                 }
                 break;
             default:
-                ugb ugbVar = (ugb) obj;
+                vgb vgbVar = (vgb) obj;
                 if (!z) {
-                    ugbVar.N0.setTranslationY(f3);
-                    ugbVar.N0.L = false;
-                    ugbVar.p2 = null;
-                    ugbVar.q2 = null;
+                    vgbVar.N0.setTranslationY(f3);
+                    vgbVar.N0.L = false;
+                    vgbVar.p2 = null;
+                    vgbVar.q2 = null;
                     break;
                 }
                 break;

@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hg2 implements qi7, ed, ib9, jb9 {
+public final /* synthetic */ class hg2 implements pi7, ed, jb9, kb9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ eh2 b;
 
@@ -13,27 +13,27 @@ public final /* synthetic */ class hg2 implements qi7, ed, ib9, jb9 {
         this.b = eh2Var;
     }
 
-    @Override // jb9
+    @Override // kb9
     public final boolean c(int i, View view) {
         eh2 eh2Var = this.b;
         if (eh2Var.getParentActivity() != null) {
-            bc9 adapter = eh2Var.c.getAdapter();
+            cc9 adapter = eh2Var.c.getAdapter();
             ah2 ah2Var = eh2Var.a;
             if (adapter == ah2Var) {
-                return eh2Var.h0(ah2Var.E(i), false, view);
+                return eh2Var.i0(ah2Var.E(i), false, view);
             }
         }
         return false;
     }
 
-    @Override // ib9
+    @Override // jb9
     public final boolean f0(View view) {
         return false;
     }
 
-    @Override // ib9
+    @Override // jb9
     public final void h(float f, float f2, int i, View view) {
-        this.b.r0(i, view);
+        this.b.s0(i, view);
     }
 
     @Override // ed
@@ -42,7 +42,7 @@ public final /* synthetic */ class hg2 implements qi7, ed, ib9, jb9 {
         eh2 eh2Var = this.b;
         switch (b) {
             case 1:
-                eh2Var.x0();
+                eh2Var.y0();
                 break;
             default:
                 eh2Var.finishFragment();
@@ -50,12 +50,12 @@ public final /* synthetic */ class hg2 implements qi7, ed, ib9, jb9 {
         }
     }
 
-    @Override // qi7
+    @Override // pi7
     public final void run(long j) {
-        this.b.s0(j);
+        this.b.t0(j);
     }
 
-    @Override // ib9
+    @Override // jb9
     public final void H(View view, float f, float f2) {
     }
 }

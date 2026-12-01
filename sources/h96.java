@@ -4,7 +4,7 @@ import android.os.Bundle;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class h96 extends ov1 {
     public boolean Nd;
@@ -27,6 +27,6 @@ public final class h96 extends ov1 {
             return;
         }
         this.Nd = true;
-        p31.b0(this).I(R.raw.contact_check, ve6.a0(null, null, 2131751696, ogc.r(this.Od)), gl.O2(ve6.a0(null, null, 2131751697, ogc.r(this.Pd[0])), -1, 0, new ht((Object) this, this.Qd, (byte) 18), null)).j();
+        p31.b0(this).I(R.raw.contact_check, ue6.a0(null, null, 2131751696, rgc.r(this.Od)), gl.O2(ue6.a0(null, null, 2131751697, rgc.r(this.Pd[0])), -1, 0, new ht((Object) this, this.Qd, (byte) 18), null)).j();
     }
 }

@@ -7,36 +7,36 @@ import java.io.Closeable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class ak7 implements Closeable, k66 {
+public abstract class ak7 implements Closeable, j66 {
     public static final d23 e = new d23("MobileVisionBase", "", (byte) 1);
     public final AtomicBoolean a = new AtomicBoolean(false);
-    public final xl6 b;
+    public final wl6 b;
     public final CancellationTokenSource c;
     public final Executor d;
 
-    public ak7(xl6 xl6Var, Executor executor) {
-        this.b = xl6Var;
+    public ak7(wl6 wl6Var, Executor executor) {
+        this.b = wl6Var;
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         this.c = cancellationTokenSource;
         this.d = executor;
-        xl6Var.b.incrementAndGet();
-        xl6Var.a(executor, xld.a, cancellationTokenSource.getToken()).addOnFailureListener(qcf.f);
+        wl6Var.b.incrementAndGet();
+        wl6Var.a(executor, yld.a, cancellationTokenSource.getToken()).addOnFailureListener(rcf.f);
     }
 
-    public final synchronized Task c(jt5 jt5Var) {
+    public final synchronized Task c(it5 it5Var) {
         if (this.a.get()) {
             return Tasks.forException(new wj7("This detector is already closed!", 14));
         }
-        if (jt5Var.b < 32 || jt5Var.c < 32) {
+        if (it5Var.b < 32 || it5Var.c < 32) {
             return Tasks.forException(new wj7("InputImage width and height should be at least 32!", 3));
         }
-        return this.b.a(this.d, new lpa(this, jt5Var), this.c.getToken());
+        return this.b.a(this.d, new mpa(this, it5Var), this.c.getToken());
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
-    @lw7(b66.ON_DESTROY)
+    @mw7(a66.ON_DESTROY)
     public synchronized void close() {
         if (!this.a.getAndSet(true)) {
             this.c.cancel();

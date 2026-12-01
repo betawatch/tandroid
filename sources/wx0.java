@@ -20,9 +20,9 @@ import java.util.HashSet;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class wx0 extends FrameLayout implements vsb {
+public abstract class wx0 extends FrameLayout implements xsb {
     public float E;
     public boolean F;
     public final Paint G;
@@ -34,7 +34,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
     public boolean e;
     public boolean f;
     public AnimatorSet h;
-    public final c59 n;
+    public final e59 n;
     public final Rect r;
     public final Paint s;
     public boolean w;
@@ -55,7 +55,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
         this.y = 0.0f;
         this.E = 0.0f;
         this.G = new Paint(1);
-        this.n = new c59((byte) 3);
+        this.n = new e59((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -68,7 +68,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
         this.H.k0();
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
         this.H.y(hashSet);
     }
@@ -88,7 +88,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
         this.h.setDuration((int) ((Math.max(0.0f, r1) / gl.a1(false, 0.8f)) * 250.0f));
         this.h.setInterpolator(q53.f);
         this.h.addListener(new vx0(this, b));
-        nr7.e().k(nr7.j1, 512);
+        or7.e().k(or7.j1, 512);
         this.h.start();
     }
 
@@ -99,7 +99,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
         if (i >= 26) {
             int i2 = yx0Var.E0;
             if (i2 >= 0) {
-                paint.setColor(ctb.v0(i2, yx0Var.H0));
+                paint.setColor(etb.v0(i2, yx0Var.H0));
             } else {
                 paint.setColor(yx0Var.F0);
             }
@@ -306,7 +306,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
         if (i4 >= 26) {
             int i5 = yx0Var.E0;
             if (i5 >= 0) {
-                paint3.setColor(ctb.v0(i5, yx0Var.H0));
+                paint3.setColor(etb.v0(i5, yx0Var.H0));
             } else {
                 paint3.setColor(yx0Var.F0);
             }
@@ -332,7 +332,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
         if (yx0Var.n) {
             if ((getMeasuredHeight() - yx0Var.b.getY()) - yx0Var.b.getMeasuredHeight() > gl.M(48.0f)) {
                 int i6 = yx0Var.a0;
-                paint3.setColor(i6 >= 0 ? ctb.v0(i6, yx0Var.H0) : 0);
+                paint3.setColor(i6 >= 0 ? etb.v0(i6, yx0Var.H0) : 0);
                 canvas.drawRect(yx0Var.b.getLeft() + yx0Var.s0, yx0Var.b.getY() + yx0Var.b.getMeasuredHeight(), yx0Var.b.getRight() - yx0Var.s0, getMeasuredHeight(), paint3);
                 return;
             }
@@ -354,7 +354,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
                 }
                 if (yx0Var.b.getY() + yx0Var.b.getMeasuredHeight() >= getMeasuredHeight()) {
                     int i7 = yx0Var.a0;
-                    paint.setColor(i7 >= 0 ? ctb.v0(i7, yx0Var.H0) : 0);
+                    paint.setColor(i7 >= 0 ? etb.v0(i7, yx0Var.H0) : 0);
                     canvas.drawRect(yx0Var.b.getLeft() + yx0Var.s0, yx0Var.b.getY() + yx0Var.b.getMeasuredHeight(), yx0Var.b.getRight() - yx0Var.s0, getMeasuredHeight(), paint);
                     return;
                 }
@@ -410,7 +410,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
         super.onDraw(canvas2);
         if (yx0Var.h && yx0Var.f != null && yx0Var.e != 0) {
             int i = yx0Var.a0;
-            paint.setColor(i >= 0 ? ctb.v0(i, yx0Var.H0) : 0);
+            paint.setColor(i >= 0 ? etb.v0(i, yx0Var.H0) : 0);
             canvas2.drawRect(yx0Var.b.getLeft() + yx0Var.s0, (getMeasuredHeight() - yx0Var.e) - (yx0Var.h ? yx0Var.K() : 0), yx0Var.b.getRight() - yx0Var.s0, getMeasuredHeight() - (yx0Var.h ? yx0Var.K() : 0), paint);
         }
         yx0Var.X();
@@ -543,7 +543,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
                     if (i17 == -1) {
                         i17 = 51;
                     }
-                    int i18 = i17 & nr7.w1;
+                    int i18 = i17 & or7.w1;
                     int i19 = i17 & 7;
                     if (i19 == i14) {
                         i7 = (((i6 - i5) - measuredWidth2) / 2) + layoutParams.leftMargin;
@@ -712,7 +712,7 @@ public abstract class wx0 extends FrameLayout implements vsb {
                 for (int i12 = 0; i12 < childCount; i12++) {
                     View childAt = getChildAt(i12);
                     if (childAt.getVisibility() != 8 && childAt != yx0Var.b) {
-                        if (childAt instanceof ex5) {
+                        if (childAt instanceof dx5) {
                             measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(i11, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30), 0);
                         } else if (!yx0Var.e0(childAt)) {
                             measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(i11, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(i10, TLObject.FLAG_30), 0);
@@ -834,14 +834,14 @@ public abstract class wx0 extends FrameLayout implements vsb {
         super.requestDisallowInterceptTouchEvent(z);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         yx0 yx0Var = this.H;
         try {
             int i = yx0.g1;
             yx0Var.x0();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         yx0Var.l0();
     }

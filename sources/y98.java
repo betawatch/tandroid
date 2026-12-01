@@ -1,60 +1,79 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class y98 implements zt5 {
-    public final /* synthetic */ xa8 a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class y98 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ya8 b;
 
-    public y98(xa8 xa8Var) {
-        this.a = xa8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ y98(ya8 ya8Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = ya8Var;
     }
 
-    @Override // zt5
-    public final void G(sr6 sr6Var, sjc sjcVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        k5 accountInstance3;
-        xa8 xa8Var = this.a;
-        TL_stories.StoryItem storyItem = xa8Var.E1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int x;
+        byte b = this.a;
+        ya8 ya8Var = this.b;
+        switch (b) {
+            case 0:
+                if (ya8Var.v2.getVisibility() == 0 && ya8Var.v2.getLayoutParams().width != (x = (int) (((ya8Var.q2.getX() + ya8Var.q2.getMeasuredWidth()) - ya8Var.v2.getX()) + gl.M(10.0f)))) {
+                    ya8Var.v2.getLayoutParams().width = x;
+                    ya8Var.v2.invalidate();
+                    ya8Var.v2.requestLayout();
+                }
+                super.dispatchDraw(canvas);
+                break;
+            case 1:
+                super.dispatchDraw(canvas);
+                if (ya8Var.t1 && ya8Var.H0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - ya8Var.H0.c()) - gl.M(6.0f), 0.0f);
+                    float e = ya8Var.J0.e(false, ya8Var.L0 ? 1.0f : 0.0f);
+                    canvas.scale(e, e, ya8Var.H0.c() / 2.0f, gl.M(20.0f));
+                    gn gnVar = ya8Var.H0;
+                    gnVar.C = or7.d4;
+                    gnVar.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                if (ya8Var.t1 && ya8Var.G0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - ya8Var.G0.c()) - gl.M(6.0f), 0.0f);
+                    float e2 = ya8Var.I0.e(false, ya8Var.K0 ? 1.0f : 0.0f);
+                    canvas.scale(e2, e2, ya8Var.G0.c() / 2.0f, gl.M(20.0f));
+                    gn gnVar2 = ya8Var.G0;
+                    gnVar2.C = or7.d4;
+                    gnVar2.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
         }
-        storyItem.dialogId = xa8Var.r1;
-        if (sr6Var.b) {
-            accountInstance3 = xa8Var.getAccountInstance();
-            String str = sr6Var.I;
-            nca.a0(sr6Var.x, i, xa8Var.r1, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, sjcVar, sr6Var.a, str, null, sr6Var.n, null, storyItem, z, false, sr6Var.M);
-        } else if (sr6Var.h != null) {
-            accountInstance2 = xa8Var.getAccountInstance();
-            nca.Y(accountInstance2, sr6Var.h, sr6Var.c, null, xa8Var.r1, null, null, null, sr6Var.n, sr6Var.r, null, sr6Var.x, null, sjcVar, z, i, false, sr6Var.a, null, 0L, j, 0L, null);
-        } else if (sr6Var.I != null) {
-            accountInstance = xa8Var.getAccountInstance();
-            nca.Y(accountInstance, sr6Var.I, sr6Var.c, null, xa8Var.r1, null, null, null, sr6Var.n, sr6Var.r, null, sr6Var.x, null, sjcVar, z, i, false, sr6Var.a, null, 0L, j, 0L, null);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        byte b = this.a;
+        ya8 ya8Var = this.b;
+        switch (b) {
+            case 1:
+                return drawable == ya8Var.H0 || super.verifyDrawable(drawable);
+            case 2:
+                return drawable == ya8Var.G0 || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
         }
-        xa8Var.a0(j <= 0);
-    }
-
-    @Override // zt5
-    public final int getClassGuid() {
-        return this.a.p2;
-    }
-
-    @Override // zt5
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override // zt5
-    public final Activity getParentActivity() {
-        return gl.X(this.a.getContext());
-    }
-
-    @Override // zt5
-    public final boolean y() {
-        return false;
     }
 }

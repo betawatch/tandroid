@@ -1,185 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.media.AudioRecord;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
 public final class xn3 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+    public final Object a = new Object();
+    public byte[] b = new byte[320000];
+    public int c;
+    public boolean d;
+    public AudioRecord e;
+    public Thread f;
+    public volatile dp3 g;
+    public double h;
+    public int i;
 
-    public xn3(Context context, yjc yjcVar) {
-        this.d = context.getApplicationContext();
-        this.e = yjcVar;
-        this.c = 15000L;
-        this.h = new zjc();
-        this.g = xlb.a;
-    }
-
-    public static xn3 c(vn3 vn3Var, xb6 xb6Var) {
-        long nativeSessionNew;
-        tn3 tn3Var = (tn3) vn3Var.b;
-        long h = DictationAsr.h(tn3Var);
-        if (h == 0) {
-            return null;
-        }
-        xn3 xn3Var = new xn3(vn3Var, xb6Var);
-        String a = tn3Var.a((String) vn3Var.c);
-        nativeSessionNew = DictationAsr.nativeSessionNew(h, a, a.split(",")[0], vja.o() == 0 ? 2 : 4);
-        xn3Var.c = nativeSessionNew;
-        if (nativeSessionNew != 0) {
-            return xn3Var;
-        }
-        DictationAsr.V(tn3Var);
-        return null;
-    }
-
-    public final void a() {
-        String nativeSessionFinish;
-        long j = this.c;
-        if (j == 0) {
-            return;
-        }
-        nativeSessionFinish = DictationAsr.nativeSessionFinish(j);
-        b(nativeSessionFinish);
-        DictationAsr.nativeSessionFree(this.c);
-        this.c = 0L;
-        DictationAsr.V((tn3) this.e);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00d6  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0158  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x016a  */
-    /* JADX WARN: Removed duplicated region for block: B:60:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(String str) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i;
-        xb6 xb6Var = (xb6) this.f;
-        StringBuilder sb = (StringBuilder) this.g;
-        if (str == null || str.length() <= 2) {
-            return;
-        }
-        boolean z4 = this.b;
-        try {
-            JSONArray jSONArray = new JSONArray(str);
-            z2 = false;
-            for (int i2 = 0; i2 < jSONArray.length(); i2++) {
-                try {
-                    JSONObject jSONObject = jSONArray.getJSONObject(i2);
-                    String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-                    int hashCode = optString.hashCode();
-                    z = true;
-                    if (hashCode != -1354815177) {
-                        if (hashCode != -792934015) {
-                            if (hashCode == 100619) {
-                                try {
-                                    if (optString.equals("eou") && jSONObject.optDouble("p") > 0.5d) {
-                                        z4 = true;
-                                    }
-                                } catch (Exception e) {
-                                    e = e;
-                                    Log.e("Dictation", "tinyasr: unreadable events (" + str.length() + " chars)", e);
-                                    z3 = z4;
-                                    if (z2) {
-                                    }
-                                    i = 0;
-                                    this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
-                                    if (z3) {
-                                    }
-                                }
-                            } else {
-                                continue;
-                            }
-                        } else if (optString.equals("partial")) {
-                            StringBuilder sb2 = new StringBuilder();
-                            this.a = DictationAsr.w(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
-                            DictationAsr.m(sb2, jSONObject.optJSONArray("open"), null);
-                            DictationAsr.m(sb2, jSONObject.optJSONArray("tail"), null);
-                            this.h = sb2.toString();
-                            z2 = true;
-                        }
-                    } else if (optString.equals("commit")) {
-                        DictationAsr.m(sb, jSONObject.optJSONArray("words"), null);
-                        z2 = true;
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    z = true;
-                }
-            }
-            z = true;
-        } catch (Exception e3) {
-            e = e3;
-            z = true;
-            z2 = false;
-        }
-        z3 = z4;
-        if (z2) {
-            String sb3 = sb.toString();
-            String str2 = (String) this.h;
-            boolean z5 = this.a;
-            xb6Var.w++;
-            if (xb6Var.g > sb3.length()) {
-                xb6Var.g = 0;
-            }
-            xb6Var.h = sb3.length();
-            xb6Var.i = str2.isEmpty();
-            String trim = sb3.substring(xb6Var.g).trim();
-            if (trim.length() > 180 && str2.isEmpty()) {
-                gl.d3(new v61((Object) xb6Var, xb6Var.f, (Object) trim, z, (byte) 2));
-                yb6 yb6Var = xb6Var.x;
-                long j = yb6Var.f;
-                yb6Var.f = 1 + j;
-                xb6Var.f = j;
-                xb6Var.g = sb3.length();
-                xb6Var.q.reset();
-                trim = "";
-            }
-            String p = DictationAsr.p(trim, str2, z5);
-            if (!p.equals(xb6Var.j)) {
-                xb6Var.j = p;
-                boolean z6 = 0;
-                gl.d3(new v61((Object) xb6Var, xb6Var.f, (Object) p, z6, (byte) 2));
-                i = z6;
-                this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
-                if (z3 && ((String) this.h).isEmpty() && sb.length() > 0) {
-                    sb.setLength(i);
-                    xb6Var.b();
-                    xb6Var.h = i;
-                    xb6Var.g = i;
-                    return;
-                }
+    public final void a(int i, byte[] bArr) {
+        synchronized (this.a) {
+            int i2 = this.c + i;
+            if (i2 > 19200000) {
                 return;
             }
-        }
-        i = 0;
-        this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
-        if (z3) {
+            byte[] bArr2 = this.b;
+            if (i2 > bArr2.length) {
+                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
+                this.b = bArr2;
+            }
+            System.arraycopy(bArr, 0, bArr2, this.c, i);
+            this.c += i;
+            this.a.notifyAll();
         }
     }
 
-    public xn3(vn3 vn3Var, xb6 xb6Var) {
-        this.g = new StringBuilder();
-        this.h = "";
-        this.d = vn3Var;
-        this.e = (tn3) vn3Var.b;
-        this.f = xb6Var;
+    public final byte[] b(int i, int i2) {
+        byte[] copyOfRange;
+        synchronized (this.a) {
+            int max = Math.max(0, Math.min(i, this.c));
+            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
+        }
+        return copyOfRange;
+    }
+
+    public final int c() {
+        int i;
+        synchronized (this.a) {
+            i = this.c;
+        }
+        return i;
+    }
+
+    public final void d() {
+        synchronized (this.a) {
+            this.d = true;
+            this.a.notifyAll();
+        }
+        AudioRecord audioRecord = this.e;
+        if (audioRecord != null) {
+            try {
+                audioRecord.stop();
+            } catch (Exception unused) {
+            }
+            try {
+                Thread thread = this.f;
+                if (thread != null) {
+                    thread.join(300L);
+                }
+            } catch (InterruptedException unused2) {
+            }
+            this.e.release();
+            this.e = null;
+        }
     }
 }

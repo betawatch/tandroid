@@ -1,40 +1,70 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.method.TransformationMethod;
-import android.view.View;
+import android.os.Bundle;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class o04 implements TransformationMethod {
-    public final TransformationMethod a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o04 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w34 b;
 
-    public o04(TransformationMethod transformationMethod) {
-        this.a = transformationMethod;
+    public /* synthetic */ o04(w34 w34Var, byte b) {
+        this.a = b;
+        this.b = w34Var;
     }
 
-    @Override // android.text.method.TransformationMethod
-    public final CharSequence getTransformation(CharSequence charSequence, View view) {
-        if (view.isInEditMode()) {
-            return charSequence;
-        }
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            charSequence = transformationMethod.getTransformation(charSequence, view);
-        }
-        if (charSequence == null || qy3.a().b() != 1) {
-            return charSequence;
-        }
-        qy3 a = qy3.a();
-        a.getClass();
-        return a.e(0, charSequence.length(), charSequence);
-    }
-
-    @Override // android.text.method.TransformationMethod
-    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w34 w34Var = this.b;
+        switch (b) {
+            case 0:
+                w34Var.Y(false);
+                w34Var.C();
+                break;
+            case 1:
+                g24 g24Var = w34Var.S;
+                if (g24Var != null) {
+                    g24Var.F(true);
+                    break;
+                }
+                break;
+            case 2:
+                x24 x24Var = w34Var.u1;
+                if (x24Var != null) {
+                    x24Var.s(w34Var.S.h);
+                    break;
+                }
+                break;
+            case 3:
+                ArrayList<k24> emojipacks = w34Var.getEmojipacks();
+                for (int i = 0; i < emojipacks.size(); i++) {
+                    if (emojipacks.get(i).i) {
+                        SparseIntArray sparseIntArray = w34Var.S.s;
+                        char[] cArr = sy3.a;
+                        int i2 = sparseIntArray.get(i + 8);
+                        w34Var.Q.G0();
+                        w34Var.V(i2);
+                        w34Var.F(i2, gl.M(-9.0f));
+                        w34Var.j(0, null);
+                    }
+                }
+                break;
+            case 4:
+                x24 x24Var2 = w34Var.u1;
+                if (x24Var2 != null) {
+                    x24Var2.p();
+                    break;
+                }
+                break;
+            default:
+                w34Var.getClass();
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", dgc.h(w34Var.d1).e());
+                w34Var.Z1.presentFragment(new v14(bundle));
+                break;
         }
     }
 }

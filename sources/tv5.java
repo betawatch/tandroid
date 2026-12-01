@@ -1,28 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class tv5 extends m86 {
-    public final /* synthetic */ yv5 N;
+public final /* synthetic */ class tv5 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wv5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tv5(yv5 yv5Var, Context context, e eVar, yx0 yx0Var, boolean z) {
-        super(context, eVar, yx0Var, false, z);
-        this.N = yv5Var;
+    public /* synthetic */ tv5(wv5 wv5Var, byte b) {
+        this.a = b;
+        this.b = wv5Var;
     }
 
-    @Override // m86
-    public final void e(SpannableStringBuilder spannableStringBuilder) {
-        dw5 dw5Var = this.N.c;
-        px0 px0Var = dw5Var.c;
-        int i = dw5.d2;
-        h31 Q = new p31(px0Var, dw5Var.H0).Q(R.raw.forward, 36, spannableStringBuilder);
-        Q.s = false;
-        Q.k(true);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        wv5 wv5Var = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new uv5(wv5Var, tL_error, tLObject, (byte) 0));
+                break;
+            default:
+                gl.d3(new tj5(wv5Var, tL_error, (byte) 11));
+                break;
+        }
     }
 }

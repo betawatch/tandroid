@@ -1,29 +1,17 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.view.Surface;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class axc {
-    public final bxc a;
-    public final Surface b;
-    public volatile boolean d;
-    public volatile zwc e;
-    public int f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile boolean c = true;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
-    public int k = -1;
-    public float l = -1.0f;
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
 
-    public axc(bxc bxcVar, Surface surface, int i) {
-        this.a = bxcVar;
-        this.b = surface;
-        this.g = i;
-        this.f = i;
+    public axc(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
     }
 }

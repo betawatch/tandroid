@@ -16,9 +16,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class m81 extends View implements z94 {
+public final class m81 extends View implements y94 {
     public final /* synthetic */ byte a;
     public Object b;
     public Object c;
@@ -29,13 +29,13 @@ public final class m81 extends View implements z94 {
         this.a = (byte) 16;
         Paint paint = new Paint(1);
         this.b = paint;
-        ak8 ak8Var = new ak8(10);
-        this.c = ak8Var;
+        ck8 ck8Var = new ck8(10);
+        this.c = ck8Var;
         paint.setColor(-1);
         paint.setShadowLayer(1.0f, 0.0f, 0.0f, 419430400);
         paint.setStyle(Paint.Style.STROKE);
-        ak8Var.setCallback(this);
-        ak8Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        ck8Var.setCallback(this);
+        ck8Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
     }
 
     public final boolean a() {
@@ -56,25 +56,25 @@ public final class m81 extends View implements z94 {
                 ov1 ov1Var = (ov1) this.c;
                 int backgroundSizeY = ov1Var.m1.getBackgroundSizeY();
                 float x = getX();
-                float k7 = ov1Var.k7(this);
+                float l7 = ov1Var.l7(this);
                 mv1 mv1Var = ov1Var.Da;
                 if (mv1Var != null) {
-                    mv1Var.c(x, k7, measuredWidth, backgroundSizeY);
+                    mv1Var.c(x, l7, measuredWidth, backgroundSizeY);
                 } else {
-                    ctb.q(x, k7, measuredWidth, backgroundSizeY);
+                    etb.q(x, l7, measuredWidth, backgroundSizeY);
                 }
                 canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), ov1Var.getThemedPaint("paintChatActionBackground"));
                 mv1 mv1Var2 = ov1Var.Da;
-                if (mv1Var2 == null ? ctb.b1() : mv1Var2.h()) {
+                if (mv1Var2 == null ? etb.b1() : mv1Var2.h()) {
                     canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), ov1Var.getThemedPaint("paintChatActionBackgroundDarken"));
                 }
                 super.dispatchDraw(canvas);
                 break;
             case 9:
-                fa5 fa5Var = (fa5) this.c;
-                float measuredWidth2 = fa5Var.e0.getMeasuredWidth();
-                i53 i53Var = fa5Var.d0;
-                float measuredWidth3 = (fa5Var.f0.getMeasuredWidth() * i53Var.g) + ((1.0f - i53Var.g) * measuredWidth2);
+                ea5 ea5Var = (ea5) this.c;
+                float measuredWidth2 = ea5Var.e0.getMeasuredWidth();
+                i53 i53Var = ea5Var.d0;
+                float measuredWidth3 = (ea5Var.f0.getMeasuredWidth() * i53Var.g) + ((1.0f - i53Var.g) * measuredWidth2);
                 canvas.save();
                 rf0 rf0Var = (rf0) this.b;
                 rf0Var.setBounds(0, 0, gl.M(50.0f) + ((int) measuredWidth3), getMeasuredHeight());
@@ -83,7 +83,7 @@ public final class m81 extends View implements z94 {
                 break;
             case 11:
                 super.dispatchDraw(canvas);
-                ((ActionBarLayout) ((xn5) this.b)).o(canvas, 0);
+                ((ActionBarLayout) ((wn5) this.b)).o(canvas, 0);
                 break;
             default:
                 super.dispatchDraw(canvas);
@@ -123,7 +123,7 @@ public final class m81 extends View implements z94 {
         Bitmap[] bitmapArr;
         boolean z;
         View view;
-        xn5 xn5Var;
+        wn5 wn5Var;
         Canvas canvas2 = canvas;
         int i = 0;
         switch (this.a) {
@@ -155,7 +155,7 @@ public final class m81 extends View implements z94 {
             case 3:
                 hl0 hl0Var = (hl0) this.b;
                 Paint paint2 = hl0Var.x;
-                ysb ysbVar = hl0Var.y;
+                atb atbVar = hl0Var.y;
                 Paint paint3 = hl0Var.w;
                 boolean z2 = hl0Var.b;
                 View view2 = hl0Var.c;
@@ -248,19 +248,19 @@ public final class m81 extends View implements z94 {
                                                 hl0Var.e[i2] = Bitmap.createBitmap((int) (measuredWidth / 15.0f), (int) (measuredHeight / 15.0f), Bitmap.Config.ARGB_8888);
                                                 hl0Var.j[i2] = new Canvas(hl0Var.e[i2]);
                                             } catch (Exception e) {
-                                                ae4.g(e, true);
+                                                zd4.g(e, true);
                                                 gl.d3(new rz(hl0Var, (byte) 11));
                                                 return;
                                             }
                                         }
                                         if (i2 == 1) {
-                                            hl0Var.e[i2].eraseColor(ctb.v0(ctb.d6, ysbVar));
+                                            hl0Var.e[i2].eraseColor(etb.v0(etb.d6, atbVar));
                                         }
                                         hl0Var.j[i2].save();
                                         hl0Var.j[i2].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
                                         Drawable background = view.getBackground();
                                         if (background == null) {
-                                            background = ysbVar instanceof mv1 ? ((mv1) ysbVar).l() : ctb.s0();
+                                            background = atbVar instanceof mv1 ? ((mv1) atbVar).l() : etb.s0();
                                         }
                                         View view3 = view;
                                         view3.setTag(67108867, Integer.valueOf(i2));
@@ -286,12 +286,12 @@ public final class m81 extends View implements z94 {
                                     hl0Var.v.c = m81Var.getMeasuredHeight();
                                     gl0 gl0Var = hl0Var.v;
                                     if (gl0Var.b != 0 && gl0Var.c != 0) {
-                                        bq3 bq3Var = hl0Var.a;
-                                        if (bq3Var == null) {
-                                            bq3Var = new bq3("blur_thread_" + hl0Var, true);
-                                            hl0Var.a = bq3Var;
+                                        aq3 aq3Var = hl0Var.a;
+                                        if (aq3Var == null) {
+                                            aq3Var = new aq3("blur_thread_" + hl0Var, true);
+                                            hl0Var.a = aq3Var;
                                         }
-                                        bq3Var.postRunnable(hl0Var.v);
+                                        aq3Var.postRunnable(hl0Var.v);
                                         break;
                                     } else {
                                         hl0Var.k = false;
@@ -340,11 +340,11 @@ public final class m81 extends View implements z94 {
                 break;
             case 7:
                 canvas2.drawColor(855638016);
-                gg4 gg4Var = (gg4) this.c;
-                FrameLayout frameLayout = gg4Var.a;
+                fg4 fg4Var = (fg4) this.c;
+                FrameLayout frameLayout = fg4Var.a;
                 FrameLayout frameLayout2 = (FrameLayout) this.b;
-                float[] fArr = gg4Var.E;
-                ag4.a(frameLayout, frameLayout2, fArr);
+                float[] fArr = fg4Var.E;
+                zf4.a(frameLayout, frameLayout2, fArr);
                 canvas2.save();
                 float y = frameLayout.getY() + ((View) frameLayout.getParent()).getY();
                 if (y < 1.0f) {
@@ -356,45 +356,45 @@ public final class m81 extends View implements z94 {
                 break;
             case 8:
                 Paint paint7 = (Paint) this.b;
-                sd5 sd5Var = (sd5) this.c;
-                boolean z4 = sd5Var.F;
-                float f5 = sd5Var.G;
+                rd5 rd5Var = (rd5) this.c;
+                boolean z4 = rd5Var.F;
+                float f5 = rd5Var.G;
                 if (z4) {
                     if (f5 != 1.0f) {
                         float f6 = f5 + 0.064f;
-                        sd5Var.G = f6;
+                        rd5Var.G = f6;
                         if (f6 > 1.0f) {
-                            sd5Var.G = 1.0f;
+                            rd5Var.G = 1.0f;
                         }
                         invalidate();
                     }
                 } else if (f5 != 0.0f) {
                     float f7 = f5 - 0.064f;
-                    sd5Var.G = f7;
+                    rd5Var.G = f7;
                     if (f7 < 0.0f) {
-                        sd5Var.G = 0.0f;
+                        rd5Var.G = 0.0f;
                     }
                     invalidate();
                 }
-                paint7.setColor(yn2.f(sd5Var.G, 1711607061, 1714752530));
-                canvas2.drawCircle(getMeasuredWidth() / 2.0f, (getMeasuredHeight() / 2.0f) - gl.M(25.0f), (gl.M(5.0f) * sd5Var.G) + gl.M(35.0f), paint7);
+                paint7.setColor(yn2.f(rd5Var.G, 1711607061, 1714752530));
+                canvas2.drawCircle(getMeasuredWidth() / 2.0f, (getMeasuredHeight() / 2.0f) - gl.M(25.0f), (gl.M(5.0f) * rd5Var.G) + gl.M(35.0f), paint7);
                 break;
             case 10:
                 Paint paint8 = (Paint) this.b;
-                yf5 yf5Var = (yf5) this.c;
-                if (yf5Var.d != null && yf5Var.n.getVisibility() == 0 && yf5Var.d.getImageReceiver().E()) {
-                    paint8.setAlpha((int) (yf5Var.n.getAlpha() * yf5Var.d.getImageReceiver().i1 * 85.0f));
+                xf5 xf5Var = (xf5) this.c;
+                if (xf5Var.d != null && xf5Var.n.getVisibility() == 0 && xf5Var.d.getImageReceiver().E()) {
+                    paint8.setAlpha((int) (xf5Var.n.getAlpha() * xf5Var.d.getImageReceiver().i1 * 85.0f));
                     canvas2.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint8);
                     break;
                 }
                 break;
             case 12:
                 canvas2.drawColor(855638016);
-                m86 m86Var = (m86) this.c;
-                FrameLayout frameLayout3 = m86Var.n;
+                l86 l86Var = (l86) this.c;
+                FrameLayout frameLayout3 = l86Var.n;
                 FrameLayout frameLayout4 = (FrameLayout) this.b;
-                float[] fArr2 = m86Var.J;
-                m86.a(frameLayout3, frameLayout4, fArr2);
+                float[] fArr2 = l86Var.J;
+                l86.a(frameLayout3, frameLayout4, fArr2);
                 canvas2.save();
                 float y2 = frameLayout3.getY() + ((View) frameLayout3.getParent()).getY();
                 if (y2 < 1.0f) {
@@ -420,9 +420,9 @@ public final class m81 extends View implements z94 {
                 break;
             case 14:
                 Paint paint9 = (Paint) this.b;
-                kj6 kj6Var = (kj6) this.c;
-                si1 si1Var = kj6Var.r;
-                wb0 wb0Var3 = kj6Var.e;
+                jj6 jj6Var = (jj6) this.c;
+                si1 si1Var = jj6Var.r;
+                wb0 wb0Var3 = jj6Var.e;
                 if (wb0Var3 != null && si1Var.getVisibility() == 0) {
                     paint9.setAlpha((int) (si1Var.getAlpha() * wb0Var3.getImageReceiver().i1 * 85.0f));
                     canvas2.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint9);
@@ -430,7 +430,7 @@ public final class m81 extends View implements z94 {
                 }
                 break;
             case 15:
-                be6 be6Var = (be6) this.b;
+                ae6 ae6Var = (ae6) this.b;
                 super.onDraw(canvas);
                 lm lmVar = (lm) this.c;
                 lmVar.a = this;
@@ -444,10 +444,10 @@ public final class m81 extends View implements z94 {
                     }
                     RectF rectF = gl.P;
                     rectF.set(0.0f, 0.0f, getLayoutParams().width, getMeasuredHeight());
-                    be6Var.e(rectF);
-                    be6Var.j(24.0f);
-                    be6Var.g(yn2.o(-1, 20), yn2.o(-1, 50), yn2.o(-1, 50), yn2.o(-1, 70));
-                    be6Var.draw(canvas2);
+                    ae6Var.e(rectF);
+                    ae6Var.j(24.0f);
+                    ae6Var.g(yn2.o(-1, 20), yn2.o(-1, 50), yn2.o(-1, 50), yn2.o(-1, 70));
+                    ae6Var.draw(canvas2);
                     invalidate();
                     canvas2.restore();
                     break;
@@ -457,51 +457,51 @@ public final class m81 extends View implements z94 {
                 Paint paint10 = (Paint) this.b;
                 paint10.setStrokeWidth(gl.O(1.66f));
                 canvas2.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, gl.M(10.0f), paint10);
-                ak8 ak8Var = (ak8) this.c;
-                ak8Var.setBounds(0, 0, gl.M(10.0f), gl.M(10.0f));
+                ck8 ck8Var = (ck8) this.c;
+                ck8Var.setBounds(0, 0, gl.M(10.0f), gl.M(10.0f));
                 canvas2.save();
                 canvas2.translate((getWidth() - gl.M(10.0f)) / 2.0f, (getHeight() - gl.M(10.0f)) / 2.0f);
-                ak8Var.draw(canvas2);
+                ck8Var.draw(canvas2);
                 canvas2.restore();
                 break;
             case 17:
-                if (!((h6a) this.c).R0) {
+                if (!((i6a) this.c).R0) {
                     dispatchDraw(canvas);
                     break;
                 } else {
-                    canvas2.drawColor(ctb.v0(ctb.G8, (ysb) this.b));
+                    canvas2.drawColor(etb.v0(etb.G8, (atb) this.b));
                     break;
                 }
             case 18:
-                svb svbVar = (svb) this.c;
-                int currentItem = svbVar.l0.getCurrentItem();
+                uvb uvbVar = (uvb) this.c;
+                int currentItem = uvbVar.l0.getCurrentItem();
                 Paint paint11 = (Paint) this.b;
-                int i3 = ctb.sf;
-                paint11.setColor(svbVar.d ? ctb.D0(i3) : svbVar.getThemedColor(i3));
+                int i3 = etb.sf;
+                paint11.setColor(uvbVar.d ? etb.D0(i3) : uvbVar.getThemedColor(i3));
                 while (i < 2) {
-                    paint11.setAlpha(i == currentItem ? nr7.d4 : nr7.K1);
+                    paint11.setAlpha(i == currentItem ? or7.d4 : or7.K1);
                     canvas2.drawCircle(gl.M((i * 15) + 3), gl.M(4.0f), gl.M(3.0f), paint11);
                     i++;
                 }
                 break;
             case 19:
                 Paint paint12 = (Paint) this.b;
-                paint12.setColor(ctb.w0(null, ctb.d6, false));
+                paint12.setColor(etb.w0(null, etb.d6, false));
                 int measuredHeight2 = getMeasuredHeight() - gl.M(3.0f);
                 canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), measuredHeight2, paint12);
-                xn5Var = ((e) ((scc) this.c)).parentLayout;
-                ((ActionBarLayout) xn5Var).o(canvas2, measuredHeight2);
+                wn5Var = ((e) ((ucc) this.c)).parentLayout;
+                ((ActionBarLayout) wn5Var).o(canvas2, measuredHeight2);
                 break;
             case 20:
                 super.onDraw(canvas);
                 int save = canvas2.save();
                 canvas2.scale(getWidth() / 336.0f, getHeight() / 205.0f);
-                ewc ewcVar = ((iwc) this.c).b;
+                fwc fwcVar = ((jwc) this.c).b;
                 float[] fArr3 = (float[]) this.b;
-                if (ewcVar != null) {
-                    ewcVar.h(canvas2, fArr3);
+                if (fwcVar != null) {
+                    fwcVar.h(canvas2, fArr3);
                 } else {
-                    canvas2.drawColor(wxc.a(-16216082, fArr3));
+                    canvas2.drawColor(xxc.a(-16216082, fArr3));
                 }
                 canvas2.restoreToCount(save);
                 break;
@@ -553,7 +553,7 @@ public final class m81 extends View implements z94 {
                 break;
             case 8:
                 super.setAlpha(f);
-                ((sd5) this.c).d.setAlpha(f);
+                ((rd5) this.c).d.setAlpha(f);
                 break;
             default:
                 super.setAlpha(f);
@@ -566,7 +566,7 @@ public final class m81 extends View implements z94 {
         switch (this.a) {
             case 8:
                 super.setScaleX(f);
-                ((sd5) this.c).d.setScaleX(f);
+                ((rd5) this.c).d.setScaleX(f);
                 break;
             default:
                 super.setScaleX(f);
@@ -579,7 +579,7 @@ public final class m81 extends View implements z94 {
         switch (this.a) {
             case 8:
                 super.setScaleY(f);
-                ((sd5) this.c).d.setScaleY(f);
+                ((rd5) this.c).d.setScaleY(f);
                 break;
             default:
                 super.setScaleY(f);
@@ -592,7 +592,7 @@ public final class m81 extends View implements z94 {
         switch (this.a) {
             case 8:
                 super.setTranslationY(f);
-                ((sd5) this.c).d.setTranslationY(f);
+                ((rd5) this.c).d.setTranslationY(f);
                 break;
             default:
                 super.setTranslationY(f);
@@ -617,8 +617,8 @@ public final class m81 extends View implements z94 {
         }
     }
 
-    @Override // z94
-    public final void v(int i, float f, float f2, aa4 aa4Var) {
+    @Override // y94
+    public final void v(int i, float f, float f2, z94 z94Var) {
         setVisibility(f > 0.0f ? 0 : 8);
         setAlpha(f);
     }
@@ -629,22 +629,22 @@ public final class m81 extends View implements z94 {
             case 9:
                 return ((rf0) this.b) == drawable || super.verifyDrawable(drawable);
             case 16:
-                return drawable == ((ak8) this.c) || super.verifyDrawable(drawable);
+                return drawable == ((ck8) this.c) || super.verifyDrawable(drawable);
             default:
                 return super.verifyDrawable(drawable);
         }
     }
 
-    @Override // z94
+    @Override // y94
     public final void D(float f, int i) {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m81(Context context, xn5 xn5Var) {
+    public m81(Context context, wn5 wn5Var) {
         super(context);
         this.a = (byte) 11;
         this.c = new qm0(0, this, q53.h, 380L, true);
-        this.b = xn5Var;
+        this.b = wn5Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -664,10 +664,10 @@ public final class m81 extends View implements z94 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m81(sd5 sd5Var, Context context) {
+    public m81(rd5 rd5Var, Context context) {
         super(context);
         this.a = (byte) 8;
-        this.c = sd5Var;
+        this.c = rd5Var;
         this.b = new Paint(1);
     }
 
@@ -679,33 +679,33 @@ public final class m81 extends View implements z94 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m81(iwc iwcVar, Context context) {
+    public m81(jwc jwcVar, Context context) {
         super(context);
         this.a = (byte) 20;
-        this.c = iwcVar;
+        this.c = jwcVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m81(scc sccVar, Context context) {
+    public m81(ucc uccVar, Context context) {
         super(context);
         this.a = (byte) 19;
-        this.c = sccVar;
+        this.c = uccVar;
         this.b = new Paint();
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m81(svb svbVar, Context context) {
+    public m81(uvb uvbVar, Context context) {
         super(context);
         this.a = (byte) 18;
-        this.c = svbVar;
+        this.c = uvbVar;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m81(xa8 xa8Var, Context context) {
+    public m81(ya8 ya8Var, Context context) {
         super(context);
         this.a = (byte) 15;
-        this.b = new be6();
+        this.b = new ae6();
         this.c = new lm(250L, q53.f);
     }
 
@@ -718,11 +718,11 @@ public final class m81 extends View implements z94 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m81(ov1 ov1Var, Context context, View view, ysb ysbVar) {
+    public m81(ov1 ov1Var, Context context, View view, atb atbVar) {
         super(context);
         this.a = (byte) 3;
         this.c = ov1Var;
-        hl0 hl0Var = new hl0(view, this, ysbVar);
+        hl0 hl0Var = new hl0(view, this, atbVar);
         this.b = hl0Var;
         hl0Var.p = false;
         hl0Var.n = true;

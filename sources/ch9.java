@@ -6,30 +6,30 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ch9 implements qhc {
+public final /* synthetic */ class ch9 implements thc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ii9 b;
-    public final /* synthetic */ tec[] c;
+    public final /* synthetic */ vec[] c;
 
-    public /* synthetic */ ch9(ii9 ii9Var, tec[] tecVarArr, byte b) {
+    public /* synthetic */ ch9(ii9 ii9Var, vec[] vecVarArr, byte b) {
         this.a = b;
         this.b = ii9Var;
-        this.c = tecVarArr;
+        this.c = vecVarArr;
     }
 
-    @Override // qhc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+    @Override // thc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         byte b = this.a;
-        tec[] tecVarArr = this.c;
+        vec[] vecVarArr = this.c;
         ii9 ii9Var = this.b;
-        fdc fdcVar = (fdc) obj;
+        hdc hdcVar = (hdc) obj;
         View view = (View) obj2;
         switch (b) {
             case 0:
                 ii9Var.getClass();
-                int i = ((TL_stars.starGiftAttributeBackdrop) fdcVar.H).backdrop_id;
+                int i = ((TL_stars.starGiftAttributeBackdrop) hdcVar.H).backdrop_id;
                 zh9 zh9Var = ii9Var.e;
                 boolean contains = zh9Var.l.contains(Integer.valueOf(i));
                 HashSet hashSet = zh9Var.l;
@@ -51,15 +51,15 @@ public final /* synthetic */ class ch9 implements qhc {
                     hashSet.add(Integer.valueOf(i));
                 }
                 zh9Var.p();
-                tec tecVar = tecVarArr[0];
-                if (tecVar != null) {
-                    tecVar.g3.O(true);
+                vec vecVar = vecVarArr[0];
+                if (vecVar != null) {
+                    vecVar.g3.O(true);
                     break;
                 }
                 break;
             case 1:
                 ii9Var.getClass();
-                long j = ((TL_stars.starGiftAttributeModel) fdcVar.H).document.id;
+                long j = ((TL_stars.starGiftAttributeModel) hdcVar.H).document.id;
                 zh9 zh9Var2 = ii9Var.e;
                 boolean contains2 = zh9Var2.k.contains(Long.valueOf(j));
                 HashSet hashSet2 = zh9Var2.k;
@@ -81,18 +81,18 @@ public final /* synthetic */ class ch9 implements qhc {
                     hashSet2.add(Long.valueOf(j));
                 }
                 zh9Var2.p();
-                tec tecVar2 = tecVarArr[0];
-                if (tecVar2 != null) {
-                    tecVar2.g3.O(true);
+                vec vecVar2 = vecVarArr[0];
+                if (vecVar2 != null) {
+                    vecVar2.g3.O(true);
                     break;
                 }
                 break;
             case 2:
-                ii9Var.k0(tecVarArr, fdcVar, view);
+                ii9Var.l0(vecVarArr, hdcVar, view);
                 break;
             default:
                 ii9Var.getClass();
-                long j3 = ((TL_stars.starGiftAttributePattern) fdcVar.H).document.id;
+                long j3 = ((TL_stars.starGiftAttributePattern) hdcVar.H).document.id;
                 zh9 zh9Var3 = ii9Var.e;
                 boolean contains3 = zh9Var3.m.contains(Long.valueOf(j3));
                 HashSet hashSet3 = zh9Var3.m;
@@ -114,9 +114,9 @@ public final /* synthetic */ class ch9 implements qhc {
                     hashSet3.add(Long.valueOf(j3));
                 }
                 zh9Var3.p();
-                tec tecVar3 = tecVarArr[0];
-                if (tecVar3 != null) {
-                    tecVar3.g3.O(true);
+                vec vecVar3 = vecVarArr[0];
+                if (vecVar3 != null) {
+                    vecVar3.g3.O(true);
                     break;
                 }
                 break;

@@ -2,43 +2,43 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class x96 implements lda {
-    public final lda a;
-    public final lda b;
+public final class x96 implements mda {
+    public final mda a;
+    public final mda b;
 
-    public x96(lda ldaVar, lda ldaVar2) {
-        ldaVar.getClass();
-        ldaVar2.getClass();
-        this.a = ldaVar;
-        this.b = ldaVar2;
+    public x96(mda mdaVar, mda mdaVar2) {
+        mdaVar.getClass();
+        mdaVar2.getClass();
+        this.a = mdaVar;
+        this.b = mdaVar2;
     }
 
-    @Override // lda
+    @Override // mda
     public final String a() {
         return "kotlin.collections.LinkedHashMap";
     }
 
-    @Override // lda
+    @Override // mda
     public final boolean c() {
         return false;
     }
 
-    @Override // lda
+    @Override // mda
     public final int d(String str) {
         str.getClass();
-        Integer b = nib.b(str);
+        Integer b = oib.b(str);
         if (b != null) {
             return b.intValue();
         }
-        ue6.j(str.concat(" is not a valid map index"));
+        te6.i(str.concat(" is not a valid map index"));
         return 0;
     }
 
-    @Override // lda
-    public final j4f e() {
-        return wib.d;
+    @Override // mda
+    public final k4f e() {
+        return xib.d;
     }
 
     public final boolean equals(Object obj) {
@@ -49,30 +49,30 @@ public final class x96 implements lda {
             return false;
         }
         x96 x96Var = (x96) obj;
-        return vu5.a(this.a, x96Var.a) && vu5.a(this.b, x96Var.b);
+        return uu5.a(this.a, x96Var.a) && uu5.a(this.b, x96Var.b);
     }
 
-    @Override // lda
+    @Override // mda
     public final int f() {
         return 2;
     }
 
-    @Override // lda
+    @Override // mda
     public final String g(int i) {
         return String.valueOf(i);
     }
 
-    @Override // lda
+    @Override // mda
     public final List getAnnotations() {
-        return g44.a;
+        return f44.a;
     }
 
-    @Override // lda
+    @Override // mda
     public final List h(int i) {
         if (i >= 0) {
-            return g44.a;
+            return f44.a;
         }
-        vka.i(of4.o(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        wka.h(nf4.o(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
         return null;
     }
 
@@ -80,10 +80,10 @@ public final class x96 implements lda {
         return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
     }
 
-    @Override // lda
-    public final lda i(int i) {
+    @Override // mda
+    public final mda i(int i) {
         if (i < 0) {
-            vka.i(of4.o(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+            wka.h(nf4.o(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
             return null;
         }
         int i2 = i % 2;
@@ -93,11 +93,11 @@ public final class x96 implements lda {
         if (i2 == 1) {
             return this.b;
         }
-        qmb.g("Unreached");
+        rmb.g("Unreached");
         return null;
     }
 
-    @Override // lda
+    @Override // mda
     public final boolean isInline() {
         return false;
     }

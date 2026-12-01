@@ -1,19 +1,20 @@
 // default package
 
-import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class wcd {
-    public static final su5 a;
-    public static final yn b;
+public final class wcd extends BasePendingResult {
+    public final Status o;
 
-    static {
-        wn wnVar = new wn();
-        su5 su5Var = new su5((byte) 2);
-        a = su5Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
-        b = new yn("SignIn.API", su5Var, wnVar);
+    public wcd(Status status) {
+        super(null);
+        this.o = status;
+    }
+
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final dj9 d(Status status) {
+        return this.o;
     }
 }

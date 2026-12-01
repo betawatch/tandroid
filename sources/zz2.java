@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zz2 implements Callable {
     public final /* synthetic */ long a;
@@ -37,12 +37,12 @@ public final class zz2 implements Callable {
             return Tasks.forResult(null);
         }
         b03Var.c.B();
-        cfa cfaVar = b03Var.m;
+        dfa dfaVar = b03Var.m;
         String concat = "Persisting fatal event for session ".concat(e);
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", concat, null);
         }
-        cfaVar.g(this.b, this.c, "crash", new n64(e, j2, h44.a), true);
+        dfaVar.g(this.b, this.c, "crash", new m64(e, j2, g44.a), true);
         try {
             if (!new File((File) b03Var.g.c, ".ae" + j).createNewFile()) {
                 throw new IOException("Create new file failed.");
@@ -58,8 +58,8 @@ public final class zz2 implements Callable {
         }
         Task task = ((TaskCompletionSource) ((AtomicReference) uc1Var.h).get()).getTask();
         l13 l13Var = (l13) b03Var.e.b;
-        red redVar = new red();
-        redVar.a = this;
-        return task.onSuccessTask(l13Var, redVar);
+        sed sedVar = new sed();
+        sedVar.a = this;
+        return task.onSuccessTask(l13Var, sedVar);
     }
 }

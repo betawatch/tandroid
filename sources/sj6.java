@@ -1,40 +1,32 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sj6 implements RequestDelegate {
+public final /* synthetic */ class sj6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bk6 b;
-    public final /* synthetic */ Bundle c;
+    public final /* synthetic */ ak6 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ sj6(bk6 bk6Var, Bundle bundle, byte b) {
+    public /* synthetic */ sj6(ak6 ak6Var, int i, byte b) {
         this.a = b;
-        this.b = bk6Var;
-        this.c = bundle;
+        this.b = ak6Var;
+        this.c = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ak6 ak6Var = this.b;
+        switch (b) {
             case 0:
-                bk6 bk6Var = this.b;
-                if (tLObject == null) {
-                    if (tL_error != null && tL_error.text != null) {
-                        gl.d3(new d96(bk6Var, tL_error, (byte) 19));
-                        break;
-                    }
-                } else {
-                    gl.d3(new vv5(bk6Var, this.c, tLObject, (byte) 27));
-                    break;
-                }
+                gl.d3(new sj6(ak6Var, i, (byte) 1));
+                break;
+            case 1:
+                ak6Var.z(i);
                 break;
             default:
-                gl.d3(new f95(this.b, tL_error, this.c, tLObject, (byte) 18));
+                ak6Var.f.f[i].D(1.0f);
                 break;
         }
     }

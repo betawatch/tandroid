@@ -4,12 +4,12 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ug3 {
     public int a;
     public int b;
-    public spb c;
+    public upb c;
     public int d;
     public boolean e;
     public int f;
@@ -24,31 +24,31 @@ public final class ug3 {
             str = "";
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.toUpperCase());
-        spb spbVar = new spb(spannableStringBuilder, 10.0f, gl.o());
-        spbVar.q(tg3Var);
-        ug3Var.c = spbVar;
-        ug3Var.c.p(a87.A5(zw3.m(spannableStringBuilder, spbVar.a.getFontMetricsInt(), false, null, 0), lf7Var.c, ug3Var.c.a.getFontMetricsInt(), false));
+        upb upbVar = new upb(spannableStringBuilder, 10.0f, gl.o());
+        upbVar.q(tg3Var);
+        ug3Var.c = upbVar;
+        ug3Var.c.p(z77.A5(yw3.m(spannableStringBuilder, upbVar.a.getFontMetricsInt(), false, null, 0), lf7Var.c, ug3Var.c.a.getFontMetricsInt(), false));
         ug3Var.c.n(26);
         int M = gl.M(9.32f);
-        spb spbVar2 = ug3Var.c;
-        ug3Var.g = M + ((int) spbVar2.c);
-        spbVar2.h();
-        int[] iArr = ctb.r8;
+        upb upbVar2 = ug3Var.c;
+        ug3Var.g = M + ((int) upbVar2.c);
+        upbVar2.h();
+        int[] iArr = etb.r8;
         int i = iArr[lf7Var.m % iArr.length];
         ug3Var.f = i;
         ug3Var.e = true;
-        ug3Var.d = ctb.w0(null, i, false);
+        ug3Var.d = etb.w0(null, i, false);
         return ug3Var;
     }
 
     public final void a(Canvas canvas) {
         if (this.e) {
-            this.d = ctb.w0(null, this.f, false);
+            this.d = etb.w0(null, this.f, false);
         }
-        ctb.z0.setColor(ctb.p1(ctb.I.o() ? 0.2f : 0.1f, this.d));
+        etb.z0.setColor(etb.p1(etb.I.o() ? 0.2f : 0.1f, this.d));
         RectF rectF = gl.P;
         rectF.set(0.0f, 0.0f, this.g, gl.M(14.66f));
-        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), ctb.z0);
+        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), etb.z0);
         this.c.c(gl.M(4.66f), gl.M(14.66f) / 2.0f, 1.0f, this.d, canvas);
     }
 }

@@ -1,34 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class q24 {
-    public final TLRPC.StickerSetCovered a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final TLRPC.StickerSet c;
-    public final ArrayList d;
-    public final TLRPC.Document e;
+public final class q24 extends dz7 {
+    public final /* synthetic */ w34 c;
 
-    public q24(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
-        TLRPC.Document document = null;
-        this.a = null;
-        this.b = tL_messages_stickerSet;
-        this.c = tL_messages_stickerSet.set;
-        this.d = arrayList;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            document = (TLRPC.Document) arrayList.get(0);
-        }
-        this.e = document;
+    public q24(w34 w34Var) {
+        this.c = w34Var;
     }
 
-    public q24(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
-        this.a = stickerSetCovered;
-        this.b = null;
-        this.c = stickerSetCovered.set;
-        this.d = arrayList;
-        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
+    @Override // dz7
+    public final void a(lnc lncVar, Object obj) {
+        lncVar.removeView((View) obj);
+    }
+
+    @Override // dz7
+    public final int b() {
+        return this.c.e.size();
+    }
+
+    @Override // dz7
+    public final CharSequence d(int i) {
+        if (i == 0) {
+            return ue6.M0(2131751153, null);
+        }
+        if (i == 1) {
+            return ue6.M0(2131754875, null);
+        }
+        if (i != 2) {
+            return null;
+        }
+        return ue6.M0(2131754751, null);
+    }
+
+    @Override // dz7
+    public final Object e(lnc lncVar, int i) {
+        FrameLayout frameLayout = ((s34) this.c.e.get(i)).b;
+        lncVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override // dz7
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

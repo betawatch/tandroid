@@ -7,9 +7,9 @@ import android.text.TextPaint;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class p63 extends View implements vsb {
+public final class p63 extends View implements xsb {
     public final TextPaint a;
     public final TextPaint b;
     public final String c;
@@ -27,8 +27,8 @@ public final class p63 extends View implements vsb {
         this.d = str2;
         textPaint.setTextSize(gl.M(24.0f));
         textPaint2.setTextSize(gl.M(14.0f));
-        textPaint.setColor(ctb.w0(null, ctb.G6, false));
-        textPaint2.setColor(ctb.w0(null, ctb.H6, false));
+        textPaint.setColor(etb.w0(null, etb.G6, false));
+        textPaint2.setColor(etb.w0(null, etb.H6, false));
     }
 
     @Override // android.view.View
@@ -47,14 +47,14 @@ public final class p63 extends View implements vsb {
         canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
-        this.a.setColor(ctb.w0(null, ctb.G6, false));
-        this.b.setColor(ctb.w0(null, ctb.H6, false));
+        this.a.setColor(etb.w0(null, etb.G6, false));
+        this.b.setColor(etb.w0(null, etb.H6, false));
         invalidate();
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

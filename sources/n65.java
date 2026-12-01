@@ -1,56 +1,145 @@
 // default package
 
 import android.app.AlertDialog;
+import android.app.KeyguardManager;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.hardware.biometrics.BiometricPrompt;
 import android.hardware.fingerprint.FingerprintManager;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class n65 extends FingerprintManager.AuthenticationCallback {
-    public final /* synthetic */ o65 a;
+public final class n65 {
+    public final CountDownLatch a = new CountDownLatch(1);
+    public volatile boolean b;
+    public String c;
+    public String d;
+    public LaunchActivity e;
+    public boolean f;
+    public int g;
+    public CancellationSignal h;
+    public AlertDialog i;
 
-    public n65(o65 o65Var) {
-        this.a = o65Var;
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        if (this.a.f()) {
-            o65 o65Var = this.a;
-            if (o65Var.f) {
+    public final void a() {
+        if (this.f || !f()) {
+            return;
+        }
+        this.f = true;
+        e();
+        try {
+            KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
+            Intent createConfirmDeviceCredentialIntent = keyguardManager != null ? keyguardManager.createConfirmDeviceCredentialIntent(ue6.M0(2131742532, null), null) : null;
+            if (createConfirmDeviceCredentialIntent == null) {
+                c("AUTH_UNAVAILABLE");
                 return;
             }
-            if (i == 5) {
-                o65Var.c("AUTH_CANCELED");
-            } else {
-                o65Var.a();
+            int i = aue.a;
+            int i2 = i + 1;
+            aue.a = i2;
+            this.g = i;
+            if (i2 > 22399) {
+                aue.a = 22336;
             }
+            this.e.startActivityForResult(createConfirmDeviceCredentialIntent, i);
+        } catch (Exception e) {
+            zd4.g(e, true);
+            c("AUTH_UNAVAILABLE");
         }
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationFailed() {
-        AlertDialog alertDialog;
-        if (!this.a.f() || (alertDialog = this.a.i) == null) {
+    public final void b() {
+        FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
+        if (fingerprintManager == null || !fingerprintManager.isHardwareDetected() || !fingerprintManager.hasEnrolledFingerprints()) {
+            a();
             return;
         }
-        alertDialog.setMessage(ve6.M0(2131742759, null));
+        this.h = new CancellationSignal();
+        final byte b = 0;
+        final byte b2 = 1;
+        this.i = new AlertDialog.Builder(this.e).setTitle(ue6.M0(2131742532, null)).setMessage(ue6.M0(2131742551, null)).setNegativeButton(ue6.M0(2131752562, null), new DialogInterface.OnClickListener(this) { // from class: k65
+            public final /* synthetic */ n65 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.content.DialogInterface.OnClickListener
+            public final void onClick(DialogInterface dialogInterface, int i) {
+                byte b3 = b;
+                n65 n65Var = this.b;
+                switch (b3) {
+                    case 0:
+                        n65Var.c("AUTH_CANCELED");
+                        break;
+                    default:
+                        n65Var.a();
+                        break;
+                }
+            }
+        }).setPositiveButton(ue6.M0(2131742513, null), new DialogInterface.OnClickListener(this) { // from class: k65
+            public final /* synthetic */ n65 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.content.DialogInterface.OnClickListener
+            public final void onClick(DialogInterface dialogInterface, int i) {
+                byte b3 = b2;
+                n65 n65Var = this.b;
+                switch (b3) {
+                    case 0:
+                        n65Var.c("AUTH_CANCELED");
+                        break;
+                    default:
+                        n65Var.a();
+                        break;
+                }
+            }
+        }).setOnCancelListener(new os0(this, (byte) 10)).show();
+        fingerprintManager.authenticate(null, this.h, 0, new m65(this), new Handler(Looper.getMainLooper()));
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        AlertDialog alertDialog;
-        if (!this.a.f() || (alertDialog = this.a.i) == null) {
+    public final void c(String str) {
+        CountDownLatch countDownLatch = this.a;
+        if (countDownLatch.getCount() == 0) {
             return;
         }
-        alertDialog.setMessage(charSequence);
+        this.c = str;
+        countDownLatch.countDown();
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        o65 o65Var = this.a;
-        if (o65Var.f) {
-            return;
+    public final void d() {
+        this.h = new CancellationSignal();
+        new BiometricPrompt.Builder(this.e).setTitle(ue6.M0(2131742532, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new l65(this));
+    }
+
+    public final void e() {
+        try {
+            CancellationSignal cancellationSignal = this.h;
+            if (cancellationSignal != null) {
+                cancellationSignal.cancel();
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
-        o65Var.c(null);
+        try {
+            AlertDialog alertDialog = this.i;
+            if (alertDialog != null) {
+                alertDialog.dismiss();
+            }
+        } catch (Exception e2) {
+            zd4.g(e2, true);
+        }
+        this.i = null;
+    }
+
+    public final boolean f() {
+        return (this.b || this.a.getCount() == 0) ? false : true;
     }
 }

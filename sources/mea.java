@@ -1,38 +1,76 @@
 // default package
 
-import java.io.FileInputStream;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class mea implements pda {
-    public final wea a;
+public final class mea {
+    public static final lea Companion = new lea();
+    public static final j56[] d = {null, null, yxe.a(new jl8())};
+    public final qea a;
+    public final swb b;
+    public final Map c;
 
-    public mea(wea weaVar) {
-        weaVar.getClass();
-        this.a = weaVar;
-    }
-
-    @Override // pda
-    public final Object e() {
-        return new lea(this.a.a(null), null, null);
-    }
-
-    @Override // pda
-    public final void k(Object obj, sdc sdcVar) {
-        byte[] bytes = sz5.d.b(lea.Companion.serializer(), (lea) obj).getBytes(yk1.a);
-        bytes.getClass();
-        sdcVar.a.write(bytes);
-    }
-
-    @Override // pda
-    public final Object o(FileInputStream fileInputStream) {
-        try {
-            sz5 sz5Var = sz5.d;
-            String str = new String(t0e.b(fileInputStream), yk1.a);
-            jpf jpfVar = sz5Var.b;
-            return (lea) sz5Var.a(lea.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new dz2("Cannot parse session data", e);
+    public /* synthetic */ mea(int i, qea qeaVar, swb swbVar, Map map) {
+        if (1 != (i & 1)) {
+            r1f.a(i, 1, kea.a.d());
+            throw null;
         }
+        this.a = qeaVar;
+        if ((i & 2) == 0) {
+            this.b = null;
+        } else {
+            this.b = swbVar;
+        }
+        if ((i & 4) == 0) {
+            this.c = null;
+        } else {
+            this.c = map;
+        }
+    }
+
+    public static mea a(mea meaVar, qea qeaVar, swb swbVar, Map map, int i) {
+        if ((i & 1) != 0) {
+            qeaVar = meaVar.a;
+        }
+        if ((i & 2) != 0) {
+            swbVar = meaVar.b;
+        }
+        if ((i & 4) != 0) {
+            map = meaVar.c;
+        }
+        meaVar.getClass();
+        qeaVar.getClass();
+        return new mea(qeaVar, swbVar, map);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof mea)) {
+            return false;
+        }
+        mea meaVar = (mea) obj;
+        return uu5.a(this.a, meaVar.a) && uu5.a(this.b, meaVar.b) && uu5.a(this.c, meaVar.c);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        swb swbVar = this.b;
+        int hashCode2 = (hashCode + (swbVar == null ? 0 : swbVar.hashCode())) * 31;
+        Map map = this.c;
+        return hashCode2 + (map != null ? map.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
+    }
+
+    public mea(qea qeaVar, swb swbVar, Map map) {
+        qeaVar.getClass();
+        this.a = qeaVar;
+        this.b = swbVar;
+        this.c = map;
     }
 }

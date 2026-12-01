@@ -8,9 +8,9 @@ import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class sx implements rp6 {
+public final class sx implements qp6 {
     public static final ArrayDeque h = new ArrayDeque();
     public static final Object n = new Object();
     public final MediaCodec a;
@@ -45,7 +45,7 @@ public final class sx implements rp6 {
         }
     }
 
-    @Override // rp6
+    @Override // qp6
     public final void a(int i, m53 m53Var, long j, int i2) {
         e();
         rx c = c();
@@ -102,11 +102,11 @@ public final class sx implements rp6 {
             cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(m53Var.g, m53Var.h));
         }
         d1 d1Var = this.c;
-        String str = jhc.a;
+        String str = mhc.a;
         d1Var.obtainMessage(2, c).sendToTarget();
     }
 
-    @Override // rp6
+    @Override // qp6
     public final void b(int i, int i2, int i3, long j) {
         e();
         rx c = c();
@@ -115,11 +115,11 @@ public final class sx implements rp6 {
         c.d = j;
         c.e = i3;
         d1 d1Var = this.c;
-        String str = jhc.a;
+        String str = mhc.a;
         d1Var.obtainMessage(1, c).sendToTarget();
     }
 
-    @Override // rp6
+    @Override // qp6
     public final void e() {
         RuntimeException runtimeException = (RuntimeException) this.d.getAndSet(null);
         if (runtimeException != null) {
@@ -127,7 +127,7 @@ public final class sx implements rp6 {
         }
     }
 
-    @Override // rp6
+    @Override // qp6
     public final void flush() {
         if (this.f) {
             try {
@@ -144,20 +144,20 @@ public final class sx implements rp6 {
                 rs2Var.a();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                vka.k(e);
+                wka.k(e);
             }
         }
     }
 
-    @Override // rp6
+    @Override // qp6
     public final void setParameters(Bundle bundle) {
         e();
         d1 d1Var = this.c;
-        String str = jhc.a;
+        String str = mhc.a;
         d1Var.obtainMessage(4, bundle).sendToTarget();
     }
 
-    @Override // rp6
+    @Override // qp6
     public final void shutdown() {
         if (this.f) {
             flush();
@@ -166,7 +166,7 @@ public final class sx implements rp6 {
         this.f = false;
     }
 
-    @Override // rp6
+    @Override // qp6
     public final void start() {
         if (this.f) {
             return;

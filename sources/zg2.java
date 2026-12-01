@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zg2 implements rm6, xra {
+public final /* synthetic */ class zg2 implements qm6, yra {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ah2 b;
 
@@ -11,14 +11,14 @@ public final /* synthetic */ class zg2 implements rm6, xra {
         this.b = ah2Var;
     }
 
-    @Override // rm6
-    public final boolean a(sm6 sm6Var, boolean z) {
+    @Override // qm6
+    public final boolean a(rm6 rm6Var, boolean z) {
         eh2 eh2Var = this.b.d;
-        return eh2Var.h0(eh2Var.a.E(((Integer) sm6Var.getTag()).intValue()), !z, sm6Var);
+        return eh2Var.i0(eh2Var.a.E(((Integer) rm6Var.getTag()).intValue()), !z, rm6Var);
     }
 
-    @Override // xra
-    public final void j(int i) {
+    @Override // yra
+    public final void l(int i) {
         byte b = this.a;
         boolean z = true;
         ah2 ah2Var = this.b;
@@ -32,9 +32,9 @@ public final /* synthetic */ class zg2 implements rm6, xra {
                     }
                     eh2Var.p1 = i;
                     if (z) {
-                        yg2 z0 = eh2Var.z0();
-                        eh2Var.E0();
-                        eh2Var.C0(z0);
+                        yg2 A0 = eh2Var.A0();
+                        eh2Var.F0();
+                        eh2Var.D0(A0);
                     }
                     eh2Var.a.g(eh2Var.P0);
                     break;
@@ -46,8 +46,8 @@ public final /* synthetic */ class zg2 implements rm6, xra {
         }
     }
 
-    @Override // xra
-    public final void m() {
+    @Override // yra
+    public final void n() {
         byte b = this.a;
     }
 

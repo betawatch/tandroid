@@ -1,72 +1,134 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.pm.ShortcutManager;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.tasks.OnFailureListener;
+import java.io.FileNotFoundException;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wka implements Runnable {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wka implements ed, phc, ztb, aub, vpa, OnFailureListener, xhc, Vector.TLDeserializer {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hd[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
 
-    public /* synthetic */ wka(hd[] hdVarArr, int i, int i2, byte b) {
-        this.a = b;
-        this.b = hdVarArr;
-        this.c = i;
-        this.d = i2;
+    public static /* bridge */ /* synthetic */ ShortcutManager c(Object obj) {
+        return (ShortcutManager) obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        hd[] hdVarArr = this.b;
-        final byte b2 = 0;
-        switch (b) {
-            case 0:
-                hd hdVar = hdVarArr[0];
-                if (hdVar != null) {
-                    hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: yka
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b2) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    hdVarArr[0].show();
+    public static /* bridge */ /* synthetic */ Class f() {
+        return ShortcutManager.class;
+    }
+
+    public static /* synthetic */ void h(Object obj) {
+        throw new IllegalArgumentException(obj.toString());
+    }
+
+    public static /* synthetic */ void j(Object obj, String str) {
+        throw new FileNotFoundException(str + obj);
+    }
+
+    public static /* synthetic */ void k(Throwable th) {
+        throw new IllegalStateException(th);
+    }
+
+    @Override // aub
+    public final void a(int i, View view) {
+        ((i2b) view).setColor(i);
+    }
+
+    @Override // vpa
+    public final float b(RecyclerView recyclerView) {
+        return xpa.j(recyclerView);
+    }
+
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 20:
+                return TLRPC.AttachMenuPeerType.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.TL_attachMenuBotIcon.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.TL_attachMenuBotIconColor.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.AttachMenuBot.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.User.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.RestrictionReason.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.TL_username.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_bots.BotInfo.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.TL_messageRange.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.TL_channelAdminLogEvent.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    @Override // ztb
+    public final int e(View view) {
+        return ((i2b) view).y;
+    }
+
+    @Override // phc
+    public final Object g(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        switch (this.a) {
+            case 5:
+                if (num.intValue() != 0) {
+                    break;
+                } else {
                     break;
                 }
+            default:
+                if (num.intValue() != 0) {
+                    break;
+                } else if (num2.intValue() != 0) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return String.valueOf(num2);
+    }
+
+    @Override // vpa
+    public final RecyclerView i(View view) {
+        return ((j4b) view).a;
+    }
+
+    @Override // vpa
+    public final /* synthetic */ void p(RecyclerView recyclerView) {
+        nm9.d(recyclerView);
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        switch (this.a) {
+            case 0:
+                hdVar.dismiss();
+                break;
+            case 7:
+                xza.b2(new ucc(6, null));
                 break;
             default:
-                hd hdVar2 = hdVarArr[0];
-                if (hdVar2 != null) {
-                    final byte b3 = 1;
-                    hdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: yka
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    hdVarArr[0].show();
-                    break;
-                }
+                hdVar.dismiss();
                 break;
         }
+    }
+
+    public /* synthetic */ wka(byte b) {
+        this.a = b;
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
     }
 }

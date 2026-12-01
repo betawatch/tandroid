@@ -4,11 +4,11 @@ import android.util.Log;
 import com.google.android.gms.cast.MediaError;
 import com.google.android.gms.cast.MediaInfo;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class mi2 extends ne9 {
-    public final oe9 a;
-    public final yea b;
+public final class mi2 extends oe9 {
+    public final pe9 a;
+    public final zea b;
     public final ae1 c;
     public si2 d;
     public int e;
@@ -16,18 +16,18 @@ public final class mi2 extends ne9 {
     public int g;
     public int h;
 
-    public mi2(ae1 ae1Var, yea yeaVar, oe9 oe9Var) {
+    public mi2(ae1 ae1Var, zea zeaVar, pe9 pe9Var) {
         this.c = ae1Var;
-        this.b = yeaVar;
-        this.a = oe9Var;
+        this.b = zeaVar;
+        this.a = pe9Var;
     }
 
-    @Override // ne9
+    @Override // oe9
     public final void a() {
         Log.d("CAST_CLIENT", "onAdBreakStatusUpdated " + this.c.a());
     }
 
-    @Override // ne9
+    @Override // oe9
     public final void b(MediaError mediaError) {
         StringBuilder sb = new StringBuilder("onMediaError ");
         sb.append(this.c.a());
@@ -40,27 +40,27 @@ public final class mi2 extends ne9 {
         this.e = num != null ? num.intValue() : -1;
     }
 
-    @Override // ne9
+    @Override // oe9
     public final void c() {
         Log.d("CAST_CLIENT", "onMetadataUpdated " + this.c.a());
     }
 
-    @Override // ne9
+    @Override // oe9
     public final void d() {
         Log.d("CAST_CLIENT", "onPreloadStatusUpdated " + this.c.a());
     }
 
-    @Override // ne9
+    @Override // oe9
     public final void e() {
         Log.d("CAST_CLIENT", "onQueueStatusUpdated " + this.c.a());
     }
 
-    @Override // ne9
+    @Override // oe9
     public final void f() {
         Log.d("CAST_CLIENT", "onSendingRemoteMediaRequest " + this.c.a());
     }
 
-    @Override // ne9
+    @Override // oe9
     public final void g() {
         Log.d("CAST_CLIENT", "onStatusUpdated " + this.c.a());
         int b = this.a.b();
@@ -90,13 +90,13 @@ public final class mi2 extends ne9 {
         }
         String h = pi2.h();
         ri2 b = this.g < this.d.a.size() ? this.d.b(this.g) : pi2.l;
-        ow6 ow6Var = new ow6(new MediaInfo(pi2.i(h, b.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, b.a, b.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
-        w1f.e("Must be called from the main thread.");
-        oe9 oe9Var = this.a;
-        if (oe9Var.w()) {
-            oe9.x(new zjd(oe9Var, ow6Var, (byte) 1));
+        nw6 nw6Var = new nw6(new MediaInfo(pi2.i(h, b.d).concat("?index=" + this.g + "&attempt=" + this.h), 1, b.a, b.b, -1L, null, null, null, null, null, null, null, -1L, null, null, null, null), null, Boolean.TRUE, -1L, 1.0d, null, null, null, null, null, null, 0L);
+        x1f.e("Must be called from the main thread.");
+        pe9 pe9Var = this.a;
+        if (pe9Var.w()) {
+            pe9.x(new akd(pe9Var, nw6Var, (byte) 1));
         } else {
-            oe9.t();
+            pe9.t();
         }
     }
 

@@ -1,30 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fga implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qga b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class fga {
+    public final q30 a;
+    public final u00 b;
+    public final long c;
+    public final double d;
+    public final double e;
+    public final int f;
 
-    public /* synthetic */ fga(qga qgaVar, byte b) {
-        this.a = b;
-        this.b = qgaVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qga qgaVar = this.b;
-        switch (b) {
-            case 0:
-                qgaVar.b0();
-                break;
-            case 1:
-                y01.u(qgaVar.getParentActivity(), ve6.M0(2131752111, null));
-                break;
-            default:
-                qgaVar.c.g3.O(true);
-                break;
-        }
+    public fga(long j, q30 q30Var, u00 u00Var, double d, double d2, int i) {
+        this.c = j;
+        this.a = q30Var;
+        this.b = u00Var;
+        this.d = d;
+        this.e = d2;
+        this.f = i;
     }
 }

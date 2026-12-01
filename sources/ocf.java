@@ -1,57 +1,113 @@
 // default package
 
-import java.math.RoundingMode;
+import java.lang.reflect.Array;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class ocf {
-    public static int a(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 == 0) {
-            throw new ArithmeticException("/ by zero");
+    public static void a(String str, Object obj, StringBuffer stringBuffer, StringBuffer stringBuffer2) {
+        if (obj != null) {
+            if (!(obj instanceof vee)) {
+                String b = b(str);
+                stringBuffer2.append(stringBuffer);
+                stringBuffer2.append(b);
+                stringBuffer2.append(": ");
+                if (obj instanceof String) {
+                    String str2 = (String) obj;
+                    if (!str2.startsWith("http") && str2.length() > 200) {
+                        str2 = str2.substring(0, or7.d3).concat("[...]");
+                    }
+                    int length = str2.length();
+                    StringBuilder sb = new StringBuilder(length);
+                    for (int i = 0; i < length; i++) {
+                        char charAt = str2.charAt(i);
+                        if (charAt < ' ' || charAt > '~' || charAt == '\"' || charAt == '\'') {
+                            sb.append(String.format("\\u%04x", Integer.valueOf(charAt)));
+                        } else {
+                            sb.append(charAt);
+                        }
+                    }
+                    String sb2 = sb.toString();
+                    stringBuffer2.append("\"");
+                    stringBuffer2.append(sb2);
+                    stringBuffer2.append("\"");
+                } else if (obj instanceof byte[]) {
+                    stringBuffer2.append('\"');
+                    for (byte b2 : (byte[]) obj) {
+                        int i2 = b2 & 255;
+                        if (i2 == 92 || i2 == 34) {
+                            stringBuffer2.append('\\');
+                        } else if (i2 < 32 || i2 >= 127) {
+                            stringBuffer2.append(String.format("\\%03o", Integer.valueOf(i2)));
+                        }
+                        stringBuffer2.append((char) i2);
+                    }
+                    stringBuffer2.append('\"');
+                } else {
+                    stringBuffer2.append(obj);
+                }
+                stringBuffer2.append("\n");
+                return;
+            }
+            int length2 = stringBuffer.length();
+            if (str != null) {
+                stringBuffer2.append(stringBuffer);
+                stringBuffer2.append(b(str));
+                stringBuffer2.append(" <\n");
+                stringBuffer.append("  ");
+            }
+            Class<?> cls = obj.getClass();
+            for (Field field : cls.getFields()) {
+                int modifiers = field.getModifiers();
+                String name = field.getName();
+                if (!"cachedSize".equals(name) && (modifiers & 1) == 1 && (modifiers & 8) != 8 && !name.startsWith("_") && !name.endsWith("_")) {
+                    Class<?> type = field.getType();
+                    Object obj2 = field.get(obj);
+                    if (!type.isArray() || type.getComponentType() == Byte.TYPE) {
+                        a(name, obj2, stringBuffer, stringBuffer2);
+                    } else {
+                        int length3 = obj2 == null ? 0 : Array.getLength(obj2);
+                        for (int i3 = 0; i3 < length3; i3++) {
+                            a(name, Array.get(obj2, i3), stringBuffer, stringBuffer2);
+                        }
+                    }
+                }
+            }
+            for (Method method : cls.getMethods()) {
+                String name2 = method.getName();
+                if (name2.startsWith("set")) {
+                    String substring = name2.substring(3);
+                    try {
+                        if (((Boolean) cls.getMethod(substring.length() != 0 ? "has".concat(substring) : new String("has"), null).invoke(obj, null)).booleanValue()) {
+                            a(substring, cls.getMethod(substring.length() != 0 ? "get".concat(substring) : new String("get"), null).invoke(obj, null), stringBuffer, stringBuffer2);
+                        }
+                    } catch (NoSuchMethodException unused) {
+                    }
+                }
+            }
+            if (str != null) {
+                stringBuffer.setLength(length2);
+                stringBuffer2.append(stringBuffer);
+                stringBuffer2.append(">\n");
+            }
         }
-        int i3 = i / i2;
-        int i4 = i - (i2 * i3);
-        if (i4 == 0) {
-            return i3;
+    }
+
+    public static String b(String str) {
+        StringBuffer stringBuffer = new StringBuffer();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (i != 0) {
+                if (Character.isUpperCase(charAt)) {
+                    stringBuffer.append('_');
+                }
+                stringBuffer.append(charAt);
+            }
+            charAt = Character.toLowerCase(charAt);
+            stringBuffer.append(charAt);
         }
-        int i5 = ((i ^ i2) >> 31) | 1;
-        switch (bie.a[roundingMode.ordinal()]) {
-            case 1:
-                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-            case 2:
-                return i3;
-            case 3:
-                if (i5 >= 0) {
-                    return i3;
-                }
-                break;
-            case 4:
-                break;
-            case 5:
-                if (i5 <= 0) {
-                    return i3;
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                int abs = Math.abs(i4);
-                int abs2 = abs - (Math.abs(i2) - abs);
-                if (abs2 == 0) {
-                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                    return i3;
-                }
-                if (abs2 <= 0) {
-                    return i3;
-                }
-                break;
-            default:
-                b95.g();
-                return 0;
-        }
-        return i3 + i5;
+        return stringBuffer.toString();
     }
 }

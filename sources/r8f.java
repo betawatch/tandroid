@@ -1,37 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r8f implements n19 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iac b;
+public final class r8f implements hv7 {
+    public static final r8f a = new r8f();
 
-    public /* synthetic */ r8f(iac iacVar, byte b) {
-        this.a = b;
-        this.b = iacVar;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
     }
 
-    @Override // n19
-    public final Object get() {
-        byte b = this.a;
-        iac iacVar = this.b;
-        switch (b) {
-            case 0:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("json"), q9f.y);
-            case 1:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("proto"), dk7.x);
-            case 2:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("json"), lof.y);
-            case 3:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("proto"), qcf.E);
-            case 4:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("json"), qi5.E);
-            case 5:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("proto"), tk2.E);
-            case 6:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("json"), mge.y);
-            default:
-                return iacVar.a("FIREBASE_ML_SDK", new w44("proto"), dk7.E);
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

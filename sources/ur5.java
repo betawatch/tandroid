@@ -1,42 +1,41 @@
 // default package
 
-import j$.util.Objects;
+import java.util.Collection;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ur5 extends yec {
-    public final yec b;
-    public Object c;
-    public yec d;
+public final class ur5 extends ir5 {
+    public final pr5 b;
 
-    public ur5(qr5 qr5Var) {
-        super((byte) 0);
-        he9 he9Var = qr5Var.e;
-        bs5 bs5Var = he9Var.a;
-        if (bs5Var == null) {
-            bs5Var = he9Var.c();
-            he9Var.a = bs5Var;
-        }
-        this.b = bs5Var.iterator();
-        this.c = null;
-        this.d = rx5.e;
+    public ur5(pr5 pr5Var) {
+        this.b = pr5Var;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.d.hasNext() || this.b.hasNext();
+    @Override // ir5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((jr5) entry.getValue()).iterator();
-        }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new kr5(obj, this.d.next());
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final afc iterator() {
+        pr5 pr5Var = this.b;
+        pr5Var.getClass();
+        return new tr5(pr5Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.b.f;
     }
 }

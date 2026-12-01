@@ -1,30 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zs5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bt5 b;
-    public final /* synthetic */ r58 c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public /* synthetic */ zs5(bt5 bt5Var, r58 r58Var, byte b) {
-        this.a = b;
-        this.b = bt5Var;
-        this.c = r58Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class zs5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ ll8 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ h11 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ df9 e;
+    public final /* synthetic */ at5 f;
+
+    public zs5(at5 at5Var, ll8 ll8Var, float f, h11 h11Var, boolean z, df9 df9Var) {
+        this.f = at5Var;
+        this.a = ll8Var;
+        this.b = f;
+        this.c = h11Var;
+        this.d = z;
+        this.e = df9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        r58 r58Var = this.c;
-        bt5 bt5Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new zs5(bt5Var, r58Var, (byte) 1));
-                break;
-            default:
-                bt5Var.i = r58Var.a;
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        if9 if9Var;
+        at5 at5Var = this.f;
+        at5Var.x = null;
+        t58 t58Var = new t58(new ll8[]{this.a});
+        jf9 jf9Var = at5Var.a;
+        int currentColor = jf9Var.getCurrentColor();
+        float f = this.b * 1.0f;
+        t58Var.c = currentColor;
+        t58Var.d = f;
+        h11 h11Var = this.c;
+        t58Var.e = h11Var;
+        h11Var.getClass();
+        int currentColor2 = h11Var instanceof d11 ? -1 : jf9Var.getCurrentColor();
+        w18 painting = jf9Var.getPainting();
+        boolean z = this.d;
+        painting.c(t58Var, currentColor2, z, null);
+        if (z && (if9Var = jf9Var.a) != null) {
+            if9Var.v();
+        }
+        df9 df9Var = this.e;
+        if (df9Var != null) {
+            df9Var.run();
         }
     }
 }

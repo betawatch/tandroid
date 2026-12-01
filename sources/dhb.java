@@ -1,15 +1,96 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class dhb extends ul5 {
-    public final /* synthetic */ nhb S0;
+public final class dhb extends sl5 {
+    public final /* synthetic */ ohb d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dhb(nhb nhbVar, int i, Context context, nhb nhbVar2, d73 d73Var) {
-        super(i, context, nhbVar2, d73Var);
-        this.S0 = nhbVar;
+    public dhb(ohb ohbVar, Context context) {
+        super(context);
+        this.d = ohbVar;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ohb ohbVar = this.d;
+        ya8 currentPeerView = ohbVar.o0.getCurrentPeerView();
+        c9a c9aVar = ohbVar.x;
+        if (c9aVar != null && currentPeerView != null) {
+            da8 da8Var = currentPeerView.S0;
+            c9aVar.setOffset(ohbVar.f0);
+            float f = ohbVar.x.f;
+            ehb ehbVar = ohbVar.o0;
+            if (f == 1.0f) {
+                ehbVar.setVisibility(4);
+            } else {
+                ehbVar.setVisibility(0);
+            }
+            ohbVar.o0.B();
+            float top = da8Var.getTop() + currentPeerView.getTop();
+            float f2 = ohbVar.x.f;
+            getMeasuredHeight();
+            getMeasuredHeight();
+            if (da8Var.getMeasuredHeight() > 0) {
+                ohbVar.q1 = da8Var.getMeasuredHeight();
+            }
+            float S1 = gl.S1(1.0f, ohbVar.x.n / ohbVar.q1, f2);
+            ohbVar.o0.setPivotY(top);
+            ohbVar.o0.setPivotX(getMeasuredWidth() / 2.0f);
+            ohbVar.o0.setScaleX(S1);
+            ohbVar.o0.setScaleY(S1);
+            currentPeerView.L2 = true;
+            if (ohbVar.f0 == 0.0f) {
+                currentPeerView.S0(0.0f, 0.0f, null);
+            } else {
+                currentPeerView.S0(f2, S1, ohbVar.x.getCrossfadeToImage());
+            }
+            currentPeerView.invalidate();
+            currentPeerView.o1.b = (int) gl.S1(10.0f, 6.0f / r6, ohbVar.x.f);
+            da8Var.invalidateOutline();
+            ohbVar.o0.setTranslationY((ohbVar.x.b - top) * f2);
+        }
+        if (currentPeerView != null) {
+            ohbVar.d1.setTranslationY(((currentPeerView.S0.getY() + currentPeerView.getY()) - ohbVar.d1.getTop()) - gl.M(4.0f));
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        ohb ohbVar = this.d;
+        if (!ohbVar.b || ohbVar.c) {
+            View rootView = getRootView();
+            Rect rect = gl.Q;
+            getWindowVisibleDisplayFrame(rect);
+            int i3 = 0;
+            if (rect.bottom != 0 || rect.top != 0) {
+                i3 = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? gl.m : 0)) - gl.p1(rootView)) - (rect.bottom - rect.top));
+            }
+            ohbVar.g(i3);
+            size += ohbVar.q0;
+        }
+        int size2 = View.MeasureSpec.getSize(i);
+        int i4 = (int) ((size2 * 16.0f) / 9.0f);
+        ehb ehbVar = ohbVar.o0;
+        if (size > i4) {
+            ehbVar.getLayoutParams().width = -1;
+            size = i4;
+        } else {
+            int i5 = (int) ((size / 16.0f) * 9.0f);
+            ehbVar.getLayoutParams().width = i5;
+            size2 = i5;
+        }
+        ohbVar.z0.getLayoutParams().height = size + 1;
+        ohbVar.z0.getLayoutParams().width = size2;
+        ((FrameLayout.LayoutParams) ohbVar.z0.getLayoutParams()).topMargin = gl.m;
+        super.onMeasure(i, i2);
     }
 }

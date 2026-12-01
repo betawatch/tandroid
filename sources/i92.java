@@ -11,10 +11,10 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class i92 extends LinearLayout {
-    public final ysb a;
+    public final atb a;
     public final TextView b;
     public final ArrayList c;
     public final ArrayList d;
@@ -27,68 +27,68 @@ public final class i92 extends LinearLayout {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public i92(Activity activity, View view, int i, ysb ysbVar) {
+    public i92(Activity activity, View view, int i, atb atbVar) {
         super(activity);
         int i2;
         int i3;
         ArrayList arrayList = new ArrayList();
         this.c = arrayList;
         this.d = new ArrayList();
-        this.a = ysbVar;
+        this.a = atbVar;
         int M = gl.M(18.0f);
-        Paint e = ysbVar != null ? ysbVar.e("paintChatActionBackground") : null;
-        e = e == null ? ctb.T0("paintChatActionBackground") : e;
-        int i4 = ctb.a;
-        setBackground(new dz9(this, view, M, e));
+        Paint e = atbVar != null ? atbVar.e("paintChatActionBackground") : null;
+        e = e == null ? etb.T0("paintChatActionBackground") : e;
+        int i4 = etb.a;
+        setBackground(new ez9(this, view, M, e));
         setPadding(gl.M(16.0f), gl.M(12.0f), gl.M(16.0f), gl.M(12.0f));
         setOrientation(1);
         if (i == 0) {
             TextView textView = new TextView(activity);
             this.b = textView;
             textView.setTextSize(1, 15.0f);
-            aub.X(textView, ctb.Zc, ysbVar);
+            cub.X(textView, etb.Zc, atbVar);
             textView.setGravity(1);
             textView.setMaxWidth(gl.M(210.0f));
             arrayList.add(textView);
-            addView(textView, uxe.r(-2, -2, 49));
+            addView(textView, vxe.r(-2, -2, 49));
         } else if (i == 1) {
             TextView textView2 = new TextView(activity);
             this.b = textView2;
             textView2.setTextSize(1, 15.0f);
-            aub.X(textView2, ctb.Zc, ysbVar);
+            cub.X(textView2, etb.Zc, atbVar);
             textView2.setGravity(1);
             textView2.setMaxWidth(gl.M(210.0f));
             arrayList.add(textView2);
-            addView(textView2, uxe.r(-2, -2, 49));
+            addView(textView2, vxe.r(-2, -2, 49));
         } else {
-            u69 u69Var = new u69(activity);
-            u69Var.setAutoRepeat(true);
-            u69Var.f(R.raw.utyan_saved_messages, nr7.E1, nr7.E1, null);
-            u69Var.d();
-            addView(u69Var, uxe.t(-2, -2, 49, 0, 2, 0, 0));
+            w69 w69Var = new w69(activity);
+            w69Var.setAutoRepeat(true);
+            w69Var.f(R.raw.utyan_saved_messages, or7.E1, or7.E1, null);
+            w69Var.d();
+            addView(w69Var, vxe.t(-2, -2, 49, 0, 2, 0, 0));
         }
         TextView textView3 = new TextView(activity);
         if (i == 0) {
             i2 = 2131751092;
         } else {
             if (i != 1) {
-                textView3.setText(ve6.M0(2131752140, null));
+                textView3.setText(ue6.M0(2131752140, null));
                 textView3.setTextSize(1, 16.0f);
                 textView3.setTypeface(gl.o());
                 textView3.setGravity(1);
-                aub.X(textView3, ctb.Zc, ysbVar);
+                cub.X(textView3, etb.Zc, atbVar);
                 arrayList.add(textView3);
                 float f = 260.0f;
                 textView3.setMaxWidth(gl.M(260.0f));
-                addView(textView3, uxe.t(-2, -2, (i == 2 ? ve6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
+                addView(textView3, vxe.t(-2, -2, (i == 2 ? ue6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
                 i3 = 0;
                 while (i3 < 4) {
-                    LinearLayout l = of4.l(activity, 0);
-                    addView(l, uxe.t(-2, -2, ve6.a0 ? 5 : 3, 0, 8, 0, 0));
+                    LinearLayout l = nf4.l(activity, 0);
+                    addView(l, vxe.t(-2, -2, ue6.a0 ? 5 : 3, 0, 8, 0, 0));
                     ImageView imageView = new ImageView(activity);
                     float f2 = f;
-                    int i5 = ctb.Zc;
-                    aub.s(imageView, i5, ysbVar, PorterDuff.Mode.MULTIPLY);
+                    int i5 = etb.Zc;
+                    cub.s(imageView, i5, atbVar, PorterDuff.Mode.MULTIPLY);
                     if (i == 0) {
                         imageView.setImageResource(R.drawable.ic_lock_white);
                     } else if (i == 2) {
@@ -99,61 +99,61 @@ public final class i92 extends LinearLayout {
                     this.d.add(imageView);
                     TextView textView4 = new TextView(activity);
                     textView4.setTextSize(1, 15.0f);
-                    aub.X(textView4, i5, ysbVar);
+                    cub.X(textView4, i5, atbVar);
                     this.c.add(textView4);
-                    textView4.setGravity((ve6.a0 ? 5 : 3) | 16);
+                    textView4.setGravity((ue6.a0 ? 5 : 3) | 16);
                     textView4.setMaxWidth(gl.M(f2));
                     if (i3 != 0) {
                         if (i3 != 1) {
                             if (i3 != 2) {
                                 if (i3 == 3) {
                                     if (i == 0) {
-                                        textView4.setText(ve6.M0(2131751093, null));
+                                        textView4.setText(ue6.M0(2131751093, null));
                                     } else if (i == 2) {
-                                        textView4.setText(ve6.M0(2131752142, null));
+                                        textView4.setText(ue6.M0(2131752142, null));
                                     } else {
-                                        textView4.setText(ve6.M0(2131749191, null));
+                                        textView4.setText(ue6.M0(2131749191, null));
                                     }
                                 }
                             } else if (i == 0) {
-                                textView4.setText(ve6.M0(2131751094, null));
+                                textView4.setText(ue6.M0(2131751094, null));
                             } else if (i == 2) {
-                                textView4.setText(ve6.M0(2131752143, null));
+                                textView4.setText(ue6.M0(2131752143, null));
                             } else {
-                                textView4.setText(ve6.M0(2131749192, null));
+                                textView4.setText(ue6.M0(2131749192, null));
                             }
                         } else if (i == 0) {
-                            textView4.setText(ve6.M0(2131751095, null));
+                            textView4.setText(ue6.M0(2131751095, null));
                         } else if (i == 2) {
-                            textView4.setText(ve6.M0(2131752144, null));
+                            textView4.setText(ue6.M0(2131752144, null));
                         } else {
-                            textView4.setText(ve6.M0(2131749193, null));
+                            textView4.setText(ue6.M0(2131749193, null));
                         }
                     } else if (i == 0) {
-                        textView4.setText(ve6.M0(2131751096, null));
+                        textView4.setText(ue6.M0(2131751096, null));
                     } else if (i == 2) {
-                        textView4.setText(ve6.M0(2131752145, null));
+                        textView4.setText(ue6.M0(2131752145, null));
                     } else {
-                        textView4.setText(ve6.M0(2131749194, null));
+                        textView4.setText(ue6.M0(2131749194, null));
                     }
-                    if (ve6.a0) {
-                        l.addView(textView4, uxe.o(-2, -2));
+                    if (ue6.a0) {
+                        l.addView(textView4, vxe.o(-2, -2));
                         if (i == 0) {
-                            l.addView(imageView, uxe.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
+                            l.addView(imageView, vxe.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
                         } else if (i == 2) {
-                            l.addView(imageView, uxe.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
+                            l.addView(imageView, vxe.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
                         } else {
-                            l.addView(imageView, uxe.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
+                            l.addView(imageView, vxe.k(8.0f, 3.0f, 0.0f, 0.0f, -2, -2));
                         }
                     } else {
                         if (i == 0) {
-                            l.addView(imageView, uxe.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
+                            l.addView(imageView, vxe.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
                         } else if (i == 2) {
-                            l.addView(imageView, uxe.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
+                            l.addView(imageView, vxe.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
                         } else {
-                            l.addView(imageView, uxe.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
+                            l.addView(imageView, vxe.k(0.0f, 4.0f, 8.0f, 0.0f, -2, -2));
                         }
-                        l.addView(textView4, uxe.o(-2, -2));
+                        l.addView(textView4, vxe.o(-2, -2));
                     }
                     i3++;
                     f = f2;
@@ -161,12 +161,12 @@ public final class i92 extends LinearLayout {
             }
             i2 = 2131749183;
         }
-        of4.v(15.0f, i2, 1, textView3, null);
-        aub.X(textView3, ctb.Zc, ysbVar);
+        nf4.v(15.0f, i2, 1, textView3, null);
+        cub.X(textView3, etb.Zc, atbVar);
         arrayList.add(textView3);
         float f3 = 260.0f;
         textView3.setMaxWidth(gl.M(260.0f));
-        addView(textView3, uxe.t(-2, -2, (i == 2 ? ve6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
+        addView(textView3, vxe.t(-2, -2, (i == 2 ? ue6.a0 ? 5 : 3 : 1) | 48, 0, 8, 0, i == 2 ? 0 : 8));
         i3 = 0;
         while (i3 < 4) {
         }
@@ -192,7 +192,7 @@ public final class i92 extends LinearLayout {
             if (i2 >= arrayList2.size()) {
                 return;
             }
-            ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(ctb.v0(ctb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
+            ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(etb.v0(etb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
             i2++;
         }
     }

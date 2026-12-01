@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jm1 implements View.OnClickListener {
     public final /* synthetic */ byte a = 0;
@@ -42,34 +42,34 @@ public final /* synthetic */ class jm1 implements View.OnClickListener {
                 String str = (String) serializable;
                 Pattern pattern = ij.a;
                 if (ov1Var.getParentActivity() != null) {
-                    yx0 i2 = yo8.i(ov1Var.getParentActivity(), false, 1, null);
-                    i2.O = ve6.M0(z ? 2131752151 : 2131752150, null);
+                    yx0 i2 = zo8.i(ov1Var.getParentActivity(), false, 1, null);
+                    i2.O = ue6.M0(z ? 2131752151 : 2131752150, null);
                     i2.P = true;
                     LinearLayout linearLayout = new LinearLayout(ov1Var.getParentActivity());
                     linearLayout.setOrientation(1);
                     TextView textView = new TextView(ov1Var.getParentActivity());
-                    linearLayout.addView(textView, uxe.t(-1, -1, 0, 21, 0, 21, 8));
-                    aub.X(textView, ctb.G6, null);
+                    linearLayout.addView(textView, vxe.t(-1, -1, 0, 21, 0, 21, 8));
+                    cub.X(textView, etb.G6, null);
                     textView.setTextSize(1, 16.0f);
-                    textView.setText(gl.T2(ve6.a0("ChatWithAdminMessage", null, 2131752149, str, ve6.s(i, false))));
+                    textView.setText(gl.T2(ue6.a0("ChatWithAdminMessage", null, 2131752149, str, ue6.s(i, false))));
                     TextView textView2 = new TextView(ov1Var.getParentActivity());
                     textView2.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
                     textView2.setGravity(17);
                     textView2.setTextSize(1, 14.0f);
                     textView2.setTypeface(gl.o());
-                    textView2.setText(ve6.M0(2131749020, null));
-                    aub.X(textView2, ctb.Ji, null);
+                    textView2.setText(ue6.M0(2131749020, null));
+                    cub.X(textView2, etb.Ji, null);
                     int M = gl.M(8.0f);
-                    int i3 = ctb.Fi;
-                    int w0 = ctb.w0(null, i3, false);
-                    int i4 = ctb.Hi;
-                    int w02 = ctb.w0(null, i4, false);
-                    rf0 i0 = ctb.i0(M, M, M, M, w0, w02, w02);
-                    wtb M2 = aub.M(i3);
-                    wtb M3 = aub.M(i4);
+                    int i3 = etb.Fi;
+                    int w0 = etb.w0(null, i3, false);
+                    int i4 = etb.Hi;
+                    int w02 = etb.w0(null, i4, false);
+                    rf0 i0 = etb.i0(M, M, M, M, w0, w02, w02);
+                    ytb M2 = cub.M(i3);
+                    ytb M3 = cub.M(i4);
                     textView2.setBackground(i0);
-                    aub.j(textView2, i0, M2, M3, null);
-                    linearLayout.addView(textView2, uxe.t(-1, 48, 0, 16, 12, 16, 8));
+                    cub.j(textView2, i0, M2, M3, null);
+                    linearLayout.addView(textView2, vxe.t(-1, 48, 0, 16, 12, 16, 8));
                     i2.N = linearLayout;
                     i2.show();
                     textView2.setOnClickListener(new qg(i2, b2));
@@ -79,19 +79,19 @@ public final /* synthetic */ class jm1 implements View.OnClickListener {
             default:
                 yk3 yk3Var = (yk3) eVar;
                 ArrayList arrayList = (ArrayList) serializable;
-                String M0 = ve6.M0(2131743554, null);
-                int i5 = ctb.xj;
+                String M0 = ue6.M0(2131743552, null);
+                int i5 = etb.xj;
                 SpannableStringBuilder O2 = gl.O2(M0, i5, 0, new hi3(yk3Var, (byte) 19), null);
                 SpannableString spannableString = new SpannableString(">");
                 zn2 zn2Var = new zn2(R.drawable.attach_arrow_right, 0);
-                zn2Var.y = ctb.w0(null, i5, false);
+                zn2Var.y = etb.w0(null, i5, false);
                 zn2Var.I = 0.7f;
                 zn2Var.J = 0.7f;
                 zn2Var.F = gl.M(12.0f);
                 spannableString.setSpan(zn2Var, 0, spannableString.length(), 33);
                 gl.H2(O2, spannableString, ">");
-                p31.b0(yk3Var).I(R.raw.contact_check, ve6.M0(z ? 2131743555 : 2131743556, null), O2).j();
-                fg7.s1(i).R1().f(true, arrayList, new e5c((byte) 1));
+                p31.b0(yk3Var).I(R.raw.contact_check, ue6.M0(z ? 2131743553 : 2131743554, null), O2).j();
+                fg7.s1(i).R1().f(true, arrayList, new g5c((byte) 1));
                 fg7.s1(i).R1().a();
                 break;
         }

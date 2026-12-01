@@ -1,253 +1,176 @@
 // default package
 
 import android.content.Context;
-import android.content.res.AssetManager;
 import android.content.res.Resources;
 import android.graphics.Typeface;
-import android.graphics.fonts.FontVariationAxis;
-import android.net.Uri;
 import android.os.ParcelFileDescriptor;
+import android.system.ErrnoException;
+import android.system.Os;
+import android.system.OsConstants;
 import android.util.Log;
-import j$.util.DesugarCollections;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class ycc extends wcc {
-    public final Class f;
-    public final Constructor g;
-    public final Method h;
-    public final Method i;
-    public final Method j;
-    public final Method k;
-    public final Method l;
+public class ycc extends p7f {
+    public static Class a = null;
+    public static Constructor b = null;
+    public static Method c = null;
+    public static Method d = null;
+    public static boolean e = false;
 
-    public ycc() {
-        Method method;
-        Constructor<?> constructor;
-        Method method2;
-        Method method3;
-        Method method4;
-        Method method5;
-        Class<?> cls = null;
+    public static boolean f(Object obj, String str, int i, boolean z) {
+        g();
         try {
-            Class<?> cls2 = Class.forName("android.graphics.FontFamily");
-            constructor = cls2.getConstructor(null);
-            method2 = k(cls2);
-            Class<?> cls3 = Integer.TYPE;
-            method3 = cls2.getMethod("addFontFromBuffer", ByteBuffer.class, cls3, FontVariationAxis[].class, cls3, cls3);
-            method4 = cls2.getMethod("freeze", null);
-            method5 = cls2.getMethod("abortCreation", null);
-            method = l(cls2);
-            cls = cls2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi26Impl", "Unable to collect necessary methods for class ".concat(e.getClass().getName()), e);
-            method = null;
-            constructor = null;
-            method2 = null;
-            method3 = null;
-            method4 = null;
-            method5 = null;
-        }
-        this.f = cls;
-        this.g = constructor;
-        this.h = method2;
-        this.i = method3;
-        this.j = method4;
-        this.k = method5;
-        this.l = method;
-    }
-
-    public static Method k(Class cls) {
-        Class<?> cls2 = Integer.TYPE;
-        return cls.getMethod("addFontFromAssetManager", AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class);
-    }
-
-    @Override // wcc, o7f
-    public final Typeface a(Context context, cq4 cq4Var, Resources resources, int i) {
-        Object obj;
-        if (this.h == null) {
-            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-            return super.a(context, cq4Var, resources, i);
-        }
-        try {
-            obj = this.g.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            dq4[] dq4VarArr = cq4Var.a;
-            int length = dq4VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 < length) {
-                    dq4 dq4Var = dq4VarArr[i2];
-                    String str = dq4Var.a;
-                    int i3 = dq4Var.e;
-                    int i4 = dq4Var.b;
-                    boolean z = dq4Var.c;
-                    FontVariationAxis[] fromFontVariationSettings = FontVariationAxis.fromFontVariationSettings(dq4Var.d);
-                    ycc yccVar = this;
-                    Context context2 = context;
-                    if (yccVar.h(context2, obj, str, i3, i4, z ? 1 : 0, fromFontVariationSettings)) {
-                        i2++;
-                        this = yccVar;
-                        context = context2;
-                    } else {
-                        try {
-                            yccVar.k.invoke(obj, null);
-                            break;
-                        } catch (IllegalAccessException | InvocationTargetException unused2) {
-                        }
-                    }
-                } else {
-                    ycc yccVar2 = this;
-                    if (yccVar2.j(obj)) {
-                        return yccVar2.i(obj);
-                    }
-                }
-            }
-        }
-        return null;
-    }
-
-    @Override // wcc, o7f
-    public final Typeface b(Context context, gq4[] gq4VarArr, int i) {
-        Object obj;
-        Typeface i2;
-        boolean z;
-        if (gq4VarArr.length >= 1) {
-            if (this.h == null) {
-                Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-                gq4 e = o7f.e(gq4VarArr, i);
-                try {
-                    ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(e.a, "r", null);
-                    if (openFileDescriptor != null) {
-                        try {
-                            Typeface build = new Typeface.Builder(openFileDescriptor.getFileDescriptor()).setWeight(e.c).setItalic(e.d).build();
-                            openFileDescriptor.close();
-                            return build;
-                        } finally {
-                        }
-                    } else if (openFileDescriptor != null) {
-                        openFileDescriptor.close();
-                        return null;
-                    }
-                } catch (IOException | IllegalAccessException | InvocationTargetException unused) {
-                }
-            } else {
-                HashMap hashMap = new HashMap();
-                for (gq4 gq4Var : gq4VarArr) {
-                    if (gq4Var.e == 0) {
-                        Uri uri = gq4Var.a;
-                        if (!hashMap.containsKey(uri)) {
-                            hashMap.put(uri, r7f.d(context, uri));
-                        }
-                    }
-                }
-                Map unmodifiableMap = DesugarCollections.unmodifiableMap(hashMap);
-                try {
-                    obj = this.g.newInstance(null);
-                } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused2) {
-                    obj = null;
-                }
-                if (obj != null) {
-                    int length = gq4VarArr.length;
-                    int i3 = 0;
-                    boolean z2 = false;
-                    while (true) {
-                        Method method = this.k;
-                        if (i3 < length) {
-                            gq4 gq4Var2 = gq4VarArr[i3];
-                            ByteBuffer byteBuffer = (ByteBuffer) unmodifiableMap.get(gq4Var2.a);
-                            if (byteBuffer != null) {
-                                try {
-                                    z = ((Boolean) this.i.invoke(obj, byteBuffer, Integer.valueOf(gq4Var2.b), null, Integer.valueOf(gq4Var2.c), Integer.valueOf(gq4Var2.d ? 1 : 0))).booleanValue();
-                                } catch (IllegalAccessException | InvocationTargetException unused3) {
-                                    z = false;
-                                }
-                                if (!z) {
-                                    method.invoke(obj, null);
-                                    break;
-                                }
-                                z2 = true;
-                            }
-                            i3++;
-                            z2 = z2;
-                        } else if (!z2) {
-                            method.invoke(obj, null);
-                        } else if (j(obj) && (i2 = i(obj)) != null) {
-                            return Typeface.create(i2, i);
-                        }
-                    }
-                }
-            }
-        }
-        return null;
-    }
-
-    @Override // o7f
-    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        Object obj;
-        if (this.h == null) {
-            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-            return super.d(context, resources, i, str, i2);
-        }
-        try {
-            obj = this.g.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            if (!h(context, obj, str, 0, -1, -1, null)) {
-                try {
-                    this.k.invoke(obj, null);
-                } catch (IllegalAccessException | InvocationTargetException unused2) {
-                }
-            } else if (j(obj)) {
-                return i(obj);
-            }
-        }
-        return null;
-    }
-
-    public final boolean h(Context context, Object obj, String str, int i, int i2, int i3, FontVariationAxis[] fontVariationAxisArr) {
-        try {
-            return ((Boolean) this.h.invoke(obj, context.getAssets(), str, 0, Boolean.FALSE, Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), fontVariationAxisArr)).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e2) {
+            rmb.h(e2);
             return false;
         }
     }
 
-    public Typeface i(Object obj) {
+    public static void g() {
+        Method method;
+        Class<?> cls;
+        Method method2;
+        if (e) {
+            return;
+        }
+        e = true;
+        Constructor<?> constructor = null;
         try {
-            Object newInstance = Array.newInstance((Class<?>) this.f, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) this.l.invoke(null, newInstance, -1, -1);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e2) {
+            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
+            method = null;
+            cls = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
+    }
+
+    @Override // p7f
+    public Typeface a(Context context, bq4 bq4Var, Resources resources, int i) {
+        g();
+        try {
+            Object newInstance = b.newInstance(null);
+            for (cq4 cq4Var : bq4Var.a) {
+                File c2 = s7f.c(context);
+                if (c2 == null) {
+                    return null;
+                }
+                try {
+                    if (s7f.a(c2, resources, cq4Var.f) && f(newInstance, c2.getPath(), cq4Var.b, cq4Var.c)) {
+                        c2.delete();
+                    }
+                } catch (RuntimeException unused) {
+                } catch (Throwable th) {
+                    c2.delete();
+                    throw th;
+                }
+                c2.delete();
+                return null;
+            }
+            g();
+            try {
+                Object newInstance2 = Array.newInstance((Class<?>) a, 1);
+                Array.set(newInstance2, 0, newInstance);
+                return (Typeface) d.invoke(null, newInstance2);
+            } catch (IllegalAccessException | InvocationTargetException e2) {
+                rmb.h(e2);
+                return null;
+            }
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
+            rmb.h(e3);
             return null;
         }
     }
 
-    public final boolean j(Object obj) {
-        try {
-            return ((Boolean) this.j.invoke(obj, null)).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    @Override // p7f
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public Typeface b(Context context, fq4[] fq4VarArr, int i) {
+        File file;
+        File c2;
+        Typeface createFromFile;
+        String readlink;
+        if (fq4VarArr.length >= 1) {
+            try {
+                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(p7f.e(fq4VarArr, i).a, "r", null);
+                if (openFileDescriptor != null) {
+                    try {
+                        try {
+                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
+                        } finally {
+                        }
+                    } catch (ErrnoException unused) {
+                    }
+                    try {
+                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
+                            file = new File(readlink);
+                            if (file == null && file.canRead()) {
+                                Typeface createFromFile2 = Typeface.createFromFile(file);
+                                openFileDescriptor.close();
+                                return createFromFile2;
+                            }
+                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                            c2 = s7f.c(context);
+                            if (c2 != null) {
+                                try {
+                                } catch (RuntimeException unused2) {
+                                } catch (Throwable th) {
+                                    c2.delete();
+                                    throw th;
+                                }
+                                if (s7f.b(c2, fileInputStream)) {
+                                    createFromFile = Typeface.createFromFile(c2.getPath());
+                                    c2.delete();
+                                    fileInputStream.close();
+                                    openFileDescriptor.close();
+                                    return createFromFile;
+                                }
+                                c2.delete();
+                            }
+                            createFromFile = null;
+                            fileInputStream.close();
+                            openFileDescriptor.close();
+                            return createFromFile;
+                        }
+                        c2 = s7f.c(context);
+                        if (c2 != null) {
+                        }
+                        createFromFile = null;
+                        fileInputStream.close();
+                        openFileDescriptor.close();
+                        return createFromFile;
+                    } finally {
+                    }
+                    file = null;
+                    if (file == null) {
+                    }
+                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                } else if (openFileDescriptor != null) {
+                    openFileDescriptor.close();
+                    return null;
+                }
+            } catch (IOException unused3) {
+            }
         }
-    }
-
-    public Method l(Class cls) {
-        Class cls2 = Integer.TYPE;
-        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), cls2, cls2);
-        declaredMethod.setAccessible(true);
-        return declaredMethod;
+        return null;
     }
 }

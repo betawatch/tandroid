@@ -1,100 +1,100 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class vve {
-    public static List a(int... iArr) {
-        return iArr.length == 0 ? Collections.EMPTY_LIST : new av5(0, iArr.length, iArr);
+public final class vve extends mce {
+    private static final vve zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+    private String zzg = "";
+    private int zzh;
+    private long zzi;
+    private long zzj;
+    private boolean zzk;
+    private int zzl;
+    private int zzm;
+    private long zzn;
+
+    static {
+        vve vveVar = new vve();
+        zzb = vveVar;
+        mce.k(vve.class, vveVar);
     }
 
-    public static int b(long j) {
-        int i = (int) j;
-        x1f.d(j, "Out of range: %s", ((long) i) == j);
-        return i;
+    public static /* synthetic */ void n(vve vveVar, int i) {
+        vveVar.zzd |= 128;
+        vveVar.zzl = i;
     }
 
-    public static int c(byte b, byte b2, byte b3, byte b4) {
-        return (b << 24) | ((b2 & 255) << 16) | ((b3 & 255) << 8) | (b4 & 255);
+    public static /* synthetic */ void o(vve vveVar, int i) {
+        vveVar.zzd |= 256;
+        vveVar.zzm = i;
     }
 
-    public static int d(long j) {
-        return j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
+    public static /* synthetic */ void p(vve vveVar, int i) {
+        vveVar.zzd |= 8;
+        vveVar.zzh = i;
     }
 
-    public static int[] e(Collection collection) {
-        if (collection instanceof av5) {
-            av5 av5Var = (av5) collection;
-            return Arrays.copyOfRange(av5Var.a, av5Var.b, av5Var.c);
-        }
-        Object[] array = collection.toArray();
-        int length = array.length;
-        int[] iArr = new int[length];
-        for (int i = 0; i < length; i++) {
-            Object obj = array[i];
-            obj.getClass();
-            iArr[i] = ((Number) obj).intValue();
-        }
-        return iArr;
+    public static /* synthetic */ void q(vve vveVar, long j) {
+        vveVar.zzd |= 16;
+        vveVar.zzi = j;
     }
 
-    public static Integer f(String str) {
-        Long l;
-        byte b;
-        byte b2;
+    public static /* synthetic */ void r(vve vveVar, long j) {
+        vveVar.zzd |= 32;
+        vveVar.zzj = j;
+    }
+
+    public static /* synthetic */ void s(vve vveVar) {
+        vveVar.zzd |= 512;
+        vveVar.zzn = 772604006L;
+    }
+
+    public static /* synthetic */ void t(vve vveVar, String str) {
         str.getClass();
-        if (!str.isEmpty()) {
-            int i = str.charAt(0) == '-' ? 1 : 0;
-            if (i != str.length()) {
-                int i2 = i + 1;
-                char charAt = str.charAt(i);
-                if (charAt < 128) {
-                    b = il6.a[charAt];
-                } else {
-                    byte[] bArr = il6.a;
-                    b = -1;
-                }
-                if (b >= 0 && b < 10) {
-                    long j = -b;
-                    while (true) {
-                        if (i2 < str.length()) {
-                            int i3 = i2 + 1;
-                            char charAt2 = str.charAt(i2);
-                            if (charAt2 < 128) {
-                                b2 = il6.a[charAt2];
-                            } else {
-                                byte[] bArr2 = il6.a;
-                                b2 = -1;
-                            }
-                            if (b2 < 0 || b2 >= 10 || j < -922337203685477580L) {
-                                break;
-                            }
-                            long j2 = j * 10;
-                            long j3 = b2;
-                            if (j2 < Long.MIN_VALUE + j3) {
-                                break;
-                            }
-                            j = j2 - j3;
-                            i2 = i3;
-                        } else if (i != 0) {
-                            l = Long.valueOf(j);
-                        } else if (j != Long.MIN_VALUE) {
-                            l = Long.valueOf(-j);
-                        }
-                    }
-                }
-            }
+        vveVar.zzd |= 4;
+        vveVar.zzg = str;
+    }
+
+    public static /* synthetic */ void u(vve vveVar) {
+        vveVar.zzd |= 64;
+        vveVar.zzk = false;
+    }
+
+    public static /* synthetic */ void v(vve vveVar) {
+        vveVar.zzd |= 1;
+        vveVar.zze = "8.0.0";
+    }
+
+    public static /* synthetic */ void w(vve vveVar, String str) {
+        vveVar.zzd |= 2;
+        vveVar.zzf = str;
+    }
+
+    public static kve x() {
+        return (kve) zzb.f();
+    }
+
+    @Override // mce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        l = null;
-        if (l == null || l.longValue() != l.intValue()) {
-            return null;
+        if (i2 == 2) {
+            return new ele(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
         }
-        return Integer.valueOf(l.intValue());
+        if (i2 == 3) {
+            return new vve();
+        }
+        if (i2 == 4) {
+            return new kve(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

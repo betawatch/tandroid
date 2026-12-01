@@ -1,47 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class cpe extends aqe {
-    public final long a;
+public final class cpe implements hv7 {
+    public static final cpe a = new cpe();
 
-    public cpe(long j) {
-        this.a = j;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        aqe aqeVar = (aqe) obj;
-        if (zza() != aqeVar.zza()) {
-            return zza() - aqeVar.zza();
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        long abs = Math.abs(this.a);
-        long abs2 = Math.abs(((cpe) aqeVar).a);
-        if (abs < abs2) {
-            return -1;
-        }
-        return abs > abs2 ? 1 : 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && cpe.class == obj.getClass() && this.a == ((cpe) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override // aqe
-    public final int zza() {
-        return aqe.c(this.a >= 0 ? (byte) 0 : (byte) 32);
+        throw null;
     }
 }

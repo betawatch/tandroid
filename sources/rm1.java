@@ -1,44 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rm1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fz9 b;
+    public final /* synthetic */ gz9 b;
 
-    public /* synthetic */ rm1(fz9 fz9Var, byte b) {
+    public /* synthetic */ rm1(gz9 gz9Var, byte b) {
         this.a = b;
-        this.b = fz9Var;
+        this.b = gz9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        fz9 fz9Var = this.b;
+        gz9 gz9Var = this.b;
         switch (b) {
             case 0:
-                if (!fz9Var.N) {
-                    fz9Var.N = true;
-                    fz9Var.a(new rm1(fz9Var, (byte) 2), false);
-                    fz9Var.s.invalidate();
+                if (!gz9Var.N) {
+                    gz9Var.N = true;
+                    gz9Var.a(new rm1(gz9Var, (byte) 2), false);
+                    gz9Var.s.invalidate();
                     break;
                 }
                 break;
             case 1:
-                fz9Var.dismiss();
+                gz9Var.dismiss();
                 break;
             case 2:
-                fz9Var.getClass();
-                gl.d3(new rm1(fz9Var, (byte) 4));
+                gz9Var.getClass();
+                gl.d3(new rm1(gz9Var, (byte) 4));
                 break;
             case 3:
-                gl.d3(new rm1(fz9Var, (byte) 5));
+                gl.d3(new rm1(gz9Var, (byte) 5));
                 break;
             case 4:
-                fz9Var.c();
+                gz9Var.c();
                 break;
             default:
-                fz9Var.b();
+                gz9Var.b();
                 break;
         }
     }

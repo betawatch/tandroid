@@ -5,7 +5,7 @@ import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.widget.ListView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class AlertController$RecycleListView extends ListView {
     public final int a;
@@ -13,7 +13,7 @@ public class AlertController$RecycleListView extends ListView {
 
     public AlertController$RecycleListView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, m69.t);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, o69.t);
         this.b = obtainStyledAttributes.getDimensionPixelOffset(0, -1);
         this.a = obtainStyledAttributes.getDimensionPixelOffset(1, -1);
     }

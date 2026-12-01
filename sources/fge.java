@@ -1,28 +1,48 @@
 // default package
 
+import android.accounts.Account;
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class fge extends c4 implements dj9 {
-    public static final Parcelable.Creator<fge> CREATOR = new z8e(20);
-    public final Status a;
+public final class fge extends c4 {
+    public static final Parcelable.Creator<fge> CREATOR = new a9e(19);
+    public final p2f[] a;
+    public final String b;
+    public final boolean c;
+    public final Account d;
 
-    public fge(Status status) {
-        this.a = status;
+    public fge(p2f[] p2fVarArr, String str, boolean z, Account account) {
+        this.a = p2fVarArr;
+        this.b = str;
+        this.c = z;
+        this.d = account;
     }
 
-    @Override // dj9
-    public final Status a() {
-        return this.a;
+    public final boolean equals(Object obj) {
+        if (obj instanceof fge) {
+            fge fgeVar = (fge) obj;
+            if (s0f.a(this.b, fgeVar.b) && s0f.a(Boolean.valueOf(this.c), Boolean.valueOf(fgeVar.c)) && s0f.a(this.d, fgeVar.d) && Arrays.equals(this.a, fgeVar.a)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.k(parcel, 1, this.a, i);
-        x3f.s(parcel, r);
+        int r = y3f.r(parcel, 20293);
+        y3f.o(parcel, 1, this.a, i);
+        y3f.l(parcel, 2, this.b);
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        y3f.k(parcel, 4, this.d, i);
+        y3f.s(parcel, r);
     }
 }

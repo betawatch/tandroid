@@ -1,52 +1,11 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wwb extends h2 {
-    public static final /* synthetic */ mi4 f;
-    public static final /* synthetic */ mi4 h;
-    public List e;
+public final class wwb {
+    public static final wwb a = new wwb();
 
-    static {
-        ba4 ba4Var = new ba4(wwb.class, "TimeToSampleBox.java");
-        ba4Var.e(ba4Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
-        f = ba4Var.e(ba4Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
-        h = ba4Var.e(ba4Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
-    }
-
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = e1e.a(wve.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new vwb(wve.g(byteBuffer), wve.g(byteBuffer)));
-        }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (vwb vwbVar : this.e) {
-            byteBuffer.putInt((int) vwbVar.a);
-            byteBuffer.putInt((int) vwbVar.b);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
-    }
-
-    public final String toString() {
-        d4d b = ba4.b(h, this, this);
-        ug9.a().getClass();
-        ug9.b(b);
-        return "TimeToSampleBox[entryCount=" + this.e.size() + "]";
+    public static swb a() {
+        return new swb(System.currentTimeMillis());
     }
 }

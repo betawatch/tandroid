@@ -1,19 +1,25 @@
 // default package
 
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class tu5 extends m9d implements IInterface {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
+public final class tu5 extends AbstractOwnableSynchronizer implements Runnable {
+    public final mbc a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tu5(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 7, false);
-        this.b = b;
-        this.c = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
+    public tu5(mbc mbcVar) {
+        this.a = mbcVar;
+    }
+
+    public final void a(Thread thread) {
+        setExclusiveOwnerThread(thread);
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
     }
 }

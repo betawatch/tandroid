@@ -3,16 +3,16 @@
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ea2 extends kh8 {
+public final class ea2 extends lh8 {
     public final /* synthetic */ ha2 a;
 
     public ea2(ha2 ha2Var) {
         this.a = ha2Var;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void F() {
         this.a.e.getImageReceiver().v0(true, true);
     }
@@ -26,11 +26,11 @@ public final class ea2 extends kh8 {
         if (r11 != null) goto L23;
      */
     /* JADX WARN: Removed duplicated region for block: B:22:0x007e  */
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         TLRPC.FileLocation fileLocation2;
         ha2 ha2Var = this.a;
         long j = ha2Var.C0;
@@ -47,23 +47,23 @@ public final class ea2 extends kh8 {
                 if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
                     int[] iArr = new int[2];
                     ha2Var.e.getLocationInWindow(iArr);
-                    rh8 rh8Var = new rh8();
-                    rh8Var.b = iArr[0];
-                    rh8Var.c = iArr[1];
+                    sh8 sh8Var = new sh8();
+                    sh8Var.b = iArr[0];
+                    sh8Var.c = iArr[1];
                     wb0 wb0Var = ha2Var.e;
-                    rh8Var.d = wb0Var;
+                    sh8Var.d = wb0Var;
                     ImageReceiver imageReceiver = wb0Var.getImageReceiver();
-                    rh8Var.a = imageReceiver;
+                    sh8Var.a = imageReceiver;
                     if (j == 0) {
                         j = -ha2Var.w0;
                     }
-                    rh8Var.f = j;
-                    rh8Var.e = imageReceiver.p();
-                    rh8Var.g = -1L;
-                    rh8Var.h = ha2Var.e.getImageReceiver().z();
-                    rh8Var.k = ha2Var.d.getScaleX();
-                    rh8Var.p = true;
-                    return rh8Var;
+                    sh8Var.f = j;
+                    sh8Var.e = imageReceiver.p();
+                    sh8Var.g = -1L;
+                    sh8Var.h = ha2Var.e.getImageReceiver().z();
+                    sh8Var.k = ha2Var.d.getScaleX();
+                    sh8Var.p = true;
+                    return sh8Var;
                 }
             } else {
                 TLRPC.Chat M0 = ha2Var.getMessagesController().M0(Long.valueOf(ha2Var.w0));
@@ -77,29 +77,29 @@ public final class ea2 extends kh8 {
                 if (fileLocation2 != null) {
                     int[] iArr2 = new int[2];
                     ha2Var.e.getLocationInWindow(iArr2);
-                    rh8 rh8Var2 = new rh8();
-                    rh8Var2.b = iArr2[0];
-                    rh8Var2.c = iArr2[1];
+                    sh8 sh8Var2 = new sh8();
+                    sh8Var2.b = iArr2[0];
+                    sh8Var2.c = iArr2[1];
                     wb0 wb0Var2 = ha2Var.e;
-                    rh8Var2.d = wb0Var2;
+                    sh8Var2.d = wb0Var2;
                     ImageReceiver imageReceiver2 = wb0Var2.getImageReceiver();
-                    rh8Var2.a = imageReceiver2;
+                    sh8Var2.a = imageReceiver2;
                     if (j == 0) {
                     }
-                    rh8Var2.f = j;
-                    rh8Var2.e = imageReceiver2.p();
-                    rh8Var2.g = -1L;
-                    rh8Var2.h = ha2Var.e.getImageReceiver().z();
-                    rh8Var2.k = ha2Var.d.getScaleX();
-                    rh8Var2.p = true;
-                    return rh8Var2;
+                    sh8Var2.f = j;
+                    sh8Var2.e = imageReceiver2.p();
+                    sh8Var2.g = -1L;
+                    sh8Var2.h = ha2Var.e.getImageReceiver().z();
+                    sh8Var2.k = ha2Var.d.getScaleX();
+                    sh8Var2.p = true;
+                    return sh8Var2;
                 }
             }
         }
         return null;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final boolean N() {
         ha2 ha2Var = this.a;
         long j = ha2Var.C0;
@@ -114,12 +114,12 @@ public final class ea2 extends kh8 {
         return false;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void g(String str, String str2, boolean z) {
         this.a.s.p(str, str2, z);
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final int x() {
         return 1;
     }

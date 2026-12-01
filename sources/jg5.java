@@ -1,45 +1,76 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class jg5 implements TextWatcher {
-    public final /* synthetic */ kg5 a;
+public final class jg5 extends LinearLayout implements xsb {
+    public final fv3 a;
+    public boolean b;
+    public int c;
+    public nh4 d;
+    public String e;
+    public final ig5 f;
+    public final /* synthetic */ mg5 h;
 
-    public jg5(kg5 kg5Var) {
-        this.a = kg5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jg5(mg5 mg5Var, Context context) {
+        super(context);
+        this.h = mg5Var;
+        this.f = new ig5(this);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        cub.X(textView, etb.j5, null);
+        textView.setText("t.me/addemoji/");
+        fv3 fv3Var = new fv3(context, null);
+        this.a = fv3Var;
+        fv3Var.setLines(1);
+        fv3Var.setSingleLine(true);
+        fv3Var.setInputType(TLObject.FLAG_14);
+        fv3Var.setTextSize(1, 16.0f);
+        cub.X(fv3Var, etb.Le, null);
+        cub.G(fv3Var, etb.Yc, null);
+        cub.C(fv3Var, etb.lg, null);
+        int i = etb.Me;
+        cub.l(fv3Var, 34, i, null);
+        cub.D(fv3Var, i, null);
+        cub.l(fv3Var, 30, etb.Ne, null);
+        cub.l(fv3Var, 36, etb.mg, null);
+        fv3Var.setBackground(null);
+        fv3Var.setHint(ue6.M0(2131754426, null));
+        addView(textView, vxe.t(-2, -2, 16, 20, 0, 0, 0));
+        addView(fv3Var, vxe.t(-1, -2, 16, -4, 0, 0, 0));
+        cub.h(etb.d6, null, this);
+        setPadding(0, gl.M(5.0f), 0, gl.M(5.0f));
+        setWillNotDraw(false);
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String trim = editable.toString().trim();
-        kg5 kg5Var = this.a;
-        ng5 ng5Var = kg5Var.h;
-        if (kg5Var.c != 0) {
-            ng5Var.getConnectionsManager().cancelRequest(kg5Var.c, true);
-            kg5Var.c = 0;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.b) {
+            canvas.drawLine(gl.M(20.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, etb.j0);
         }
-        oh4 oh4Var = kg5Var.d;
-        if (oh4Var != null) {
-            gl.r(oh4Var);
-        }
-        kg5Var.e = null;
-        if (trim.isEmpty()) {
-            ng5Var.h0(null);
-            return;
-        }
-        oh4 oh4Var2 = new oh4(this, trim, (byte) 27);
-        kg5Var.d = oh4Var2;
-        gl.e3(oh4Var2, 300L);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // xsb
+    public final void updateColors() {
+        fv3 fv3Var = this.a;
+        try {
+            fv3Var.setHintColor(etb.w0(null, etb.Me, false));
+            fv3Var.setCursorColor(etb.w0(null, etb.Ne, false));
+            fv3Var.setHandlesColor(etb.w0(null, etb.mg, false));
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

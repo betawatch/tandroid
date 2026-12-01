@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class od2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -42,28 +42,28 @@ public final /* synthetic */ class od2 implements Runnable {
                 ((je2) obj).setVisibility(8);
                 break;
             case 2:
-                ze2 ze2Var = (ze2) ((tr9) obj).b;
+                ze2 ze2Var = (ze2) ((vr9) obj).b;
                 ye2 ye2Var = ze2Var.b;
                 if (ye2Var != null) {
                     ye2Var.a(true);
                 }
-                ze2Var.a.K5(true);
+                ze2Var.a.L5(true);
                 break;
             case 3:
                 ((ke) obj).a(0);
                 break;
             case 4:
                 gh2 gh2Var = (gh2) obj;
-                oec oecVar = gh2Var.V1;
-                if (oecVar != null) {
-                    oecVar.O(true);
+                qec qecVar = gh2Var.V1;
+                if (qecVar != null) {
+                    qecVar.O(true);
                 }
                 gh2Var.T0(true);
                 break;
             case 5:
-                oh2 oh2Var = (oh2) ((m25) obj).a;
+                oh2 oh2Var = (oh2) ((l25) obj).a;
                 oh2Var.c.g3.O(true);
-                oh2Var.f0();
+                oh2Var.g0();
                 break;
             case 6:
                 ((gi2) obj).invalidateSelf();
@@ -115,8 +115,8 @@ public final /* synthetic */ class od2 implements Runnable {
                 ls2Var.getClass();
                 sb.append(ls2Var.a);
                 sb.append("_");
-                String k = mm9.k(sb, ls2Var.b ? 1 : 0, ".png");
-                HashMap hashMap = zw3.a;
+                String k = nm9.k(sb, ls2Var.b ? 1 : 0, ".png");
+                HashMap hashMap = yw3.a;
                 try {
                     int i2 = gl.p > 1.0f ? 1 : 2;
                     try {
@@ -129,7 +129,7 @@ public final /* synthetic */ class od2 implements Runnable {
                             open.close();
                         } catch (Throwable th) {
                             th = th;
-                            ae4.g(th, true);
+                            zd4.g(th, true);
                             bitmap2 = bitmap;
                             if (bitmap2 != null) {
                             }
@@ -143,14 +143,14 @@ public final /* synthetic */ class od2 implements Runnable {
                     bitmap2 = bitmap;
                 } catch (Throwable th3) {
                     if (r11.a) {
-                        ae4.e("Error loading emoji", th3);
+                        zd4.e("Error loading emoji", th3);
                     }
                 }
                 if (bitmap2 != null) {
                     ls2.e.put(ls2Var.c, bitmap2);
-                    pn3 pn3Var = zw3.l;
-                    gl.r(pn3Var);
-                    gl.d3(pn3Var);
+                    on3 on3Var = yw3.l;
+                    gl.r(on3Var);
+                    gl.d3(on3Var);
                 }
                 ls2.f.remove(Integer.valueOf(ls2Var.c));
             case 17:
@@ -165,7 +165,7 @@ public final /* synthetic */ class od2 implements Runnable {
                 if (j > 0) {
                     long j2 = j - 1;
                     fz2Var.b = j2;
-                    fz2Var.a.m(j2);
+                    fz2Var.a.k(j2);
                 }
                 if (fz2Var.b <= 0) {
                     fz2Var.c = false;
@@ -191,13 +191,13 @@ public final /* synthetic */ class od2 implements Runnable {
                     break;
                 }
             case 22:
-                ((t33) obj).e().a(new mx4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                ((t33) obj).e().a(new lx4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
                 break;
             case 23:
                 w43 w43Var = (w43) obj;
-                o54 o54Var = w43Var.b.J;
-                if (o54Var != null) {
-                    o54Var.b();
+                n54 n54Var = w43Var.b.J;
+                if (n54Var != null) {
+                    n54Var.b();
                 }
                 w43Var.b.k();
                 break;
@@ -209,11 +209,11 @@ public final /* synthetic */ class od2 implements Runnable {
                 if (!(eVar2 instanceof ov1)) {
                     e Q = LaunchActivity.Q();
                     if (Q != null) {
-                        Q.showDialog(new np8(eVar2, 11, false));
+                        Q.showDialog(new op8(eVar2, 11, false));
                         break;
                     }
                 } else {
-                    eVar2.showDialog(new np8(eVar2, 11, false));
+                    eVar2.showDialog(new op8(eVar2, 11, false));
                     break;
                 }
                 break;
@@ -234,9 +234,9 @@ public final /* synthetic */ class od2 implements Runnable {
             case 28:
                 bc3 bc3Var = (bc3) obj;
                 if (!bc3Var.c) {
-                    rs3 rs3Var = bc3Var.b;
-                    if (rs3Var != null) {
-                        rs3Var.c(bc3Var.a);
+                    qs3 qs3Var = bc3Var.b;
+                    if (qs3Var != null) {
+                        qs3Var.c(bc3Var.a);
                     }
                     bc3Var.d.y.remove(bc3Var);
                     bc3Var.c = true;

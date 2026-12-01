@@ -1,96 +1,77 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class dpd extends wgd {
-    public final /* synthetic */ kpd c;
+public final class dpd extends afc implements ListIterator {
+    public final int b;
+    public int c;
+    public final ppd d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dpd(kpd kpdVar) {
-        super((byte) 1);
-        this.c = kpdVar;
+    public dpd(ppd ppdVar, int i) {
+        super((byte) 9);
+        int size = ppdVar.size();
+        raf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = ppdVar;
     }
 
-    @Override // wgd
-    public final void T(vr vrVar, String str, String str2, boolean z) {
-        kpd kpdVar = this.c;
-        kpdVar.u = vrVar;
-        kpdVar.v = str;
-        qjf qjfVar = new qjf(new Status(0, null, null, null), vrVar, str, str2, z);
-        synchronized (kpdVar.s) {
-            TaskCompletionSource taskCompletionSource = kpdVar.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(qjfVar);
-            }
-            kpdVar.p = null;
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            a95.m();
+            return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    @Override // wgd
-    public final void V(int i) {
-        this.c.i(i);
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
     }
 
-    @Override // wgd
-    public final void W(int i) {
-        kpd kpdVar = this.c;
-        kpd.g(kpdVar, i);
-        if (kpdVar.E != null) {
-            kpd.k(kpdVar).post(new nod(this, i, (byte) 2));
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            a95.m();
+            return null;
         }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
     }
 
-    @Override // wgd
-    public final void X(int i) {
-        kpd.g(this.c, i);
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
     }
 
-    @Override // wgd
-    public final void Y(lfd lfdVar) {
-        kpd.k(this.c).post(new wu4((Object) this, (Object) lfdVar, (byte) 20));
-    }
-
-    @Override // wgd
-    public final void Z(int i) {
-        kpd.g(this.c, i);
-    }
-
-    @Override // wgd
-    public final void b0(int i) {
-        kpd.k(this.c).post(new nod(this, i, (byte) 1));
-    }
-
-    @Override // wgd
-    public final void c0(xfd xfdVar) {
-        kpd.k(this.c).post(new dwd(this, xfdVar, (byte) 17));
-    }
-
-    @Override // wgd
-    public final void d0(int i) {
-        kpd.k(this.c).post(new nod(this, i, (byte) 0));
-    }
-
-    @Override // wgd
-    public final void e0(long j) {
-        kpd.f(this.c, j, 0);
-    }
-
-    @Override // wgd
-    public final void f0(int i, long j) {
-        kpd.f(this.c, j, i);
-    }
-
-    @Override // wgd
-    public final void h0(int i) {
-        kpd.k(this.c).post(new nod(this, i, (byte) 3));
-    }
-
-    @Override // wgd
-    public final void i0(String str, String str2) {
-        kpd.H.b("Receive (type=text, ns=%s) %s", str, str2);
-        kpd.k(this.c).post(new jz1(this, str, str2, false, (byte) 5));
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

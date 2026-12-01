@@ -1,61 +1,93 @@
 // default package
 
-import android.net.Uri;
+import android.accounts.Account;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ypa extends c4 {
-    public static final Parcelable.Creator<ypa> CREATOR = new kbd((byte) 24);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final Uri e;
-    public final String f;
-    public final String h;
-    public final String n;
-    public final m29 r;
+public final class ypa extends s25 {
+    public final boolean F;
+    public final df4 G;
+    public final Bundle H;
+    public final Integer I;
 
-    public ypa(String str, String str2, String str3, String str4, Uri uri, String str5, String str6, String str7, m29 m29Var) {
-        w1f.h(str);
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = uri;
-        this.f = str5;
-        this.h = str6;
-        this.n = str7;
-        this.r = m29Var;
+    public ypa(Context context, Looper looper, df4 df4Var, Bundle bundle, z25 z25Var, a35 a35Var) {
+        super(44, df4Var, z25Var, a35Var, context, looper);
+        this.F = true;
+        this.G = df4Var;
+        this.H = bundle;
+        this.I = (Integer) df4Var.h;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ypa)) {
-            return false;
+    public final void B(jbd jbdVar) {
+        try {
+            this.G.getClass();
+            Account account = new Account("<<default account>>", "com.google");
+            GoogleSignInAccount b = "<<default account>>".equals(account.name) ? cab.a(this.h).b() : null;
+            Integer num = this.I;
+            x1f.h(num);
+            tdd tddVar = new tdd(2, account, num.intValue(), b);
+            bdd bddVar = (bdd) k();
+            gdd gddVar = new gdd(1, tddVar);
+            Parcel c = bddVar.c();
+            ocd.b(c, gddVar);
+            ocd.c(c, jbdVar);
+            bddVar.d(c, 12);
+        } catch (RemoteException e) {
+            Log.w("SignInClientImpl", "Remote service probably died when signIn is called");
+            try {
+                jbdVar.U(new mdd(1, new zt2(8, null, null), null));
+            } catch (RemoteException unused) {
+                Log.wtf("SignInClientImpl", "ISignInCallbacks#onSignInComplete should be executed from the same process, unexpected RemoteException.", e);
+            }
         }
-        ypa ypaVar = (ypa) obj;
-        return r0f.a(this.a, ypaVar.a) && r0f.a(this.b, ypaVar.b) && r0f.a(this.c, ypaVar.c) && r0f.a(this.d, ypaVar.d) && r0f.a(this.e, ypaVar.e) && r0f.a(this.f, ypaVar.f) && r0f.a(this.h, ypaVar.h) && r0f.a(this.n, ypaVar.n) && r0f.a(this.r, ypaVar.r);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r});
+    @Override // sg0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.signin.internal.ISignInService");
+        return queryLocalInterface instanceof bdd ? (bdd) queryLocalInterface : new bdd(iBinder, "com.google.android.gms.signin.internal.ISignInService", (byte) 1);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 1, this.a);
-        x3f.l(parcel, 2, this.b);
-        x3f.l(parcel, 3, this.c);
-        x3f.l(parcel, 4, this.d);
-        x3f.k(parcel, 5, this.e, i);
-        x3f.l(parcel, 6, this.f);
-        x3f.l(parcel, 7, this.h);
-        x3f.l(parcel, 8, this.n);
-        x3f.k(parcel, 9, this.r, i);
-        x3f.s(parcel, r);
+    @Override // sg0
+    public final Bundle h() {
+        df4 df4Var = this.G;
+        boolean equals = this.h.getPackageName().equals((String) df4Var.a);
+        Bundle bundle = this.H;
+        if (!equals) {
+            bundle.putString("com.google.android.gms.signin.internal.realClientPackageName", (String) df4Var.a);
+        }
+        return bundle;
+    }
+
+    @Override // sg0
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override // sg0
+    public final String l() {
+        return "com.google.android.gms.signin.internal.ISignInService";
+    }
+
+    @Override // sg0
+    public final String n() {
+        return "com.google.android.gms.signin.service.START";
+    }
+
+    @Override // sg0
+    public final boolean w() {
+        return this.F;
     }
 }

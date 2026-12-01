@@ -1,32 +1,35 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class frc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
-    public final /* synthetic */ VoIPService a;
-    public final /* synthetic */ int b;
+public final /* synthetic */ class frc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ vi7 c;
 
-    public /* synthetic */ frc(VoIPService voIPService, int i) {
-        this.a = voIPService;
-        this.b = i;
+    public /* synthetic */ frc(VoIPService voIPService, vi7 vi7Var, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = vi7Var;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.lambda$createGroupInstance$75(this.b, i, z);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        vi7 vi7Var = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startOutgoingCall$11(vi7Var, tLObject, tL_error);
+                break;
+            default:
+                voIPService.lambda$acceptIncomingCall$100(vi7Var, tLObject, tL_error);
+                break;
+        }
     }
 }

@@ -1,44 +1,36 @@
 // default package
 
-import android.view.View;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gf5 implements View.OnClickListener {
+public final /* synthetic */ class gf5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sf5 b;
+    public final /* synthetic */ rf5 b;
 
-    public /* synthetic */ gf5(sf5 sf5Var, byte b) {
+    public /* synthetic */ gf5(rf5 rf5Var, byte b) {
         this.a = b;
-        this.b = sf5Var;
+        this.b = rf5Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        sf5 sf5Var = this.b;
+        rf5 rf5Var = this.b;
         switch (b) {
             case 0:
-                sf5Var.Y = null;
-                sf5Var.a0.b();
-                sf5Var.h.b();
-                sf5Var.l0();
-                sf5Var.v0();
-                sf5Var.w0();
+                rf5Var.finishFragment();
                 break;
             case 1:
-                sf5Var.f.r.clearFocus();
-                sf5Var.f.r.requestFocus();
-                gl.F3(sf5Var.f.r);
+                rf5Var.k0();
+                rf5Var.g0();
                 break;
             case 2:
-                sf5Var.r0();
-                break;
-            case 3:
-                sf5Var.q0(sf5Var.n0());
+                rf5Var.getClass();
+                rf5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
                 break;
             default:
-                sf5Var.q0(sf5Var.n0());
+                rf5Var.n.postOnAnimation(new gf5(rf5Var, (byte) 1));
                 break;
         }
     }

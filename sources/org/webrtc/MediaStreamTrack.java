@@ -1,13 +1,13 @@
 package org.webrtc;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public class MediaStreamTrack {
     public static final String AUDIO_TRACK_KIND = "audio";
     public static final String VIDEO_TRACK_KIND = "video";
     final NativeLifecycleLock lifecycleLock;
 
-    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
     public enum MediaType {
         MEDIA_TYPE_AUDIO(0),
         MEDIA_TYPE_VIDEO(1);
@@ -24,7 +24,7 @@ public class MediaStreamTrack {
                     return mediaType;
                 }
             }
-            ue6.j(mm9.j(i, "Unknown native media type: "));
+            te6.i(nm9.j(i, "Unknown native media type: "));
             return null;
         }
 
@@ -33,7 +33,7 @@ public class MediaStreamTrack {
         }
     }
 
-    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
     interface Natives {
         boolean getEnabled(long j);
 
@@ -46,7 +46,7 @@ public class MediaStreamTrack {
         boolean setEnabled(long j, boolean z);
     }
 
-    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
     public enum State {
         LIVE,
         ENDED;
@@ -60,7 +60,7 @@ public class MediaStreamTrack {
         if (j != 0) {
             this.lifecycleLock = new NativeLifecycleLock("MediaStreamTrack", j);
         } else {
-            ue6.j("nativeTrack may not be null");
+            te6.i("nativeTrack may not be null");
             throw null;
         }
     }
@@ -105,11 +105,11 @@ public class MediaStreamTrack {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new et3((byte) 0));
+        this.lifecycleLock.dispose(new dt3((byte) 0));
     }
 
     public boolean enabled() {
-        return ((Boolean) this.lifecycleLock.call(new i27((byte) 17))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new h27((byte) 17))).booleanValue();
     }
 
     public long getNativeMediaStreamTrack() {
@@ -117,18 +117,18 @@ public class MediaStreamTrack {
     }
 
     public String id() {
-        return (String) this.lifecycleLock.call(new i27((byte) 20));
+        return (String) this.lifecycleLock.call(new h27((byte) 20));
     }
 
     public String kind() {
-        return (String) this.lifecycleLock.call(new i27((byte) 19));
+        return (String) this.lifecycleLock.call(new h27((byte) 19));
     }
 
     public boolean setEnabled(boolean z) {
-        return ((Boolean) this.lifecycleLock.call(new r74((byte) 6, z))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new q74((byte) 6, z))).booleanValue();
     }
 
     public State state() {
-        return (State) this.lifecycleLock.call(new i27((byte) 18));
+        return (State) this.lifecycleLock.call(new h27((byte) 18));
     }
 }

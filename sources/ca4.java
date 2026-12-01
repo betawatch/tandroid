@@ -1,28 +1,16 @@
 // default package
 
 import java.util.Random;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ca4 extends ThreadLocal {
-    public final /* synthetic */ byte a;
+public final class ca4 extends s3 {
+    public final ba4 b = new ba4((byte) 0);
 
-    @Override // java.lang.ThreadLocal
-    public final Object initialValue() {
-        switch (this.a) {
-            case 0:
-                return new Random();
-            case 1:
-                gm5 gm5Var = new gm5();
-                gm5Var.a = new byte[TLObject.FLAG_12];
-                return gm5Var;
-            case 2:
-                return Long.valueOf(System.currentTimeMillis() - 1000);
-            case 3:
-                return Boolean.FALSE;
-            default:
-                return 0L;
-        }
+    @Override // s3
+    public final Random a() {
+        Object obj = this.b.get();
+        obj.getClass();
+        return (Random) obj;
     }
 }

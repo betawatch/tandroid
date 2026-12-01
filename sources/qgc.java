@@ -1,31 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qgc implements shc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vgc b;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ qgc(vgc vgcVar, byte b) {
-        this.a = b;
-        this.b = vgcVar;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class qgc {
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
+
+    public qgc(int i) {
+        this.a = i;
     }
 
-    @Override // shc
-    public final void a(Object obj) {
-        byte b = this.a;
-        vgc vgcVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                vgcVar.dismiss();
-                break;
-            default:
-                vgcVar.e2 = (String) obj;
-                zoa zoaVar = vgcVar.l2;
-                gl.r(zoaVar);
-                gl.e3(zoaVar, 350L);
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final ogc a(String str, String str2, vhc vhcVar) {
+        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            pgc pgcVar = (pgc) lruCache.get(str);
+            if (pgcVar != null) {
+                long j = pgcVar.a;
+                if (System.currentTimeMillis() - pgcVar.b < 3600000) {
+                    vhcVar.a(Long.valueOf(j));
+                    zd4.b("resolve username from cache " + str + " " + j);
+                    return null;
+                }
+                lruCache.remove(str);
+            }
+        }
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(vhcVar);
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(vhcVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = gl.a;
+        try {
+            Double.parseDouble(str);
+            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
+            tL_contacts_resolvePhone.phone = str;
+            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
+        } catch (NumberFormatException unused) {
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername2.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                tL_contacts_resolveUsername2.flags |= 1;
+                tL_contacts_resolveUsername2.referer = str2;
+            }
+            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
+        }
+        return new ogc(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new gxa(this, str, (byte) 21)));
+    }
+
+    public final void b(TLRPC.User user, TLRPC.User user2) {
+        String str;
+        if (user == null || user2 == null || (str = user.username) == null || TextUtils.equals(str, user2.username)) {
+            return;
+        }
+        String str2 = user.username;
+        LruCache lruCache = this.b;
+        lruCache.remove(str2);
+        String str3 = user2.username;
+        if (str3 != null) {
+            lruCache.put(str3, new pgc(user2.id));
         }
     }
 }

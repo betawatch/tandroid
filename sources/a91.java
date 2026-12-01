@@ -5,7 +5,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a91 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -40,10 +40,10 @@ public final /* synthetic */ class a91 implements RequestDelegate {
                     public final void run() {
                         switch (b) {
                             case 0:
-                                w91Var.h0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                w91Var.i0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
                                 break;
                             default:
-                                w91Var.g0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                w91Var.h0(hdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
                                 break;
                         }
                     }
@@ -61,10 +61,10 @@ public final /* synthetic */ class a91 implements RequestDelegate {
                     public final void run() {
                         switch (b2) {
                             case 0:
-                                w91Var2.h0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                w91Var2.i0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
                                 break;
                             default:
-                                w91Var2.g0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                w91Var2.h0(hdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
                                 break;
                         }
                     }

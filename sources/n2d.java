@@ -1,44 +1,119 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class n2d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vt b;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
 
-    public /* synthetic */ n2d(vt vtVar, byte b) {
-        this.a = b;
-        this.b = vtVar;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class n2d extends o54 {
+    public final rg6 s0;
+    public boolean t0;
+    public int u0;
+    public int v0;
+    public final k2d w0;
+
+    public n2d(Context context, PointF pointF, int i, k2d k2dVar, float f, int i2) {
+        super(context, pointF);
+        rg6 rg6Var = new rg6(context, f);
+        this.s0 = rg6Var;
+        rg6Var.setMaxWidth(i2);
+        rg6Var.e(0, this.u0);
+        this.w0 = k2dVar;
+        String str = k2dVar.c;
+        String a = k2dVar.a();
+        rg6Var.d(i, str);
+        rg6Var.setText(a);
+        m();
+        addView(rg6Var, vxe.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vt vtVar = this.b;
-        switch (b) {
-            case 0:
-                boolean z = vtVar.a0;
-                jt0 jt0Var = vtVar.c0;
-                if (!z) {
-                    jt0Var.clearFocus();
-                    gl.u1(jt0Var);
-                    break;
-                } else {
-                    jt0Var.requestFocus();
-                    gl.F3(jt0Var);
-                    break;
-                }
-            default:
-                vtVar.B0 = true;
-                if (vtVar.getParent() != null) {
-                    vtVar.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                try {
-                    vtVar.performHapticFeedback(0, 1);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
+    @Override // o54
+    public final n54 a() {
+        return new m2d(this, getContext());
+    }
+
+    public int getColor() {
+        return this.u0;
+    }
+
+    @Override // o54
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override // o54
+    public ra9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new ra9();
         }
+        float scaleX = viewGroup.getScaleX();
+        float M = (gl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (gl.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = nm9.e(M, 2.0f, getPositionX(), scaleX);
+        return new ra9(e, nm9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override // o54
+    public float getStickyPaddingBottom() {
+        return this.s0.K;
+    }
+
+    @Override // o54
+    public float getStickyPaddingLeft() {
+        return this.s0.J;
+    }
+
+    @Override // o54
+    public float getStickyPaddingRight() {
+        return this.s0.J;
+    }
+
+    @Override // o54
+    public float getStickyPaddingTop() {
+        return this.s0.K;
+    }
+
+    public int getType() {
+        return this.v0;
+    }
+
+    public int getTypesCount() {
+        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void setColor(int i) {
+        this.t0 = true;
+        this.u0 = i;
+    }
+
+    @Override // o54
+    public void setIsVideo(boolean z) {
+        this.s0.setIsVideo(true);
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.v0 = i;
+        this.s0.e(i, this.u0);
     }
 }

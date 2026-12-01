@@ -1,90 +1,220 @@
 // default package
 
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.widget.ImageView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ch4 extends ja {
-    public View.OnClickListener c;
-    public String d;
-    public String e;
-    public boolean f;
-    public boolean g;
-    public long h;
-    public String i;
-    public short j;
-    public int k;
-    public boolean l;
-    public TL_chatlists.TL_exportedChatlistInvite m;
+public final /* synthetic */ class ch4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public static ch4 b(int i, String str, boolean z) {
-        ch4 ch4Var = new ch4(4, false);
-        ch4Var.k = i;
-        ch4Var.d = str;
-        ch4Var.l = z;
-        return ch4Var;
+    public /* synthetic */ ch4(hx5 hx5Var, RectF rectF) {
+        this.a = (byte) 18;
+        this.b = hx5Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static ch4 c(int i, String str, String str2, boolean z) {
-        ch4 ch4Var = new ch4(1, false);
-        ch4Var.g = z;
-        ch4Var.d = str;
-        ch4Var.i = str2;
-        ch4Var.j = i;
-        return ch4Var;
-    }
-
-    public static ch4 d(String str) {
-        ch4 ch4Var = new ch4(TextUtils.isEmpty(str) ? 3 : 6, false);
-        ch4Var.d = str;
-        return ch4Var;
-    }
-
-    public final boolean equals(Object obj) {
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
-        if (this != obj) {
-            if (obj == null || ch4.class != obj.getClass()) {
-                return false;
-            }
-            ch4 ch4Var = (ch4) obj;
-            int i = this.a;
-            if (i != ch4Var.a) {
-                return false;
-            }
-            if (i == 11) {
-                if (!TextUtils.equals(this.d, ch4Var.d) || !TextUtils.equals(this.e, ch4Var.e)) {
-                    return false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                fh4 fh4Var = (fh4) obj;
+                fh4Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fh4Var.invalidate();
+                break;
+            case 1:
+                ((fi4) obj).f(valueAnimator);
+                break;
+            case 2:
+                fi4 fi4Var = ((xh4) obj).F;
+                fi4Var.G.invalidate();
+                fi4Var.invalidate();
+                break;
+            case 3:
+                ej4 ej4Var = (ej4) obj;
+                ej4Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ImageView imageView = ej4Var.c;
+                imageView.setAlpha(floatValue);
+                float f = (floatValue * 0.5f) + 0.5f;
+                imageView.setScaleX(f);
+                imageView.setScaleY(f);
+                View view = ej4Var.f;
+                float f2 = 1.0f - floatValue;
+                view.setAlpha(f2);
+                float f3 = (f2 * 0.5f) + 0.5f;
+                view.setScaleX(f3);
+                view.setScaleY(f3);
+                break;
+            case 4:
+                pm4 pm4Var = (pm4) obj;
+                pm4Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pm4Var.i();
+                break;
+            case 5:
+                qm4 qm4Var = (qm4) obj;
+                qm4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qm4Var.invalidate();
+                break;
+            case 6:
+                ((wn4) obj).o.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 7:
+                ((gw4) obj).h1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 8:
+                jc5 jc5Var = (jc5) obj;
+                jc5Var.K2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jc5Var.E1(true);
+                jc5Var.k1.invalidate();
+                jc5Var.F1.invalidate();
+                break;
+            case 9:
+                wb5 wb5Var = (wb5) obj;
+                wb5Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wb5Var.a.invalidate();
+                break;
+            case 10:
+                zb5 zb5Var = (zb5) obj;
+                zb5Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jc5 jc5Var2 = zb5Var.L;
+                jc5Var2.F1.invalidate();
+                jc5Var2.P3.invalidate();
+                jc5Var2.b.invalidate();
+                jc5Var2.A1();
+                break;
+            case 11:
+                rd5 rd5Var = (rd5) obj;
+                pd5 pd5Var = rd5Var.a;
+                if (!rd5Var.H) {
+                    float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                    rd5Var.d0 = floatValue2;
+                    rd5Var.W.setPinnedProgress(floatValue2);
+                    pd5Var.setScaleX(1.0f - (rd5Var.d0 * 0.6f));
+                    pd5Var.setScaleY(1.0f - (rd5Var.d0 * 0.6f));
+                    if (rd5Var.Y) {
+                        rd5Var.j();
+                        break;
+                    }
                 }
-            } else {
-                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, ch4Var.d)) {
-                    return false;
+                break;
+            case 12:
+                zd5 zd5Var = (zd5) obj;
+                zd5Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zd5Var.d();
+                break;
+            case 13:
+                ag5 ag5Var = (ag5) obj;
+                ne0 ne0Var = ag5Var.a;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f4 = ag5Var.I ? 1.0f - (0.18f * floatValue3) : 0.82f + (0.18f * floatValue3);
+                ne0Var.setScaleX(f4);
+                ne0Var.setScaleY(f4);
+                if (!ag5Var.I) {
+                    floatValue3 = 1.0f - floatValue3;
                 }
-                int i2 = this.a;
-                if (i2 == 0) {
-                    if (this.f != ch4Var.f) {
-                        return false;
-                    }
-                } else if (i2 == 1) {
-                    if (this.h != ch4Var.h || !TextUtils.equals(this.i, ch4Var.i) || this.j != ch4Var.j) {
-                        return false;
-                    }
-                } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = ch4Var.m)) {
-                    if (!TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
-                        return false;
-                    }
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
-                    boolean z = tL_exportedChatlistInvite3.revoked;
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = ch4Var.m;
-                    if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != ch4Var.m.peers.size()) {
-                        return false;
-                    }
+                ag5Var.J = floatValue3;
+                ag5Var.invalidate();
+                break;
+            case 14:
+                kj5 kj5Var = (kj5) obj;
+                kj5Var.A0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                kj5Var.invalidate();
+                break;
+            case 15:
+                zq5 zq5Var = (zq5) obj;
+                zq5Var.getClass();
+                zq5Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 16:
+                mw5 mw5Var = (mw5) obj;
+                mw5Var.X1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mw5Var.b.invalidate();
+                break;
+            case 17:
+                mw5 mw5Var2 = ((lw5) obj).e;
+                mw5Var2.a2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                mw5Var2.b.invalidate();
+                break;
+            case 18:
+                hx5 hx5Var = (hx5) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dx5 dx5Var = hx5Var.C;
+                if (dx5Var != null) {
+                    dx5Var.setProgress(floatValue4);
                 }
-            }
+                hx5Var.y(floatValue4);
+                break;
+            case 19:
+                ((dx5) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 20:
+                pz5 pz5Var = (pz5) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pz5Var.s = floatValue5;
+                pz5Var.d(floatValue5);
+                break;
+            case 21:
+                LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
+                int i = LimitPreviewView.p0;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                limitPreviewView.c0 = floatValue6 < 0.5f ? (floatValue6 / 0.5f) * (-7.0f) : (1.0f - ((floatValue6 - 0.5f) / 0.5f)) * (-7.0f);
+                break;
+            case 22:
+                zb6 zb6Var = (zb6) obj;
+                zb6Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zb6Var.invalidateSelf();
+                break;
+            case 23:
+                l98 l98Var = (l98) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l98Var.c.setAlpha(floatValue7);
+                l98Var.a.setAlpha(gl.S1(0.0f, 0.5f, floatValue7));
+                l98Var.invalidate();
+                break;
+            case 24:
+                ((uc6) obj).invalidate();
+                break;
+            case 25:
+                nc6 nc6Var = (nc6) obj;
+                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                Drawable drawable = nc6Var.e;
+                if (drawable != null) {
+                    drawable.setAlpha((int) (gl.S1(nc6Var.f, 1.0f, floatValue8) * 255.0f));
+                    nc6Var.h.invalidate();
+                    break;
+                }
+                break;
+            case 26:
+                float floatValue9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nc6 nc6Var2 = (nc6) ((fd5) obj).b;
+                Drawable drawable2 = nc6Var2.e;
+                if (drawable2 != null) {
+                    drawable2.setAlpha((int) (gl.S1(1.0f, nc6Var2.f, floatValue9) * 255.0f));
+                    nc6Var2.h.invalidate();
+                    break;
+                }
+                break;
+            case 27:
+                ((ag6) obj).v0();
+                break;
+            case 28:
+                ((tg8) obj).L.f0.invalidate();
+                break;
+            default:
+                ((ym7) obj).invalidate();
+                break;
         }
-        return true;
+    }
+
+    public /* synthetic */ ch4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

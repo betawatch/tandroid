@@ -1,84 +1,55 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class x2a extends FrameLayout {
-    public static final /* synthetic */ int E = 0;
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public final wxb d;
-    public boolean e;
-    public long f;
-    public long h;
-    public final r69 n;
-    public final TextPaint r;
-    public StaticLayout s;
-    public float w;
-    public float x;
-    public final /* synthetic */ SecretMediaViewer y;
+public final class x2a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SecretMediaViewer b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x2a(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.y = secretMediaViewer;
-        this.c = new RectF();
-        this.d = new wxb();
-        this.r = new TextPaint(1);
-        setWillNotDraw(false);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeWidth(gl.M(1.5f));
-        paint.setColor(-1644826);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint paint2 = new Paint(1);
-        this.a = paint2;
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setColor(-1644826);
-        paint2.setStrokeWidth(gl.M(2.0f));
-        new Paint(1).setColor(2130706432);
-        r69 r69Var = new r69(R.raw.fire_on, gl.M(16.0f), gl.M(16.0f));
-        this.n = r69Var;
-        r69Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        r69Var.M(this);
-        r69Var.start();
+    public /* synthetic */ x2a(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
-    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
-        java.lang.NullPointerException
-        */
-    @Override // android.view.View
-    public final void onDraw(android.graphics.Canvas r15) {
-        /*
-            Method dump skipped, instructions count: 213
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: x2a.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float measuredWidth = getMeasuredWidth() - gl.M(35.0f);
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float O = gl.O(10.5f);
-        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
-        setPivotX(measuredWidth);
-        setPivotY(measuredHeight);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                AnimatorSet animatorSet = secretMediaViewer.H;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.G.setVisibility(8);
+                    secretMediaViewer.H = null;
+                    secretMediaViewer.Z.scrollTo(0, 0);
+                    break;
+                }
+                break;
+            case 2:
+                Runnable runnable2 = secretMediaViewer.n0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.n0 = null;
+                    break;
+                }
+                break;
+            default:
+                secretMediaViewer.J0 = null;
+                secretMediaViewer.e.invalidate();
+                break;
+        }
     }
 }

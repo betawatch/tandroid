@@ -1,55 +1,6 @@
 // default package
 
-import android.animation.TimeInterpolator;
-import android.app.Activity;
-import android.transition.TransitionManager;
-import android.transition.TransitionSet;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class a54 extends FrameLayout {
-    public final z44 a;
-    public final TransitionSet b;
-    public boolean c;
-
-    public a54(Activity activity) {
-        super(activity);
-        this.c = false;
-        setWillNotDraw(false);
-        z44 z44Var = new z44(activity);
-        this.a = z44Var;
-        addView(z44Var, uxe.e(52, 52, 5));
-        TransitionSet transitionSet = new TransitionSet();
-        this.b = transitionSet;
-        transitionSet.setOrdering(0);
-        transitionSet.addTransition(new a6((byte) 1));
-        transitionSet.setDuration(500L);
-        transitionSet.setInterpolator((TimeInterpolator) q53.f);
-    }
-
-    public final void a(View.OnClickListener onClickListener, boolean z) {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        if (z) {
-            TransitionManager.beginDelayedTransition(this, this.b);
-        }
-        z44 z44Var = this.a;
-        z44Var.w = nr7.d4;
-        z44Var.n = -1;
-        z44Var.s = 0;
-        z44Var.r = gl.M(8.0f);
-        ViewGroup.LayoutParams layoutParams = z44Var.getLayoutParams();
-        layoutParams.width = -1;
-        z44Var.setLayoutParams(layoutParams);
-        gl.e3(new i14(this, onClickListener, (byte) 7), 500L);
-    }
-
-    public z44 getEndCloseView() {
-        return this.a;
-    }
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class a54 {
 }

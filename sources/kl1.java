@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kl1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class kl1 implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        a87 a87Var;
+        z77 z77Var;
         TL_wallet.walletTransaction wallettransaction;
         TL_wallet.walletTransaction wallettransaction2;
         kl1 kl1Var;
@@ -47,19 +47,19 @@ public final /* synthetic */ class kl1 implements Runnable {
                     w = LaunchActivity.S();
                 }
                 if (w != null) {
-                    w.presentFragment(new cwc());
+                    w.presentFragment(new dwc());
                     break;
                 }
                 break;
             case 1:
                 rl1 rl1Var = this.b;
-                if (rl1Var.T() && (a87Var = rl1Var.Q0) != null && a87Var.k != null) {
+                if (rl1Var.T() && (z77Var = rl1Var.Q0) != null && z77Var.k != null) {
                     c D = c.D(rl1Var.I);
-                    TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) a87Var.k.action;
-                    boolean z = a87Var.O3() && a87Var.k.send_state == 2;
-                    boolean z2 = a87Var.O3() && a87Var.k.send_state == 1;
+                    TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) z77Var.k.action;
+                    boolean z = z77Var.O3() && z77Var.k.send_state == 2;
+                    boolean z2 = z77Var.O3() && z77Var.k.send_state == 1;
                     rl1Var.playSoundEffect(0);
-                    TLRPC.Message message = a87Var.k;
+                    TLRPC.Message message = z77Var.k;
                     if (message != null) {
                         TLRPC.MessageAction messageAction = message.action;
                         if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
@@ -74,16 +74,16 @@ public final /* synthetic */ class kl1 implements Runnable {
                                                 wallettransaction.id = tL_messageActionGramTransfer.transaction_id;
                                                 wallettransaction.failed = z;
                                                 wallettransaction.pending = z2;
-                                                wallettransaction.incoming = !a87Var.O3();
+                                                wallettransaction.incoming = !z77Var.O3();
                                                 wallettransaction.comment = tL_messageActionGramTransfer.comment;
                                                 wallettransaction.comment_encrypted = tL_messageActionGramTransfer.comment_encrypted;
                                                 wallettransaction.comment_encrypted_preparing = tL_messageActionGramTransfer.comment_encrypted_preparing;
                                                 wallettransaction.amount = tL_messageActionGramTransfer.amount;
-                                                if (TextUtils.isEmpty(tL_messageActionGramTransfer.onramp_provider_name) || !ogc.C(a87.B0(a87Var.k))) {
+                                                if (TextUtils.isEmpty(tL_messageActionGramTransfer.onramp_provider_name) || !rgc.C(z77.B0(z77Var.k))) {
                                                     TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = new TL_wallet.walletTransactionPeerUser();
                                                     wallettransaction.peer = wallettransactionpeeruser;
                                                     wallettransactionpeeruser.address = tL_messageActionGramTransfer.peer_address;
-                                                    wallettransactionpeeruser.user_id = a87.B0(a87Var.k);
+                                                    wallettransactionpeeruser.user_id = z77.B0(z77Var.k);
                                                 } else {
                                                     TL_wallet.walletTransactionPeerOnramp wallettransactionpeeronramp = new TL_wallet.walletTransactionPeerOnramp();
                                                     wallettransactionpeeronramp.provider_name = tL_messageActionGramTransfer.onramp_provider_name;
@@ -91,69 +91,69 @@ public final /* synthetic */ class kl1 implements Runnable {
                                                     wallettransaction.peer = wallettransactionpeeronramp;
                                                 }
                                                 wallettransaction.preview = true;
-                                                wallettransaction.date = a87Var.k.date;
+                                                wallettransaction.date = z77Var.k.date;
                                             }
                                         }
                                         wallettransaction2 = wallettransaction;
                                         kl1Var = new kl1(rl1Var, (byte) 0);
                                         if (!rl1Var.Q0.O3() || !fg7.s1(rl1Var.I).v3.contains("WALLET_FIRST_INCOMING_TRANSFER")) {
-                                            cwc.K0(rl1Var.getContext(), rl1Var.I, wallettransaction2, null, null, null, kl1Var, rl1Var.h1);
+                                            dwc.L0(rl1Var.getContext(), rl1Var.I, wallettransaction2, null, null, null, kl1Var, rl1Var.h1);
                                             break;
                                         } else {
                                             fg7.s1(rl1Var.I).v4(0L, "WALLET_FIRST_INCOMING_TRANSFER");
                                             Context context = rl1Var.getContext();
                                             int i2 = rl1Var.I;
-                                            ysb ysbVar = rl1Var.h1;
-                                            yx0 h = mm9.h(1, ysbVar, context, false);
+                                            atb atbVar = rl1Var.h1;
+                                            yx0 h = nm9.h(1, atbVar, context, false);
                                             FrameLayout frameLayout = new FrameLayout(context);
                                             int M = gl.M(16.0f);
-                                            int i3 = ctb.h5;
-                                            Drawable b0 = ctb.b0(M, ctb.v0(i3, ysbVar));
-                                            wtb M2 = aub.M(i3);
+                                            int i3 = etb.h5;
+                                            Drawable b0 = etb.b0(M, etb.v0(i3, atbVar));
+                                            ytb M2 = cub.M(i3);
                                             frameLayout.setBackground(b0);
-                                            aub.j(frameLayout, b0, M2, null, ysbVar);
+                                            cub.j(frameLayout, b0, M2, null, atbVar);
                                             frameLayout.setPadding(gl.M(36.0f), 0, gl.M(36.0f), gl.M(14.0f));
                                             LinearLayout linearLayout = new LinearLayout(context);
                                             linearLayout.setOrientation(1);
                                             linearLayout.setGravity(1);
-                                            frameLayout.addView(linearLayout, uxe.c(-2.0f, -1));
-                                            linearLayout.addView(new ixc(nr7.E1, context, false), uxe.t(nr7.E1, nr7.E1, 1, 0, 0, 0, -8));
+                                            frameLayout.addView(linearLayout, vxe.c(-2.0f, -1));
+                                            linearLayout.addView(new jxc(or7.E1, context, false), vxe.t(or7.E1, or7.E1, 1, 0, 0, 0, -8));
                                             TextView textView = new TextView(context);
-                                            textView.setText(ve6.M0(2131742758, null));
-                                            aub.X(textView, ctb.j5, ysbVar);
+                                            textView.setText(ue6.M0(2131742756, null));
+                                            cub.X(textView, etb.j5, atbVar);
                                             textView.setTextSize(1, 17.0f);
                                             textView.setTypeface(gl.o1("fonts/rmedium.ttf"));
                                             textView.setGravity(17);
-                                            TextView m = yo8.m(linearLayout, textView, uxe.t(-1, -2, 1, 0, 0, 0, 6), context);
+                                            TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 1, 0, 0, 0, 6), context);
                                             double d = fg7.s1(i2).l4.k.i;
-                                            m.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? ve6.M0(2131742757, null) : ve6.a0(null, null, 2131742756, c.w(1000000000L, false), String.format(ve6.D0().y, "%.2f", Double.valueOf(d))));
-                                            aub.X(m, ctb.r5, ysbVar);
+                                            m.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? ue6.M0(2131742755, null) : ue6.a0(null, null, 2131742754, c.w(1000000000L, false), String.format(ue6.D0().y, "%.2f", Double.valueOf(d))));
+                                            cub.X(m, etb.r5, atbVar);
                                             m.setTextSize(1, 14.0f);
                                             m.setGravity(17);
                                             m.setLineSpacing(gl.M(1.0f), 1.0f);
-                                            linearLayout.addView(m, uxe.t(-1, -2, 1, 0, 0, 0, 24));
-                                            vvc vvcVar = new vvc(context, ysbVar);
-                                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ve6.M0(2131742755, null));
+                                            linearLayout.addView(m, vxe.t(-1, -2, 1, 0, 0, 0, 24));
+                                            wvc wvcVar = new wvc(context, atbVar);
+                                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742753, null));
                                             zn2 zn2Var = new zn2(R.drawable.mini_attach, 2);
                                             zn2Var.c(gl.M(14.0f));
                                             int indexOf = spannableStringBuilder.toString().indexOf("📎");
                                             spannableStringBuilder.setSpan(zn2Var, indexOf, indexOf + 2, 33);
                                             int indexOf2 = spannableStringBuilder.toString().indexOf("→");
                                             spannableStringBuilder.setSpan(new zn2(R.drawable.wallet_intro_arrow, 2), indexOf2, indexOf2 + 1, 33);
-                                            vvcVar.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
-                                            vvcVar.a(R.drawable.wallet_intro_telegram, ve6.M0(2131742645, null), spannableStringBuilder);
-                                            ImageView imageView = vvcVar.b;
-                                            int i4 = ctb.n6;
+                                            wvcVar.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
+                                            wvcVar.a(R.drawable.wallet_intro_telegram, ue6.M0(2131742643, null), spannableStringBuilder);
+                                            ImageView imageView = wvcVar.b;
+                                            int i4 = etb.n6;
                                             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                                            aub.s(imageView, i4, ysbVar, mode);
-                                            linearLayout.addView(vvcVar, uxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-                                            vvc vvcVar2 = new vvc(context, ysbVar);
-                                            vvcVar2.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
-                                            vvcVar2.a(R.drawable.wallet_intro_trade, ve6.M0(2131742552, null), ve6.M0(2131742753, null));
-                                            aub.s(vvcVar2.b, i4, ysbVar, mode);
-                                            linearLayout.addView(vvcVar2, uxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-                                            vvc vvcVar3 = new vvc(context, ysbVar);
-                                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ve6.M0(2131742754, null));
+                                            cub.s(imageView, i4, atbVar, mode);
+                                            linearLayout.addView(wvcVar, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            wvc wvcVar2 = new wvc(context, atbVar);
+                                            wvcVar2.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
+                                            wvcVar2.a(R.drawable.wallet_intro_trade, ue6.M0(2131742550, null), ue6.M0(2131742751, null));
+                                            cub.s(wvcVar2.b, i4, atbVar, mode);
+                                            linearLayout.addView(wvcVar2, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            wvc wvcVar3 = new wvc(context, atbVar);
+                                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131742752, null));
                                             zn2 zn2Var2 = new zn2(R.drawable.wallet_intro_chats, 2);
                                             int indexOf3 = spannableStringBuilder2.toString().indexOf("💬");
                                             spannableStringBuilder2.setSpan(zn2Var2, indexOf3, indexOf3 + 2, 33);
@@ -165,14 +165,14 @@ public final /* synthetic */ class kl1 implements Runnable {
                                                 spannableStringBuilder2.setSpan(new zn2(R.drawable.wallet_intro_arrow, 2), indexOf5, i5, 33);
                                                 indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→", i5);
                                             }
-                                            vvcVar3.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
-                                            vvcVar3.a(R.drawable.wallet_intro_store, ve6.M0(2131742572, null), spannableStringBuilder2);
-                                            aub.s(vvcVar3.b, ctb.n6, ysbVar, PorterDuff.Mode.SRC_IN);
-                                            linearLayout.addView(vvcVar3, uxe.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
-                                            o51 i6 = nsb.i(24, ysbVar, context, true);
-                                            i6.setText(ve6.M0(2131742743, null));
-                                            linearLayout.addView(i6, uxe.t(-1, 48, 1, 0, 0, 0, 0));
-                                            f4f.b(i6, 0.02f, 1.1f);
+                                            wvcVar3.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
+                                            wvcVar3.a(R.drawable.wallet_intro_store, ue6.M0(2131742570, null), spannableStringBuilder2);
+                                            cub.s(wvcVar3.b, etb.n6, atbVar, PorterDuff.Mode.SRC_IN);
+                                            linearLayout.addView(wvcVar3, vxe.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
+                                            o51 i6 = psb.i(24, atbVar, context, true);
+                                            i6.setText(ue6.M0(2131742741, null));
+                                            linearLayout.addView(i6, vxe.t(-1, 48, 1, 0, 0, 0, 0));
+                                            g4f.b(i6, 0.02f, 1.1f);
                                             h.N = frameLayout;
                                             yx0[] yx0VarArr = {h};
                                             yx0VarArr[0].n0(true);
@@ -185,7 +185,7 @@ public final /* synthetic */ class kl1 implements Runnable {
                                     }
                                 }
                             }
-                            if (a87Var.k.random_id != 0) {
+                            if (z77Var.k.random_id != 0) {
                                 ArrayList arrayList = D.p;
                                 int size = arrayList.size();
                                 int i7 = 0;
@@ -194,7 +194,7 @@ public final /* synthetic */ class kl1 implements Runnable {
                                     i7++;
                                     wallettransaction = (TL_wallet.walletTransaction) obj;
                                     ArrayList arrayList2 = arrayList;
-                                    if (wallettransaction.random_id != a87Var.k.random_id) {
+                                    if (wallettransaction.random_id != z77Var.k.random_id) {
                                         arrayList = arrayList2;
                                     } else {
                                         if (wallettransaction == null) {
@@ -203,7 +203,7 @@ public final /* synthetic */ class kl1 implements Runnable {
                                         kl1Var = new kl1(rl1Var, (byte) 0);
                                         if (!rl1Var.Q0.O3()) {
                                         }
-                                        cwc.K0(rl1Var.getContext(), rl1Var.I, wallettransaction2, null, null, null, kl1Var, rl1Var.h1);
+                                        dwc.L0(rl1Var.getContext(), rl1Var.I, wallettransaction2, null, null, null, kl1Var, rl1Var.h1);
                                     }
                                 }
                             }
@@ -216,7 +216,7 @@ public final /* synthetic */ class kl1 implements Runnable {
                     kl1Var = new kl1(rl1Var, (byte) 0);
                     if (!rl1Var.Q0.O3()) {
                     }
-                    cwc.K0(rl1Var.getContext(), rl1Var.I, wallettransaction2, null, null, null, kl1Var, rl1Var.h1);
+                    dwc.L0(rl1Var.getContext(), rl1Var.I, wallettransaction2, null, null, null, kl1Var, rl1Var.h1);
                 }
                 break;
             case 2:

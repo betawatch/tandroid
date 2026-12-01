@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mc0 implements su2 {
     public final /* synthetic */ byte a;
@@ -41,9 +41,9 @@ public final /* synthetic */ class mc0 implements su2 {
                 }
                 break;
             case 1:
-                shc shcVar = (shc) obj2;
+                vhc vhcVar = (vhc) obj2;
                 if (((ri0) obj3).a == 0) {
-                    gl.d3(new un0(shcVar, b2));
+                    gl.d3(new un0(vhcVar, b2));
                     break;
                 }
                 break;
@@ -55,19 +55,19 @@ public final /* synthetic */ class mc0 implements su2 {
                 }
                 break;
             case 3:
-                ((yfb) obj3).v0((jb8) obj2, (Integer) obj);
+                ((zfb) obj3).v0((kb8) obj2, (Integer) obj);
                 break;
             case 4:
-                xx4 xx4Var = (xx4) obj2;
+                wx4 wx4Var = (wx4) obj2;
                 int i = ((ri0) obj3).a;
                 z = i == 0;
-                gl.d3(new zu6((Object) xx4Var, z, (Object) (z ? null : ni0.i(i)), (byte) 24));
+                gl.d3(new yu6((Object) wx4Var, z, (Object) (z ? null : ni0.i(i)), (byte) 24));
                 break;
             default:
                 tf2 tf2Var = (tf2) obj2;
                 int i2 = ((ri0) obj3).a;
                 z = i2 == 0;
-                gl.d3(new zu6((Object) tf2Var, z, (Object) (z ? null : ni0.i(i2)), (byte) 25));
+                gl.d3(new yu6((Object) tf2Var, z, (Object) (z ? null : ni0.i(i2)), (byte) 25));
                 break;
         }
     }

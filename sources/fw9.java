@@ -1,11 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface fw9 {
-    void onRejoinRequested();
+public final /* synthetic */ class fw9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mw9 b;
+    public final /* synthetic */ Runnable c;
 
-    void onStreamChannels(ArrayList arrayList);
+    public /* synthetic */ fw9(mw9 mw9Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = mw9Var;
+        this.c = runnable;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        mw9 mw9Var = this.b;
+        switch (b) {
+            case 0:
+                if (!mw9Var.h) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            default:
+                if (!mw9Var.h) {
+                    mw9Var.h = true;
+                    mw9Var.e.C();
+                    mw9Var.b.removeCallbacks(mw9Var.n);
+                    y74 y74Var = mw9Var.f;
+                    if (y74Var != null) {
+                        y74Var.g1();
+                        mw9Var.f = null;
+                    }
+                    mw9Var.g = null;
+                    mw9Var.a.quitSafely();
+                }
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+        }
+    }
 }

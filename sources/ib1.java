@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ib1 implements ju4 {
+public final /* synthetic */ class ib1 implements iu4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,10 +11,10 @@ public final /* synthetic */ class ib1 implements ju4 {
         this.b = jn7Var;
     }
 
-    @Override // ju4
+    @Override // iu4
     public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         Object obj4 = this.b;
         switch (b) {
             case 0:
@@ -26,10 +26,10 @@ public final /* synthetic */ class ib1 implements ju4 {
                 jn7Var.f(null);
                 break;
             default:
-                ((f9a) obj4).b();
+                ((g9a) obj4).b();
                 break;
         }
-        return jecVar;
+        return lecVar;
     }
 
     public /* synthetic */ ib1(Object obj, byte b) {

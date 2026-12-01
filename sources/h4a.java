@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class h4a {
-    public final d79 a;
-    public final long b;
-    public final long c;
+public final class h4a extends i4a {
+    public final long d;
+    public final long e;
 
-    public h4a(d79 d79Var, long j, long j2) {
-        this.a = d79Var;
-        this.b = j;
-        this.c = j2;
+    public h4a(f79 f79Var, long j, long j2, long j3, long j4) {
+        super(f79Var, j, j2);
+        this.d = j3;
+        this.e = j4;
     }
 
-    public abstract h4a a();
-
-    public d79 b(pg9 pg9Var) {
-        return this.a;
+    @Override // i4a
+    public final i4a a() {
+        return new h4a(this.a, this.b, 0L, this.d, this.e);
     }
 }

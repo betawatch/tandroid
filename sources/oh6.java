@@ -1,22 +1,53 @@
 // default package
 
-import java.util.logging.Logger;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class oh6 {
-    public static oh6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            ek ekVar = new ek((byte) 0);
-            ekVar.b = simpleName;
-            return ekVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        ek ekVar2 = new ek((byte) 1);
-        ekVar2.b = Logger.getLogger(simpleName2);
-        return ekVar2;
+public final class oh6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
+
+    public oh6(String str, String str2) {
+        x1f.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        this.b = str.length() <= 23;
+        this.c = TextUtils.isEmpty(str2) ? null : rw6.o("[", str2, "] ");
     }
 
-    public abstract void b(String str);
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
+        }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr), exc);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
+        }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr));
+        }
+    }
+
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
+    }
+
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
+    }
 }

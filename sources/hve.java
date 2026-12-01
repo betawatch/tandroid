@@ -1,17 +1,23 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class hve {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
+public final class hve {
+    public final Long a;
+    public final yue b;
+    public final xte c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
+
+    public /* synthetic */ hve(as2 as2Var) {
+        this.a = (Long) as2Var.a;
+        this.b = (yue) as2Var.b;
+        this.c = (xte) as2Var.c;
+        this.d = (Integer) as2Var.d;
+        this.e = (Integer) as2Var.e;
+        this.f = (Integer) as2Var.f;
+        this.g = (Integer) as2Var.h;
     }
 }

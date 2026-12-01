@@ -1,28 +1,25 @@
 // default package
 
-import android.view.CollapsibleActionView;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class q57 extends FrameLayout implements pm2 {
-    public final CollapsibleActionView a;
+public final class q57 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final /* synthetic */ r57 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public q57(View view) {
-        super(view.getContext());
-        this.a = (CollapsibleActionView) view;
-        addView(view);
+    public q57(r57 r57Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = r57Var;
+        this.a = onActionExpandListener;
     }
 
-    @Override // pm2
-    public final void onActionViewCollapsed() {
-        this.a.onActionViewCollapsed();
+    @Override // android.view.MenuItem.OnActionExpandListener
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
     }
 
-    @Override // pm2
-    public final void onActionViewExpanded() {
-        this.a.onActionViewExpanded();
+    @Override // android.view.MenuItem.OnActionExpandListener
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
     }
 }

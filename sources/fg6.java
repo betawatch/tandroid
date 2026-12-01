@@ -1,225 +1,130 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.os.SystemClock;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class fg6 extends FrameLayout {
-    public static sm4 y;
-    public final hn a;
-    public final hn b;
-    public final ne0 c;
-    public final ShapeDrawable d;
-    public boolean e;
-    public final ysb f;
-    public boolean h;
-    public CharSequence n;
-    public String r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fg6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ og6 b;
 
-    public fg6(Context context, ysb ysbVar) {
-        super(context);
-        this.w = 0.0f;
-        this.f = ysbVar;
-        ne0 ne0Var = new ne0(context);
-        this.c = ne0Var;
-        ShapeDrawable K = ctb.K(gl.M(42.0f), -1);
-        this.d = K;
-        ne0Var.setBackground(K);
-        ne0Var.u(gl.M(30.0f), gl.M(30.0f));
-        boolean z = ve6.a0;
-        addView(ne0Var, uxe.d(42, 42.0f, (z ? 5 : 3) | 48, z ? 0.0f : 15.0f, 11.0f, z ? 15.0f : 0.0f, 0.0f));
-        hn hnVar = new hn(context, true, true, true);
-        this.a = hnVar;
-        q53 q53Var = q53.h;
-        hnVar.b(0.4f, 350L, q53Var);
-        hnVar.setScaleProperty(0.6f);
-        hnVar.setTextSize(gl.M(16.0f));
-        hnVar.setEllipsizeByGradient(true);
-        aub.U(hnVar, ctb.G6, ysbVar);
-        hnVar.setTypeface(gl.o());
-        hnVar.setGravity(ve6.a0 ? 5 : 3);
-        hnVar.getDrawable().N = gl.q.x;
-        nr7.i(hnVar);
-        boolean z2 = ve6.a0;
-        addView(hnVar, uxe.d(-1, 22.0f, (z2 ? 5 : 3) | 48, z2 ? 16 : 73, 10.0f, z2 ? 73 : 16, 0.0f));
-        hn hnVar2 = new hn(context, true, true, true);
-        this.b = hnVar2;
-        hnVar2.setScaleProperty(0.6f);
-        hnVar2.b(0.4f, 350L, q53Var);
-        hnVar2.setTextSize(gl.M(14.0f));
-        hnVar2.setEllipsizeByGradient(true);
-        aub.U(hnVar2, ctb.A6, ysbVar);
-        hnVar2.setGravity(ve6.a0 ? 5 : 3);
-        boolean z3 = ve6.a0;
-        addView(hnVar2, uxe.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 16 : 73, 35.0f, z3 ? 73 : 16, 0.0f));
-        ne0Var.setAlpha(this.w);
-        hnVar.setAlpha(this.w);
-        hnVar2.setAlpha(this.w);
+    public /* synthetic */ fg6(og6 og6Var, byte b) {
+        this.a = b;
+        this.b = og6Var;
     }
 
-    public final void a(TLRPC.TL_messageMediaVenue tL_messageMediaVenue, int i, boolean z, boolean z2) {
-        String str;
-        CharSequence charSequence;
-        this.e = z;
-        hn hnVar = this.a;
-        if (tL_messageMediaVenue != null) {
-            if (TextUtils.equals(this.r, tL_messageMediaVenue.emoji) && TextUtils.equals(this.s, tL_messageMediaVenue.title)) {
-                charSequence = this.n;
-            } else {
-                charSequence = tL_messageMediaVenue.title;
-                if (!TextUtils.isEmpty(tL_messageMediaVenue.emoji)) {
-                    charSequence = zw3.m(tL_messageMediaVenue.emoji + " " + ((Object) charSequence), hnVar.getPaint().getFontMetricsInt(), false, null, 0);
-                }
-                this.r = tL_messageMediaVenue.emoji;
-                this.s = tL_messageMediaVenue.title;
-                this.n = charSequence;
-            }
-            hnVar.c(charSequence, this.h && !ve6.a0 && z2, true);
-        }
-        hn hnVar2 = this.b;
-        if (tL_messageMediaVenue != null) {
-            hnVar2.c(tL_messageMediaVenue.address, this.h && !ve6.a0 && z2, true);
-        }
-        int i2 = i % 7;
-        int i3 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 4 ? i2 != 5 ? -1285237 : -12338729 : -7900675 : -13187226 : -12214795 : -868277 : -1351584;
-        ne0 ne0Var = this.c;
-        if (tL_messageMediaVenue != null && (str = tL_messageMediaVenue.icon) != null) {
-            if ("pin".equals(str) || "city".equals(tL_messageMediaVenue.icon) || "country".equals(tL_messageMediaVenue.icon) || tL_messageMediaVenue.icon.startsWith("emoji")) {
-                Drawable mutate = getResources().getDrawable("city".equals(tL_messageMediaVenue.icon) ? R.drawable.location_city : "country".equals(tL_messageMediaVenue.icon) ? R.drawable.location_country : R.drawable.pin).mutate();
-                aub.x(this, mutate, ctb.ej, this.f, PorterDuff.Mode.MULTIPLY);
-                co2 co2Var = new co2(ctb.K(gl.M(42.0f), 0), mutate);
-                int M = gl.M(42.0f);
-                int M2 = gl.M(42.0f);
-                co2Var.h = M;
-                co2Var.n = M2;
-                int M3 = gl.M(24.0f);
-                int M4 = gl.M(24.0f);
-                co2Var.e = M3;
-                co2Var.f = M4;
-                ne0Var.setImageDrawable(co2Var);
-            } else {
-                ne0Var.p(tL_messageMediaVenue.icon, null, null);
-            }
-        }
-        this.d.getPaint().setColor(i3);
-        setWillNotDraw(false);
-        setClickable(tL_messageMediaVenue == null);
-        ValueAnimator valueAnimator = this.x;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        boolean z3 = tL_messageMediaVenue == null;
-        final float f = this.w;
-        final float f2 = z3 ? 0.0f : 1.0f;
-        final long abs = (long) (Math.abs(f - f2) * 150.0f);
-        this.x = ValueAnimator.ofFloat(f, f2);
-        final long elapsedRealtime = SystemClock.elapsedRealtime();
-        this.x.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: eg6
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                float elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-                long j = abs;
-                float S1 = gl.S1(f, f2, j > 0 ? Math.min(Math.max(elapsedRealtime2 / j, 0.0f), 1.0f) : 1.0f);
-                fg6 fg6Var = fg6.this;
-                fg6Var.w = S1;
-                fg6Var.c.setAlpha(S1);
-                fg6Var.a.setAlpha(fg6Var.w);
-                fg6Var.b.setAlpha(fg6Var.w);
-                fg6Var.invalidate();
-            }
-        });
-        this.x.setDuration(z3 ? Long.MAX_VALUE : abs);
-        this.x.start();
-        ne0Var.setAlpha(f);
-        hnVar.setAlpha(f);
-        hnVar2.setAlpha(f);
-        try {
-            try {
-                if (tL_messageMediaVenue == null) {
-                    setContentDescription(null);
-                } else {
-                    StringBuilder sb = new StringBuilder();
-                    if (tL_messageMediaVenue != null && !TextUtils.isEmpty(tL_messageMediaVenue.title)) {
-                        sb.append(tL_messageMediaVenue.title);
-                    }
-                    String str2 = tL_messageMediaVenue != null ? tL_messageMediaVenue.address : null;
-                    if (!TextUtils.isEmpty(str2)) {
-                        if (sb.length() > 0) {
-                            sb.append(", ");
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        byte b3 = 1;
+        og6 og6Var = this.b;
+        switch (b) {
+            case 0:
+                og6 og6Var2 = this.b;
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                try {
+                    ArrayList arrayList4 = new ArrayList();
+                    ArrayList arrayList5 = new ArrayList();
+                    SQLiteCursor queryFinalized = og6Var2.getMessagesStorage().b.queryFinalized("SELECT uid, mid, date, period, message, proximity FROM sharing_locations WHERE 1", new Object[0]);
+                    while (queryFinalized.next()) {
+                        ng6 ng6Var = new ng6();
+                        ng6Var.a = queryFinalized.longValue(0);
+                        ng6Var.b = queryFinalized.intValue(1);
+                        ng6Var.c = queryFinalized.intValue(2);
+                        ng6Var.d = queryFinalized.intValue(3);
+                        ng6Var.f = queryFinalized.intValue(5);
+                        ng6Var.e = og6Var2.currentAccount;
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(4);
+                        if (byteBufferValue != null) {
+                            z77 z77Var = new z77(og6Var2.currentAccount, TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false), false, false);
+                            ng6Var.h = z77Var;
+                            vi7.d(z77Var.k, arrayList4, arrayList5, null);
+                            byteBufferValue.reuse();
                         }
-                        sb.append((CharSequence) str2);
+                        arrayList.add(ng6Var);
+                        boolean y = bh3.y(ng6Var.a);
+                        long j = ng6Var.a;
+                        if (y) {
+                            if (!arrayList5.contains(Long.valueOf(-j))) {
+                                arrayList5.add(Long.valueOf(-ng6Var.a));
+                            }
+                        } else if (bh3.D(j) && !arrayList4.contains(Long.valueOf(ng6Var.a))) {
+                            arrayList4.add(Long.valueOf(ng6Var.a));
+                        }
                     }
-                    setContentDescription(sb.length() > 0 ? sb.toString() : null);
+                    queryFinalized.dispose();
+                    if (!arrayList5.isEmpty()) {
+                        og6Var2.getMessagesStorage().R(TextUtils.join(",", arrayList5), arrayList3);
+                    }
+                    og6Var2.getMessagesStorage().m0(arrayList4, arrayList2, false);
+                } catch (Exception e) {
+                    zd4.g(e, true);
                 }
-            } catch (Exception unused) {
-            }
-        } catch (Exception unused2) {
-            setContentDescription(null);
+                if (!arrayList.isEmpty()) {
+                    gl.d3(new e95(og6Var2, arrayList2, arrayList3, arrayList, (byte) 14));
+                    break;
+                }
+                break;
+            case 1:
+                og6Var.J.clear();
+                og6Var.K.b();
+                og6.s();
+                or7.e().k(or7.G4, new Object[0]);
+                break;
+            case 2:
+                og6Var.I = 0L;
+                og6Var.G.clear();
+                og6Var.a.b();
+                og6Var.b.clear();
+                og6Var.s = null;
+                og6Var.r(true);
+                break;
+            case 3:
+                og6Var.L = Boolean.FALSE;
+                try {
+                    ((wbd) ((li4) og6Var.N).b).d();
+                    og6Var.p();
+                    break;
+                } catch (Throwable unused) {
+                    return;
+                }
+            case 4:
+                og6 f = og6.f(og6Var.getAccountInstance().a);
+                og6Var.getNotificationCenter().a(f, 1);
+                og6Var.getNotificationCenter().a(f, 7);
+                og6Var.getNotificationCenter().a(f, 50);
+                break;
+            case 5:
+                ArrayList arrayList6 = og6Var.b;
+                for (int i = 0; i < arrayList6.size(); i++) {
+                    ng6 ng6Var2 = (ng6) arrayList6.get(i);
+                    TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
+                    tL_messages_editMessage.peer = og6Var.getMessagesController().j1(ng6Var2.a);
+                    tL_messages_editMessage.id = ng6Var2.b;
+                    tL_messages_editMessage.flags |= TLObject.FLAG_14;
+                    TLRPC.TL_inputMediaGeoLive tL_inputMediaGeoLive = new TLRPC.TL_inputMediaGeoLive();
+                    tL_messages_editMessage.media = tL_inputMediaGeoLive;
+                    tL_inputMediaGeoLive.stopped = true;
+                    tL_inputMediaGeoLive.geo_point = new TLRPC.TL_inputGeoPointEmpty();
+                    og6Var.getConnectionsManager().sendRequest(tL_messages_editMessage, new gg6(og6Var, b2));
+                }
+                arrayList6.clear();
+                og6Var.a.b();
+                og6Var.l(null, 2);
+                og6Var.r(true);
+                gl.d3(new fg6(og6Var, b3));
+                break;
+            default:
+                og6Var.a(true);
+                break;
         }
-        invalidate();
-    }
-
-    public ne0 getImageView() {
-        return this.c;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        sm4 sm4Var = y;
-        ysb ysbVar = this.f;
-        if (sm4Var == null) {
-            sm4 sm4Var2 = new sm4(getContext(), ysbVar);
-            y = sm4Var2;
-            sm4Var2.setIsSingleCell(true);
-        }
-        int indexOfChild = getParent() instanceof ViewGroup ? ((ViewGroup) getParent()).indexOfChild(this) : 0;
-        sm4 sm4Var3 = y;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        int M = gl.M(56.0f);
-        sm4Var3.P = measuredWidth;
-        sm4Var3.Q = measuredHeight;
-        sm4Var3.R = M * (-indexOfChild);
-        y.setViewType(4);
-        y.updateColors();
-        y.f();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.w) * 255.0f), 31);
-        canvas.translate(gl.M(2.0f), yo8.D(56.0f, getMeasuredHeight(), 2));
-        y.draw(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        if (this.e) {
-            Paint e = ysbVar == null ? null : ysbVar.e("paintDivider");
-            if (e == null) {
-                e = ctb.j0;
-            }
-            canvas.drawLine(ve6.a0 ? 0.0f : gl.M(72.0f), getHeight() - 1, ve6.a0 ? getWidth() - gl.M(72.0f) : getWidth(), getHeight() - 1, e);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(64.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setAllowTextAnimation(boolean z) {
-        this.h = z;
     }
 }

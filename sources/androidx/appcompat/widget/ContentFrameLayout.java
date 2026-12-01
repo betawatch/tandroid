@@ -9,7 +9,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class ContentFrameLayout extends FrameLayout {
     public TypedValue a;
@@ -101,11 +101,11 @@ public class ContentFrameLayout extends FrameLayout {
         super.onDetachedFromWindow();
         yw2 yw2Var = this.n;
         if (yw2Var != null) {
-            ap apVar = (ap) ((red) yw2Var).a;
+            ap apVar = (ap) ((sed) yw2Var).a;
             ActionBarOverlayLayout actionBarOverlayLayout = apVar.s;
             if (actionBarOverlayLayout != null) {
                 actionBarOverlayLayout.e();
-                ActionMenuView actionMenuView = ((o2c) actionBarOverlayLayout.e).a.a;
+                ActionMenuView actionMenuView = ((q2c) actionBarOverlayLayout.e).a.a;
                 if (actionMenuView != null && (b9Var = actionMenuView.K) != null) {
                     b9Var.e();
                     y8 y8Var = b9Var.K;
@@ -124,13 +124,13 @@ public class ContentFrameLayout extends FrameLayout {
                 }
                 apVar.F = null;
             }
-            coc cocVar = apVar.H;
-            if (cocVar != null) {
-                cocVar.b();
+            goc gocVar = apVar.H;
+            if (gocVar != null) {
+                gocVar.b();
             }
-            k57 k57Var = apVar.o(0).h;
-            if (k57Var != null) {
-                k57Var.c(true);
+            j57 j57Var = apVar.o(0).h;
+            if (j57Var != null) {
+                j57Var.c(true);
             }
         }
     }

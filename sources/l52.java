@@ -3,9 +3,9 @@
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class l52 extends oc9 {
+public final class l52 extends pc9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ p52 b;
 
@@ -14,9 +14,9 @@ public final class l52 extends oc9 {
         this.b = p52Var;
     }
 
-    @Override // oc9
+    @Override // pc9
     public final void a(RecyclerView recyclerView, int i) {
-        db9 db9Var;
+        eb9 eb9Var;
         byte b = this.a;
         p52 p52Var = this.b;
         switch (b) {
@@ -31,8 +31,8 @@ public final class l52 extends oc9 {
                 if (i == 0) {
                     int q0 = j22Var.q0();
                     int i2 = j22Var.s;
-                    if (((j22Var.f3.b[0] - i2) - q0) + i2 < j22Var.N0() && (db9Var = (db9) euVar.L(0)) != null) {
-                        View view = db9Var.a;
+                    if (((j22Var.f3.b[0] - i2) - q0) + i2 < j22Var.N0() && (eb9Var = (eb9) euVar.L(0)) != null) {
+                        View view = eb9Var.a;
                         if (view.getTop() > 0) {
                             euVar.A0(0, view.getTop(), null);
                             break;
@@ -50,7 +50,7 @@ public final class l52 extends oc9 {
         }
     }
 
-    @Override // oc9
+    @Override // pc9
     public final void b(RecyclerView recyclerView, int i, int i2) {
         switch (this.a) {
             case 0:

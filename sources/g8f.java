@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class g8f implements gv7 {
-    public static final g8f a = new g8f();
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.util.Log;
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public abstract class g8f {
+    public static void a() {
+        int glGetError = GLES20.glGetError();
+        if (glGetError != 0) {
+            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
         }
-        throw null;
     }
 }

@@ -1,78 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.regex.Pattern;
+import android.content.ComponentName;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class i56 extends c4 {
-    public static final Parcelable.Creator<i56> CREATOR = new ujd((byte) 26);
-    public final boolean a;
-    public final String b;
-    public final boolean c;
-    public final l43 d;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public enum i56 {
+    h("DefaultIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, 2131754222, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF39("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, 2131754218, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF59("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, 2131754224, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF79("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, 2131754220, true),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF99("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, 2131754219, true),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF119("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, 2131754221, true);
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public i56() {
-        this(false, r1.toString(), false, null);
-        Locale locale = Locale.getDefault();
-        Pattern pattern = ee1.a;
-        StringBuilder sb = new StringBuilder(20);
-        sb.append(locale.getLanguage());
-        String country = locale.getCountry();
-        if (!TextUtils.isEmpty(country)) {
-            sb.append('-');
-            sb.append(country);
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public ComponentName f;
+
+    i56(String str, int i, int i2, int i3, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
+    }
+
+    public final ComponentName a(Context context) {
+        ComponentName componentName = this.f;
+        if (componentName != null) {
+            return componentName;
         }
-        String variant = locale.getVariant();
-        if (!TextUtils.isEmpty(variant)) {
-            sb.append('-');
-            sb.append(variant);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof i56)) {
-            return false;
-        }
-        i56 i56Var = (i56) obj;
-        return this.a == i56Var.a && ee1.d(this.b, i56Var.b) && this.c == i56Var.c && ee1.d(this.d, i56Var.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
-    }
-
-    public final String toString() {
-        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        x3f.l(parcel, 3, this.b);
-        x3f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        x3f.k(parcel, 5, this.d, i);
-        x3f.s(parcel, r);
-    }
-
-    public i56(boolean z, String str, boolean z2, l43 l43Var) {
-        this.a = z;
-        this.b = str;
-        this.c = z2;
-        this.d = l43Var;
+        ComponentName componentName2 = new ComponentName(context.getPackageName(), "org.telegram.messenger." + this.a);
+        this.f = componentName2;
+        return componentName2;
     }
 }

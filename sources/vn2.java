@@ -13,7 +13,7 @@ import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class vn2 extends yx0 {
     public static final /* synthetic */ int p1 = 0;
@@ -26,8 +26,8 @@ public final class vn2 extends yx0 {
     public px n1;
     public boolean o1;
 
-    public vn2(Context context, ysb ysbVar) {
-        super(1, ysbVar, context, true);
+    public vn2(Context context, atb atbVar) {
+        super(1, atbVar, context, true);
         this.k1 = new Path();
         H(-14342875);
         Drawable mutate = context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
@@ -41,12 +41,12 @@ public final class vn2 extends yx0 {
         imageView.setImageResource(R.drawable.picker);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView.setBackground(ctb.f0(1090519039, 1, -1));
+        imageView.setBackground(etb.f0(1090519039, 1, -1));
         imageView.setOnClickListener(new fc1((Object) this, (Object) context, (byte) 22));
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageResource(R.drawable.ic_ab_done);
         imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView2.setBackground(ctb.f0(1090519039, 1, -1));
+        imageView2.setBackground(etb.f0(1090519039, 1, -1));
         imageView2.setOnClickListener(new f91(this, (byte) 16));
         nn2 nn2Var = new nn2(this, context);
         this.j1 = nn2Var;
@@ -62,17 +62,17 @@ public final class vn2 extends yx0 {
         uh2Var.d = new un2(this, context);
         on2 on2Var = new on2(context, this.H0);
         on2Var.setAdapter(new pn2(uh2Var, (byte) 0));
-        uh2Var.addView(on2Var, uxe.l(1.0f, -1, 0));
-        uh2Var.addView(nn2Var, uxe.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
+        uh2Var.addView(on2Var, vxe.l(1.0f, -1, 0));
+        uh2Var.addView(nn2Var, vxe.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(16);
-        linearLayout2.addView(imageView, uxe.o(28, 28));
-        linearLayout2.addView(on2Var.k(8, false), uxe.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
-        linearLayout2.addView(imageView2, uxe.o(28, 28));
-        uh2Var.addView(linearLayout2, uxe.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
+        linearLayout2.addView(imageView, vxe.o(28, 28));
+        linearLayout2.addView(on2Var.k(8, false), vxe.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
+        linearLayout2.addView(imageView2, vxe.o(28, 28));
+        uh2Var.addView(linearLayout2, vxe.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
         this.h1 = uh2Var;
-        linearLayout.addView(uh2Var, uxe.o(-1, 0));
+        linearLayout.addView(uh2Var, vxe.o(-1, 0));
         mn2 mn2Var = new mn2(this, context, linearLayout);
         mn2Var.addView(linearLayout);
         this.N = mn2Var;
@@ -131,7 +131,7 @@ public final class vn2 extends yx0 {
             if (z) {
                 float f = (fArr[1] * 0.5f) + 1.0f;
                 float f2 = fArr[2];
-                rn2Var.d = f - (f2 <= 0.5f ? 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f) : sw6.B(1.0f, f2, 0.22f, 1.0f));
+                rn2Var.d = f - (f2 <= 0.5f ? 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f) : rw6.B(1.0f, f2, 0.22f, 1.0f));
                 rn2Var.e = fArr[0] / 360.0f;
             }
             rn2Var.invalidate();

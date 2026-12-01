@@ -1,233 +1,257 @@
 // default package
 
-import android.graphics.Matrix;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import java.util.ArrayList;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class pic extends qic {
-    public final Matrix a;
-    public final ArrayList b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class pic extends Drawable implements dm, ly, kr7 {
+    public final d45 a;
+    public final byte b;
     public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public final Matrix j;
-    public String k;
+    public final boolean d;
+    public ImageReceiver e;
+    public final HashSet f;
+    public final vl h;
+    public final oic n;
+    public final ImageReceiver r;
+    public final int s;
+    public boolean w;
+    public final TLRPC.TL_videoSizeStickerMarkup x;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public pic(pic picVar, os osVar) {
-        nic nicVar;
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        Matrix matrix = new Matrix();
-        this.j = matrix;
-        this.k = null;
-        this.c = picVar.c;
-        this.d = picVar.d;
-        this.e = picVar.e;
-        this.f = picVar.f;
-        this.g = picVar.g;
-        this.h = picVar.h;
-        this.i = picVar.i;
-        String str = picVar.k;
-        this.k = str;
-        if (str != null) {
-            osVar.put(str, this);
+    public pic(TLRPC.VideoSize videoSize, boolean z, int i) {
+        d45 d45Var = new d45();
+        this.a = d45Var;
+        this.f = new HashSet();
+        this.r = new ImageReceiver(null);
+        this.s = dgc.t0;
+        this.b = i;
+        this.d = z;
+        d45Var.d(yn2.o(videoSize.background_colors.get(0).intValue(), or7.d4), videoSize.background_colors.size() > 1 ? yn2.o(videoSize.background_colors.get(1).intValue(), or7.d4) : 0, videoSize.background_colors.size() > 2 ? yn2.o(videoSize.background_colors.get(2).intValue(), or7.d4) : 0, videoSize.background_colors.size() > 3 ? yn2.o(videoSize.background_colors.get(3).intValue(), or7.d4) : 0);
+        if (videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup) {
+            vl vlVar = new vl((i == 1 && z) ? 7 : i == 2 ? 15 : 8, dgc.t0, ((TLRPC.TL_videoSizeEmojiMarkup) videoSize).emoji_id);
+            this.h = vlVar;
+            vlVar.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            return;
         }
-        matrix.set(picVar.j);
-        ArrayList arrayList = picVar.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            Object obj = arrayList.get(i);
-            if (obj instanceof pic) {
-                this.b.add(new pic((pic) obj, osVar));
-            } else {
-                if (obj instanceof oic) {
-                    oic oicVar = (oic) obj;
-                    oic oicVar2 = new oic(oicVar);
-                    oicVar2.e = 0.0f;
-                    oicVar2.g = 1.0f;
-                    oicVar2.h = 1.0f;
-                    oicVar2.i = 0.0f;
-                    oicVar2.j = 1.0f;
-                    oicVar2.k = 0.0f;
-                    oicVar2.l = Paint.Cap.BUTT;
-                    oicVar2.m = Paint.Join.MITER;
-                    oicVar2.n = 4.0f;
-                    oicVar2.d = oicVar.d;
-                    oicVar2.e = oicVar.e;
-                    oicVar2.g = oicVar.g;
-                    oicVar2.f = oicVar.f;
-                    oicVar2.c = oicVar.c;
-                    oicVar2.h = oicVar.h;
-                    oicVar2.i = oicVar.i;
-                    oicVar2.j = oicVar.j;
-                    oicVar2.k = oicVar.k;
-                    oicVar2.l = oicVar.l;
-                    oicVar2.m = oicVar.m;
-                    oicVar2.n = oicVar.n;
-                    nicVar = oicVar2;
-                } else {
-                    if (!(obj instanceof nic)) {
-                        qmb.g("Unknown object in the tree!");
-                        throw null;
+        if (videoSize instanceof TLRPC.TL_videoSizeStickerMarkup) {
+            this.x = (TLRPC.TL_videoSizeStickerMarkup) videoSize;
+            oic oicVar = new oic(this);
+            this.n = oicVar;
+            oicVar.K0 = true;
+            if (i == 1) {
+                oicVar.N(2);
+            }
+            d();
+        }
+    }
+
+    @Override // ly
+    public final void b(ImageReceiver imageReceiver) {
+        HashSet hashSet = this.f;
+        hashSet.remove(imageReceiver);
+        if (hashSet.isEmpty()) {
+            vl vlVar = this.h;
+            if (vlVar != null) {
+                vlVar.n(this);
+            }
+            oic oicVar = this.n;
+            if (oicVar != null) {
+                oicVar.K();
+            }
+            ImageReceiver imageReceiver2 = this.r;
+            if (imageReceiver2 != null) {
+                imageReceiver2.K();
+            }
+        }
+        if (this.x != null) {
+            or7.f(this.s).n(this, or7.B0);
+        }
+    }
+
+    @Override // ly
+    public final void c(ImageReceiver imageReceiver) {
+        if (imageReceiver != null) {
+            this.c = imageReceiver.X0[0];
+            HashSet hashSet = this.f;
+            if (hashSet.isEmpty()) {
+                vl vlVar = this.h;
+                if (vlVar != null) {
+                    vlVar.a(this);
+                }
+                oic oicVar = this.n;
+                if (oicVar != null) {
+                    oicVar.I();
+                }
+                ImageReceiver imageReceiver2 = this.r;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.I();
+                }
+            }
+            hashSet.add(imageReceiver);
+            if (this.x != null) {
+                or7.f(this.s).b(this, or7.B0);
+            }
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        TLRPC.Document document;
+        String str;
+        String str2;
+        String str3;
+        nv6 d0 = nv6.d0(this.s);
+        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup = this.x;
+        TLRPC.TL_messages_stickerSet n0 = d0.n0(tL_videoSizeStickerMarkup.stickerset, false);
+        if (n0 != null) {
+            this.w = true;
+            for (int i = 0; i < n0.documents.size(); i++) {
+                if (n0.documents.get(i).id == tL_videoSizeStickerMarkup.sticker_id) {
+                    TLRPC.Document document2 = n0.documents.get(i);
+                    boolean z = this.d;
+                    byte b = this.b;
+                    if (z && b == 1) {
+                        str3 = "50_50";
+                    } else {
+                        if (b != 2) {
+                            document = null;
+                            str = null;
+                            str2 = "50_50_firstframe";
+                            this.n.Y(iq5.b(document2), str2, iq5.b(document), str, null, null, rq3.f(document2, etb.m6, 0.2f, null), 0L, "tgs", document2, 0);
+                            if (b != 3) {
+                                this.r.Z(iq5.b(document2), "100_100", null, null, null, 0L, "tgs", document2, 0);
+                                return;
+                            }
+                            return;
+                        }
+                        str3 = "100_100";
                     }
-                    nicVar = new nic((nic) obj);
+                    str2 = str3;
+                    str = "50_50_firstframe";
+                    document = document2;
+                    this.n.Y(iq5.b(document2), str2, iq5.b(document), str, null, null, rq3.f(document2, etb.m6, 0.2f, null), 0L, "tgs", document2, 0);
+                    if (b != 3) {
+                    }
                 }
-                this.b.add(nicVar);
-                Object obj2 = nicVar.b;
-                if (obj2 != null) {
-                    osVar.put(obj2, nicVar);
-                }
             }
         }
     }
 
-    @Override // qic
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return false;
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != or7.B0 || this.w) {
+            return;
+        }
+        d();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float f = getBounds().left;
+        float f2 = getBounds().top;
+        float f3 = getBounds().right;
+        float f4 = getBounds().bottom;
+        d45 d45Var = this.a;
+        d45Var.b(f, f2, f3, f4);
+        Paint paint = d45Var.c;
+        if (this.e != null) {
+            this.c = r1.X0[0];
+        }
+        float f5 = this.c;
+        if (f5 == 0.0f) {
+            canvas.drawRect(getBounds(), paint);
+        } else {
+            canvas.drawRoundRect(d45Var.h, f5, f5, paint);
+        }
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        int width = ((int) (getBounds().width() * 0.7f)) >> 1;
+        vl vlVar = this.h;
+        if (vlVar != null) {
+            ml mlVar = vlVar.k;
+            if (mlVar != null) {
+                mlVar.q0((int) ((width << 1) * 0.13f));
             }
-            if (((qic) arrayList.get(i)).a()) {
-                return true;
-            }
-            i++;
+            vlVar.setBounds(centerX - width, centerY - width, centerX + width, centerY + width);
+            vlVar.draw(canvas);
+        }
+        oic oicVar = this.n;
+        if (oicVar != null) {
+            float f6 = width << 1;
+            oicVar.q0((int) (0.13f * f6));
+            oicVar.i0(centerX - width, centerY - width, f6, f6);
+            oicVar.h(canvas, null);
         }
     }
 
-    @Override // qic
-    public final boolean b(int[] iArr) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return z;
-            }
-            z |= ((qic) arrayList.get(i)).b(iArr);
-            i++;
+    public final boolean equals(Object obj) {
+        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || pic.class != obj.getClass()) {
+            return false;
+        }
+        pic picVar = (pic) obj;
+        vl vlVar = picVar.h;
+        if (this.b != picVar.b) {
+            return false;
+        }
+        d45 d45Var = this.a;
+        int i = d45Var.d;
+        d45 d45Var2 = picVar.a;
+        if (i != d45Var2.d || d45Var.e != d45Var2.e || d45Var.f != d45Var2.f || d45Var.g != d45Var2.g) {
+            return false;
+        }
+        vl vlVar2 = this.h;
+        if (vlVar2 != null && vlVar != null) {
+            return vlVar2.h() == vlVar.h();
+        }
+        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup2 = this.x;
+        return tL_videoSizeStickerMarkup2 != null && (tL_videoSizeStickerMarkup = picVar.x) != null && tL_videoSizeStickerMarkup2.stickerset.id == tL_videoSizeStickerMarkup.stickerset.id && tL_videoSizeStickerMarkup2.sticker_id == tL_videoSizeStickerMarkup.sticker_id;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // dm
+    public final void invalidate() {
+        Iterator it = this.f.iterator();
+        while (it.hasNext()) {
+            ((ImageReceiver) it.next()).invalidate();
         }
     }
 
-    public final void c() {
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(-this.d, -this.e);
-        matrix.postScale(this.f, this.g);
-        matrix.postRotate(this.c, 0.0f, 0.0f);
-        matrix.postTranslate(this.h + this.d, this.i + this.e);
-    }
-
-    public String getGroupName() {
-        return this.k;
-    }
-
-    public Matrix getLocalMatrix() {
-        return this.j;
-    }
-
-    public float getPivotX() {
-        return this.d;
-    }
-
-    public float getPivotY() {
-        return this.e;
-    }
-
-    public float getRotation() {
-        return this.c;
-    }
-
-    public float getScaleX() {
-        return this.f;
-    }
-
-    public float getScaleY() {
-        return this.g;
-    }
-
-    public float getTranslateX() {
-        return this.h;
-    }
-
-    public float getTranslateY() {
-        return this.i;
-    }
-
-    public void setPivotX(float f) {
-        if (f != this.d) {
-            this.d = f;
-            c();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.c.setAlpha(i);
+        vl vlVar = this.h;
+        if (vlVar != null) {
+            vlVar.setAlpha(i);
         }
     }
 
-    public void setPivotY(float f) {
-        if (f != this.e) {
-            this.e = f;
-            c();
-        }
+    @Override // ly
+    public final void a(w69 w69Var) {
     }
 
-    public void setRotation(float f) {
-        if (f != this.c) {
-            this.c = f;
-            c();
-        }
-    }
-
-    public void setScaleX(float f) {
-        if (f != this.f) {
-            this.f = f;
-            c();
-        }
-    }
-
-    public void setScaleY(float f) {
-        if (f != this.g) {
-            this.g = f;
-            c();
-        }
-    }
-
-    public void setTranslateX(float f) {
-        if (f != this.h) {
-            this.h = f;
-            c();
-        }
-    }
-
-    public void setTranslateY(float f) {
-        if (f != this.i) {
-            this.i = f;
-            c();
-        }
-    }
-
-    public pic() {
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = new Matrix();
-        this.k = null;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

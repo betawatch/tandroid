@@ -1,36 +1,21 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class uf6 extends eoa {
-    public final /* synthetic */ bg6 x2;
+public final class uf6 extends m8 {
+    public final /* synthetic */ ag6 o;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uf6(bg6 bg6Var, Context context, wna wnaVar, bg6 bg6Var2, tf6 tf6Var, ysb ysbVar) {
-        super(context, 0L, wnaVar, 0, null, null, null, 8, 0, bg6Var2, tf6Var, 0, ysbVar, null);
-        this.x2 = bg6Var;
+    public uf6(ag6 ag6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = ag6Var;
     }
 
-    @Override // eoa
-    public final boolean H() {
-        return true;
-    }
-
-    @Override // eoa
-    public final int I0() {
-        return 32;
-    }
-
-    @Override // eoa
-    public final int Z0() {
-        return 3;
-    }
-
-    @Override // eoa
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.x2.T0;
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        this.o.P0 = null;
     }
 }

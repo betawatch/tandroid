@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kh implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -27,15 +27,15 @@ public final /* synthetic */ class kh implements RequestDelegate {
         this.d = tL_payments_assignPlayMarketTransaction;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:78:0x0120, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x011f, code lost:
     
         if (r2.restricted == false) goto L63;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x015e, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:79:0x015d, code lost:
     
         r0 = false;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x0157, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x0156, code lost:
     
         if (r2.restricted == false) goto L63;
      */
@@ -82,20 +82,20 @@ public final /* synthetic */ class kh implements RequestDelegate {
                 gl.e3(new va7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 17), 2L);
                 break;
             case 5:
-                ov6 ov6Var = (ov6) obj3;
+                nv6 nv6Var = (nv6) obj3;
                 String str5 = (String) obj2;
                 String str6 = (String) obj;
                 if (tLObject == null) {
-                    gl.d3(new et6(ov6Var, str6, (byte) 2));
+                    gl.d3(new dt6(nv6Var, str6, (byte) 2));
                     break;
                 } else {
                     TLRPC.TL_emojiKeywordsDifference tL_emojiKeywordsDifference = (TLRPC.TL_emojiKeywordsDifference) tLObject;
                     if (i != -1 && !tL_emojiKeywordsDifference.lang_code.equals(str5)) {
-                        ov6Var.getMessagesStorage().a.c(new et6(ov6Var, str6, (byte) 1));
+                        nv6Var.getMessagesStorage().a.c(new dt6(nv6Var, str6, (byte) 1));
                         break;
                     } else {
-                        ov6Var.getMessagesStorage().a.c(new pk6((Object) ov6Var, (Object) tL_emojiKeywordsDifference, (Object) str6, (byte) 7));
-                        gl.d3(new ns6(ov6Var, (byte) 10));
+                        nv6Var.getMessagesStorage().a.c(new ok6((Object) nv6Var, (Object) tL_emojiKeywordsDifference, (Object) str6, (byte) 7));
+                        gl.d3(new ms6(nv6Var, (byte) 10));
                         break;
                     }
                 }
@@ -183,7 +183,7 @@ public final /* synthetic */ class kh implements RequestDelegate {
                             fg7Var.t2 = 1;
                             fg7Var.v2 = tL_help_promoData.psa_type;
                         }
-                        fg7Var.w2 = of4.p(str7, str3);
+                        fg7Var.w2 = nf4.p(str7, str3);
                         fg7Var.u2 = tL_help_promoData.psa_message;
                         fg7Var.m2 = tL_help_promoData.expires;
                         SharedPreferences.Editor edit = fg7.e1().edit();
@@ -234,7 +234,7 @@ public final /* synthetic */ class kh implements RequestDelegate {
                 TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction = (TLRPC.TL_payments_assignPlayMarketTransaction) obj2;
                 if (!(tLObject instanceof TLRPC.Updates)) {
                     if (tL_error != null) {
-                        gl.d3(new b76(i, tL_error, eVar2, tL_payments_assignPlayMarketTransaction));
+                        gl.d3(new a76(i, tL_error, eVar2, tL_payments_assignPlayMarketTransaction));
                         break;
                     }
                 } else {
@@ -244,15 +244,15 @@ public final /* synthetic */ class kh implements RequestDelegate {
                 }
                 break;
             case 8:
-                gl.d3(new va7((Object) tLObject, obj3, obj2, this.b, obj, (byte) 25));
+                gl.d3(new va7((Object) tLObject, obj3, obj2, this.b, obj, (byte) 26));
                 break;
             case 9:
-                eoa eoaVar = (eoa) obj3;
+                foa foaVar = (foa) obj3;
                 TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) obj;
                 gl.d3(new hi0((hd[]) obj2, (byte) 9));
                 int i6 = this.b;
                 if (tL_error != null) {
-                    gl.d3(new b76((Object) eoaVar, i6, (Object) tL_error, (Object) tL_messages_editMessage, (byte) 29));
+                    gl.d3(new dka((Object) foaVar, i6, (Object) tL_error, (Object) tL_messages_editMessage, (byte) 0));
                     break;
                 } else {
                     fg7.s1(i6).Y3((TLRPC.Updates) tLObject, false);
@@ -261,8 +261,8 @@ public final /* synthetic */ class kh implements RequestDelegate {
             default:
                 TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers = (TLRPC.TL_messages_getAttachedStickers) obj2;
                 qu0 qu0Var = (qu0) obj;
-                if (tL_error != null && ve4.r(tL_error.text) && obj3 != null) {
-                    ve4.n(i).u(new Object[]{tL_messages_getAttachedStickers, qu0Var}, obj3);
+                if (tL_error != null && ue4.r(tL_error.text) && obj3 != null) {
+                    ue4.n(i).u(new Object[]{tL_messages_getAttachedStickers, qu0Var}, obj3);
                     break;
                 } else {
                     qu0Var.run(tLObject, tL_error);

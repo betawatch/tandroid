@@ -13,7 +13,7 @@ import java.lang.reflect.Array;
 import org.telegram.messenger.beta.R;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class xn2 {
     public static final ThreadLocal a = new ThreadLocal();
@@ -87,7 +87,7 @@ public abstract class xn2 {
                 break;
             }
             if (next == 2 && depth <= depth2 && xmlResourceParser.getName().equals("item")) {
-                int[] iArr4 = j69.a;
+                int[] iArr4 = l69.a;
                 ?? obtainAttributes = theme2 == null ? r0.obtainAttributes(attributeSet2, iArr4) : theme2.obtainStyledAttributes(attributeSet2, iArr4, i4, i4);
                 int resourceId = obtainAttributes.getResourceId(i4, -1);
                 if (resourceId != -1) {
@@ -132,12 +132,12 @@ public abstract class xn2 {
                         float f5 = 100.0f;
                         c = (f3 >= 0.0f || f3 > 100.0f) ? (char) 0 : c2;
                         if (f == 1.0f || c != 0) {
-                            int b = aze.b((int) ((Color.alpha(color) * f) + 0.5f), 0, nr7.d4);
+                            int b = bze.b((int) ((Color.alpha(color) * f) + 0.5f), 0, or7.d4);
                             if (c == 0) {
                                 la1 a3 = la1.a(color);
                                 float f6 = a3.a;
                                 float f7 = a3.b;
-                                joc jocVar = joc.k;
+                                noc nocVar = noc.k;
                                 if (f7 < 1.0d || Math.round(f3) <= 0.0d || Math.round(f3) >= 100.0d) {
                                     iArr = trimStateSet;
                                     i2 = depth2;
@@ -162,7 +162,7 @@ public abstract class xn2 {
                                                 }
                                                 float z2 = pp1.z(f10, f11, 2.0f, f11);
                                                 float f13 = f10;
-                                                int c4 = la1.b(z2, f8, min).c(joc.k);
+                                                int c4 = la1.b(z2, f8, min).c(noc.k);
                                                 float b2 = l03.b(Color.red(c4));
                                                 float b3 = l03.b(Color.green(c4));
                                                 float b4 = l03.b(Color.blue(c4));
@@ -214,7 +214,7 @@ public abstract class xn2 {
                                                 f5 = 100.0f;
                                             } else {
                                                 if (la1Var3 != null) {
-                                                    a2 = la1Var3.c(jocVar);
+                                                    a2 = la1Var3.c(nocVar);
                                                     break;
                                                 }
                                                 f8 = pp1.z(f7, f4, 2.0f, f4);
@@ -226,7 +226,7 @@ public abstract class xn2 {
                                         } else {
                                             iArr = trimStateSet;
                                             i2 = depth2;
-                                            a2 = la1Var == null ? l03.a(f3) : la1Var.c(jocVar);
+                                            a2 = la1Var == null ? l03.a(f3) : la1Var.c(nocVar);
                                         }
                                     }
                                 }
@@ -283,7 +283,7 @@ public abstract class xn2 {
                 }
                 if (f == 1.0f) {
                 }
-                int b6 = aze.b((int) ((Color.alpha(color) * f) + 0.5f), 0, nr7.d4);
+                int b6 = bze.b((int) ((Color.alpha(color) * f) + 0.5f), 0, or7.d4);
                 if (c == 0) {
                 }
                 color = (color & 16777215) | (b6 << 24);

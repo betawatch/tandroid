@@ -12,36 +12,36 @@ import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class vj1 extends FrameLayout {
-    public final ysb a;
+    public final atb a;
     public final fm b;
     public final TextView c;
     public final TextView d;
     public final DecimalFormat e;
     public boolean f;
 
-    public vj1(Context context, ysb ysbVar) {
+    public vj1(Context context, atb atbVar) {
         super(context);
-        this.a = ysbVar;
-        LinearLayout i = mm9.i(context, 1);
-        addView(i, uxe.d(-1, -2.0f, nr7.D1, 17.0f, 9.0f, 130.0f, 9.0f));
+        this.a = atbVar;
+        LinearLayout i = nm9.i(context, 1);
+        addView(i, vxe.d(-1, -2.0f, or7.D1, 17.0f, 9.0f, 130.0f, 9.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTextSize(1, 16.0f);
-        aub.X(textView, ctb.G6, ysbVar);
-        i.addView(textView, uxe.o(-1, -2));
+        cub.X(textView, etb.G6, atbVar);
+        i.addView(textView, vxe.o(-1, -2));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 13.0f);
-        aub.X(textView2, ctb.y6, ysbVar);
-        i.addView(textView2, uxe.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
+        cub.X(textView2, etb.y6, atbVar);
+        i.addView(textView2, vxe.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
         fm fmVar = new fm(context);
         this.b = fmVar;
         fmVar.setTypeface(gl.o());
         fmVar.setTextSize(1, 13.0f);
-        addView(fmVar, uxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        addView(fmVar, vxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
         DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
         decimalFormatSymbols.setDecimalSeparator('.');
         DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
@@ -55,10 +55,10 @@ public final class vj1 extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.f) {
-            ysb ysbVar = this.a;
-            Paint e = ysbVar != null ? ysbVar.e("paintDivider") : ctb.j0;
+            atb atbVar = this.a;
+            Paint e = atbVar != null ? atbVar.e("paintDivider") : etb.j0;
             if (e != null) {
-                canvas.drawLine(ve6.a0 ? 0.0f : gl.M(17.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ve6.a0 ? gl.M(17.0f) : 0), getMeasuredHeight() - 1, e);
+                canvas.drawLine(ue6.a0 ? 0.0f : gl.M(17.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ue6.a0 ? gl.M(17.0f) : 0), getMeasuredHeight() - 1, e);
             }
         }
     }

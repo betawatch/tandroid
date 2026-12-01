@@ -1,135 +1,50 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MotionEvent;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class nv3 extends gv3 {
-    public Drawable f2;
-    public final /* synthetic */ int g2;
-    public final /* synthetic */ uv3 h2;
+public final class nv3 extends w34 {
+    public int V2;
+    public boolean W2;
+    public boolean X2;
+    public final /* synthetic */ tv3 Y2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nv3(uv3 uv3Var, Context context, ysb ysbVar, int i) {
-        super(context, ysbVar);
-        this.h2 = uv3Var;
-        this.g2 = i;
-        this.f2 = null;
+    public nv3(tv3 tv3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, atb atbVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, atbVar, false, z4);
+        this.Y2 = tv3Var;
     }
 
-    @Override // gv3
-    public final void G(int i, int i2) {
-        this.h2.t(i, i2);
-    }
-
-    @Override // kv3
-    public final int e() {
-        return this.h2.i();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final int getActionModeStyle() {
-        int i = this.g2;
+    @Override // w34, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        tv3 tv3Var = this.Y2;
+        int i = tv3Var.L;
         if (i == 2 || i == 3) {
-            return 2;
+            tv3Var.h(canvas, this);
         }
-        return super.getActionModeStyle();
+        super.dispatchDraw(canvas);
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void o(ActionMode actionMode, Menu menu) {
-        uv3 uv3Var = this.h2;
-        if (uv3Var.a()) {
-            ov1.D6(menu, null, uv3Var.L == 3, true, true, true);
-        } else {
-            uv3Var.j(actionMode, menu);
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        super.onFocusChanged(z, i, rect);
-        uv3 uv3Var = this.h2;
-        tv3 tv3Var = uv3Var.Q;
-        if (tv3Var != null) {
-            uv3Var.w = z && ((j22) ((red) tv3Var).a).G;
-            if (z) {
-                return;
+    @Override // w34, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        tv3 tv3Var = this.Y2;
+        if (tv3Var.b()) {
+            int i6 = i4 - i2;
+            if (!this.W2 && tv3Var.y) {
+                this.X2 = true;
             }
-            uv3Var.e();
-        }
-    }
-
-    @Override // kv3, android.widget.TextView
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        uv3 uv3Var = this.h2;
-        rf9 rf9Var = uv3Var.c;
-        if (rf9Var != null) {
-            boolean z = false;
-            boolean z2 = i2 != i;
-            if (uv3Var.a() && z2) {
-                c9f.b();
-                z = true;
+            if (this.X2 && (i5 = this.V2) > 0 && i6 > 0 && i6 != i5) {
+                setTranslationY(i6 - i5);
+                zo8.t(animate().translationY(0.0f), gb.w, 250L);
+                this.X2 = false;
             }
-            if (uv3Var.n != z) {
-                uv3Var.n = z;
-                if (z) {
-                    this.f2 = rf9Var.d;
-                    rf9Var.a(R.drawable.msg_edit, true);
-                } else {
-                    rf9Var.b(this.f2, true);
-                    this.f2 = null;
-                }
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ov3 ov3Var;
-        uv3 uv3Var = this.h2;
-        if (uv3Var.e && motionEvent.getAction() == 0) {
-            uv3Var.x();
-            if (!uv3Var.y || (ov3Var = uv3Var.d) == null) {
-                uv3Var.B(gl.D ? 0 : 2);
-            } else {
-                ov3Var.r(false);
-                uv3Var.y = false;
-                uv3Var.m(true);
-                gl.F3(this);
-            }
-            uv3Var.z();
-        }
-        if (motionEvent.getAction() == 0) {
-            boolean isFocused = isFocused();
-            requestFocus();
-            if (!gl.F3(this)) {
-                clearFocus();
-                requestFocus();
-            }
-            if (!isFocused) {
-                setSelection(getText().length());
-            }
-        }
-        try {
-            return super.onTouchEvent(motionEvent);
-        } catch (Exception e) {
-            ae4.g(e, true);
-            return false;
-        }
-    }
-
-    @Override // android.view.View
-    public final void scrollTo(int i, int i2) {
-        if (this.h2.w(i2)) {
-            super.scrollTo(i, i2);
+            this.W2 = tv3Var.y;
+            this.V2 = i6;
         }
     }
 }

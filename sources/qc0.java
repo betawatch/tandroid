@@ -8,7 +8,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class qc0 extends ReplacementSpan {
     public final Paint a;
@@ -26,13 +26,13 @@ public final class qc0 extends ReplacementSpan {
     public qc0(float f, int i, View view) {
         this.h = true;
         this.n = new wc(this, (byte) 2);
-        this.s = nr7.d4;
+        this.s = or7.d4;
         this.w = true;
         this.e = i;
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.b = imageReceiver;
         imageReceiver.K0 = true;
-        this.c = new bc0((ysb) null);
+        this.c = new bc0((atb) null);
         imageReceiver.q0(gl.M(f));
         this.d = f;
         Paint paint = new Paint(1);
@@ -41,13 +41,13 @@ public final class qc0 extends ReplacementSpan {
         d(view);
     }
 
-    public static void a(CharSequence charSequence, zpb zpbVar) {
+    public static void a(CharSequence charSequence, bqb bqbVar) {
         if (charSequence == null || !(charSequence instanceof Spannable)) {
             return;
         }
         Spannable spannable = (Spannable) charSequence;
         for (qc0 qc0Var : (qc0[]) spannable.getSpans(0, spannable.length(), qc0.class)) {
-            qc0Var.d(zpbVar);
+            qc0Var.d(bqbVar);
         }
     }
 
@@ -99,7 +99,7 @@ public final class qc0 extends ReplacementSpan {
                 int alpha2 = paint.getAlpha();
                 this.s = alpha2;
                 paint2.setAlpha(alpha2);
-                paint2.setShadowLayer(gl.M(1.0f), 0.0f, gl.M(0.66f), ctb.p1(this.s / 255.0f, 855638016));
+                paint2.setShadowLayer(gl.M(1.0f), 0.0f, gl.M(0.66f), etb.p1(this.s / 255.0f, 855638016));
             }
             canvas.drawCircle((gl.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, gl.M(this.d) / 2.0f, paint2);
         }

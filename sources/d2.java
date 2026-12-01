@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class d2 implements oy2 {
     public final py2 a;
@@ -10,13 +10,13 @@ public abstract class d2 implements oy2 {
     }
 
     @Override // qy2
-    public final Object fold(Object obj, hu4 hu4Var) {
-        return hu4Var.invoke(obj, this);
+    public final Object fold(Object obj, gu4 gu4Var) {
+        return gu4Var.invoke(obj, this);
     }
 
     @Override // qy2
     public oy2 get(py2 py2Var) {
-        return kje.a(this, py2Var);
+        return lje.a(this, py2Var);
     }
 
     @Override // oy2
@@ -26,11 +26,11 @@ public abstract class d2 implements oy2 {
 
     @Override // qy2
     public qy2 minusKey(py2 py2Var) {
-        return kje.b(this, py2Var);
+        return lje.b(this, py2Var);
     }
 
     @Override // qy2
     public final qy2 plus(qy2 qy2Var) {
-        return kje.c(this, qy2Var);
+        return lje.c(this, qy2Var);
     }
 }

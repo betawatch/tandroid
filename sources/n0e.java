@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class n0e implements gv7 {
-    public static final n0e a = new n0e();
+public abstract class n0e {
+    public static final h0e a;
+    public static final h0e b;
 
     static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        h0e h0eVar = null;
+        try {
+            h0eVar = (h0e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw null;
+        a = h0eVar;
+        b = new h0e();
     }
 }

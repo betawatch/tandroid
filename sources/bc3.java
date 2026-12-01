@@ -2,23 +2,23 @@
 
 import android.os.Handler;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class bc3 implements ws3 {
-    public final us3 a;
-    public rs3 b;
+public final class bc3 implements vs3 {
+    public final ts3 a;
+    public qs3 b;
     public boolean c;
     public final /* synthetic */ cc3 d;
 
-    public bc3(cc3 cc3Var, us3 us3Var) {
+    public bc3(cc3 cc3Var, ts3 ts3Var) {
         this.d = cc3Var;
-        this.a = us3Var;
+        this.a = ts3Var;
     }
 
-    @Override // ws3
+    @Override // vs3
     public final void release() {
         Handler handler = this.d.K;
         handler.getClass();
-        jhc.X(handler, new od2(this, (byte) 28));
+        mhc.X(handler, new od2(this, (byte) 28));
     }
 }

@@ -1,56 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class nae implements Cloneable {
-    public final lce a;
-    public lce b;
+public final class nae implements hv7 {
+    public static final nae a = new nae();
 
-    public nae(lce lceVar) {
-        this.a = lceVar;
-        if (lceVar.m()) {
-            ue6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (lce) lceVar.d(4);
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final lce a() {
-        boolean m = this.b.m();
-        lce lceVar = this.b;
-        if (m) {
-            lceVar.getClass();
-            rke.c.a(lceVar.getClass()).zzf(lceVar);
-            lceVar.j();
-            lceVar = this.b;
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        lceVar.getClass();
-        if (lce.c(lceVar, true)) {
-            return lceVar;
-        }
-        throw new doe();
-    }
-
-    public final void b() {
-        if (this.b.m()) {
-            return;
-        }
-        lce lceVar = (lce) this.a.d(4);
-        rke.c.a(lceVar.getClass()).zzg(lceVar, this.b);
-        this.b = lceVar;
-    }
-
-    public final Object clone() {
-        nae naeVar = (nae) this.a.d(5);
-        boolean m = this.b.m();
-        lce lceVar = this.b;
-        if (m) {
-            lceVar.getClass();
-            rke.c.a(lceVar.getClass()).zzf(lceVar);
-            lceVar.j();
-            lceVar = this.b;
-        }
-        naeVar.b = lceVar;
-        return naeVar;
+        throw null;
     }
 }

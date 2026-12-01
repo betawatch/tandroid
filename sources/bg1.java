@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class bg1 extends cc2 {
     public int W;
@@ -8,8 +8,8 @@ public final class bg1 extends cc2 {
     public final /* synthetic */ kg1 Y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bg1(kg1 kg1Var, tb9 tb9Var, ysb ysbVar) {
-        super(null, tb9Var, ysbVar);
+    public bg1(kg1 kg1Var, ub9 ub9Var, atb atbVar) {
+        super(null, ub9Var, atbVar);
         this.Y = kg1Var;
         this.W = -1;
     }
@@ -37,7 +37,7 @@ public final class bg1 extends cc2 {
             this.X = null;
         }
         if (r11.a) {
-            ae4.b("admin logs chatItemAnimator disable notifications");
+            zd4.b("admin logs chatItemAnimator disable notifications");
         }
     }
 }

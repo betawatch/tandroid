@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class un1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final /* synthetic */ class un1 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         a8 a8Var;
-        lj5 lj5Var;
+        kj5 kj5Var;
         byte b = this.a;
         byte b2 = 8;
         byte b3 = 4;
@@ -27,10 +27,10 @@ public final /* synthetic */ class un1 implements Runnable {
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                ov1Var.Nc(false);
+                ov1Var.Oc(false);
                 break;
             case 1:
-                ov1Var.Y4();
+                ov1Var.Z4();
                 break;
             case 2:
                 ov1Var.a = (ov1Var.a + 1) % 3;
@@ -40,11 +40,11 @@ public final /* synthetic */ class un1 implements Runnable {
                 break;
             case 4:
                 ov1Var.Y5 = null;
-                ov1Var.C6();
+                ov1Var.D6();
                 break;
             case 5:
                 ov1Var.Y5 = null;
-                ov1Var.C6();
+                ov1Var.D6();
                 break;
             case 6:
                 ov1Var.getClass();
@@ -58,8 +58,8 @@ public final /* synthetic */ class un1 implements Runnable {
                 ov1Var.finishFragment();
                 break;
             case 8:
-                ov1Var.Fc(true);
-                ov1Var.wd(true);
+                ov1Var.Gc(true);
+                ov1Var.xd(true);
                 p31.z(ov1Var, 4, 0, ov1Var.Da).j();
                 break;
             case 9:
@@ -72,7 +72,7 @@ public final /* synthetic */ class un1 implements Runnable {
                     as1 as1Var2 = ov1Var.a0;
                     if (!U0) {
                         as1Var2.G1(false, false, false);
-                        ov1Var.a0.h2();
+                        ov1Var.a0.i2();
                         ((qm0) ov1Var.Cd.b.b).a(true, true);
                         break;
                     } else {
@@ -84,23 +84,23 @@ public final /* synthetic */ class un1 implements Runnable {
                 }
                 break;
             case 11:
-                ov1Var.Ia();
+                ov1Var.Ja();
                 break;
             case 12:
-                ov1Var.L5(true);
+                ov1Var.M5(true);
                 break;
             case 13:
-                ov1Var.L5(true);
+                ov1Var.M5(true);
                 break;
             case 14:
-                ov1Var.L5(false);
-                np8 np8Var = new np8((e) ov1Var, 24, true);
-                np8Var.n0 = false;
-                np8Var.G0 = new yl1(ov1Var, b2);
-                np8Var.show();
+                ov1Var.M5(false);
+                op8 op8Var = new op8((e) ov1Var, 24, true);
+                op8Var.n0 = false;
+                op8Var.G0 = new yl1(ov1Var, b2);
+                op8Var.show();
                 break;
             case 15:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 break;
             case 16:
                 a8[] a8VarArr = ov1Var.m9;
@@ -112,34 +112,34 @@ public final /* synthetic */ class un1 implements Runnable {
                 }
                 break;
             case 17:
-                ov1Var.M7();
-                ov1Var.O7();
-                ov1Var.C5();
-                ov1Var.E5();
+                ov1Var.N7();
+                ov1Var.P7();
+                ov1Var.D5();
+                ov1Var.F5();
                 break;
             case 18:
                 ov1Var.D0.N.clear();
                 xt1 xt1Var = ov1Var.D0;
                 xt1Var.M = false;
                 xt1Var.J(true);
-                ov1Var.qc(false);
+                ov1Var.rc(false);
                 break;
             case 19:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 break;
             case 20:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 break;
             case 21:
-                ov1Var.L5(true);
-                et2.u(null, 2131743617, p31.b0(ov1Var), R.raw.chats_infotip, 36);
+                ov1Var.M5(true);
+                et2.u(null, 2131743615, p31.b0(ov1Var), R.raw.chats_infotip, 36);
                 break;
             case 22:
                 ov1Var.D0.N.clear();
                 xt1 xt1Var2 = ov1Var.D0;
                 xt1Var2.M = false;
                 xt1Var2.J(true);
-                ov1Var.qc(false);
+                ov1Var.rc(false);
                 break;
             case 23:
                 ov1Var.hd = 0;
@@ -148,20 +148,20 @@ public final /* synthetic */ class un1 implements Runnable {
                 break;
             case 24:
                 ov1Var.Xa = false;
-                ov1Var.ad();
+                ov1Var.bd();
                 break;
             case 25:
                 ds1 ds1Var = ov1Var.g3;
-                if ((ds1Var == null || ds1Var.getVisibility() != 0) && (lj5Var = ov1Var.L1) != null) {
-                    lj5Var.w();
+                if ((ds1Var == null || ds1Var.getVisibility() != 0) && (kj5Var = ov1Var.L1) != null) {
+                    kj5Var.w();
                     break;
                 }
                 break;
             case 26:
-                ov1Var.v5();
+                ov1Var.w5();
                 break;
             case 27:
-                ov1Var.ed(0, ov1Var.h6 != 0 && SystemClock.elapsedRealtime() >= ov1Var.h6 + 150);
+                ov1Var.fd(0, ov1Var.h6 != 0 && SystemClock.elapsedRealtime() >= ov1Var.h6 + 150);
                 break;
             case 28:
                 ov1Var.d6 = null;
@@ -170,20 +170,20 @@ public final /* synthetic */ class un1 implements Runnable {
                     boolean T = ae2.T(ov1Var.e);
                     hd hdVar2 = alertDialog$Builder.a;
                     if (!T || ov1Var.e.megagroup) {
-                        hdVar2.U = ve6.M0(2131748829, null);
-                        hdVar2.S = ve6.M0(2131748828, null);
+                        hdVar2.U = ue6.M0(2131748829, null);
+                        hdVar2.S = ue6.M0(2131748828, null);
                     } else {
-                        hdVar2.U = ve6.M0(2131748831, null);
-                        hdVar2.S = ve6.M0(2131748830, null);
+                        hdVar2.U = ue6.M0(2131748831, null);
+                        hdVar2.S = ue6.M0(2131748830, null);
                     }
-                    alertDialog$Builder.j(ve6.M0(2131748827, null), new ip1(ov1Var, b4));
-                    alertDialog$Builder.g(ve6.M0(2131752562, null), new ip1(ov1Var, b3));
+                    alertDialog$Builder.j(ue6.M0(2131748827, null), new ip1(ov1Var, b4));
+                    alertDialog$Builder.g(ue6.M0(2131752562, null), new ip1(ov1Var, b3));
                     ov1Var.showDialog(hdVar2);
                     break;
                 }
                 break;
             default:
-                ov1Var.j5();
+                ov1Var.k5();
                 break;
         }
     }

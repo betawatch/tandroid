@@ -32,7 +32,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class bb7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -106,13 +106,13 @@ public final /* synthetic */ class bb7 implements Runnable {
                                 byteBufferValue.reuse();
                                 if (tL_messageReactions2 == null) {
                                     TLRPC.TL_messageReactions tL_messageReactions3 = TLdeserialize.reactions;
-                                    j2 = a87.Q1(e, TLdeserialize);
+                                    j2 = z77.Q1(e, TLdeserialize);
                                     tL_messageReactions2 = tL_messageReactions3;
                                 }
-                                a87.e6(TLdeserialize, tL_messageReactions);
+                                z77.e6(TLdeserialize, tL_messageReactions);
                                 SQLiteDatabase sQLiteDatabase3 = vi7Var.b;
                                 SQLitePreparedStatement executeFast = i == 0 ? sQLiteDatabase3.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?") : sQLiteDatabase3.executeFast("UPDATE messages_topics SET data = ? WHERE mid = ? AND uid = ?");
-                                a87.p5(TLdeserialize);
+                                z77.p5(TLdeserialize);
                                 NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(TLdeserialize.getObjectSize());
                                 TLdeserialize.serializeToStream(nativeByteBuffer);
                                 executeFast.requery();
@@ -201,7 +201,7 @@ public final /* synthetic */ class bb7 implements Runnable {
     private final void b() {
         TLRPC.Chat Q;
         TLRPC.User j0;
-        nca ncaVar = (nca) this.b;
+        oca ocaVar = (oca) this.b;
         byte[] bArr = (byte[]) this.e;
         StringBuilder sb = new StringBuilder();
         long j = this.c;
@@ -213,8 +213,8 @@ public final /* synthetic */ class bb7 implements Runnable {
         sb.append(Utilities.f(bArr));
         sb.append("_0");
         String sb2 = sb.toString();
-        ncaVar.r.put(sb2, Boolean.TRUE);
-        HashMap hashMap = ncaVar.s;
+        ocaVar.r.put(sb2, Boolean.TRUE);
+        HashMap hashMap = ocaVar.s;
         List list = (List) hashMap.get(j + "_" + i);
         if (list == null) {
             list = new ArrayList();
@@ -223,26 +223,26 @@ public final /* synthetic */ class bb7 implements Runnable {
         list.add(sb2);
         if (!bh3.D(j)) {
             long j2 = -j;
-            if (ncaVar.getMessagesController().M0(Long.valueOf(j2)) == null && (Q = ncaVar.getMessagesStorage().Q(j2)) != null) {
-                ncaVar.getMessagesController().a4(Q, true);
+            if (ocaVar.getMessagesController().M0(Long.valueOf(j2)) == null && (Q = ocaVar.getMessagesStorage().Q(j2)) != null) {
+                ocaVar.getMessagesController().a4(Q, true);
             }
-        } else if (ncaVar.getMessagesController().X1(Long.valueOf(j)) == null && (j0 = ncaVar.getMessagesStorage().j0(j)) != null) {
-            ncaVar.getMessagesController().i4(j0, true, false);
+        } else if (ocaVar.getMessagesController().X1(Long.valueOf(j)) == null && (j0 = ocaVar.getMessagesStorage().j0(j)) != null) {
+            ocaVar.getMessagesController().i4(j0, true, false);
         }
         TLRPC.TL_messages_getBotCallbackAnswer tL_messages_getBotCallbackAnswer = new TLRPC.TL_messages_getBotCallbackAnswer();
-        tL_messages_getBotCallbackAnswer.peer = ncaVar.getMessagesController().j1(j);
+        tL_messages_getBotCallbackAnswer.peer = ocaVar.getMessagesController().j1(j);
         tL_messages_getBotCallbackAnswer.msg_id = i;
         tL_messages_getBotCallbackAnswer.game = false;
         if (bArr != null) {
             tL_messages_getBotCallbackAnswer.flags |= 1;
             tL_messages_getBotCallbackAnswer.data = bArr;
         }
-        ncaVar.getConnectionsManager().sendRequest(tL_messages_getBotCallbackAnswer, new cs8(ncaVar, sb2, list, (byte) 11), 2);
-        ncaVar.getMessagesController().r3(j, i, i, 0, false, 0L, 0, true, 0);
+        ocaVar.getConnectionsManager().sendRequest(tL_messages_getBotCallbackAnswer, new es8(ocaVar, sb2, list, (byte) 11), 2);
+        ocaVar.getMessagesController().r3(j, i, i, 0, false, 0L, 0, true, 0);
     }
 
     private final void c() {
-        gpb gpbVar = (gpb) this.b;
+        ipb ipbVar = (ipb) this.b;
         vi7 vi7Var = (vi7) this.e;
         long j = this.c;
         int i = this.d;
@@ -256,14 +256,14 @@ public final /* synthetic */ class bb7 implements Runnable {
                 NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
                 if (byteBufferValue != null) {
                     TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                    TLdeserialize.readAttachPath(byteBufferValue, bgc.h(i).n);
+                    TLdeserialize.readAttachPath(byteBufferValue, dgc.h(i).n);
                     byteBufferValue.reuse();
-                    if (a87.K3(TLdeserialize)) {
+                    if (z77.K3(TLdeserialize)) {
                         TLdeserialize.id = queryFinalized.intValue(1);
                         TLdeserialize.dialog_id = j;
-                        a87 a87Var = new a87(i, TLdeserialize, false, true);
-                        arrayList.add(a87Var);
-                        arrayList2.add(new MediaSessionCompat$QueueItem(null, new MediaDescriptionCompat(j + "_" + arrayList.size(), a87Var.y1(true), a87Var.w1(true), null, null, null, null, null), arrayList2.size()));
+                        z77 z77Var = new z77(i, TLdeserialize, false, true);
+                        arrayList.add(z77Var);
+                        arrayList2.add(new MediaSessionCompat$QueueItem(null, new MediaDescriptionCompat(j + "_" + arrayList.size(), z77Var.y1(true), z77Var.w1(true), null, null, null, null, null), arrayList2.size()));
                     }
                 }
             }
@@ -271,9 +271,9 @@ public final /* synthetic */ class bb7 implements Runnable {
             Collections.reverse(arrayList);
             Collections.reverse(arrayList2);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
-        gl.d3(new hz((Object) gpbVar, i, j, (Object) arrayList, (Object) arrayList2, (byte) 14));
+        gl.d3(new hz((Object) ipbVar, i, j, (Object) arrayList, (Object) arrayList2, (byte) 14));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -320,7 +320,7 @@ public final /* synthetic */ class bb7 implements Runnable {
             case 0:
                 TLRPC.TL_sendMessageTextDraftAction tL_sendMessageTextDraftAction = (TLRPC.TL_sendMessageTextDraftAction) obj;
                 final hq0 b2 = hq0.b(((fg7) obj2).currentAccount);
-                tr9 tr9Var = b2.a;
+                vr9 vr9Var = b2.a;
                 long j8 = tL_sendMessageTextDraftAction.random_id;
                 TLRPC.TL_textWithEntities tL_textWithEntities = tL_sendMessageTextDraftAction.text;
                 boolean z = tL_sendMessageTextDraftAction.can_stop;
@@ -333,14 +333,14 @@ public final /* synthetic */ class bb7 implements Runnable {
                 sb.append(i6);
                 sb.append(" ");
                 sb.append(j8);
-                ae4.b(sb.toString());
+                zd4.b(sb.toString());
                 long j10 = i6;
                 LongSparseArray u = b2.b.u(j9, j10);
                 if ((u == null ? null : u.get(j8)) != null) {
-                    ae4.b("[BotForum] onDraftNewDraft ignore " + j9 + " " + i6 + " " + j8);
+                    zd4.b("[BotForum] onDraftNewDraft ignore " + j9 + " " + i6 + " " + j8);
                     return;
                 }
-                LongSparseArray u2 = tr9Var.u(j9, j10);
+                LongSparseArray u2 = vr9Var.u(j9, j10);
                 if (u2 == null || u2.size() <= 0) {
                     i = i6;
                     jArr = null;
@@ -353,12 +353,12 @@ public final /* synthetic */ class bb7 implements Runnable {
                     }
                     jArr = jArr3;
                 }
-                LongSparseArray u3 = tr9Var.u(j9, j10);
+                LongSparseArray u3 = vr9Var.u(j9, j10);
                 cq0 cq0Var3 = (cq0) (u3 == null ? null : u3.get(j8));
                 if (cq0Var3 == null) {
                     cq0 cq0Var4 = new cq0(j8, b2.getUserConfig().i());
                     j = j8;
-                    tr9Var.C(j9, j10, j, cq0Var4);
+                    vr9Var.C(j9, j10, j, cq0Var4);
                     j3 = j10;
                     j2 = j9;
                     cq0Var = cq0Var4;
@@ -433,17 +433,17 @@ public final /* synthetic */ class bb7 implements Runnable {
                 tL_messageReplyHeader.flags |= 2;
                 tL_message.media = new TLRPC.TL_messageMediaEmpty();
                 tL_message.flags |= 512;
-                a87 a87Var = new a87(b2.currentAccount, tL_message, false, true);
-                a87Var.Y1 = true;
-                a87Var.S1 = false;
-                cq0Var.h = a87Var;
+                z77 z77Var = new z77(b2.currentAccount, tL_message, false, true);
+                z77Var.Y1 = true;
+                z77Var.S1 = false;
+                cq0Var.h = z77Var;
                 gl.e3(cq0Var.f, b2.getAppGlobalConfig().B.g(timeUnit));
-                b2.getNotificationCenter().k(nr7.N5, new eq0(j13, j3, cq0Var.h));
+                b2.getNotificationCenter().k(or7.N5, new eq0(j13, j3, cq0Var.h));
                 return;
             case 1:
                 TLRPC.TL_sendMessageRichMessageDraftAction tL_sendMessageRichMessageDraftAction = (TLRPC.TL_sendMessageRichMessageDraftAction) obj;
                 hq0 b4 = hq0.b(((fg7) obj2).currentAccount);
-                tr9 tr9Var2 = b4.a;
+                vr9 vr9Var2 = b4.a;
                 long j14 = tL_sendMessageRichMessageDraftAction.random_id;
                 TL_iv.RichMessage richMessage = tL_sendMessageRichMessageDraftAction.rich_message;
                 boolean z3 = tL_sendMessageRichMessageDraftAction.can_stop;
@@ -456,14 +456,14 @@ public final /* synthetic */ class bb7 implements Runnable {
                 sb2.append(i12);
                 sb2.append(" ");
                 sb2.append(j14);
-                ae4.b(sb2.toString());
+                zd4.b(sb2.toString());
                 long j16 = i12;
                 LongSparseArray u4 = b4.b.u(j15, j16);
                 if ((u4 == null ? null : u4.get(j14)) != null) {
-                    ae4.b("[BotForum] onDraftNewDraft (rich_message) ignore " + j15 + " " + i12 + " " + j14);
+                    zd4.b("[BotForum] onDraftNewDraft (rich_message) ignore " + j15 + " " + i12 + " " + j14);
                     return;
                 }
-                LongSparseArray u5 = tr9Var2.u(j15, j16);
+                LongSparseArray u5 = vr9Var2.u(j15, j16);
                 if (u5 == null || u5.size() <= 0) {
                     jArr2 = null;
                 } else {
@@ -473,12 +473,12 @@ public final /* synthetic */ class bb7 implements Runnable {
                         jArr2[i13] = u5.keyAt(i13);
                     }
                 }
-                LongSparseArray u6 = tr9Var2.u(j15, j16);
+                LongSparseArray u6 = vr9Var2.u(j15, j16);
                 cq0 cq0Var5 = (cq0) (u6 == null ? null : u6.get(j14));
                 if (cq0Var5 == null) {
                     cq0 cq0Var6 = new cq0(j14, b4.getUserConfig().i());
                     j4 = j15;
-                    tr9Var2.C(j4, j16, j14, cq0Var6);
+                    vr9Var2.C(j4, j16, j14, cq0Var6);
                     j6 = j16;
                     j5 = j14;
                     cq0Var2 = cq0Var6;
@@ -554,12 +554,12 @@ public final /* synthetic */ class bb7 implements Runnable {
                 tL_messageReplyHeader2.flags |= 2;
                 tL_message2.media = new TLRPC.TL_messageMediaEmpty();
                 tL_message2.flags |= 512;
-                a87 a87Var2 = new a87(hq0Var2.currentAccount, tL_message2, false, true);
-                a87Var2.Y1 = true;
-                a87Var2.S1 = false;
-                cq0Var2.h = a87Var2;
+                z77 z77Var2 = new z77(hq0Var2.currentAccount, tL_message2, false, true);
+                z77Var2.Y1 = true;
+                z77Var2.S1 = false;
+                cq0Var2.h = z77Var2;
                 gl.e3(cq0Var2.f, hq0Var2.getAppGlobalConfig().B.g(timeUnit));
-                hq0Var2.getNotificationCenter().k(nr7.N5, new eq0(j18, j6, cq0Var2.h));
+                hq0Var2.getNotificationCenter().k(or7.N5, new eq0(j18, j6, cq0Var2.h));
                 return;
             case 2:
                 o oVar = (o) obj2;
@@ -600,46 +600,46 @@ public final /* synthetic */ class bb7 implements Runnable {
                 ((p) obj2).a(Float.valueOf(((int[]) obj)[0] / i4), Boolean.valueOf(System.currentTimeMillis() - j7 > 250));
                 return;
             case 5:
-                i4d i4dVar = (i4d) obj;
-                s65 s65Var = ((r65) obj2).c;
-                if (!s65Var.c(i4dVar, i4)) {
-                    s65Var.d("closing stale connected websocket; attempt=" + i4);
-                    i4dVar.c();
+                k4d k4dVar = (k4d) obj;
+                r65 r65Var = ((q65) obj2).c;
+                if (!r65Var.c(k4dVar, i4)) {
+                    r65Var.d("closing stale connected websocket; attempt=" + i4);
+                    k4dVar.c();
                     return;
                 }
-                s65Var.d("websocket connected after " + (SystemClock.elapsedRealtime() - j7) + " ms");
-                p65 p65Var = s65Var.o;
+                r65Var.d("websocket connected after " + (SystemClock.elapsedRealtime() - j7) + " ms");
+                o65 o65Var = r65Var.o;
                 try {
-                    JSONArray put = new JSONArray().put(s65Var.b);
+                    JSONArray put = new JSONArray().put(r65Var.b);
                     StringBuilder sb3 = new StringBuilder("wallet-");
-                    int i17 = s65Var.g + 1;
-                    s65Var.g = i17;
+                    int i17 = r65Var.g + 1;
+                    r65Var.g = i17;
                     sb3.append(i17);
-                    s65Var.f = sb3.toString();
-                    JSONObject put2 = new JSONObject().put("operation", "subscribe").put("id", s65Var.f).put("types", new JSONArray().put("transactions").put("account_state_change")).put("include_address_book", true).put("addresses", put).put("min_finality", "pending");
-                    gl.r(p65Var);
-                    gl.e3(p65Var, 30000L);
-                    s65Var.g(put2.toString());
+                    r65Var.f = sb3.toString();
+                    JSONObject put2 = new JSONObject().put("operation", "subscribe").put("id", r65Var.f).put("types", new JSONArray().put("transactions").put("account_state_change")).put("include_address_book", true).put("addresses", put).put("min_finality", "pending");
+                    gl.r(o65Var);
+                    gl.e3(o65Var, 30000L);
+                    r65Var.g(put2.toString());
                     return;
                 } catch (JSONException unused) {
-                    s65Var.f("could not encode subscription");
+                    r65Var.f("could not encode subscription");
                     return;
                 }
             case 6:
-                y75 y75Var = (y75) obj2;
-                y75Var.getClass();
+                x75 x75Var = (x75) obj2;
+                x75Var.getClass();
                 TL_wallet.tonConnectGetPending tonconnectgetpending = new TL_wallet.tonConnectGetPending();
                 long j20 = this.c;
                 tonconnectgetpending.session_id = Long.valueOf(j20);
-                y75Var.f.sendRequestTyped(tonconnectgetpending, new hc(r13 ? (byte) 1 : (byte) 0), new n75(y75Var, (e75) obj, j20, this.d, (byte) 0));
+                x75Var.f.sendRequestTyped(tonconnectgetpending, new hc(r13 ? (byte) 1 : (byte) 0), new m75(x75Var, (d75) obj, j20, this.d, (byte) 0));
                 return;
             case 7:
-                ov6 ov6Var = (ov6) obj2;
+                nv6 nv6Var = (nv6) obj2;
                 TLRPC.TL_attachMenuBots tL_attachMenuBots = (TLRPC.TL_attachMenuBots) obj;
                 try {
                     if (tL_attachMenuBots != null) {
-                        ov6Var.getMessagesStorage().b.executeFast("DELETE FROM attach_menu_bots").stepThis().dispose();
-                        SQLitePreparedStatement executeFast = ov6Var.getMessagesStorage().b.executeFast("REPLACE INTO attach_menu_bots VALUES(?, ?, ?)");
+                        nv6Var.getMessagesStorage().b.executeFast("DELETE FROM attach_menu_bots").stepThis().dispose();
+                        SQLitePreparedStatement executeFast = nv6Var.getMessagesStorage().b.executeFast("REPLACE INTO attach_menu_bots VALUES(?, ?, ?)");
                         executeFast.requery();
                         NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_attachMenuBots.getObjectSize());
                         tL_attachMenuBots.serializeToStream(nativeByteBuffer);
@@ -650,7 +650,7 @@ public final /* synthetic */ class bb7 implements Runnable {
                         nativeByteBuffer.reuse();
                         executeFast.dispose();
                     } else {
-                        SQLitePreparedStatement executeFast2 = ov6Var.getMessagesStorage().b.executeFast("UPDATE attach_menu_bots SET date = ?");
+                        SQLitePreparedStatement executeFast2 = nv6Var.getMessagesStorage().b.executeFast("UPDATE attach_menu_bots SET date = ?");
                         executeFast2.requery();
                         executeFast2.bindLong(1, i4);
                         executeFast2.step();
@@ -658,15 +658,15 @@ public final /* synthetic */ class bb7 implements Runnable {
                     }
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 8:
-                ov6 ov6Var2 = (ov6) obj2;
+                nv6 nv6Var2 = (nv6) obj2;
                 if (((ArrayList) obj) != null && j7 != 0) {
-                    ov6Var2.Y[i4] = j7;
+                    nv6Var2.Y[i4] = j7;
                 }
-                ov6Var2.c1(i4, false, false);
+                nv6Var2.c1(i4, false, false);
                 return;
             case 9:
                 fg7 fg7Var = (fg7) obj2;
@@ -685,15 +685,15 @@ public final /* synthetic */ class bb7 implements Runnable {
                     fg7Var.getNotificationCenter().k(3, Boolean.TRUE);
                     return;
                 }
-                gl6 gl6Var = new gl6();
-                gl6 gl6Var2 = new gl6();
+                fl6 fl6Var = new fl6();
+                fl6 fl6Var2 = new fl6();
                 for (int i18 = 0; i18 < tL_help_promoData.users.size(); i18++) {
                     TLRPC.User user = tL_help_promoData.users.get(i18);
-                    gl6Var.k(user.id, user);
+                    fl6Var.k(user.id, user);
                 }
                 for (int i19 = 0; i19 < tL_help_promoData.chats.size(); i19++) {
                     TLRPC.Chat chat2 = tL_help_promoData.chats.get(i19);
-                    gl6Var2.k(chat2.id, chat2);
+                    fl6Var2.k(chat2.id, chat2);
                 }
                 TLRPC.TL_messages_getPeerDialogs tL_messages_getPeerDialogs = new TLRPC.TL_messages_getPeerDialogs();
                 TLRPC.TL_inputDialogPeer tL_inputDialogPeer = new TLRPC.TL_inputDialogPeer();
@@ -722,7 +722,7 @@ public final /* synthetic */ class bb7 implements Runnable {
                     tL_inputDialogPeer.peer = tL_inputPeerUser;
                     long j23 = tL_help_promoData.peer.user_id;
                     tL_inputPeerUser.user_id = j23;
-                    TLRPC.User user2 = (TLRPC.User) gl6Var.f(j23);
+                    TLRPC.User user2 = (TLRPC.User) fl6Var.f(j23);
                     if (user2 != null) {
                         tL_inputDialogPeer.peer.access_hash = user2.access_hash;
                     }
@@ -731,7 +731,7 @@ public final /* synthetic */ class bb7 implements Runnable {
                     tL_inputDialogPeer.peer = tL_inputPeerChat;
                     long j24 = tL_help_promoData.peer.chat_id;
                     tL_inputPeerChat.chat_id = j24;
-                    TLRPC.Chat chat3 = (TLRPC.Chat) gl6Var2.f(j24);
+                    TLRPC.Chat chat3 = (TLRPC.Chat) fl6Var2.f(j24);
                     if (chat3 != null) {
                         tL_inputDialogPeer.peer.access_hash = chat3.access_hash;
                     }
@@ -740,7 +740,7 @@ public final /* synthetic */ class bb7 implements Runnable {
                     tL_inputDialogPeer.peer = tL_inputPeerChannel;
                     long j25 = tL_help_promoData.peer.channel_id;
                     tL_inputPeerChannel.channel_id = j25;
-                    TLRPC.Chat chat4 = (TLRPC.Chat) gl6Var2.f(j25);
+                    TLRPC.Chat chat4 = (TLRPC.Chat) fl6Var2.f(j25);
                     if (chat4 != null) {
                         tL_inputDialogPeer.peer.access_hash = chat4.access_hash;
                     }
@@ -777,7 +777,7 @@ public final /* synthetic */ class bb7 implements Runnable {
                             SQLitePreparedStatement executeFast3 = i5 == 0 ? sQLiteDatabase2.executeFast("UPDATE messages_v2 SET custom_params = ? WHERE mid = ? AND uid = ?") : sQLiteDatabase2.executeFast("UPDATE messages_topics SET custom_params = ? WHERE mid = ? AND uid = ?");
                             try {
                                 executeFast3.requery();
-                                NativeByteBuffer c = x67.c(e0);
+                                NativeByteBuffer c = w67.c(e0);
                                 if (c != null) {
                                     executeFast3.bindByteBuffer(1, c);
                                 } else {
@@ -931,11 +931,11 @@ public final /* synthetic */ class bb7 implements Runnable {
                 return;
             case 15:
                 ((boolean[]) obj2)[0] = true;
-                cx7.b.add(Long.valueOf(j7));
-                cx7.j(j7, 60000L);
-                cx7.d.put(cx7.a(i4, j7), Long.valueOf(SystemClock.elapsedRealtime() + 600000));
-                cx7.c();
-                h31 Q = cx7.h().Q(R.raw.contact_check, 36, ve6.a0(null, null, 2131749523, (String) obj));
+                dx7.b.add(Long.valueOf(j7));
+                dx7.j(j7, 60000L);
+                dx7.d.put(dx7.a(i4, j7), Long.valueOf(SystemClock.elapsedRealtime() + 600000));
+                dx7.c();
+                h31 Q = dx7.h().Q(R.raw.contact_check, 36, ue6.a0(null, null, 2131749523, (String) obj));
                 Q.u = true;
                 Q.j();
                 return;
@@ -952,10 +952,10 @@ public final /* synthetic */ class bb7 implements Runnable {
                 if (yx0Var != null) {
                     yx0Var.dismiss();
                 }
-                i2b.v(i4, false).P();
+                j2b.v(i4, false).P();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(ov1.fa(j7));
+                    S.presentFragment(ov1.ga(j7));
                     return;
                 }
                 return;
@@ -963,19 +963,19 @@ public final /* synthetic */ class bb7 implements Runnable {
                 c();
                 return;
             case 20:
-                dac dacVar = (dac) obj2;
-                a87 a87Var3 = (a87) obj;
-                a87Var3.k.originalLanguage = "und";
-                dacVar.getMessagesStorage().Z1(j7, a87Var3.k);
-                dacVar.w.remove(Integer.valueOf(i4));
+                gac gacVar = (gac) obj2;
+                z77 z77Var3 = (z77) obj;
+                z77Var3.k.originalLanguage = "und";
+                gacVar.getMessagesStorage().Z1(j7, z77Var3.k);
+                gacVar.w.remove(Integer.valueOf(i4));
                 return;
             default:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (ysb) obj, (Context) obj2);
-                String M02 = ve6.M0(2131742715, null);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (atb) obj, (Context) obj2);
+                String M02 = ue6.M0(2131742713, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M02;
-                hdVar.U = gl.S2(ve6.V(null, null, 2131742713, c.D(i4).q(j7, true)));
-                m00.u(null, 2131742705, alertDialog$Builder, null);
+                hdVar.U = gl.S2(ue6.V(null, null, 2131742711, c.D(i4).q(j7, true)));
+                m00.u(null, 2131742703, alertDialog$Builder, null);
                 return;
         }
     }

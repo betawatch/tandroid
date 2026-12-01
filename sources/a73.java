@@ -2,18 +2,18 @@
 
 import java.io.Closeable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class a73 implements Closeable {
-    public m19 a;
-    public pt5 b;
-    public m19 c;
+    public n19 a;
+    public ot5 b;
+    public n19 c;
     public f33 d;
-    public m19 e;
-    public m19 f;
+    public n19 e;
+    public n19 f;
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public final void close() {
-        ((ww9) this.e.get()).close();
+        ((xw9) this.e.get()).close();
     }
 }

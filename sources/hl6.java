@@ -1,78 +1,23 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.function.LongSupplier;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public abstract class hl6 extends bt2 {
-    public final LongSupplier d;
-    public final long e;
-    public final long f;
-    public final int g;
-    public volatile boolean h;
-    public volatile long i;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class hl6 {
+    public static final byte[] a;
 
-    public hl6(String str, LongSupplier longSupplier, long j, long j2, int i) {
-        super(str);
-        this.d = longSupplier;
-        this.e = j;
-        this.f = j2;
-        this.g = i;
-    }
-
-    @Override // bt2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
+    static {
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < 10; i++) {
+            bArr[i + 48] = (byte) i;
         }
-        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (d != Math.rint(d) || d < -9.223372036854776E18d || d >= 9.223372036854776E18d) {
-            return false;
+        for (int i2 = 0; i2 < 26; i2++) {
+            byte b = (byte) (i2 + 10);
+            bArr[i2 + 65] = b;
+            bArr[i2 + 97] = b;
         }
-        long max = Math.max(this.e, Math.min(this.f, (long) d));
-        if (max == f()) {
-            return false;
-        }
-        this.i = max;
-        this.h = true;
-        editor.putLong(e(), max);
-        return true;
-    }
-
-    @Override // bt2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.g == 2 && this.h) {
-            long j = this.i;
-            this.h = false;
-            editor.remove(e());
-            if (j != f()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // bt2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (!sharedPreferences.contains(e())) {
-                this.h = false;
-                return;
-            }
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
-            this.h = true;
-        } catch (ClassCastException e) {
-            ae4.g(e, true);
-            this.h = false;
-        }
-    }
-
-    public final long f() {
-        if (this.h) {
-            return this.i;
-        }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
+        a = bArr;
     }
 }

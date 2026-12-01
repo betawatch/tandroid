@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class l72 extends kh8 {
+public final class l72 extends lh8 {
     public boolean a;
     public final /* synthetic */ int b;
     public final /* synthetic */ b82 c;
@@ -12,24 +12,24 @@ public final class l72 extends kh8 {
         this.b = i;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void C() {
         if (this.a) {
             this.c.r0(this.b);
         }
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void I() {
         this.c.v0(this.b, null);
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void W() {
         this.a = true;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final boolean y() {
         return false;
     }

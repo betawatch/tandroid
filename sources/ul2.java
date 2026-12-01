@@ -9,7 +9,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class ul2 {
     public static final byte[] a = {0, 0, 0, 1};
@@ -19,7 +19,7 @@ public abstract class ul2 {
 
     public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
         Object[] objArr = {b[i], Integer.valueOf(i2), Integer.valueOf(i3), Character.valueOf(z ? 'H' : 'L'), Integer.valueOf(i4)};
-        String str = jhc.a;
+        String str = mhc.a;
         StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
         int length = iArr.length;
         while (length > 0 && iArr[length - 1] == 0) {
@@ -31,15 +31,15 @@ public abstract class ul2 {
         return sb.toString();
     }
 
-    public static Pair b(kq4 kq4Var) {
+    public static Pair b(jq4 jq4Var) {
         boolean z;
-        tl2 d2 = d(kq4Var);
+        tl2 d2 = d(jq4Var);
         if (d2 == null || !(z = d2.c)) {
             return null;
         }
-        x1f.p(z);
+        y1f.p(z);
         Integer valueOf = Integer.valueOf(d2.a);
-        x1f.p(z);
+        y1f.p(z);
         return new Pair(valueOf, Integer.valueOf(d2.b));
     }
 
@@ -343,7 +343,7 @@ public abstract class ul2 {
         if (num != null) {
             return new tl2(i, num.intValue(), true);
         }
-        ald.f("CodecSpecificDataUtil", "Unknown HEVC level string: ".concat(str2));
+        bld.f("CodecSpecificDataUtil", "Unknown HEVC level string: ".concat(str2));
         return tl2Var;
     }
 
@@ -363,7 +363,7 @@ public abstract class ul2 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static tl2 d(kq4 kq4Var) {
+    public static tl2 d(jq4 jq4Var) {
         char c2;
         int i;
         int i2;
@@ -388,13 +388,13 @@ public abstract class ul2 {
         char c5;
         Integer num2 = 1024;
         Integer valueOf = Integer.valueOf(TLObject.FLAG_12);
-        String str = kq4Var.l;
-        String str2 = kq4Var.l;
+        String str = jq4Var.l;
+        String str2 = jq4Var.l;
         if (str == null) {
             return null;
         }
         String[] split = str.split("\\.");
-        boolean equals = "video/dolby-vision".equals(kq4Var.t);
+        boolean equals = "video/dolby-vision".equals(jq4Var.t);
         tl2 tl2Var = tl2.d;
         char c6 = 3;
         if (equals) {
@@ -530,7 +530,7 @@ public abstract class ul2 {
                     break;
             }
             if (num == null) {
-                ald.f("CodecSpecificDataUtil", "Unknown Dolby Vision profile string: ".concat(group));
+                bld.f("CodecSpecificDataUtil", "Unknown Dolby Vision profile string: ".concat(group));
                 return tl2Var;
             }
             String str3 = split[2];
@@ -677,7 +677,7 @@ public abstract class ul2 {
             if (num2 != null) {
                 return new tl2(num.intValue(), num2.intValue(), true);
             }
-            ald.f("CodecSpecificDataUtil", "Unknown Dolby Vision level string: ".concat(str3));
+            bld.f("CodecSpecificDataUtil", "Unknown Dolby Vision level string: ".concat(str3));
             return null;
         }
         String str4 = split[0];
@@ -791,7 +791,7 @@ public abstract class ul2 {
                         int parseInt5 = Integer.parseInt(split[3]);
                         if (parseInt3 == 0) {
                             if (parseInt4 == 0) {
-                                i = nr7.f4;
+                                i = or7.f4;
                             }
                             i = -1;
                         } else if (parseInt3 != 1) {
@@ -828,7 +828,7 @@ public abstract class ul2 {
                                 break;
                             }
                         } else {
-                            ald.f("CodecSpecificDataUtil", "Unknown AC-4 profile: " + parseInt3 + "." + parseInt4);
+                            bld.f("CodecSpecificDataUtil", "Unknown AC-4 profile: " + parseInt3 + "." + parseInt4);
                             break;
                         }
                     } catch (NumberFormatException unused) {
@@ -856,18 +856,18 @@ public abstract class ul2 {
                             i2 = 1;
                         }
                         switch (parseInt7) {
-                            case nr7.S /* 30 */:
+                            case or7.S /* 30 */:
                                 if (parseInt8 == 0) {
-                                    i3 = nr7.f4;
+                                    i3 = or7.f4;
                                     break;
                                 } else if (parseInt8 == 1) {
-                                    i3 = nr7.g4;
+                                    i3 = or7.g4;
                                     break;
                                 } else if (parseInt8 == 2) {
-                                    i3 = nr7.i4;
+                                    i3 = or7.i4;
                                     break;
                                 } else if (parseInt8 == 3) {
-                                    i3 = nr7.m4;
+                                    i3 = or7.m4;
                                     break;
                                 } else {
                                     m00.p(parseInt8, "Unrecognized APV band: ", "CodecSpecificDataUtil");
@@ -892,7 +892,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.w0 /* 60 */:
+                            case or7.w0 /* 60 */:
                                 if (parseInt8 == 0) {
                                     i3 = 1025;
                                     break;
@@ -910,7 +910,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.z0 /* 63 */:
+                            case or7.z0 /* 63 */:
                                 if (parseInt8 == 0) {
                                     i3 = 2049;
                                     break;
@@ -928,7 +928,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.a1 /* 90 */:
+                            case or7.a1 /* 90 */:
                                 if (parseInt8 == 0) {
                                     i3 = 4097;
                                     break;
@@ -946,7 +946,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.d1 /* 93 */:
+                            case or7.d1 /* 93 */:
                                 if (parseInt8 == 0) {
                                     i3 = 8193;
                                     break;
@@ -964,7 +964,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.E1 /* 120 */:
+                            case or7.E1 /* 120 */:
                                 if (parseInt8 == 0) {
                                     i3 = 16385;
                                     break;
@@ -982,7 +982,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.G1 /* 123 */:
+                            case or7.G1 /* 123 */:
                                 if (parseInt8 == 0) {
                                     i3 = 32769;
                                     break;
@@ -1000,7 +1000,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.f2 /* 150 */:
+                            case or7.f2 /* 150 */:
                                 if (parseInt8 == 0) {
                                     i3 = 65537;
                                     break;
@@ -1018,7 +1018,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.i2 /* 153 */:
+                            case or7.i2 /* 153 */:
                                 if (parseInt8 == 0) {
                                     i3 = 131073;
                                     break;
@@ -1036,7 +1036,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.J2 /* 180 */:
+                            case or7.J2 /* 180 */:
                                 if (parseInt8 == 0) {
                                     i3 = 262145;
                                     break;
@@ -1054,7 +1054,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.M2 /* 183 */:
+                            case or7.M2 /* 183 */:
                                 if (parseInt8 == 0) {
                                     i3 = 524289;
                                     break;
@@ -1090,7 +1090,7 @@ public abstract class ul2 {
                                     i3 = -1;
                                     break;
                                 }
-                            case nr7.p3 /* 213 */:
+                            case or7.p3 /* 213 */:
                                 if (parseInt8 == 0) {
                                     i3 = 2097153;
                                     break;
@@ -1117,13 +1117,13 @@ public abstract class ul2 {
                             break;
                         }
                     } catch (NumberFormatException e) {
-                        ald.g("CodecSpecificDataUtil", "Ignoring malformed APV codec string: " + str2, e);
+                        bld.g("CodecSpecificDataUtil", "Ignoring malformed APV codec string: " + str2, e);
                         return null;
                     }
                 }
                 break;
             case 2:
-                en2 en2Var = kq4Var.L;
+                en2 en2Var = jq4Var.L;
                 if (split.length < 4) {
                     pp1.s("Ignoring malformed AV1 codec string: ", str2, "CodecSpecificDataUtil");
                     break;
@@ -1243,7 +1243,7 @@ public abstract class ul2 {
                         if (split[1].length() != 6) {
                             i6 = 16;
                             if (split.length < 3) {
-                                ald.f("CodecSpecificDataUtil", "Ignoring malformed AVC codec string: " + str2);
+                                bld.f("CodecSpecificDataUtil", "Ignoring malformed AVC codec string: " + str2);
                                 break;
                             } else {
                                 parseInt = Integer.parseInt(split[1]);
@@ -1288,7 +1288,7 @@ public abstract class ul2 {
                                             break;
                                         default:
                                             switch (parseInt2) {
-                                                case nr7.S /* 30 */:
+                                                case or7.S /* 30 */:
                                                     i7 = -1;
                                                     i6 = 256;
                                                     break;
@@ -1320,11 +1320,11 @@ public abstract class ul2 {
                                                                     i6 = 16384;
                                                                     i7 = -1;
                                                                     break;
-                                                                case nr7.n0 /* 51 */:
+                                                                case or7.n0 /* 51 */:
                                                                     i6 = 32768;
                                                                     i7 = -1;
                                                                     break;
-                                                                case nr7.o0 /* 52 */:
+                                                                case or7.o0 /* 52 */:
                                                                     i6 = 65536;
                                                                     i7 = -1;
                                                                     break;
@@ -1451,7 +1451,7 @@ public abstract class ul2 {
                                     break;
                                 }
                             default:
-                                ald.f("CodecSpecificDataUtil", "Unrecognized codec identifier for IAMF auxiliary profile: ".concat(str5));
+                                bld.f("CodecSpecificDataUtil", "Unrecognized codec identifier for IAMF auxiliary profile: ".concat(str5));
                                 i8 = -1;
                                 break;
                         }
@@ -1459,7 +1459,7 @@ public abstract class ul2 {
                             break;
                         }
                     } catch (NumberFormatException e2) {
-                        ald.g("CodecSpecificDataUtil", "Ignoring malformed primary profile in IAMF codec string: " + split[1], e2);
+                        bld.g("CodecSpecificDataUtil", "Ignoring malformed primary profile in IAMF codec string: " + split[1], e2);
                         return null;
                     }
                 }
@@ -1510,7 +1510,7 @@ public abstract class ul2 {
                                                     if (i19 == i9) {
                                                         break;
                                                     } else {
-                                                        ald.f("CodecSpecificDataUtil", "Unrecognized MP4A profile: " + i19);
+                                                        bld.f("CodecSpecificDataUtil", "Unrecognized MP4A profile: " + i19);
                                                         break;
                                                     }
                                                 }
@@ -1655,15 +1655,15 @@ public abstract class ul2 {
                                     i13 = 256;
                                 } else if (parseInt17 != 51) {
                                     switch (parseInt17) {
-                                        case nr7.w0 /* 60 */:
+                                        case or7.w0 /* 60 */:
                                             i14 = -1;
                                             i13 = 2048;
                                             break;
-                                        case nr7.x0 /* 61 */:
+                                        case or7.x0 /* 61 */:
                                             i14 = -1;
                                             i13 = TLObject.FLAG_12;
                                             break;
-                                        case nr7.y0 /* 62 */:
+                                        case or7.y0 /* 62 */:
                                             i13 = 8192;
                                             break;
                                         default:
@@ -1695,7 +1695,7 @@ public abstract class ul2 {
                 }
             case 11:
             case '\f':
-                en2 en2Var2 = kq4Var.L;
+                en2 en2Var2 = jq4Var.L;
                 if (split.length < 3) {
                     pp1.s("Ignoring malformed VVC codec string: ", str2, "CodecSpecificDataUtil");
                     break;
@@ -1704,7 +1704,7 @@ public abstract class ul2 {
                         int parseInt18 = Integer.parseInt(split[1]);
                         if (parseInt18 != 1) {
                             if (parseInt18 != 65) {
-                                ald.f("CodecSpecificDataUtil", "Unknown VVC profile IDC: " + split[1]);
+                                bld.f("CodecSpecificDataUtil", "Unknown VVC profile IDC: " + split[1]);
                                 break;
                             } else {
                                 i15 = 4;
@@ -1966,7 +1966,7 @@ public abstract class ul2 {
                         if (num2 != null) {
                             break;
                         } else {
-                            ald.f("CodecSpecificDataUtil", "Unknown VVC level string: ".concat(str6));
+                            bld.f("CodecSpecificDataUtil", "Unknown VVC level string: ".concat(str6));
                             break;
                         }
                     } catch (NumberFormatException unused7) {
@@ -1979,10 +1979,10 @@ public abstract class ul2 {
         return null;
     }
 
-    public static boolean e(kq4 kq4Var) {
+    public static boolean e(jq4 jq4Var) {
         int i;
-        if (Objects.equals(kq4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : kq4Var.w) {
+        if (Objects.equals(jq4Var.t, "application/x-itut-t35")) {
+            for (byte[] bArr : jq4Var.w) {
                 int length = bArr.length;
                 byte[] bArr2 = d;
                 if (length >= bArr2.length) {

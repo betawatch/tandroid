@@ -11,7 +11,7 @@ import android.text.style.ClickableSpan;
 import android.view.MotionEvent;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class xa1 extends TextView {
     public j96 a;
@@ -43,16 +43,16 @@ public final class xa1 extends TextView {
         super.onMeasure(i, i2);
         if (getText() instanceof Spanned) {
             Spanned spanned = (Spanned) getText();
-            jdc[] jdcVarArr = (jdc[]) spanned.getSpans(0, spanned.length(), jdc.class);
-            if (jdcVarArr == null || jdcVarArr.length <= 0) {
+            ldc[] ldcVarArr = (ldc[]) spanned.getSpans(0, spanned.length(), ldc.class);
+            if (ldcVarArr == null || ldcVarArr.length <= 0) {
                 return;
             }
             j96 j96Var = new j96(true);
             this.a = j96Var;
             j96Var.n = false;
-            for (int i3 = 0; i3 < jdcVarArr.length; i3++) {
-                int spanStart = spanned.getSpanStart(jdcVarArr[i3]);
-                int spanEnd = spanned.getSpanEnd(jdcVarArr[i3]);
+            for (int i3 = 0; i3 < ldcVarArr.length; i3++) {
+                int spanStart = spanned.getSpanStart(ldcVarArr[i3]);
+                int spanEnd = spanned.getSpanEnd(ldcVarArr[i3]);
                 this.a.d(getLayout(), spanStart, 0.0f);
                 int i4 = getText() != null ? getPaint().baselineShift : 0;
                 j96 j96Var2 = this.a;

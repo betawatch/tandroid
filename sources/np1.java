@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class np1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,13 +20,13 @@ public final /* synthetic */ class np1 implements Runnable {
     public final void run() {
         as1 as1Var;
         yc2 yc2Var;
-        a87 primaryMessageObject;
+        z77 primaryMessageObject;
         TLRPC.Message message;
         byte b = this.a;
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                ov1Var.V4();
+                ov1Var.W4();
                 break;
             case 1:
                 if (!e.hasSheets(ov1Var) && (as1Var = ov1Var.a0) != null) {
@@ -36,36 +36,36 @@ public final /* synthetic */ class np1 implements Runnable {
                 }
                 break;
             case 2:
-                ov1Var.Bd();
-                ov1Var.M7();
+                ov1Var.Cd();
+                ov1Var.N7();
                 gl.e0(ov1Var.A0, new ul1(ov1Var, (byte) 4));
-                ov1Var.F5();
+                ov1Var.G5();
                 rr1 rr1Var = ov1Var.m3;
                 if (rr1Var != null) {
-                    rr1Var.setTranslationX(ov1Var.m7() / 2.0f);
+                    rr1Var.setTranslationX(ov1Var.n7() / 2.0f);
                 }
                 qr1 qr1Var = ov1Var.n3;
                 if (qr1Var != null) {
-                    qr1Var.setTranslationX(ov1Var.m7() / 2.0f);
+                    qr1Var.setTranslationX(ov1Var.n7() / 2.0f);
                 }
                 FrameLayout frameLayout = ov1Var.f1;
                 if (frameLayout != null) {
-                    frameLayout.setTranslationX(ov1Var.m7() / 2.0f);
+                    frameLayout.setTranslationX(ov1Var.n7() / 2.0f);
                 }
-                ov1Var.d5();
-                ov1Var.E5();
+                ov1Var.e5();
+                ov1Var.F5();
                 break;
             case 3:
-                b3c e0 = b3c.e0(-ov1Var.l6, 0L);
-                e0.E = ov1Var;
-                ov1Var.presentFragment(e0);
+                d3c f0 = d3c.f0(-ov1Var.l6, 0L);
+                f0.E = ov1Var;
+                ov1Var.presentFragment(f0);
                 break;
             case 4:
-                ov1Var.Fc(true);
+                ov1Var.Gc(true);
                 break;
             case 5:
                 int i = ov1.Ed;
-                ov1Var.k5();
+                ov1Var.l5();
                 break;
             case 6:
                 int i2 = ov1.Ed;
@@ -77,17 +77,17 @@ public final /* synthetic */ class np1 implements Runnable {
                             yc2Var2 = yc2Var;
                         }
                     }
-                    ov1Var.Ub(yc2Var2);
+                    ov1Var.Vb(yc2Var2);
                     break;
                 }
                 break;
             case 7:
                 int i3 = ov1.Ed;
-                ov1Var.gb();
+                ov1Var.hb();
                 break;
             default:
                 if (ov1Var.getParentLayout() != null) {
-                    w4c.L0(ov1Var);
+                    y4c.M0(ov1Var);
                     break;
                 }
                 break;

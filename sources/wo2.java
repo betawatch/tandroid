@@ -5,9 +5,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wo2 implements lhc {
+public final /* synthetic */ class wo2 implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ap2 b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class wo2 implements lhc {
         this.b = ap2Var;
     }
 
-    @Override // lhc
+    @Override // ohc
     public final void a(Object obj, Object obj2) {
         ArrayList<TL_communities.CommunityPeer> arrayList;
         TLRPC.ChatPhoto chatPhoto;
@@ -33,40 +33,40 @@ public final /* synthetic */ class wo2 implements lhc {
                 break;
             default:
                 ArrayList arrayList2 = (ArrayList) obj;
-                arrayList2.add(fdc.l(nr7.V1, ap2Var.s));
+                arrayList2.add(hdc.l(or7.V1, ap2Var.s));
                 if (ae2.y(1, ap2Var.J)) {
                     TLRPC.Chat chat = ap2Var.J;
-                    fdc c = fdc.c(nr7.W1, R.drawable.outline_profile_photo, ve6.M0((chat == null || (chatPhoto = chat.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751808 : 2131751809, null));
+                    hdc c = hdc.c(or7.W1, R.drawable.outline_profile_photo, ue6.M0((chat == null || (chatPhoto = chat.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751808 : 2131751809, null));
                     c.r = true;
                     arrayList2.add(c);
-                    arrayList2.add(fdc.F(2, gl.M(14.0f)));
-                    arrayList2.add(fdc.u(0, ve6.M0(2131751831, null)));
-                    arrayList2.add(fdc.j(7, ap2Var.r));
-                    arrayList2.add(fdc.F(1, gl.M(14.0f)));
+                    arrayList2.add(hdc.F(2, gl.M(14.0f)));
+                    arrayList2.add(hdc.u(0, ue6.M0(2131751831, null)));
+                    arrayList2.add(hdc.j(7, ap2Var.r));
+                    arrayList2.add(hdc.F(1, gl.M(14.0f)));
                 }
                 if (ae2.w(2, ap2Var.J)) {
-                    arrayList2.add(fdc.u(3, ve6.M0(2131751829, null)));
-                    fdc z = fdc.z(nr7.f2, ve6.M0(2131751800, null), ve6.M0(2131751799, null));
+                    arrayList2.add(hdc.u(3, ue6.M0(2131751829, null)));
+                    hdc z = hdc.z(or7.f2, ue6.M0(2131751800, null), ue6.M0(2131751799, null));
                     z.M(ap2Var.n);
                     arrayList2.add(z);
-                    fdc z2 = fdc.z(nr7.g2, ve6.M0(2131751798, null), ve6.M0(2131751797, null));
+                    hdc z2 = hdc.z(or7.g2, ue6.M0(2131751798, null), ue6.M0(2131751797, null));
                     z2.M(!ap2Var.n);
                     arrayList2.add(z2);
-                    arrayList2.add(fdc.F(4, gl.M(14.0f)));
+                    arrayList2.add(hdc.F(4, gl.M(14.0f)));
                 }
                 if (ae2.N(ap2Var.J)) {
-                    String M0 = ve6.M0(2131751922, null);
+                    String M0 = ue6.M0(2131751922, null);
                     TLRPC.ChatFull chatFull = ap2Var.K;
-                    arrayList2.add(fdc.d(nr7.X1, R.drawable.msg_admins, M0, chatFull != null ? Integer.toString(chatFull.admins_count) : ""));
-                    String M02 = ve6.M0(2131751852, null);
+                    arrayList2.add(hdc.d(or7.X1, R.drawable.msg_admins, M0, chatFull != null ? Integer.toString(chatFull.admins_count) : ""));
+                    String M02 = ue6.M0(2131751852, null);
                     TLRPC.ChatFull chatFull2 = ap2Var.K;
-                    arrayList2.add(fdc.d(nr7.Y1, R.drawable.community_requests_outline_24, M02, chatFull2 != null ? Integer.toString(chatFull2.requests_pending) : ""));
-                    String M03 = ve6.M0(2131751838, null);
+                    arrayList2.add(hdc.d(or7.Y1, R.drawable.community_requests_outline_24, M02, chatFull2 != null ? Integer.toString(chatFull2.requests_pending) : ""));
+                    String M03 = ue6.M0(2131751838, null);
                     TLRPC.ChatFull chatFull3 = ap2Var.K;
-                    arrayList2.add(fdc.d(nr7.Z1, R.drawable.msg_user_remove, M03, chatFull3 != null ? Integer.toString(chatFull3.kicked_count) : ""));
+                    arrayList2.add(hdc.d(or7.Z1, R.drawable.msg_user_remove, M03, chatFull3 != null ? Integer.toString(chatFull3.kicked_count) : ""));
                 }
-                arrayList2.add(fdc.F(5, gl.M(14.0f)));
-                fdc c2 = fdc.c(nr7.b2, R.drawable.msg_groups_create, ve6.M0(2131751875, null));
+                arrayList2.add(hdc.F(5, gl.M(14.0f)));
+                hdc c2 = hdc.c(or7.b2, R.drawable.msg_groups_create, ue6.M0(2131751875, null));
                 c2.r = true;
                 arrayList2.add(c2);
                 TLRPC.ChatFull chatFull4 = ap2Var.K;
@@ -75,7 +75,7 @@ public final /* synthetic */ class wo2 implements lhc {
                     while (i < size) {
                         TL_communities.CommunityPeer communityPeer = arrayList.get(i);
                         i++;
-                        arrayList2.add(fdc.x(ap2Var.getMessagesController().b2(bh3.n(communityPeer.peer))));
+                        arrayList2.add(hdc.x(ap2Var.getMessagesController().b2(bh3.n(communityPeer.peer))));
                     }
                     break;
                 }

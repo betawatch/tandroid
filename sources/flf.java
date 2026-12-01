@@ -1,13 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class flf {
-    public final uff a;
-    public final vmf b;
+public final class flf extends dpf {
+    private static final flf zzb;
+    private int zzd;
+    private int zze;
+    private long zzf;
+    private long zzg;
 
-    public /* synthetic */ flf(whb whbVar) {
-        this.a = (uff) whbVar.b;
-        this.b = (vmf) whbVar.c;
+    static {
+        flf flfVar = new flf();
+        zzb = flfVar;
+        dpf.e(flf.class, flfVar);
+    }
+
+    @Override // dpf
+    public final Object h(int i, dpf dpfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new arf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", nge.x, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new flf();
+        }
+        if (i2 == 4) {
+            return new ejf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

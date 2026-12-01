@@ -1,56 +1,49 @@
 // default package
 
-import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class m89 extends hc9 {
+public final /* synthetic */ class m89 implements vhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y89 b;
+    public final /* synthetic */ a99 b;
 
-    public /* synthetic */ m89(y89 y89Var, byte b) {
+    public /* synthetic */ m89(a99 a99Var, byte b) {
         this.a = b;
-        this.b = y89Var;
+        this.b = a99Var;
     }
 
-    @Override // hc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, vc9 vc9Var) {
+    @Override // vhc
+    public final void a(Object obj) {
         byte b = this.a;
-        y89 y89Var = this.b;
+        a99 a99Var = this.b;
+        View view = (View) obj;
         switch (b) {
             case 0:
-                super.d(rect, view, recyclerView, vc9Var);
-                if (!y89Var.n()) {
-                    int S = RecyclerView.S(view);
-                    if (S == 0) {
-                        rect.left = gl.M(6.0f);
-                    }
-                    rect.right = gl.M(4.0f);
-                    if (S == y89Var.b0.b() - 1) {
-                        if ((!y89Var.V.isEmpty() && !fg7.s1(y89Var.K).M3()) || y89Var.n()) {
-                            rect.right = gl.M(2.0f);
-                            break;
-                        } else {
-                            rect.right = gl.M(6.0f);
-                            break;
-                        }
-                    }
-                } else {
-                    rect.left = 0;
-                    rect.right = 0;
+                ArrayList arrayList = a99Var.d;
+                a99Var.b.getClass();
+                int S = RecyclerView.S(view);
+                if (S >= 0 && S < arrayList.size() && (view instanceof y89)) {
+                    ((y89) view).f(((q89) arrayList.get(S)).c, true);
                     break;
                 }
                 break;
             default:
-                int S2 = RecyclerView.S(view);
-                if (S2 == 0) {
-                    rect.left = gl.M(8.0f);
-                }
-                if (S2 == y89Var.b0.b() - 1) {
-                    rect.right = gl.M(8.0f);
-                    break;
+                if (view instanceof y89) {
+                    y89 y89Var = (y89) view;
+                    x89 x89Var = y89Var.b;
+                    y89Var.O = false;
+                    x89Var.setAlpha(1.0f);
+                    if (!a99Var.O0) {
+                        y89Var.c();
+                        break;
+                    } else {
+                        x89Var.setScaleX(y89Var.J * (y89Var.x ? 0.76f : 1.0f));
+                        x89Var.setScaleY(y89Var.J * (y89Var.x ? 0.76f : 1.0f));
+                        break;
+                    }
                 }
                 break;
         }

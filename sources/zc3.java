@@ -5,7 +5,7 @@ import android.view.ViewPropertyAnimator;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zc3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,16 +40,16 @@ public final class zc3 implements Runnable {
             default:
                 int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((yc9) arrayList.get(size2)).b());
+                    i2 = Math.min(i2, ((zc9) arrayList.get(size2)).b());
                 }
                 for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    yc9 yc9Var = (yc9) arrayList.get(size3);
-                    View view = yc9Var.a;
+                    zc9 zc9Var = (zc9) arrayList.get(size3);
+                    View view = zc9Var.a;
                     ViewPropertyAnimator animate = view.animate();
-                    fd3Var.y.add(yc9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(fd3Var.h()).setStartDelay((yc9Var.b() - i2) * fd3Var.D).setInterpolator(fd3Var.h);
-                    animate.setUpdateListener(new xc3(fd3Var, yc9Var, (byte) 1));
-                    animate.setListener(new ad3(fd3Var, yc9Var, view, animate)).start();
+                    fd3Var.y.add(zc9Var);
+                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(fd3Var.h()).setStartDelay((zc9Var.b() - i2) * fd3Var.D).setInterpolator(fd3Var.h);
+                    animate.setUpdateListener(new xc3(fd3Var, zc9Var, (byte) 1));
+                    animate.setListener(new ad3(fd3Var, zc9Var, view, animate)).start();
                 }
                 arrayList.clear();
                 fd3Var.t.remove(arrayList);

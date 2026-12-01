@@ -4,10 +4,10 @@ import android.graphics.Point;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class jf0 extends c4 {
-    public static final Parcelable.Creator<jf0> CREATOR = new ujd((byte) 14);
+    public static final Parcelable.Creator<jf0> CREATOR = new vjd((byte) 14);
     public bf0 E;
     public byte[] F;
     public boolean G;
@@ -27,29 +27,29 @@ public final class jf0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
+        int r = y3f.r(parcel, 20293);
         int i2 = this.a;
-        x3f.q(parcel, 2, 4);
+        y3f.q(parcel, 2, 4);
         parcel.writeInt(i2);
-        x3f.l(parcel, 3, this.b);
-        x3f.l(parcel, 4, this.c);
+        y3f.l(parcel, 3, this.b);
+        y3f.l(parcel, 4, this.c);
         int i3 = this.d;
-        x3f.q(parcel, 5, 4);
+        y3f.q(parcel, 5, 4);
         parcel.writeInt(i3);
-        x3f.o(parcel, 6, this.e, i);
-        x3f.k(parcel, 7, this.f, i);
-        x3f.k(parcel, 8, this.h, i);
-        x3f.k(parcel, 9, this.n, i);
-        x3f.k(parcel, 10, this.r, i);
-        x3f.k(parcel, 11, this.s, i);
-        x3f.k(parcel, 12, this.w, i);
-        x3f.k(parcel, 13, this.x, i);
-        x3f.k(parcel, 14, this.y, i);
-        x3f.k(parcel, 15, this.E, i);
-        x3f.c(parcel, 16, this.F);
+        y3f.o(parcel, 6, this.e, i);
+        y3f.k(parcel, 7, this.f, i);
+        y3f.k(parcel, 8, this.h, i);
+        y3f.k(parcel, 9, this.n, i);
+        y3f.k(parcel, 10, this.r, i);
+        y3f.k(parcel, 11, this.s, i);
+        y3f.k(parcel, 12, this.w, i);
+        y3f.k(parcel, 13, this.x, i);
+        y3f.k(parcel, 14, this.y, i);
+        y3f.k(parcel, 15, this.E, i);
+        y3f.c(parcel, 16, this.F);
         boolean z = this.G;
-        x3f.q(parcel, 17, 4);
+        y3f.q(parcel, 17, 4);
         parcel.writeInt(z ? 1 : 0);
-        x3f.s(parcel, r);
+        y3f.s(parcel, r);
     }
 }

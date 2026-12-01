@@ -6,7 +6,7 @@ import android.widget.BaseAdapter;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class pa6 extends BaseAdapter {
     public int a = -1;
@@ -18,14 +18,14 @@ public final class pa6 extends BaseAdapter {
     }
 
     public final void a() {
-        k57 k57Var = this.b.c;
-        o57 o57Var = k57Var.v;
-        if (o57Var != null) {
-            k57Var.i();
-            ArrayList arrayList = k57Var.j;
+        j57 j57Var = this.b.c;
+        n57 n57Var = j57Var.v;
+        if (n57Var != null) {
+            j57Var.i();
+            ArrayList arrayList = j57Var.j;
             int size = arrayList.size();
             for (int i = 0; i < size; i++) {
-                if (((o57) arrayList.get(i)) == o57Var) {
+                if (((n57) arrayList.get(i)) == n57Var) {
                     this.a = i;
                     return;
                 }
@@ -36,22 +36,22 @@ public final class pa6 extends BaseAdapter {
 
     @Override // android.widget.Adapter
     /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final o57 getItem(int i) {
-        k57 k57Var = this.b.c;
-        k57Var.i();
-        ArrayList arrayList = k57Var.j;
+    public final n57 getItem(int i) {
+        j57 j57Var = this.b.c;
+        j57Var.i();
+        ArrayList arrayList = j57Var.j;
         int i2 = this.a;
         if (i2 >= 0 && i >= i2) {
             i++;
         }
-        return (o57) arrayList.get(i);
+        return (n57) arrayList.get(i);
     }
 
     @Override // android.widget.Adapter
     public final int getCount() {
-        k57 k57Var = this.b.c;
-        k57Var.i();
-        int size = k57Var.j.size();
+        j57 j57Var = this.b.c;
+        j57Var.i();
+        int size = j57Var.j.size();
         return this.a < 0 ? size : size - 1;
     }
 
@@ -65,7 +65,7 @@ public final class pa6 extends BaseAdapter {
         if (view == null) {
             view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
         }
-        ((g67) view).a(getItem(i));
+        ((f67) view).a(getItem(i));
         return view;
     }
 

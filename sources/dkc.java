@@ -1,72 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
+import android.hardware.display.DisplayManager;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class dkc {
-    public final Context a;
-    public boolean b;
-    public akc c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
+public abstract class dkc implements DisplayManager.DisplayListener {
+    public final Choreographer a;
+    public final DisplayManager b;
+    public volatile long c = -9223372036854775807L;
+    public volatile long d = -9223372036854775807L;
 
-    public dkc(Context context) {
-        this.a = context;
+    public dkc(Choreographer choreographer, DisplayManager displayManager) {
+        this.a = choreographer;
+        this.b = displayManager;
     }
 
-    public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
-            return;
-        }
-        this.g = 0.0f;
-        mpa.w(this.e, 0.0f);
+    public abstract void a();
+
+    public abstract void b();
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayAdded(int i) {
     }
 
-    public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
-    }
-
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
-            return;
-        }
-        if (this.d) {
-            float f2 = this.f;
-            if (f2 != -1.0f) {
-                f = f2 * this.h;
-                if (z && this.g == f) {
-                    return;
-                }
-                this.g = f;
-                mpa.w(this.e, f);
-            }
-        }
-        f = 0.0f;
-        if (z) {
-        }
-        this.g = f;
-        mpa.w(this.e, f);
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayRemoved(int i) {
     }
 }

@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class qf0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -60,7 +60,7 @@ public final class qf0 implements Runnable {
                             chatActivityEnterView.Z1(currentPage != 0 ? 1 : 2, true);
                             chatActivityEnterView.R();
                         } else if (!z2) {
-                            chatActivityEnterView.a2(false, true, false, true);
+                            chatActivityEnterView.b2(false, true, false, true);
                         }
                     }
                     if (z != chatActivityEnterView.m4 || z3 != chatActivityEnterView.n4) {
@@ -72,7 +72,7 @@ public final class qf0 implements Runnable {
             case 2:
                 int i = this.b;
                 rf2 rf2Var = (rf2) obj;
-                jc9 layoutManager = rf2Var.r1.getLayoutManager();
+                kc9 layoutManager = rf2Var.r1.getLayoutManager();
                 if (layoutManager != null) {
                     int min = i > rf2Var.F1 ? Math.min(i + 1, rf2Var.m1.d.size() - 1) : Math.max(i - 1, 0);
                     mf2 mf2Var = rf2Var.w1;
@@ -101,34 +101,34 @@ public final class qf0 implements Runnable {
                     j38Var.e = animatorSet;
                     animatorSet.setDuration(150L);
                     ((AnimatorSet) j38Var.e).playTogether(arrayList);
-                    ((AnimatorSet) j38Var.e).addListener(new gd5((Object) this, (byte) 27));
+                    ((AnimatorSet) j38Var.e).addListener(new fd5((Object) this, (byte) 27));
                     ((AnimatorSet) j38Var.e).start();
                     break;
                 }
                 break;
             case 4:
-                aka akaVar = (aka) obj;
-                if (akaVar.a && akaVar.getParent() != null && this.b == akaVar.c) {
-                    akaVar.a = false;
+                bka bkaVar = (bka) obj;
+                if (bkaVar.a && bkaVar.getParent() != null && this.b == bkaVar.c) {
+                    bkaVar.a = false;
                     try {
-                        akaVar.performHapticFeedback(0);
+                        bkaVar.performHapticFeedback(0);
                     } catch (Exception unused2) {
                     }
-                    int i3 = akaVar.h;
+                    int i3 = bkaVar.h;
                     if (i3 >= 0) {
-                        akaVar.y.c(((CharSequence) akaVar.F.get(i3)).toString(), true);
+                        bkaVar.y.c(((CharSequence) bkaVar.F.get(i3)).toString(), true);
                     }
                     MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                    akaVar.onTouchEvent(obtain2);
+                    bkaVar.onTouchEvent(obtain2);
                     obtain2.recycle();
                     break;
                 }
                 break;
             case 5:
-                ((dcd) obj).b(this.b);
+                ((ecd) obj).b(this.b);
                 break;
             default:
-                ((frf) obj).H.b(this.b);
+                ((grf) obj).H.b(this.b);
                 break;
         }
     }

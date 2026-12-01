@@ -1,55 +1,16 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class mwb extends i79 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+public final class mwb implements mo4 {
+    public final Throwable a;
 
-    static {
-        String str = jhc.a;
-        d = "1";
-        e = "2";
+    public mwb(Throwable th) {
+        this.a = th;
     }
 
-    public mwb() {
-        this.b = false;
-        this.c = false;
-    }
-
-    @Override // i79
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // i79
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(i79.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mwb)) {
-            return false;
-        }
-        mwb mwbVar = (mwb) obj;
-        return this.c == mwbVar.c && this.b == mwbVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public mwb(boolean z) {
-        this.b = true;
-        this.c = z;
+    @Override // mo4
+    public final Object c(Object obj, dy2 dy2Var) {
+        throw this.a;
     }
 }

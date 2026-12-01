@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ln extends uq2 implements Animatable {
     public final Context d;
@@ -158,15 +158,15 @@ public final class ln extends uq2 implements Animatable {
                 String name = xmlPullParser.getName();
                 XmlResourceParser xmlResourceParser = null;
                 if ("animated-vector".equals(name)) {
-                    TypedArray d = l7f.d(resources, theme, attributeSet, be0.f);
+                    TypedArray d = m7f.d(resources, theme, attributeSet, be0.f);
                     int resourceId = d.getResourceId(0, 0);
                     if (resourceId != 0) {
-                        vic c = vic.c(resources, resourceId, theme);
+                        yic c = yic.c(resources, resourceId, theme);
                         c.h = false;
                         c.setCallback(this.e);
-                        vic vicVar = jnVar.a;
-                        if (vicVar != null) {
-                            vicVar.setCallback(null);
+                        yic yicVar = jnVar.a;
+                        if (yicVar != null) {
+                            yicVar.setCallback(null);
                         }
                         jnVar.a = c;
                     }
@@ -179,7 +179,7 @@ public final class ln extends uq2 implements Animatable {
                         Context context = this.d;
                         if (context == null) {
                             obtainAttributes.recycle();
-                            qmb.g("Context can't be null when inflating animators");
+                            rmb.g("Context can't be null when inflating animators");
                             return;
                         }
                         if (Build.VERSION.SDK_INT >= 24) {
@@ -194,7 +194,7 @@ public final class ln extends uq2 implements Animatable {
                                     th = th;
                                 }
                                 try {
-                                    a = lwd.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
+                                    a = mwd.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
                                     animation.close();
                                 } catch (IOException e) {
                                     e = e;

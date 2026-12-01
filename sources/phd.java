@@ -1,41 +1,61 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class phd {
-    public final Context a;
-    public final String b;
-    public final cgd c;
-    public final zd1 d;
-    public final and e;
+public final class phd extends c4 {
+    public static final Parcelable.Creator<phd> CREATOR = new ffd((byte) 19);
+    public final zke a;
+    public final zke b;
+    public final zke c;
+    public final int d;
 
-    public phd(Context context, zd1 zd1Var, and andVar) {
-        String s;
-        boolean isEmpty = DesugarCollections.unmodifiableList(zd1Var.b).isEmpty();
-        String str = zd1Var.a;
-        if (isEmpty) {
-            s = b1e.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(zd1Var.b);
-            if (str == null) {
-                ue6.j("applicationId cannot be null");
-                throw null;
-            }
-            if (unmodifiableList == null) {
-                ue6.j("namespaces cannot be null");
-                throw null;
-            }
-            s = whb.s(new whb(str, unmodifiableList));
+    public phd(zke zkeVar, zke zkeVar2, zke zkeVar3, int i) {
+        this.a = zkeVar;
+        this.b = zkeVar2;
+        this.c = zkeVar3;
+        this.d = i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof phd)) {
+            return false;
         }
-        this.c = new cgd(this);
-        this.a = context.getApplicationContext();
-        w1f.f(s);
-        this.b = s;
-        this.d = zd1Var;
-        this.e = andVar;
+        phd phdVar = (phd) obj;
+        return s0f.a(this.a, phdVar.a) && s0f.a(this.b, phdVar.b) && s0f.a(this.c, phdVar.c) && this.d == phdVar.d;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        zke zkeVar = this.a;
+        String b = lyd.b(zkeVar == null ? null : zkeVar.p());
+        zke zkeVar2 = this.b;
+        String b2 = lyd.b(zkeVar2 == null ? null : zkeVar2.p());
+        zke zkeVar3 = this.c;
+        String b3 = lyd.b(zkeVar3 != null ? zkeVar3.p() : null);
+        StringBuilder m = psb.m("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
+        m.append(b3);
+        m.append(", getPinUvAuthProtocol=");
+        return nm9.k(m, this.d, "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        zke zkeVar = this.a;
+        y3f.c(parcel, 1, zkeVar == null ? null : zkeVar.p());
+        zke zkeVar2 = this.b;
+        y3f.c(parcel, 2, zkeVar2 == null ? null : zkeVar2.p());
+        zke zkeVar3 = this.c;
+        y3f.c(parcel, 3, zkeVar3 != null ? zkeVar3.p() : null);
+        y3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        y3f.s(parcel, r);
     }
 }

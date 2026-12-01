@@ -13,10 +13,10 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.AnimatedArrowDrawable;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class nu extends View implements Drawable.Callback, drb {
-    public final yl5 a;
+public final class nu extends View implements Drawable.Callback, frb {
+    public final xl5 a;
     public final cx b;
     public aw c;
     public int d;
@@ -24,11 +24,11 @@ public final class nu extends View implements Drawable.Callback, drb {
     public final AnimatedArrowDrawable f;
     public TL_iv.pageBlockDetails h;
 
-    public nu(Activity activity, yl5 yl5Var, cx cxVar) {
+    public nu(Activity activity, xl5 xl5Var, cx cxVar) {
         super(activity);
-        this.a = yl5Var;
+        this.a = xl5Var;
         this.b = cxVar;
-        this.f = new AnimatedArrowDrawable(ctb.w0(null, ctb.y6, false), true);
+        this.f = new AnimatedArrowDrawable(etb.w0(null, etb.y6, false), true);
     }
 
     @Override // android.view.View, android.graphics.drawable.Drawable.Callback
@@ -36,7 +36,7 @@ public final class nu extends View implements Drawable.Callback, drb {
         invalidate();
     }
 
-    @Override // drb
+    @Override // frb
     public final void k(ArrayList arrayList) {
         aw awVar = this.c;
         if (awVar != null) {
@@ -68,15 +68,15 @@ public final class nu extends View implements Drawable.Callback, drb {
             return;
         }
         canvas.save();
-        yl5 yl5Var = this.a;
-        yl5Var.getClass();
+        xl5 xl5Var = this.a;
+        xl5Var.getClass();
         canvas.translate(gl.M(18.0f), ((getMeasuredHeight() - gl.M(13.0f)) - 1) / 2);
         this.f.draw(canvas);
         canvas.restore();
         if (this.c != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(yl5Var, canvas, this, 0);
+            o.s(xl5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
@@ -95,9 +95,9 @@ public final class nu extends View implements Drawable.Callback, drb {
         if (awVar != null && (g = o.g(this.a, this.b, awVar)) != null) {
             spannableStringBuilder.append(g).append((CharSequence) ", ");
         }
-        spannableStringBuilder.append((CharSequence) ve6.M0(2131754864, null)).append((CharSequence) ", ");
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131754864, null)).append((CharSequence) ", ");
         TL_iv.pageBlockDetails pageblockdetails = this.h;
-        spannableStringBuilder.append((CharSequence) ve6.M0((pageblockdetails == null || !pageblockdetails.open) ? 2131754865 : 2131754861, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0((pageblockdetails == null || !pageblockdetails.open) ? 2131754865 : 2131754861, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -111,12 +111,12 @@ public final class nu extends View implements Drawable.Callback, drb {
         TL_iv.pageBlockDetails pageblockdetails = this.h;
         if (pageblockdetails != null) {
             TL_iv.RichText richText = pageblockdetails.title;
-            yl5 yl5Var = this.a;
-            int h = yo8.h(yl5Var, 54.0f, size);
+            xl5 xl5Var = this.a;
+            int h = zo8.h(xl5Var, 54.0f, size);
             TL_iv.pageBlockDetails pageblockdetails2 = this.h;
             cx cxVar = this.b;
             nuVar = this;
-            aw n = o.n(yl5Var, nuVar, null, richText, h, 0, pageblockdetails2, (cxVar == null || !cxVar.H) ? Layout.Alignment.ALIGN_NORMAL : m5b.a(), 0, this.b);
+            aw n = o.n(xl5Var, nuVar, null, richText, h, 0, pageblockdetails2, (cxVar == null || !cxVar.H) ? Layout.Alignment.ALIGN_NORMAL : n5b.a(), 0, this.b);
             nuVar.c = n;
             if (n != null) {
                 M = Math.max(M, nuVar.c.d.getHeight() + gl.M(21.0f));

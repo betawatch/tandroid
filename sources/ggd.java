@@ -1,58 +1,77 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.accounts.Account;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ggd extends c4 {
-    public static final Parcelable.Creator<ggd> CREATOR = new efd(12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+public final class ggd extends s25 {
+    public final Context F;
+    public final byte G;
+    public final String H;
+    public final boolean I;
+    public final boolean J;
 
-    public ggd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ggd(int i, df4 df4Var, z25 z25Var, a35 a35Var, Context context, Looper looper) {
+        super(4, df4Var, z25Var, a35Var, context, looper);
+        this.F = context;
+        this.G = i;
+        this.H = null;
+        this.I = true;
+        this.J = true;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ggd) {
-            ggd ggdVar = (ggd) obj;
-            if (this.a == ggdVar.a && this.b == ggdVar.b && this.c == ggdVar.c && this.d == ggdVar.d) {
-                return true;
-            }
+    public final Bundle B() {
+        String packageName = this.F.getPackageName();
+        Bundle bundle = new Bundle();
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
+        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
+        bundle.putString("androidPackageName", packageName);
+        String str = this.H;
+        if (!TextUtils.isEmpty(str)) {
+            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
         }
-        return false;
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
+        return bundle;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    @Override // sg0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
+        return queryLocalInterface instanceof enf ? (enf) queryLocalInterface : new enf(iBinder);
     }
 
-    public final String toString() {
-        StringBuilder o = et2.o("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        o.append(this.d);
-        o.append(" system time ms: ");
-        o.append(this.c);
-        return o.toString();
+    @Override // sg0
+    public final ga4[] f() {
+        return wud.b;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        x3f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        x3f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        x3f.s(parcel, r);
+    @Override // sg0
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override // sg0
+    public final String l() {
+        return "com.google.android.gms.wallet.internal.IOwService";
+    }
+
+    @Override // sg0
+    public final String n() {
+        return "com.google.android.gms.wallet.service.BIND";
+    }
+
+    @Override // sg0
+    public final boolean x() {
+        return true;
     }
 }

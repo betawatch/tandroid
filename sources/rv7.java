@@ -2,114 +2,81 @@
 
 import java.io.EOFException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class rv7 {
-    public short a;
-    public long b;
-    public short c;
+    public final sv7 a = new sv7();
+    public final n28 b = new n28(0, new byte[65025]);
+    public int c = -1;
     public int d;
-    public int e;
-    public final int[] f = new int[nr7.d4];
-    public final m28 g = new m28(nr7.d4);
+    public boolean e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v7, types: [int, short] */
-    /* JADX WARN: Type inference failed for: r2v9, types: [int, short] */
-    public final boolean a(ic3 ic3Var, boolean z) {
-        boolean z2;
-        boolean z3;
-        this.a = (short) 0;
-        this.b = 0L;
-        this.c = (short) 0;
+    public final int a(int i) {
+        int i2;
+        int i3 = 0;
         this.d = 0;
-        this.e = 0;
-        m28 m28Var = this.g;
-        m28Var.K(27);
-        try {
-            z2 = ic3Var.d(m28Var.a, 0, 27, z);
-        } catch (EOFException e) {
-            if (!z) {
-                throw e;
+        do {
+            int i4 = this.d;
+            int i5 = i + i4;
+            sv7 sv7Var = this.a;
+            if (i5 >= sv7Var.c) {
+                break;
             }
-            z2 = false;
-        }
-        if (z2 && m28Var.C() == 1332176723) {
-            if (m28Var.A() == 0) {
-                this.a = m28Var.A();
-                this.b = m28Var.p();
-                m28Var.r();
-                m28Var.r();
-                m28Var.r();
-                ?? A = m28Var.A();
-                this.c = A;
-                this.d = A + 27;
-                m28Var.K(A);
-                try {
-                    z3 = ic3Var.d(m28Var.a, 0, this.c, z);
-                } catch (EOFException e2) {
-                    if (!z) {
-                        throw e2;
-                    }
-                    z3 = false;
-                }
-                if (z3) {
-                    for (int i = 0; i < this.c; i++) {
-                        int A2 = m28Var.A();
-                        this.f[i] = A2;
-                        this.e += A2;
-                    }
-                    return true;
-                }
-            } else if (!z) {
-                throw p28.d("unsupported bit stream revision");
-            }
-        }
-        return false;
+            int[] iArr = sv7Var.f;
+            this.d = i4 + 1;
+            i2 = iArr[i5];
+            i3 += i2;
+        } while (i2 == 255);
+        return i3;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0046, code lost:
-    
-        if (r10 == (-1)) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x004c, code lost:
-    
-        if (r9.d >= r10) goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0055, code lost:
-    
-        return false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
-    
-        if (r9.j(1) != (-1)) goto L35;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(ic3 ic3Var, long j) {
-        boolean z;
-        x1f.f(ic3Var.d == ic3Var.e());
-        m28 m28Var = this.g;
-        m28Var.K(4);
-        while (true) {
-            if (j != -1 && ic3Var.d + 4 >= j) {
-                break;
-            }
-            try {
-                z = ic3Var.d(m28Var.a, 0, 4, true);
-            } catch (EOFException unused) {
-                z = false;
-            }
-            if (!z) {
-                break;
-            }
-            m28Var.N(0);
-            if (m28Var.C() == 1332176723) {
-                ic3Var.f = 0;
-                return true;
-            }
-            ic3Var.l(1, false);
+    public final boolean b(ic3 ic3Var) {
+        int i;
+        y1f.p(ic3Var != null);
+        boolean z = this.e;
+        n28 n28Var = this.b;
+        if (z) {
+            this.e = false;
+            n28Var.K(0);
         }
+        while (!this.e) {
+            int i2 = this.c;
+            sv7 sv7Var = this.a;
+            if (i2 < 0) {
+                if (sv7Var.b(ic3Var, -1L) && sv7Var.a(ic3Var, true)) {
+                    int i3 = sv7Var.d;
+                    if ((sv7Var.a & 1) == 1 && n28Var.c == 0) {
+                        i3 += a(0);
+                        i = this.d;
+                    } else {
+                        i = 0;
+                    }
+                    try {
+                        ic3Var.l(i3, false);
+                        this.c = i;
+                        i2 = i;
+                    } catch (EOFException unused) {
+                        return false;
+                    }
+                }
+                return false;
+            }
+            int a = a(i2);
+            int i4 = this.c + this.d;
+            if (a > 0) {
+                n28Var.c(n28Var.c + a);
+                try {
+                    ic3Var.c(n28Var.a, n28Var.c, a, false);
+                    n28Var.M(n28Var.c + a);
+                    this.e = sv7Var.f[i4 + (-1)] != 255;
+                } catch (EOFException unused2) {
+                }
+            }
+            if (i4 == sv7Var.c) {
+                i4 = -1;
+            }
+            this.c = i4;
+        }
+        return true;
     }
 }

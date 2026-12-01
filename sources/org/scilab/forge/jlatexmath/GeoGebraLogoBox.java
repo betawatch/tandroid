@@ -6,11 +6,11 @@ import ru.noties.jlatexmath.awt.Graphics2D;
 import ru.noties.jlatexmath.awt.Stroke;
 import ru.noties.jlatexmath.awt.geom.AffineTransform;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class GeoGebraLogoBox extends Box {
-    private static final Color gray = new Color(nr7.m1, nr7.m1, nr7.m1);
-    private static final Color blue = new Color(nr7.i2, nr7.i2, nr7.d4);
+    private static final Color gray = new Color(or7.m1, or7.m1, or7.m1);
+    private static final Color blue = new Color(or7.i2, or7.i2, or7.d4);
     private static final BasicStroke st = new BasicStroke(3.8f, 0, 0, 4.0f);
 
     public GeoGebraLogoBox(float f, float f2) {
@@ -35,7 +35,7 @@ public class GeoGebraLogoBox extends Box {
         Color color = graphics2D.getColor();
         Stroke stroke = graphics2D.getStroke();
         float f3 = this.height;
-        graphics2D.translate(sw6.d(f3, 0.25f, 2.15f, f), f2 - (f3 * 0.81395346f));
+        graphics2D.translate(rw6.d(f3, 0.25f, 2.15f, f), f2 - (f3 * 0.81395346f));
         graphics2D.setColor(gray);
         graphics2D.setStroke(st);
         float f4 = this.height;

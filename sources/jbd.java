@@ -1,37 +1,89 @@
 // default package
 
-import android.content.Intent;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class jbd extends c4 implements dj9 {
-    public static final Parcelable.Creator<jbd> CREATOR = new kbd((byte) 2);
-    public final int a;
-    public final int b;
-    public final Intent c;
+public abstract class jbd extends n9d implements IInterface {
+    public final /* synthetic */ byte b;
 
-    public jbd(int i, int i2, Intent intent) {
-        this.a = i;
-        this.b = i2;
-        this.c = intent;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jbd(byte b) {
+        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
+        this.b = b;
+        switch (b) {
+            case 1:
+                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
+                break;
+            default:
+                break;
+        }
     }
 
-    @Override // dj9
-    public final Status a() {
-        return this.b == 0 ? Status.e : Status.r;
+    public void T(Status status, hk7 hk7Var) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        x3f.k(parcel, 3, this.c, i);
-        x3f.s(parcel, r);
+    public abstract void U(mdd mddVar);
+
+    public void V(Status status, jk7 jk7Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // n9d
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        switch (this.b) {
+            case 0:
+                if (i == 1) {
+                    Status status = (Status) ocd.a(parcel, Status.CREATOR);
+                    hk7 hk7Var = (hk7) ocd.a(parcel, hk7.CREATOR);
+                    ocd.d(parcel);
+                    T(status, hk7Var);
+                    break;
+                } else if (i == 2) {
+                    Status status2 = (Status) ocd.a(parcel, Status.CREATOR);
+                    jk7 jk7Var = (jk7) ocd.a(parcel, jk7.CREATOR);
+                    ocd.d(parcel);
+                    V(status2, jk7Var);
+                    break;
+                } else {
+                    if (i == 3) {
+                        ocd.d(parcel);
+                        u5d.b();
+                    } else if (i == 4) {
+                        ocd.d(parcel);
+                        u5d.b();
+                    }
+                    break;
+                }
+            default:
+                switch (i) {
+                    case 3:
+                        ocd.d(parcel);
+                        break;
+                    case 4:
+                        ocd.d(parcel);
+                        break;
+                    case 6:
+                        ocd.d(parcel);
+                        break;
+                    case 7:
+                        ocd.d(parcel);
+                        break;
+                    case 8:
+                        mdd mddVar = (mdd) ocd.a(parcel, mdd.CREATOR);
+                        ocd.d(parcel);
+                        U(mddVar);
+                        break;
+                    case 9:
+                        ocd.d(parcel);
+                        break;
+                }
+                parcel2.writeNoException();
+                break;
+        }
+        return true;
     }
 }

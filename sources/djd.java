@@ -1,32 +1,29 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class djd extends chd {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public djd(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+public final class djd implements wr2, cu3 {
+    @Override // wr2
+    public final Object X(dn2 dn2Var) {
+        return new w64(dn2Var.c(xj7.class));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        bff.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.w;
+    @Override // cu3
+    public final bd0 a(Context context, String str, bu3 bu3Var) {
+        bd0 bd0Var = new bd0();
+        int a = bu3Var.a(context, str, true);
+        bd0Var.b = a;
+        if (a != 0) {
+            bd0Var.c = 1;
+            return bd0Var;
+        }
+        int b = bu3Var.b(context, str);
+        bd0Var.a = b;
+        if (b != 0) {
+            bd0Var.c = -1;
+        }
+        return bd0Var;
     }
 }

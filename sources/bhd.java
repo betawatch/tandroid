@@ -1,60 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import android.os.Looper;
+import android.os.Parcel;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class bhd extends lhd {
-    public final transient lhd r;
+public final class bhd extends n9d {
+    public static final oh6 d = new oh6("AppVisibilityProxy", null);
+    public static final boolean e = true;
+    public final Set b;
+    public byte c;
 
-    public bhd(lhd lhdVar) {
-        super((byte) 3);
-        this.r = lhdVar;
+    public bhd() {
+        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
+        this.b = DesugarCollections.synchronizedSet(new HashSet());
+        this.c = e ? (byte) 1 : (byte) 0;
     }
 
-    @Override // lhd, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        lhd lhdVar = this.r;
-        qef.a(i, lhdVar.size());
-        return lhdVar.get((lhdVar.size() - 1) - i);
-    }
-
-    @Override // lhd, java.util.List
-    public final int indexOf(Object obj) {
-        int lastIndexOf = this.r.lastIndexOf(obj);
-        if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
+    @Override // n9d
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            jv7 jv7Var = new jv7(this);
+            parcel2.writeNoException();
+            tqd.d(parcel2, jv7Var);
+            return true;
         }
-        return -1;
-    }
-
-    @Override // lhd, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int indexOf = this.r.indexOf(obj);
-        if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
+        Set set = this.b;
+        oh6 oh6Var = d;
+        byte b = 0;
+        if (i == 2) {
+            Log.i(oh6Var.a, oh6Var.d("onAppEnteredForeground", new Object[0]));
+            this.c = (byte) 1;
+            Iterator it = set.iterator();
+            while (it.hasNext()) {
+                ((ald) it.next()).a.m();
+            }
+            parcel2.writeNoException();
+            return true;
         }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override // lhd
-    public final lhd y() {
-        return this.r;
-    }
-
-    @Override // lhd, java.util.List
-    /* renamed from: z */
-    public final lhd subList(int i, int i2) {
-        lhd lhdVar = this.r;
-        qef.b(i, i2, lhdVar.size());
-        return lhdVar.subList(lhdVar.size() - i2, lhdVar.size() - i).y();
+        if (i != 3) {
+            if (i != 4) {
+                return false;
+            }
+            parcel2.writeNoException();
+            parcel2.writeInt(12451000);
+            return true;
+        }
+        Log.i(oh6Var.a, oh6Var.d("onAppEnteredBackground", new Object[0]));
+        this.c = (byte) 2;
+        Iterator it2 = set.iterator();
+        while (it2.hasNext()) {
+            dld dldVar = ((ald) it2.next()).a;
+            dld.f.b("Stopping RouteDiscovery.", new Object[0]);
+            dldVar.c.clear();
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                xhb xhbVar = dldVar.e;
+                oz6 oz6Var = (oz6) xhbVar.c;
+                if (oz6Var == null) {
+                    oz6Var = oz6.d((Context) xhbVar.b);
+                    xhbVar.c = oz6Var;
+                }
+                oz6Var.h(dldVar);
+            } else {
+                new vd9(Looper.getMainLooper(), (byte) 3).post(new hkd(dldVar, b));
+            }
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

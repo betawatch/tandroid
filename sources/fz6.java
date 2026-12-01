@@ -1,170 +1,48 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.os.RemoteException;
-import android.util.Log;
-import j$.util.Objects;
+import android.os.Bundle;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class fz6 {
-    public final Context a;
-    public boolean b;
-    public boolean c;
-    public final Object d;
-    public final Object e;
-    public Object f;
-    public Object h;
-    public Object n;
+public final class fz6 {
+    public ArrayList a;
 
-    public fz6(Context context, mi4 mi4Var) {
-        this.e = new d1(this, (byte) 10);
-        if (context == null) {
-            ue6.j("context must not be null");
-            throw null;
-        }
-        this.a = context;
-        if (mi4Var == null) {
-            this.d = new mi4((Object) new ComponentName(context, getClass()), (byte) 17);
-        } else {
-            this.d = mi4Var;
-        }
+    public fz6(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    public dz6 c(String str) {
-        if (str != null) {
-            return null;
-        }
-        ue6.j("initialMemberRouteId cannot be null.");
-        return null;
-    }
-
-    public abstract ez6 d(String str);
-
-    public ez6 e(String str, String str2) {
-        if (str == null) {
-            ue6.j("routeId cannot be null");
-            return null;
-        }
-        if (str2 != null) {
-            return d(str);
-        }
-        ue6.j("routeGroupId cannot be null");
-        return null;
-    }
-
-    public abstract void f(ky6 ky6Var);
-
-    public final void g(fq4 fq4Var) {
-        pz6.b();
-        if (((fq4) this.n) != fq4Var) {
-            this.n = fq4Var;
-            if (this.c) {
-                return;
-            }
-            this.c = true;
-            ((d1) this.e).sendEmptyMessage(1);
-        }
-    }
-
-    public final void h(ky6 ky6Var) {
-        pz6.b();
-        if (Objects.equals((ky6) this.h, ky6Var)) {
+    public final void a(ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
             return;
         }
-        this.h = ky6Var;
-        if (this.b) {
-            return;
-        }
-        this.b = true;
-        ((d1) this.e).sendEmptyMessage(2);
-    }
-
-    public abstract Object i(eu3 eu3Var, Context context);
-
-    public abstract void j();
-
-    public final boolean k() {
-        return m() != null;
-    }
-
-    public final void l() {
-        synchronized (this.d) {
-            if (this.n == null) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str = (String) obj;
+            if (str == null) {
+                te6.i("category must not be null");
                 return;
             }
-            try {
-                j();
-            } catch (RemoteException e) {
-                Log.e((String) this.e, "Could not finalize native handle", e);
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                this.a = arrayList2;
+            }
+            if (!arrayList2.contains(str)) {
+                this.a.add(str);
             }
         }
     }
 
-    public final Object m() {
-        eu3 eu3Var;
-        synchronized (this.d) {
-            Object obj = this.n;
-            if (obj != null) {
-                return obj;
-            }
-            try {
-                eu3Var = eu3.c(this.a, eu3.c, (String) this.f);
-            } catch (bu3 unused) {
-                String concat = "com.google.android.gms.vision.".concat((String) this.h);
-                if (Log.isLoggable("Vision", 3)) {
-                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
-                }
-                try {
-                    eu3Var = eu3.c(this.a, eu3.b, concat);
-                } catch (bu3 e) {
-                    wwe.a(e, "Error loading optional module %s", concat);
-                    if (!this.b) {
-                        String str = (String) this.h;
-                        if (Log.isLoggable("Vision", 3)) {
-                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
-                        }
-                        String str2 = (String) this.h;
-                        Intent intent = new Intent();
-                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
-                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-                        this.a.sendBroadcast(intent);
-                        this.b = true;
-                    }
-                    eu3Var = null;
-                }
-            }
-            if (eu3Var != null) {
-                try {
-                    this.n = i(eu3Var, this.a);
-                } catch (RemoteException | bu3 e2) {
-                    Log.e((String) this.e, "Error creating remote native handle", e2);
-                }
-            }
-            boolean z = this.c;
-            Object obj2 = this.n;
-            if (z) {
-                if (obj2 != null) {
-                    Log.w((String) this.e, "Native handle is now available.");
-                }
-            } else if (obj2 == null) {
-                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
-                this.c = true;
-            }
-            return this.n;
+    public final gz6 b() {
+        if (this.a == null) {
+            return gz6.c;
         }
-    }
-
-    public fz6(Context context, String str, String str2) {
-        this.d = new Object();
-        this.b = false;
-        this.c = false;
-        this.a = context;
-        this.e = str;
-        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
-        this.h = str2;
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new gz6(bundle, this.a);
     }
 }

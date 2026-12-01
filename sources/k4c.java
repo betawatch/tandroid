@@ -1,67 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class k4c extends fd3 {
-    public Runnable F;
-    public int G;
-    public final /* synthetic */ w4c H;
+public final class k4c extends w4c {
+    public final /* synthetic */ y4c p3;
 
-    public k4c(w4c w4cVar) {
-        this.H = w4cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k4c(y4c y4cVar, Context context) {
+        super(y4cVar, context);
+        this.p3 = y4cVar;
     }
 
-    @Override // fd3
-    public final void F() {
-        if (this.G == -1) {
-            this.G = this.H.getNotificationCenter().p(null, this.G, false);
-            Runnable runnable = this.F;
-            if (runnable != null) {
-                gl.r(runnable);
-                this.F = null;
-            }
-        }
+    @Override // ub9
+    public final boolean W0() {
+        ArrayList arrayList = this.p3.b;
+        return (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((q4c) arrayList.get(0)).c == null || ((q4c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
     }
 
-    @Override // fd3
-    public final void N() {
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            gl.r(runnable);
-            this.F = null;
-        }
-        j4c j4cVar = new j4c(this, (byte) 0);
-        this.F = j4cVar;
-        gl.d3(j4cVar);
-    }
-
-    @Override // fd3, gc9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            gl.r(runnable);
-        }
-        j4c j4cVar = new j4c(this, (byte) 1);
-        this.F = j4cVar;
-        gl.d3(j4cVar);
-    }
-
-    @Override // fd3
-    public final void z(yc9 yc9Var) {
-        w4c w4cVar = this.H;
-        t4c t4cVar = w4cVar.d1;
-        if (t4cVar == yc9Var.a) {
-            t4cVar.setTranslationX(0.0f);
-            b4c b4cVar = w4cVar.P;
-            if (b4cVar != null) {
-                b4cVar.G.clear();
-            }
-            t4c t4cVar2 = w4cVar.d1;
-            if (yo8.A(t4cVar2)) {
-                t4cVar2.setTopicIcon(t4cVar2.d5);
-            }
-            w4cVar.d1 = null;
-        }
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.p3.z0();
     }
 }

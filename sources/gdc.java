@@ -1,39 +1,61 @@
 // default package
 
-import android.text.TextPaint;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class gdc extends jdc {
-    public static boolean h = true;
-    public final int e;
-    public final urb f;
+public abstract class gdc {
+    public final int a;
 
-    public gdc(String str, int i, urb urbVar) {
-        super(str, (urb) null);
-        this.e = i;
-        this.f = urbVar;
+    public gdc() {
+        int i = hdc.K;
+        hdc.K = i + 1;
+        this.a = i;
     }
 
-    @Override // jdc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i == 1) {
-                textPaint.setColor(ctb.w0(null, z ? ctb.Yc : ctb.Wc, false));
-            } else {
-                textPaint.setColor(ctb.w0(null, z ? ctb.Xc : ctb.Vc, false));
-            }
+    public static void h(gdc gdcVar) {
+        if (hdc.M == null) {
+            hdc.M = new HashMap();
         }
-        urb urbVar = this.f;
-        if (urbVar != null) {
-            urbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+        if (hdc.L == null) {
+            hdc.L = new LongSparseArray();
         }
+        Class<?> cls = gdcVar.getClass();
+        if (hdc.M.containsKey(cls)) {
+            return;
+        }
+        hdc.M.put(cls, gdcVar);
+        hdc.L.put(gdcVar.a, gdcVar);
+    }
+
+    public boolean c(hdc hdcVar, hdc hdcVar2) {
+        return hdcVar.J(hdcVar2);
+    }
+
+    public View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        o5 o5Var = new o5(i, atbVar, context);
+        o5Var.setLayoutParams(vxe.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(hdc hdcVar, hdc hdcVar2) {
+        return hdcVar.K(hdcVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof so9);
+    }
+
+    public boolean g() {
+        return this instanceof r22;
+    }
+
+    public void a(ub9 ub9Var, View view, hdc hdcVar) {
+    }
+
+    public void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
     }
 }

@@ -9,7 +9,7 @@ import android.graphics.RectF;
 import android.view.View;
 import org.telegram.ui.BubbleActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class v43 extends View {
     public final Paint a;
@@ -41,7 +41,7 @@ public final class v43 extends View {
         int currentWidth;
         int currentHeight;
         boolean z;
-        kr6 kr6Var;
+        jr6 jr6Var;
         float f;
         float f2;
         float f3;
@@ -49,7 +49,7 @@ public final class v43 extends View {
         w43 w43Var = this.d;
         o43 o43Var = w43Var.h;
         int[] iArr = w43Var.y;
-        jgb jgbVar = w43Var.a;
+        kgb kgbVar = w43Var.a;
         if (w43Var.b == null) {
             return;
         }
@@ -60,8 +60,8 @@ public final class v43 extends View {
         canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         if (w43Var.s < 1.0f) {
             this.b.rewind();
-            float width = jgbVar.getWidth();
-            float height = jgbVar.getHeight();
+            float width = kgbVar.getWidth();
+            float height = kgbVar.getHeight();
             RectF rectF = this.c;
             rectF.set(0.0f, 0.0f, width, height);
             int[] iArr2 = w43Var.x;
@@ -82,15 +82,15 @@ public final class v43 extends View {
                 w43Var.b.getLocationOnScreen(iArr);
             }
             canvas.translate(iArr[0] * f6, iArr[1] * f6);
-            kr6 kr6Var2 = w43Var.b.J0;
-            if (kr6Var2 != null) {
-                f4 = kr6Var2.e;
-                f3 = kr6Var2.f;
+            jr6 jr6Var2 = w43Var.b.J0;
+            if (jr6Var2 != null) {
+                f4 = jr6Var2.e;
+                f3 = jr6Var2.f;
             } else {
                 f3 = 1.0f;
                 f4 = 1.0f;
             }
-            float S1 = gl.S1(1.0f, (w43Var.b.getScaleX() * (r9.getWidth() / f4)) / jgbVar.getWidth(), f6);
+            float S1 = gl.S1(1.0f, (w43Var.b.getScaleX() * (r9.getWidth() / f4)) / kgbVar.getWidth(), f6);
             canvas.scale(S1, S1);
             canvas.rotate(w43Var.b.getRotation() * f6);
             canvas.translate(((w43Var.b.getContentWidth() * f4) / 2.0f) * f6, ((w43Var.b.getContentHeight() * f3) / 2.0f) * f6);
@@ -99,10 +99,10 @@ public final class v43 extends View {
         if (f6 > 0.0f) {
             float contentWidth = w43Var.b.getContentWidth();
             float contentHeight = w43Var.b.getContentHeight();
-            kr6 kr6Var3 = w43Var.b.J0;
-            if (kr6Var3 != null) {
-                f2 = kr6Var3.e;
-                f = kr6Var3.f;
+            jr6 jr6Var3 = w43Var.b.J0;
+            if (jr6Var3 != null) {
+                f2 = jr6Var3.e;
+                f = jr6Var3.f;
             } else {
                 f = 1.0f;
                 f2 = 1.0f;
@@ -120,7 +120,7 @@ public final class v43 extends View {
             currentHeight = currentWidth;
             currentWidth = currentHeight;
         }
-        float A = of4.A(a53Var.l, 1.0f, f6, 1.0f);
+        float A = nf4.A(a53Var.l, 1.0f, f6, 1.0f);
         float f7 = currentWidth;
         float containerWidth = getContainerWidth() / f7;
         float f8 = currentHeight;
@@ -129,18 +129,18 @@ public final class v43 extends View {
         }
         canvas.translate(a53Var.d * 1.0f, a53Var.e * 1.0f);
         float f9 = (a53Var.f / A) * containerWidth;
-        fe8 fe8Var = w43Var.b;
-        float S15 = (fe8Var == null || (kr6Var = fe8Var.J0) == null) ? gl.S1(1.0f, f9, f5) : gl.S1(kr6Var.c, f9, f5);
+        ge8 ge8Var = w43Var.b;
+        float S15 = (ge8Var == null || (jr6Var = ge8Var.J0) == null) ? gl.S1(1.0f, f9, f5) : gl.S1(jr6Var.c, f9, f5);
         canvas.scale(S15, S15);
         canvas.translate(a53Var.b * f7 * 1.0f, a53Var.c * f8 * 1.0f);
         float e = w43Var.d.e(false, i) + w43Var.b.getOrientation() + a53Var.g;
-        kr6 kr6Var4 = w43Var.b.J0;
-        canvas.rotate(kr6Var4 == null ? gl.S1(0.0f, e, w43Var.s) : gl.S1(kr6Var4.d + kr6Var4.k, e, w43Var.s));
+        jr6 jr6Var4 = w43Var.b.J0;
+        canvas.rotate(jr6Var4 == null ? gl.S1(0.0f, e, w43Var.s) : gl.S1(jr6Var4.d + jr6Var4.k, e, w43Var.s));
         canvas.rotate(w43Var.b.getOrientation());
         lm lmVar = w43Var.c;
         if (w43Var.F) {
-            kr6 kr6Var5 = w43Var.b.J0;
-            if (kr6Var5 != null && kr6Var5.l) {
+            jr6 jr6Var5 = w43Var.b.J0;
+            if (jr6Var5 != null && jr6Var5.l) {
                 z = true;
             }
             z = false;
@@ -153,11 +153,11 @@ public final class v43 extends View {
         }
         canvas.scale(gl.S1(1.0f, -1.0f, lmVar.d(z)), 1.0f);
         canvas.translate((-w43Var.b.getContentWidth()) / 2.0f, (-w43Var.b.getContentHeight()) / 2.0f);
-        fe8 fe8Var2 = w43Var.b;
-        Paint paint2 = fe8Var2.H0;
-        Bitmap bitmap = fe8Var2.C0;
+        ge8 ge8Var2 = w43Var.b;
+        Paint paint2 = ge8Var2.H0;
+        Bitmap bitmap = ge8Var2.C0;
         if (bitmap != null) {
-            paint2.setAlpha(nr7.d4);
+            paint2.setAlpha(or7.d4);
             canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
         }
         canvas.restore();

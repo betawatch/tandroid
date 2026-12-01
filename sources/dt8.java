@@ -1,34 +1,92 @@
 // default package
 
 import android.content.Context;
+import android.os.Process;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class dt8 implements l19 {
-    public final /* synthetic */ byte a = 0;
-    public final l19 b;
-    public final fo3 c;
+public final class dt8 {
+    public final Context a;
+    public final wlb b;
+    public final int c;
+    public final wlb d;
+    public final wlb e;
+    public boolean f;
 
-    public dt8(fo3 fo3Var, l19 l19Var) {
-        this.c = fo3Var;
-        this.b = l19Var;
+    public dt8(Context context, bic bicVar) {
+        context.getClass();
+        bicVar.getClass();
+        this.a = context;
+        final byte b = 0;
+        this.b = new wlb(new qt4(this) { // from class: ct8
+            public final /* synthetic */ dt8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // qt4
+            public final Object invoke() {
+                byte b2 = b;
+                dt8 dt8Var = this.b;
+                switch (b2) {
+                    case 0:
+                        return ((ft8) dt8Var.e.getValue()).a;
+                    default:
+                        return t4.f(dt8Var.a);
+                }
+            }
+        });
+        this.c = Process.myPid();
+        this.d = new wlb(new jr2(bicVar, (byte) 2));
+        final byte b2 = 1;
+        this.e = new wlb(new qt4(this) { // from class: ct8
+            public final /* synthetic */ dt8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // qt4
+            public final Object invoke() {
+                byte b22 = b2;
+                dt8 dt8Var = this.b;
+                switch (b22) {
+                    case 0:
+                        return ((ft8) dt8Var.e.getValue()).a;
+                    default:
+                        return t4.f(dt8Var.a);
+                }
+            }
+        });
     }
 
-    @Override // m19
-    public final Object get() {
-        byte b = this.a;
-        fo3 fo3Var = this.c;
-        l19 l19Var = this.b;
-        switch (b) {
-            case 0:
-                return new ct8((Context) fo3Var.b, (yhc) l19Var.get());
-            default:
-                return new ve9((rr) l19Var.get(), (qy2) fo3Var.b);
+    public final String a() {
+        return (String) this.b.getValue();
+    }
+
+    public final Map b(Map map) {
+        wlb wlbVar = this.d;
+        if (map == null) {
+            Map singletonMap = Collections.singletonMap(a(), new bt8(Process.myPid(), (String) wlbVar.getValue()));
+            singletonMap.getClass();
+            return singletonMap;
         }
-    }
-
-    public dt8(l19 l19Var, fo3 fo3Var) {
-        this.b = l19Var;
-        this.c = fo3Var;
+        LinkedHashMap linkedHashMap = new LinkedHashMap(map);
+        linkedHashMap.put(a(), new bt8(Process.myPid(), (String) wlbVar.getValue()));
+        int size = linkedHashMap.size();
+        if (size == 0) {
+            return g44.a;
+        }
+        if (size != 1) {
+            return new LinkedHashMap(linkedHashMap);
+        }
+        Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+        Map singletonMap2 = Collections.singletonMap(entry.getKey(), entry.getValue());
+        singletonMap2.getClass();
+        return singletonMap2;
     }
 }

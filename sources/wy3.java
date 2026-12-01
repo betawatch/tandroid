@@ -1,69 +1,50 @@
 // default package
 
 import android.text.InputFilter;
-import android.text.Selection;
-import android.text.Spannable;
+import android.text.Spanned;
 import android.widget.TextView;
-import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wy3 extends ny3 {
-    public final WeakReference a;
-    public final WeakReference b;
+public final class wy3 implements InputFilter {
+    public final TextView a;
+    public vy3 b;
 
-    public wy3(TextView textView, xy3 xy3Var) {
-        this.a = new WeakReference(textView);
-        this.b = new WeakReference(xy3Var);
+    public wy3(TextView textView) {
+        this.a = textView;
     }
 
-    @Override // ny3
-    public final void a() {
-        InputFilter[] filters;
-        int length;
-        TextView textView = (TextView) this.a.get();
-        InputFilter inputFilter = (InputFilter) this.b.get();
-        if (inputFilter == null || textView == null || (filters = textView.getFilters()) == null) {
-            return;
-        }
-        for (InputFilter inputFilter2 : filters) {
-            if (inputFilter2 == inputFilter) {
-                if (textView.isAttachedToWindow()) {
-                    CharSequence text = textView.getText();
-                    qy3 a = qy3.a();
-                    if (text == null) {
-                        length = 0;
-                    } else {
-                        a.getClass();
-                        length = text.length();
-                    }
-                    CharSequence e = a.e(0, length, text);
-                    if (text != e) {
-                        int selectionStart = Selection.getSelectionStart(e);
-                        int selectionEnd = Selection.getSelectionEnd(e);
-                        textView.setText(e);
-                        if (e instanceof Spannable) {
-                            Spannable spannable = (Spannable) e;
-                            if (selectionStart < 0) {
-                                if (selectionEnd >= 0) {
-                                    Selection.setSelection(spannable, selectionEnd);
-                                    return;
-                                }
-                                return;
-                            } else if (selectionEnd >= 0) {
-                                Selection.setSelection(spannable, selectionStart, selectionEnd);
-                                return;
-                            } else {
-                                Selection.setSelection(spannable, selectionStart);
-                                return;
-                            }
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
+    
+        if (r1 != 3) goto L24;
+     */
+    @Override // android.text.InputFilter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        TextView textView = this.a;
+        if (!textView.isInEditMode()) {
+            int b = py3.a().b();
+            if (b != 0) {
+                if (b == 1) {
+                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
+                        if (i != 0 || i2 != charSequence.length()) {
+                            charSequence = charSequence.subSequence(i, i2);
                         }
-                        return;
+                        return py3.a().e(0, charSequence.length(), charSequence);
                     }
-                    return;
                 }
-                return;
             }
+            py3 a = py3.a();
+            vy3 vy3Var = this.b;
+            if (vy3Var == null) {
+                vy3Var = new vy3(textView, this);
+                this.b = vy3Var;
+            }
+            a.f(vy3Var);
+            return charSequence;
         }
+        return charSequence;
     }
 }

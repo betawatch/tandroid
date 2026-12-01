@@ -1,6 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class t3e extends i33 {
     public final vj7 b;
@@ -12,8 +14,9 @@ public final class t3e extends i33 {
 
     @Override // i33
     public final Object a(Object obj) {
-        zof b = hpf.b();
-        vj7 vj7Var = this.b;
-        return new exe(vj7Var, (gjb) obj, b, new pob(vj7Var.b(), (byte) 23));
+        kp5 kp5Var = (kp5) obj;
+        Context b = this.b.b();
+        y25.b.getClass();
+        return new tme(kp5Var, r35.a(b) >= 204700000 ? new ztc(b, kp5Var) : new c41(b, kp5Var), uff.c());
     }
 }

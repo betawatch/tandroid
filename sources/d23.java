@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class d23 {
     public final /* synthetic */ byte a;
@@ -11,7 +11,7 @@ public final class d23 {
         this.a = b;
         switch (b) {
             case 1:
-                w1f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+                x1f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
                 this.b = str;
                 this.c = (str2 == null || str2.length() <= 0) ? null : str2;
                 return;
@@ -21,7 +21,7 @@ public final class d23 {
                 if (str.length() > 0) {
                     return;
                 }
-                ue6.j("userId should not be empty");
+                te6.i("userId should not be empty");
                 throw null;
         }
     }

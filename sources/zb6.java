@@ -10,7 +10,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class zb6 extends Drawable {
     public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
@@ -28,7 +28,7 @@ public final class zb6 extends Drawable {
         Paint paint2 = new Paint(1);
         this.b = paint2;
         this.c = new RectF();
-        this.g = nr7.d4;
+        this.g = or7.d4;
         this.e = z;
         this.d = z ? 1.0f : 0.0f;
         paint.setColor(-1);
@@ -66,7 +66,7 @@ public final class zb6 extends Drawable {
         this.f = ofFloat;
         ofFloat.setDuration(z ? 420L : 340L);
         this.f.setInterpolator(q53.h);
-        this.f.addUpdateListener(new dh4(this, (byte) 22));
+        this.f.addUpdateListener(new ch4(this, (byte) 22));
         this.f.start();
     }
 
@@ -89,7 +89,7 @@ public final class zb6 extends Drawable {
         Paint paint3 = this.b;
         paint3.setStrokeWidth(1.5f * M);
         Canvas canvas3 = canvas;
-        int saveLayerAlpha = canvas3.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, nr7.d4);
+        int saveLayerAlpha = canvas3.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, or7.d4);
         float f2 = 12.0f * min;
         canvas3.translate(bounds.centerX() - f2, bounds.centerY() - f2);
         boolean z = this.e;
@@ -115,7 +115,7 @@ public final class zb6 extends Drawable {
                         paint = paint2;
                     } else {
                         float f6 = fArr[0];
-                        float A = of4.A(fArr[1], f6, f, f6);
+                        float A = nf4.A(fArr[1], f6, f, f6);
                         float f7 = fArr[2] * min;
                         paint = paint2;
                         canvas3.drawLine(f6 * min, f7, A * min, f7, paint);

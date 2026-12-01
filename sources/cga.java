@@ -1,66 +1,57 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
+import java.util.Comparator;
 import java.util.Iterator;
-import java.util.Set;
+import java.util.SortedSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class cga extends AbstractSet {
-    public final /* synthetic */ byte a;
+public final class cga extends bga implements SortedSet {
+    @Override // java.util.SortedSet
+    public final Comparator comparator() {
+        return ((SortedSet) this.a).comparator();
+    }
 
-    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                byte b = 1;
-                if (collection instanceof zr5) {
-                    ie9 ie9Var = (ie9) ((zr5) collection);
-                    yr5 yr5Var = ie9Var.h;
-                    if (yr5Var == null) {
-                        yr5Var = new yr5(ie9Var, b);
-                        ie9Var.h = yr5Var;
-                    }
-                    collection = yr5Var;
-                }
-                boolean z = false;
-                if (!(collection instanceof Set) || collection.size() <= size()) {
-                    Iterator it = collection.iterator();
-                    while (it.hasNext()) {
-                        z |= remove(it.next());
-                    }
-                } else {
-                    Iterator<E> it2 = iterator();
-                    while (it2.hasNext()) {
-                        if (collection.contains(it2.next())) {
-                            it2.remove();
-                            z = true;
-                        }
-                    }
-                }
-                return z;
-            case 1:
-                return bbf.a(this, collection);
-            default:
-                return gbf.a(this, collection);
+    @Override // java.util.SortedSet
+    public final Object first() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        go8 go8Var = this.b;
+        go8Var.getClass();
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (go8Var.apply(next)) {
+                return next;
+            }
+        }
+        a95.m();
+        return null;
+    }
+
+    @Override // java.util.SortedSet
+    public final SortedSet headSet(Object obj) {
+        return new cga(((SortedSet) this.a).headSet(obj), this.b);
+    }
+
+    @Override // java.util.SortedSet
+    public final Object last() {
+        SortedSet sortedSet = (SortedSet) this.a;
+        while (true) {
+            Object last = sortedSet.last();
+            if (this.b.apply(last)) {
+                return last;
+            }
+            sortedSet = sortedSet.headSet(last);
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                break;
-            case 1:
-                collection.getClass();
-                break;
-            default:
-                collection.getClass();
-                break;
-        }
-        return super.retainAll(collection);
+    @Override // java.util.SortedSet
+    public final SortedSet subSet(Object obj, Object obj2) {
+        return new cga(((SortedSet) this.a).subSet(obj, obj2), this.b);
+    }
+
+    @Override // java.util.SortedSet
+    public final SortedSet tailSet(Object obj) {
+        return new cga(((SortedSet) this.a).tailSet(obj), this.b);
     }
 }

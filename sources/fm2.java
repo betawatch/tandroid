@@ -7,9 +7,9 @@ import android.view.KeyEvent;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class fm2 extends bc9 {
+public final class fm2 extends cc9 {
     public final /* synthetic */ byte c;
     public final /* synthetic */ Context d;
     public final /* synthetic */ Object e;
@@ -22,24 +22,24 @@ public final class fm2 extends bc9 {
         this.e = obj;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         switch (this.c) {
             case 0:
                 return dm2.a().size();
             default:
-                return ((aa7) this.f).N.size();
+                return ((z97) this.f).N.size();
         }
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
         byte b = this.c;
         KeyEvent.Callback callback = this.f;
         int i2 = 0;
         switch (b) {
             case 0:
-                gm2 gm2Var = (gm2) yc9Var.a;
+                gm2 gm2Var = (gm2) zc9Var.a;
                 dm2 dm2Var = (dm2) dm2.a().get(i);
                 boolean z = i == gm2Var.s;
                 gm2Var.setDrawable(new em2(dm2Var, false));
@@ -47,51 +47,51 @@ public final class fm2 extends bc9 {
                 gm2Var.s = i;
                 break;
             default:
-                aa7 aa7Var = (aa7) callback;
-                ArrayList arrayList = aa7Var.N;
-                a87 a87Var = (a87) arrayList.get((b() - 1) - i);
-                yc2 yc2Var = (yc2) yc9Var.a;
-                v77 j = aa7Var.j(a87Var);
+                z97 z97Var = (z97) callback;
+                ArrayList arrayList = z97Var.N;
+                z77 z77Var = (z77) arrayList.get((b() - 1) - i);
+                yc2 yc2Var = (yc2) zc9Var.a;
+                u77 j = z97Var.j(z77Var);
                 yc2Var.setInvalidatesParent(j != null);
-                yc2Var.z3(a87Var, j, false, false, false, false);
-                if (!aa7Var.P.i() && arrayList.size() >= 10) {
+                yc2Var.z3(z77Var, j, false, false, false, false);
+                if (!z97Var.P.i() && arrayList.size() >= 10) {
                     i2 = arrayList.size() % 10;
                 }
-                if (i == i2 && !a87Var.m5()) {
-                    aa7Var.Q = yc2Var;
+                if (i == i2 && !z77Var.m5()) {
+                    z97Var.Q = yc2Var;
                     Point point = gl.q;
                     yc2Var.B3(point.x, point.y);
-                    aa7Var.R = a87Var.e1();
+                    z97Var.R = z77Var.e1();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
         byte b = this.c;
         Context context = this.d;
         switch (b) {
             case 0:
                 gm2 gm2Var = new gm2((Activity) context);
-                gm2Var.setLayoutParams(new kc9(gl.M(46.0f), gl.M(56.0f)));
-                gm2Var.setBackground(ctb.f0(553648127, 1, -1));
-                return new db9(gm2Var);
+                gm2Var.setLayoutParams(new lc9(gl.M(46.0f), gl.M(56.0f)));
+                gm2Var.setBackground(etb.f0(553648127, 1, -1));
+                return new eb9(gm2Var);
             default:
-                aa7 aa7Var = (aa7) this.f;
-                z97 z97Var = new z97(aa7Var, context, aa7Var.c, (ysb) this.e);
-                z97Var.setDelegate(new qi5((byte) 22));
-                return new db9(z97Var);
+                z97 z97Var = (z97) this.f;
+                y97 y97Var = new y97(z97Var, context, z97Var.c, (atb) this.e);
+                y97Var.setDelegate(new pi5((byte) 22));
+                return new eb9(y97Var);
         }
     }
 
-    @Override // bc9
-    public final void y(yc9 yc9Var) {
+    @Override // cc9
+    public final void y(zc9 zc9Var) {
         switch (this.c) {
             case 0:
-                gm2 gm2Var = (gm2) yc9Var.a;
-                ((qm4) this.e).a(gm2Var);
+                gm2 gm2Var = (gm2) zc9Var.a;
+                ((pm4) this.e).a(gm2Var);
                 int i = gm2Var.s;
                 if (i >= 0 && i < dm2.a().size()) {
                     dm2 dm2Var = (dm2) dm2.a().get(gm2Var.s);
@@ -103,12 +103,12 @@ public final class fm2 extends bc9 {
         }
     }
 
-    @Override // bc9
-    public final void z(yc9 yc9Var) {
+    @Override // cc9
+    public final void z(zc9 zc9Var) {
         switch (this.c) {
             case 0:
-                qm4 qm4Var = (qm4) this.e;
-                qm4Var.d.remove((gm2) yc9Var.a);
+                pm4 pm4Var = (pm4) this.e;
+                pm4Var.d.remove((gm2) zc9Var.a);
                 break;
         }
     }

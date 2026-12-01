@@ -1,26 +1,97 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class fdd extends c4 {
-    public static final Parcelable.Creator<fdd> CREATOR = new kbd((byte) 11);
-    public final int a;
-    public final sdd b;
+public final class fdd extends mcd {
+    public final bpb b;
+    public final TaskCompletionSource c;
+    public final mof d;
 
-    public fdd(int i, sdd sddVar) {
-        this.a = i;
-        this.b = sddVar;
+    public fdd(int i, bpb bpbVar, TaskCompletionSource taskCompletionSource, mof mofVar) {
+        super(i);
+        this.c = taskCompletionSource;
+        this.b = bpbVar;
+        this.d = mofVar;
+        if (i == 2 && bpbVar.b) {
+            te6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+            throw null;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        x3f.k(parcel, 2, this.b, i);
-        x3f.s(parcel, r);
+    @Override // hdd
+    public final void a(Status status) {
+        Exception a;
+        switch (this.d.a) {
+            case 13:
+                a = rwd.a(status);
+                break;
+            default:
+                int i = status.a;
+                int i2 = status.a;
+                String str = status.b;
+                if (i != 8) {
+                    if (str == null) {
+                        str = i3e.a(i2);
+                    }
+                    a = new ek4(str);
+                    break;
+                } else {
+                    if (str == null) {
+                        str = i3e.a(i2);
+                    }
+                    a = new f40(str);
+                    break;
+                }
+        }
+        this.c.trySetException(a);
+    }
+
+    @Override // hdd
+    public final void b(RuntimeException runtimeException) {
+        this.c.trySetException(runtimeException);
+    }
+
+    @Override // hdd
+    public final void c(qob qobVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) qobVar.c;
+        TaskCompletionSource taskCompletionSource = this.c;
+        map.put(taskCompletionSource, valueOf);
+        taskCompletionSource.getTask().addOnCompleteListener(new xhb(qobVar, taskCompletionSource));
+    }
+
+    @Override // hdd
+    public final void d(ecd ecdVar) {
+        TaskCompletionSource taskCompletionSource = this.c;
+        try {
+            this.b.c(ecdVar.b, taskCompletionSource);
+        } catch (DeadObjectException e) {
+            throw e;
+        } catch (RemoteException e2) {
+            a(hdd.e(e2));
+        } catch (RuntimeException e3) {
+            taskCompletionSource.trySetException(e3);
+        }
+    }
+
+    @Override // mcd
+    public final ga4[] f(ecd ecdVar) {
+        return this.b.a;
+    }
+
+    @Override // mcd
+    public final boolean g(ecd ecdVar) {
+        return this.b.b;
+    }
+
+    @Override // mcd
+    public final int h(ecd ecdVar) {
+        return this.b.c;
     }
 }

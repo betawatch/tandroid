@@ -1,20 +1,53 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class nid {
-    public static final nid a;
-    public static final /* synthetic */ nid[] b;
+import j$.util.Objects;
 
-    static {
-        nid nidVar = new nid("DEFAULT", 0);
-        a = nidVar;
-        b = new nid[]{nidVar, new nid("SIGNED", 1), new nid("FIXED", 2)};
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class nid extends dhd {
+    public static final nid w = new nid(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public nid(int i, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public static nid[] values() {
-        return (nid[]) b.clone();
+    @Override // java.util.List
+    public final Object get(int i) {
+        cff.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // dhd, u9d
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // u9d
+    public final int q() {
+        return this.s;
+    }
+
+    @Override // u9d
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // u9d
+    public final Object[] v() {
+        return this.r;
     }
 }

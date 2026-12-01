@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class t30 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,15 +21,15 @@ public final /* synthetic */ class t30 implements Runnable {
         switch (b) {
             case 0:
                 y30 y30Var = (y30) ni2Var.c;
-                String str = jhc.a;
-                kb3 kb3Var = ((u74) y30Var).a.s;
+                String str = mhc.a;
+                kb3 kb3Var = ((t74) y30Var).a.s;
                 tj U = kb3Var.U();
                 kb3Var.V(U, 1029, new gb3(U, exc, (byte) 5));
                 break;
             default:
                 y30 y30Var2 = (y30) ni2Var.c;
-                String str2 = jhc.a;
-                kb3 kb3Var2 = ((u74) y30Var2).a.s;
+                String str2 = mhc.a;
+                kb3 kb3Var2 = ((t74) y30Var2).a.s;
                 tj U2 = kb3Var2.U();
                 kb3Var2.V(U2, 1014, new gb3(U2, exc, (byte) 27));
                 break;

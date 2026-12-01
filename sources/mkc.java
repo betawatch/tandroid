@@ -1,25 +1,59 @@
 // default package
 
-import android.graphics.SurfaceTexture;
+import android.content.Context;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface mkc {
-    void onError(okc okcVar, Exception exc);
+public final class mkc extends ud3 {
+    public final /* synthetic */ rkc d;
 
-    void onRenderedFirstFrame();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mkc(rkc rkcVar, Context context) {
+        super(context);
+        this.d = rkcVar;
+    }
 
-    void onRenderedFirstFrame(tj tjVar);
-
-    void onSeekFinished(tj tjVar);
-
-    void onSeekStarted(tj tjVar);
-
-    void onStateChanged(boolean z, int i);
-
-    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
-
-    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
-
-    void onVideoSizeChanged(int i, int i2, int i3, float f);
+    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
+    @Override // ud3
+    public final pb3 b(Context context) {
+        m30 m30Var = new m30(context, (byte) 2);
+        fr9 fr9Var = new fr9();
+        fr9Var.f = this.d;
+        br4 br4Var = new br4();
+        br4Var.e = new float[0];
+        br4Var.b = (byte) 3;
+        br4Var.d = new float[513];
+        br4Var.a = new float[1024];
+        br4Var.c = new float[1024];
+        int[] iArr = new int[1024];
+        br4Var.h = iArr;
+        iArr[0] = 0;
+        int i = 512;
+        int i2 = 1;
+        while (i2 < 1024) {
+            for (int i3 = 0; i3 < i2; i3++) {
+                int[] iArr2 = (int[]) br4Var.h;
+                iArr2[i3 + i2] = iArr2[i3] + i;
+            }
+            i2 <<= 1;
+            i >>= 1;
+        }
+        br4Var.f = new float[1024];
+        br4Var.g = new float[1024];
+        for (int i4 = 0; i4 < 1024; i4++) {
+            double d = (-3.1415927f) / i4;
+            ((float[]) br4Var.f)[i4] = (float) Math.sin(d);
+            ((float[]) br4Var.g)[i4] = (float) Math.cos(d);
+        }
+        fr9Var.c = br4Var;
+        fr9Var.d = new float[1024];
+        fr9Var.a = 0;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
+        fr9Var.e = allocateDirect;
+        allocateDirect.position(0);
+        m30Var.d = new u07(new z20[]{new epb(fr9Var)});
+        return m30Var.b();
+    }
 }

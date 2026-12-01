@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class rh2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -128,7 +128,7 @@ public final class rh2 extends AnimatorListenerAdapter {
                 break;
             case 9:
                 zi3 zi3Var = (zi3) obj;
-                zi3Var.M.Z4(zi3Var.L, 0.0f);
+                zi3Var.M.a5(zi3Var.L, 0.0f);
                 break;
             case 10:
                 yk3 yk3Var = (yk3) obj;
@@ -153,106 +153,106 @@ public final class rh2 extends AnimatorListenerAdapter {
                     xk3VarArr[0] = xk3Var2;
                     xk3VarArr[1] = xk3Var;
                     yk3Var2.A0.j(1.0f, xk3Var2.h);
-                    yk3Var2.o5(false);
-                    yk3Var2.E5(-1, true);
+                    yk3Var2.p5(false);
+                    yk3Var2.F5(-1, true);
                     yk3Var2.f0[0].d.getClass();
                     yk3Var2.f0[1].d.getClass();
                 }
                 yk3Var2.f0[1].setVisibility(8);
-                yk3Var2.i5(true);
+                yk3Var2.j5(true);
                 yk3Var2.j3 = false;
                 yk3Var2.p3 = false;
                 aVar2 = ((e) yk3Var2).actionBar;
                 aVar2.setEnabled(true);
                 yk3Var2.A0.setEnabled(true);
-                yk3Var2.L2(yk3Var2.f0[0]);
+                yk3Var2.M2(yk3Var2.f0[0]);
                 break;
             case 12:
                 super.onAnimationEnd(animator);
                 ((uk3) obj).setScrollEnabled(true);
                 break;
             case 13:
-                en3 en3Var = (en3) ((dn3) obj).b;
-                int i = en3.L;
-                en3Var.c();
+                dn3 dn3Var = (dn3) ((cn3) obj).b;
+                int i = dn3.L;
+                dn3Var.c();
                 break;
             case 14:
-                en3 en3Var2 = (en3) obj;
-                en3Var2.d = null;
-                en3Var2.e();
+                dn3 dn3Var2 = (dn3) obj;
+                dn3Var2.d = null;
+                dn3Var2.e();
                 break;
             case 15:
-                io3 io3Var = (io3) obj;
-                if (io3Var.G0 <= 0.0f && (gu1Var = io3Var.F0) != null && io3Var.H0 == animator) {
-                    gu1Var.t0(io3Var.I0);
-                    io3Var.F0 = null;
+                ho3 ho3Var = (ho3) obj;
+                if (ho3Var.G0 <= 0.0f && (gu1Var = ho3Var.F0) != null && ho3Var.H0 == animator) {
+                    gu1Var.t0(ho3Var.I0);
+                    ho3Var.F0 = null;
                     break;
                 }
                 break;
             case 16:
-                uv3 uv3Var = (uv3) obj;
-                uv3Var.O = false;
-                uv3Var.d.setTranslationY(0.0f);
-                uv3Var.d.setAlpha(0.0f);
-                uv3Var.c();
-                uv3Var.V = 0.0f;
-                uv3Var.k();
+                tv3 tv3Var = (tv3) obj;
+                tv3Var.O = false;
+                tv3Var.d.setTranslationY(0.0f);
+                tv3Var.d.setAlpha(0.0f);
+                tv3Var.c();
+                tv3Var.V = 0.0f;
+                tv3Var.k();
                 break;
             case 17:
-                ((pw3) obj).a.E1 = false;
+                ((ow3) obj).a.E1 = false;
                 break;
             case 18:
                 super.onAnimationEnd(animator);
-                ((nz3) obj).d = null;
+                ((mz3) obj).d = null;
                 break;
             case 19:
-                ((x34) obj).a0 = null;
+                ((w34) obj).a0 = null;
                 break;
             case 20:
                 super.onAnimationEnd(animator);
-                ((g34) obj).n = null;
+                ((f34) obj).n = null;
                 break;
             case 21:
-                p44 p44Var = (p44) obj;
-                if (p44Var.w == animator) {
-                    p44Var.w = null;
+                o44 o44Var = (o44) obj;
+                if (o44Var.w == animator) {
+                    o44Var.w = null;
                     break;
                 }
                 break;
             case 22:
-                yf4 yf4Var = (yf4) obj;
-                FrameLayout frameLayout = yf4Var.b;
-                m81 m81Var = (m81) yf4Var.c;
+                xf4 xf4Var = (xf4) obj;
+                FrameLayout frameLayout = xf4Var.b;
+                m81 m81Var = (m81) xf4Var.c;
                 if (m81Var.getParent() != null) {
                     frameLayout.removeView(m81Var);
                 }
-                frameLayout.getViewTreeObserver().removeOnPreDrawListener((fb) yf4Var.d);
+                frameLayout.getViewTreeObserver().removeOnPreDrawListener((fb) xf4Var.d);
                 break;
             case 23:
-                ((ei4) obj).a();
+                ((di4) obj).a();
                 break;
             case 24:
-                lp4 lp4Var = (lp4) obj;
-                lp4Var.w = 1.0f;
-                lp4Var.invalidate();
+                kp4 kp4Var = (kp4) obj;
+                kp4Var.w = 1.0f;
+                kp4Var.invalidate();
                 break;
             case 25:
                 super.onAnimationEnd(animator);
-                hv4 hv4Var = ((cv4) obj).b;
-                hv4Var.b.d = 0.0f;
-                hv4Var.e0 = null;
-                hv4Var.j(hv4Var.M);
+                gv4 gv4Var = ((bv4) obj).b;
+                gv4Var.b.d = 0.0f;
+                gv4Var.e0 = null;
+                gv4Var.j(gv4Var.M);
                 break;
             case 26:
-                zv4 zv4Var = (zv4) ((nm0) obj).c;
-                zv4Var.G.setVisibility(8);
-                zv4Var.d.setVisibility(8);
+                yv4 yv4Var = (yv4) ((nm0) obj).c;
+                yv4Var.G.setVisibility(8);
+                yv4Var.d.setVisibility(8);
                 break;
             case 27:
-                ((ty4) obj).b.r1.setVisibility(8);
+                ((sy4) obj).b.r1.setVisibility(8);
                 break;
             case 28:
-                jc5 jc5Var = ((nb5) obj).o;
+                jc5 jc5Var = ((mb5) obj).o;
                 jc5 jc5Var2 = jc5.o5;
                 jc5Var.M0();
                 jc5Var.b.invalidate();

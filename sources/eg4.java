@@ -1,36 +1,74 @@
 // default package
 
-import android.content.DialogInterface;
+import android.text.Editable;
+import android.text.TextWatcher;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eg4 implements DialogInterface.OnDismissListener {
+public final class eg4 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+    public boolean b;
+    public final /* synthetic */ EditTextBoldCursor c;
 
     public /* synthetic */ eg4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.c;
         switch (b) {
             case 0:
-                gl.u1(editTextBoldCursor);
-                break;
-            case 1:
-                gl.u1(editTextBoldCursor);
-                break;
-            case 2:
-                gl.u1(editTextBoldCursor);
+                if (!this.b && editable.length() > 32) {
+                    this.b = true;
+                    editable.delete(32, editable.length());
+                    gl.A3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    this.b = false;
+                    break;
+                }
                 break;
             default:
-                gl.u1(editTextBoldCursor);
+                if (!this.b && editable.length() > 40) {
+                    this.b = true;
+                    editable.delete(40, editable.length());
+                    gl.A3(editTextBoldCursor);
+                    try {
+                        editTextBoldCursor.performHapticFeedback(3, 2);
+                    } catch (Exception unused2) {
+                    }
+                    this.b = false;
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

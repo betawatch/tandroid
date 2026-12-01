@@ -4,22 +4,22 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class sp1 extends AnimatorListenerAdapter {
     public final /* synthetic */ nv1 a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ dra c;
+    public final /* synthetic */ era c;
     public final /* synthetic */ boolean d;
     public final /* synthetic */ cv1 e;
     public final /* synthetic */ boolean f;
     public final /* synthetic */ ov1 h;
 
-    public sp1(ov1 ov1Var, nv1 nv1Var, boolean z, dra draVar, boolean z2, cv1 cv1Var, boolean z3) {
+    public sp1(ov1 ov1Var, nv1 nv1Var, boolean z, era eraVar, boolean z2, cv1 cv1Var, boolean z3) {
         this.h = ov1Var;
         this.a = nv1Var;
         this.b = z;
-        this.c = draVar;
+        this.c = eraVar;
         this.d = z2;
         this.e = cv1Var;
         this.f = z3;
@@ -29,27 +29,27 @@ public final class sp1 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         ov1 ov1Var = this.h;
         nv1[] nv1VarArr = ov1Var.R2;
-        dra[] draVarArr = ov1Var.S2;
+        era[] eraVarArr = ov1Var.S2;
         ne0[] ne0VarArr = ov1Var.Q2;
         Object tag = ov1Var.U2.getTag();
         NumberTextView numberTextView = ov1Var.U2;
         if (tag != null) {
             numberTextView.setVisibility(4);
-            int a7 = ov1Var.a7();
-            ov1Var.U2.a(Math.min(a7 - 1, Math.max(1, a7 - ov1Var.a5[0])), false);
+            int b7 = ov1Var.b7();
+            ov1Var.U2.a(Math.min(b7 - 1, Math.max(1, b7 - ov1Var.a5[0])), false);
         } else {
             numberTextView.setAlpha(1.0f);
         }
         ov1Var.U2.setTranslationY(0.0f);
-        draVarArr[0].setTranslationX(0.0f);
-        draVarArr[1].setTranslationX(0.0f);
+        eraVarArr[0].setTranslationX(0.0f);
+        eraVarArr[1].setTranslationX(0.0f);
         ov1Var.U2.setTranslationX(ov1Var.V2 + 0.0f);
         nv1 nv1Var = this.a;
         nv1Var.setTranslationY(0.0f);
-        dra draVar = this.c;
+        era eraVar = this.c;
         if (!this.b) {
             nv1Var.setTranslationY(0.0f);
-            draVar.setTranslationY(0.0f);
+            eraVar.setTranslationY(0.0f);
         }
         boolean z = this.d;
         cv1 cv1Var = this.e;
@@ -64,10 +64,10 @@ public final class sp1 extends AnimatorListenerAdapter {
         ne0VarArr[0].setAlpha(1.0f);
         ne0VarArr[0].setScaleX(1.0f);
         ne0VarArr[0].setScaleY(1.0f);
-        dra draVar2 = draVarArr[0];
-        draVarArr[1] = draVar2;
-        draVarArr[0] = draVar;
-        draVar2.setVisibility(4);
+        era eraVar2 = eraVarArr[0];
+        eraVarArr[1] = eraVar2;
+        eraVarArr[0] = eraVar;
+        eraVar2.setVisibility(4);
         cv1[] cv1VarArr = ov1Var.T2;
         cv1 cv1Var2 = cv1VarArr[0];
         cv1VarArr[1] = cv1Var2;

@@ -1,52 +1,17 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.Dictation.DictationLid;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hp3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jp3 b;
+public interface hp3 {
+    void a(String str, String str2);
 
-    public /* synthetic */ hp3(jp3 jp3Var, byte b) {
-        this.a = b;
-        this.b = jp3Var;
-    }
+    void d(String[] strArr, float[] fArr, int i);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                jp3 jp3Var = this.b;
-                if (!jp3Var.h && !jp3Var.g) {
-                    jp3Var.e.postDelayed(this, 700L);
-                    if (!jp3Var.r && DictationLid.c != 0) {
-                        int c = jp3Var.k.c();
-                        if (c - jp3Var.u >= 16000) {
-                            jp3Var.u = c;
-                            jp3Var.r = true;
-                            byte[] b = jp3Var.k.b(0, c);
-                            DictationLid.a.execute(new bi3(b, new gy1(this, b, (byte) 14), (byte) 19));
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                jp3 jp3Var2 = this.b;
-                if (!jp3Var2.h) {
-                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                    double d = elapsedRealtime - jp3Var2.D;
-                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
-                    if (elapsedRealtime < jp3Var2.B) {
-                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
-                    }
-                    jp3Var2.c.e(Math.max(0.0f, Math.min(1.0f, sin)));
-                    jp3Var2.e.postDelayed(this, 50L);
-                    break;
-                }
-                break;
-        }
-    }
+    void e(float f);
+
+    void f(String str);
+
+    void g(int i, String str);
+
+    void h(String str);
 }

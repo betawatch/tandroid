@@ -7,7 +7,7 @@ import android.os.Build;
 import java.util.Arrays;
 import org.webrtc.Logging;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class WebRtcAudioUtils {
     private static final String TAG = "WebRtcAudioUtilsExternal";
@@ -33,7 +33,7 @@ public final class WebRtcAudioUtils {
             case 9:
                 return "MP3";
             default:
-                return mm9.j(i, "Invalid encoding: ");
+                return nm9.j(i, "Invalid encoding: ");
         }
     }
 
@@ -129,10 +129,10 @@ public final class WebRtcAudioUtils {
                 return "TYPE_BLE_SPEAKER";
             case 28:
             default:
-                return of4.o(i, "TYPE_UNKNOWN(", ")");
+                return nf4.o(i, "TYPE_UNKNOWN(", ")");
             case 29:
                 return "TYPE_HDMI_EARC";
-            case nr7.S /* 30 */:
+            case or7.S /* 30 */:
                 return "TYPE_BLE_BROADCAST";
             case 31:
                 return "TYPE_DOCK_ANALOG";

@@ -5,26 +5,28 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.os.AsyncTask;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class rlc extends AsyncTask {
     public int a = 0;
-    public final /* synthetic */ ulc b;
+    public final Paint b = new Paint(3);
+    public final /* synthetic */ ulc c;
 
     public rlc(ulc ulcVar) {
-        this.b = ulcVar;
+        this.c = ulcVar;
     }
 
     @Override // android.os.AsyncTask
     public final Object doInBackground(Object[] objArr) {
         Bitmap frameAtTime;
-        ulc ulcVar = this.b;
+        ulc ulcVar = this.c;
         this.a = ((Integer[]) objArr)[0].intValue();
         Bitmap bitmap = null;
         if (!isCancelled()) {
             try {
-                frameAtTime = ulcVar.r.getFrameAtTime(ulcVar.y * this.a * 1000, 2);
+                frameAtTime = ulcVar.E.getFrameAtTime(ulcVar.I * this.a * 1000, 2);
             } catch (Exception e) {
                 e = e;
             }
@@ -33,19 +35,22 @@ public final class rlc extends AsyncTask {
                     if (frameAtTime == null) {
                         return frameAtTime;
                     }
-                    Bitmap createBitmap = Bitmap.createBitmap(ulcVar.E, ulcVar.F, frameAtTime.getConfig());
+                    Bitmap createBitmap = Bitmap.createBitmap(ulcVar.J, ulcVar.K, frameAtTime.getConfig());
                     Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(ulcVar.E / frameAtTime.getWidth(), ulcVar.F / frameAtTime.getHeight());
+                    float max = Math.max(ulcVar.J / frameAtTime.getWidth(), ulcVar.K / frameAtTime.getHeight());
                     int width = (int) (frameAtTime.getWidth() * max);
                     int height = (int) (frameAtTime.getHeight() * max);
-                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((ulcVar.E - width) / 2, (ulcVar.F - height) / 2, width, height), (Paint) null);
+                    Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
+                    int i = ulcVar.J;
+                    int i2 = ulcVar.K;
+                    canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
                     frameAtTime.recycle();
                     return createBitmap;
                 }
             } catch (Exception e2) {
                 e = e2;
                 bitmap = frameAtTime;
-                ae4.g(e, true);
+                zd4.g(e, true);
                 return bitmap;
             }
         }
@@ -58,14 +63,15 @@ public final class rlc extends AsyncTask {
         if (isCancelled()) {
             return;
         }
-        ulc ulcVar = this.b;
-        ulcVar.w.add(bitmap);
+        ulc ulcVar = this.c;
+        ArrayList arrayList = ulcVar.G;
+        slc slcVar = new slc();
+        slcVar.a = bitmap;
+        arrayList.add(slcVar);
         ulcVar.invalidate();
         int i = this.a;
-        if (i < ulcVar.G) {
-            ulcVar.b(i + 1);
-        } else {
-            ulcVar.P = true;
+        if (i < ulcVar.L) {
+            ulcVar.d(i + 1);
         }
     }
 }

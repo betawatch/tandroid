@@ -1,119 +1,37 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
 import android.view.WindowInsets;
-import j$.util.Objects;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class e8d {
-    public static final e8d b;
-    public final b8d a;
-
-    static {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            b = a8d.s;
-        } else if (i >= 30) {
-            b = z7d.r;
-        } else {
-            b = b8d.b;
+public abstract class e8d {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 == 1) {
+                    statusBars = WindowInsets.Type.statusBars();
+                } else if (i3 == 2) {
+                    statusBars = WindowInsets.Type.navigationBars();
+                } else if (i3 == 4) {
+                    statusBars = WindowInsets.Type.captionBar();
+                } else if (i3 == 8) {
+                    statusBars = WindowInsets.Type.ime();
+                } else if (i3 == 16) {
+                    statusBars = WindowInsets.Type.systemGestures();
+                } else if (i3 == 32) {
+                    statusBars = WindowInsets.Type.mandatorySystemGestures();
+                } else if (i3 == 64) {
+                    statusBars = WindowInsets.Type.tappableElement();
+                } else if (i3 == 128) {
+                    statusBars = WindowInsets.Type.displayCutout();
+                } else if (i3 == 512) {
+                    statusBars = WindowInsets.Type.systemOverlays();
+                }
+                i2 |= statusBars;
+            }
         }
-    }
-
-    public e8d(WindowInsets windowInsets) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            this.a = new a8d(this, windowInsets);
-            return;
-        }
-        if (i >= 30) {
-            this.a = new z7d(this, windowInsets);
-            return;
-        }
-        if (i >= 29) {
-            this.a = new y7d(this, windowInsets);
-        } else if (i >= 28) {
-            this.a = new x7d(this, windowInsets);
-        } else {
-            this.a = new w7d(this, windowInsets);
-        }
-    }
-
-    public static lt5 e(lt5 lt5Var, int i, int i2, int i3, int i4) {
-        int max = Math.max(0, lt5Var.a - i);
-        int max2 = Math.max(0, lt5Var.b - i2);
-        int max3 = Math.max(0, lt5Var.c - i3);
-        int max4 = Math.max(0, lt5Var.d - i4);
-        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? lt5Var : lt5.b(max, max2, max3, max4);
-    }
-
-    public static e8d h(View view, WindowInsets windowInsets) {
-        windowInsets.getClass();
-        e8d e8dVar = new e8d(windowInsets);
-        if (view != null && view.isAttachedToWindow()) {
-            WeakHashMap weakHashMap = lmc.a;
-            e8d a = emc.a(view);
-            b8d b8dVar = e8dVar.a;
-            b8dVar.r(a);
-            b8dVar.d(view.getRootView());
-            b8dVar.t(view.getWindowSystemUiVisibility());
-        }
-        return e8dVar;
-    }
-
-    public final int a() {
-        return this.a.k().d;
-    }
-
-    public final int b() {
-        return this.a.k().a;
-    }
-
-    public final int c() {
-        return this.a.k().c;
-    }
-
-    public final int d() {
-        return this.a.k().b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof e8d) {
-            return Objects.equals(this.a, ((e8d) obj).a);
-        }
-        return false;
-    }
-
-    public final e8d f(int i, int i2, int i3, int i4) {
-        int i5 = Build.VERSION.SDK_INT;
-        u7d t7dVar = i5 >= 34 ? new t7d(this) : i5 >= 30 ? new s7d(this) : i5 >= 29 ? new r7d(this) : new q7d(this);
-        t7dVar.g(lt5.b(i, i2, i3, i4));
-        return t7dVar.b();
-    }
-
-    public final WindowInsets g() {
-        b8d b8dVar = this.a;
-        if (b8dVar instanceof v7d) {
-            return ((v7d) b8dVar).c;
-        }
-        return null;
-    }
-
-    public final int hashCode() {
-        b8d b8dVar = this.a;
-        if (b8dVar == null) {
-            return 0;
-        }
-        return b8dVar.hashCode();
-    }
-
-    public e8d() {
-        this.a = new b8d(this);
+        return i2;
     }
 }

@@ -1,6 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public interface y7c {
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class y7c extends Drawable {
+    public final t69 a;
+    public int b;
+    public final TextPaint c;
+
+    public y7c(TextPaint textPaint) {
+        in inVar = new in(this, (byte) 12);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        t69 t69Var = new t69(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
+        this.a = t69Var;
+        t69Var.setCallback(inVar);
+        t69Var.F(1);
+        t69Var.H((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
+        t69Var.E(true);
+        t69Var.start();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        t69 t69Var = this.a;
+        if (color != i) {
+            t69Var.a0 = true;
+            t69Var.L(color, "Comp 1");
+            t69Var.j();
+            t69Var.E(true);
+            t69Var.Q(0L);
+            this.b = color;
+        }
+        t69Var.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
 }

@@ -11,47 +11,47 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class xma extends sb9 {
+public final class xma extends tb9 {
     public final Context c;
-    public final l0a e;
+    public final m0a e;
     public wma f;
     public final TLRPC.Chat n;
-    public final /* synthetic */ eoa s;
+    public final /* synthetic */ foa s;
     public ArrayList d = new ArrayList();
     public int h = 0;
     public int r = 0;
 
-    public xma(eoa eoaVar, Context context) {
-        this.s = eoaVar;
+    public xma(foa foaVar, Context context) {
+        this.s = foaVar;
         this.c = context;
-        l0a l0aVar = new l0a(true);
-        this.e = l0aVar;
-        l0aVar.a = new vma(this);
-        this.n = eoaVar.G1.f();
+        m0a m0aVar = new m0a(true);
+        this.e = m0aVar;
+        m0aVar.a = new vma(this);
+        this.n = foaVar.G1.f();
     }
 
-    @Override // bc9
-    public final void A(yc9 yc9Var) {
-        View view = yc9Var.a;
-        if (view instanceof sm6) {
-            ((sm6) view).a();
+    @Override // cc9
+    public final void A(zc9 zc9Var) {
+        View view = zc9Var.a;
+        if (view instanceof rm6) {
+            ((rm6) view).a();
         }
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
         return true;
     }
 
     public final TLObject E(int i) {
-        l0a l0aVar = this.e;
-        int size = l0aVar.g.size();
+        m0a m0aVar = this.e;
+        int size = m0aVar.g.size();
         if (i < 0 || i >= size) {
             return null;
         }
-        return (TLObject) l0aVar.g.get(i);
+        return (TLObject) m0aVar.g.get(i);
     }
 
     public final void F(String str, boolean z) {
@@ -78,80 +78,80 @@ public final class xma extends sb9 {
         if (TextUtils.isEmpty(str)) {
             return;
         }
-        aq3 aq3Var = Utilities.g;
+        zp3 zp3Var = Utilities.g;
         wma wmaVar = new wma(this, str, b);
         this.f = wmaVar;
-        aq3Var.d(wmaVar, 300L);
+        zp3Var.d(wmaVar, 300L);
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         return this.h;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int d(int i) {
         return 22;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final void f() {
         int size = this.e.g.size();
         this.h = size;
         if (size > 0) {
-            eoa eoaVar = this.s;
-            if (eoaVar.Y0) {
-                zma zmaVar = eoaVar.n0[0];
+            foa foaVar = this.s;
+            if (foaVar.Y0) {
+                zma zmaVar = foaVar.n0[0];
                 if (zmaVar.F == 7 && zmaVar.h.getAdapter() != this) {
-                    eoaVar.z1(false);
+                    foaVar.z1(false);
                 }
             }
         }
         super.f();
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
         TLRPC.User X1;
         SpannableStringBuilder spannableStringBuilder;
-        eoa eoaVar = this.s;
-        e eVar = eoaVar.y1;
+        foa foaVar = this.s;
+        e eVar = foaVar.y1;
         TLObject E = E(i);
         if (E instanceof TLRPC.ChannelParticipant) {
-            X1 = eVar.getMessagesController().X1(Long.valueOf(a87.B1(((TLRPC.ChannelParticipant) E).peer)));
+            X1 = eVar.getMessagesController().X1(Long.valueOf(z77.B1(((TLRPC.ChannelParticipant) E).peer)));
         } else if (!(E instanceof TLRPC.ChatParticipant)) {
             return;
         } else {
             X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
         }
-        ogc.p(X1);
-        l0a l0aVar = this.e;
-        l0aVar.g.size();
-        String str = l0aVar.n;
+        rgc.p(X1);
+        m0a m0aVar = this.e;
+        m0aVar.g.size();
+        String str = m0aVar.n;
         if (str != null) {
-            String r = ogc.r(X1);
+            String r = rgc.r(X1);
             spannableStringBuilder = new SpannableStringBuilder(r);
             int z1 = gl.z1(r, str);
             if (z1 != -1) {
-                spannableStringBuilder.setSpan(new hq4(ctb.q6, eoaVar.I1), z1, str.length() + z1, 33);
+                spannableStringBuilder.setSpan(new gq4(etb.q6, foaVar.I1), z1, str.length() + z1, 33);
             }
         } else {
             spannableStringBuilder = null;
         }
-        View view = yc9Var.a;
-        if (view instanceof sm6) {
-            sm6 sm6Var = (sm6) view;
-            sm6Var.setTag(Integer.valueOf(i));
-            sm6Var.c(X1, spannableStringBuilder, null, false);
+        View view = zc9Var.a;
+        if (view instanceof rm6) {
+            rm6 rm6Var = (rm6) view;
+            rm6Var.setTag(Integer.valueOf(i));
+            rm6Var.c(X1, spannableStringBuilder, null, false);
         }
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        eoa eoaVar = this.s;
-        sm6 sm6Var = new sm6(this.c, 9, 5, true, eoaVar.I1);
-        aub.h(ctb.d6, eoaVar.I1, sm6Var);
-        sm6Var.setDelegate(new vma(this));
-        return new db9(sm6Var);
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        foa foaVar = this.s;
+        rm6 rm6Var = new rm6(this.c, 9, 5, true, foaVar.I1);
+        cub.h(etb.d6, foaVar.I1, rm6Var);
+        rm6Var.setDelegate(new vma(this));
+        return new eb9(rm6Var);
     }
 }

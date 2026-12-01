@@ -1,29 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wwa implements ed {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wza b;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ wwa(wza wzaVar, byte b) {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wwa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b2b b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+
+    public /* synthetic */ wwa(b2b b2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = wzaVar;
+        this.b = b2bVar;
+        this.c = tL_starGiftUnique;
     }
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        wza wzaVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        b2b b2bVar = this.b;
         switch (b) {
             case 0:
-                wzaVar.S1();
-                break;
-            case 1:
-                cwc.N0(wzaVar.a, wzaVar.H0, wzaVar.getContext());
+                if (b2bVar instanceof zh9) {
+                    ((zh9) b2bVar).q(tL_starGiftUnique);
+                    break;
+                }
                 break;
             default:
-                wzaVar.S1();
+                if (b2bVar instanceof zh9) {
+                    ((zh9) b2bVar).q(tL_starGiftUnique);
+                    break;
+                }
                 break;
         }
     }

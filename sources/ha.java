@@ -7,7 +7,7 @@ import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Date;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ha {
     public static boolean i = true;
@@ -20,7 +20,7 @@ public final class ha {
     public Object g;
     public Object h;
 
-    public ha(qu8 qu8Var) {
+    public ha(ru8 ru8Var) {
         this.a = (byte) 0;
         this.c = new dd(30, (byte) 12);
         this.d = new ArrayList();
@@ -28,8 +28,8 @@ public final class ha {
         this.b = 0;
         boolean z = r11.a;
         this.f = new ArrayList();
-        this.g = qu8Var;
-        this.h = new uh4((Object) this, (byte) 23);
+        this.g = ru8Var;
+        this.h = new th4((Object) this, (byte) 23);
     }
 
     public final boolean a(int i2) {
@@ -64,14 +64,14 @@ public final class ha {
         ArrayList arrayList = (ArrayList) this.e;
         int size = arrayList.size();
         for (int i2 = 0; i2 < size; i2++) {
-            ((qu8) this.g).s2((ga) arrayList.get(i2));
+            ((ru8) this.g).s2((ga) arrayList.get(i2));
         }
         l(arrayList);
         this.b = 0;
     }
 
     public final void c() {
-        qu8 qu8Var = (qu8) this.g;
+        ru8 ru8Var = (ru8) this.g;
         b();
         ArrayList arrayList = (ArrayList) this.d;
         int size = arrayList.size();
@@ -79,22 +79,22 @@ public final class ha {
             ga gaVar = (ga) arrayList.get(i2);
             byte b = gaVar.a;
             if (b == 1) {
-                qu8Var.s2(gaVar);
-                qu8Var.u2(gaVar.b, gaVar.d);
+                ru8Var.s2(gaVar);
+                ru8Var.u2(gaVar.b, gaVar.d);
             } else if (b == 2) {
-                qu8Var.s2(gaVar);
+                ru8Var.s2(gaVar);
                 int i3 = gaVar.b;
                 int i4 = gaVar.d;
-                RecyclerView recyclerView = (RecyclerView) qu8Var.b;
+                RecyclerView recyclerView = (RecyclerView) ru8Var.b;
                 recyclerView.h0(i3, i4, true);
                 recyclerView.y0 = true;
                 recyclerView.v0.c += i4;
             } else if (b == 4) {
-                qu8Var.s2(gaVar);
-                qu8Var.t2(gaVar.b, gaVar.d, gaVar.c);
+                ru8Var.s2(gaVar);
+                ru8Var.t2(gaVar.b, gaVar.d, gaVar.c);
             } else if (b == 8) {
-                qu8Var.s2(gaVar);
-                qu8Var.v2(gaVar.b, gaVar.d);
+                ru8Var.s2(gaVar);
+                ru8Var.v2(gaVar.b, gaVar.d);
             }
         }
         l(arrayList);
@@ -106,7 +106,7 @@ public final class ha {
         dd ddVar = (dd) this.c;
         byte b = gaVar.a;
         if (b == 1 || b == 8) {
-            ue6.j("should not dispatch add or move for pre layout");
+            te6.i("should not dispatch add or move for pre layout");
             return;
         }
         int n = n(gaVar.b, b);
@@ -116,7 +116,7 @@ public final class ha {
             i2 = 0;
         } else {
             if (b2 != 4) {
-                ue6.h(gaVar, "op should be remove or update.");
+                te6.h(gaVar, "op should be remove or update.");
                 return;
             }
             i2 = 1;
@@ -151,20 +151,20 @@ public final class ha {
     }
 
     public final void e(ga gaVar, int i2) {
-        qu8 qu8Var = (qu8) this.g;
-        qu8Var.s2(gaVar);
+        ru8 ru8Var = (ru8) this.g;
+        ru8Var.s2(gaVar);
         byte b = gaVar.a;
         if (b != 2) {
             if (b == 4) {
-                qu8Var.t2(i2, gaVar.d, gaVar.c);
+                ru8Var.t2(i2, gaVar.d, gaVar.c);
                 return;
             } else {
-                ue6.j("only remove and update ops can be dispatched in first pass");
+                te6.i("only remove and update ops can be dispatched in first pass");
                 return;
             }
         }
         int i3 = gaVar.d;
-        RecyclerView recyclerView = (RecyclerView) qu8Var.b;
+        RecyclerView recyclerView = (RecyclerView) ru8Var.b;
         recyclerView.h0(i2, i3, true);
         recyclerView.y0 = true;
         recyclerView.v0.c += i3;
@@ -256,27 +256,27 @@ public final class ha {
     }
 
     public final void j(ga gaVar) {
-        qu8 qu8Var = (qu8) this.g;
+        ru8 ru8Var = (ru8) this.g;
         ((ArrayList) this.e).add(gaVar);
         byte b = gaVar.a;
         if (b == 1) {
-            qu8Var.u2(gaVar.b, gaVar.d);
+            ru8Var.u2(gaVar.b, gaVar.d);
             return;
         }
         if (b == 2) {
             int i2 = gaVar.b;
             int i3 = gaVar.d;
-            RecyclerView recyclerView = (RecyclerView) qu8Var.b;
+            RecyclerView recyclerView = (RecyclerView) ru8Var.b;
             recyclerView.h0(i2, i3, false);
             recyclerView.y0 = true;
             return;
         }
         if (b == 4) {
-            qu8Var.t2(gaVar.b, gaVar.d, gaVar.c);
+            ru8Var.t2(gaVar.b, gaVar.d, gaVar.c);
         } else if (b == 8) {
-            qu8Var.v2(gaVar.b, gaVar.d);
+            ru8Var.v2(gaVar.b, gaVar.d);
         } else {
-            ue6.h(gaVar, "Unknown update op type for ");
+            te6.h(gaVar, "Unknown update op type for ");
         }
     }
 
@@ -313,8 +313,8 @@ public final class ha {
         Object obj;
         ga gaVar;
         dd ddVar = (dd) this.c;
-        RecyclerView recyclerView = (RecyclerView) ((qu8) this.g).b;
-        uh4 uh4Var = (uh4) this.h;
+        RecyclerView recyclerView = (RecyclerView) ((ru8) this.g).b;
+        th4 th4Var = (th4) this.h;
         ArrayList arrayList = (ArrayList) this.d;
         while (true) {
             int size = arrayList.size() - 1;
@@ -336,7 +336,7 @@ public final class ha {
                 break;
             }
             int i6 = size + 1;
-            ha haVar = (ha) uh4Var.b;
+            ha haVar = (ha) th4Var.b;
             dd ddVar2 = (dd) haVar.c;
             ga gaVar2 = (ga) arrayList.get(size);
             ga gaVar3 = (ga) arrayList.get(i6);
@@ -539,7 +539,7 @@ public final class ha {
                 int i36 = 0;
                 char c2 = 65535;
                 while (i35 < i34) {
-                    yc9 M = recyclerView.M(i35, true);
+                    zc9 M = recyclerView.M(i35, true);
                     if (M != null) {
                     }
                     M = null;
@@ -587,7 +587,7 @@ public final class ha {
                 int i40 = 0;
                 char c3 = 65535;
                 while (i37 < i38) {
-                    yc9 M2 = recyclerView.M(i37, true);
+                    zc9 M2 = recyclerView.M(i37, true);
                     if (M2 != null) {
                     }
                     M2 = null;
@@ -646,19 +646,19 @@ public final class ha {
     */
     public final String m() {
         String str;
-        bib bibVar = bib.e;
+        cib cibVar = cib.e;
         if (i) {
-            qu8 qu8Var = (qu8) this.f;
-            if (qu8Var == null) {
+            ru8 ru8Var = (ru8) this.f;
+            if (ru8Var == null) {
                 try {
-                    qu8 qu8Var2 = new qu8((byte) 13);
-                    qu8Var2.b = new SoftReference(new String[3]);
-                    this.f = qu8Var2;
+                    ru8 ru8Var2 = new ru8((byte) 13);
+                    ru8Var2.b = new SoftReference(new String[3]);
+                    this.f = ru8Var2;
                 } catch (Throwable unused) {
                     i = false;
                 }
             } else {
-                String[] strArr = (String[]) ((SoftReference) qu8Var.b).get();
+                String[] strArr = (String[]) ((SoftReference) ru8Var.b).get();
                 if (strArr != null) {
                     str = strArr[0];
                     if (str == null) {
@@ -668,19 +668,19 @@ public final class ha {
                             throw null;
                         }
                         String str2 = "";
-                        if (bibVar.c) {
+                        if (cibVar.c) {
                             String modifier = Modifier.toString(i2);
                             if (modifier.length() != 0) {
                                 str2 = modifier.concat(" ");
                             }
                         }
                         stringBuffer.append(str2);
-                        if (bibVar.b) {
+                        if (cibVar.b) {
                             ((Class) this.h).getClass();
                             Class cls = (Class) this.h;
-                            stringBuffer.append(bib.a(cls.getName(), cls, bibVar.a));
+                            stringBuffer.append(cib.a(cls.getName(), cls, cibVar.a));
                         }
-                        if (bibVar.b) {
+                        if (cibVar.b) {
                             stringBuffer.append(" ");
                         }
                         ((Class) this.e).getClass();
@@ -691,19 +691,19 @@ public final class ha {
                             str3 = ((Class) this.e).getName();
                             this.d = str3;
                         }
-                        stringBuffer.append(bib.a(str3, cls2, bibVar.d));
+                        stringBuffer.append(cib.a(str3, cls2, cibVar.d));
                         stringBuffer.append(".");
                         ((String) this.c).getClass();
                         stringBuffer.append((String) this.c);
                         Class[] clsArr = (Class[]) this.g;
-                        if (bibVar.b) {
+                        if (cibVar.b) {
                             stringBuffer.append("(");
                             for (int i3 = 0; i3 < clsArr.length; i3++) {
                                 if (i3 > 0) {
                                     stringBuffer.append(", ");
                                 }
                                 Class cls3 = clsArr[i3];
-                                stringBuffer.append(bib.a(cls3.getName(), cls3, bibVar.a));
+                                stringBuffer.append(cib.a(cls3.getName(), cls3, cibVar.a));
                             }
                             stringBuffer.append(")");
                         } else if (clsArr.length == 0) {
@@ -714,11 +714,11 @@ public final class ha {
                         str = stringBuffer.toString();
                     }
                     if (i) {
-                        qu8 qu8Var3 = (qu8) this.f;
-                        String[] strArr2 = (String[]) ((SoftReference) qu8Var3.b).get();
+                        ru8 ru8Var3 = (ru8) this.f;
+                        String[] strArr2 = (String[]) ((SoftReference) ru8Var3.b).get();
                         if (strArr2 == null) {
                             strArr2 = new String[3];
-                            qu8Var3.b = new SoftReference(strArr2);
+                            ru8Var3.b = new SoftReference(strArr2);
                         }
                         strArr2[0] = str;
                     }
@@ -811,7 +811,7 @@ public final class ha {
     public final String toString() {
         switch (this.a) {
             case 2:
-                bib bibVar = bib.e;
+                cib cibVar = cib.e;
                 return m();
             default:
                 return super.toString();

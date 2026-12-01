@@ -1,52 +1,32 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import android.animation.ValueAnimator;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j46 implements ed {
+public final /* synthetic */ class j46 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ HashMap c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+    public final /* synthetic */ LaunchActivity b;
 
-    public /* synthetic */ j46(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
+    public /* synthetic */ j46(LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = hashMap;
-        this.d = z;
-        this.e = z2;
+        this.b = launchActivity;
     }
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
             case 0:
-                int i2 = this.b;
-                HashMap hashMap = this.c;
-                boolean z = this.d;
-                boolean z2 = this.e;
                 String str = LaunchActivity.C1;
-                Utilities.e.c(new zv2(pw2.r(i2), hashMap, z, z2, false, (byte) 0));
-                break;
-            case 1:
-                int i3 = this.b;
-                HashMap hashMap2 = this.c;
-                boolean z3 = this.d;
-                boolean z4 = this.e;
-                String str2 = LaunchActivity.C1;
-                Utilities.e.c(new zv2(pw2.r(i3), hashMap2, z3, z4, true, (byte) 0));
+                launchActivity.v0.invalidate();
                 break;
             default:
-                int i4 = this.b;
-                HashMap hashMap3 = this.c;
-                boolean z5 = this.d;
-                boolean z6 = this.e;
-                String str3 = LaunchActivity.C1;
-                Utilities.e.c(new zv2(pw2.r(i4), hashMap3, z5, z6, true, (byte) 0));
+                String str2 = LaunchActivity.C1;
+                launchActivity.getClass();
+                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
         }
     }

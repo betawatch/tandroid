@@ -1,44 +1,78 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f86 implements ed, k8 {
+public final /* synthetic */ class f86 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m86 b;
+    public final /* synthetic */ l86 b;
 
-    public /* synthetic */ f86(m86 m86Var, byte b) {
+    public /* synthetic */ f86(l86 l86Var, byte b) {
         this.a = b;
-        this.b = m86Var;
+        this.b = l86Var;
     }
 
-    @Override // k8
-    public final void n(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            m86 m86Var = this.b;
-            if (m86Var.s.isShowing()) {
-                m86Var.s.d(true);
-            }
-        }
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        m86 m86Var = this.b;
+        l86 l86Var = this.b;
+        byte b2 = 1;
         switch (b) {
             case 0:
-                l86 l86Var = m86Var.r;
-                if (l86Var != null) {
-                    l86Var.h();
+                l86Var.r.h();
+                break;
+            case 1:
+                m8 m8Var = l86Var.s;
+                if (m8Var != null) {
+                    m8Var.d(true);
+                }
+                l86Var.r.b();
+                break;
+            case 2:
+                l86 l86Var2 = this.b;
+                String str = l86Var2.b;
+                boolean z = str != null && str.endsWith("?direct");
+                Context context = l86Var2.getContext();
+                String M0 = ue6.M0(2131748916, null);
+                String str2 = l86Var2.b;
+                String str3 = l86Var2.K;
+                if (str3 == null) {
+                    str3 = ue6.M0(l86Var2.I ? z ? 2131746224 : 2131746225 : 2131746222, null);
+                }
+                i86 i86Var = new i86(l86Var2, context, M0, str2, str3);
+                l86Var2.F = i86Var;
+                i86Var.y0();
+                l86Var2.F.show();
+                m8 m8Var2 = l86Var2.s;
+                if (m8Var2 != null) {
+                    m8Var2.d(true);
                     break;
                 }
                 break;
             default:
-                l86 l86Var2 = m86Var.r;
-                if (l86Var2 != null) {
-                    l86Var2.e();
+                m8 m8Var3 = l86Var.s;
+                if (m8Var3 != null) {
+                    m8Var3.d(true);
+                }
+                e eVar = l86Var.c;
+                if (eVar.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
+                    String M02 = ue6.M0(2131745740, null);
+                    hd hdVar = alertDialog$Builder.a;
+                    hdVar.S = M02;
+                    hdVar.U = ue6.M0(2131745743, null);
+                    alertDialog$Builder.j(ue6.M0(2131745741, null), new e86(l86Var, b2));
+                    alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                    TextView textView = (TextView) hdVar.c(-1);
+                    if (textView != null) {
+                        cub.X(textView, etb.q7, null);
+                    }
+                    alertDialog$Builder.o();
                     break;
                 }
                 break;

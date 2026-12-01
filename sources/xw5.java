@@ -1,34 +1,69 @@
 // default package
 
-import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xw5 implements k8 {
+public final /* synthetic */ class xw5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ix5 b;
+    public final /* synthetic */ hx5 b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ xw5(ix5 ix5Var, byte b) {
+    public /* synthetic */ xw5(hx5 hx5Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = ix5Var;
+        this.b = hx5Var;
+        this.c = runnable;
     }
 
-    @Override // k8
-    public final void n(KeyEvent keyEvent) {
-        cx5 cx5Var;
-        cx5 cx5Var2;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        ix5 ix5Var = this.b;
+        Runnable runnable = this.c;
+        hx5 hx5Var = this.b;
         switch (b) {
             case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (cx5Var = ix5Var.m) != null && cx5Var.isShowing()) {
-                    ix5Var.v();
+                runnable.run();
+                if (hx5Var.O) {
+                    hx5Var.v();
+                    break;
+                }
+                break;
+            case 1:
+                hx5Var.v();
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    int i = -hx5Var.P;
+                    hx5Var.P = i;
+                    gl.B3(i, view, null);
+                    jx0.E.a();
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 3:
+                runnable.run();
+                if (hx5Var.O) {
+                    hx5Var.v();
+                    break;
+                }
+                break;
+            case 4:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (hx5Var.O) {
+                    hx5Var.v();
                     break;
                 }
                 break;
             default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (cx5Var2 = ix5Var.m) != null && cx5Var2.isShowing()) {
-                    ix5Var.v();
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (hx5Var.O) {
+                    hx5Var.v();
                     break;
                 }
                 break;

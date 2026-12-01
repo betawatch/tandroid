@@ -1,40 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class aza extends FrameLayout {
-    public final int[] a;
-    public final /* synthetic */ bza b;
+public final class aza {
+    public final oj a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final nj c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aza(bza bzaVar, Context context) {
-        super(context);
-        this.b = bzaVar;
-        this.a = new int[2];
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        FrameLayout frameLayout;
-        super.onLayout(z, i, i2, i3, i4);
-        bza bzaVar = this.b;
-        al5 al5Var = bzaVar.i;
-        if (al5Var == null || al5Var.d.getChildCount() < 2 || bzaVar.u == null || (frameLayout = bzaVar.n) == null) {
+    public aza(oj ojVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = ojVar;
+        this.b = tL_payments_paymentFormStarGift;
+        j2b[][] j2bVarArr = j2b.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                i++;
+                j += tL_labeledPrice.amount;
+            }
+        } else {
+            j = 0;
+        }
+        oj ojVar2 = oj.a;
+        if (ojVar == ojVar2) {
+            this.c = nj.h(j, ojVar2);
             return;
         }
-        int[] iArr = this.a;
-        frameLayout.getLocationInWindow(iArr);
-        float translationX = iArr[0] - bzaVar.n.getTranslationX();
-        float translationY = iArr[1] - bzaVar.n.getTranslationY();
-        View childAt = al5Var.d.getChildAt(1);
-        childAt.getLocationInWindow(iArr);
-        float translationX2 = iArr[0] - childAt.getTranslationX();
-        float translationY2 = iArr[1] - childAt.getTranslationY();
-        bzaVar.u.setTranslationY(((translationY2 - translationY) - r8.getMeasuredHeight()) - al5Var.getMeasuredHeight());
-        bzaVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + (translationX2 - translationX)) - gl.M(12.0f));
+        oj ojVar3 = oj.b;
+        if (ojVar == ojVar3) {
+            this.c = nj.j(j, ojVar3);
+        } else {
+            this.c = nj.j(0L, ojVar2);
+        }
     }
 }

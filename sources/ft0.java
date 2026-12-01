@@ -7,7 +7,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ft0 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -70,112 +70,112 @@ public final /* synthetic */ class ft0 implements View.OnFocusChangeListener {
                 }
                 break;
             case 6:
-                yk6 yk6Var = ((li6) obj).a0;
+                xk6 xk6Var = ((ki6) obj).a0;
                 if (z) {
-                    yk6Var.c.setEditText((EditText) view);
-                    yk6Var.c.setDispatchBackWhenEmpty(true);
+                    xk6Var.c.setEditText((EditText) view);
+                    xk6Var.c.setDispatchBackWhenEmpty(true);
                     break;
                 }
                 break;
             case 7:
-                ry7 ry7Var = (ry7) obj;
+                sy7 sy7Var = (sy7) obj;
                 f = z ? 1.0f : 0.0f;
-                ry7Var.b(f, f, true);
+                sy7Var.b(f, f, true);
                 break;
             case 8:
-                ry7 ry7Var2 = ((ti6) obj).y;
+                sy7 sy7Var2 = ((si6) obj).y;
                 f = z ? 1.0f : 0.0f;
-                ry7Var2.b(f, f, true);
+                sy7Var2.b(f, f, true);
                 break;
             case 9:
-                ry7 ry7Var3 = ((aj6) obj).b;
+                sy7 sy7Var3 = ((zi6) obj).b;
                 f = z ? 1.0f : 0.0f;
-                ry7Var3.b(f, f, true);
+                sy7Var3.b(f, f, true);
                 break;
             case 10:
-                yk6 yk6Var2 = ((dj6) obj).E;
+                xk6 xk6Var2 = ((cj6) obj).E;
                 if (z) {
-                    yk6Var2.c.setEditText((EditText) view);
-                    yk6Var2.c.setDispatchBackWhenEmpty(true);
+                    xk6Var2.c.setEditText((EditText) view);
+                    xk6Var2.c.setDispatchBackWhenEmpty(true);
                     break;
                 }
                 break;
             case 11:
-                ry7 ry7Var4 = ((nj6) obj).a;
+                sy7 sy7Var4 = ((mj6) obj).a;
                 f = z ? 1.0f : 0.0f;
-                ry7Var4.b(f, f, true);
+                sy7Var4.b(f, f, true);
                 break;
             case 12:
-                yk6 yk6Var3 = ((bk6) obj).v0;
+                xk6 xk6Var3 = ((ak6) obj).v0;
                 if (z) {
-                    yk6Var3.c.setEditText((EditText) view);
-                    yk6Var3.c.setDispatchBackWhenEmpty(true);
+                    xk6Var3.c.setEditText((EditText) view);
+                    xk6Var3.c.setDispatchBackWhenEmpty(true);
                     break;
                 }
                 break;
             case 13:
-                ry7 ry7Var5 = ((xk6) obj).e;
+                sy7 sy7Var5 = ((wk6) obj).e;
                 f = z ? 1.0f : 0.0f;
-                ry7Var5.b(f, f, true);
+                sy7Var5.b(f, f, true);
                 break;
             case 14:
                 ((ka7) obj).k1.c(z, !TextUtils.isEmpty(r5.l1.getText()));
                 break;
             case 15:
-                gq7 gq7Var = (gq7) obj;
-                if (z && gq7Var.y != null) {
-                    gq7Var.a1(true);
-                    gq7Var.y.setCloseButtonVisible(true);
-                    if (!gq7Var.y.r.isFocused()) {
-                        gq7Var.y.r.requestFocus();
+                hq7 hq7Var = (hq7) obj;
+                if (z && hq7Var.y != null) {
+                    hq7Var.l1(true);
+                    hq7Var.y.setCloseButtonVisible(true);
+                    if (!hq7Var.y.r.isFocused()) {
+                        hq7Var.y.r.requestFocus();
                     }
-                    gl.F3(gq7Var.y.r);
+                    gl.F3(hq7Var.y.r);
                     break;
                 }
                 break;
             case 16:
-                ry7 ry7Var6 = ((PasscodeActivity) obj).f;
+                sy7 sy7Var6 = ((PasscodeActivity) obj).f;
                 f = z ? 1.0f : 0.0f;
-                ry7Var6.b(f, f, true);
+                sy7Var6.b(f, f, true);
                 break;
             case 17:
-                ((dr9) obj).o(z);
+                ((er9) obj).o(z);
                 break;
             case 18:
-                ((c9a) obj).h1.c(z, !TextUtils.isEmpty(r5.i1.getText()));
+                ((d9a) obj).h1.c(z, !TextUtils.isEmpty(r5.i1.getText()));
                 break;
             case 19:
-                lqb lqbVar = ((awb) obj).d;
+                nqb nqbVar = ((cwb) obj).d;
                 if (!z) {
-                    lqbVar.setText(gl.T2(ve6.M0(2131743830, null)));
+                    nqbVar.setText(gl.T2(ue6.M0(2131743828, null)));
                     break;
                 } else {
-                    lqbVar.setText(gl.T2(ve6.M0(2131743829, null)));
+                    nqbVar.setText(gl.T2(ue6.M0(2131743827, null)));
                     break;
                 }
             case 20:
-                ry7 ry7Var7 = ((TwoStepVerificationActivity) obj).w;
+                sy7 sy7Var7 = ((TwoStepVerificationActivity) obj).w;
                 f = z ? 1.0f : 0.0f;
-                ry7Var7.b(f, f, true);
+                sy7Var7.b(f, f, true);
                 break;
             default:
-                p0d p0dVar = (p0d) obj;
+                q0d q0dVar = (q0d) obj;
                 if (z) {
-                    p0dVar.setError(false);
-                    p0dVar.e();
-                    String lowerCase = p0dVar.a.getText().toString().trim().toLowerCase();
+                    q0dVar.setError(false);
+                    q0dVar.e();
+                    String lowerCase = q0dVar.a.getText().toString().trim().toLowerCase();
                     if (lowerCase.isEmpty()) {
-                        p0dVar.a();
+                        q0dVar.a();
                     } else {
-                        p0dVar.f(lowerCase);
+                        q0dVar.f(lowerCase);
                     }
                 } else {
-                    p0dVar.a();
-                    if (!p0dVar.w && !p0dVar.b()) {
-                        p0dVar.setError(true);
+                    q0dVar.a();
+                    if (!q0dVar.w && !q0dVar.b()) {
+                        q0dVar.setError(true);
                     }
                 }
-                p0dVar.d();
+                q0dVar.d();
                 break;
         }
     }

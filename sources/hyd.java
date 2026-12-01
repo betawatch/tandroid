@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class hyd implements gv7 {
-    public static final hyd a = new hyd();
-
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+public final class hyd extends dxd {
+    @Override // dxd
+    public final void a(long j, Object obj) {
+        ((pkd) ((xud) eae.l(j, obj))).a = false;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // dxd
+    public final void b(gtd gtdVar, gtd gtdVar2, long j) {
+        xud xudVar = (xud) eae.l(j, gtdVar);
+        xud xudVar2 = (xud) eae.l(j, gtdVar2);
+        int size = xudVar.size();
+        int size2 = xudVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((pkd) xudVar).a) {
+                xudVar = xudVar.f(size2 + size);
+            }
+            xudVar.addAll(xudVar2);
         }
-        throw null;
+        if (size > 0) {
+            xudVar2 = xudVar;
+        }
+        eae.d(j, gtdVar, xudVar2);
     }
 }

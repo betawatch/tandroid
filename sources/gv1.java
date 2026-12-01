@@ -3,7 +3,7 @@
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gv1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -16,25 +16,25 @@ public final /* synthetic */ class gv1 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        xn5 xn5Var;
-        xn5 xn5Var2;
+        wn5 wn5Var;
+        wn5 wn5Var2;
         byte b = this.a;
         mv1 mv1Var = this.b;
         switch (b) {
             case 0:
                 mv1Var.e = new SparseIntArray();
                 ov1 ov1Var = mv1Var.G;
-                z67 z67Var = (z67) ov1Var.getThemedDrawable("drawableMsgOut");
-                mv1Var.t = z67Var;
-                xn5Var = ((e) ov1Var).parentLayout;
-                z67Var.J = xn5Var.getMessageDrawableOutStart();
-                z67 z67Var2 = (z67) ov1Var.getThemedDrawable("drawableMsgOutMedia");
-                mv1Var.u = z67Var2;
-                xn5Var2 = ((e) ov1Var).parentLayout;
-                z67Var2.J = xn5Var2.getMessageDrawableOutMediaStart();
+                y67 y67Var = (y67) ov1Var.getThemedDrawable("drawableMsgOut");
+                mv1Var.t = y67Var;
+                wn5Var = ((e) ov1Var).parentLayout;
+                y67Var.J = wn5Var.getMessageDrawableOutStart();
+                y67 y67Var2 = (y67) ov1Var.getThemedDrawable("drawableMsgOutMedia");
+                mv1Var.u = y67Var2;
+                wn5Var2 = ((e) ov1Var).parentLayout;
+                y67Var2.J = wn5Var2.getMessageDrawableOutMediaStart();
                 mv1Var.t.K = 0.0f;
                 mv1Var.u.K = 0.0f;
-                ov1Var.ad();
+                ov1Var.bd();
                 mv1Var.t(0.0f);
                 break;
             default:

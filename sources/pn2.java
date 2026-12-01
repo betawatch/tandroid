@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class pn2 extends pnc {
+public final class pn2 extends tnc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,7 +13,7 @@ public final class pn2 extends pnc {
         this.b = obj;
     }
 
-    @Override // pnc
+    @Override // tnc
     public final void b(View view, int i, int i2) {
         switch (this.a) {
             case 1:
@@ -31,7 +31,7 @@ public final class pn2 extends pnc {
         }
     }
 
-    @Override // pnc
+    @Override // tnc
     public final View d(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -50,18 +50,18 @@ public final class pn2 extends pnc {
             case 3:
                 return (View) ((fo7) obj).i1.get(i);
             default:
-                q88 q88Var = (q88) obj;
+                r88 r88Var = (r88) obj;
                 if (i == 1) {
-                    return q88Var.h;
+                    return r88Var.h;
                 }
                 if (i == 0) {
-                    return q88Var.n;
+                    return r88Var.n;
                 }
                 return null;
         }
     }
 
-    @Override // pnc
+    @Override // tnc
     public final int e() {
         byte b = this.a;
         Object obj = this.b;
@@ -79,20 +79,20 @@ public final class pn2 extends pnc {
         }
     }
 
-    @Override // pnc
+    @Override // tnc
     public final CharSequence g(int i) {
         switch (this.a) {
             case 0:
-                return i != 1 ? i != 2 ? ve6.M0(2131747388, null).toUpperCase() : ve6.M0(2131747387, null).toUpperCase() : ve6.M0(2131747382, null).toUpperCase();
+                return i != 1 ? i != 2 ? ue6.M0(2131747386, null).toUpperCase() : ue6.M0(2131747385, null).toUpperCase() : ue6.M0(2131747380, null).toUpperCase();
             case 1:
             default:
                 return super.g(i);
             case 2:
-                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : ve6.M0(2131748041, null) : ve6.M0(2131748039, null) : ve6.M0(2131748042, null) : ve6.M0(2131748043, null);
+                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : ue6.M0(2131748041, null) : ue6.M0(2131748039, null) : ue6.M0(2131748042, null) : ue6.M0(2131748043, null);
         }
     }
 
-    @Override // pnc
+    @Override // tnc
     public final int h(int i) {
         switch (this.a) {
             case 0:

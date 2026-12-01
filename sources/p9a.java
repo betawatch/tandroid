@@ -1,71 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class p9a extends vra {
-    public int m0;
-    public final /* synthetic */ v9a n0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p9a(v9a v9aVar, Context context) {
-        super(context, null);
-        this.n0 = v9aVar;
-        this.m0 = -1;
+public final class p9a implements ol1 {
+    @Override // ol1
+    public final long a() {
+        return 0L;
     }
 
-    @Override // vra
-    public final boolean O() {
+    @Override // ol1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // ol1
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // ol1
+    public final boolean j0(rl1 rl1Var, float f, float f2) {
         return false;
     }
 
-    @Override // vra
-    public final boolean P() {
-        return false;
+    @Override // ol1
+    public final e w() {
+        return null;
     }
 
-    @Override // vra
-    public final void S() {
-        this.n0.j1.invalidate();
+    @Override // ol1
+    public final void I(long j) {
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.M) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
+    @Override // ol1
+    public final void J(rl1 rl1Var) {
     }
 
-    @Override // vra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        v9a v9aVar = this.n0;
-        LinearLayout linearLayout = v9aVar.Z1;
-        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
-        rl1 rl1Var = v9aVar.b2;
-        rl1Var.j0(rl1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
+    @Override // ol1
+    public final void b0(rl1 rl1Var) {
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.m0 != -1) {
-            super.onMeasure(i, i2);
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.m0;
-            if (measuredHeight < i3) {
-                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), TLObject.FLAG_31);
-            }
-        }
-        super.onMeasure(i, i2);
-        int i4 = this.m0;
-        if (i4 == -1) {
-            this.m0 = Math.max(i4, getMeasuredHeight());
-        }
+    @Override // ol1
+    public final void i(rl1 rl1Var) {
+    }
+
+    @Override // ol1
+    public final void o(rl1 rl1Var) {
+    }
+
+    @Override // ol1
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // ol1
+    public final void C(rl1 rl1Var, int i) {
+    }
+
+    @Override // ol1
+    public final void k(rl1 rl1Var, String str) {
+    }
+
+    @Override // ol1
+    public final void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // ol1
+    public final void n(rl1 rl1Var, int i, int i2) {
+    }
+
+    @Override // ol1
+    public final void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // ol1
+    public final void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

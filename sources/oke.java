@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class oke implements gv7 {
-    public static final oke a = new oke();
+public abstract class oke {
+    public static yoa a;
 
-    static {
-        nsb.z(nsb.o(rhd.class, new ogd(1)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final void a() {
+        try {
+            yoa yoaVar = a;
+            if (yoaVar == null) {
+                yoaVar = (yoa) ((z63) ((il4) ik4.c().b(il4.class))).o.get();
+                yoaVar.getClass();
+                a = yoaVar;
+            }
+            if (yoaVar == null) {
+                uu5.e("sharedSessionRepository");
+                throw null;
+            }
+            if (yoaVar.i) {
+                if (yoaVar != null) {
+                    yoaVar.a();
+                } else {
+                    uu5.e("sharedSessionRepository");
+                    throw null;
+                }
+            }
+        } catch (Exception unused) {
         }
-        throw null;
     }
 }

@@ -2,18 +2,18 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ff2 implements ValueAnimator.AnimatorUpdateListener {
     public boolean a = false;
-    public final /* synthetic */ wvb b;
+    public final /* synthetic */ yvb b;
     public final /* synthetic */ float c;
     public final /* synthetic */ boolean d;
     public final /* synthetic */ rf2 e;
 
-    public ff2(rf2 rf2Var, wvb wvbVar, float f, boolean z) {
+    public ff2(rf2 rf2Var, yvb yvbVar, float f, boolean z) {
         this.e = rf2Var;
-        this.b = wvbVar;
+        this.b = yvbVar;
         this.c = f;
         this.d = z;
     }

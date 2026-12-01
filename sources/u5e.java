@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class u5e implements gv7 {
+public final class u5e implements hv7 {
     public static final u5e a = new u5e();
-    public static final qc4 b = new qc4("durationMs", m00.n(nsb.o(rhd.class, new ogd(1))));
-    public static final qc4 c = new qc4("imageSource", m00.n(nsb.o(rhd.class, new ogd(2))));
-    public static final qc4 d = new qc4("imageFormat", m00.n(nsb.o(rhd.class, new ogd(3))));
-    public static final qc4 e = new qc4("imageByteSize", m00.n(nsb.o(rhd.class, new ogd(4))));
-    public static final qc4 f = new qc4("imageWidth", m00.n(nsb.o(rhd.class, new ogd(5))));
-    public static final qc4 g = new qc4("imageHeight", m00.n(nsb.o(rhd.class, new ogd(6))));
-    public static final qc4 h = new qc4("rotationDegrees", m00.n(nsb.o(rhd.class, new ogd(7))));
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        gve gveVar = (gve) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, gveVar.a);
-        hv7Var.a(c, gveVar.b);
-        hv7Var.a(d, gveVar.c);
-        hv7Var.a(e, gveVar.d);
-        hv7Var.a(f, gveVar.e);
-        hv7Var.a(g, gveVar.f);
-        hv7Var.a(h, gveVar.g);
+    static {
+        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -17,7 +17,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class fk7 implements Callable {
     public final /* synthetic */ byte a;
@@ -30,7 +30,7 @@ public final class fk7 implements Callable {
 
     /* JADX WARN: Code restructure failed: missing block: B:183:0x0329, code lost:
     
-        ue6.j("Shortcut must have an intent");
+        te6.i("Shortcut must have an intent");
      */
     /* JADX WARN: Code restructure failed: missing block: B:184:?, code lost:
     
@@ -41,7 +41,7 @@ public final class fk7 implements Callable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object call() {
-        pid pidVar;
+        qid qidVar;
         int i;
         switch (this.a) {
             case 0:
@@ -68,59 +68,59 @@ public final class fk7 implements Callable {
                     if (!lsVar.hasNext()) {
                         return arrayList;
                     }
-                    hpa hpaVar = ((npa) lsVar.next()).c;
-                    hpa hpaVar2 = new hpa();
-                    hpaVar2.a = hpaVar.a;
-                    hpaVar2.b = hpaVar.b;
-                    Intent[] intentArr = hpaVar.c;
-                    hpaVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
-                    hpaVar2.d = hpaVar.d;
-                    hpaVar2.e = hpaVar.e;
-                    hpaVar2.f = hpaVar.f;
-                    hpaVar2.g = hpaVar.g;
-                    hpaVar2.h = hpaVar.h;
-                    hpaVar2.k = hpaVar.k;
-                    hpaVar2.l = hpaVar.l;
-                    hpaVar2.m = hpaVar.m;
-                    kb8[] kb8VarArr = hpaVar.i;
-                    if (kb8VarArr != null) {
-                        hpaVar2.i = (kb8[]) Arrays.copyOf(kb8VarArr, kb8VarArr.length);
+                    ipa ipaVar = ((opa) lsVar.next()).c;
+                    ipa ipaVar2 = new ipa();
+                    ipaVar2.a = ipaVar.a;
+                    ipaVar2.b = ipaVar.b;
+                    Intent[] intentArr = ipaVar.c;
+                    ipaVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
+                    ipaVar2.d = ipaVar.d;
+                    ipaVar2.e = ipaVar.e;
+                    ipaVar2.f = ipaVar.f;
+                    ipaVar2.g = ipaVar.g;
+                    ipaVar2.h = ipaVar.h;
+                    ipaVar2.k = ipaVar.k;
+                    ipaVar2.l = ipaVar.l;
+                    ipaVar2.m = ipaVar.m;
+                    lb8[] lb8VarArr = ipaVar.i;
+                    if (lb8VarArr != null) {
+                        ipaVar2.i = (lb8[]) Arrays.copyOf(lb8VarArr, lb8VarArr.length);
                     }
-                    if (hpaVar.j != null) {
-                        hpaVar2.j = new HashSet(hpaVar.j);
+                    if (ipaVar.j != null) {
+                        ipaVar2.j = new HashSet(ipaVar.j);
                     }
-                    PersistableBundle persistableBundle = hpaVar.n;
+                    PersistableBundle persistableBundle = ipaVar.n;
                     if (persistableBundle != null) {
-                        hpaVar2.n = persistableBundle;
+                        ipaVar2.n = persistableBundle;
                     }
-                    if (TextUtils.isEmpty(hpaVar2.e)) {
-                        ue6.j("Shortcut must have a non-empty label");
+                    if (TextUtils.isEmpty(ipaVar2.e)) {
+                        te6.i("Shortcut must have a non-empty label");
                         return null;
                     }
-                    Intent[] intentArr2 = hpaVar2.c;
+                    Intent[] intentArr2 = ipaVar2.c;
                     if (intentArr2 != null && intentArr2.length != 0) {
-                        arrayList.add(hpaVar2);
+                        arrayList.add(ipaVar2);
                     }
                 }
                 break;
             case 2:
-                return BitmapFactory.decodeFile(((npa) this.b).b);
+                return BitmapFactory.decodeFile(((opa) this.b).b);
             case 3:
-                gnd gndVar = (gnd) this.b;
-                fi0 fi0Var = gndVar.e;
+                hnd hndVar = (hnd) this.b;
+                fi0 fi0Var = hndVar.e;
                 synchronized (fi0Var.a) {
                     if (fi0Var.b != 3) {
                         boolean z = fi0Var.b == 1;
                         synchronized (fi0Var.a) {
-                            pidVar = fi0Var.i;
+                            qidVar = fi0Var.i;
                         }
-                        fi0 fi0Var2 = gndVar.e;
-                        if (pidVar == null) {
+                        fi0 fi0Var2 = hndVar.e;
+                        if (qidVar == null) {
                             fi0Var2.k(0);
-                            int i2 = gndVar.d;
-                            ri0 ri0Var = aud.h;
-                            fi0Var2.j(nr7.r1, i2, ri0Var);
-                            gndVar.c(ri0Var);
+                            int i2 = hndVar.d;
+                            ri0 ri0Var = bud.h;
+                            fi0Var2.j(or7.r1, i2, ri0Var);
+                            hndVar.c(ri0Var);
                         } else {
                             String packageName = fi0Var2.g.getPackageName();
                             int i3 = 25;
@@ -129,29 +129,29 @@ public final class fk7 implements Callable {
                             while (true) {
                                 if (i5 >= 3) {
                                     try {
-                                        eid eidVar = (eid) pidVar;
-                                        Parcel X = eidVar.X();
+                                        fid fidVar = (fid) qidVar;
+                                        Parcel X = fidVar.X();
                                         X.writeInt(i5);
                                         X.writeString(packageName);
                                         X.writeString("subs");
-                                        Parcel Y = eidVar.Y(X, 1);
+                                        Parcel Y = fidVar.Y(X, 1);
                                         int readInt = Y.readInt();
                                         Y.recycle();
                                         if (readInt == 0) {
-                                            grd.g("BillingClient", "highestLevelSupportedForSubs: " + i5);
+                                            hrd.g("BillingClient", "highestLevelSupportedForSubs: " + i5);
                                             i4 = readInt;
                                         } else {
                                             i5--;
                                             i4 = readInt;
                                         }
                                     } catch (Exception e) {
-                                        grd.i("BillingClient", "Exception while checking if billing is supported; try to reconnect", e);
+                                        hrd.i("BillingClient", "Exception while checking if billing is supported; try to reconnect", e);
                                         boolean z2 = e instanceof DeadObjectException;
                                         int i6 = z2 ? 91 : e instanceof RemoteException ? 90 : e instanceof SecurityException ? 92 : 42;
-                                        String a = yo8.c(i6, 42) ? itd.a(e) : null;
-                                        gndVar.e.k(0);
-                                        gndVar.b(z2 ? aud.h : aud.f, i6, a, z);
-                                        gndVar.c(z2 ? aud.h : aud.f);
+                                        String a = zo8.c(i6, 42) ? jtd.a(e) : null;
+                                        hndVar.e.k(0);
+                                        hndVar.b(z2 ? bud.h : bud.f, i6, a, z);
+                                        hndVar.c(z2 ? bud.h : bud.f);
                                     }
                                 } else {
                                     i5 = 0;
@@ -159,24 +159,24 @@ public final class fk7 implements Callable {
                             }
                             fi0Var2.k = i5 >= 3;
                             if (i5 < 3) {
-                                grd.g("BillingClient", "In-app billing API does not support subscription on this device.");
+                                hrd.g("BillingClient", "In-app billing API does not support subscription on this device.");
                                 i = 9;
                             } else {
                                 i = 1;
                             }
                             while (true) {
                                 if (i3 >= 3) {
-                                    eid eidVar2 = (eid) pidVar;
-                                    Parcel X2 = eidVar2.X();
+                                    fid fidVar2 = (fid) qidVar;
+                                    Parcel X2 = fidVar2.X();
                                     X2.writeInt(i3);
                                     X2.writeString(packageName);
                                     X2.writeString("inapp");
-                                    Parcel Y2 = eidVar2.Y(X2, 1);
+                                    Parcel Y2 = fidVar2.Y(X2, 1);
                                     int readInt2 = Y2.readInt();
                                     Y2.recycle();
                                     if (readInt2 == 0) {
                                         fi0Var2.l = i3;
-                                        grd.g("BillingClient", "mHighestLevelSupportedForInApp: " + i3);
+                                        hrd.g("BillingClient", "mHighestLevelSupportedForInApp: " + i3);
                                         i4 = readInt2;
                                     } else {
                                         i3--;
@@ -198,52 +198,52 @@ public final class fk7 implements Callable {
                             fi0Var2.n = i7 >= 9;
                             fi0Var2.m = i7 >= 6;
                             if (i7 < 3) {
-                                grd.h("BillingClient", "In-app billing API version 3 is not supported on this device.");
+                                hrd.h("BillingClient", "In-app billing API version 3 is not supported on this device.");
                                 i = 36;
                             }
                             fi0.p(fi0Var2, i4);
                             if (i4 != 0) {
-                                ri0 ri0Var2 = aud.a;
-                                gndVar.b(ri0Var2, i, null, z);
-                                gndVar.c(ri0Var2);
+                                ri0 ri0Var2 = bud.a;
+                                hndVar.b(ri0Var2, i, null, z);
+                                hndVar.c(ri0Var2);
                             } else {
                                 try {
-                                    Long a2 = gndVar.a(z);
+                                    Long a2 = hndVar.a(z);
                                     if (z) {
-                                        vre s = nse.s();
+                                        wre s = ose.s();
                                         s.b();
-                                        nse.r((nse) s.b, 6);
-                                        e1f r = m1f.r();
-                                        int i8 = gndVar.d;
+                                        ose.r((ose) s.b, 6);
+                                        f1f r = n1f.r();
+                                        int i8 = hndVar.d;
                                         r.c(i8 > 0);
                                         r.d(i8);
                                         if (a2 != null) {
                                             long longValue = a2.longValue();
                                             r.b();
-                                            m1f.p((m1f) r.b, longValue);
+                                            n1f.p((n1f) r.b, longValue);
                                         }
-                                        fi0 fi0Var3 = gndVar.e;
+                                        fi0 fi0Var3 = hndVar.e;
                                         s.b();
-                                        nse.q((nse) s.b, (m1f) r.a());
-                                        fi0Var3.i((nse) s.a());
+                                        ose.q((ose) s.b, (n1f) r.a());
+                                        fi0Var3.i((ose) s.a());
                                     } else {
-                                        xze p = i0f.p();
-                                        use s2 = nte.s();
+                                        yze p = j0f.p();
+                                        vse s2 = ote.s();
                                         s2.b();
-                                        nte.r((nte) s2.b, 0);
+                                        ote.r((ote) s2.b, 0);
                                         p.b();
-                                        i0f.n((i0f) p.b, (nte) s2.a());
+                                        j0f.n((j0f) p.b, (ote) s2.a());
                                         if (a2 != null) {
                                             long longValue2 = a2.longValue();
                                             p.b();
-                                            i0f.o((i0f) p.b, longValue2);
+                                            j0f.o((j0f) p.b, longValue2);
                                         }
-                                        gndVar.e.h.C((i0f) p.a());
+                                        hndVar.e.h.C((j0f) p.a());
                                     }
                                 } catch (Throwable th2) {
-                                    grd.i("BillingClient", "Unable to log.", th2);
+                                    hrd.i("BillingClient", "Unable to log.", th2);
                                 }
-                                gndVar.c(aud.g);
+                                hndVar.c(bud.g);
                             }
                         }
                     }
@@ -252,15 +252,15 @@ public final class fk7 implements Callable {
             case 4:
                 return ((Context) this.b).getSharedPreferences("google_sdk_flags", 0);
             case 5:
-                return y56.c.a(((b8f) this.b).g);
+                return x56.c.a(((c8f) this.b).g);
             case 6:
-                return y56.c.a(((nbf) this.b).g);
+                return x56.c.a(((obf) this.b).g);
             case 7:
-                return y56.c.a(((hef) this.b).g);
+                return x56.c.a(((ief) this.b).g);
             case 8:
-                return y56.c.a(((onf) this.b).a);
+                return x56.c.a(((pnf) this.b).a);
             default:
-                return y56.c.a(((zof) this.b).g);
+                return x56.c.a(((apf) this.b).g);
         }
     }
 }

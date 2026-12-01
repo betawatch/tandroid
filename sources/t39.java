@@ -1,116 +1,90 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class t39 extends HorizontalScrollView {
-    public vc8 a;
-    public b49 b;
-    public final qtb c;
-    public final Paint d;
-    public int e;
-    public float f;
-    public final /* synthetic */ h49 h;
+public final class t39 extends View {
+    public final vl a;
+    public final Drawable b;
+    public float c;
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t39(h49 h49Var, Activity activity) {
-        super(activity);
-        this.h = h49Var;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.e = -1;
-        this.f = Float.NaN;
-        setHorizontalScrollBarEnabled(false);
-        setOverScrollMode(2);
-        setFillViewport(true);
-        setWillNotDraw(false);
-        qtb qtbVar = new qtb((byte) 12, activity, this);
-        this.c = qtbVar;
-        qtbVar.setOrientation(0);
-        qtbVar.setGravity(16);
-        qtbVar.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
-        addView(qtbVar, new FrameLayout.LayoutParams(-2, -1));
-        paint.setColor(1560281087);
-    }
-
-    public final void a(int i, boolean z) {
-        if (i == this.e || i < 0) {
-            return;
-        }
-        qtb qtbVar = this.c;
-        if (i < qtbVar.getChildCount()) {
-            this.e = i;
-            if (!z) {
-                this.f = Float.NaN;
-            }
-            View childAt = qtbVar.getChildAt(i);
-            int left = childAt.getLeft() - gl.M(30.0f);
-            int M = gl.M(30.0f) + childAt.getRight();
-            if (left >= getScrollX()) {
-                if (M > getWidth() + getScrollX()) {
-                    if (z) {
-                        smoothScrollTo(M - getWidth(), 0);
-                    } else {
-                        scrollTo(M - getWidth(), 0);
-                    }
-                }
-            } else if (z) {
-                smoothScrollTo(left, 0);
-            } else {
-                scrollTo(left, 0);
-            }
-            qtbVar.invalidate();
-        }
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        vc8 vc8Var = this.a;
-        if (vc8Var != null) {
-            canvas2 = canvas;
-            ((j49) vc8Var.b).j0(canvas2, (t39) vc8Var.c, getScrollX(), getWidth() + getScrollX(), getHeight());
+    public t39(j49 j49Var, Context context, int i, TLRPC.Document document) {
+        super(context);
+        if (document != null) {
+            this.a = vl.l(j49Var.a, 5, document);
+            this.b = null;
         } else {
-            canvas2 = canvas;
-        }
-        super.draw(canvas2);
-        b49 b49Var = this.b;
-        if (b49Var != null) {
-            float scrollX = getScrollX();
-            float width = getWidth() + getScrollX();
-            float height = getHeight();
-            j49 j49Var = b49Var.a;
-            RectF rectF = j49Var.q0;
-            float f = j49Var.b0;
-            rectF.set(scrollX + f, 0.0f + j49Var.c0, width - f, height - j49Var.d0);
-            j49Var.p0.a(rectF.height() / 2.0f, 1.0f, 0, canvas2, rectF);
+            this.a = null;
+            Drawable mutate = context.getDrawable(i == 0 ? R.drawable.emoji_tabs_faves : R.drawable.msg_emoji_recent).mutate();
+            this.b = mutate;
+            mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
         }
     }
 
-    public void setSections(ArrayList<r39> arrayList) {
-        qtb qtbVar = this.c;
-        qtbVar.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            r39 r39Var = arrayList.get(i);
-            Context context = getContext();
-            byte b = r39Var.a;
-            s39 s39Var = new s39(this.h, context, b, b == 2 ? (TLRPC.Document) r39Var.c.get(0) : null);
-            s39Var.setOnClickListener(new w0(this, i, (byte) 20));
-            s39Var.setContentDescription(r39Var.b);
-            qtbVar.addView(s39Var, new LinearLayout.LayoutParams(gl.M(34.0f), gl.M(30.0f)));
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        vl vlVar = this.a;
+        if (vlVar != null) {
+            vlVar.b(this);
         }
-        this.e = -1;
-        this.f = Float.NaN;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        vl vlVar = this.a;
+        if (vlVar != null) {
+            vlVar.o(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f = this.d ? 1.0f : 0.0f;
+        float f2 = this.c;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.c;
+                f = nf4.A(f, f3, 0.35f, f3);
+            }
+            this.c = f;
+            invalidate();
+        }
+        float interpolation = (1.0f - (q53.g.getInterpolation(this.c) * 0.15f)) * gl.M(26.0f);
+        float f4 = interpolation / 2.0f;
+        int width = (int) ((getWidth() / 2.0f) - f4);
+        int height = (int) ((getHeight() / 2.0f) - f4);
+        Drawable drawable = this.a;
+        if (drawable == null) {
+            drawable = this.b;
+        }
+        if (drawable != null) {
+            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
+            v39.b(canvas, drawable);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.d = true;
+            invalidate();
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            this.d = false;
+            invalidate();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

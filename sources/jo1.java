@@ -1,87 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jo1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ix5 b;
+    public final /* synthetic */ hx5 b;
 
-    public /* synthetic */ jo1(ix5 ix5Var, byte b) {
+    public /* synthetic */ jo1(hx5 hx5Var, byte b) {
         this.a = b;
-        this.b = ix5Var;
+        this.b = hx5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ix5 ix5Var = this.b;
+        hx5 hx5Var = this.b;
         switch (b) {
             case 0:
-                ix5Var.s();
+                hx5Var.s();
                 break;
             case 1:
-                ix5Var.s();
+                hx5Var.s();
                 break;
             case 2:
-                ix5Var.s();
+                hx5Var.s();
                 break;
             case 3:
-                cx5 cx5Var = ix5Var.m;
-                if (cx5Var != null) {
-                    gl.u1(cx5Var.getContentView());
+                bx5 bx5Var = hx5Var.m;
+                if (bx5Var != null) {
+                    gl.u1(bx5Var.getContentView());
                     break;
                 }
                 break;
             case 4:
-                cx5 cx5Var2 = ix5Var.m;
-                if (cx5Var2 != null) {
-                    gl.u1(cx5Var2.getContentView());
+                bx5 bx5Var2 = hx5Var.m;
+                if (bx5Var2 != null) {
+                    gl.u1(bx5Var2.getContentView());
                     break;
                 }
                 break;
             case 5:
-                cx5 cx5Var3 = ix5Var.m;
-                if (cx5Var3 != null) {
-                    gl.u1(cx5Var3.getContentView());
+                bx5 bx5Var3 = hx5Var.m;
+                if (bx5Var3 != null) {
+                    gl.u1(bx5Var3.getContentView());
                     break;
                 }
                 break;
             case 6:
-                cx5 cx5Var4 = ix5Var.m;
-                if (cx5Var4 != null) {
-                    gl.u1(cx5Var4.getContentView());
+                bx5 bx5Var4 = hx5Var.m;
+                if (bx5Var4 != null) {
+                    gl.u1(bx5Var4.getContentView());
                     break;
                 }
                 break;
             case 7:
-                cx5 cx5Var5 = ix5Var.m;
-                if (cx5Var5 != null) {
-                    gl.u1(cx5Var5.getContentView());
+                bx5 bx5Var5 = hx5Var.m;
+                if (bx5Var5 != null) {
+                    gl.u1(bx5Var5.getContentView());
                     break;
                 }
                 break;
             case 8:
-                cx5 cx5Var6 = ix5Var.m;
-                if (cx5Var6 != null) {
-                    gl.u1(cx5Var6.getContentView());
+                bx5 bx5Var6 = hx5Var.m;
+                if (bx5Var6 != null) {
+                    gl.u1(bx5Var6.getContentView());
                     break;
                 }
                 break;
             case 9:
-                cx5 cx5Var7 = ix5Var.m;
-                if (cx5Var7 != null) {
-                    gl.u1(cx5Var7.getContentView());
+                bx5 bx5Var7 = hx5Var.m;
+                if (bx5Var7 != null) {
+                    gl.u1(bx5Var7.getContentView());
                     break;
                 }
                 break;
             case 10:
-                ix5Var.s();
+                hx5Var.s();
                 break;
             case 11:
-                ix5Var.s();
+                hx5Var.s();
                 break;
             default:
-                ix5Var.v();
+                hx5Var.v();
                 break;
         }
     }

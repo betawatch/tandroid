@@ -1,54 +1,40 @@
 // default package
 
-import android.os.Bundle;
-import java.util.Map;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class jy9 implements ny9 {
-    public final no a;
-    public boolean b;
-    public Bundle c;
-    public final vlb d;
+public final class jy9 implements h66, Closeable {
+    public final String a;
+    public final iy9 b;
+    public boolean c;
 
-    public jy9(no noVar, vmc vmcVar) {
-        noVar.getClass();
-        this.a = noVar;
-        this.d = new vlb(new ye4(vmcVar, (byte) 3));
+    public jy9(String str, iy9 iy9Var) {
+        this.a = str;
+        this.b = iy9Var;
     }
 
-    public final void a() {
-        if (this.b) {
+    public final void a(no noVar, c66 c66Var) {
+        noVar.getClass();
+        c66Var.getClass();
+        if (this.c) {
+            rmb.g("Already attached to lifecycleOwner");
             return;
         }
-        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        if (c != null) {
-            bundle.putAll(c);
-        }
-        this.c = bundle;
-        this.b = true;
+        this.c = true;
+        c66Var.a(this);
+        noVar.f(this.a, this.b.e);
     }
 
-    @Override // ny9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
+    @Override // h66
+    public final void b(k66 k66Var, a66 a66Var) {
+        if (a66Var == a66.ON_DESTROY) {
+            this.c = false;
+            k66Var.m().b(this);
         }
-        for (Map.Entry entry : ((ky9) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((hy9) entry.getValue()).e.c();
-            if (!vu5.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
-            }
-        }
-        this.b = false;
-        return bundle;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

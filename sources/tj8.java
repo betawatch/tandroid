@@ -1,37 +1,60 @@
 // default package
 
-import java.lang.reflect.Method;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.os.Build;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class tj8 {
-    public static final Method a;
+public final class tj8 extends Surface {
+    public static int d;
+    public static boolean e;
+    public final boolean a;
+    public final sj8 b;
+    public boolean c;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
-                break;
+    public tj8(sj8 sj8Var, SurfaceTexture surfaceTexture, boolean z) {
+        super(surfaceTexture);
+        this.b = sj8Var;
+        this.a = z;
+    }
+
+    public static int a(Context context) {
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if ((i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) ? false : lte.b("EGL_EXT_protected_content")) {
+                return lte.b("EGL_KHR_surfaceless_context") ? 1 : 2;
             }
-            Method method2 = methods[i];
-            if (vu5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (vu5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
-                    method = method2;
-                    break;
-                }
-            }
-            i++;
+            return 0;
+        } catch (u05 e2) {
+            bld.c("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
+            return 0;
         }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !vu5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+    }
+
+    public static synchronized boolean b(Context context) {
+        boolean z;
+        synchronized (tj8.class) {
+            if (!e) {
+                d = a(context);
+                e = true;
+            }
+            z = d != 0;
+        }
+        return z;
+    }
+
+    @Override // android.view.Surface
+    public final void release() {
+        super.release();
+        synchronized (this.b) {
+            if (!this.c) {
+                sj8 sj8Var = this.b;
+                sj8Var.b.getClass();
+                sj8Var.b.sendEmptyMessage(2);
+                this.c = true;
+            }
         }
     }
 }

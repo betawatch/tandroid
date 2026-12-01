@@ -1,50 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class i0f extends lce {
-    private static final i0f zzb;
-    private int zzd;
-    private nte zze;
-    private long zzf;
+public final class i0f implements hv7 {
+    public static final i0f a = new i0f();
 
     static {
-        i0f i0fVar = new i0f();
-        zzb = i0fVar;
-        lce.k(i0f.class, i0fVar);
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
     }
 
-    public static /* synthetic */ void n(i0f i0fVar, nte nteVar) {
-        i0fVar.zze = nteVar;
-        i0fVar.zzd |= 1;
-    }
-
-    public static /* synthetic */ void o(i0f i0fVar, long j) {
-        i0fVar.zzd |= 2;
-        i0fVar.zzf = j;
-    }
-
-    public static xze p() {
-        return (xze) zzb.f();
-    }
-
-    @Override // lce
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new dle(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new i0f();
-        }
-        if (i2 == 4) {
-            return new xze(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

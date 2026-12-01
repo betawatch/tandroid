@@ -6,7 +6,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ve7 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
@@ -16,11 +16,11 @@ public final /* synthetic */ class ve7 implements RequestDelegate {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ ve7(fg7 fg7Var, TLRPC.User user, long j, shc shcVar, int i) {
+    public /* synthetic */ ve7(fg7 fg7Var, TLRPC.User user, long j, vhc vhcVar, int i) {
         this.d = fg7Var;
         this.e = user;
         this.b = j;
-        this.f = shcVar;
+        this.f = vhcVar;
         this.c = i;
     }
 
@@ -34,7 +34,7 @@ public final /* synthetic */ class ve7 implements RequestDelegate {
             case 0:
                 fg7 fg7Var = (fg7) obj3;
                 TLRPC.User user = (TLRPC.User) obj2;
-                shc shcVar = (shc) obj;
+                vhc vhcVar = (vhc) obj;
                 ConcurrentHashMap concurrentHashMap = fg7Var.j1;
                 if (tL_error != null) {
                     gl.d3(new pa7(fg7Var, user, (byte) 1));
@@ -68,23 +68,23 @@ public final /* synthetic */ class ve7 implements RequestDelegate {
                     dg2 e = dg2.e(fg7Var.currentAccount);
                     TLRPC.UserFull userFull3 = tL_users_userFull.full_user;
                     e.p(userFull3.id, userFull3.wallpaper);
-                    if (shcVar != null) {
-                        shcVar.a(userFull);
+                    if (vhcVar != null) {
+                        vhcVar.a(userFull);
                     }
-                    gl.d3(new ls6(fg7Var, userFull, user, this.c, (byte) 1));
+                    gl.d3(new ks6(fg7Var, userFull, user, this.c, (byte) 1));
                     break;
                 }
                 break;
             default:
-                lx8 lx8Var = (lx8) obj3;
-                lx8Var.getClass();
-                gl.d3(new ge(lx8Var, tLObject, (vi7) obj2, this.b, this.c, (ArrayList) obj));
+                mx8 mx8Var = (mx8) obj3;
+                mx8Var.getClass();
+                gl.d3(new ge(mx8Var, tLObject, (vi7) obj2, this.b, this.c, (ArrayList) obj));
                 break;
         }
     }
 
-    public /* synthetic */ ve7(lx8 lx8Var, vi7 vi7Var, long j, int i, ArrayList arrayList) {
-        this.d = lx8Var;
+    public /* synthetic */ ve7(mx8 mx8Var, vi7 vi7Var, long j, int i, ArrayList arrayList) {
+        this.d = mx8Var;
         this.e = vi7Var;
         this.b = j;
         this.c = i;

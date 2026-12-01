@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class rp extends ni2 {
     public boolean E;
@@ -73,10 +73,10 @@ public final class rp extends ni2 {
         super.z(attributeSet, R.attr.seekBarStyle);
         qp qpVar = this.r;
         Context context = qpVar.getContext();
-        int[] iArr = m69.g;
-        gs9 s = gs9.s(context, attributeSet, iArr, R.attr.seekBarStyle);
+        int[] iArr = o69.g;
+        is9 s = is9.s(context, attributeSet, iArr, R.attr.seekBarStyle);
         TypedArray typedArray = (TypedArray) s.c;
-        lmc.k(qpVar, qpVar.getContext(), iArr, attributeSet, (TypedArray) s.c, R.attr.seekBarStyle);
+        pmc.k(qpVar, qpVar.getContext(), iArr, attributeSet, (TypedArray) s.c, R.attr.seekBarStyle);
         Drawable l = s.l(0);
         if (l != null) {
             qpVar.setThumb(l);
@@ -97,7 +97,7 @@ public final class rp extends ni2 {
         }
         qpVar.invalidate();
         if (typedArray.hasValue(3)) {
-            this.x = ks3.b(typedArray.getInt(3, -1), this.x);
+            this.x = js3.b(typedArray.getInt(3, -1), this.x);
             this.E = true;
         }
         if (typedArray.hasValue(2)) {

@@ -5,15 +5,15 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class te3 {
     public final String a;
-    public final m25 b;
+    public final l25 b;
 
-    public te3(Set set, m25 m25Var) {
+    public te3(Set set, l25 l25Var) {
         this.a = b(set);
-        this.b = m25Var;
+        this.b = l25Var;
     }
 
     public static String b(Set set) {
@@ -33,15 +33,15 @@ public final class te3 {
 
     public final String a() {
         Set unmodifiableSet;
-        m25 m25Var = this.b;
-        synchronized (((HashSet) m25Var.a)) {
-            unmodifiableSet = DesugarCollections.unmodifiableSet((HashSet) m25Var.a);
+        l25 l25Var = this.b;
+        synchronized (((HashSet) l25Var.a)) {
+            unmodifiableSet = DesugarCollections.unmodifiableSet((HashSet) l25Var.a);
         }
         boolean isEmpty = unmodifiableSet.isEmpty();
         String str = this.a;
         if (isEmpty) {
             return str;
         }
-        return str + ' ' + b(m25Var.O());
+        return str + ' ' + b(l25Var.O());
     }
 }

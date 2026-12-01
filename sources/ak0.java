@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ak0 {
     public static volatile ak0[] f = new ak0[4];
@@ -47,7 +47,7 @@ public final class ak0 {
                     } catch (Exception e) {
                         exc = e;
                         ak0Var = this;
-                        ae4.g(exc, true);
+                        zd4.g(exc, true);
                         ak0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
                 } else {
@@ -56,7 +56,7 @@ public final class ak0 {
                     } catch (Exception e2) {
                         ak0Var = this;
                         exc = e2;
-                        ae4.g(exc, true);
+                        zd4.g(exc, true);
                         ak0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
                 }
@@ -72,11 +72,11 @@ public final class ak0 {
                 }
                 ak0Var = this;
                 try {
-                    vi7.a0(i).a.c(new ls6((Object) ak0Var, i, (Object) arrayList, (Object) zj0Var, (byte) 6));
+                    vi7.a0(i).a.c(new ks6((Object) ak0Var, i, (Object) arrayList, (Object) zj0Var, (byte) 6));
                 } catch (Exception e4) {
                     e = e4;
                     exc = e;
-                    ae4.g(exc, true);
+                    zd4.g(exc, true);
                     ak0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                 }
                 ak0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
@@ -105,7 +105,7 @@ public final class ak0 {
     }
 
     public static boolean d(TLRPC.UserFull userFull) {
-        return (userFull == null || !e(userFull.birthday) || ogc.c(userFull)) ? false : true;
+        return (userFull == null || !e(userFull.birthday) || rgc.c(userFull)) ? false : true;
     }
 
     public static boolean e(TL_account.TL_birthday tL_birthday) {
@@ -130,6 +130,6 @@ public final class ak0 {
             return true;
         }
         TLRPC.UserFull Y1 = fg7.s1(this.a).Y1(j);
-        return (Y1 == null || !e(Y1.birthday) || ogc.c(Y1)) ? false : true;
+        return (Y1 == null || !e(Y1.birthday) || rgc.c(Y1)) ? false : true;
     }
 }

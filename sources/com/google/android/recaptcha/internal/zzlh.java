@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzlh extends alb implements hu4 {
+final class zzlh extends blb implements gu4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -23,9 +23,9 @@ final class zzlh extends alb implements hu4 {
         return zzlhVar;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlh) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzlh) create((zzhk) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x004b, code lost:
@@ -47,7 +47,7 @@ final class zzlh extends alb implements hu4 {
             ((yq2) this.zzc.zzz()).P(e);
         }
         if (i == 0) {
-            l3f.b(obj);
+            m3f.b(obj);
             zzhkVar = (zzhk) this.zze;
             zzib zzp = zzly.zzp(this.zzc);
             zzxn zzxnVar = this.zzd;
@@ -62,15 +62,15 @@ final class zzlh extends alb implements hu4 {
         }
         if (i != 1) {
             zzhkVar = (zzhk) this.zze;
-            l3f.b(obj);
+            m3f.b(obj);
             zzly zzlyVar = this.zzc;
             zzD = zzlyVar.zzD();
-            j0e.b(zzD.zzb(), new zzlg(zzlyVar, zzhkVar, (String) obj, null));
-            return jec.a;
+            k0e.b(zzD.zzb(), new zzlg(zzlyVar, zzhkVar, (String) obj, null));
+            return lec.a;
         }
         zzhk zzhkVar3 = (zzhk) this.zza;
         zzhk zzhkVar4 = (zzhk) this.zze;
-        l3f.b(obj);
+        m3f.b(obj);
         zzhkVar2 = zzhkVar3;
         zzhkVar = zzhkVar4;
         this.zze = zzhkVar;

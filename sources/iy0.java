@@ -5,9 +5,9 @@ import android.graphics.RectF;
 import android.text.TextUtils;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class iy0 extends t84 {
+public final class iy0 extends s84 {
     public final RectF o;
     public final Rect p;
     public final /* synthetic */ ky0 q;
@@ -20,7 +20,7 @@ public final class iy0 extends t84 {
         this.p = new Rect();
     }
 
-    @Override // t84
+    @Override // s84
     public final int g(float f, float f2) {
         hy0 c;
         ky0 ky0Var = this.q;
@@ -41,7 +41,7 @@ public final class iy0 extends t84 {
         return 2;
     }
 
-    @Override // t84
+    @Override // s84
     public final void h(ArrayList arrayList) {
         ky0 ky0Var = this.q;
         if (ky0Var.b) {
@@ -54,7 +54,7 @@ public final class iy0 extends t84 {
         }
     }
 
-    @Override // t84
+    @Override // s84
     public final boolean k(int i, int i2) {
         if (i2 == 16) {
             ky0 ky0Var = this.q;
@@ -74,7 +74,7 @@ public final class iy0 extends t84 {
         return false;
     }
 
-    @Override // t84
+    @Override // s84
     public final void l(int i, v4 v4Var) {
         ky0 ky0Var = this.q;
         ArrayList<jy0> tabs = ky0Var.getTabs();
@@ -97,12 +97,12 @@ public final class iy0 extends t84 {
         if (i != 2) {
             rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(rect);
-            v4Var.j(TextUtils.isEmpty(b) ? ve6.M0(2131747536, null) : m00.k(new StringBuilder(ve6.M0(2131747536, null)), ", ", b));
+            v4Var.j(TextUtils.isEmpty(b) ? ue6.M0(2131747534, null) : m00.k(new StringBuilder(ue6.M0(2131747534, null)), ", ", b));
         } else {
             Rect bounds = c.l.getBounds();
             rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
             v4Var.h(rect);
-            v4Var.j(TextUtils.isEmpty(b) ? ve6.M0(2131751998, null) : m00.k(new StringBuilder(ve6.M0(2131751998, null)), ", ", b));
+            v4Var.j(TextUtils.isEmpty(b) ? ue6.M0(2131751998, null) : m00.k(new StringBuilder(ue6.M0(2131751998, null)), ", ", b));
         }
     }
 }

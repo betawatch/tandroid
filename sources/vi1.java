@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class vi1 extends alb implements hu4 {
+public final class vi1 extends blb implements gu4 {
     public final /* synthetic */ byte a;
     public boolean b;
     public /* synthetic */ Object c;
@@ -26,25 +26,25 @@ public final class vi1 extends alb implements hu4 {
         Object obj3 = this.d;
         switch (b) {
             case 0:
-                vi1 vi1Var = new vi1((no4) obj3, (xi1) obj2, dy2Var, (byte) 0);
+                vi1 vi1Var = new vi1((mo4) obj3, (xi1) obj2, dy2Var, (byte) 0);
                 vi1Var.c = obj;
                 return vi1Var;
             default:
-                vi1 vi1Var2 = new vi1((u93) obj3, (hu4) obj2, dy2Var, (byte) 1);
+                vi1 vi1Var2 = new vi1((u93) obj3, (gu4) obj2, dy2Var, (byte) 1);
                 vi1Var2.c = obj;
                 return vi1Var2;
         }
     }
 
-    @Override // hu4
+    @Override // gu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         yy2 yy2Var = (yy2) obj;
         dy2 dy2Var = (dy2) obj2;
         switch (b) {
         }
-        return ((vi1) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+        return ((vi1) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
     }
 
     @Override // ag0
@@ -56,11 +56,11 @@ public final class vi1 extends alb implements hu4 {
         switch (b) {
             case 0:
                 boolean z = this.b;
-                jec jecVar = jec.a;
+                lec lecVar = lec.a;
                 if (!z) {
-                    l3f.b(obj);
+                    m3f.b(obj);
                     yy2 yy2Var = (yy2) this.c;
-                    no4 no4Var = (no4) obj3;
+                    mo4 mo4Var = (mo4) obj3;
                     xi1 xi1Var = (xi1) obj2;
                     qy2 qy2Var = xi1Var.a;
                     int i = xi1Var.b;
@@ -68,35 +68,35 @@ public final class vi1 extends alb implements hu4 {
                         i = -2;
                     }
                     j11 j11Var = xi1Var.c;
-                    hu4 wi1Var = new wi1(xi1Var, null, (byte) 0);
-                    kt8 kt8Var = new kt8(pje.b(yy2Var, qy2Var), m1e.a(i, j11Var, 4));
-                    kt8Var.R(bz2.b, kt8Var, wi1Var);
+                    gu4 wi1Var = new wi1(xi1Var, null, (byte) 0);
+                    lt8 lt8Var = new lt8(qje.b(yy2Var, qy2Var), n1e.a(i, j11Var, 4));
+                    lt8Var.R(bz2.b, lt8Var, wi1Var);
                     this.b = true;
-                    Object a = hse.a(no4Var, kt8Var, true, this);
+                    Object a = ise.a(mo4Var, lt8Var, true, this);
                     if (a != zy2Var) {
-                        a = jecVar;
+                        a = lecVar;
                     }
                     if (a == zy2Var) {
                         return zy2Var;
                     }
                 } else {
                     if (!z) {
-                        qmb.g("call to 'resume' before 'invoke' with coroutine");
+                        rmb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    l3f.b(obj);
+                    m3f.b(obj);
                 }
-                return jecVar;
+                return lecVar;
             default:
                 u93 u93Var = (u93) obj3;
                 boolean z2 = this.b;
                 if (!z2) {
-                    l3f.b(obj);
+                    m3f.b(obj);
                     yy2 yy2Var2 = (yy2) this.c;
-                    yq2 a2 = g4e.a();
-                    p67 p67Var = new p67((hu4) obj2, a2, u93Var.h.v(), yy2Var2.c());
-                    d4d d4dVar = u93Var.l;
-                    Object d = ((l11) d4dVar.d).d(p67Var);
+                    yq2 a2 = h4e.a();
+                    o67 o67Var = new o67((gu4) obj2, a2, u93Var.h.v(), yy2Var2.c());
+                    e4d e4dVar = u93Var.l;
+                    Object d = ((l11) e4dVar.d).d(o67Var);
                     if (d instanceof bk1) {
                         Throwable th = ((bk1) d).a;
                         if (th == null) {
@@ -105,20 +105,20 @@ public final class vi1 extends alb implements hu4 {
                         throw th;
                     }
                     if (!(d instanceof ck1)) {
-                        if (((AtomicInteger) ((red) d4dVar.e).a).getAndIncrement() == 0) {
-                            j0e.b((yy2) d4dVar.b, new el4(d4dVar, null));
+                        if (((AtomicInteger) ((sed) e4dVar.e).a).getAndIncrement() == 0) {
+                            k0e.b((yy2) e4dVar.b, new el4(e4dVar, null));
                         }
                         this.b = true;
                         Object h = a2.h(this);
                         return h == zy2Var ? zy2Var : h;
                     }
-                    qmb.g("Check failed.");
+                    rmb.g("Check failed.");
                 } else {
                     if (z2) {
-                        l3f.b(obj);
+                        m3f.b(obj);
                         return obj;
                     }
-                    qmb.g("call to 'resume' before 'invoke' with coroutine");
+                    rmb.g("call to 'resume' before 'invoke' with coroutine");
                 }
                 return null;
         }

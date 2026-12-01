@@ -1,28 +1,6 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class dgf extends n9d implements igf {
-    public final bgf Z(iv7 iv7Var, qgf qgfVar) {
-        bgf bgfVar;
-        Parcel R = R();
-        int i = erd.a;
-        R.writeStrongBinder(iv7Var);
-        R.writeInt(1);
-        qgfVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            bgfVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
-            bgfVar = queryLocalInterface instanceof bgf ? (bgf) queryLocalInterface : new bgf(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
-        }
-        T.recycle();
-        return bgfVar;
-    }
+public abstract class dgf {
 }

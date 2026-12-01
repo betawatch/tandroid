@@ -1,134 +1,80 @@
 // default package
 
-import android.content.Context;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wld implements wr2, tie, du3 {
-    public final /* synthetic */ byte a;
+public final class wld extends c4 {
+    public static final Parcelable.Creator<wld> CREATOR = new fqf(13);
+    public int a;
+    public final boolean b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+    public final boolean f;
 
-    public /* synthetic */ wld(byte b) {
-        this.a = b;
+    public wld() {
+        this.a = 0;
+        this.b = true;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = false;
     }
 
-    public static boolean b(int i, byte[] bArr) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= i) {
-                break;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
+        sb.append(this.a);
+        sb.append("' } { uploadable: '");
+        sb.append(this.b);
+        sb.append("' } ");
+        String str = this.c;
+        if (str != null) {
+            zo8.z("{ completionToken: '", str, "' } ", sb);
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            zo8.z("{ accountName: '", str2, "' } ", sb);
+        }
+        byte[] bArr = this.e;
+        if (bArr != null) {
+            sb.append("{ ssbContext: [ ");
+            for (byte b : bArr) {
+                sb.append("0x");
+                sb.append(Integer.toHexString(b));
+                sb.append(" ");
             }
-            if (bArr[i3] >= 0) {
-                i3++;
-            } else {
-                while (i3 < i) {
-                    int i4 = i3 + 1;
-                    i2 = bArr[i3];
-                    if (i2 < 0) {
-                        if (i2 >= -32) {
-                            if (i2 >= -16) {
-                                if (i4 < i - 2) {
-                                    int i5 = i3 + 2;
-                                    int i6 = bArr[i4];
-                                    if (i6 <= -65) {
-                                        if ((((i6 + nr7.w1) + (i2 << 28)) >> 30) == 0) {
-                                            int i7 = i3 + 3;
-                                            if (bArr[i5] <= 65471) {
-                                                i3 += 4;
-                                                if (bArr[i7] > 65471) {
-                                                }
-                                            }
-                                        }
-                                    }
-                                    i2 = -1;
-                                    break;
-                                }
-                                i2 = prf.a(bArr, i4, i);
-                                break;
-                            }
-                            if (i4 < i - 1) {
-                                int i8 = i3 + 2;
-                                char c = bArr[i4];
-                                if (c <= 65471 && ((i2 != -32 || c >= 65440) && (i2 != -19 || c < 65440))) {
-                                    i3 += 3;
-                                    if (bArr[i8] > 65471) {
-                                    }
-                                }
-                                i2 = -1;
-                                break;
-                            }
-                            i2 = prf.a(bArr, i4, i);
-                            break;
-                        }
-                        if (i4 < i) {
-                            if (i2 >= -62) {
-                                i3 += 2;
-                                if (bArr[i4] > 65471) {
-                                }
-                            }
-                            i2 = -1;
-                            break;
-                        }
-                        break;
-                    }
-                    i3 = i4;
-                }
-            }
+            sb.append("] } ");
         }
-        i2 = 0;
-        return i2 == 0;
+        sb.append("{ contextOnly: '");
+        sb.append(this.f);
+        sb.append("' } }");
+        return sb.toString();
     }
 
-    @Override // wr2
-    public final Object X(dn2 dn2Var) {
-        switch (this.a) {
-            case 0:
-                return new xj7();
-            default:
-                rj2 rj2Var = new rj2();
-                rv rvVar = new rv((byte) 15);
-                ReferenceQueue referenceQueue = rj2Var.a;
-                Set set = rj2Var.b;
-                set.add(new sxd(rj2Var, referenceQueue, set, rvVar));
-                Thread thread = new Thread(new dwd(referenceQueue, set, (byte) 16), "MlKitCleaner");
-                thread.setDaemon(true);
-                thread.start();
-                return rj2Var;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        int i2 = this.a;
+        y3f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        y3f.l(parcel, 3, this.c);
+        y3f.l(parcel, 4, this.d);
+        y3f.c(parcel, 5, this.e);
+        y3f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        y3f.s(parcel, r);
     }
 
-    @Override // du3
-    public final bd0 a(Context context, String str, cu3 cu3Var) {
-        bd0 bd0Var = new bd0();
-        bd0Var.a = cu3Var.b(context, str);
-        int i = 1;
-        int a = cu3Var.a(context, str, true);
-        bd0Var.b = a;
-        int i2 = bd0Var.a;
-        if (i2 == 0) {
-            i2 = 0;
-            if (a == 0) {
-                i = 0;
-                bd0Var.c = i;
-                return bd0Var;
-            }
-        }
-        if (a < i2) {
-            i = -1;
-        }
-        bd0Var.c = i;
-        return bd0Var;
-    }
-
-    @Override // tie
-    public final dle zzb(Class cls) {
-        throw new IllegalStateException("This should never be called.");
-    }
-
-    @Override // tie
-    public final boolean zzc(Class cls) {
-        return false;
+    public wld(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
+        this.e = bArr;
+        this.f = z2;
     }
 }

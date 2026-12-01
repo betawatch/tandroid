@@ -1,171 +1,149 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.SurfaceView;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class xgb implements GestureDetector.OnGestureListener {
-    public final /* synthetic */ nhb a;
+public final class xgb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ohb b;
 
-    public xgb(nhb nhbVar) {
-        this.a = nhbVar;
+    public /* synthetic */ xgb(ohb ohbVar, byte b) {
+        this.a = b;
+        this.b = ohbVar;
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        nhb nhbVar = this.a;
-        nhbVar.g1 = false;
-        return !nhbVar.v(nhbVar.s, motionEvent.getX(), motionEvent.getY(), false);
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        nhb nhbVar = this.a;
-        if (nhbVar.a0 != 0.0f && nhbVar.u1 == null && f2 < -1000.0f && !nhbVar.b0) {
-            nhbVar.b0 = true;
-            try {
-                nhbVar.s.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
-            nhbVar.R();
-        }
-        if (nhbVar.f0 != 0.0f) {
-            if (f2 < -1000.0f) {
-                nhbVar.k(true);
-            } else if (f2 > 1000.0f) {
-                nhbVar.k(false);
-            } else {
-                nhbVar.k(nhbVar.x.f > 0.5f);
-            }
-        }
-        nhbVar.g1 = true;
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float f3;
-        h31 h31Var;
-        nhb nhbVar = this.a;
-        if (!nhbVar.k0) {
-            return false;
-        }
-        if (nhbVar.m0) {
-            nhbVar.a0 += f2;
-            float M = gl.M(200.0f);
-            if (nhbVar.a0 > M && !nhbVar.b0) {
-                nhbVar.b0 = true;
-                nhbVar.R();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ya8 w;
+        y69 y69Var;
+        byte b = this.a;
+        ohb ohbVar = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                lhb lhbVar = ohbVar.t0;
+                dhb dhbVar = ohbVar.w;
+                if (dhbVar != null) {
+                    dhbVar.a(true);
+                }
+                ohbVar.l();
+                ohbVar.J0.e();
+                mj9 mj9Var = ohbVar.u1;
+                if (mj9Var != null) {
+                    mj9Var.b();
+                    gl.C2(ohbVar.u1);
+                    ohbVar.u1 = null;
+                }
+                ImageReceiver imageReceiver = lhbVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.v0(true, true);
+                    lhbVar.b = null;
+                }
+                ImageReceiver imageReceiver2 = lhbVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.setAlpha(1.0f);
+                    lhbVar.c.v0(true, true);
+                }
+                if (lhbVar.d != null && (w = ohbVar.w()) != null && (y69Var = w.e1.d) != null) {
+                    y69 y69Var2 = lhbVar.d;
+                    y69Var2.getClass();
+                    y69Var2.c = y69Var.c;
+                    y69Var2.f = y69Var.f;
+                    y69Var2.b = y69Var.b;
+                    y69Var2.a = System.currentTimeMillis();
+                    y69Var2.c();
+                }
+                m30 m30Var = ohbVar.G0;
+                if (m30Var != null) {
+                    m30Var.m();
+                }
+                SurfaceView surfaceView = ohbVar.D0;
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(4);
+                }
+                ohbVar.M();
                 try {
-                    nhbVar.s.performHapticFeedback(3);
+                    gl.d3(new pbb(this, (byte) 13));
                 } catch (Exception unused) {
                 }
-            }
-            nhbVar.e0 = Utilities.i(nhbVar.a0 / M, 1.0f, 0.0f);
-            if (nhbVar.o0.getCurrentPeerView() != null) {
-                nhbVar.o0.getCurrentPeerView().invalidate();
-            }
-            if (nhbVar.a0 < 0.0f) {
-                nhbVar.a0 = 0.0f;
-                nhbVar.m0 = false;
-            }
-            return true;
-        }
-        if (nhbVar.d0) {
-            float f4 = nhbVar.f0;
-            if (f4 <= nhbVar.x.c || f2 <= 0.0f) {
-                nhbVar.f0 = f4 + f2;
-            } else {
-                nhbVar.f0 = (0.05f * f2) + f4;
-            }
-            bhb bhbVar = nhbVar.s;
-            h31 h31Var2 = h31.x;
-            if (h31Var2 != null && h31Var2.h == bhbVar) {
-                h31Var2.b();
-            }
-            if (nhbVar.o0.getCurrentPeerView() != null) {
-                nhbVar.o0.getCurrentPeerView().invalidate();
-            }
-            nhbVar.w.invalidate();
-            if (nhbVar.f0 < 0.0f) {
-                nhbVar.f0 = 0.0f;
-                nhbVar.d0 = false;
-            }
-            return true;
-        }
-        if (nhbVar.W > 0.8f) {
-            float f5 = -f2;
-            if ((f5 > 0.0f && nhbVar.X > 0.0f) || (f5 < 0.0f && nhbVar.X < 0.0f)) {
-                f3 = 0.3f;
-                nhbVar.X -= f2 * f3;
-                bhb bhbVar2 = nhbVar.s;
-                h31Var = h31.x;
-                if (h31Var != null && h31Var.h == bhbVar2) {
-                    h31Var.b();
+                ohbVar.n0 = false;
+                ohbVar.d = false;
+                ga8 ga8Var = ohbVar.o1;
+                if (ga8Var != null) {
+                    ga8Var.run();
+                    ohbVar.o1 = null;
+                    break;
                 }
-                nhbVar.V();
-                return true;
-            }
-        }
-        f3 = 0.6f;
-        nhbVar.X -= f2 * f3;
-        bhb bhbVar22 = nhbVar.s;
-        h31Var = h31.x;
-        if (h31Var != null) {
-            h31Var.b();
-        }
-        nhbVar.V();
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        xa8 currentPeerView;
-        nhb nhbVar = this.a;
-        if (nhbVar.f0 == 0.0f && nhbVar.g0) {
-            if (nhbVar.y || nhbVar.L0 || nhbVar.m1 || nhbVar.i1 || nhbVar.j1) {
-                dhb dhbVar = nhbVar.o0;
-                if (dhbVar != null && (currentPeerView = dhbVar.getCurrentPeerView()) != null) {
-                    currentPeerView.i0();
+                break;
+            case 1:
+                ohbVar.I = null;
+                ohbVar.a0 = 0.0f;
+                ohbVar.e0 = 0.0f;
+                ehb ehbVar = ohbVar.o0;
+                ya8 currentPeerView = ehbVar != null ? ehbVar.getCurrentPeerView() : null;
+                if (currentPeerView != null) {
+                    currentPeerView.invalidate();
+                    break;
                 }
-            } else {
-                xa8 w = nhbVar.w();
-                if (w == null || !w.E1.f) {
-                    boolean z = motionEvent.getX() > ((float) nhbVar.w.getMeasuredWidth()) * 0.33f;
-                    xa8 currentPeerView2 = nhbVar.o0.getCurrentPeerView();
-                    if (currentPeerView2 != null && !currentPeerView2.Z0(z)) {
-                        if (nhbVar.o0.E(z)) {
-                            dhb dhbVar2 = nhbVar.o0;
-                            dhbVar2.M0 = true;
-                            dhbVar2.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                            zoa zoaVar = dhbVar2.N0;
-                            gl.r(zoaVar);
-                            gl.e3(zoaVar, 150L);
-                            return false;
-                        }
-                        if (z) {
-                            nhbVar.o(true);
-                            return false;
-                        }
-                        mhb mhbVar = nhbVar.A0;
-                        if (mhbVar != null) {
-                            mhbVar.loopBack();
-                            return false;
-                        }
+                break;
+            default:
+                lhb lhbVar2 = ohbVar.t0;
+                ohbVar.V = 1.0f;
+                ohbVar.l();
+                ohb.x1 = false;
+                dhb dhbVar2 = ohbVar.w;
+                if (dhbVar2 != null) {
+                    dhbVar2.a(true);
+                }
+                chb chbVar = ohbVar.s;
+                if (chbVar != null) {
+                    chbVar.invalidate();
+                }
+                ImageReceiver imageReceiver3 = lhbVar2.b;
+                if (imageReceiver3 != null && !ohbVar.d) {
+                    imageReceiver3.v0(true, true);
+                    lhbVar2.b = null;
+                }
+                ImageReceiver imageReceiver4 = lhbVar2.c;
+                if (imageReceiver4 != null && !ohbVar.d) {
+                    imageReceiver4.setAlpha(1.0f);
+                    lhbVar2.c.v0(true, true);
+                    lhbVar2.c = null;
+                }
+                ya8 w2 = ohbVar.w();
+                if (w2 != null) {
+                    w2.c1(false);
+                }
+                cd6 cd6Var = ohbVar.B0;
+                if (cd6Var != null) {
+                    cd6Var.F((1.0f - ohbVar.W) * ohbVar.V);
+                }
+                if (ohbVar.w1) {
+                    ohbVar.w1 = false;
+                    ohbVar.m();
+                    gl.e3(new ga8(ohbVar, b2), 30L);
+                } else if (!wja.T) {
+                    if (ohbVar.u1 == null && ohbVar.w != null) {
+                        mj9 mj9Var2 = new mj9(ohbVar.w.getContext(), ohbVar.s);
+                        ohbVar.u1 = mj9Var2;
+                        mj9Var2.setAlpha(0.0f);
+                        ohbVar.w.addView(ohbVar.u1);
                     }
+                    mj9 mj9Var3 = ohbVar.u1;
+                    if (mj9Var3 != null) {
+                        mj9Var3.setOnClickListener(new nxa(this, (byte) 14));
+                        ohbVar.u1.animate().alpha(1.0f).setDuration(150L).setListener(new hhb(this, b2)).start();
+                    }
+                    wja.F(true);
                 }
-            }
+                ohbVar.U();
+                ohbVar.J0.e();
+                break;
         }
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

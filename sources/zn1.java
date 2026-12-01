@@ -3,7 +3,7 @@
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zn1 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -25,7 +25,7 @@ public final /* synthetic */ class zn1 implements Runnable {
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                ov1Var.o9(j, z);
+                ov1Var.p9(j, z);
                 break;
             default:
                 as1 as1Var = ov1Var.a0;
@@ -43,14 +43,14 @@ public final /* synthetic */ class zn1 implements Runnable {
                         if (mz1Var != null) {
                             mz1Var.z0(1);
                         }
-                        as1Var.D2(0, true);
+                        as1Var.E2(0, true);
                         if (z) {
                             as1Var.P = true;
                             l lVar = as1Var.D2;
                             if (lVar != null) {
                                 lVar.E.f(1, true, false);
                             }
-                            ov6 d0 = ov6.d0(as1Var.R);
+                            nv6 d0 = nv6.d0(as1Var.R);
                             long j2 = as1Var.F3;
                             ov1 ov1Var2 = as1Var.E3;
                             d0.h2(j2, (ov1Var2 == null || !ov1Var2.x4) ? 0L : ov1Var2.c(), true);
@@ -62,7 +62,7 @@ public final /* synthetic */ class zn1 implements Runnable {
                             sz1Var.a(currentTimeMillis);
                         }
                         as1Var.j5 = true;
-                        as1Var.o2();
+                        as1Var.p2();
                         break;
                     }
                 }

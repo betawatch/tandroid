@@ -1,96 +1,56 @@
 // default package
 
-import android.os.SystemClock;
-import java.nio.charset.StandardCharsets;
-import org.json.JSONObject;
+import android.graphics.Canvas;
+import android.graphics.Picture;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class w5d {
-    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public int d;
-    public int e;
-    public boolean i;
-    public boolean j;
-    public int l;
-    public long f = -4611686018427387904L;
-    public long g = -4611686018427387904L;
-    public long h = -4611686018427387904L;
-    public final long[] k = new long[10];
+public final class w5d extends x5d {
+    public final Picture e;
+    public boolean f;
 
-    public w5d(JSONObject jSONObject) {
-        boolean z = false;
-        boolean z2 = (jSONObject == null || (jSONObject != null && jSONObject.optBoolean("preview")) || !jSONObject.optBoolean("canQuery")) ? false : true;
-        this.a = z2;
-        this.b = z2 && jSONObject.optBoolean("backgroundQuery");
-        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
-            z = true;
-        }
-        this.c = z;
+    public w5d(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
     }
 
-    public final synchronized boolean a(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z) {
-            long[] jArr = this.k;
-            int i = this.l;
-            if (elapsedRealtime - jArr[i] >= 1000) {
-                jArr[i] = elapsedRealtime;
-                this.l = (i + 1) % jArr.length;
-                return true;
-            }
-        }
-        return false;
+    @Override // x5d
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
     }
 
-    public final boolean b(long j) {
-        return this.e < this.d && j - this.f <= 10000;
+    @Override // x5d
+    public final void b() {
+        if (this.f) {
+            d();
+        }
     }
 
-    public final synchronized boolean c(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z || !b(elapsedRealtime)) {
-            return false;
+    @Override // x5d
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (this.f || f <= 0.0f) {
+            return;
         }
-        this.e = this.d;
-        return true;
-    }
-
-    public final synchronized boolean d(String str, boolean z, boolean z2) {
-        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z2 && b(elapsedRealtime)) {
-            this.e = this.d;
-            this.h = -4611686018427387904L;
-            this.j = true;
+        int i = this.b;
+        int i2 = this.a;
+        if (f < 1.0f) {
+            canvas2 = canvas;
+            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
         } else {
-            if (!this.b || z || elapsedRealtime - this.g < 1000) {
-                return false;
-            }
-            this.g = elapsedRealtime;
+            canvas2 = canvas;
+            save = canvas2.save();
         }
-        this.i = true;
-        return true;
+        canvas2.translate(i2, i);
+        canvas2.drawPicture(this.e);
+        canvas2.restoreToCount(save);
     }
 
-    public final synchronized boolean e(String str, boolean z) {
-        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (b(elapsedRealtime)) {
-            this.e = this.d;
-        } else if (elapsedRealtime - this.h > 10000) {
-            return false;
-        }
-        this.h = -4611686018427387904L;
-        this.j = true;
-        this.i = true;
-        return true;
+    @Override // x5d
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

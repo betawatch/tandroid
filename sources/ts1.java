@@ -6,7 +6,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ts1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -70,7 +70,7 @@ public final /* synthetic */ class ts1 implements ValueAnimator.AnimatorUpdateLi
                     cc2Var.G.invalidate();
                     break;
                 } else {
-                    ov1Var.O7();
+                    ov1Var.P7();
                     if (ov1Var.b9 != null) {
                         ov1Var.fragmentView.invalidate();
                         break;
@@ -159,64 +159,64 @@ public final /* synthetic */ class ts1 implements ValueAnimator.AnimatorUpdateLi
                 ((uk3) obj).setViewsOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 21:
-                ((en3) obj).a.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((dn3) obj).a.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 break;
             case 22:
-                uz3 uz3Var = (uz3) obj;
+                tz3 tz3Var = (tz3) obj;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uz3Var.z1 = floatValue4;
-                uz3Var.m1.setAlpha(floatValue4);
-                uz3Var.q1.setAlpha(uz3Var.z1);
-                uz3Var.r1.setAlpha(uz3Var.z1);
-                uz3Var.b.invalidate();
+                tz3Var.z1 = floatValue4;
+                tz3Var.m1.setAlpha(floatValue4);
+                tz3Var.q1.setAlpha(tz3Var.z1);
+                tz3Var.r1.setAlpha(tz3Var.z1);
+                tz3Var.b.invalidate();
                 break;
             case 23:
-                nz3 nz3Var = (nz3) obj;
-                nz3Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (nz3Var.getParent() instanceof View) {
-                    ((View) nz3Var.getParent()).invalidate();
+                mz3 mz3Var = (mz3) obj;
+                mz3Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (mz3Var.getParent() instanceof View) {
+                    ((View) mz3Var.getParent()).invalidate();
                     break;
                 }
                 break;
             case 24:
-                qz3 qz3Var = (qz3) obj;
+                pz3 pz3Var = (pz3) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qz3Var.w = floatValue5;
-                TextView textView = qz3Var.c;
+                pz3Var.w = floatValue5;
+                TextView textView = pz3Var.c;
                 textView.setScaleX(1.0f - floatValue5);
-                textView.setScaleY(1.0f - qz3Var.w);
-                textView.setAlpha(1.0f - qz3Var.w);
-                TextView textView2 = qz3Var.d;
-                textView2.setScaleX(qz3Var.w);
-                textView2.setScaleY(qz3Var.w);
-                textView2.setAlpha(qz3Var.w);
+                textView.setScaleY(1.0f - pz3Var.w);
+                textView.setAlpha(1.0f - pz3Var.w);
+                TextView textView2 = pz3Var.d;
+                textView2.setScaleX(pz3Var.w);
+                textView2.setScaleY(pz3Var.w);
+                textView2.setAlpha(pz3Var.w);
                 break;
             case 25:
-                d04 d04Var = (d04) obj;
-                d04Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d04Var.d();
+                c04 c04Var = (c04) obj;
+                c04Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c04Var.d();
                 break;
             case 26:
-                f04 f04Var = (f04) obj;
-                f04Var.getClass();
-                f04Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f04Var.invalidate();
-                f04Var.requestLayout();
-                f04Var.c();
-                f04Var.s.b.invalidate();
+                e04 e04Var = (e04) obj;
+                e04Var.getClass();
+                e04Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e04Var.invalidate();
+                e04Var.requestLayout();
+                e04Var.c();
+                e04Var.s.b.invalidate();
                 break;
             case 27:
-                g34 g34Var = (g34) obj;
-                g34Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g34Var.invalidate();
+                f34 f34Var = (f34) obj;
+                f34Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f34Var.invalidate();
                 break;
             case 28:
-                l34 l34Var = (l34) obj;
+                k34 k34Var = (k34) obj;
                 float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l34Var.x = floatValue6;
-                View view2 = l34Var.w;
+                k34Var.x = floatValue6;
+                View view2 = k34Var.w;
                 if (view2 == null) {
-                    rt rtVar = l34Var.s;
+                    rt rtVar = k34Var.s;
                     if (rtVar != null) {
                         rtVar.invalidate();
                         break;
@@ -227,10 +227,10 @@ public final /* synthetic */ class ts1 implements ValueAnimator.AnimatorUpdateLi
                 }
                 break;
             default:
-                bb4 bb4Var = (bb4) obj;
-                bb4Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bb4Var.b();
-                bb4Var.invalidate();
+                ab4 ab4Var = (ab4) obj;
+                ab4Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ab4Var.b();
+                ab4Var.invalidate();
                 break;
         }
     }

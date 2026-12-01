@@ -3,30 +3,30 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class zg1 extends edc {
+public final class zg1 extends gdc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        edc.h(new zg1());
+        gdc.h(new zg1());
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         ah1 ah1Var = (ah1) view;
-        CharSequence charSequence = fdcVar.m;
-        CharSequence charSequence2 = fdcVar.n;
+        CharSequence charSequence = hdcVar.m;
+        CharSequence charSequence2 = hdcVar.n;
         ah1Var.setText(charSequence);
         ah1Var.r.setText(charSequence2);
     }
 
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new ah1(context, ysbVar);
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new ah1(context, atbVar);
     }
 
-    @Override // edc
+    @Override // gdc
     public final boolean f() {
         return false;
     }

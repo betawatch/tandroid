@@ -1,46 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import android.util.SparseArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class abc implements r9b {
-    public final /* synthetic */ TLRPC.InputStickerSet a;
-    public final /* synthetic */ fbc b;
+public final class abc extends xo {
+    public final /* synthetic */ ibc c;
 
-    public abc(fbc fbcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = fbcVar;
-        this.a = inputStickerSet;
+    public abc(ibc ibcVar) {
+        this.c = ibcVar;
     }
 
-    @Override // r9b
-    public final void a() {
-        fbc fbcVar = this.b;
-        bc9 adapter = fbcVar.n.getAdapter();
-        ebc ebcVar = fbcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == ebcVar) {
-            while (i < ebcVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) ebcVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    ebcVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
+    @Override // xo
+    public final int i(int i) {
+        ibc ibcVar = this.c;
+        cc9 adapter = ibcVar.n.getAdapter();
+        hbc hbcVar = ibcVar.s;
+        if (adapter == hbcVar) {
+            if ((hbcVar.d.get(i) instanceof Integer) || i >= hbcVar.x) {
+                return hbcVar.w;
             }
-            return;
+            return 1;
         }
-        aab aabVar = fbcVar.w;
-        ArrayList arrayList = aabVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                aabVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
+        bab babVar = ibcVar.w;
+        SparseArray sparseArray = babVar.s;
+        if (i == babVar.E || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return babVar.e.a();
         }
+        return 1;
     }
 }

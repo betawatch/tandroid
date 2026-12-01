@@ -1,83 +1,41 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class aob extends t84 {
-    public final Rect o;
-    public final /* synthetic */ cob p;
+public final class aob {
+    public static final aob e = new aob(false, new xnb(TLObject.FLAG_31, -2147483647), dob.U, 0.0f);
+    public final boolean a;
+    public final xnb b;
+    public final pnb c;
+    public final float d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aob(cob cobVar, cob cobVar2) {
-        super(cobVar2);
-        this.p = cobVar;
-        this.o = new Rect();
+    public aob(boolean z, xnb xnbVar, pnb pnbVar, float f) {
+        this.a = z;
+        this.b = xnbVar;
+        this.c = pnbVar;
+        this.d = f;
     }
 
-    @Override // t84
-    public final int g(float f, float f2) {
-        int i;
-        cob cobVar = this.p;
-        int childCount = cobVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            vnb e = cobVar.e(i2);
-            if (e.k > 0 && (i = e.l) > 0) {
-                if (f >= e.p && f < r5 + r3) {
-                    if (f2 >= e.q && f2 < r2 + i) {
-                        return i2;
-                    }
-                }
-            }
-        }
-        return TLObject.FLAG_31;
+    public final pnb a(boolean z) {
+        pnb pnbVar = dob.U;
+        pnb pnbVar2 = this.c;
+        return pnbVar2 != pnbVar ? pnbVar2 : this.d == 0.0f ? z ? dob.V : dob.W : dob.a0;
     }
 
-    @Override // t84
-    public final void h(ArrayList arrayList) {
-        cob cobVar = this.p;
-        int childCount = cobVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            vnb e = cobVar.e(i);
-            if (e.k > 0 && e.l > 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || aob.class != obj.getClass()) {
+            return false;
+        }
+        aob aobVar = (aob) obj;
+        return this.c.equals(aobVar.c) && this.b.equals(aobVar.b);
     }
 
-    @Override // t84
-    public final void l(int i, v4 v4Var) {
-        Rect rect = this.o;
-        if (i >= 0) {
-            cob cobVar = this.p;
-            if (i < cobVar.getChildCount()) {
-                vnb e = cobVar.e(i);
-                int i2 = e.p;
-                int i3 = e.q;
-                rect.set(i2, i3, e.k + i2, e.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                unb unbVar = e.b;
-                CharSequence text = unbVar != null ? unbVar.getText() : null;
-                if (text == null || text.length() == 0) {
-                    text = " ";
-                }
-                v4Var.o(text);
-                TL_iv.pageTableCell pagetablecell = e.c;
-                if (pagetablecell == null || !pagetablecell.header) {
-                    return;
-                }
-                v4Var.k(true);
-                return;
-            }
-        }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

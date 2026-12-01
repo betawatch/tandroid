@@ -1,177 +1,143 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class vha extends yha {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ zha g;
+public final class vha {
+    public static final aq3 m = new aq3("ShapeDetector", true);
+    public static final double n = 176.7766952966369d;
+    public int a;
+    public ArrayList b;
+    public ArrayList c;
+    public boolean d;
+    public dl3 e;
+    public Context f;
+    public SharedPreferences g;
+    public boolean h;
+    public ArrayList i;
+    public AtomicBoolean j;
+    public AtomicBoolean k;
+    public sha l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vha(zha zhaVar, byte b, boolean z) {
-        super(0);
-        this.f = b;
-        this.g = zhaVar;
-    }
-
-    @Override // yha
-    public final void a() {
-        byte b = this.f;
-        zha zhaVar = this.g;
-        switch (b) {
-            case 0:
-                qha qhaVar = zhaVar.h;
-                double atan2 = Math.atan2(qhaVar.c - qhaVar.j, qhaVar.b - qhaVar.i) + 3.141592653589793d;
-                qha qhaVar2 = zhaVar.h;
-                double d = qhaVar2.k / 5.5f;
-                float cos = qhaVar2.b + ((float) (Math.cos(atan2) * d));
-                float sin = zhaVar.h.c + ((float) (Math.sin(atan2) * d));
-                this.d = cos;
-                this.e = sin;
-                break;
-            case 1:
-                qha qhaVar3 = zhaVar.h;
-                float f = qhaVar3.b + qhaVar3.d;
-                float f2 = qhaVar3.c;
-                this.d = f;
-                this.e = f2;
-                break;
-            case 2:
-                qha qhaVar4 = zhaVar.h;
-                float min = Math.min(qhaVar4.d, qhaVar4.e);
-                qha qhaVar5 = zhaVar.h;
-                float f3 = (0.95105654f * min) + qhaVar5.b;
-                float f4 = ((-0.309017f) * min) + qhaVar5.c;
-                this.d = f3;
-                this.e = f4;
-                break;
-            case 3:
-                qha qhaVar6 = zhaVar.h;
-                float f5 = qhaVar6.b;
-                float abs = qhaVar6.c - Math.abs(qhaVar6.e);
-                this.d = f5;
-                this.e = abs;
-                break;
-            case 4:
-                qha qhaVar7 = zhaVar.h;
-                float f6 = qhaVar7.i;
-                float f7 = qhaVar7.j;
-                qhaVar7.i = f6;
-                qhaVar7.j = f7;
-                this.d = f6;
-                this.e = f7;
-                break;
-            default:
-                qha qhaVar8 = zhaVar.h;
-                this.d = qhaVar8.b;
-                this.e = qhaVar8.c;
-                break;
+    public static r26 a(ArrayList arrayList) {
+        if (arrayList.size() <= 0) {
+            return null;
         }
-    }
-
-    @Override // yha
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        int i = 0;
-        zha zhaVar = this.g;
-        switch (b) {
-            case 0:
-                qha qhaVar = zhaVar.h;
-                double atan2 = Math.atan2(qhaVar.c - qhaVar.j, qhaVar.b - qhaVar.i) + 1.5707963267948966d;
-                qha qhaVar2 = zhaVar.h;
-                float a = (zye.a(qhaVar2.b, qhaVar2.c, qhaVar2.i, qhaVar2.j) * 5.5f) / 2.0f;
-                qha qhaVar3 = zhaVar.h;
-                float f3 = qhaVar3.b;
-                float f4 = qhaVar3.c;
-                zhaVar.getClass();
-                qhaVar3.k = Math.min(a, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
-                a();
-                return;
-            case 1:
-                this.d = f;
-                this.e = f2;
-                qha qhaVar4 = zhaVar.h;
-                float a2 = zye.a(qhaVar4.b, qhaVar4.c, f, f2);
-                qhaVar4.e = a2;
-                qhaVar4.d = a2;
-                return;
-            case 2:
-                qha qhaVar5 = zhaVar.h;
-                float a3 = zye.a(qhaVar5.b, qhaVar5.c, f, f2);
-                qhaVar5.e = a3;
-                qhaVar5.d = a3;
-                zhaVar.h.h = (float) ((((float) Math.atan2(r0.c - f2, f - r0.b)) - 0.3141592653589793d) + r0.h);
-                a();
-                return;
-            case 3:
-                zhaVar.h.h = (float) ((((float) Math.atan2(r12.c - f2, f - r12.b)) - 1.5707963267948966d) + r12.h);
-                while (i < zhaVar.m.size()) {
-                    yha yhaVar = (yha) zhaVar.m.get(i);
-                    if (yhaVar instanceof xha) {
-                        yhaVar.a();
-                    }
-                    i++;
-                }
-                return;
-            case 4:
-                qha qhaVar6 = zhaVar.h;
-                qhaVar6.i = f;
-                qhaVar6.j = f2;
-                this.d = f;
-                this.e = f2;
-                float f5 = qhaVar6.c;
-                float f6 = qhaVar6.e;
-                float f7 = f5 - f6;
-                if (f2 > f7 && f2 < f5 + f6) {
-                    float f8 = qhaVar6.b;
-                    if (f <= f8) {
-                        float f9 = f8 - qhaVar6.d;
-                        if (f > f9) {
-                            this.d = f9;
-                            f = f9;
-                        }
-                    }
-                    if (f > f5) {
-                        float f10 = f8 + qhaVar6.d;
-                        if (f < f10) {
-                            this.d = f10;
-                            f = f10;
-                        }
-                    }
-                }
-                float f11 = qhaVar6.b;
-                float f12 = qhaVar6.d;
-                if (f > f11 - f12 && f < f11 + f12) {
-                    if (f2 <= f5 && f2 > f7) {
-                        this.e = f7;
-                        f2 = f7;
-                    } else if (f2 > f5) {
-                        float f13 = f5 + f6;
-                        if (f2 < f13) {
-                            this.e = f13;
-                            f2 = f13;
-                        }
-                    }
-                }
-                qhaVar6.i = f;
-                qhaVar6.j = f2;
-                return;
-        }
-        while (i < zhaVar.m.size()) {
-            yha yhaVar2 = (yha) zhaVar.m.get(i);
-            if (yhaVar2 != this) {
-                yhaVar2.a();
+        double d = ((tha) arrayList.get(0)).a;
+        double d2 = ((tha) arrayList.get(0)).b;
+        r26 r26Var = new r26((byte) 1);
+        r26Var.b = d;
+        r26Var.c = d2;
+        r26Var.d = d;
+        r26Var.e = d2;
+        for (int i = 1; i < arrayList.size(); i++) {
+            tha thaVar = (tha) arrayList.get(i);
+            double d3 = thaVar.a;
+            double d4 = thaVar.b;
+            if (r26Var.b >= d3) {
+                r26Var.b = d3;
             }
-            i++;
+            if (r26Var.c >= d4) {
+                r26Var.c = d4;
+            }
+            if (r26Var.d <= d3) {
+                r26Var.d = d3;
+            }
+            if (r26Var.e <= d4) {
+                r26Var.e = d4;
+            }
         }
-        qha qhaVar7 = zhaVar.h;
-        qhaVar7.b = f;
-        qhaVar7.c = f2;
-        this.d = f;
-        this.e = f2;
+        return r26Var;
     }
 
-    public /* synthetic */ vha(zha zhaVar, byte b) {
-        this.f = b;
-        this.g = zhaVar;
+    public static tha b(ArrayList arrayList) {
+        tha thaVar = new tha(0.0d, 0.0d);
+        for (int i = 0; i < arrayList.size(); i++) {
+            tha thaVar2 = (tha) arrayList.get(i);
+            thaVar.a += thaVar2.a;
+            thaVar.b += thaVar2.b;
+        }
+        thaVar.a /= arrayList.size();
+        thaVar.b /= arrayList.size();
+        return thaVar;
+    }
+
+    public static double d(ArrayList arrayList, tha thaVar, ArrayList arrayList2, double d) {
+        tha thaVar2 = thaVar;
+        double cos = Math.cos(d);
+        double sin = Math.sin(d);
+        int min = Math.min(arrayList.size(), arrayList2.size());
+        double d2 = 0.0d;
+        int i = 0;
+        while (i < min) {
+            tha thaVar3 = (tha) arrayList.get(i);
+            tha thaVar4 = (tha) arrayList2.get(i);
+            double d3 = thaVar3.a;
+            double d4 = cos;
+            double d5 = thaVar2.a;
+            double d6 = d3 - d5;
+            double d7 = thaVar3.b;
+            double d8 = thaVar2.b;
+            double d9 = d7 - d8;
+            d2 += thaVar4.a(((d6 * d4) - (d9 * sin)) + d5, (d9 * d4) + (d6 * sin) + d8);
+            i++;
+            thaVar2 = thaVar;
+            cos = d4;
+        }
+        return d2 / arrayList.size();
+    }
+
+    public static int e(int i, ArrayList arrayList) {
+        int max = Math.max(1, arrayList.size() / 4);
+        while (max < arrayList.size() - 1) {
+            tha thaVar = (tha) arrayList.get(max - 1);
+            tha thaVar2 = (tha) arrayList.get(max);
+            int i2 = max + 1;
+            tha thaVar3 = (tha) arrayList.get(i2);
+            thaVar.getClass();
+            double a = thaVar.a(thaVar2.a, thaVar2.b);
+            double a2 = thaVar.a(thaVar3.a, thaVar3.b);
+            double a3 = thaVar2.a(thaVar3.a, thaVar3.b);
+            if ((Math.acos((((a2 * a2) + (a * a)) - (a3 * a3)) / ((a * 2.0d) * a2)) / 3.141592653589793d) * 180.0d > 18.0d) {
+                if (i <= 0) {
+                    return max;
+                }
+                i--;
+            }
+            max = i2;
+        }
+        return -1;
+    }
+
+    public static ArrayList f(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            tha thaVar = (tha) arrayList.get(i);
+            arrayList2.add(new tha(thaVar.a, thaVar.b));
+        }
+        return arrayList2;
+    }
+
+    public final void c() {
+        ArrayList arrayList;
+        synchronized (this) {
+            this.b.clear();
+        }
+        m.cancelRunnable(this.l);
+        this.k.set(false);
+        this.d = false;
+        if (!this.h || (arrayList = this.i) == null) {
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.f);
+        alertDialog$Builder.a.S = "Shape?";
+        alertDialog$Builder.e(new String[]{"Log all", "Circle", "Rectangle", "Star", "Bubble", "Arrow", "None"}, new nh((Object) this, arrayList, (byte) 12));
+        alertDialog$Builder.o();
+        this.i = null;
     }
 }

@@ -1,91 +1,39 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class m64 implements ej7 {
-    public static final kq4 g;
-    public static final kq4 h;
+public final class m64 {
     public final String a;
-    public final String b;
-    public final long c;
-    public final long d;
-    public final byte[] e;
-    public int f;
+    public final long b;
+    public final Map c;
 
-    static {
-        jq4 jq4Var = new jq4();
-        jq4Var.s = pj7.n("application/id3");
-        g = new kq4(jq4Var);
-        jq4 jq4Var2 = new jq4();
-        jq4Var2.s = pj7.n("application/x-scte35");
-        h = new kq4(jq4Var2);
-    }
-
-    public m64(String str, String str2, long j, long j2, byte[] bArr) {
+    public m64(String str, long j, Map map) {
+        map.getClass();
         this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.d = j2;
-        this.e = bArr;
-    }
-
-    @Override // ej7
-    public final kq4 a() {
-        String str = this.a;
-        str.getClass();
-        switch (str) {
-            case "urn:scte:scte35:2014:bin":
-                return h;
-            case "https://aomedia.org/emsg/ID3":
-            case "https://developer.apple.com/streaming/emsg-id3":
-                return g;
-            default:
-                return null;
-        }
-    }
-
-    @Override // ej7
-    public final byte[] c() {
-        if (a() != null) {
-            return this.e;
-        }
-        return null;
+        this.b = j;
+        this.c = map;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || m64.class != obj.getClass()) {
+        if (!(obj instanceof m64)) {
             return false;
         }
         m64 m64Var = (m64) obj;
-        return this.c == m64Var.c && this.d == m64Var.d && Objects.equals(this.a, m64Var.a) && this.b.equals(m64Var.b) && Arrays.equals(this.e, m64Var.e);
+        return this.a.equals(m64Var.a) && this.b == m64Var.b && uu5.a(this.c, m64Var.c);
     }
 
     public final int hashCode() {
-        int i = this.f;
-        if (i != 0) {
-            return i;
-        }
-        String str = this.a;
-        int j = et2.j((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.b);
-        long j2 = this.c;
-        int i2 = (j + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.d;
-        int hashCode = Arrays.hashCode(this.e) + ((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31);
-        this.f = hashCode;
-        return hashCode;
+        int hashCode = this.a.hashCode() * 31;
+        long j = this.b;
+        return this.c.hashCode() + ((hashCode + ((int) (j ^ (j >>> 32)))) * 31);
     }
 
     public final String toString() {
-        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
-    }
-
-    @Override // ej7
-    public final void b(pw6 pw6Var) {
+        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
     }
 }

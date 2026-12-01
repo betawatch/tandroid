@@ -11,27 +11,27 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ag1 extends ig1 {
-    public final r0d n0;
+    public final s0d n0;
     public final /* synthetic */ kg1 o0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ag1(kg1 kg1Var, Context context) {
         super(kg1Var, context);
         this.o0 = kg1Var;
-        this.n0 = new r0d();
+        this.n0 = new s0d();
     }
 
-    @Override // vra
+    @Override // wra
     public final void T(Drawable drawable) {
         if (drawable instanceof tk7) {
             ((tk7) drawable).o();
         }
-        r0d r0dVar = this.n0;
-        c25 c = r0dVar.c(drawable);
-        r0dVar.a(c);
+        s0d s0dVar = this.n0;
+        b25 c = s0dVar.c(drawable);
+        s0dVar.a(c);
         Typeface typeface = gl.a;
         kg1 kg1Var = this.o0;
         kg1Var.a.a = c;
@@ -55,17 +55,17 @@ public final class ag1 extends ig1 {
         return true;
     }
 
-    @Override // vra, android.view.ViewGroup, android.view.View
+    @Override // wra, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        a87 a87Var = MediaController.z().v0;
-        if (a87Var == null || !a87Var.g4() || a87Var.T == 0) {
+        z77 z77Var = MediaController.z().v0;
+        if (z77Var == null || !z77Var.g4() || z77Var.T == 0) {
             return;
         }
-        long B0 = a87.B0(a87Var.k);
+        long B0 = z77.B0(z77Var.k);
         kg1 kg1Var = this.o0;
         if (B0 == (-kg1Var.f.id)) {
-            MediaController.z().s0(kg1Var.M0(false), kg1Var.f0, kg1Var.e0, true);
+            MediaController.z().s0(kg1Var.N0(false), kg1Var.f0, kg1Var.e0, true);
         }
     }
 
@@ -73,7 +73,7 @@ public final class ag1 extends ig1 {
     /* JADX WARN: Removed duplicated region for block: B:23:0x0090  */
     /* JADX WARN: Removed duplicated region for block: B:31:0x00af  */
     /* JADX WARN: Removed duplicated region for block: B:49:0x0081  */
-    @Override // vra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // wra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -96,7 +96,7 @@ public final class ag1 extends ig1 {
         while (true) {
             kg1 kg1Var = this.o0;
             if (i12 >= childCount) {
-                kg1Var.g1();
+                kg1Var.h1();
                 R();
                 return;
             }
@@ -109,7 +109,7 @@ public final class ag1 extends ig1 {
                 if (i13 == -1) {
                     i13 = 51;
                 }
-                int i14 = i13 & nr7.w1;
+                int i14 = i13 & or7.w1;
                 int i15 = i13 & 7;
                 if (i15 == 1) {
                     i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
@@ -187,9 +187,9 @@ public final class ag1 extends ig1 {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         kg1 kg1Var = this.o0;
-        c25 c25Var = kg1Var.a.a;
-        if (c25Var instanceof d25) {
-            ((d25) c25Var).b(size, size2);
+        b25 b25Var = kg1Var.a.a;
+        if (b25Var instanceof c25) {
+            ((c25) b25Var).b(size, size2);
         }
         setMeasuredDimension(size, size2);
         int paddingTop = size2 - getPaddingTop();

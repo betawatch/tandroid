@@ -1,41 +1,35 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class cq3 {
-    public static ArrayList j;
-    public static cq3 k;
-    public static final ArrayList l = new ArrayList();
-    public static final rv m = new rv(6);
-    public ArrayList a;
-    public SparseIntArray b;
-    public ArrayList c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public p1 i;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class cq3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final /* synthetic */ wx2 a;
 
-    public static void a(Runnable runnable) {
-        if (Thread.currentThread() != a.d.getLooper().getThread()) {
-            boolean z = r11.a;
-            ae4.g(new RuntimeException("wrong thread"), true);
-            return;
-        }
-        if (j == null) {
-            ArrayList arrayList = l;
-            if (arrayList.isEmpty()) {
-                j = new ArrayList(100);
-            } else {
-                j = (ArrayList) of4.m(1, arrayList);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cq3(wx2 wx2Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = wx2Var;
+    }
+
+    @Override // java.util.concurrent.ThreadPoolExecutor
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                zd4.g(e, true);
             }
-            gl.d3(m);
         }
-        j.add(runnable);
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.d(this);
     }
 }

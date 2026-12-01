@@ -1,44 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class aic extends c4 {
-    public static final Parcelable.Creator<aic> CREATOR = new ujd((byte) 23);
-    public final int a;
-    public final short b;
-    public final short c;
+public abstract class aic {
+    public static final ExecutorService a;
 
-    public aic(int i, short s, short s2) {
-        this.a = i;
-        this.b = s;
-        this.c = s2;
+    static {
+        ce3 ce3Var = new ce3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), ce3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new x64(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof aic)) {
-            return false;
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new lyb(countDownLatch, (byte) 8));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
+        } else {
+            countDownLatch.await(4000L, timeUnit);
         }
-        aic aicVar = (aic) obj;
-        return this.a == aicVar.a && this.b == aicVar.b && this.c == aicVar.c;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Short.valueOf(this.b), Short.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        x3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        x3f.s(parcel, r);
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else {
+            if (task.isCanceled()) {
+                throw new CancellationException("Task is already canceled");
+            }
+            if (!task.isComplete()) {
+                throw new TimeoutException();
+            }
+            wka.k(task.getException());
+        }
     }
 }

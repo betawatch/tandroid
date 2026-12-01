@@ -1,40 +1,21 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class wq5 extends kh8 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ zq5 b;
+public final class wq5 {
+    public final TLObject a;
+    public TLRPC.User b;
+    public final byte c;
+    public final boolean d;
+    public boolean e;
 
-    public wq5(zq5 zq5Var, ArrayList arrayList) {
-        this.b = zq5Var;
-        this.a = arrayList;
-    }
-
-    @Override // kh8, qh8
-    public final void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((sr6) this.a.get(0));
-    }
-
-    @Override // kh8, qh8
-    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        yq5 yq5Var = this.b.b;
-        if (yq5Var == null) {
-            return null;
-        }
-        return yq5Var.getCloseIntoObject();
-    }
-
-    @Override // kh8, qh8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // kh8, qh8
-    public final boolean y() {
-        return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public wq5(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        this.d = (tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self;
     }
 }

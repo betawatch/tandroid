@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class it0 extends ry7 {
+public final class it0 extends sy7 {
     public final /* synthetic */ byte M;
     public final /* synthetic */ Object N;
 
@@ -37,15 +37,15 @@ public final class it0 extends ry7 {
                 break;
             default:
                 wj1 wj1Var = (wj1) obj;
-                tec tecVar = wj1Var.X0;
+                vec vecVar = wj1Var.X0;
                 jt0 jt0Var2 = wj1Var.O0;
                 if (jt0Var2 != null && !jt0Var2.isFocusable()) {
                     jt0Var2.setFocusable(true);
                     jt0Var2.setFocusableInTouchMode(true);
-                    int G12 = tecVar.G1(3);
-                    if (G12 >= 0 && G12 < tecVar.g3.E.size()) {
-                        tecVar.G0();
-                        tecVar.C0(G12);
+                    int G12 = vecVar.G1(3);
+                    if (G12 >= 0 && G12 < vecVar.g3.E.size()) {
+                        vecVar.G0();
+                        vecVar.C0(G12);
                     }
                     jt0Var2.requestFocus();
                 }

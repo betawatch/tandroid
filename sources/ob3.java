@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ob3 {
-    public final ck8 a;
+    public final ek8 a;
     public final long b;
     public final long c;
     public long d;
 
-    public ob3(ck8 ck8Var, long j, long j2) {
-        this.a = ck8Var;
+    public ob3(ek8 ek8Var, long j, long j2) {
+        this.a = ek8Var;
         this.b = j;
         this.c = j2;
     }

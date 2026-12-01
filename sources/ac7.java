@@ -7,17 +7,17 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.voip.VoIPGroupNotification;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ac7 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ fg7 b;
-    public final /* synthetic */ gl6 c;
+    public final /* synthetic */ fl6 c;
 
-    public /* synthetic */ ac7(fg7 fg7Var, gl6 gl6Var, byte b) {
+    public /* synthetic */ ac7(fg7 fg7Var, fl6 fl6Var, byte b) {
         this.a = b;
         this.b = fg7Var;
-        this.c = gl6Var;
+        this.c = fl6Var;
     }
 
     @Override // java.lang.Runnable
@@ -27,21 +27,21 @@ public final /* synthetic */ class ac7 implements Runnable {
         switch (this.a) {
             case 0:
                 fg7 fg7Var = this.b;
-                gl6 gl6Var = this.c;
-                ot7 notificationsController = fg7Var.getNotificationsController();
+                fl6 fl6Var = this.c;
+                pt7 notificationsController = fg7Var.getNotificationsController();
                 notificationsController.getClass();
-                if (gl6Var.m() != 0) {
-                    for (int i = 0; i < gl6Var.m(); i++) {
-                        ArrayList arrayList = (ArrayList) gl6Var.n(i);
+                if (fl6Var.m() != 0) {
+                    for (int i = 0; i < fl6Var.m(); i++) {
+                        ArrayList arrayList = (ArrayList) fl6Var.n(i);
                         if (arrayList != null) {
                             for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                a87 a87Var = (a87) arrayList.get(i2);
-                                if (a87Var != null && (message = a87Var.k) != null) {
+                                z77 z77Var = (z77) arrayList.get(i2);
+                                if (z77Var != null && (message = z77Var.k) != null) {
                                     TLRPC.MessageAction messageAction = message.action;
                                     if (messageAction instanceof TLRPC.TL_messageActionConferenceCall) {
                                         TLRPC.TL_messageActionConferenceCall tL_messageActionConferenceCall = (TLRPC.TL_messageActionConferenceCall) messageAction;
                                         if (tL_messageActionConferenceCall.active || tL_messageActionConferenceCall.missed) {
-                                            VoIPGroupNotification.hide(a.b, notificationsController.currentAccount, a87Var.e1());
+                                            VoIPGroupNotification.hide(a.b, notificationsController.currentAccount, z77Var.e1());
                                         }
                                     }
                                 }
@@ -49,24 +49,24 @@ public final /* synthetic */ class ac7 implements Runnable {
                         }
                     }
                     new ArrayList(0);
-                    ot7.l0.c(new cp7(notificationsController, gl6Var, (byte) 12));
+                    pt7.l0.c(new cp7(notificationsController, fl6Var, (byte) 13));
                 }
-                v3c v3cVar = fg7Var.h4;
-                v3cVar.getClass();
+                x3c x3cVar = fg7Var.h4;
+                x3cVar.getClass();
                 HashSet hashSet = new HashSet();
-                for (int i3 = 0; i3 < gl6Var.m(); i3++) {
-                    ArrayList arrayList2 = (ArrayList) gl6Var.n(i3);
+                for (int i3 = 0; i3 < fl6Var.m(); i3++) {
+                    ArrayList arrayList2 = (ArrayList) fl6Var.n(i3);
                     for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) v3cVar.e.f(v3c.p(((a87) arrayList2.get(i4)).e1(), -a87.B0(((a87) arrayList2.get(i4)).k)));
+                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) x3cVar.e.f(x3c.p(((z77) arrayList2.get(i4)).e1(), -z77.B0(((z77) arrayList2.get(i4)).k)));
                         if (tL_forumTopic != null) {
-                            tL_forumTopic.topMessage = ((a87) arrayList2.get(i4)).k;
-                            hashSet.add(Long.valueOf(-a87.B0(((a87) arrayList2.get(i4)).k)));
+                            tL_forumTopic.topMessage = ((z77) arrayList2.get(i4)).k;
+                            hashSet.add(Long.valueOf(-z77.B0(((z77) arrayList2.get(i4)).k)));
                         }
                     }
                 }
                 Iterator it = hashSet.iterator();
                 while (it.hasNext()) {
-                    v3cVar.y(((Long) it.next()).longValue(), true);
+                    x3cVar.y(((Long) it.next()).longValue(), true);
                 }
                 break;
             case 1:
@@ -74,9 +74,9 @@ public final /* synthetic */ class ac7 implements Runnable {
                 break;
             default:
                 fg7 fg7Var2 = this.b;
-                gl6 gl6Var2 = this.c;
-                for (int i5 = 0; i5 < gl6Var2.m(); i5++) {
-                    fg7Var2.z5(0, gl6Var2.j(i5), (ArrayList) gl6Var2.n(i5));
+                fl6 fl6Var2 = this.c;
+                for (int i5 = 0; i5 < fl6Var2.m(); i5++) {
+                    fg7Var2.z5(0, fl6Var2.j(i5), (ArrayList) fl6Var2.n(i5));
                 }
                 fg7Var2.getNotificationCenter().k(3, new Object[0]);
                 break;

@@ -1,30 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class r64 {
     public final double a;
-    public double b;
-    public double c;
+    public final q64 b = new q64(9.0d);
+    public final q64 c = new q64(3.0d);
+    public final q64 d = new q64(9.0d);
 
     public r64(double d) {
-        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
+        this.a = d;
     }
 
     public final double a() {
-        double d = this.a;
-        if (d != 0.0d) {
-            double pow = 1.0d - Math.pow(d, this.c);
-            if (pow != 0.0d) {
-                return this.b / pow;
-            }
-        }
-        return this.b;
+        q64 q64Var = this.c;
+        return q64Var.c >= 0.001d ? Math.min(q64Var.a(), this.b.a()) : this.a;
     }
 
-    public final void b(double d, double d2) {
-        double pow = Math.pow(this.a, d);
-        this.b = (pow * this.b) + ((1.0d - pow) * d2);
-        this.c += d;
+    public final double b() {
+        q64 q64Var = this.d;
+        if (q64Var.c >= 0.001d) {
+            return q64Var.a();
+        }
+        return 100.0d;
+    }
+
+    public final void c(double d, long j) {
+        if (j <= 0) {
+            return;
+        }
+        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
+        this.c.b(1.0d, max);
+        this.b.b(1.0d, max);
     }
 }

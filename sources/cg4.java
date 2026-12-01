@@ -1,43 +1,39 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cg4 implements TextView.OnEditorActionListener {
+public final /* synthetic */ class cg4 implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AlertDialog$Builder b;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    public /* synthetic */ cg4(AlertDialog$Builder alertDialog$Builder, byte b) {
+    public /* synthetic */ cg4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = alertDialog$Builder;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                gl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
+                gl.d3(new l(editTextBoldCursor, (byte) 1));
+                break;
             case 1:
-                gl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
+                editTextBoldCursor.requestFocus();
+                gl.F3(editTextBoldCursor);
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
+                break;
             case 2:
-                gl.u1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
+                editTextBoldCursor.requestFocus();
+                gl.F3(editTextBoldCursor);
+                break;
             default:
-                if (i != 5) {
-                    return false;
-                }
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return true;
+                gl.d3(new l(editTextBoldCursor, (byte) 7));
+                break;
         }
     }
 }

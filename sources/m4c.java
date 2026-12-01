@@ -1,49 +1,67 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class m4c extends View {
-    public final HashMap a;
-    public final /* synthetic */ n4c b;
+public final class m4c extends fd3 {
+    public Runnable F;
+    public int G;
+    public final /* synthetic */ y4c H;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m4c(n4c n4cVar, Activity activity) {
-        super(activity);
-        this.b = n4cVar;
-        this.a = new HashMap();
+    public m4c(y4c y4cVar) {
+        this.H = y4cVar;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        w4c w4cVar = this.b.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M = gl.M(64.0f);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < w4cVar.b.size(); i5++) {
-            if (w4cVar.b.get(i5) != null && ((o4c) w4cVar.b.get(i5)).c != null) {
-                String str = ((o4c) w4cVar.b.get(i5)).c.title;
-                HashMap hashMap = this.a;
-                Boolean bool = (Boolean) hashMap.get(str);
-                if (bool == null) {
-                    bool = Boolean.valueOf(ctb.A0[0].measureText(str) <= ((float) (((size - gl.M(ve6.a0 ? 18.0f : (w4cVar.isInPreviewMode() ? 11 : 50) + 4)) - (ve6.a0 ? gl.M((w4cVar.isInPreviewMode() ? 11 : 50) + 13) : gl.M(22.0f))) - ((int) Math.ceil((double) ctb.H0.measureText("00:00"))))));
-                    hashMap.put(str, bool);
-                }
-                int M2 = gl.M((!bool.booleanValue() ? 20 : 0) + 64);
-                if (((o4c) w4cVar.b.get(i5)).c.id == 1) {
-                    M = M2;
-                }
-                if (((o4c) w4cVar.b.get(i5)).c.hidden) {
-                    i3++;
-                }
-                i4 += M2;
+    @Override // fd3
+    public final void F() {
+        if (this.G == -1) {
+            this.G = this.H.getNotificationCenter().p(null, this.G, false);
+            Runnable runnable = this.F;
+            if (runnable != null) {
+                gl.r(runnable);
+                this.F = null;
             }
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((w4cVar.O.getMeasuredHeight() - w4cVar.O.getPaddingTop()) - w4cVar.O.getPaddingBottom()) - i4) + M : 0), TLObject.FLAG_30));
+    }
+
+    @Override // fd3
+    public final void N() {
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            gl.r(runnable);
+            this.F = null;
+        }
+        l4c l4cVar = new l4c(this, (byte) 0);
+        this.F = l4cVar;
+        gl.d3(l4cVar);
+    }
+
+    @Override // fd3, hc9
+    public final void g() {
+        super.g();
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            gl.r(runnable);
+        }
+        l4c l4cVar = new l4c(this, (byte) 1);
+        this.F = l4cVar;
+        gl.d3(l4cVar);
+    }
+
+    @Override // fd3
+    public final void z(zc9 zc9Var) {
+        y4c y4cVar = this.H;
+        v4c v4cVar = y4cVar.d1;
+        if (v4cVar == zc9Var.a) {
+            v4cVar.setTranslationX(0.0f);
+            d4c d4cVar = y4cVar.P;
+            if (d4cVar != null) {
+                d4cVar.G.clear();
+            }
+            v4c v4cVar2 = y4cVar.d1;
+            if (zo8.A(v4cVar2)) {
+                v4cVar2.setTopicIcon(v4cVar2.d5);
+            }
+            y4cVar.d1 = null;
+        }
     }
 }

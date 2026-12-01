@@ -1,37 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class ke6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ve6 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ ue6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ l26 d;
 
-    public /* synthetic */ ke6(ve6 ve6Var, int i, byte b) {
+    public /* synthetic */ ke6(ue6 ue6Var, String str, l26 l26Var, byte b) {
         this.a = b;
-        this.b = ve6Var;
-        this.c = i;
+        this.b = ue6Var;
+        this.c = str;
+        this.d = l26Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ve6 ve6Var = this.b;
+        byte b2 = 1;
+        l26 l26Var = this.d;
+        String str = this.c;
+        ue6 ue6Var = this.b;
         switch (b) {
             case 0:
-                ve6Var.P = false;
-                ve6Var.j(i);
-                break;
-            case 1:
-                ve6Var.P = false;
-                ve6Var.j(i);
-                break;
-            case 2:
-                ve6Var.Z0(i, null, true, null);
+                gl.d3(new ke6(ue6Var, str, l26Var, b2));
                 break;
             default:
-                ve6Var.Z0(i, null, true, null);
+                fg7.e1().edit().putBoolean("langpack_patched" + str, true).apply();
+                l26Var.run();
+                ue6Var.Q = false;
                 break;
         }
     }

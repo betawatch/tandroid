@@ -1,37 +1,38 @@
 // default package
 
-import java.util.Arrays;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ged implements vn {
-    public static final ged c;
-    public final boolean a;
-    public final String b;
+public abstract class ged {
+    public static final /* synthetic */ int a = 0;
 
     static {
-        pob pobVar = new pob((byte) 9, false);
-        pobVar.b = Boolean.FALSE;
-        c = new ged(pobVar);
+        ged.class.getClassLoader();
     }
 
-    public ged(pob pobVar) {
-        this.a = ((Boolean) pobVar.b).booleanValue();
-        this.b = (String) pobVar.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        if (!(obj instanceof ged)) {
-            return false;
-        }
-        ged gedVar = (ged) obj;
-        return r0f.a(null, null) && this.a == gedVar.a && r0f.a(this.b, gedVar.b);
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(nm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        }
+    }
+
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+        }
     }
 }

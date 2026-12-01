@@ -8,10 +8,10 @@ import java.util.HashMap;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fl2 implements Runnable {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ int c;
     public final /* synthetic */ long d;
@@ -20,14 +20,14 @@ public final /* synthetic */ class fl2 implements Runnable {
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object n;
 
-    public /* synthetic */ fl2(ol2 ol2Var, long j, ll2 ll2Var, int i, int i2, boolean z, ap4 ap4Var) {
+    public /* synthetic */ fl2(ol2 ol2Var, long j, ll2 ll2Var, int i, int i2, boolean z, zo4 zo4Var) {
         this.f = ol2Var;
         this.d = j;
         this.h = ll2Var;
         this.c = i;
         this.e = i2;
         this.b = z;
-        this.n = ap4Var;
+        this.n = zo4Var;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:196:0x0198, code lost:
@@ -51,19 +51,19 @@ public final /* synthetic */ class fl2 implements Runnable {
     public final void run() {
         boolean z;
         int i;
-        ov6 ov6Var;
+        nv6 nv6Var;
         ArrayList arrayList;
         int i2;
-        final ov6 ov6Var2;
+        final nv6 nv6Var2;
         int i3;
         int i4;
         boolean z2;
         int i5;
-        ov6 ov6Var3;
+        nv6 nv6Var3;
         int i6;
         String str;
         ArrayList arrayList2;
-        ov6 ov6Var4;
+        nv6 nv6Var4;
         long j;
         boolean z3;
         long j2;
@@ -79,7 +79,7 @@ public final /* synthetic */ class fl2 implements Runnable {
                 int i8 = this.c;
                 int i9 = this.e;
                 boolean z4 = this.b;
-                ap4 ap4Var = (ap4) this.n;
+                zo4 zo4Var = (zo4) this.n;
                 synchronized (pl2.d) {
                     Spannable spannable = (Spannable) ol2Var.a.get();
                     if (spannable == null || ol2Var.b.get(Long.valueOf(j4)) != ll2Var) {
@@ -93,7 +93,7 @@ public final /* synthetic */ class fl2 implements Runnable {
                         }
                         z = true;
                         if (z && !z4) {
-                            pl2.a(spannable, i8, i9, (m56) ap4Var.b);
+                            pl2.a(spannable, i8, i9, (l56) zo4Var.b);
                         }
                         ol2Var.b.remove(Long.valueOf(j4));
                         if (ol2Var.b.isEmpty()) {
@@ -103,13 +103,13 @@ public final /* synthetic */ class fl2 implements Runnable {
                             }
                         }
                         if (z) {
-                            nr7.e().k(nr7.l4, new Object[0]);
+                            or7.e().k(or7.l4, new Object[0]);
                         }
                         return;
                     }
                     z = false;
                     if (z) {
-                        pl2.a(spannable, i8, i9, (m56) ap4Var.b);
+                        pl2.a(spannable, i8, i9, (l56) zo4Var.b);
                     }
                     ol2Var.b.remove(Long.valueOf(j4));
                     if (ol2Var.b.isEmpty()) {
@@ -119,7 +119,7 @@ public final /* synthetic */ class fl2 implements Runnable {
                     return;
                 }
             case 1:
-                ov6 ov6Var5 = (ov6) this.f;
+                nv6 nv6Var5 = (nv6) this.f;
                 boolean z5 = this.b;
                 ArrayList arrayList3 = (ArrayList) this.h;
                 int i11 = this.c;
@@ -132,8 +132,8 @@ public final /* synthetic */ class fl2 implements Runnable {
                         break;
                     }
                     i = i12;
-                    ov6Var = ov6Var5;
-                    gl.e3(new bb7((Object) ov6Var, (Object) arrayList3, j5, i, (byte) 8), (arrayList3 != null || z5) ? 0L : 1000L);
+                    nv6Var = nv6Var5;
+                    gl.e3(new bb7((Object) nv6Var, (Object) arrayList3, j5, i, (byte) 8), (arrayList3 != null || z5) ? 0L : 1000L);
                     if (arrayList3 == null) {
                         if (runnable != null) {
                             runnable.run();
@@ -146,7 +146,7 @@ public final /* synthetic */ class fl2 implements Runnable {
                         break;
                     }
                     i = i12;
-                    ov6Var = ov6Var5;
+                    nv6Var = nv6Var5;
                 }
                 if (arrayList3 == null) {
                     if (z5) {
@@ -156,8 +156,8 @@ public final /* synthetic */ class fl2 implements Runnable {
                         }
                         return;
                     } else {
-                        gl.d3(new zs((Object) ov6Var, i, i11, (byte) 11));
-                        ov6Var.N1(i, i11, 0L, null);
+                        gl.d3(new zs((Object) nv6Var, i, i11, (byte) 11));
+                        nv6Var.N1(i, i11, 0L, null);
                         if (runnable != null) {
                             runnable.run();
                             return;
@@ -168,10 +168,10 @@ public final /* synthetic */ class fl2 implements Runnable {
                 int i13 = i;
                 try {
                     ArrayList arrayList4 = new ArrayList();
-                    final gl6 gl6Var = new gl6();
+                    final fl6 fl6Var = new fl6();
                     final HashMap hashMap = new HashMap();
-                    final gl6 gl6Var2 = new gl6();
-                    final gl6 gl6Var3 = new gl6();
+                    final fl6 fl6Var2 = new fl6();
+                    final fl6 fl6Var3 = new fl6();
                     final HashMap hashMap2 = new HashMap();
                     int i14 = 0;
                     while (i14 < arrayList3.size()) {
@@ -180,23 +180,23 @@ public final /* synthetic */ class fl2 implements Runnable {
                             i4 = i13;
                             z2 = z5;
                             i5 = i14;
-                            if (ov6Var.U.h(tL_messages_stickerSet.set.id) < 0) {
+                            if (nv6Var.U.h(tL_messages_stickerSet.set.id) < 0) {
                                 arrayList4.add(tL_messages_stickerSet);
-                                gl6Var.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
+                                fl6Var.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
                                 hashMap.put(tL_messages_stickerSet.set.short_name, tL_messages_stickerSet);
                                 int i15 = 0;
                                 while (i15 < tL_messages_stickerSet.documents.size()) {
                                     TLRPC.Document document = tL_messages_stickerSet.documents.get(i15);
                                     if (document == null || (document instanceof TLRPC.TL_documentEmpty)) {
-                                        ov6Var4 = ov6Var;
+                                        nv6Var4 = nv6Var;
                                     } else {
-                                        ov6Var4 = ov6Var;
-                                        gl6Var3.k(document.id, document);
+                                        nv6Var4 = nv6Var;
+                                        fl6Var3.k(document.id, document);
                                     }
                                     i15++;
-                                    ov6Var = ov6Var4;
+                                    nv6Var = nv6Var4;
                                 }
-                                ov6Var3 = ov6Var;
+                                nv6Var3 = nv6Var;
                                 if (!tL_messages_stickerSet.set.archived) {
                                     int i16 = 0;
                                     while (i16 < tL_messages_stickerSet.packs.size()) {
@@ -216,13 +216,13 @@ public final /* synthetic */ class fl2 implements Runnable {
                                             while (i17 < tL_stickerPack.documents.size()) {
                                                 Long l = tL_stickerPack.documents.get(i17);
                                                 int i18 = i17;
-                                                if (gl6Var2.h(l.longValue()) < 0) {
+                                                if (fl6Var2.h(l.longValue()) < 0) {
                                                     arrayList2 = arrayList3;
-                                                    gl6Var2.k(l.longValue(), tL_stickerPack.emoticon);
+                                                    fl6Var2.k(l.longValue(), tL_stickerPack.emoticon);
                                                 } else {
                                                     arrayList2 = arrayList3;
                                                 }
-                                                TLRPC.Document document2 = (TLRPC.Document) gl6Var3.f(l.longValue());
+                                                TLRPC.Document document2 = (TLRPC.Document) fl6Var3.f(l.longValue());
                                                 if (document2 != null) {
                                                     arrayList5.add(document2);
                                                 }
@@ -237,7 +237,7 @@ public final /* synthetic */ class fl2 implements Runnable {
                                 i14 = i5 + 1;
                                 i13 = i4;
                                 z5 = z2;
-                                ov6Var = ov6Var3;
+                                nv6Var = nv6Var3;
                                 arrayList3 = arrayList3;
                             }
                         } else {
@@ -245,39 +245,39 @@ public final /* synthetic */ class fl2 implements Runnable {
                             z2 = z5;
                             i5 = i14;
                         }
-                        ov6Var3 = ov6Var;
+                        nv6Var3 = nv6Var;
                         i14 = i5 + 1;
                         i13 = i4;
                         z5 = z2;
-                        ov6Var = ov6Var3;
+                        nv6Var = nv6Var3;
                         arrayList3 = arrayList3;
                     }
                     int i19 = i13;
-                    ov6 ov6Var6 = ov6Var;
+                    nv6 nv6Var6 = nv6Var;
                     if (z5) {
                         arrayList = arrayList4;
                         i2 = i11;
-                        ov6Var2 = ov6Var6;
+                        nv6Var2 = nv6Var6;
                         i3 = i19;
                     } else {
                         i2 = i11;
-                        ov6Var6.N1(i19, i2, j5, arrayList4);
+                        nv6Var6.N1(i19, i2, j5, arrayList4);
                         arrayList = arrayList4;
                         i3 = i19;
-                        ov6Var2 = ov6Var6;
+                        nv6Var2 = nv6Var6;
                     }
                     final int i20 = i2;
                     final int i21 = i3;
                     final ArrayList arrayList6 = arrayList;
-                    gl.d3(new Runnable() { // from class: xt6
+                    gl.d3(new Runnable() { // from class: wt6
                         @Override // java.lang.Runnable
                         public final void run() {
                             int i22;
-                            ov6 ov6Var7 = ov6.this;
-                            gl6 gl6Var4 = ov6Var7.K;
-                            ConcurrentHashMap concurrentHashMap = ov6Var7.O;
-                            gl6 gl6Var5 = ov6Var7.J;
-                            ArrayList[] arrayListArr = ov6Var7.H;
+                            nv6 nv6Var7 = nv6.this;
+                            fl6 fl6Var4 = nv6Var7.K;
+                            ConcurrentHashMap concurrentHashMap = nv6Var7.O;
+                            fl6 fl6Var5 = nv6Var7.J;
+                            ArrayList[] arrayListArr = nv6Var7.H;
                             int i23 = 0;
                             while (true) {
                                 i22 = i21;
@@ -285,38 +285,38 @@ public final /* synthetic */ class fl2 implements Runnable {
                                     break;
                                 }
                                 TLRPC.StickerSet stickerSet = ((TLRPC.TL_messages_stickerSet) arrayListArr[i22].get(i23)).set;
-                                gl6Var5.l(stickerSet.id);
+                                fl6Var5.l(stickerSet.id);
                                 concurrentHashMap.remove(stickerSet.short_name);
                                 if (i22 != 3 && i22 != 6 && i22 != 4) {
-                                    gl6Var4.l(stickerSet.id);
+                                    fl6Var4.l(stickerSet.id);
                                 }
                                 i23++;
                             }
                             int i24 = 0;
                             while (true) {
-                                gl6 gl6Var6 = gl6Var;
-                                if (i24 >= gl6Var6.m()) {
+                                fl6 fl6Var6 = fl6Var;
+                                if (i24 >= fl6Var6.m()) {
                                     break;
                                 }
-                                gl6Var5.k(gl6Var6.j(i24), (TLRPC.TL_messages_stickerSet) gl6Var6.n(i24));
+                                fl6Var5.k(fl6Var6.j(i24), (TLRPC.TL_messages_stickerSet) fl6Var6.n(i24));
                                 if (i22 != 3 && i22 != 6 && i22 != 4) {
-                                    gl6Var4.k(gl6Var6.j(i24), (TLRPC.TL_messages_stickerSet) gl6Var6.n(i24));
+                                    fl6Var4.k(fl6Var6.j(i24), (TLRPC.TL_messages_stickerSet) fl6Var6.n(i24));
                                 }
                                 i24++;
                             }
                             concurrentHashMap.putAll(hashMap);
                             arrayListArr[i22] = arrayList6;
-                            ov6Var7.Y[i22] = j5;
-                            ov6Var7.Z[i22] = i20;
-                            ov6Var7.I[i22] = gl6Var3;
+                            nv6Var7.Y[i22] = j5;
+                            nv6Var7.Z[i22] = i20;
+                            nv6Var7.I[i22] = fl6Var3;
                             HashMap hashMap3 = hashMap2;
                             if (i22 == 0) {
-                                ov6Var7.e0 = hashMap3;
-                                ov6Var7.d0 = gl6Var2;
+                                nv6Var7.e0 = hashMap3;
+                                nv6Var7.d0 = fl6Var2;
                             } else if (i22 == 3) {
-                                ov6Var7.f0 = hashMap3;
+                                nv6Var7.f0 = hashMap3;
                             }
-                            ov6Var7.getNotificationCenter().k(nr7.x0, Integer.valueOf(i22), Boolean.TRUE);
+                            nv6Var7.getNotificationCenter().k(or7.x0, Integer.valueOf(i22), Boolean.TRUE);
                             Runnable runnable2 = runnable;
                             if (runnable2 != null) {
                                 runnable2.run();
@@ -325,7 +325,7 @@ public final /* synthetic */ class fl2 implements Runnable {
                     });
                     return;
                 } catch (Throwable th) {
-                    ae4.g(th, true);
+                    zd4.g(th, true);
                     if (runnable != null) {
                         runnable.run();
                         return;
@@ -333,16 +333,16 @@ public final /* synthetic */ class fl2 implements Runnable {
                     return;
                 }
             default:
-                ot7 ot7Var = (ot7) this.f;
+                pt7 pt7Var = (pt7) this.f;
                 LongSparseIntArray longSparseIntArray2 = (LongSparseIntArray) this.h;
                 ArrayList arrayList7 = (ArrayList) this.n;
                 long j6 = this.d;
                 int i22 = this.c;
                 int i23 = this.e;
                 boolean z7 = this.b;
-                ArrayList arrayList8 = ot7Var.b;
-                gl6 gl6Var4 = ot7Var.c;
-                ArrayList arrayList9 = ot7Var.a;
+                ArrayList arrayList8 = pt7Var.b;
+                fl6 fl6Var4 = pt7Var.c;
+                ArrayList arrayList9 = pt7Var.a;
                 if (longSparseIntArray2 != null) {
                     int i24 = 0;
                     j = 0;
@@ -352,35 +352,35 @@ public final /* synthetic */ class fl2 implements Runnable {
                         boolean z8 = z7;
                         int i26 = 0;
                         while (i26 < arrayList9.size()) {
-                            a87 a87Var = (a87) arrayList9.get(i26);
+                            z77 z77Var = (z77) arrayList9.get(i26);
                             long j7 = keyAt;
-                            TLRPC.Message message = a87Var.k;
-                            if (message.from_scheduled || a87.B0(message) != j7 || a87Var.e1() > i25 || a87Var.J) {
+                            TLRPC.Message message = z77Var.k;
+                            if (message.from_scheduled || z77.B0(message) != j7 || z77Var.e1() > i25 || z77Var.J) {
                                 i7 = i25;
                                 longSparseIntArray = longSparseIntArray2;
                             } else {
-                                if (ot7.y(a87Var)) {
-                                    ot7Var.K--;
+                                if (pt7.y(z77Var)) {
+                                    pt7Var.K--;
                                 }
-                                arrayList7.add(a87Var);
-                                boolean z9 = a87Var.J;
-                                TLRPC.Message message2 = a87Var.k;
+                                arrayList7.add(z77Var);
+                                boolean z9 = z77Var.J;
+                                TLRPC.Message message2 = z77Var.k;
                                 if (z9) {
-                                    j3 = a87.B0(message2);
+                                    j3 = z77.B0(message2);
                                 } else {
                                     long j8 = message2.peer_id.channel_id;
                                     j3 = j8 != 0 ? -j8 : 0L;
                                 }
                                 i7 = i25;
-                                SparseArray sparseArray2 = (SparseArray) gl6Var4.f(j3);
+                                SparseArray sparseArray2 = (SparseArray) fl6Var4.f(j3);
                                 longSparseIntArray = longSparseIntArray2;
                                 if (sparseArray2 != null) {
-                                    sparseArray2.remove(a87Var.e1());
+                                    sparseArray2.remove(z77Var.e1());
                                     if (sparseArray2.size() == 0) {
-                                        gl6Var4.l(j3);
+                                        fl6Var4.l(j3);
                                     }
                                 }
-                                arrayList8.remove(a87Var);
+                                arrayList8.remove(z77Var);
                                 arrayList9.remove(i26);
                                 i26--;
                             }
@@ -399,64 +399,64 @@ public final /* synthetic */ class fl2 implements Runnable {
                 if (j6 != j && (i22 != 0 || i23 != 0)) {
                     int i27 = 0;
                     while (i27 < arrayList9.size()) {
-                        a87 a87Var2 = (a87) arrayList9.get(i27);
-                        if (a87.B0(a87Var2.k) == j6 && !a87Var2.J) {
+                        z77 z77Var2 = (z77) arrayList9.get(i27);
+                        if (z77.B0(z77Var2.k) == j6 && !z77Var2.J) {
                             if (i23 != 0) {
-                                if (a87Var2.k.date > i23) {
+                                if (z77Var2.k.date > i23) {
                                 }
-                                if (ot7.y(a87Var2)) {
-                                    ot7Var.K--;
+                                if (pt7.y(z77Var2)) {
+                                    pt7Var.K--;
                                 }
-                                z3 = a87Var2.J;
-                                TLRPC.Message message3 = a87Var2.k;
+                                z3 = z77Var2.J;
+                                TLRPC.Message message3 = z77Var2.k;
                                 if (z3) {
-                                    j2 = a87.B0(message3);
+                                    j2 = z77.B0(message3);
                                 } else {
                                     long j9 = message3.peer_id.channel_id;
                                     j2 = j9 != j ? -j9 : j;
                                 }
-                                sparseArray = (SparseArray) gl6Var4.f(j2);
+                                sparseArray = (SparseArray) fl6Var4.f(j2);
                                 if (sparseArray != null) {
-                                    sparseArray.remove(a87Var2.e1());
+                                    sparseArray.remove(z77Var2.e1());
                                     if (sparseArray.size() == 0) {
-                                        gl6Var4.l(j2);
+                                        fl6Var4.l(j2);
                                     }
                                 }
                                 arrayList9.remove(i27);
-                                arrayList8.remove(a87Var2);
-                                arrayList7.add(a87Var2);
+                                arrayList8.remove(z77Var2);
+                                arrayList7.add(z77Var2);
                                 i27--;
                             } else if (z10) {
-                                if (a87Var2.e1() != i22 && i22 >= 0) {
+                                if (z77Var2.e1() != i22 && i22 >= 0) {
                                 }
-                                if (ot7.y(a87Var2)) {
+                                if (pt7.y(z77Var2)) {
                                 }
-                                z3 = a87Var2.J;
-                                TLRPC.Message message32 = a87Var2.k;
+                                z3 = z77Var2.J;
+                                TLRPC.Message message32 = z77Var2.k;
                                 if (z3) {
                                 }
-                                sparseArray = (SparseArray) gl6Var4.f(j2);
+                                sparseArray = (SparseArray) fl6Var4.f(j2);
                                 if (sparseArray != null) {
                                 }
                                 arrayList9.remove(i27);
-                                arrayList8.remove(a87Var2);
-                                arrayList7.add(a87Var2);
+                                arrayList8.remove(z77Var2);
+                                arrayList7.add(z77Var2);
                                 i27--;
                             } else {
-                                if (a87Var2.e1() > i22 && i22 >= 0) {
+                                if (z77Var2.e1() > i22 && i22 >= 0) {
                                 }
-                                if (ot7.y(a87Var2)) {
+                                if (pt7.y(z77Var2)) {
                                 }
-                                z3 = a87Var2.J;
-                                TLRPC.Message message322 = a87Var2.k;
+                                z3 = z77Var2.J;
+                                TLRPC.Message message322 = z77Var2.k;
                                 if (z3) {
                                 }
-                                sparseArray = (SparseArray) gl6Var4.f(j2);
+                                sparseArray = (SparseArray) fl6Var4.f(j2);
                                 if (sparseArray != null) {
                                 }
                                 arrayList9.remove(i27);
-                                arrayList8.remove(a87Var2);
-                                arrayList7.add(a87Var2);
+                                arrayList8.remove(z77Var2);
+                                arrayList7.add(z77Var2);
                                 i27--;
                             }
                         }
@@ -466,13 +466,13 @@ public final /* synthetic */ class fl2 implements Runnable {
                 if (arrayList7.isEmpty()) {
                     return;
                 }
-                gl.d3(new dt7(ot7Var, arrayList7, (byte) 2));
+                gl.d3(new et7(pt7Var, arrayList7, (byte) 2));
                 return;
         }
     }
 
-    public /* synthetic */ fl2(ov6 ov6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
-        this.f = ov6Var;
+    public /* synthetic */ fl2(nv6 nv6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
+        this.f = nv6Var;
         this.b = z;
         this.h = arrayList;
         this.c = i;
@@ -481,8 +481,8 @@ public final /* synthetic */ class fl2 implements Runnable {
         this.n = runnable;
     }
 
-    public /* synthetic */ fl2(ot7 ot7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
-        this.f = ot7Var;
+    public /* synthetic */ fl2(pt7 pt7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
+        this.f = pt7Var;
         this.h = longSparseIntArray;
         this.n = arrayList;
         this.d = j;

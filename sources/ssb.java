@@ -1,124 +1,84 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ssb extends Drawable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public Object d;
+public final class ssb extends y67 {
+    public final /* synthetic */ byte U;
+    public final /* synthetic */ Object V;
 
-    public ssb(int i, int i2, int i3) {
-        this.b = i;
-        this.c = i3;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(i);
-        paint.setColor(i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ssb(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int i;
-        byte b = this.a;
-        int i2 = this.c;
+    @Override // y67
+    public final int g(int i) {
+        byte b = this.U;
+        Object obj = this.V;
         switch (b) {
             case 0:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
-                break;
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                return indexOfKey > 0 ? sparseIntArray.valueAt(indexOfKey) : etb.hm[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
             default:
-                Rect bounds2 = getBounds();
-                int i3 = this.b;
-                if (i3 != 7) {
-                    if (i3 == 1 || i3 == 6) {
-                        if (i2 <= 0) {
-                            i2 = gl.M(20.0f);
-                        }
-                        i = i2;
-                    } else {
-                        i = i3 == 3 ? Math.max(bounds2.width(), bounds2.height()) / 2 : (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
-                    }
-                    canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, ctb.z);
-                    break;
-                } else {
-                    RectF rectF = (RectF) this.d;
-                    if (rectF == null) {
-                        rectF = new RectF();
-                        this.d = rectF;
-                    }
-                    rectF.set(bounds2);
-                    float M = i2 <= 0 ? gl.M(6.0f) : i2;
-                    canvas.drawRoundRect((RectF) this.d, M, M, ctb.z);
+                return super.g(i);
+        }
+    }
+
+    @Override // y67
+    public final int i(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.i(i);
+        }
+    }
+
+    @Override // y67
+    public final void o(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((uvb) this.V).f2) {
+                    super.o(i, i2, i3);
                     break;
                 }
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
+                break;
             default:
-                return super.getIntrinsicHeight();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return this.c + this.b;
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            default:
-                return 0;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setAlpha(i);
+                super.o(i, i2, i3);
                 break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((Paint) this.d).setColorFilter(colorFilter);
+    @Override // y67
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((uvb) this.V).f2) {
+                    super.p(i, i2, i3, i4, i5, i6, z, z2);
+                    break;
+                }
+                break;
+            default:
+                super.p(i, i2, i3, i4, i5, i6, z, z2);
                 break;
         }
     }
 
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public ssb(int i, int i2) {
-        this.b = i;
-        this.c = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ssb(uvb uvbVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = uvbVar;
     }
 }

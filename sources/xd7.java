@@ -10,7 +10,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xd7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -67,17 +67,17 @@ public final /* synthetic */ class xd7 implements Runnable {
                 eVar2.onBecomeFullyVisible();
                 break;
             case 2:
-                ((ot7) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
+                ((pt7) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
                 break;
             default:
-                ((TwoStepVerificationActivity) obj4).k0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
+                ((TwoStepVerificationActivity) obj4).l0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
                 break;
         }
     }
 
-    public /* synthetic */ xd7(jr7 jr7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+    public /* synthetic */ xd7(kr7 kr7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
         this.a = b;
-        this.e = jr7Var;
+        this.e = kr7Var;
         this.f = obj;
         this.d = obj2;
         this.b = z;

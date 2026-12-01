@@ -1,67 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class xyd {
-    public static final ph6 j = new ph6("ConnectivityMonitor", null);
-    public final umf a;
-    public final ConnectivityManager c;
-    public boolean f;
-    public final Context g;
-    public final Object h = new Object();
-    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
-    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
-    public final List e = DesugarCollections.synchronizedList(new ArrayList());
-    public final qyd b = new qyd(this);
+public abstract class xyd {
+    public static yre a;
 
-    public xyd(Context context, umf umfVar) {
-        this.a = umfVar;
-        this.g = context;
-        this.c = (ConnectivityManager) context.getSystemService("connectivity");
-    }
-
-    public final void a(Network network, LinkProperties linkProperties) {
-        synchronized (this.h) {
-            if (this.d == null || this.e == null) {
-                return;
-            }
-            j.b("a new network is available", new Object[0]);
-            if (this.d.containsKey(network)) {
-                this.e.remove(network);
-            }
-            this.d.put(network, linkProperties);
-            this.e.add(network);
-            b();
+    public static vr9 a(Bitmap bitmap) {
+        try {
+            yre yreVar = a;
+            x1f.i(yreVar, "IBitmapDescriptorFactory is not initialized");
+            hge hgeVar = (hge) yreVar;
+            Parcel R = hgeVar.R();
+            crd.b(R, bitmap);
+            Parcel Q = hgeVar.Q(R, 6);
+            ao5 T = jv7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new vr9(T);
+        } catch (RemoteException e) {
+            u5d.k(e);
+            return null;
         }
     }
 
-    public final void b() {
-        if (this.a == null) {
-            return;
-        }
-        synchronized (this.i) {
-            Iterator it = this.i.iterator();
-            while (it.hasNext()) {
-                if (it.next() != null) {
-                    throw new ClassCastException();
-                }
-                if (!this.a.a.isShutdown()) {
-                    this.a.execute(new zmd((Object) this, (byte) 2));
-                }
-            }
+    public static vr9 b(int i) {
+        try {
+            yre yreVar = a;
+            x1f.i(yreVar, "IBitmapDescriptorFactory is not initialized");
+            hge hgeVar = (hge) yreVar;
+            Parcel R = hgeVar.R();
+            R.writeInt(i);
+            Parcel Q = hgeVar.Q(R, 1);
+            ao5 T = jv7.T(Q.readStrongBinder());
+            Q.recycle();
+            return new vr9(T);
+        } catch (RemoteException e) {
+            u5d.k(e);
+            return null;
         }
     }
 }

@@ -3,7 +3,7 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ai3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,10 +26,10 @@ public final /* synthetic */ class ai3 implements Runnable {
         yk3 yk3Var = this.b;
         switch (b) {
             case 0:
-                yk3Var.c4(tL_attachMenuBot, launchActivity);
+                yk3Var.d4(tL_attachMenuBot, launchActivity);
                 break;
             default:
-                yk3Var.a4(tL_attachMenuBot, launchActivity);
+                yk3Var.b4(tL_attachMenuBot, launchActivity);
                 break;
         }
     }

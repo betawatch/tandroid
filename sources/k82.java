@@ -1,28 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class k82 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ iv3 b;
+    public final /* synthetic */ hv3 b;
 
-    public /* synthetic */ k82(iv3 iv3Var, byte b) {
+    public /* synthetic */ k82(hv3 hv3Var, byte b) {
         this.a = b;
-        this.b = iv3Var;
+        this.b = hv3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        iv3 iv3Var = this.b;
+        hv3 hv3Var = this.b;
         switch (b) {
             case 0:
-                hv3 hv3Var = iv3Var.d;
-                hv3Var.requestFocus();
-                gl.F3(hv3Var);
+                gv3 gv3Var = hv3Var.d;
+                gv3Var.requestFocus();
+                gl.F3(gv3Var);
                 break;
             default:
-                gl.u1(iv3Var.d);
+                gl.u1(hv3Var.d);
                 break;
         }
     }

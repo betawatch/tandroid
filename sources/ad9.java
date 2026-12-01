@@ -3,114 +3,126 @@
 import android.os.Bundle;
 import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ad9 extends r4 {
-    public final RecyclerView d;
-    public final zc9 e = new zc9(this);
+    public final /* synthetic */ byte d = 0;
+    public final Object e;
 
-    public ad9(RecyclerView recyclerView) {
-        this.d = recyclerView;
+    public ad9(bd9 bd9Var) {
+        this.e = bd9Var;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0022, code lost:
+    
+        if (r1.b() <= 1) goto L10;
+     */
     @Override // r4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        super.b(view, accessibilityEvent);
-        if (!(view instanceof RecyclerView) || e()) {
-            return;
-        }
-        RecyclerView recyclerView = (RecyclerView) view;
-        if (recyclerView.getLayoutManager() != null) {
-            b86 b86Var = (b86) recyclerView.getLayoutManager();
-            RecyclerView recyclerView2 = b86Var.b;
-            qi2 qi2Var = recyclerView2.b;
-            if (accessibilityEvent != null) {
-                boolean z = true;
-                if (!recyclerView2.canScrollVertically(1) && !b86Var.b.canScrollVertically(-1) && !b86Var.b.canScrollHorizontally(-1) && !b86Var.b.canScrollHorizontally(1)) {
-                    z = false;
+        boolean z;
+        dz7 dz7Var;
+        switch (this.d) {
+            case 1:
+                lnc lncVar = (lnc) this.e;
+                super.b(view, accessibilityEvent);
+                accessibilityEvent.setClassName(lnc.class.getName());
+                dz7 dz7Var2 = lncVar.e;
+                if (dz7Var2 != null) {
+                    z = true;
+                    break;
                 }
+                z = false;
                 accessibilityEvent.setScrollable(z);
-                bc9 bc9Var = b86Var.b.x;
-                if (bc9Var != null) {
-                    accessibilityEvent.setItemCount(bc9Var.b());
+                if (accessibilityEvent.getEventType() == 4096 && (dz7Var = lncVar.e) != null) {
+                    accessibilityEvent.setItemCount(dz7Var.b());
+                    accessibilityEvent.setFromIndex(lncVar.f);
+                    accessibilityEvent.setToIndex(lncVar.f);
+                    break;
                 }
-            }
-            if (b86Var.r() > 0) {
-                accessibilityEvent.setFromIndex(b86Var.K0());
-                accessibilityEvent.setToIndex(b86Var.M0());
-            }
+                break;
+            default:
+                super.b(view, accessibilityEvent);
+                break;
         }
     }
 
     @Override // r4
     public final void c(View view, v4 v4Var) {
-        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-        if (e()) {
-            return;
-        }
-        RecyclerView recyclerView = this.d;
-        if (recyclerView.getLayoutManager() != null) {
-            jc9 layoutManager = recyclerView.getLayoutManager();
-            RecyclerView recyclerView2 = layoutManager.b;
-            layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
+        byte b = this.d;
+        Object obj = this.e;
+        View.AccessibilityDelegate accessibilityDelegate = this.a;
+        switch (b) {
+            case 0:
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+                bd9 bd9Var = (bd9) obj;
+                boolean e = bd9Var.e();
+                RecyclerView recyclerView = bd9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    recyclerView.getLayoutManager().T(view, v4Var);
+                    break;
+                }
+                break;
+            default:
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                v4Var.i(lnc.class.getName());
+                lnc lncVar = (lnc) obj;
+                dz7 dz7Var = lncVar.e;
+                accessibilityNodeInfo.setScrollable(dz7Var != null && dz7Var.b() > 1);
+                if (lncVar.canScrollHorizontally(1)) {
+                    v4Var.a(TLObject.FLAG_12);
+                }
+                if (lncVar.canScrollHorizontally(-1)) {
+                    v4Var.a(TLObject.FLAG_13);
+                    break;
+                }
+                break;
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0082 A[ADDED_TO_REGION] */
     @Override // r4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final boolean d(View view, int i, Bundle bundle) {
-        int E;
-        int C;
-        if (super.d(view, i, bundle)) {
-            return true;
-        }
-        if (!e()) {
-            RecyclerView recyclerView = this.d;
-            if (recyclerView.getLayoutManager() != null) {
-                jc9 layoutManager = recyclerView.getLayoutManager();
-                RecyclerView recyclerView2 = layoutManager.b;
-                qi2 qi2Var = recyclerView2.b;
-                if (i == 4096) {
-                    E = recyclerView2.canScrollVertically(1) ? (layoutManager.n - layoutManager.E()) - layoutManager.B() : 0;
-                    if (layoutManager.b.canScrollHorizontally(1)) {
-                        C = (layoutManager.m - layoutManager.C()) - layoutManager.D();
-                        if (E == 0) {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                bd9 bd9Var = (bd9) obj;
+                if (!super.d(view, i, bundle)) {
+                    boolean e = bd9Var.e();
+                    RecyclerView recyclerView = bd9Var.d;
+                    if (!e && recyclerView.getLayoutManager() != null) {
+                        qi2 qi2Var = recyclerView.getLayoutManager().b.b;
+                    }
+                    break;
+                }
+                break;
+            default:
+                lnc lncVar = (lnc) obj;
+                if (!super.d(view, i, bundle)) {
+                    if (i == 4096) {
+                        if (lncVar.canScrollHorizontally(1)) {
+                            lncVar.setCurrentItem(lncVar.f + 1);
+                            break;
                         }
-                        layoutManager.b.A0(C, E, null);
-                        return true;
+                    } else if (i == 8192 && lncVar.canScrollHorizontally(-1)) {
+                        lncVar.setCurrentItem(lncVar.f - 1);
+                        break;
                     }
-                    C = 0;
-                    if (E == 0) {
-                    }
-                    layoutManager.b.A0(C, E, null);
-                    return true;
+                    break;
                 }
-                if (i != 8192) {
-                    E = 0;
-                    C = 0;
-                } else {
-                    E = recyclerView2.canScrollVertically(-1) ? -((layoutManager.n - layoutManager.E()) - layoutManager.B()) : 0;
-                    if (layoutManager.b.canScrollHorizontally(-1)) {
-                        C = -((layoutManager.m - layoutManager.C()) - layoutManager.D());
-                    }
-                    C = 0;
-                }
-                if (E == 0 || C != 0) {
-                    layoutManager.b.A0(C, E, null);
-                    return true;
-                }
-            }
+                break;
         }
         return false;
     }
 
-    public final boolean e() {
-        RecyclerView recyclerView = this.d;
-        return recyclerView.b0() || recyclerView.v0.g;
+    public ad9(lnc lncVar) {
+        this.e = lncVar;
     }
 }

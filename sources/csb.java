@@ -1,22 +1,56 @@
 // default package
 
-import org.telegram.messenger.voip.OrientationHelper;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class csb extends OrientationHelper {
-    public final /* synthetic */ esb a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public abstract class csb extends TextView {
+    public boolean a;
+    public final lm b;
+    public final fj2 c;
 
-    public csb(esb esbVar) {
-        this.a = esbVar;
+    public csb(Context context) {
+        super(context);
+        this.a = false;
+        this.b = new lm(320L, this, q53.h);
+        this.c = new fj2(-1);
     }
 
-    @Override // org.telegram.messenger.voip.OrientationHelper
-    public final void onOrientationUpdate(int i) {
-        esb esbVar = this.a;
-        if (esbVar.x) {
-            return;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d < 1.0f) {
+            if (d <= 0.0f) {
+                canvas.save();
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            }
+            canvas2.translate(0.0f, gl.M(6.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
         }
-        esbVar.f();
+        if (d > 0.0f) {
+            int width = getWidth() / 2;
+            int height = getHeight() / 2;
+            int M = width - ((int) ((1.0f - d) * gl.M(6.0f)));
+            fj2 fj2Var = this.c;
+            fj2Var.setAlpha((int) (d * 255.0f));
+            fj2Var.setBounds(M - (fj2Var.getIntrinsicWidth() / 2), height - (fj2Var.getIntrinsicWidth() / 2), (fj2Var.getIntrinsicWidth() / 2) + M, (fj2Var.getIntrinsicHeight() / 2) + height);
+            fj2Var.draw(canvas2);
+            invalidate();
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.c.b(i);
     }
 }

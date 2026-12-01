@@ -5,7 +5,7 @@ import android.content.pm.PackageInfo;
 import android.os.Build;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class cr {
     public final String a;
@@ -28,9 +28,9 @@ public final class cr {
         this.h = ni2Var;
     }
 
-    public static cr a(Context context, zo5 zo5Var, String str, String str2, ArrayList arrayList, ni2 ni2Var) {
+    public static cr a(Context context, yo5 yo5Var, String str, String str2, ArrayList arrayList, ni2 ni2Var) {
         String packageName = context.getPackageName();
-        String d = zo5Var.d();
+        String d = yo5Var.d();
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
         String l = Build.VERSION.SDK_INT >= 28 ? Long.toString(packageInfo.getLongVersionCode()) : Integer.toString(packageInfo.versionCode);
         String str3 = packageInfo.versionName;

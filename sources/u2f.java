@@ -1,7 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public abstract class u2f {
-    public static final int a = 56;
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = o29.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() == 0) {
+            throw new JSONException("Challenge not found in request or is unexpectedly empty");
+        }
+        byte[] decode = Base64.decode(optString, 11);
+        decode.getClass();
+        return decode;
+    }
 }

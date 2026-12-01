@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class m73 extends cxb {
+public final class m73 extends exb {
     public final long e;
     public final long f;
     public final long g;
@@ -13,11 +13,11 @@ public final class m73 extends cxb {
     public final long j;
     public final long k;
     public final f73 l;
-    public final jw6 m;
-    public final dw6 n;
+    public final iw6 m;
+    public final cw6 n;
 
-    public m73(long j, long j2, long j3, int i, long j4, long j5, long j6, f73 f73Var, jw6 jw6Var, dw6 dw6Var) {
-        x1f.p(f73Var.d == (dw6Var != null));
+    public m73(long j, long j2, long j3, int i, long j4, long j5, long j6, f73 f73Var, iw6 iw6Var, cw6 cw6Var) {
+        y1f.p(f73Var.d == (cw6Var != null));
         this.e = j;
         this.f = j2;
         this.g = j3;
@@ -26,11 +26,11 @@ public final class m73 extends cxb {
         this.j = j5;
         this.k = j6;
         this.l = f73Var;
-        this.m = jw6Var;
-        this.n = dw6Var;
+        this.m = iw6Var;
+        this.n = cw6Var;
     }
 
-    @Override // cxb
+    @Override // exb
     public final int b(Object obj) {
         int intValue;
         if ((obj instanceof Integer) && (intValue = ((Integer) obj).intValue() - this.h) >= 0 && intValue < h()) {
@@ -39,11 +39,11 @@ public final class m73 extends cxb {
         return -1;
     }
 
-    @Override // cxb
-    public final zwb f(int i, zwb zwbVar, boolean z) {
+    @Override // exb
+    public final bxb f(int i, bxb bxbVar, boolean z) {
         String str;
         Integer num;
-        x1f.j(i, h());
+        y1f.j(i, h());
         f73 f73Var = this.l;
         if (z) {
             str = f73Var.b(i).a;
@@ -53,31 +53,31 @@ public final class m73 extends cxb {
             num = null;
         }
         long d = f73Var.d(i);
-        long T = jhc.T(f73Var.b(i).b - f73Var.b(0).b) - this.i;
+        long T = mhc.T(f73Var.b(i).b - f73Var.b(0).b) - this.i;
         da daVar = da.c;
-        zwbVar.h(str, num, 0, d, T, false);
-        return zwbVar;
+        bxbVar.h(str, num, 0, d, T, false);
+        return bxbVar;
     }
 
-    @Override // cxb
+    @Override // exb
     public final int h() {
         return this.l.l.size();
     }
 
-    @Override // cxb
+    @Override // exb
     public final Object l(int i) {
-        x1f.j(i, h());
+        y1f.j(i, h());
         return Integer.valueOf(this.h + i);
     }
 
-    @Override // cxb
-    public final bxb m(int i, bxb bxbVar, long j) {
+    @Override // exb
+    public final dxb m(int i, dxb dxbVar, long j) {
         boolean z;
         long j2;
         boolean z2;
         long j3;
         p73 b;
-        x1f.j(i, 1);
+        y1f.j(i, 1);
         f73 f73Var = this.l;
         boolean z3 = f73Var.d;
         long j4 = this.k;
@@ -90,8 +90,8 @@ public final class m73 extends cxb {
                     z2 = false;
                     j4 = -9223372036854775807L;
                     j2 = -9223372036854775807L;
-                    bxbVar.b(bxb.p, this.m, f73Var, this.e, this.f, this.g, true, (f73Var.d || f73Var.e == j2 || f73Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
-                    return bxbVar;
+                    dxbVar.b(dxb.p, this.m, f73Var, this.e, this.f, this.g, true, (f73Var.d || f73Var.e == j2 || f73Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
+                    return dxbVar;
                 }
             }
             long j6 = this.i + j4;
@@ -102,7 +102,7 @@ public final class m73 extends cxb {
                 i2++;
                 d = f73Var.d(i2);
             }
-            eb8 b2 = f73Var.b(i2);
+            fb8 b2 = f73Var.b(i2);
             List list = b2.c;
             z = true;
             int size = list.size();
@@ -129,7 +129,7 @@ public final class m73 extends cxb {
             j2 = -9223372036854775807L;
         }
         z2 = false;
-        bxbVar.b(bxb.p, this.m, f73Var, this.e, this.f, this.g, true, (f73Var.d || f73Var.e == j2 || f73Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
-        return bxbVar;
+        dxbVar.b(dxb.p, this.m, f73Var, this.e, this.f, this.g, true, (f73Var.d || f73Var.e == j2 || f73Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
+        return dxbVar;
     }
 }

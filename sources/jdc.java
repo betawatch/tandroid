@@ -4,50 +4,29 @@ import android.net.Uri;
 import android.text.TextPaint;
 import android.text.style.URLSpan;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class jdc extends URLSpan {
-    public final boolean a;
-    public final urb b;
-    public TLObject c;
-    public String d;
+public final class jdc extends URLSpan {
+    public final wrb a;
 
-    public jdc(String str, urb urbVar) {
+    public jdc(String str, wrb wrbVar) {
         super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = urbVar;
+        this.a = wrbVar;
     }
 
     @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public void onClick(View view) {
-        String url = getURL();
-        if (!url.startsWith("@")) {
-            y01.u(view.getContext(), url);
-        } else {
-            y01.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-        }
+    public final void onClick(View view) {
+        y01.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
     @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public void updateDrawState(TextPaint textPaint) {
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
+    public final void updateDrawState(TextPaint textPaint) {
         super.updateDrawState(textPaint);
-        urb urbVar = this.b;
-        if (urbVar != null) {
-            urbVar.a(textPaint);
+        wrb wrbVar = this.a;
+        if (wrbVar != null) {
+            wrbVar.a(textPaint);
         }
-        textPaint.setUnderlineText(i == color && !this.a);
-    }
-
-    public jdc(String str, int i) {
-        this(str, (urb) null);
-        this.a = true;
-    }
-
-    public jdc(String str) {
-        this(str, (urb) null);
+        textPaint.setUnderlineText(true);
     }
 }

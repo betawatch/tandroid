@@ -4,7 +4,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ks extends AbstractSet {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final class ks extends AbstractSet {
                 if (contains(entry)) {
                     return false;
                 }
-                ((nsa) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                ((osa) this.b).put((Comparable) entry.getKey(), entry.getValue());
                 return true;
             default:
                 return super.add(obj);
@@ -34,7 +34,7 @@ public final class ks extends AbstractSet {
     public final void clear() {
         switch (this.a) {
             case 1:
-                ((nsa) this.b).clear();
+                ((osa) this.b).clear();
                 break;
             default:
                 super.clear();
@@ -47,7 +47,7 @@ public final class ks extends AbstractSet {
         switch (this.a) {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((nsa) this.b).get(entry.getKey());
+                Object obj2 = ((osa) this.b).get(entry.getKey());
                 Object value = entry.getValue();
                 return obj2 == value || (obj2 != null && obj2.equals(value));
             default:
@@ -63,7 +63,7 @@ public final class ks extends AbstractSet {
             case 0:
                 return new ns((os) map);
             default:
-                return new psa((nsa) map);
+                return new qsa((osa) map);
         }
     }
 
@@ -75,7 +75,7 @@ public final class ks extends AbstractSet {
                 if (!contains(entry)) {
                     return false;
                 }
-                ((nsa) this.b).remove(entry.getKey());
+                ((osa) this.b).remove(entry.getKey());
                 return true;
             default:
                 return super.remove(obj);
@@ -90,7 +90,7 @@ public final class ks extends AbstractSet {
             case 0:
                 return ((os) map).c;
             default:
-                return ((nsa) map).size();
+                return ((osa) map).size();
         }
     }
 }

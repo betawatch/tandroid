@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class k11 implements utc {
+public final class k11 implements wtc {
     public Object a = n11.p;
     public jb1 b;
     public final /* synthetic */ l11 c;
@@ -13,15 +13,15 @@ public final class k11 implements utc {
         this.c = l11Var;
     }
 
-    @Override // utc
-    public final void a(b4a b4aVar, int i) {
+    @Override // wtc
+    public final void a(c4a c4aVar, int i) {
         jb1 jb1Var = this.b;
         if (jb1Var != null) {
-            jb1Var.a(b4aVar, i);
+            jb1Var.a(c4aVar, i);
         }
     }
 
-    public final Object b(oo4 oo4Var) {
+    public final Object b(no4 no4Var) {
         ek1 ek1Var;
         ek1 ek1Var2;
         Object obj = this.a;
@@ -35,7 +35,7 @@ public final class k11 implements utc {
                     this.a = n11.l;
                     Throwable k = l11Var.k();
                     if (k != null) {
-                        int i = jva.a;
+                        int i = kva.a;
                         throw k;
                     }
                     z = false;
@@ -57,7 +57,7 @@ public final class k11 implements utc {
                     Object C = l11Var.C(ek1Var, i2, andIncrement, null);
                     yd3 yd3Var = n11.m;
                     if (C == yd3Var) {
-                        qmb.g("unreachable");
+                        rmb.g("unreachable");
                         return null;
                     }
                     yd3 yd3Var2 = n11.o;
@@ -68,7 +68,7 @@ public final class k11 implements utc {
                         ek1Var3 = ek1Var;
                     } else {
                         if (C == n11.n) {
-                            jb1 a = a1e.a(sve.a(oo4Var));
+                            jb1 a = b1e.a(tve.a(no4Var));
                             try {
                                 this.b = a;
                                 Object C2 = l11Var.C(ek1Var, i2, andIncrement, this);

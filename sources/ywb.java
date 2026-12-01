@@ -1,30 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ywb extends cxb {
-    @Override // cxb
-    public final int b(Object obj) {
-        return -1;
+public final class ywb extends h2 {
+    public static final /* synthetic */ li4 f;
+    public static final /* synthetic */ li4 h;
+    public List e;
+
+    static {
+        aa4 aa4Var = new aa4(ywb.class, "TimeToSampleBox.java");
+        aa4Var.e(aa4Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
+        f = aa4Var.e(aa4Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
+        h = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
     }
 
-    @Override // cxb
-    public final zwb f(int i, zwb zwbVar, boolean z) {
-        throw new IndexOutOfBoundsException();
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = f1e.a(xve.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new xwb(xve.g(byteBuffer), xve.g(byteBuffer)));
+        }
     }
 
-    @Override // cxb
-    public final int h() {
-        return 0;
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (xwb xwbVar : this.e) {
+            byteBuffer.putInt((int) xwbVar.a);
+            byteBuffer.putInt((int) xwbVar.b);
+        }
     }
 
-    @Override // cxb
-    public final Object l(int i) {
-        throw new IndexOutOfBoundsException();
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
     }
 
-    @Override // cxb
-    public final int o() {
-        return 0;
+    public final String toString() {
+        e4d b = aa4.b(h, this, this);
+        ug9.a().getClass();
+        ug9.b(b);
+        return "TimeToSampleBox[entryCount=" + this.e.size() + "]";
     }
 }

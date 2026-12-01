@@ -9,19 +9,19 @@ import java.nio.charset.StandardCharsets;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class a52 extends EditTextBoldCursor {
-    public final /* synthetic */ byte N1 = 1;
+    public final /* synthetic */ byte N1 = 2;
     public final kl O1;
     public int P1;
     public final gn Q1;
     public final /* synthetic */ Object R1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a52(nzc nzcVar, Activity activity) {
+    public a52(pzc pzcVar, Activity activity) {
         super(activity);
-        this.R1 = nzcVar;
+        this.R1 = pzcVar;
         this.P1 = 960;
         this.O1 = new kl(this);
         gn gnVar = new gn(false, true, true);
@@ -41,7 +41,7 @@ public final class a52 extends EditTextBoldCursor {
         switch (b) {
             case 0:
                 super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(ctb.v0(this.P1 <= 0 ? ctb.p7 : ctb.P5, ((c52) obj).c), false));
+                gnVar.u(klVar.a(etb.v0(this.P1 <= 0 ? etb.p7 : etb.P5, ((c52) obj).c), false));
                 int M = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height = getHeight() + getScrollY();
                 gnVar.setBounds(M - gl.M(48.0f), height - Math.min(gl.M(44.0f), getHeight()), M, height);
@@ -49,19 +49,19 @@ public final class a52 extends EditTextBoldCursor {
                 break;
             case 1:
                 super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(ctb.v0(this.P1 < 0 ? ctb.p7 : ctb.P5, ((ag6) obj).getResourceProvider()), false));
+                gnVar.u(klVar.a(etb.v0(this.P1 < 0 ? etb.p7 : etb.P5, ((zf6) obj).getResourceProvider()), false));
                 gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
                 gnVar.draw(canvas);
                 break;
             case 2:
                 super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(ctb.v0(this.P1 < 0 ? ctb.p7 : ctb.P5, (ysb) obj), false));
+                gnVar.u(klVar.a(etb.v0(this.P1 < 0 ? etb.p7 : etb.P5, (atb) obj), false));
                 gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
                 gnVar.draw(canvas);
                 break;
             default:
                 super.dispatchDraw(canvas);
-                gnVar.u(klVar.a(ctb.v0(this.P1 <= 0 ? ctb.p7 : ctb.P5, ((nzc) obj).getResourceProvider()), false));
+                gnVar.u(klVar.a(etb.v0(this.P1 <= 0 ? etb.p7 : etb.P5, ((pzc) obj).getResourceProvider()), false));
                 int M2 = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height2 = getHeight() + getScrollY();
                 gnVar.setBounds(M2 - gl.M(48.0f), height2 - Math.min(gl.M(44.0f), getHeight()), M2, height2);
@@ -82,7 +82,7 @@ public final class a52 extends EditTextBoldCursor {
         }
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, kv3, android.widget.TextView
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, jv3, android.widget.TextView
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         byte b = this.N1;
         gn gnVar = this.Q1;
@@ -154,9 +154,9 @@ public final class a52 extends EditTextBoldCursor {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a52(Activity activity, ysb ysbVar) {
+    public a52(Activity activity, atb atbVar) {
         super(activity);
-        this.R1 = ysbVar;
+        this.R1 = atbVar;
         this.O1 = new kl(this);
         gn gnVar = new gn(false, true, true);
         this.Q1 = gnVar;
@@ -181,9 +181,9 @@ public final class a52 extends EditTextBoldCursor {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a52(ag6 ag6Var, Activity activity) {
+    public a52(zf6 zf6Var, Activity activity) {
         super(activity);
-        this.R1 = ag6Var;
+        this.R1 = zf6Var;
         this.O1 = new kl(this);
         gn gnVar = new gn(false, true, true);
         this.Q1 = gnVar;

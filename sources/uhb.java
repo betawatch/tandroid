@@ -1,75 +1,16 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class uhb implements Comparable, Parcelable {
-    public static final Parcelable.Creator<uhb> CREATOR = new q07((byte) 20);
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+public final class uhb implements zc0 {
+    public final jq4 a;
 
-    static {
-        String str = jhc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public uhb(jq4 jq4Var) {
+        this.a = jq4Var;
     }
 
-    public uhb(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt();
-        this.c = parcel.readInt();
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        uhb uhbVar = (uhb) obj;
-        int i = this.a - uhbVar.a;
-        return (i == 0 && (i = this.b - uhbVar.b) == 0) ? this.c - uhbVar.c : i;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && uhb.class == obj.getClass()) {
-            uhb uhbVar = (uhb) obj;
-            if (this.a == uhbVar.a && this.b == uhbVar.b && this.c == uhbVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.c;
-    }
-
-    public final String toString() {
-        return this.a + "." + this.b + "." + this.c;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c);
-    }
-
-    public uhb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override // zc0
+    public final int getType() {
+        return 1718776947;
     }
 }

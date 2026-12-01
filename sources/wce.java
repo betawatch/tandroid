@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class wce implements gv7 {
-    public static final wce a = new wce();
+import com.google.android.gms.common.api.Status;
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class wce implements dj9 {
+    public final Status a;
+    public final int b;
+
+    public wce(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // dj9
+    public final Status a() {
+        return this.a;
     }
 }

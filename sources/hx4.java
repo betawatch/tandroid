@@ -1,51 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
+import android.view.GestureDetector;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hx4 {
-    public static final int w = ViewConfiguration.getTapTimeout();
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final ix4 f;
-    public final ix4 g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public MotionEvent m;
-    public MotionEvent n;
-    public boolean o;
-    public float p;
-    public float q;
-    public float r;
-    public float s;
-    public boolean t;
-    public VelocityTracker v;
-    public long u = ViewConfiguration.getLongPressTimeout();
-    public final d1 e = new d1(this, (byte) 5);
-
-    public hx4(Context context, ix4 ix4Var) {
-        this.f = ix4Var;
-        this.g = ix4Var;
-        if (context == null) {
-            ue6.j("Context must not be null");
-            throw null;
-        }
-        this.t = true;
-        ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
-        int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
-        int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
-        this.c = viewConfiguration.getScaledMinimumFlingVelocity();
-        this.d = viewConfiguration.getScaledMaximumFlingVelocity();
-        this.a = scaledTouchSlop * scaledTouchSlop;
-        this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
-    }
+public abstract class hx4 extends GestureDetector.SimpleOnGestureListener {
+    public abstract boolean a();
 }

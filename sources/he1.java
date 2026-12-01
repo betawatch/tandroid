@@ -14,10 +14,10 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class he1 implements gac {
-    public final uh4 a;
+public final class he1 implements jac {
+    public final th4 a;
     public final ConnectivityManager b;
     public final Context c;
     public final URL d;
@@ -25,39 +25,39 @@ public final class he1 implements gac {
     public final rk2 f;
 
     public he1(Context context, rk2 rk2Var, rk2 rk2Var2) {
-        xz5 xz5Var = new xz5();
+        wz5 wz5Var = new wz5();
         r50 r50Var = r50.a;
-        xz5Var.a(lh0.class, r50Var);
-        xz5Var.a(i80.class, r50Var);
+        wz5Var.a(lh0.class, r50Var);
+        wz5Var.a(i80.class, r50Var);
         y50 y50Var = y50.a;
-        xz5Var.a(lh6.class, y50Var);
-        xz5Var.a(na0.class, y50Var);
+        wz5Var.a(kh6.class, y50Var);
+        wz5Var.a(na0.class, y50Var);
         s50 s50Var = s50.a;
-        xz5Var.a(jk2.class, s50Var);
-        xz5Var.a(j80.class, s50Var);
+        wz5Var.a(jk2.class, s50Var);
+        wz5Var.a(j80.class, s50Var);
         q50 q50Var = q50.a;
-        xz5Var.a(bk.class, q50Var);
-        xz5Var.a(g80.class, q50Var);
+        wz5Var.a(bk.class, q50Var);
+        wz5Var.a(g80.class, q50Var);
         x50 x50Var = x50.a;
-        xz5Var.a(ih6.class, x50Var);
-        xz5Var.a(ma0.class, x50Var);
+        wz5Var.a(hh6.class, x50Var);
+        wz5Var.a(ma0.class, x50Var);
         t50 t50Var = t50.a;
-        xz5Var.a(er2.class, t50Var);
-        xz5Var.a(k80.class, t50Var);
+        wz5Var.a(er2.class, t50Var);
+        wz5Var.a(k80.class, t50Var);
         w50 w50Var = w50.a;
-        xz5Var.a(k94.class, w50Var);
-        xz5Var.a(fa0.class, w50Var);
+        wz5Var.a(j94.class, w50Var);
+        wz5Var.a(fa0.class, w50Var);
         v50 v50Var = v50.a;
-        xz5Var.a(j94.class, v50Var);
-        xz5Var.a(ea0.class, v50Var);
+        wz5Var.a(i94.class, v50Var);
+        wz5Var.a(ea0.class, v50Var);
         z50 z50Var = z50.a;
-        xz5Var.a(to7.class, z50Var);
-        xz5Var.a(pa0.class, z50Var);
+        wz5Var.a(to7.class, z50Var);
+        wz5Var.a(pa0.class, z50Var);
         u50 u50Var = u50.a;
-        xz5Var.a(m84.class, u50Var);
-        xz5Var.a(da0.class, u50Var);
-        xz5Var.d = true;
-        this.a = new uh4((Object) xz5Var, (byte) 12);
+        wz5Var.a(l84.class, u50Var);
+        wz5Var.a(da0.class, u50Var);
+        wz5Var.d = true;
+        this.a = new th4((Object) wz5Var, (byte) 12);
         this.c = context;
         this.b = (ConnectivityManager) context.getSystemService("connectivity");
         this.d = b(c61.c);
@@ -91,7 +91,7 @@ public final class he1 implements gac {
         int i = Build.VERSION.SDK_INT;
         HashMap hashMap2 = (HashMap) c.h;
         if (hashMap2 == null) {
-            qmb.g("Property \"autoMetadata\" has not been set");
+            rmb.g("Property \"autoMetadata\" has not been set");
             return null;
         }
         hashMap2.put("sdk-version", String.valueOf(i));
@@ -106,7 +106,7 @@ public final class he1 implements gac {
         long offset = TimeZone.getDefault().getOffset(Calendar.getInstance().getTimeInMillis()) / 1000;
         HashMap hashMap3 = (HashMap) c.h;
         if (hashMap3 == null) {
-            qmb.g("Property \"autoMetadata\" has not been set");
+            rmb.g("Property \"autoMetadata\" has not been set");
             return null;
         }
         hashMap3.put("tz-offset", String.valueOf(offset));
@@ -119,7 +119,7 @@ public final class he1 implements gac {
         }
         HashMap hashMap4 = (HashMap) c.h;
         if (hashMap4 == null) {
-            qmb.g("Property \"autoMetadata\" has not been set");
+            rmb.g("Property \"autoMetadata\" has not been set");
             return null;
         }
         hashMap4.put("net-type", String.valueOf(type));
@@ -131,7 +131,7 @@ public final class he1 implements gac {
             }
             hashMap = (HashMap) c.h;
             if (hashMap != null) {
-                qmb.g("Property \"autoMetadata\" has not been set");
+                rmb.g("Property \"autoMetadata\" has not been set");
                 return null;
             }
             hashMap.put("mobile-subtype", String.valueOf(subtype));
@@ -146,7 +146,7 @@ public final class he1 implements gac {
             try {
                 i2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
             } catch (PackageManager.NameNotFoundException e) {
-                mye.b("CctTransportBackend", "Unable to find version code for package", e);
+                nye.b("CctTransportBackend", "Unable to find version code for package", e);
             }
             c.a("application_build", Integer.toString(i2));
             return c.b();

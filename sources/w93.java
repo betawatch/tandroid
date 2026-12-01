@@ -12,7 +12,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class w93 extends FrameLayout {
     public final ImageView a;
@@ -23,26 +23,26 @@ public final class w93 extends FrameLayout {
 
     public w93(ga3 ga3Var, Context context) {
         super(context);
-        aub.h(ctb.d6, null, this);
+        cub.h(etb.d6, null, this);
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, uxe.d(28, 28.0f, (ve6.a0 ? 5 : 3) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        addView(imageView, vxe.d(28, 28.0f, (ue6.a0 ? 5 : 3) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setWeightSum(2.0f);
-        addView(linearLayout, uxe.i(-1.0f, -2.0f, (ve6.a0 ? 5 : 3) | 16, 64.0f, 0.0f, 20.0f, 0.0f));
+        addView(linearLayout, vxe.i(-1.0f, -2.0f, (ue6.a0 ? 5 : 3) | 16, 64.0f, 0.0f, 20.0f, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
-        if (ve6.a0) {
+        if (ue6.a0) {
             linearLayout2.setGravity(5);
         }
         linearLayout2.setWeightSum(2.0f);
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 16.0f);
-        int i = ctb.G6;
-        aub.X(textView, i, null);
+        int i = etb.G6;
+        cub.X(textView, i, null);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setSingleLine();
         textView.setLines(1);
@@ -50,27 +50,27 @@ public final class w93 extends FrameLayout {
         this.c = imageView2;
         imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
         imageView2.setImageResource(R.drawable.arrow_more);
-        aub.s(imageView2, i, null, PorterDuff.Mode.MULTIPLY);
+        cub.s(imageView2, i, null, PorterDuff.Mode.MULTIPLY);
         imageView2.setTranslationY(gl.M(1.0f));
         imageView2.setVisibility(8);
-        if (ve6.a0) {
-            linearLayout2.addView(imageView2, uxe.t(16, 16, 21, 3, 0, 0, 0));
-            linearLayout2.addView(textView, uxe.r(-2, -2, 21));
+        if (ue6.a0) {
+            linearLayout2.addView(imageView2, vxe.t(16, 16, 21, 3, 0, 0, 0));
+            linearLayout2.addView(textView, vxe.r(-2, -2, 21));
         } else {
-            linearLayout2.addView(textView, uxe.r(-2, -2, 16));
-            linearLayout2.addView(imageView2, uxe.t(16, 16, 16, 3, 0, 0, 0));
+            linearLayout2.addView(textView, vxe.r(-2, -2, 16));
+            linearLayout2.addView(imageView2, vxe.t(16, 16, 16, 3, 0, 0, 0));
         }
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 16.0f);
-        aub.X(textView2, ctb.o6, null);
-        textView2.setGravity(ve6.a0 ? 3 : 5);
-        if (ve6.a0) {
-            linearLayout.addView(textView2, uxe.r(-2, -2, 19));
-            linearLayout.addView(linearLayout2, uxe.p(0, -2, 2.0f, 21));
+        cub.X(textView2, etb.o6, null);
+        textView2.setGravity(ue6.a0 ? 3 : 5);
+        if (ue6.a0) {
+            linearLayout.addView(textView2, vxe.r(-2, -2, 19));
+            linearLayout.addView(linearLayout2, vxe.p(0, -2, 2.0f, 21));
         } else {
-            linearLayout.addView(linearLayout2, uxe.p(0, -2, 2.0f, 16));
-            linearLayout.addView(textView2, uxe.r(-2, -2, 21));
+            linearLayout.addView(linearLayout2, vxe.p(0, -2, 2.0f, 16));
+            linearLayout.addView(textView2, vxe.r(-2, -2, 21));
         }
     }
 
@@ -78,7 +78,7 @@ public final class w93 extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.e) {
-            canvas.drawLine(ve6.a0 ? 0.0f : gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ve6.a0 ? gl.M(64.0f) : 0), getMeasuredHeight() - 1, ctb.j0);
+            canvas.drawLine(ue6.a0 ? 0.0f : gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ue6.a0 ? gl.M(64.0f) : 0), getMeasuredHeight() - 1, etb.j0);
         }
     }
 

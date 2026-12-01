@@ -3,7 +3,7 @@
 import android.text.Spanned;
 import java.util.Comparator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ec2 implements Comparator {
     public final /* synthetic */ byte a;
@@ -26,12 +26,12 @@ public final /* synthetic */ class ec2 implements Comparator {
                 spanStart2 = spanned.getSpanStart((ml2) obj);
                 break;
             case 1:
-                spanStart = spanned.getSpanStart((jrb) obj2);
-                spanStart2 = spanned.getSpanStart((jrb) obj);
+                spanStart = spanned.getSpanStart((lrb) obj2);
+                spanStart2 = spanned.getSpanStart((lrb) obj);
                 break;
             default:
-                spanStart = spanned.getSpanStart((yo9) obj2);
-                spanStart2 = spanned.getSpanStart((yo9) obj);
+                spanStart = spanned.getSpanStart((ap9) obj2);
+                spanStart2 = spanned.getSpanStart((ap9) obj);
                 break;
         }
         return spanStart - spanStart2;

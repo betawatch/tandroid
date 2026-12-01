@@ -12,9 +12,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m7, n52, gj, a82, q22 {
+public final /* synthetic */ class l02 implements ed, qf9, kb9, yl0, f15, g15, m7, n52, gj, a82, q22 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ j22 b;
 
@@ -27,20 +27,20 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
     
         if (r23 != 0) goto L56;
      */
-    /* JADX WARN: Type inference failed for: r1v20, types: [maa] */
+    /* JADX WARN: Type inference failed for: r1v20, types: [naa] */
     @Override // a82
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(TLRPC.MessageMedia messageMedia, Editable editable, xl8 xl8Var, ArrayList arrayList, final boolean z, final int i, final long j) {
+    public final void a(TLRPC.MessageMedia messageMedia, Editable editable, yl8 yl8Var, ArrayList arrayList, final boolean z, final int i, final long j) {
         String str;
         ArrayList arrayList2;
         final long j2;
         la7 la7Var;
-        final a87 a87Var;
+        final z77 z77Var;
         ov1 ov1Var;
-        final a87 a87Var2;
-        final x9a x9aVar;
+        final z77 z77Var2;
+        final y9a y9aVar;
         long j3;
         long j4;
         int i2;
@@ -53,22 +53,22 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
             case 16:
                 ov1 ov1Var2 = (ov1) j22Var.k1;
                 TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
-                if (ov1Var2.q5()) {
-                    lca c = lca.c(null, null, null, null, null, null, null, null, null, null, ov1Var2.l6, null, ov1Var2.F5, ov1Var2.m4, null, true, null, null, null, null, z, i, 0, 0, null, null, false, false);
+                if (ov1Var2.r5()) {
+                    mca c = mca.c(null, null, null, null, null, null, null, null, null, null, ov1Var2.l6, null, ov1Var2.F5, ov1Var2.m4, null, true, null, null, null, null, z, i, 0, 0, null, null, false, false);
                     c.l = tL_messageMediaToDo;
-                    c.K = ov1Var2.W6();
+                    c.K = ov1Var2.X6();
                     c.Q = j;
-                    c.R = ov1Var2.i7();
+                    c.R = ov1Var2.j7();
                     c.T = ov1Var2.y5;
                     ov1Var2.getSendMessagesHelper().q0(c);
-                    ov1Var2.D4();
+                    ov1Var2.E4();
                     break;
                 }
                 break;
             default:
                 ov1 ov1Var3 = (ov1) j22Var.k1;
                 TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia;
-                if (ov1Var3.q5()) {
+                if (ov1Var3.r5()) {
                     long nextLong = Utilities.b.nextLong();
                     if (editable != null) {
                         CharSequence[] charSequenceArr = {editable};
@@ -79,17 +79,17 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
                         str = null;
                         arrayList2 = null;
                     }
-                    final an8 an8Var = new an8(xl8Var, tL_messageMediaPoll, nextLong, str, arrayList2, arrayList);
+                    final bn8 bn8Var = new bn8(yl8Var, tL_messageMediaPoll, nextLong, str, arrayList2, arrayList);
                     final k5 accountInstance = ov1Var3.getAccountInstance();
                     long j5 = ov1Var3.l6;
-                    a87 a87Var3 = ov1Var3.F5;
-                    a87 a87Var4 = ov1Var3.m4;
+                    z77 z77Var3 = ov1Var3.F5;
+                    z77 z77Var4 = ov1Var3.m4;
                     final dv1 dv1Var = ov1Var3.D5;
-                    x9a W6 = ov1Var3.W6();
-                    final long i7 = ov1Var3.i7();
+                    y9a X6 = ov1Var3.X6();
+                    final long j7 = ov1Var3.j7();
                     final la7 la7Var2 = ov1Var3.y5;
-                    aq3 aq3Var = nca.J;
-                    if (xl8Var != null) {
+                    zp3 zp3Var = oca.J;
+                    if (yl8Var != null) {
                         final ArrayList arrayList3 = new ArrayList();
                         ArrayList arrayList4 = new ArrayList();
                         j2 = j5;
@@ -99,29 +99,29 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
                         ArrayList arrayList8 = new ArrayList();
                         ArrayList arrayList9 = new ArrayList();
                         ArrayList arrayList10 = new ArrayList();
-                        a87Var = a87Var3;
+                        z77Var = z77Var3;
                         final int[] iArr = new int[1];
-                        SparseArray sparseArray = xl8Var.a;
+                        SparseArray sparseArray = yl8Var.a;
                         int size = sparseArray.size();
                         int i6 = 0;
                         while (i6 < size) {
-                            int i8 = size;
-                            ol8 ol8Var = (ol8) sparseArray.valueAt(i6);
+                            int i7 = size;
+                            pl8 pl8Var = (pl8) sparseArray.valueAt(i6);
                             ov1 ov1Var4 = ov1Var3;
                             int keyAt = sparseArray.keyAt(i6);
                             SparseArray sparseArray2 = sparseArray;
-                            if (ol8Var instanceof wl8) {
-                                arrayList9.add(((wl8) ol8Var).b);
+                            if (pl8Var instanceof xl8) {
+                                arrayList9.add(((xl8) pl8Var).b);
                                 arrayList10.add(Integer.valueOf(keyAt));
-                            } else if (ol8Var instanceof sl8) {
-                                mca mcaVar = ((sl8) ol8Var).c;
-                                mcaVar.B = keyAt;
-                                arrayList3.add(mcaVar);
-                            } else if (ol8Var instanceof rl8) {
-                                rl8 rl8Var = (rl8) ol8Var;
-                                String str2 = rl8Var.b;
+                            } else if (pl8Var instanceof tl8) {
+                                nca ncaVar = ((tl8) pl8Var).c;
+                                ncaVar.B = keyAt;
+                                arrayList3.add(ncaVar);
+                            } else if (pl8Var instanceof sl8) {
+                                sl8 sl8Var = (sl8) pl8Var;
+                                String str2 = sl8Var.b;
                                 if (TextUtils.isEmpty(str2)) {
-                                    Uri uri = rl8Var.c;
+                                    Uri uri = sl8Var.c;
                                     if (uri != null) {
                                         arrayList7.add(uri);
                                         arrayList8.add(Integer.valueOf(keyAt));
@@ -133,7 +133,7 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
                                 }
                             }
                             i6++;
-                            size = i8;
+                            size = i7;
                             ov1Var3 = ov1Var4;
                             sparseArray = sparseArray2;
                         }
@@ -160,43 +160,43 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
                         }
                         ov1Var = ov1Var5;
                         accountInstance = accountInstance;
-                        final laa laaVar = new laa(arrayList4, arrayList7, accountInstance, arrayList5, j2, a87Var, a87Var4, dv1Var, z, i, W6, j, i7, la7Var2, an8Var, arrayList6, arrayList8);
-                        a87Var2 = a87Var4;
-                        x9aVar = W6;
-                        ?? r1 = new Runnable() { // from class: maa
+                        final maa maaVar = new maa(arrayList4, arrayList7, accountInstance, arrayList5, j2, z77Var, z77Var4, dv1Var, z, i, X6, j, j7, la7Var2, bn8Var, arrayList6, arrayList8);
+                        z77Var2 = z77Var4;
+                        y9aVar = X6;
+                        ?? r1 = new Runnable() { // from class: naa
                             @Override // java.lang.Runnable
                             public final void run() {
                                 ArrayList arrayList11 = arrayList3;
                                 boolean isEmpty = arrayList11.isEmpty();
-                                laa laaVar2 = laaVar;
+                                maa maaVar2 = maaVar;
                                 if (isEmpty) {
-                                    laaVar2.run();
+                                    maaVar2.run();
                                     return;
                                 }
                                 int[] iArr2 = iArr;
-                                int i9 = iArr2[0] - 1;
-                                iArr2[0] = i9;
-                                nca.W(accountInstance, arrayList11, j2, a87Var, a87Var2, null, dv1Var, false, true, null, null, z, i, 0, false, null, x9aVar, 0L, false, j, i7, la7Var2, an8Var, i9 > 0);
-                                nca.J.c(new w0a(laaVar2, (byte) 16));
+                                int i8 = iArr2[0] - 1;
+                                iArr2[0] = i8;
+                                oca.W(accountInstance, arrayList11, j2, z77Var, z77Var2, null, dv1Var, false, true, null, null, z, i, 0, false, null, y9aVar, 0L, false, j, j7, la7Var2, bn8Var, i8 > 0);
+                                oca.J.c(new n0a(maaVar2, (byte) 18));
                             }
                         };
-                        an8Var = an8Var;
+                        bn8Var = bn8Var;
                         if (!arrayList9.isEmpty()) {
-                            int i9 = iArr[0] - 1;
-                            iArr[0] = i9;
-                            j3 = i7;
+                            int i8 = iArr[0] - 1;
+                            iArr[0] = i8;
+                            j3 = j7;
                             la7Var = la7Var2;
-                            jaa jaaVar = new jaa(an8Var, arrayList9, j2, accountInstance, "", i9 > 0, arrayList10, null, a87Var, a87Var2, z, i, 0, null, x9aVar, 0L, false, j, r1);
-                            an8Var = an8Var;
+                            kaa kaaVar = new kaa(bn8Var, arrayList9, j2, accountInstance, "", i8 > 0, arrayList10, null, z77Var, z77Var2, z, i, 0, null, y9aVar, 0L, false, j, r1);
+                            bn8Var = bn8Var;
                             accountInstance = accountInstance;
-                            a87Var2 = a87Var2;
-                            x9aVar = x9aVar;
+                            z77Var2 = z77Var2;
+                            y9aVar = y9aVar;
                             j4 = j;
-                            new Thread(jaaVar).start();
+                            new Thread(kaaVar).start();
                             break;
                         } else {
                             j4 = j;
-                            j3 = i7;
+                            j3 = j7;
                             la7Var = la7Var2;
                             r1.run();
                             break;
@@ -204,24 +204,24 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
                     } else {
                         j2 = j5;
                         la7Var = la7Var2;
-                        a87Var = a87Var3;
+                        z77Var = z77Var3;
                         ov1Var = ov1Var3;
-                        a87Var2 = a87Var4;
-                        x9aVar = W6;
-                        j3 = i7;
+                        z77Var2 = z77Var4;
+                        y9aVar = X6;
+                        j3 = j7;
                         j4 = j;
                     }
-                    lca c2 = lca.c(null, null, null, null, null, null, null, null, an8Var.a, null, j2, null, a87Var, a87Var2, null, true, null, null, null, null, z, i, 0, 0, null, null, false, false);
-                    c2.b = an8Var.d;
+                    mca c2 = mca.c(null, null, null, null, null, null, null, null, bn8Var.a, null, j2, null, z77Var, z77Var2, null, true, null, null, null, null, z, i, 0, 0, null, null, false, false);
+                    c2.b = bn8Var.d;
                     c2.L = true;
-                    c2.w = an8Var.e;
-                    c2.K = x9aVar;
+                    c2.w = bn8Var.e;
+                    c2.K = y9aVar;
                     c2.Q = j4;
                     c2.R = j3;
                     c2.T = la7Var;
-                    c2.j = an8Var;
-                    nca.B(accountInstance.a).q0(c2);
-                    ov1Var.D4();
+                    c2.j = bn8Var;
+                    oca.B(accountInstance.a).q0(c2);
+                    ov1Var.E4();
                     break;
                 }
                 break;
@@ -245,7 +245,7 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
         }
     }
 
-    @Override // jb9
+    @Override // kb9
     public final boolean c(int i, View view) {
         TLRPC.User user;
         if (!(view instanceof y12)) {
@@ -260,8 +260,8 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
         return true;
     }
 
-    @Override // pf9
-    public final void e(qf9 qf9Var) {
+    @Override // qf9
+    public final void e(rf9 rf9Var) {
         this.b.B0();
     }
 
@@ -283,36 +283,41 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
             return;
         }
         ov1 ov1Var = (ov1) eVar;
-        if (ov1Var.q5()) {
-            ov1Var.E6(editable, null);
+        if (ov1Var.r5()) {
+            ov1Var.F6(editable, null);
             k5 accountInstance = ov1Var.getAccountInstance();
             Editable editable2 = editable != null ? editable : null;
             long j3 = ov1Var.l6;
-            a87 a87Var = ov1Var.F5;
-            a87 a87Var2 = ov1Var.m4;
-            a87 a87Var3 = ov1Var.H5;
-            x9a W6 = ov1Var.W6();
-            aq3 aq3Var = nca.J;
-            new Thread(new jaa(null, arrayList, j3, accountInstance, editable2, false, null, a87Var3, a87Var, a87Var2, z, i, i2, null, W6, j, z2, j2, null)).start();
-            ov1Var.D4();
+            z77 z77Var = ov1Var.F5;
+            z77 z77Var2 = ov1Var.m4;
+            z77 z77Var3 = ov1Var.H5;
+            y9a X6 = ov1Var.X6();
+            zp3 zp3Var = oca.J;
+            new Thread(new kaa(null, arrayList, j3, accountInstance, editable2, false, null, z77Var3, z77Var, z77Var2, z, i, i2, null, X6, j, z2, j2, null)).start();
+            ov1Var.E4();
         }
     }
 
-    @Override // h15
+    @Override // g15
     public final int g() {
-        return ctb.v0(ctb.d6, this.b.a);
+        return etb.v0(etb.d6, this.b.a);
+    }
+
+    @Override // m7
+    public final void k(int i) {
+        this.b.g2.getActionBarMenuOnItemClick().b(i);
     }
 
     @Override // yl0
-    public final int l(ysb ysbVar, boolean z) {
+    public final int m(atb atbVar, boolean z) {
         byte b = this.a;
         j22 j22Var = this.b;
         switch (b) {
             case 4:
                 float f = mb6.e(262144) ? 0.85f : 0.76f;
-                int v0 = ctb.v0(z ? ctb.a7 : ctb.i5, ysbVar);
-                int v02 = ctb.v0(ctb.d6, ysbVar);
-                return j22Var.l3 ? yn2.f(0.75f, v02, j22Var.m3) : hzd.m(f, v0, v02);
+                int v0 = etb.v0(z ? etb.a7 : etb.i5, atbVar);
+                int v02 = etb.v0(etb.d6, atbVar);
+                return j22Var.l3 ? yn2.f(0.75f, v02, j22Var.m3) : izd.m(f, v0, v02);
             case 5:
                 if (j22Var.l3) {
                     return 0;
@@ -335,34 +340,29 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
         }
     }
 
-    @Override // m7
-    public final void m(int i) {
-        this.b.g2.getActionBarMenuOnItemClick().b(i);
-    }
-
-    @Override // g15
+    @Override // f15
     public final void o(int i) {
         j22 j22Var = this.b;
-        k15 k15Var = j22Var.e;
-        y05 y05Var = j22Var.H4;
-        if (Build.VERSION.SDK_INT < 31 || y05Var == null || !k15.f().a) {
+        j15 j15Var = j22Var.e;
+        x05 x05Var = j22Var.H4;
+        if (Build.VERSION.SDK_INT < 31 || x05Var == null || !j15.f().a) {
             return;
         }
-        if (azd.a(i, 4) || azd.a(i, 2)) {
-            u15 e = k15Var.e();
+        if (bzd.a(i, 4) || bzd.a(i, 2)) {
+            t15 e = j15Var.e();
             e.b(0.0f, j22Var.d.getWidth(), j22Var.d.getHeight());
-            y05Var.g(e);
+            x05Var.g(e);
         }
-        y05Var.c = j22Var.L4;
-        y05Var.d = j22Var.d;
-        y05Var.f(!(k15Var.j > 0));
-        int i2 = k15Var.k;
-        int i3 = k15Var.l;
-        y05Var.t = i2;
-        y05Var.u = i3;
-        y05Var.h();
+        x05Var.c = j22Var.L4;
+        x05Var.d = j22Var.d;
+        x05Var.f(!(j15Var.j > 0));
+        int i2 = j15Var.k;
+        int i3 = j15Var.l;
+        x05Var.t = i2;
+        x05Var.u = i3;
+        x05Var.h();
         j22Var.M4++;
-        y05Var.e();
+        x05Var.e();
     }
 
     @Override // ed
@@ -424,7 +424,7 @@ public final /* synthetic */ class l02 implements ed, pf9, jb9, yl0, g15, h15, m
         }
     }
 
-    @Override // pf9
+    @Override // qf9
     public final void d() {
     }
 }

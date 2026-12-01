@@ -8,13 +8,13 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class yh1 extends FrameLayout implements vsb {
-    public dra a;
-    public spb b;
+public final class yh1 extends FrameLayout implements xsb {
+    public era a;
+    public upb b;
     public tl c;
-    public ysb d;
+    public atb d;
     public boolean e;
     public int f;
 
@@ -22,7 +22,7 @@ public final class yh1 extends FrameLayout implements vsb {
         if (i2 < 0) {
             b(null);
         } else if (i2 < 7) {
-            this.f = ctb.v0(ctb.r8[i2], this.d);
+            this.f = etb.v0(etb.r8[i2], this.d);
         } else {
             fg7 s1 = fg7.s1(i);
             wf7 wf7Var = z ? s1.F3 : s1.G3;
@@ -32,18 +32,18 @@ public final class yh1 extends FrameLayout implements vsb {
     }
 
     public final void b(vf7 vf7Var) {
-        ysb ysbVar = this.d;
+        atb atbVar = this.d;
         if (vf7Var != null) {
-            this.f = vf7Var.e(0, ysbVar);
+            this.f = vf7Var.e(0, atbVar);
             return;
         }
-        int i = ctb.s8;
-        if (gl.B(ctb.v0(i, ysbVar)) > 0.8f) {
-            this.f = ctb.v0(ctb.n6, ysbVar);
-        } else if (gl.B(ctb.v0(i, ysbVar)) < 0.2f) {
-            this.f = ctb.p1(0.5f, ctb.v0(ctb.A8, ysbVar));
+        int i = etb.s8;
+        if (gl.B(etb.v0(i, atbVar)) > 0.8f) {
+            this.f = etb.v0(etb.n6, atbVar);
+        } else if (gl.B(etb.v0(i, atbVar)) < 0.2f) {
+            this.f = etb.p1(0.5f, etb.v0(etb.A8, atbVar));
         } else {
-            this.f = ctb.v(ctb.v0(ctb.d6, ysbVar), ctb.p1(0.7f, q88.y0(ctb.v0(i, ysbVar))));
+            this.f = etb.v(etb.v0(etb.d6, atbVar), etb.p1(0.7f, r88.z0(etb.v0(i, atbVar))));
         }
     }
 
@@ -52,7 +52,7 @@ public final class yh1 extends FrameLayout implements vsb {
         if (j == 0) {
             tlVar.g(null, z2);
             if (this.b == null) {
-                this.b = new spb(ve6.M0(2131752269, null), 16.0f, null);
+                this.b = new upb(ue6.M0(2131752269, null), 16.0f, null);
             }
         } else {
             tlVar.j(j, z2);
@@ -66,7 +66,7 @@ public final class yh1 extends FrameLayout implements vsb {
         if (document == null) {
             tlVar.g(null, false);
             if (this.b == null) {
-                this.b = new spb(ve6.M0(2131752269, null), 16.0f, null);
+                this.b = new upb(ue6.M0(2131752269, null), 16.0f, null);
             }
         } else {
             tlVar.i(document, false);
@@ -78,35 +78,35 @@ public final class yh1 extends FrameLayout implements vsb {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
-        ysb ysbVar = this.d;
+        atb atbVar = this.d;
         super.dispatchDraw(canvas);
         f();
         tl tlVar = this.c;
         tlVar.k(Integer.valueOf(this.f));
-        spb spbVar = this.b;
-        if (spbVar != null) {
+        upb upbVar = this.b;
+        if (upbVar != null) {
             canvas2 = canvas;
-            spbVar.c((getMeasuredWidth() - this.b.j()) - gl.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, ctb.v0(ctb.q6, ysbVar), canvas2);
+            upbVar.c((getMeasuredWidth() - this.b.j()) - gl.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, etb.v0(etb.q6, atbVar), canvas2);
         } else {
             canvas2 = canvas;
             tlVar.draw(canvas2);
         }
         if (this.e) {
-            Paint e = ysbVar != null ? ysbVar.e("paintDivider") : ctb.j0;
+            Paint e = atbVar != null ? atbVar.e("paintDivider") : etb.j0;
             if (e != null) {
-                canvas2.drawLine(ve6.a0 ? 0.0f : gl.M(23.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ve6.a0 ? gl.M(23.0f) : 0), getMeasuredHeight() - 1, e);
+                canvas2.drawLine(ue6.a0 ? 0.0f : gl.M(23.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ue6.a0 ? gl.M(23.0f) : 0), getMeasuredHeight() - 1, e);
             }
         }
     }
 
     public final void e(int i) {
-        dra draVar = this.a;
+        era eraVar = this.a;
         if (i <= 0) {
-            draVar.i(null);
+            eraVar.i(null);
             return;
         }
-        draVar.i(new gc(i, this.d, getContext(), false));
-        draVar.setDrawablePadding(gl.M(6.0f));
+        eraVar.i(new gc(i, this.d, getContext(), false));
+        eraVar.setDrawablePadding(gl.M(6.0f));
     }
 
     public final void f() {
@@ -131,15 +131,15 @@ public final class yh1 extends FrameLayout implements vsb {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), TLObject.FLAG_30));
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
-        dra draVar = this.a;
-        if (draVar != null) {
-            draVar.setTextColor(ctb.v0(ctb.G6, this.d));
+        era eraVar = this.a;
+        if (eraVar != null) {
+            eraVar.setTextColor(etb.v0(etb.G6, this.d));
         }
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

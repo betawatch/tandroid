@@ -1,31 +1,24 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class had {
-    public static final /* synthetic */ int a = 0;
+public final class had extends c4 {
+    public static final Parcelable.Creator<had> CREATOR = new p07((byte) 21);
+    public final String a;
 
-    static {
-        had.class.getClassLoader();
+    public had(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(mm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 1, this.a);
+        y3f.s(parcel, r);
     }
 }

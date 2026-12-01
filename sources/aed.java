@@ -1,62 +1,41 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.content.Intent;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class aed extends t25 {
-    public final Bundle F;
+public final class aed extends w25 {
+    public static final yn m = new yn("Auth.Api.Identity.SignIn.API", new ru5(8), new wn());
+    public final String l;
 
-    public aed(ef4 ef4Var, a35 a35Var, b35 b35Var, Context context, Looper looper) {
-        super(nr7.o3, ef4Var, a35Var, b35Var, context, looper);
-        this.F = new Bundle();
+    public aed(Context context, ued uedVar) {
+        super(context, m, uedVar, v25.c);
+        this.l = ced.a();
     }
 
-    @Override // sg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public static zpa f(Intent intent) {
+        Status status = Status.h;
+        if (intent == null) {
+            throw new zn(status);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        return queryLocalInterface instanceof ued ? (ued) queryLocalInterface : new ued(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
-    }
-
-    @Override // sg0
-    public final ha4[] f() {
-        return ood.b;
-    }
-
-    @Override // sg0
-    public final Bundle h() {
-        return this.F;
-    }
-
-    @Override // sg0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // sg0
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
-    }
-
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
-    }
-
-    @Override // sg0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // sg0
-    public final boolean x() {
-        return true;
+        Parcelable.Creator<Status> creator = Status.CREATOR;
+        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+        Status status2 = (Status) (byteArrayExtra == null ? null : b4f.a(byteArrayExtra, creator));
+        if (status2 == null) {
+            throw new zn(Status.r);
+        }
+        if (!status2.b()) {
+            throw new zn(status2);
+        }
+        Parcelable.Creator<zpa> creator2 = zpa.CREATOR;
+        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+        zpa zpaVar = (zpa) (byteArrayExtra2 != null ? b4f.a(byteArrayExtra2, creator2) : null);
+        if (zpaVar != null) {
+            return zpaVar;
+        }
+        throw new zn(status);
     }
 }

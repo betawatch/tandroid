@@ -12,50 +12,50 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class eg2 extends FrameLayout implements vsb {
+public final class eg2 extends FrameLayout implements xsb {
     public final TextView a;
     public final ImageView b;
     public final FrameLayout c;
-    public final ysb d;
+    public final atb d;
     public int e;
 
-    public eg2(Context context, ysb ysbVar) {
+    public eg2(Context context, atb atbVar) {
         super(context);
-        this.d = ysbVar;
+        this.d = atbVar;
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
         frameLayout.setBackgroundResource(R.drawable.newmsg_divider);
         Drawable background = frameLayout.getBackground();
-        int i = ctb.xf;
+        int i = etb.xf;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        aub.x(frameLayout, background, i, ysbVar, mode);
-        addView(frameLayout, uxe.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
+        cub.x(frameLayout, background, i, atbVar, mode);
+        addView(frameLayout, vxe.d(-1, 27.0f, 51, 0.0f, 7.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setImageResource(R.drawable.ic_ab_new);
-        imageView.setColorFilter(new PorterDuffColorFilter(a(ctb.vf), mode));
+        imageView.setColorFilter(new PorterDuffColorFilter(a(etb.vf), mode));
         imageView.setPadding(0, gl.M(2.0f), 0, 0);
-        frameLayout.addView(imageView, uxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+        frameLayout.addView(imageView, vxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setPadding(0, 0, 0, gl.M(1.0f));
         textView.setTextSize(1, 14.0f);
-        aub.X(textView, ctb.g1(ysbVar) ? ctb.Fa : ctb.wf, ysbVar);
+        cub.X(textView, etb.g1(atbVar) ? etb.Fa : etb.wf, atbVar);
         textView.setTypeface(gl.o());
-        addView(textView, uxe.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
-        if (ctb.g1(ysbVar)) {
-            int i2 = ctb.Ea;
-            aub.B(frameLayout, ctb.b0(0, a(i2)), aub.M(i2), ysbVar);
+        addView(textView, vxe.d(-2, -2.0f, 17, 32.0f, 0.0f, 32.0f, 0.0f));
+        if (etb.g1(atbVar)) {
+            int i2 = etb.Ea;
+            cub.B(frameLayout, etb.b0(0, a(i2)), cub.M(i2), atbVar);
             imageView.setVisibility(8);
         }
     }
 
     public final int a(int i) {
-        ysb ysbVar = this.d;
-        Integer valueOf = ysbVar != null ? Integer.valueOf(ysbVar.i(i)) : null;
-        return valueOf != null ? valueOf.intValue() : ctb.w0(null, i, false);
+        atb atbVar = this.d;
+        Integer valueOf = atbVar != null ? Integer.valueOf(atbVar.i(i)) : null;
+        return valueOf != null ? valueOf.intValue() : etb.w0(null, i, false);
     }
 
     public FrameLayout getBackgroundLayout() {
@@ -79,10 +79,10 @@ public final class eg2 extends FrameLayout implements vsb {
         this.a.setText(str);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         try {
-            int a = a(ctb.vf);
+            int a = a(etb.vf);
             ImageView imageView = this.b;
             if (imageView != null && a != this.e) {
                 this.e = a;
@@ -90,11 +90,11 @@ public final class eg2 extends FrameLayout implements vsb {
             }
             invalidate();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,23 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class k8f implements gv7 {
-    public static final k8f a = new k8f();
-    public static final qc4 b = new qc4("isForegroundConfidenceMaskEnabled", m00.n(nsb.q(qsd.class, new kqd(1))));
-    public static final qc4 c = new qc4("isForegroundBitmapEnabled", m00.n(nsb.q(qsd.class, new kqd(2))));
-    public static final qc4 d = new qc4("isMultipleSubjectsEnabled", m00.n(nsb.q(qsd.class, new kqd(3))));
-    public static final qc4 e = new qc4("isSubjectConfidenceMaskEnabled", m00.n(nsb.q(qsd.class, new kqd(4))));
-    public static final qc4 f = new qc4("isSubjectBitmapEnabled", m00.n(nsb.q(qsd.class, new kqd(5))));
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        vmf vmfVar = (vmf) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, vmfVar.a);
-        hv7Var.a(c, vmfVar.b);
-        hv7Var.a(d, vmfVar.c);
-        hv7Var.a(e, vmfVar.d);
-        hv7Var.a(f, vmfVar.e);
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public abstract class k8f {
+    public static anc a(View view, cnc cncVar) {
+        anc ancVar = cncVar.b;
+        if (ancVar != null) {
+            return ancVar;
+        }
+        View rootView = view.getRootView();
+        if (view == rootView) {
+            te6.i("Cannot add OnPostDrawListener to root view");
+            return null;
+        }
+        if (!(rootView instanceof ViewGroup)) {
+            return null;
+        }
+        ViewGroup viewGroup = (ViewGroup) rootView;
+        anc ancVar2 = (anc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
+        if (ancVar2 == null) {
+            un4 un4Var = new un4(viewGroup.getContext());
+            anc ancVar3 = new anc(un4Var);
+            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, ancVar3);
+            if (viewGroup instanceof FrameLayout) {
+                viewGroup.addView(un4Var, new FrameLayout.LayoutParams(1, 1, 17));
+            } else {
+                viewGroup.addView(un4Var, new ViewGroup.LayoutParams(1, 1));
+            }
+            ancVar2 = ancVar3;
+        }
+        cncVar.b = ancVar2;
+        return ancVar2;
     }
 }

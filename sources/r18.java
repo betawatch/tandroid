@@ -1,78 +1,80 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r18 implements Runnable {
+public final /* synthetic */ class r18 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v18 b;
-    public final /* synthetic */ qha c;
+    public final /* synthetic */ w18 b;
 
-    public /* synthetic */ r18(v18 v18Var, qha qhaVar, byte b) {
+    public /* synthetic */ r18(w18 w18Var, byte b) {
         this.a = b;
-        this.b = v18Var;
-        this.c = qhaVar;
+        this.b = w18Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
         byte b = this.a;
-        qha qhaVar = this.c;
-        v18 v18Var = this.b;
+        final w18 w18Var = this.b;
         switch (b) {
             case 0:
-                v18Var.c = qhaVar;
-                RectF rectF = v18Var.h;
-                if (rectF == null) {
-                    rectF = new RectF();
-                    v18Var.h = rectF;
-                }
-                v18Var.c.a(rectF);
-                ic9 ic9Var = v18Var.a;
-                if (ic9Var != null) {
-                    ic9Var.f0();
-                    break;
-                }
-                break;
-            default:
-                if (qhaVar != null && v18Var.q == 0) {
-                    v18Var.q = bsb.b(v18Var.g);
-                }
-                byte b2 = 0;
-                if (v18Var.H == (qhaVar != null)) {
-                    if (qhaVar != v18Var.d) {
-                        v18Var.d = qhaVar;
-                        ic9 ic9Var2 = v18Var.a;
-                        if (ic9Var2 != null) {
-                            ic9Var2.f0();
-                            break;
+                final byte b2 = 1;
+                w18Var.f.f(new Runnable() { // from class: q18
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        w18 w18Var2 = w18Var;
+                        switch (b3) {
+                            case 0:
+                                w18Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                jc9 jc9Var = w18Var2.a;
+                                if (jc9Var != null) {
+                                    jc9Var.f0();
+                                    break;
+                                }
+                                break;
+                            default:
+                                w18Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                jc9 jc9Var2 = w18Var2.a;
+                                if (jc9Var2 != null) {
+                                    jc9Var2.f0();
+                                    break;
+                                }
+                                break;
                         }
                     }
-                } else {
-                    v18Var.H = qhaVar != null;
-                    ValueAnimator valueAnimator = v18Var.K;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        v18Var.K = null;
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                w18Var.f.f(new Runnable() { // from class: q18
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        w18 w18Var2 = w18Var;
+                        switch (b32) {
+                            case 0:
+                                w18Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                jc9 jc9Var = w18Var2.a;
+                                if (jc9Var != null) {
+                                    jc9Var.f0();
+                                    break;
+                                }
+                                break;
+                            default:
+                                w18Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                jc9 jc9Var2 = w18Var2.a;
+                                if (jc9Var2 != null) {
+                                    jc9Var2.f0();
+                                    break;
+                                }
+                                break;
+                        }
                     }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(v18Var.I, v18Var.H ? 1.0f : 0.0f);
-                    v18Var.K = ofFloat;
-                    ofFloat.addUpdateListener(new q18(v18Var, b2));
-                    v18Var.K.addListener(new u18(v18Var, b2));
-                    v18Var.K.setInterpolator(q53.h);
-                    v18Var.K.start();
-                    v18Var.d = qhaVar;
-                    ic9 ic9Var3 = v18Var.a;
-                    if (ic9Var3 != null) {
-                        ic9Var3.f0();
-                    }
-                    if (v18Var.H) {
-                        jx0.y.a();
-                        break;
-                    }
-                }
+                });
                 break;
         }
     }

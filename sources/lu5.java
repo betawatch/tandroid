@@ -1,20 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class lu5 {
-    public volatile boolean a;
-    public volatile int b;
+    public final int a;
+    public final int b;
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = wga.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
+    public lu5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && lu5.class == obj.getClass()) {
+            lu5 lu5Var = (lu5) obj;
+            if (this.a == lu5Var.a && this.b == lu5Var.b) {
+                return true;
             }
         }
-        return this.b;
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return nm9.k(sb, this.b, ")");
     }
 }

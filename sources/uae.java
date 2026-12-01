@@ -1,42 +1,31 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class uae {
-    public static final fbe a;
+import java.lang.ref.WeakReference;
 
-    static {
-        a = (dae.f && dae.e) ? new fbe((byte) 1) : new fbe((byte) 0);
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class uae extends WeakReference {
+    public final int a;
+
+    public uae(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 == 0) {
-            if (i4 > -12) {
-                return -1;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == uae.class) {
+            if (this == obj) {
+                return true;
             }
-            return i4;
+            uae uaeVar = (uae) obj;
+            if (this.a == uaeVar.a && get() == uaeVar.get()) {
+                return true;
+            }
         }
-        if (i5 == 1) {
-            int i6 = bArr[i];
-            if (i4 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i5 != 2) {
-                b95.g();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i4 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i4 ^= i7 << 8;
-            i3 = i8 << 16;
-        }
-        return i4 ^ i3;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

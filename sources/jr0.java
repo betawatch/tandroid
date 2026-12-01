@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class jr0 extends una {
+public final class jr0 extends vna {
     public final /* synthetic */ rr0 v3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,12 +14,12 @@ public final class jr0 extends una {
         this.v3 = rr0Var;
     }
 
-    @Override // una
+    @Override // vna
     public final boolean G1() {
         return this.v3.b;
     }
 
-    @Override // una, tb9, android.view.ViewGroup, android.view.View
+    @Override // vna, ub9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         int i = 0;
@@ -47,23 +47,23 @@ public final class jr0 extends una {
         or0Var.setTranslationY(f);
     }
 
-    @Override // una
+    @Override // vna
     public final int getAnimateToColumnsCount() {
         return this.v3.e;
     }
 
-    @Override // una
+    @Override // vna
     public final float getChangeColumnsProgress() {
         return this.v3.c;
     }
 
-    @Override // una
+    @Override // vna
     public final int getColumnsCount() {
         return this.v3.d;
     }
 
-    @Override // una
-    public final bb9 getMovingAdapter() {
+    @Override // vna
+    public final cb9 getMovingAdapter() {
         rr0 rr0Var = this.v3;
         if (rr0Var.H.E != 0 || rr0Var.a0.H.F1) {
             return null;
@@ -71,12 +71,12 @@ public final class jr0 extends una {
         return rr0Var.w;
     }
 
-    @Override // una
-    public final bb9 getSupportingAdapter() {
+    @Override // vna
+    public final cb9 getSupportingAdapter() {
         return this.v3.x;
     }
 
-    @Override // una
+    @Override // vna
     public final yma getSupportingListView() {
         return this.v3.r;
     }

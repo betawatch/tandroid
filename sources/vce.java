@@ -1,20 +1,40 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class vce implements dj9 {
-    public final Status a;
-    public final int b;
+public abstract /* synthetic */ class vce {
+    public static final /* synthetic */ int[] a;
 
-    public vce(Status status, int i) {
-        this.a = status;
-        this.b = i;
-    }
-
-    @Override // dj9
-    public final Status a() {
-        return this.a;
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

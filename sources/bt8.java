@@ -1,0 +1,43 @@
+// default package
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class bt8 {
+    public static final at8 Companion = new at8();
+    public final int a;
+    public final String b;
+
+    public /* synthetic */ bt8(int i, int i2, String str) {
+        if (3 != (i & 3)) {
+            r1f.a(i, 3, zs8.a.d());
+            throw null;
+        }
+        this.a = i2;
+        this.b = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof bt8)) {
+            return false;
+        }
+        bt8 bt8Var = (bt8) obj;
+        return this.a == bt8Var.a && uu5.a(this.b, bt8Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a * 31);
+    }
+
+    public final String toString() {
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public bt8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+    }
+}

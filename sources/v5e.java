@@ -1,21 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class v5e implements gv7 {
+public final class v5e implements hv7 {
     public static final v5e a = new v5e();
-    public static final qc4 b = new qc4("errorCode", m00.n(nsb.r(uud.class, new mtd(1))));
-    public static final qc4 c = new qc4("isColdCall", m00.n(nsb.r(uud.class, new mtd(2))));
-    public static final qc4 d = new qc4("imageInfo", m00.n(nsb.r(uud.class, new mtd(3))));
-    public static final qc4 e = new qc4("detectorOptions", m00.n(nsb.r(uud.class, new mtd(4))));
+    public static final pc4 b = new pc4("durationMs", m00.n(psb.o(shd.class, new pgd(1))));
+    public static final pc4 c = new pc4("imageSource", m00.n(psb.o(shd.class, new pgd(2))));
+    public static final pc4 d = new pc4("imageFormat", m00.n(psb.o(shd.class, new pgd(3))));
+    public static final pc4 e = new pc4("imageByteSize", m00.n(psb.o(shd.class, new pgd(4))));
+    public static final pc4 f = new pc4("imageWidth", m00.n(psb.o(shd.class, new pgd(5))));
+    public static final pc4 g = new pc4("imageHeight", m00.n(psb.o(shd.class, new pgd(6))));
+    public static final pc4 h = new pc4("rotationDegrees", m00.n(psb.o(shd.class, new pgd(7))));
 
-    @Override // u44
+    @Override // t44
     public final void a(Object obj, Object obj2) {
-        kzd kzdVar = (kzd) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, kzdVar.a);
-        hv7Var.a(c, kzdVar.b);
-        hv7Var.a(d, null);
-        hv7Var.a(e, kzdVar.c);
+        hve hveVar = (hve) obj;
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.a(b, hveVar.a);
+        iv7Var.a(c, hveVar.b);
+        iv7Var.a(d, hveVar.c);
+        iv7Var.a(e, hveVar.d);
+        iv7Var.a(f, hveVar.e);
+        iv7Var.a(g, hveVar.f);
+        iv7Var.a(h, hveVar.g);
     }
 }

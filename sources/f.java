@@ -18,9 +18,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PasskeysActivity;
 import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f implements lhc {
+public final /* synthetic */ class f implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -35,7 +35,7 @@ public final /* synthetic */ class f implements lhc {
         this.e = hdVar;
     }
 
-    @Override // lhc
+    @Override // ohc
     public final void a(Object obj, Object obj2) {
         byte b;
         byte b2 = this.a;
@@ -49,7 +49,7 @@ public final /* synthetic */ class f implements lhc {
         switch (b2) {
             case 0:
                 b1 b1Var = (b1) obj5;
-                dra draVar = (dra) obj4;
+                era eraVar = (era) obj4;
                 TLRPC.TL_messages_composeMessageWithAI tL_messages_composeMessageWithAI = (TLRPC.TL_messages_composeMessageWithAI) obj3;
                 TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
@@ -58,43 +58,43 @@ public final /* synthetic */ class f implements lhc {
                 b1Var.T2 = false;
                 if (tL_error != null) {
                     if (!"SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error.text) && !"AICOMPOSE_FLOOD_PREMIUM".equalsIgnoreCase(tL_error.text)) {
-                        yo8.u(frameLayout, b1Var.H0, tL_error, false);
-                        draVar.i(null);
+                        zo8.u(frameLayout, b1Var.H0, tL_error, false);
+                        eraVar.i(null);
                         b1Var.C2 = true;
                         b1Var.D2 = false;
                         b1Var.o1(true);
                         break;
                     } else {
-                        new p31(frameLayout, b1Var.H0).I(R.raw.star_premium_2, ve6.M0(2131754986, null), gl.T2(ve6.M0(2131754987, null))).j();
+                        new p31(frameLayout, b1Var.H0).I(R.raw.star_premium_2, ue6.M0(2131754986, null), gl.T2(ue6.M0(2131754987, null))).j();
                         b1Var.D2 = true;
                         b1Var.o1(true);
                         break;
                     }
                 } else if (tL_composedMessageWithAI == null) {
-                    draVar.i(null);
+                    eraVar.i(null);
                     b1Var.C2 = true;
                     b1Var.D2 = false;
                     b1Var.o1(true);
                     break;
                 } else {
-                    draVar.i(null);
+                    eraVar.i(null);
                     b1Var.D2 = false;
                     b1Var.o1(true);
                     b1Var.U2[i] = tL_messages_composeMessageWithAI;
                     if (i == 0) {
                         b1Var.Q1 = false;
-                        b1Var.R1 = a87.h0(tL_composedMessageWithAI.result_text, false);
+                        b1Var.R1 = z77.h0(tL_composedMessageWithAI.result_text, false);
                     } else if (i == 1) {
                         b1Var.T1 = false;
-                        b1Var.U1 = a87.h0(tL_composedMessageWithAI.result_text, false);
+                        b1Var.U1 = z77.h0(tL_composedMessageWithAI.result_text, false);
                     } else if (i == 2) {
                         b1Var.W1 = false;
                         TLRPC.TL_textWithEntities tL_textWithEntities = tL_composedMessageWithAI.diff_text;
                         if (tL_textWithEntities != null) {
-                            b1Var.X1 = a87.h0(tL_textWithEntities, false);
-                            b1Var.Z1 = a87.h0(tL_composedMessageWithAI.result_text, false);
+                            b1Var.X1 = z77.h0(tL_textWithEntities, false);
+                            b1Var.Z1 = z77.h0(tL_composedMessageWithAI.result_text, false);
                         } else {
-                            CharSequence h0 = a87.h0(tL_composedMessageWithAI.result_text, false);
+                            CharSequence h0 = z77.h0(tL_composedMessageWithAI.result_text, false);
                             b1Var.Z1 = h0;
                             b1Var.X1 = h0;
                         }
@@ -104,7 +104,7 @@ public final /* synthetic */ class f implements lhc {
                 }
             case 1:
                 b1 b1Var2 = (b1) obj5;
-                dra draVar2 = (dra) obj4;
+                era eraVar2 = (era) obj4;
                 TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI = (TLRPC.TL_messages_composeRichMessageWithAI) obj3;
                 TLRPC.TL_composedRichMessageWithAI tL_composedRichMessageWithAI = (TLRPC.TL_composedRichMessageWithAI) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
@@ -113,26 +113,26 @@ public final /* synthetic */ class f implements lhc {
                 b1Var2.T2 = false;
                 if (tL_error2 != null) {
                     if (!"SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error2.text) && !"AICOMPOSE_FLOOD_PREMIUM".equalsIgnoreCase(tL_error2.text)) {
-                        yo8.u(frameLayout2, b1Var2.H0, tL_error2, false);
-                        draVar2.i(null);
+                        zo8.u(frameLayout2, b1Var2.H0, tL_error2, false);
+                        eraVar2.i(null);
                         b1Var2.C2 = true;
                         b1Var2.D2 = false;
                         b1Var2.o1(true);
                         break;
                     } else {
-                        new p31(frameLayout2, b1Var2.H0).I(R.raw.star_premium_2, ve6.M0(2131754986, null), gl.T2(ve6.M0(2131754987, null))).j();
+                        new p31(frameLayout2, b1Var2.H0).I(R.raw.star_premium_2, ue6.M0(2131754986, null), gl.T2(ue6.M0(2131754987, null))).j();
                         b1Var2.D2 = true;
                         b1Var2.o1(true);
                         break;
                     }
                 } else if (tL_composedRichMessageWithAI == null) {
-                    draVar2.i(null);
+                    eraVar2.i(null);
                     b1Var2.C2 = true;
                     b1Var2.D2 = false;
                     b1Var2.o1(true);
                     break;
                 } else {
-                    draVar2.i(null);
+                    eraVar2.i(null);
                     b1Var2.D2 = false;
                     b1Var2.o1(true);
                     b1Var2.V2[i] = tL_messages_composeRichMessageWithAI;
@@ -158,7 +158,7 @@ public final /* synthetic */ class f implements lhc {
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 int i2 = this.d;
                 if (tL_error3 != null) {
-                    gl.d3(new ls6((Object) duVar, i2, (Object) tL_error3, (Object) tL_channels_joinChannel, (byte) 3));
+                    gl.d3(new ks6((Object) duVar, i2, (Object) tL_error3, (Object) tL_channels_joinChannel, (byte) 3));
                     break;
                 } else {
                     if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
@@ -179,7 +179,7 @@ public final /* synthetic */ class f implements lhc {
                         fg7.s1(i2).Y3(updates, false);
                         b5 = b;
                     } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
-                        gl.d3(new mi7(i2, chatInviteJoinResult, (Object) chat, (byte) 4));
+                        gl.d3(new li7(i2, chatInviteJoinResult, (Object) chat, (byte) 4));
                         b5 = 1;
                     }
                     if (b5 == 0) {
@@ -194,7 +194,7 @@ public final /* synthetic */ class f implements lhc {
                 }
             case 3:
                 ns0 ns0Var = (ns0) obj4;
-                jr7[] jr7VarArr = (jr7[]) obj3;
+                kr7[] kr7VarArr = (kr7[]) obj3;
                 ((int[]) obj5)[0] = -1;
                 TLRPC.MessageMedia messageMedia = ((TL_account.webPagePreview) obj).media;
                 if (!(messageMedia instanceof TLRPC.TL_messageMediaEmpty)) {
@@ -204,9 +204,9 @@ public final /* synthetic */ class f implements lhc {
                             if (webPage instanceof TLRPC.TL_webPagePending) {
                                 long j2 = webPage.id;
                                 int i4 = this.d;
-                                qs0 qs0Var = new qs0(j2, jr7VarArr, i4, ns0Var);
-                                jr7VarArr[0] = qs0Var;
-                                nr7.f(i4).a(qs0Var, 60);
+                                qs0 qs0Var = new qs0(j2, kr7VarArr, i4, ns0Var);
+                                kr7VarArr[0] = qs0Var;
+                                or7.f(i4).a(qs0Var, 60);
                                 break;
                             } else {
                                 ns0Var.a(webPage instanceof TLRPC.TL_webPage ? webPage : null);
@@ -282,7 +282,7 @@ public final /* synthetic */ class f implements lhc {
                 gl.d3(new po1(eVar2, tL_error5, x01Var, hdVar2, false, (byte) 22));
                 break;
             case 7:
-                ((gq7) obj5).D0(i, (dq7) obj4, (Context) obj3, (ArrayList) obj);
+                ((hq7) obj5).J0(i, (eq7) obj4, (Context) obj3, (ArrayList) obj);
                 break;
             case 8:
                 Context context = (Context) obj4;
@@ -293,11 +293,11 @@ public final /* synthetic */ class f implements lhc {
                 if (!"CANCELLED".equalsIgnoreCase(str)) {
                     if ("EMPTY".equalsIgnoreCase(str)) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                        String M0 = ve6.M0(2131747351, null);
+                        String M0 = ue6.M0(2131747349, null);
                         hd hdVar3 = alertDialog$Builder.a;
                         hdVar3.S = M0;
-                        hdVar3.U = ve6.M0(2131747352, null);
-                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+                        hdVar3.U = ue6.M0(2131747350, null);
+                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
                         hdVar3.setOnDismissListener(new o1(yx0Var, (byte) 28));
                         alertDialog$Builder.o();
                         break;
@@ -311,7 +311,7 @@ public final /* synthetic */ class f implements lhc {
                                 fg7.s1(i).v4(0L, "SETUP_PASSKEY");
                                 if (S instanceof PasskeysActivity) {
                                     yx0Var.dismiss();
-                                    ((PasskeysActivity) S).Y(passkey);
+                                    ((PasskeysActivity) S).Z(passkey);
                                     break;
                                 } else if (S instanceof PrivacySettingsActivity) {
                                     yx0Var.dismiss();
@@ -321,7 +321,7 @@ public final /* synthetic */ class f implements lhc {
                                         arrayList2 = new ArrayList();
                                     }
                                     arrayList2.add(passkey);
-                                    privacySettingsActivity.E0(true);
+                                    privacySettingsActivity.F0(true);
                                     S.presentFragment(new PasskeysActivity(arrayList2));
                                     break;
                                 } else {
@@ -336,12 +336,12 @@ public final /* synthetic */ class f implements lhc {
             case 9:
                 boolean[] zArr = (boolean[]) obj5;
                 Context context2 = (Context) obj4;
-                ysb ysbVar = (ysb) obj3;
+                atb atbVar = (atb) obj3;
                 Long l2 = (Long) obj;
                 String str2 = (String) obj2;
                 if (l2 != null && l2.longValue() != 0) {
                     int i6 = this.d;
-                    dy4.c(i6).j(l2.longValue(), new n46(zArr, context2, ysbVar, i6, str2, (byte) 1));
+                    cy4.c(i6).j(l2.longValue(), new m46(zArr, context2, atbVar, i6, str2, (byte) 1));
                     break;
                 } else {
                     zArr[0] = false;
@@ -351,7 +351,7 @@ public final /* synthetic */ class f implements lhc {
             case 10:
                 boolean[] zArr2 = (boolean[]) obj5;
                 ArrayList arrayList3 = (ArrayList) obj4;
-                lhc lhcVar = (lhc) obj3;
+                ohc ohcVar = (ohc) obj3;
                 String str3 = (String) obj;
                 Boolean bool = (Boolean) obj2;
                 if (!zArr2[0]) {
@@ -363,24 +363,24 @@ public final /* synthetic */ class f implements lhc {
                             }
                         }
                         zArr2[0] = true;
-                        lhcVar.a(TextUtils.join("", arrayList3), Boolean.FALSE);
+                        ohcVar.a(TextUtils.join("", arrayList3), Boolean.FALSE);
                         break;
                     } else {
                         zArr2[0] = true;
-                        lhcVar.a(null, bool);
+                        ohcVar.a(null, bool);
                         break;
                     }
                 }
                 break;
             default:
-                ysb ysbVar2 = (ysb) obj3;
+                atb atbVar2 = (atb) obj3;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 ((Runnable[]) obj5)[0] = null;
                 TextView textView = ((TextView[]) obj4)[0];
                 if (textView != null && wallettransaction != null) {
                     long j3 = wallettransaction.fee;
                     if (j3 > 0) {
-                        textView.setText(cwc.o0(i, j3, ysbVar2));
+                        textView.setText(dwc.p0(i, j3, atbVar2));
                         break;
                     }
                 }

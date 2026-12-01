@@ -10,7 +10,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class zj1 {
     public final yc2 a;
@@ -23,7 +23,7 @@ public final class zj1 {
     public final Drawable h;
     public final Paint i;
     public final Paint j;
-    public final spb k;
+    public final upb k;
     public boolean l;
     public boolean m;
     public final h51 n;
@@ -45,10 +45,10 @@ public final class zj1 {
             this.c[i2] = new ImageReceiver(yc2Var);
             this.c[i2].p0(yc2Var);
             this.c[i2].q0(gl.M(54.0f));
-            this.b[i2] = new bc0((ysb) null);
+            this.b[i2] = new bc0((atb) null);
             if (i2 >= tLObjectArr.length || (tLObject = tLObjectArr[i2]) == null) {
                 Paint paint = new Paint(1);
-                int[] iArr = {ctb.v(ctb.v0(ctb.ra, yc2Var.dc), ctb.p1(0.5f, ctb.v0(ctb.y6, yc2Var.dc)))};
+                int[] iArr = {etb.v(etb.v0(etb.ra, yc2Var.dc), etb.p1(0.5f, etb.v0(etb.y6, yc2Var.dc)))};
                 paint.setColor(iArr[0]);
                 this.c[i2].g0(new gc(yc2Var, iArr, paint));
             } else {
@@ -60,15 +60,15 @@ public final class zj1 {
             a();
         }
         this.d.setTextSize(gl.M(11.0f));
-        boolean p = bgc.h(yc2Var.a6).p();
-        this.e = ve6.M0(p ? 2131748076 : 2131743501, null);
+        boolean p = dgc.h(yc2Var.a6).p();
+        this.e = ue6.M0(p ? 2131748076 : 2131743499, null);
         this.i.setStyle(Paint.Style.STROKE);
         this.g = true;
         this.h = p ? null : yc2Var.getContext().getResources().getDrawable(R.drawable.mini_switch_lock).mutate();
         if (b(this.o) == null) {
             this.k = null;
         } else {
-            this.k = new spb(mm9.j(i, "+"), 9.33f, gl.o());
+            this.k = new upb(nm9.j(i, "+"), 9.33f, gl.o());
         }
     }
 
@@ -77,10 +77,10 @@ public final class zj1 {
         if (tLObject instanceof TLRPC.Chat) {
             int i2 = ((TLRPC.Chat) tLObject).participants_count;
             if (i2 > 1) {
-                return ve6.S(null, i2);
+                return ue6.S(null, i2);
             }
         } else if ((tLObject instanceof TLRPC.User) && (i = ((TLRPC.User) tLObject).bot_active_users) > 1) {
-            return ve6.S(null, i);
+            return ue6.S(null, i);
         }
         return null;
     }
@@ -117,19 +117,19 @@ public final class zj1 {
         }
         bc0[] bc0VarArr = {r3};
         this.b = bc0VarArr;
-        bc0 bc0Var = new bc0((ysb) null);
+        bc0 bc0Var = new bc0((atb) null);
         bc0Var.o(tLObject);
         imageReceiverArr[0].U(tLObject, bc0VarArr[0], null);
         textPaint.setTextSize(gl.M(11.0f));
         if (tLObject instanceof TLRPC.Chat) {
             charSequence = ((TLRPC.Chat) tLObject).title;
         } else if (tLObject instanceof TLRPC.User) {
-            charSequence = ogc.r((TLRPC.User) tLObject);
+            charSequence = rgc.r((TLRPC.User) tLObject);
         } else {
             charSequence = "";
         }
         try {
-            charSequence = zw3.m(charSequence, textPaint.getFontMetricsInt(), false, null, 0);
+            charSequence = yw3.m(charSequence, textPaint.getFontMetricsInt(), false, null, 0);
         } catch (Exception unused) {
         }
         this.e = charSequence;
@@ -139,7 +139,7 @@ public final class zj1 {
         if (b(tLObject) == null) {
             this.k = null;
         } else {
-            this.k = new spb(b(tLObject), 9.33f, gl.o());
+            this.k = new upb(b(tLObject), 9.33f, gl.o());
         }
     }
 }

@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface tmc {
-    qmc c(Class cls, i33 i33Var);
+public final class tmc {
+    public static final dd d = new dd(20, (byte) 12);
+    public int a;
+    public e59 b;
+    public e59 c;
 
-    qmc j(mj2 mj2Var, i33 i33Var);
+    public static tmc a() {
+        tmc tmcVar = (tmc) d.W();
+        return tmcVar == null ? new tmc() : tmcVar;
+    }
 }

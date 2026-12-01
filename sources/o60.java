@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class o60 implements gv7 {
+public final class o60 implements hv7 {
     public static final o60 a = new o60();
-    public static final qc4 b = qc4.c("threads");
-    public static final qc4 c = qc4.c("exception");
-    public static final qc4 d = qc4.c("appExitInfo");
-    public static final qc4 e = qc4.c("profilingManagerInfo");
-    public static final qc4 f = qc4.c("signal");
-    public static final qc4 g = qc4.c("binaries");
+    public static final pc4 b = pc4.c("threads");
+    public static final pc4 c = pc4.c("exception");
+    public static final pc4 d = pc4.c("appExitInfo");
+    public static final pc4 e = pc4.c("profilingManagerInfo");
+    public static final pc4 f = pc4.c("signal");
+    public static final pc4 g = pc4.c("binaries");
 
-    @Override // u44
+    @Override // t44
     public final void a(Object obj, Object obj2) {
         t03 t03Var = (t03) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, ((g90) t03Var).a);
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.a(b, ((g90) t03Var).a);
         g90 g90Var = (g90) t03Var;
-        hv7Var.a(c, g90Var.b);
-        hv7Var.a(d, g90Var.c);
-        hv7Var.a(e, g90Var.d);
-        hv7Var.a(f, g90Var.e);
-        hv7Var.a(g, g90Var.f);
+        iv7Var.a(c, g90Var.b);
+        iv7Var.a(d, g90Var.c);
+        iv7Var.a(e, g90Var.d);
+        iv7Var.a(f, g90Var.e);
+        iv7Var.a(g, g90Var.f);
     }
 }

@@ -1,31 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s18 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v18 b;
+    public final /* synthetic */ w18 b;
+    public final /* synthetic */ rha c;
 
-    public /* synthetic */ s18(v18 v18Var, byte b) {
+    public /* synthetic */ s18(w18 w18Var, rha rhaVar, byte b) {
         this.a = b;
-        this.b = v18Var;
+        this.b = w18Var;
+        this.c = rhaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        v18 v18Var = this.b;
+        rha rhaVar = this.c;
+        w18 w18Var = this.b;
         switch (b) {
             case 0:
-                v18Var.c = null;
-                ic9 ic9Var = v18Var.a;
-                if (ic9Var != null) {
-                    ic9Var.f0();
+                w18Var.c = rhaVar;
+                RectF rectF = w18Var.h;
+                if (rectF == null) {
+                    rectF = new RectF();
+                    w18Var.h = rectF;
+                }
+                w18Var.c.a(rectF);
+                jc9 jc9Var = w18Var.a;
+                if (jc9Var != null) {
+                    jc9Var.f0();
                     break;
                 }
                 break;
             default:
-                v18Var.b();
+                if (rhaVar != null && w18Var.q == 0) {
+                    w18Var.q = dsb.b(w18Var.g);
+                }
+                byte b2 = 0;
+                if (w18Var.H == (rhaVar != null)) {
+                    if (rhaVar != w18Var.d) {
+                        w18Var.d = rhaVar;
+                        jc9 jc9Var2 = w18Var.a;
+                        if (jc9Var2 != null) {
+                            jc9Var2.f0();
+                            break;
+                        }
+                    }
+                } else {
+                    w18Var.H = rhaVar != null;
+                    ValueAnimator valueAnimator = w18Var.K;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        w18Var.K = null;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(w18Var.I, w18Var.H ? 1.0f : 0.0f);
+                    w18Var.K = ofFloat;
+                    ofFloat.addUpdateListener(new r18(w18Var, b2));
+                    w18Var.K.addListener(new v18(w18Var, b2));
+                    w18Var.K.setInterpolator(q53.h);
+                    w18Var.K.start();
+                    w18Var.d = rhaVar;
+                    jc9 jc9Var3 = w18Var.a;
+                    if (jc9Var3 != null) {
+                        jc9Var3.f0();
+                    }
+                    if (w18Var.H) {
+                        jx0.y.a();
+                        break;
+                    }
+                }
                 break;
         }
     }

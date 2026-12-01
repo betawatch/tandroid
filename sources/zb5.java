@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class zb5 extends fd3 {
     public float F;
@@ -18,7 +18,7 @@ public final class zb5 extends fd3 {
         this.L = jc5Var;
     }
 
-    @Override // fd3, gc9
+    @Override // fd3, hc9
     public final void g() {
         super.g();
         this.I.clear();
@@ -27,7 +27,7 @@ public final class zb5 extends fd3 {
         this.L.F1.invalidate();
     }
 
-    @Override // fd3, gc9
+    @Override // fd3, hc9
     public final void m() {
         boolean isEmpty = this.p.isEmpty();
         boolean isEmpty2 = this.r.isEmpty();
@@ -41,7 +41,7 @@ public final class zb5 extends fd3 {
             this.F = 0.0f;
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             this.G = ofFloat;
-            ofFloat.addUpdateListener(new dh4(this, (byte) 10));
+            ofFloat.addUpdateListener(new ch4(this, (byte) 10));
             this.G.addListener(new rh2(this, (byte) 29));
             this.G.setDuration(350L);
             this.G.setInterpolator(q53.f);

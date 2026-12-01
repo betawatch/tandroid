@@ -1,42 +1,11 @@
 // default package
 
-import java.io.Serializable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class rwd extends uvd implements Serializable {
-    public final uvd a;
-
-    public rwd(uvd uvdVar) {
-        this.a = uvdVar;
-    }
-
-    @Override // uvd
-    public final uvd a() {
-        return this.a;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof rwd) {
-            return this.a.equals(((rwd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+public abstract class rwd {
+    public static zn a(Status status) {
+        return status.c != null ? new mi9(status) : new zn(status);
     }
 }

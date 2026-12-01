@@ -1,61 +1,164 @@
 // default package
 
+import android.graphics.BlendMode;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.RenderNode;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class n15 extends pte {
-    public final RenderNode a = jl1.o();
-    public final Paint b = new Paint(1);
-    public final /* synthetic */ q15 c;
+public final class n15 extends qte {
+    public final RenderNode a = new RenderNode("glass-fade-content");
+    public final RenderNode b = new RenderNode("glass-fade-overlay");
+    public final Paint c;
+    public final Paint d;
+    public final Matrix e;
+    public LinearGradient f;
+    public int g;
+    public int h;
+    public int i;
+    public final /* synthetic */ p15 j;
 
-    public n15(q15 q15Var) {
-        this.c = q15Var;
+    public n15(p15 p15Var) {
+        BlendMode blendMode;
+        this.j = p15Var;
+        Paint paint = new Paint();
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = new Matrix();
+        this.g = -1;
+        this.h = -1;
+        blendMode = BlendMode.DST_IN;
+        paint.setBlendMode(blendMode);
     }
 
-    @Override // pte
+    @Override // qte
     public final void a(Rect rect, RectF rectF) {
-        q15 q15Var = this.c;
-        if (q15Var.x || !this.a.hasDisplayList()) {
-            int width = rect.width();
-            int height = rect.height();
-            int i = q15Var.y;
-            float f = (i == 1 || i == 4) ? height : width;
-            r15 r15Var = q15Var.G;
-            r15Var.getClass();
-            LinearGradient l = q15Var.l(r15Var, f, 0.0f, q15Var.K, 1);
-            Paint paint = this.b;
-            paint.setShader(l);
-            this.a.setPosition(0, 0, width, height);
-            this.a.beginRecording().drawRect(0.0f, 0.0f, width, height, paint);
-            this.a.endRecording();
-            paint.setShader(null);
-            q15Var.x = false;
+        float f;
+        float f2;
+        int i;
+        int i2;
+        float f3;
+        int i3;
+        int i4;
+        float f4;
+        float f5;
+        p15 p15Var = this.j;
+        k15 k15Var = p15Var.h;
+        int i5 = (k15Var == null || !k15Var.h() || k15Var.f() <= 0) ? 0 : 1;
+        if (i5 != 0) {
+            int f6 = k15Var.f();
+            float f7 = i5 * f6;
+            f = p15.k(rectF.left, k15Var.g(), f6) - f7;
+            f2 = p15.k(rectF.top, k15Var.a(), f6) - f7;
+            i = f6;
+        } else {
+            f = rectF.left;
+            f2 = rectF.top;
+            i = 1;
         }
+        float f8 = f - rectF.left;
+        float f9 = f2 - rectF.top;
+        float f10 = i;
+        int ceil = ((int) Math.ceil((rectF.right - f) / f10)) + i5;
+        int ceil2 = ((int) Math.ceil((rectF.bottom - f2) / f10)) + i5;
+        int ceil3 = (int) Math.ceil(rect.width() / f10);
+        int ceil4 = (int) Math.ceil(rect.height() / f10);
+        boolean z = p15Var.w;
+        Paint paint = this.c;
+        if (!z && this.g == rect.width() && this.h == rect.height() && this.i == i) {
+            f3 = f2;
+            i2 = i5;
+            f4 = f;
+            i4 = ceil;
+            i3 = ceil2;
+            f5 = 0.0f;
+        } else {
+            int i6 = p15Var.y;
+            float height = (i6 == 1 || i6 == 4) ? rect.height() : rect.width();
+            q15 q15Var = p15Var.E;
+            q15Var.getClass();
+            i2 = i5;
+            f3 = f2;
+            i3 = ceil2;
+            i4 = ceil;
+            f4 = f;
+            f5 = 0.0f;
+            LinearGradient l = p15Var.l(q15Var, height, 0.0f, -1, i);
+            this.f = l;
+            paint.setShader(l);
+            q15 q15Var2 = p15Var.F;
+            q15Var2.getClass();
+            LinearGradient l2 = p15Var.l(q15Var2, height, 0.0f, p15Var.I, i);
+            this.b.setPosition(0, 0, ceil3, ceil4);
+            this.b.setPivotX(0.0f);
+            this.b.setPivotY(0.0f);
+            this.b.setScaleX(f10);
+            this.b.setScaleY(f10);
+            Paint paint2 = this.d;
+            paint2.setShader(l2);
+            this.b.beginRecording().drawRect(0.0f, 0.0f, ceil3, ceil4, paint2);
+            this.b.endRecording();
+            paint2.setShader(null);
+            this.g = rect.width();
+            this.h = rect.height();
+            this.i = i;
+        }
+        Matrix matrix = this.e;
+        matrix.setTranslate((-f8) / f10, (-f9) / f10);
+        this.f.setLocalMatrix(matrix);
+        this.a.setPosition(0, 0, i4, i3);
+        this.a.setPivotX(f5);
+        this.a.setPivotY(f5);
+        this.a.setScaleX(f10);
+        this.a.setScaleY(f10);
+        this.a.setTranslationX(f8);
+        this.a.setTranslationY(f9);
+        RecordingCanvas beginRecording = this.a.beginRecording();
+        float f11 = i4;
+        float f12 = i3;
+        beginRecording.saveLayer(0.0f, 0.0f, f11, f12, null);
+        beginRecording.drawColor((p15Var.I & 16777215) | (-16777216));
+        if (i2 != 0) {
+            p15Var.h.d(f4, f3, i, beginRecording, rectF);
+        } else {
+            beginRecording.save();
+            beginRecording.translate(-rectF.left, -rectF.top);
+            p15Var.f.e(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            beginRecording.restore();
+        }
+        beginRecording.drawRect(0.0f, 0.0f, f11, f12, paint);
+        beginRecording.restore();
+        this.a.endRecording();
+        p15Var.w = false;
     }
 
-    @Override // pte
+    @Override // qte
     public final void b() {
         this.a.discardDisplayList();
+        this.b.discardDisplayList();
+        this.g = -1;
     }
 
-    @Override // pte
+    @Override // qte
     public final void c(Canvas canvas) {
         canvas.drawRenderNode(this.a);
+        canvas.drawRenderNode(this.b);
     }
 
-    @Override // pte
+    @Override // qte
     public final boolean d() {
-        return this.a.hasDisplayList();
+        return this.a.hasDisplayList() && this.b.hasDisplayList();
     }
 
-    @Override // pte
+    @Override // qte
     public final void e(float f) {
         this.a.setAlpha(f);
+        this.b.setAlpha(f);
     }
 }

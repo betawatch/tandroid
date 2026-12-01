@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.WallpapersListActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class e91 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -56,7 +56,7 @@ public final /* synthetic */ class e91 implements RequestDelegate {
                 ha2 ha2Var = (ha2) obj;
                 if (tLObject instanceof TLRPC.Updates) {
                     ha2Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new agc(b2, ha2Var, z));
+                    gl.d3(new cgc(b2, ha2Var, z));
                     break;
                 } else {
                     gl.d3(new ca2(ha2Var, (byte) 3));
@@ -96,25 +96,25 @@ public final /* synthetic */ class e91 implements RequestDelegate {
                 gl.d3(new we7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
                 break;
             case 9:
-                gl.d3(new pa8((fb8) obj, tL_error, tLObject, z));
+                gl.d3(new la8((gb8) obj, tL_error, tLObject, z));
                 break;
             case 10:
-                td8 td8Var = (td8) obj;
+                ud8 ud8Var = (ud8) obj;
                 if (tLObject != null) {
-                    gl.d3(new zu6(td8Var, tLObject, z, b2));
+                    gl.d3(new yu6(ud8Var, tLObject, z, b2));
                     break;
                 }
                 break;
             case 11:
-                scc sccVar = (scc) obj;
-                sccVar.getClass();
-                gl.d3(new we7((Object) sccVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
+                ucc uccVar = (ucc) obj;
+                uccVar.getClass();
+                gl.d3(new we7((Object) uccVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
                 break;
             case 12:
                 ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 break;
             default:
-                gl.d3(new i1d((WallpapersListActivity) obj, tLObject, z, b3));
+                gl.d3(new j1d((WallpapersListActivity) obj, tLObject, z, b3));
                 break;
         }
     }

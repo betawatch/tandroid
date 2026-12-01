@@ -2,12 +2,12 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qk2 extends b9d {
+public final class qk2 extends c9d {
     public final ArrayList l;
-    public final bxb m;
-    public final yv6 n;
+    public final dxb m;
+    public final xv6 n;
     public ok2 o;
     public pk2 p;
     public long q;
@@ -15,17 +15,17 @@ public final class qk2 extends b9d {
 
     public qk2(px pxVar) {
         super((ch0) pxVar.c);
-        this.n = new yv6((xv6) pxVar.d);
+        this.n = new xv6((wv6) pxVar.d);
         this.l = new ArrayList();
-        this.m = new bxb();
+        this.m = new dxb();
     }
 
-    @Override // b9d
-    public final void A(cxb cxbVar) {
+    @Override // c9d
+    public final void A(exb exbVar) {
         if (this.p != null) {
             return;
         }
-        C(cxbVar);
+        C(exbVar);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:31:0x0049  */
@@ -34,24 +34,24 @@ public final class qk2 extends b9d {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void C(cxb cxbVar) {
+    public final void C(exb exbVar) {
         long j;
         long j2;
         long j3;
         int size;
         int i;
-        bxb bxbVar = this.m;
-        cxbVar.n(0, bxbVar);
-        long j4 = bxbVar.o;
+        dxb dxbVar = this.m;
+        exbVar.n(0, dxbVar);
+        long j4 = dxbVar.o;
         ArrayList arrayList = this.l;
         boolean isEmpty = arrayList.isEmpty();
-        yv6 yv6Var = this.n;
+        xv6 xv6Var = this.n;
         long j5 = Long.MIN_VALUE;
-        if (isEmpty || this.o == null || yv6Var.e) {
-            j = yv6Var.b;
-            long j6 = yv6Var.d;
-            if (yv6Var.f) {
-                long j7 = bxbVar.k;
+        if (isEmpty || this.o == null || xv6Var.e) {
+            j = xv6Var.b;
+            long j6 = xv6Var.d;
+            if (xv6Var.f) {
+                long j7 = dxbVar.k;
                 j += j7;
                 if (j6 != Long.MIN_VALUE) {
                     j3 = j7 + j6;
@@ -85,7 +85,7 @@ public final class qk2 extends b9d {
             }
         }
         try {
-            ok2 ok2Var = new ok2(cxbVar, j, j5, yv6Var.h);
+            ok2 ok2Var = new ok2(exbVar, j, j5, xv6Var.h);
             this.o = ok2Var;
             n(ok2Var);
         } catch (pk2 e) {
@@ -96,15 +96,15 @@ public final class qk2 extends b9d {
         }
     }
 
-    @Override // b9d, ch0
-    public final boolean a(jw6 jw6Var) {
+    @Override // c9d, ch0
+    public final boolean a(iw6 iw6Var) {
         ch0 ch0Var = this.k;
-        return ch0Var.a(jw6Var) && ch0Var.i().e.equals(jw6Var.e);
+        return ch0Var.a(iw6Var) && ch0Var.i().e.equals(iw6Var.e);
     }
 
     @Override // ch0
-    public final cx6 c(z27 z27Var, v07 v07Var, long j) {
-        nk2 nk2Var = new nk2(this.k.c(z27Var, v07Var, j), !this.n.g, this.q, this.r, 0);
+    public final bx6 c(y27 y27Var, u07 u07Var, long j) {
+        nk2 nk2Var = new nk2(this.k.c(y27Var, u07Var, j), !this.n.g, this.q, this.r, 0);
         this.l.add(nk2Var);
         return nk2Var;
     }
@@ -119,10 +119,10 @@ public final class qk2 extends b9d {
     }
 
     @Override // ch0
-    public final void o(cx6 cx6Var) {
+    public final void o(bx6 bx6Var) {
         ArrayList arrayList = this.l;
-        x1f.p(arrayList.remove(cx6Var));
-        this.k.o(((nk2) cx6Var).a);
+        y1f.p(arrayList.remove(bx6Var));
+        this.k.o(((nk2) bx6Var).a);
         if (!arrayList.isEmpty() || this.n.e) {
             return;
         }

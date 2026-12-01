@@ -1,80 +1,47 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
 import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ofd extends cga {
-    public final oq2 b;
-    public final /* synthetic */ uhd c;
+public final class ofd extends rrf {
+    public final transient rhd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ofd(uhd uhdVar, oq2 oq2Var) {
-        super((byte) 2);
-        this.c = uhdVar;
-        oq2Var.getClass();
-        this.b = oq2Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (!d3Var.hasNext()) {
-                return;
-            }
-            d3Var.next();
-            d3Var.remove();
-        }
+    public ofd(rhd rhdVar, Object[] objArr) {
+        super((byte) 3);
+        this.h = rhdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        return this == obj || this.b.keySet().equals(obj);
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
+    @Override // jjd
+    public final int h(Object[] objArr) {
+        return l().h(objArr);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection == null) {
-            return false;
-        }
-        int size = collection.size();
-        collection.clear();
-        this.c.d -= size;
-        return size > 0;
+    public final /* synthetic */ Iterator iterator() {
+        return l().listIterator(0);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.b.size();
+        return this.r ? 1 : 0;
     }
 }

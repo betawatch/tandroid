@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b30 implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -26,16 +26,16 @@ public final /* synthetic */ class b30 implements DialogInterface.OnClickListene
     @Override // android.content.DialogInterface.OnClickListener
     public final void onClick(DialogInterface dialogInterface, int i) {
         byte b = this.a;
+        byte b2 = 3;
         int i2 = 0;
-        byte b2 = 2;
         int i3 = 1;
         Object obj = this.b;
         switch (b) {
             case 0:
-                du9 du9Var = (du9) obj;
-                du9Var.getClass();
-                knd.c.b(i == 0 ? o30.a : o30.b);
-                ((c30) du9Var.c).g(2);
+                eu9 eu9Var = (eu9) obj;
+                eu9Var.getClass();
+                lnd.c.b(i == 0 ? o30.a : o30.b);
+                ((c30) eu9Var.c).g(2);
                 break;
             case 1:
                 yk3 yk3Var = (yk3) obj;
@@ -48,10 +48,10 @@ public final /* synthetic */ class b30 implements DialogInterface.OnClickListene
                             } else {
                                 xk3 xk3Var = xk3VarArr[i2];
                                 if (xk3Var.s == 0 && xk3Var.getVisibility() == 0) {
-                                    tg3 m3 = yk3.m3(yk3Var.f0[i2]);
+                                    tg3 n3 = yk3.n3(yk3Var.f0[i2]);
                                     uk3 uk3Var = yk3Var.f0[i2].a;
                                     int i4 = uk3.C3;
-                                    uk3Var.I1(true, m3);
+                                    uk3Var.I1(true, n3);
                                 }
                                 i2++;
                             }
@@ -59,42 +59,42 @@ public final /* synthetic */ class b30 implements DialogInterface.OnClickListene
                     }
                 } else {
                     vi7 messagesStorage = yk3Var.getMessagesStorage();
-                    messagesStorage.a.c(new ng7(messagesStorage, i3, b2));
+                    messagesStorage.a.c(new kg7(messagesStorage, i3, b2));
                     break;
                 }
                 break;
             case 2:
-                xk6 xk6Var = (xk6) obj;
+                wk6 wk6Var = (wk6) obj;
                 if (i != 0) {
-                    ProfileActivity.l3(xk6Var.h0.getParentActivity(), false);
+                    ProfileActivity.m3(wk6Var.h0.getParentActivity(), false);
                     break;
                 } else {
                     r11.a = !r11.a;
                     a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", r11.a).commit();
-                    p31.b0(xk6Var.h0).Q(R.raw.chats_infotip, 36, r11.a ? "Logs enabled." : "Logs disabled.").j();
+                    p31.b0(wk6Var.h0).Q(R.raw.chats_infotip, 36, r11.a ? "Logs enabled." : "Logs disabled.").j();
                     if (r11.a) {
-                        yo8.q(a.s, new StringBuilder("app start time = "));
+                        zo8.q(a.s, new StringBuilder("app start time = "));
                         try {
-                            ae4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
+                            zd4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
                             break;
                         } catch (Exception e) {
-                            ae4.g(e, true);
+                            zd4.g(e, true);
                             return;
                         }
                     }
                 }
                 break;
             case 3:
-                j58 j58Var = (j58) obj;
+                l58 l58Var = (l58) obj;
                 if (i != 0) {
                     if (i == 1) {
-                        j58Var.x = "female";
-                        j58Var.Z[4].setText(ve6.M0(2131747288, null));
+                        l58Var.x = "female";
+                        l58Var.Z[4].setText(ue6.M0(2131747286, null));
                         break;
                     }
                 } else {
-                    j58Var.x = "male";
-                    j58Var.Z[4].setText(ve6.M0(2131747227, null));
+                    l58Var.x = "male";
+                    l58Var.Z[4].setText(ue6.M0(2131747225, null));
                     break;
                 }
                 break;
@@ -103,18 +103,18 @@ public final /* synthetic */ class b30 implements DialogInterface.OnClickListene
                 break;
             default:
                 dn2 dn2Var = (dn2) obj;
-                g1d g1dVar = (g1d) dn2Var.e;
+                h1d h1dVar = (h1d) dn2Var.e;
                 Activity activity = (Activity) dn2Var.c;
                 try {
                     if (i != 0) {
                         if (i != 1) {
                             if (i != 2) {
                                 if (i == 3) {
-                                    g1dVar.b(null, null, false);
+                                    h1dVar.b(null, null, false);
                                     break;
                                 }
                             } else {
-                                g1dVar.a();
+                                h1dVar.a();
                                 break;
                             }
                         } else {
@@ -139,12 +139,12 @@ public final /* synthetic */ class b30 implements DialogInterface.OnClickListene
                             activity.startActivityForResult(intent, 10);
                             break;
                         } catch (Exception e2) {
-                            ae4.g(e2, true);
+                            zd4.g(e2, true);
                             return;
                         }
                     }
                 } catch (Exception e3) {
-                    ae4.g(e3, true);
+                    zd4.g(e3, true);
                 }
                 break;
         }

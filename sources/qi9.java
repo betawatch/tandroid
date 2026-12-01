@@ -18,13 +18,13 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class qi9 {
     public static qi9 i;
     public WeakHashMap a;
-    public uqa b;
-    public jta c;
+    public vqa b;
+    public kta c;
     public final WeakHashMap d = new WeakHashMap(0);
     public TypedValue e;
     public boolean f;
@@ -73,10 +73,10 @@ public final class qi9 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void n(Drawable drawable, l44 l44Var, int[] iArr) {
+    public static void n(Drawable drawable, k44 k44Var, int[] iArr) {
         ColorStateList colorStateList;
         int[] state = drawable.getState();
-        int[] iArr2 = ks3.a;
+        int[] iArr2 = js3.a;
         if (drawable.mutate() != drawable) {
             Log.d("ResourceManagerInternal", "Mutated drawable is not the same instance as the input.");
             return;
@@ -86,10 +86,10 @@ public final class qi9 {
             drawable.setState(state);
         }
         PorterDuffColorFilter porterDuffColorFilter = null;
-        if (l44Var.b) {
-            colorStateList = (ColorStateList) l44Var.c;
+        if (k44Var.b) {
+            colorStateList = (ColorStateList) k44Var.c;
         } else {
-            if (!l44Var.a) {
+            if (!k44Var.a) {
                 drawable.clearColorFilter();
                 if (Build.VERSION.SDK_INT > 23) {
                     drawable.invalidateSelf();
@@ -99,7 +99,7 @@ public final class qi9 {
             }
             colorStateList = null;
         }
-        PorterDuff.Mode mode = l44Var.a ? (PorterDuff.Mode) l44Var.d : h;
+        PorterDuff.Mode mode = k44Var.a ? (PorterDuff.Mode) k44Var.d : h;
         if (colorStateList != null && mode != null) {
             porterDuffColorFilter = h(colorStateList.getColorForState(iArr, 0), mode);
         }
@@ -109,23 +109,23 @@ public final class qi9 {
     }
 
     public final void a(String str, pi9 pi9Var) {
-        uqa uqaVar = this.b;
-        if (uqaVar == null) {
-            uqaVar = new uqa(0);
-            this.b = uqaVar;
+        vqa vqaVar = this.b;
+        if (vqaVar == null) {
+            vqaVar = new vqa(0);
+            this.b = vqaVar;
         }
-        uqaVar.put(str, pi9Var);
+        vqaVar.put(str, pi9Var);
     }
 
     public final synchronized void b(Context context, long j2, Drawable drawable) {
         Drawable.ConstantState constantState = drawable.getConstantState();
         if (constantState != null) {
-            gl6 gl6Var = (gl6) this.d.get(context);
-            if (gl6Var == null) {
-                gl6Var = new gl6();
-                this.d.put(context, gl6Var);
+            fl6 fl6Var = (fl6) this.d.get(context);
+            if (fl6Var == null) {
+                fl6Var = new fl6();
+                this.d.put(context, fl6Var);
             }
-            gl6Var.k(j2, new WeakReference(constantState));
+            fl6Var.k(j2, new WeakReference(constantState));
         }
     }
 
@@ -161,17 +161,17 @@ public final class qi9 {
     }
 
     public final synchronized Drawable e(Context context, long j2) {
-        gl6 gl6Var = (gl6) this.d.get(context);
-        if (gl6Var == null) {
+        fl6 fl6Var = (fl6) this.d.get(context);
+        if (fl6Var == null) {
             return null;
         }
-        WeakReference weakReference = (WeakReference) gl6Var.f(j2);
+        WeakReference weakReference = (WeakReference) fl6Var.f(j2);
         if (weakReference != null) {
             Drawable.ConstantState constantState = (Drawable.ConstantState) weakReference.get();
             if (constantState != null) {
                 return constantState.newDrawable(context.getResources());
             }
-            gl6Var.l(j2);
+            fl6Var.l(j2);
         }
         return null;
     }
@@ -181,7 +181,7 @@ public final class qi9 {
         if (!this.f) {
             this.f = true;
             Drawable g = g(context, R.drawable.abc_vector_test);
-            if (g == null || (!(g instanceof vic) && !"android.graphics.drawable.VectorDrawable".equals(g.getClass().getName()))) {
+            if (g == null || (!(g instanceof yic) && !"android.graphics.drawable.VectorDrawable".equals(g.getClass().getName()))) {
                 this.f = false;
                 throw new IllegalStateException("This app has been built with an incorrect configuration. Please configure your build for VectorDrawableCompat.");
             }
@@ -197,7 +197,7 @@ public final class qi9 {
             k = m(context, i2, z, k);
         }
         if (k != null) {
-            ks3.a(k);
+            js3.a(k);
         }
         return k;
     }
@@ -208,9 +208,9 @@ public final class qi9 {
 
     public final synchronized ColorStateList i(Context context, int i2) {
         ColorStateList colorStateList;
-        jta jtaVar;
+        kta ktaVar;
         WeakHashMap weakHashMap = this.a;
-        colorStateList = (weakHashMap == null || (jtaVar = (jta) weakHashMap.get(context)) == null) ? null : (ColorStateList) qnd.a(jtaVar, i2);
+        colorStateList = (weakHashMap == null || (ktaVar = (kta) weakHashMap.get(context)) == null) ? null : (ColorStateList) rnd.a(ktaVar, i2);
         if (colorStateList == null) {
             dp dpVar = this.g;
             ColorStateList h2 = dpVar != null ? dpVar.h(context, i2) : null;
@@ -220,12 +220,12 @@ public final class qi9 {
                     weakHashMap2 = new WeakHashMap();
                     this.a = weakHashMap2;
                 }
-                jta jtaVar2 = (jta) weakHashMap2.get(context);
-                if (jtaVar2 == null) {
-                    jtaVar2 = new jta();
-                    this.a.put(context, jtaVar2);
+                kta ktaVar2 = (kta) weakHashMap2.get(context);
+                if (ktaVar2 == null) {
+                    ktaVar2 = new kta();
+                    this.a.put(context, ktaVar2);
                 }
-                jtaVar2.a(i2, h2);
+                ktaVar2.a(i2, h2);
             }
             colorStateList = h2;
         }
@@ -234,13 +234,13 @@ public final class qi9 {
 
     public final Drawable k(Context context, int i2) {
         int next;
-        uqa uqaVar = this.b;
-        if (uqaVar == null || uqaVar.isEmpty()) {
+        vqa vqaVar = this.b;
+        if (vqaVar == null || vqaVar.isEmpty()) {
             return null;
         }
-        jta jtaVar = this.c;
-        if (jtaVar != null) {
-            String str = (String) qnd.a(jtaVar, i2);
+        kta ktaVar = this.c;
+        if (ktaVar != null) {
+            String str = (String) rnd.a(ktaVar, i2);
             if ("appcompat_skip_skip".equals(str)) {
                 return null;
             }
@@ -248,7 +248,7 @@ public final class qi9 {
                 return null;
             }
         } else {
-            this.c = new jta();
+            this.c = new kta();
         }
         TypedValue typedValue = this.e;
         if (typedValue == null) {
@@ -308,7 +308,7 @@ public final class qi9 {
         ColorStateList i4 = i(context, i2);
         PorterDuff.Mode mode = null;
         if (i4 != null) {
-            int[] iArr = ks3.a;
+            int[] iArr = js3.a;
             Drawable mutate = drawable.mutate();
             mutate.setTintList(i4);
             if (this.g != null && i2 == R.drawable.abc_switch_thumb_material) {
@@ -325,21 +325,21 @@ public final class qi9 {
             if (i2 == R.drawable.abc_seekbar_track_material) {
                 LayerDrawable layerDrawable = (LayerDrawable) drawable;
                 Drawable findDrawableByLayerId = layerDrawable.findDrawableByLayerId(android.R.id.background);
-                int c = ewb.c(context, R.attr.colorControlNormal);
+                int c = gwb.c(context, R.attr.colorControlNormal);
                 PorterDuff.Mode mode2 = ep.b;
                 dp.m(findDrawableByLayerId, c, mode2);
-                dp.m(layerDrawable.findDrawableByLayerId(android.R.id.secondaryProgress), ewb.c(context, R.attr.colorControlNormal), mode2);
-                dp.m(layerDrawable.findDrawableByLayerId(android.R.id.progress), ewb.c(context, R.attr.colorControlActivated), mode2);
+                dp.m(layerDrawable.findDrawableByLayerId(android.R.id.secondaryProgress), gwb.c(context, R.attr.colorControlNormal), mode2);
+                dp.m(layerDrawable.findDrawableByLayerId(android.R.id.progress), gwb.c(context, R.attr.colorControlActivated), mode2);
                 return drawable;
             }
             if (i2 == R.drawable.abc_ratingbar_material || i2 == R.drawable.abc_ratingbar_indicator_material || i2 == R.drawable.abc_ratingbar_small_material) {
                 LayerDrawable layerDrawable2 = (LayerDrawable) drawable;
                 Drawable findDrawableByLayerId2 = layerDrawable2.findDrawableByLayerId(android.R.id.background);
-                int b = ewb.b(context, R.attr.colorControlNormal);
+                int b = gwb.b(context, R.attr.colorControlNormal);
                 PorterDuff.Mode mode3 = ep.b;
                 dp.m(findDrawableByLayerId2, b, mode3);
-                dp.m(layerDrawable2.findDrawableByLayerId(android.R.id.secondaryProgress), ewb.c(context, R.attr.colorControlActivated), mode3);
-                dp.m(layerDrawable2.findDrawableByLayerId(android.R.id.progress), ewb.c(context, R.attr.colorControlActivated), mode3);
+                dp.m(layerDrawable2.findDrawableByLayerId(android.R.id.secondaryProgress), gwb.c(context, R.attr.colorControlActivated), mode3);
+                dp.m(layerDrawable2.findDrawableByLayerId(android.R.id.progress), gwb.c(context, R.attr.colorControlActivated), mode3);
                 return drawable;
             }
         }
@@ -360,9 +360,9 @@ public final class qi9 {
                         i3 = 41;
                         z2 = true;
                         if (z2) {
-                            int[] iArr2 = ks3.a;
+                            int[] iArr2 = js3.a;
                             Drawable mutate2 = drawable.mutate();
-                            int c2 = ewb.c(context, i5);
+                            int c2 = gwb.c(context, i5);
                             synchronized (ep.class) {
                                 h2 = h(c2, mode4);
                             }

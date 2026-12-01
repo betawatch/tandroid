@@ -1,30 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public abstract class m3f {
-    public static void a(tf9 tf9Var, ysb ysbVar) {
-        tf9Var.p(ctb.v0(ctb.Fi, ysbVar), ysbVar != null ? ysbVar.b() : ctb.I.o());
+    public static final bj9 a(Throwable th) {
+        th.getClass();
+        return new bj9(th);
     }
 
-    public static int b(xk0 xk0Var) {
-        if (xk0Var == null) {
-            return 0;
+    public static final void b(Object obj) {
+        if (obj instanceof bj9) {
+            throw ((bj9) obj).a;
         }
-        return c(xk0Var) + (Math.max(0, xk0Var.c) > 0 ? gl.M(pp1.h(r4, 1, 24, 28)) : 0);
-    }
-
-    public static int c(xk0 xk0Var) {
-        if ((xk0Var == null ? 0 : xk0Var.k.size()) <= 0) {
-            return 0;
-        }
-        return gl.M(((r1 - 1) << 4) + 12);
-    }
-
-    public static int d(xk0 xk0Var) {
-        if ((xk0Var == null ? 0 : xk0Var.k.size()) <= 0) {
-            return 0;
-        }
-        return gl.M(((r1 - 1) << 4) + 8);
     }
 }

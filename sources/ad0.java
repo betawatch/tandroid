@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class ad0 implements t3a {
+public class ad0 implements u3a {
     public final /* synthetic */ byte a;
     public final long b;
     public final Object c;
@@ -10,11 +10,11 @@ public class ad0 implements t3a {
     public ad0(long j, long j2) {
         this.a = (byte) 2;
         this.b = j;
-        v3a v3aVar = j2 == 0 ? v3a.c : new v3a(0L, j2);
-        this.c = new s3a(v3aVar, v3aVar);
+        w3a w3aVar = j2 == 0 ? w3a.c : new w3a(0L, j2);
+        this.c = new t3a(w3aVar, w3aVar);
     }
 
-    @Override // t3a
+    @Override // u3a
     public final boolean c() {
         switch (this.a) {
             case 0:
@@ -25,14 +25,14 @@ public class ad0 implements t3a {
         }
     }
 
-    @Override // t3a
+    @Override // u3a
     public final boolean d() {
         byte b = this.a;
         return false;
     }
 
-    @Override // t3a
-    public final s3a e(long j) {
+    @Override // u3a
+    public final t3a e(long j) {
         long j2;
         long j3;
         byte b = this.a;
@@ -41,25 +41,25 @@ public class ad0 implements t3a {
         switch (b) {
             case 0:
                 cd0 cd0Var = (cd0) obj;
-                s3a b2 = cd0Var.i[0].b(j);
+                t3a b2 = cd0Var.i[0].b(j);
                 while (true) {
                     wi2[] wi2VarArr = cd0Var.i;
                     if (i >= wi2VarArr.length) {
                         return b2;
                     }
-                    s3a b3 = wi2VarArr[i].b(j);
+                    t3a b3 = wi2VarArr[i].b(j);
                     if (b3.a.b < b2.a.b) {
                         b2 = b3;
                     }
                     i++;
                 }
             case 1:
-                fm4 fm4Var = (fm4) obj;
-                fm4Var.k.getClass();
-                u07 u07Var = fm4Var.k;
-                long[] jArr = (long[]) u07Var.b;
-                long[] jArr2 = (long[]) u07Var.c;
-                int f = jhc.f(jArr, jhc.j((fm4Var.e * j) / 1000000, 0L, fm4Var.j - 1), false);
+                em4 em4Var = (em4) obj;
+                em4Var.k.getClass();
+                t07 t07Var = em4Var.k;
+                long[] jArr = (long[]) t07Var.b;
+                long[] jArr2 = (long[]) t07Var.c;
+                int f = mhc.f(jArr, mhc.j((em4Var.e * j) / 1000000, 0L, em4Var.j - 1), false);
                 if (f == -1) {
                     j3 = 0;
                     j2 = 0;
@@ -67,27 +67,27 @@ public class ad0 implements t3a {
                     j2 = jArr[f];
                     j3 = jArr2[f];
                 }
-                int i2 = fm4Var.e;
+                int i2 = em4Var.e;
                 long j4 = (j2 * 1000000) / i2;
                 long j5 = this.b;
-                v3a v3aVar = new v3a(j4, j3 + j5);
+                w3a w3aVar = new w3a(j4, j3 + j5);
                 if (j4 == j || f == jArr.length - 1) {
-                    return new s3a(v3aVar, v3aVar);
+                    return new t3a(w3aVar, w3aVar);
                 }
                 int i3 = f + 1;
-                return new s3a(v3aVar, new v3a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
+                return new t3a(w3aVar, new w3a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
             default:
-                return (s3a) obj;
+                return (t3a) obj;
         }
     }
 
-    @Override // t3a
+    @Override // u3a
     public final long h() {
         switch (this.a) {
             case 0:
                 return this.b;
             case 1:
-                return ((fm4) this.c).b();
+                return ((em4) this.c).b();
             default:
                 return this.b;
         }

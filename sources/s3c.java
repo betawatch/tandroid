@@ -1,20 +1,36 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class s3c {
-    public int a = -1;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public int f;
-    public TLRPC.Message g;
-    public ArrayList h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
+public final class s3c implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ x3c c;
+
+    public s3c(x3c x3cVar, long j, int i) {
+        this.c = x3cVar;
+        this.a = j;
+        this.b = i;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+            x3c x3cVar = this.c;
+            fg7 messagesController = x3cVar.getMessagesController();
+            int i = tL_messages_affectedHistory.pts;
+            int i2 = tL_messages_affectedHistory.pts_count;
+            long j = this.a;
+            messagesController.V3(i, i2, j);
+            int i3 = tL_messages_affectedHistory.offset;
+            if (i3 > 0) {
+                x3cVar.c(this.b, i3, j);
+            }
+        }
+    }
 }

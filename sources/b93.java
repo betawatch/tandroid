@@ -2,17 +2,17 @@
 
 import android.util.Log;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class b93 extends alb implements hu4 {
+public final class b93 extends blb implements gu4 {
     public final /* synthetic */ byte a;
     public /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b93(iea ieaVar, dy2 dy2Var) {
+    public b93(jea jeaVar, dy2 dy2Var) {
         super(2, dy2Var);
         this.a = (byte) 2;
-        this.b = ieaVar;
+        this.b = jeaVar;
     }
 
     @Override // ag0
@@ -27,22 +27,22 @@ public final class b93 extends alb implements hu4 {
                 b93Var2.b = obj;
                 return b93Var2;
             default:
-                return new b93((iea) this.b, dy2Var);
+                return new b93((jea) this.b, dy2Var);
         }
     }
 
-    @Override // hu4
+    @Override // gu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         switch (b) {
             case 0:
-                return ((b93) create((g5b) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((b93) create((h5b) obj, (dy2) obj2)).invokeSuspend(lecVar);
             case 1:
-                ((b93) create((String) obj, (dy2) obj2)).invokeSuspend(jecVar);
-                return jecVar;
+                ((b93) create((String) obj, (dy2) obj2)).invokeSuspend(lecVar);
+                return lecVar;
             default:
-                return ((b93) create((iea) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((b93) create((jea) obj, (dy2) obj2)).invokeSuspend(lecVar);
         }
     }
 
@@ -50,15 +50,15 @@ public final class b93 extends alb implements hu4 {
     public final Object invokeSuspend(Object obj) {
         switch (this.a) {
             case 0:
-                l3f.b(obj);
-                return Boolean.valueOf(!(((g5b) this.b) instanceof tj4));
+                m3f.b(obj);
+                return Boolean.valueOf(!(((h5b) this.b) instanceof tj4));
             case 1:
-                l3f.b(obj);
+                m3f.b(obj);
                 Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return jec.a;
+                return lec.a;
             default:
-                l3f.b(obj);
-                return (iea) this.b;
+                m3f.b(obj);
+                return (jea) this.b;
         }
     }
 

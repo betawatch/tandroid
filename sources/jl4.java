@@ -40,9 +40,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, ik0, pcb {
+public final class jl4 implements m19, lo4, d22, ts5, lva, b25, zi0, g59, n19, ik0, qcb {
     public final /* synthetic */ byte a;
     public Object b;
     public Object c;
@@ -56,23 +56,23 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         }
     }
 
-    @Override // pcb
+    @Override // qcb
     public final Closeable A(MediaExtractor mediaExtractor) {
-        qcb qcbVar = new qcb(((Long) this.c).longValue(), (Uri) this.b);
-        mediaExtractor.setDataSource(qcbVar);
-        return qcbVar;
+        rcb rcbVar = new rcb(((Long) this.c).longValue(), (Uri) this.b);
+        mediaExtractor.setDataSource(rcbVar);
+        return rcbVar;
     }
 
     public final void B(int i) {
         zi2 zi2Var = (zi2) this.b;
         zi2Var.getClass();
         try {
-            xwe xweVar = (xwe) zi2Var.a;
-            Parcel R = xweVar.R();
+            ywe yweVar = (ywe) zi2Var.a;
+            Parcel R = yweVar.R();
             R.writeInt(i);
-            xweVar.V(R, 11);
+            yweVar.V(R, 11);
         } catch (RemoteException e) {
-            s5d.k(e);
+            u5d.k(e);
         }
     }
 
@@ -86,12 +86,12 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         zi2 zi2Var = (zi2) this.b;
         zi2Var.getClass();
         try {
-            xwe xweVar = (xwe) zi2Var.a;
-            Parcel R = xweVar.R();
+            ywe yweVar = (ywe) zi2Var.a;
+            Parcel R = yweVar.R();
             R.writeDouble(d);
-            xweVar.V(R, 5);
+            yweVar.V(R, 5);
         } catch (RemoteException e) {
-            s5d.k(e);
+            u5d.k(e);
         }
     }
 
@@ -99,37 +99,37 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         zi2 zi2Var = (zi2) this.b;
         zi2Var.getClass();
         try {
-            xwe xweVar = (xwe) zi2Var.a;
-            Parcel R = xweVar.R();
+            ywe yweVar = (ywe) zi2Var.a;
+            Parcel R = yweVar.R();
             R.writeInt(i);
-            xweVar.V(R, 9);
+            yweVar.V(R, 9);
         } catch (RemoteException e) {
-            s5d.k(e);
+            u5d.k(e);
         }
     }
 
     @Override // ik0
-    public final bb6 G(rw6 rw6Var) {
-        bb6 G = ((dd) this.b).G(rw6Var);
+    public final bb6 G(qw6 qw6Var) {
+        bb6 G = ((dd) this.b).G(qw6Var);
         if (G == null) {
             return null;
         }
-        return e4.o(G, new ct4(this, (byte) 2));
+        return e4.o(G, new bt4(this, (byte) 2));
     }
 
     @Override // ik0
     public final bb6 O(byte[] bArr) {
-        return e4.o(((dd) this.b).O(bArr), new ct4(this, (byte) 2));
+        return e4.o(((dd) this.b).O(bArr), new bt4(this, (byte) 2));
     }
 
-    @Override // e59
-    public final void a(d59 d59Var, int i) {
+    @Override // g59
+    public final void a(f59 f59Var, int i) {
         int[] iArr = (int[]) this.c;
         try {
-            d59Var.read((byte[]) this.b, iArr[0], i);
+            f59Var.read((byte[]) this.b, iArr[0], i);
             iArr[0] = iArr[0] + i;
         } finally {
-            d59Var.close();
+            f59Var.close();
         }
     }
 
@@ -137,72 +137,72 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
     public final yi0 b(ic3 ic3Var, long j) {
         long j2 = ic3Var.d;
         int min = (int) Math.min(20000L, ic3Var.c - j2);
-        m28 m28Var = (m28) this.c;
-        m28Var.K(min);
-        ic3Var.d(m28Var.a, 0, min, false);
+        n28 n28Var = (n28) this.c;
+        n28Var.K(min);
+        ic3Var.d(n28Var.a, 0, min, false);
         int i = -1;
         int i2 = -1;
         long j3 = -9223372036854775807L;
-        while (m28Var.a() >= 4) {
-            if (cm4.b(m28Var.b, m28Var.a) != 442) {
-                m28Var.O(1);
+        while (n28Var.a() >= 4) {
+            if (bm4.b(n28Var.b, n28Var.a) != 442) {
+                n28Var.O(1);
             } else {
-                m28Var.O(4);
-                long c = i29.c(m28Var);
+                n28Var.O(4);
+                long c = j29.c(n28Var);
                 if (c != -9223372036854775807L) {
-                    long b = ((xxb) this.b).b(c);
+                    long b = ((zxb) this.b).b(c);
                     if (b > j) {
                         return j3 == -9223372036854775807L ? new yi0(b, -1, j2) : new yi0(-9223372036854775807L, 0, j2 + i2);
                     }
                     long j4 = b + 100000;
-                    int i3 = m28Var.b;
+                    int i3 = n28Var.b;
                     if (j4 > j) {
                         return new yi0(-9223372036854775807L, 0, j2 + i3);
                     }
                     i2 = i3;
                     j3 = b;
                 }
-                int i4 = m28Var.c;
-                if (m28Var.a() >= 10) {
-                    m28Var.O(9);
-                    int A = m28Var.A() & 7;
-                    if (m28Var.a() >= A) {
-                        m28Var.O(A);
-                        if (m28Var.a() >= 4) {
-                            if (cm4.b(m28Var.b, m28Var.a) == 443) {
-                                m28Var.O(4);
-                                int H = m28Var.H();
-                                if (m28Var.a() < H) {
-                                    m28Var.N(i4);
+                int i4 = n28Var.c;
+                if (n28Var.a() >= 10) {
+                    n28Var.O(9);
+                    int A = n28Var.A() & 7;
+                    if (n28Var.a() >= A) {
+                        n28Var.O(A);
+                        if (n28Var.a() >= 4) {
+                            if (bm4.b(n28Var.b, n28Var.a) == 443) {
+                                n28Var.O(4);
+                                int H = n28Var.H();
+                                if (n28Var.a() < H) {
+                                    n28Var.N(i4);
                                 } else {
-                                    m28Var.O(H);
+                                    n28Var.O(H);
                                 }
                             }
                             while (true) {
-                                if (m28Var.a() < 4) {
+                                if (n28Var.a() < 4) {
                                     break;
                                 }
-                                int b2 = cm4.b(m28Var.b, m28Var.a);
+                                int b2 = bm4.b(n28Var.b, n28Var.a);
                                 if (b2 == 442 || b2 == 441 || (b2 >>> 8) != 1) {
                                     break;
                                 }
-                                m28Var.O(4);
-                                if (m28Var.a() < 2) {
-                                    m28Var.N(i4);
+                                n28Var.O(4);
+                                if (n28Var.a() < 2) {
+                                    n28Var.N(i4);
                                     break;
                                 }
-                                m28Var.N(Math.min(m28Var.c, m28Var.b + m28Var.H()));
+                                n28Var.N(Math.min(n28Var.c, n28Var.b + n28Var.H()));
                             }
                         } else {
-                            m28Var.N(i4);
+                            n28Var.N(i4);
                         }
                     } else {
-                        m28Var.N(i4);
+                        n28Var.N(i4);
                     }
                 } else {
-                    m28Var.N(i4);
+                    n28Var.N(i4);
                 }
-                i = m28Var.b;
+                i = n28Var.b;
             }
         }
         return j3 != -9223372036854775807L ? new yi0(j3, -2, j2 + i) : yi0.d;
@@ -210,9 +210,9 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
 
     @Override // zi0
     public final void c() {
-        m28 m28Var = (m28) this.c;
-        byte[] bArr = jhc.b;
-        m28Var.L(bArr.length, bArr);
+        n28 n28Var = (n28) this.c;
+        byte[] bArr = mhc.b;
+        n28Var.L(bArr.length, bArr);
     }
 
     public final void d(int i, int i2, int i3) {
@@ -243,17 +243,17 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         d01VarArr[i].b = Math.min(d01VarArr[i4].b, d01VarArr[i6].b);
     }
 
-    @Override // c25
+    @Override // b25
     public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
         Paint paint = (Paint) this.b;
         PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) this.c;
-        qp8 qp8Var = premiumPreviewFragment.n0;
+        rp8 rp8Var = premiumPreviewFragment.n0;
         if (premiumPreviewFragment.i0) {
-            paint.setColor(premiumPreviewFragment.getThemedColor(ctb.a7));
+            paint.setColor(premiumPreviewFragment.getThemedColor(etb.a7));
             canvas.drawRect(f, f2, f3, f4, paint);
         } else {
-            qp8Var.d(0, (-premiumPreviewFragment.e0.getMeasuredWidth()) * 0.1f * premiumPreviewFragment.c0, 0, premiumPreviewFragment.e0.getMeasuredWidth(), 0.0f, premiumPreviewFragment.e0.getMeasuredHeight());
-            canvas.drawRect(f, f2, f3, f4, qp8Var.f);
+            rp8Var.d(0, (-premiumPreviewFragment.e0.getMeasuredWidth()) * 0.1f * premiumPreviewFragment.c0, 0, premiumPreviewFragment.e0.getMeasuredWidth(), 0.0f, premiumPreviewFragment.e0.getMeasuredHeight());
+            canvas.drawRect(f, f2, f3, f4, rp8Var.f);
         }
     }
 
@@ -266,10 +266,10 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         ((long[]) this.c)[i2] = j;
     }
 
-    @Override // us5
-    public final ts5 f1(ap4 ap4Var) {
+    @Override // ts5
+    public final ss5 f1(zo4 zo4Var) {
         ArrayList arrayList = (ArrayList) this.c;
-        ArrayList arrayList2 = (ArrayList) ap4Var.b;
+        ArrayList arrayList2 = (ArrayList) zo4Var.b;
         int size = arrayList2 != null ? arrayList2.size() : 0;
         if (size > 0) {
             ArrayList arrayList3 = new ArrayList(arrayList.size() + size);
@@ -277,7 +277,7 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
             arrayList3.addAll(arrayList2);
             arrayList = arrayList3;
         }
-        return new mo6(ap4Var, (ArrayList) this.b, arrayList);
+        return new lo6(zo4Var, (ArrayList) this.b, arrayList);
     }
 
     public final void g() {
@@ -285,29 +285,29 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         this.c = null;
     }
 
-    @Override // m19
+    @Override // n19
     public final Object get() {
         switch (this.a) {
             case 0:
-                Context context = (Context) ((fo3) this.b).b;
-                qy2 qy2Var = (qy2) ((fo3) this.c).b;
+                Context context = (Context) ((eo3) this.b).b;
+                qy2 qy2Var = (qy2) ((eo3) this.c).b;
                 context.getClass();
                 qy2Var.getClass();
-                return hl4.a(jpf.d, new ac9((Object) new ry2((byte) 1), (byte) 2), ike.a(qy2Var), new gl4(context, (byte) 0));
+                return hl4.a(kpf.d, new bc9((Object) new ry2((byte) 1), (byte) 2), jke.a(qy2Var), new gl4(context, (byte) 0));
             case 23:
-                mge mgeVar = new mge();
-                qcf qcfVar = new qcf((byte) 28);
+                nge ngeVar = new nge();
+                rcf rcfVar = new rcf((byte) 28);
                 Object obj = ((f33) this.b).get();
-                m19 m19Var = (m19) this.c;
-                return new ww9(mgeVar, qcfVar, ca0.f, (az9) obj, m19Var);
+                n19 n19Var = (n19) this.c;
+                return new xw9(ngeVar, rcfVar, ca0.f, (bz9) obj, n19Var);
             default:
-                return new yfa((xga) ((l19) this.b).get(), (xga) ((l19) this.c).get());
+                return new zfa((yga) ((m19) this.b).get(), (yga) ((m19) this.c).get());
         }
     }
 
     public final void h(String str, PrintWriter printWriter) {
-        zd6 zd6Var = (zd6) this.c;
-        if (zd6Var.b.c <= 0) {
+        yd6 yd6Var = (yd6) this.c;
+        if (yd6Var.b.c <= 0) {
             return;
         }
         printWriter.print(str);
@@ -315,16 +315,16 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         String concat = str.concat("    ");
         int i = 0;
         while (true) {
-            jta jtaVar = zd6Var.b;
-            if (i >= jtaVar.c) {
+            kta ktaVar = yd6Var.b;
+            if (i >= ktaVar.c) {
                 return;
             }
-            yd6 yd6Var = (yd6) jtaVar.b[i];
+            xd6 xd6Var = (xd6) ktaVar.b[i];
             printWriter.print(str);
             printWriter.print("  #");
-            printWriter.print(zd6Var.b.a[i]);
+            printWriter.print(yd6Var.b.a[i]);
             printWriter.print(": ");
-            printWriter.println(yd6Var.toString());
+            printWriter.println(xd6Var.toString());
             printWriter.print(concat);
             printWriter.print("mId=");
             printWriter.print(0);
@@ -332,52 +332,52 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
             printWriter.println((Object) null);
             printWriter.print(concat);
             printWriter.print("mLoader=");
-            printWriter.println(yd6Var.l);
-            eed eedVar = yd6Var.l;
+            printWriter.println(xd6Var.l);
+            fed fedVar = xd6Var.l;
             String concat2 = concat.concat("  ");
-            eedVar.getClass();
+            fedVar.getClass();
             printWriter.print(concat2);
             printWriter.print("mId=");
             printWriter.print(0);
             printWriter.print(" mListener=");
-            printWriter.println(eedVar.a);
-            if (eedVar.b || eedVar.e) {
+            printWriter.println(fedVar.a);
+            if (fedVar.b || fedVar.e) {
                 printWriter.print(concat2);
                 printWriter.print("mStarted=");
-                printWriter.print(eedVar.b);
+                printWriter.print(fedVar.b);
                 printWriter.print(" mContentChanged=");
-                printWriter.print(eedVar.e);
+                printWriter.print(fedVar.e);
                 printWriter.print(" mProcessingChange=");
                 printWriter.println(false);
             }
-            if (eedVar.c || eedVar.d) {
+            if (fedVar.c || fedVar.d) {
                 printWriter.print(concat2);
                 printWriter.print("mAbandoned=");
-                printWriter.print(eedVar.c);
+                printWriter.print(fedVar.c);
                 printWriter.print(" mReset=");
-                printWriter.println(eedVar.d);
+                printWriter.println(fedVar.d);
             }
-            if (eedVar.g != null) {
+            if (fedVar.g != null) {
                 printWriter.print(concat2);
                 printWriter.print("mTask=");
-                printWriter.print(eedVar.g);
+                printWriter.print(fedVar.g);
                 printWriter.print(" waiting=");
-                eedVar.g.getClass();
+                fedVar.g.getClass();
                 printWriter.println(false);
             }
-            if (eedVar.h != null) {
+            if (fedVar.h != null) {
                 printWriter.print(concat2);
                 printWriter.print("mCancellingTask=");
-                printWriter.print(eedVar.h);
+                printWriter.print(fedVar.h);
                 printWriter.print(" waiting=");
-                eedVar.h.getClass();
+                fedVar.h.getClass();
                 printWriter.println(false);
             }
-            if (yd6Var.n != null) {
+            if (xd6Var.n != null) {
                 printWriter.print(concat);
                 printWriter.print("mCallbacks=");
-                printWriter.println(yd6Var.n);
-                z31 z31Var = yd6Var.n;
+                printWriter.println(xd6Var.n);
+                z31 z31Var = xd6Var.n;
                 String concat3 = concat.concat("  ");
                 z31Var.getClass();
                 printWriter.print(concat3);
@@ -386,10 +386,10 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
             }
             printWriter.print(concat);
             printWriter.print("mData=");
-            eed eedVar2 = yd6Var.l;
-            Object obj = yd6Var.e;
+            fed fedVar2 = xd6Var.l;
+            Object obj = xd6Var.e;
             Object obj2 = obj != cn7.k ? obj : null;
-            eedVar2.getClass();
+            fedVar2.getClass();
             StringBuilder sb = new StringBuilder(64);
             if (obj2 == null) {
                 sb.append("null");
@@ -403,7 +403,7 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
             printWriter.println(sb.toString());
             printWriter.print(concat);
             printWriter.print("mStarted=");
-            printWriter.println(yd6Var.c > 0);
+            printWriter.println(xd6Var.c > 0);
             i++;
         }
     }
@@ -510,48 +510,48 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
     /* JADX WARN: Removed duplicated region for block: B:16:0x0044  */
     /* JADX WARN: Removed duplicated region for block: B:29:? A[RETURN, SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:34:0x005f  */
-    @Override // mo4
+    @Override // lo4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object k(no4 no4Var, dy2 dy2Var) {
-        so4 so4Var;
+    public final Object k(mo4 mo4Var, dy2 dy2Var) {
+        ro4 ro4Var;
         int i;
         Throwable th;
-        zw9 zw9Var;
+        ax9 ax9Var;
         jl4 jl4Var;
-        mo4 mo4Var;
+        lo4 lo4Var;
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         zy2 zy2Var = zy2.a;
         switch (b) {
             case 1:
-                if (dy2Var instanceof so4) {
-                    so4Var = (so4) dy2Var;
-                    int i2 = so4Var.b;
+                if (dy2Var instanceof ro4) {
+                    ro4Var = (ro4) dy2Var;
+                    int i2 = ro4Var.b;
                     if ((i2 & TLObject.FLAG_31) != 0) {
-                        so4Var.b = i2 - TLObject.FLAG_31;
-                        Object obj = so4Var.a;
-                        i = so4Var.b;
+                        ro4Var.b = i2 - TLObject.FLAG_31;
+                        Object obj = ro4Var.a;
+                        i = ro4Var.b;
                         if (i != 0) {
-                            l3f.b(obj);
-                            zw9 zw9Var2 = new zw9(no4Var, so4Var.getContext());
+                            m3f.b(obj);
+                            ax9 ax9Var2 = new ax9(mo4Var, ro4Var.getContext());
                             try {
                                 a93 a93Var = (a93) this.b;
                                 try {
-                                    so4Var.d = this;
-                                    so4Var.e = no4Var;
-                                    so4Var.f = zw9Var2;
-                                    so4Var.b = 1;
-                                    if (a93Var.invoke(zw9Var2, so4Var) != zy2Var) {
+                                    ro4Var.d = this;
+                                    ro4Var.e = mo4Var;
+                                    ro4Var.f = ax9Var2;
+                                    ro4Var.b = 1;
+                                    if (a93Var.invoke(ax9Var2, ro4Var) != zy2Var) {
                                         jl4Var = this;
-                                        zw9Var = zw9Var2;
+                                        ax9Var = ax9Var2;
                                     }
                                     return zy2Var;
                                 } catch (Throwable th2) {
                                     th = th2;
-                                    zw9Var = zw9Var2;
-                                    zw9Var.releaseIntercepted();
+                                    ax9Var = ax9Var2;
+                                    ax9Var.releaseIntercepted();
                                     throw th;
                                 }
                             } catch (Throwable th3) {
@@ -560,52 +560,52 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
                         } else {
                             if (i != 1) {
                                 if (i == 2) {
-                                    l3f.b(obj);
-                                    return jecVar;
+                                    m3f.b(obj);
+                                    return lecVar;
                                 }
-                                qmb.g("call to 'resume' before 'invoke' with coroutine");
+                                rmb.g("call to 'resume' before 'invoke' with coroutine");
                                 return null;
                             }
-                            zw9Var = so4Var.f;
-                            no4Var = so4Var.e;
-                            jl4Var = so4Var.d;
+                            ax9Var = ro4Var.f;
+                            mo4Var = ro4Var.e;
+                            jl4Var = ro4Var.d;
                             try {
-                                l3f.b(obj);
+                                m3f.b(obj);
                             } catch (Throwable th4) {
                                 th = th4;
-                                zw9Var.releaseIntercepted();
+                                ax9Var.releaseIntercepted();
                                 throw th;
                             }
                         }
-                        zw9Var.releaseIntercepted();
-                        mo4Var = (mo4) jl4Var.c;
-                        so4Var.d = null;
-                        so4Var.e = null;
-                        so4Var.f = null;
-                        so4Var.b = 2;
-                        if (mo4Var.k(no4Var, so4Var) != zy2Var) {
-                            return jecVar;
+                        ax9Var.releaseIntercepted();
+                        lo4Var = (lo4) jl4Var.c;
+                        ro4Var.d = null;
+                        ro4Var.e = null;
+                        ro4Var.f = null;
+                        ro4Var.b = 2;
+                        if (lo4Var.k(mo4Var, ro4Var) != zy2Var) {
+                            return lecVar;
                         }
                         return zy2Var;
                     }
                 }
-                so4Var = new so4(this, dy2Var);
-                Object obj2 = so4Var.a;
-                i = so4Var.b;
+                ro4Var = new ro4(this, dy2Var);
+                Object obj2 = ro4Var.a;
+                i = ro4Var.b;
                 if (i != 0) {
                 }
-                zw9Var.releaseIntercepted();
-                mo4Var = (mo4) jl4Var.c;
-                so4Var.d = null;
-                so4Var.e = null;
-                so4Var.f = null;
-                so4Var.b = 2;
-                if (mo4Var.k(no4Var, so4Var) != zy2Var) {
+                ax9Var.releaseIntercepted();
+                lo4Var = (lo4) jl4Var.c;
+                ro4Var.d = null;
+                ro4Var.e = null;
+                ro4Var.f = null;
+                ro4Var.b = 2;
+                if (lo4Var.k(mo4Var, ro4Var) != zy2Var) {
                 }
                 return zy2Var;
             default:
-                Object k = ((ap4) this.b).k(new yo4(new fd9(), no4Var, (c93) this.c), dy2Var);
-                return k == zy2Var ? k : jecVar;
+                Object k = ((zo4) this.b).k(new xo4(new gd9(), mo4Var, (c93) this.c), dy2Var);
+                return k == zy2Var ? k : lecVar;
         }
     }
 
@@ -622,30 +622,30 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
     public final boolean m(Long l) {
         boolean z;
         synchronized (((HashMap) this.c)) {
-            kd9 kd9Var = (kd9) ((HashMap) this.c).get(l);
-            z = (kd9Var == null || kd9Var.isEmpty()) ? false : true;
+            ld9 ld9Var = (ld9) ((HashMap) this.c).get(l);
+            z = (ld9Var == null || ld9Var.isEmpty()) ? false : true;
         }
         return z;
     }
 
-    @Override // kva
+    @Override // lva
     public final StackTraceElement[] n(StackTraceElement[] stackTraceElementArr) {
         if (stackTraceElementArr.length <= 1024) {
             return stackTraceElementArr;
         }
-        kva[] kvaVarArr = (kva[]) this.b;
+        lva[] lvaVarArr = (lva[]) this.b;
         StackTraceElement[] stackTraceElementArr2 = stackTraceElementArr;
         for (int i = 0; i < 1; i++) {
-            kva kvaVar = kvaVarArr[i];
+            lva lvaVar = lvaVarArr[i];
             if (stackTraceElementArr2.length <= 1024) {
                 break;
             }
-            stackTraceElementArr2 = kvaVar.n(stackTraceElementArr);
+            stackTraceElementArr2 = lvaVar.n(stackTraceElementArr);
         }
         return stackTraceElementArr2.length > 1024 ? ((dk7) this.c).n(stackTraceElementArr2) : stackTraceElementArr2;
     }
 
-    @Override // pcb
+    @Override // qcb
     public final String o() {
         return "tg|" + ((Uri) this.b).getQueryParameter("id") + "|" + ((Long) this.c);
     }
@@ -659,7 +659,7 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         try {
             JSONObject jSONObject = new JSONObject();
             jSONObject.put("Fid", sa0Var.a);
-            jSONObject.put("Status", yo8.F(sa0Var.b));
+            jSONObject.put("Status", zo8.F(sa0Var.b));
             jSONObject.put("AuthToken", sa0Var.c);
             jSONObject.put("RefreshToken", sa0Var.d);
             jSONObject.put("TokenCreationEpochInSecs", sa0Var.f);
@@ -679,10 +679,10 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         }
     }
 
-    public final boolean r(y17 y17Var, String str) {
-        int i = y17Var.b;
+    public final boolean r(x17 x17Var, String str) {
+        int i = x17Var.b;
         Context context = (Context) this.b;
-        return i < 0 ? context.getPackageManager().checkPermission(str, y17Var.a) == 0 : context.checkPermission(str, i, y17Var.c) == 0;
+        return i < 0 ? context.getPackageManager().checkPermission(str, x17Var.a) == 0 : context.checkPermission(str, i, x17Var.c) == 0;
     }
 
     public final void s(int i) {
@@ -726,7 +726,7 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
                 sb.append("LoaderManager{");
                 sb.append(Integer.toHexString(System.identityHashCode(this)));
                 sb.append(" in ");
-                Class<?> cls = ((l66) this.b).getClass();
+                Class<?> cls = ((k66) this.b).getClass();
                 sb.append(cls.getSimpleName());
                 sb.append("{");
                 sb.append(Integer.toHexString(System.identityHashCode(cls)));
@@ -838,9 +838,9 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         String optString4 = jSONObject.optString("FisError", null);
         int i = sa0.h;
         byte b = (byte) (((byte) (0 | 2)) | 1);
-        int i2 = yo8.G(5)[optInt];
+        int i2 = zo8.G(5)[optInt];
         if (i2 == 0) {
-            s5d.j("Null registrationStatus");
+            u5d.j("Null registrationStatus");
             return null;
         }
         byte b2 = (byte) (((byte) (b | 2)) | 1);
@@ -857,7 +857,7 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         if ((b2 & 2) == 0) {
             sb.append(" tokenCreationEpochInSecs");
         }
-        qmb.g(et2.n("Missing required properties:", sb));
+        rmb.g(et2.n("Missing required properties:", sb));
         return null;
     }
 
@@ -865,11 +865,11 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         zi2 zi2Var = (zi2) this.b;
         zi2Var.getClass();
         try {
-            xwe xweVar = (xwe) zi2Var.a;
-            xweVar.V(xweVar.R(), 1);
-            ((n35) this.c).c.remove(zi2Var);
+            ywe yweVar = (ywe) zi2Var.a;
+            yweVar.V(yweVar.R(), 1);
+            ((m35) this.c).c.remove(zi2Var);
         } catch (RemoteException e) {
-            s5d.k(e);
+            u5d.k(e);
         }
     }
 
@@ -881,16 +881,16 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
             if (selectedPhotos.isEmpty()) {
                 return;
             }
-            sr6 sr6Var = (sr6) selectedPhotos.values().iterator().next();
-            String str = sr6Var.h;
+            rr6 rr6Var = (rr6) selectedPhotos.values().iterator().next();
+            String str = rr6Var.h;
             if (str == null) {
-                str = sr6Var.I;
+                str = rr6Var.I;
             }
-            z16 z16Var = (z16) this.c;
-            z16Var.a0(z16Var.d0(str, true));
+            y16 y16Var = (y16) this.c;
+            y16Var.a0(y16Var.d0(str, true));
             j22Var.dismiss();
         } catch (Throwable th) {
-            ae4.g(th, true);
+            zd4.g(th, true);
         }
     }
 
@@ -939,9 +939,9 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         }
     }
 
-    public jl4(kva[] kvaVarArr) {
+    public jl4(lva[] lvaVarArr) {
         this.a = (byte) 12;
-        this.b = kvaVarArr;
+        this.b = lvaVarArr;
         this.c = new dk7((byte) 22);
     }
 
@@ -951,10 +951,10 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         this.b = executorService;
     }
 
-    public jl4(l66 l66Var, umc umcVar) {
+    public jl4(k66 k66Var, ymc ymcVar) {
         this.a = (byte) 7;
-        this.b = l66Var;
-        this.c = (zd6) new wm8(umcVar, zd6.d).r(zd6.class);
+        this.b = k66Var;
+        this.c = (yd6) new xm8(ymcVar, yd6.d).r(yd6.class);
     }
 
     public jl4(byte[] bArr) {
@@ -962,10 +962,10 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         this.b = bArr;
     }
 
-    public jl4(xxb xxbVar) {
+    public jl4(zxb zxbVar) {
         this.a = (byte) 18;
-        this.b = xxbVar;
-        this.c = new m28();
+        this.b = zxbVar;
+        this.c = new n28();
     }
 
     public jl4(ik4 ik4Var) {
@@ -977,7 +977,7 @@ public final class jl4 implements l19, mo4, d22, us5, kva, c25, zi0, e59, m19, i
         this.a = b;
         switch (b) {
             case 29:
-                w1f.h(context);
+                x1f.h(context);
                 Resources resources = context.getResources();
                 this.b = resources;
                 this.c = resources.getResourcePackageName(R.string.common_google_play_services_unknown_issue);

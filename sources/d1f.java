@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class d1f implements gv7 {
-    public static final d1f a = new d1f();
+import java.util.Arrays;
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class d1f {
+    public final t0f a;
+    public final Integer b;
+
+    public /* synthetic */ d1f(xhb xhbVar) {
+        this.a = (t0f) xhbVar.b;
+        this.b = (Integer) xhbVar.c;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof d1f)) {
+            return false;
+        }
+        d1f d1fVar = (d1f) obj;
+        return s0f.a(this.a, d1fVar.a) && s0f.a(this.b, d1fVar.b) && s0f.a(null, null) && s0f.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

@@ -10,7 +10,7 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class j61 {
     public float A;
@@ -104,14 +104,14 @@ public final class j61 {
                 float f15 = 1.4142135f * f12;
                 float f16 = f11;
                 double S1 = gl.S1(f7 - f15, f8 + f15, sin);
-                float d = (float) yo8.d(l61.f(f14), S1, f);
+                float d = (float) zo8.d(l61.f(f14), S1, f);
                 float sin2 = (float) ((Math.sin(l61.f(f14)) * S1) + f2);
                 int i = width;
                 float f17 = O;
-                int max = (int) (Math.max(0.0f, Math.min(1.0f, gl.S1(1.0f, Math.min(zye.a(d, sin2, f3, f4) / gl.O(64.0f), 1.0f), f9) * nsb.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10))) * 255.0f);
+                int max = (int) (Math.max(0.0f, Math.min(1.0f, gl.S1(1.0f, Math.min(aze.a(d, sin2, f3, f4) / gl.O(64.0f), 1.0f), f9) * psb.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10))) * 255.0f);
                 Paint paint = this.a;
                 paint.setAlpha(max);
-                float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * nsb.A((float) (Math.sin(r10) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
+                float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * psb.A((float) (Math.sin(r10) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
                 canvas.save();
                 canvas.translate(d, sin2);
                 canvas.scale(sin3, sin3);

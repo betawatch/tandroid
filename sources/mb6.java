@@ -7,7 +7,7 @@ import java.util.HashSet;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class mb6 {
     public static int a = 198684;
@@ -25,13 +25,13 @@ public abstract class mb6 {
     public static volatile boolean m;
     public static HashSet n;
 
-    public static void a(shc shcVar) {
+    public static void a(vhc vhcVar) {
         HashSet hashSet = n;
         if (hashSet == null) {
             hashSet = new HashSet();
             n = hashSet;
         }
-        hashSet.add(shcVar);
+        hashSet.add(vhcVar);
     }
 
     public static int b() {
@@ -39,7 +39,7 @@ public abstract class mb6 {
         if (!m && (l == 0 || elapsedRealtime - l > 60000)) {
             m = true;
             l = elapsedRealtime;
-            Utilities.e.c(new pn3((byte) 23));
+            Utilities.e.c(new on3((byte) 23));
         }
         return k;
     }
@@ -81,13 +81,13 @@ public abstract class mb6 {
         }
         int d2 = d(false);
         if ((i2 & 16388) > 0) {
-            i2 = (i2 & (-16389)) | (bgc.n() ? 4 : TLObject.FLAG_14);
+            i2 = (i2 & (-16389)) | (dgc.n() ? 4 : TLObject.FLAG_14);
         }
         if ((i2 & 8200) > 0) {
-            i2 = (i2 & (-8201)) | (bgc.n() ? 8 : TLObject.FLAG_13);
+            i2 = (i2 & (-8201)) | (dgc.n() ? 8 : TLObject.FLAG_13);
         }
         if ((i2 & 4112) > 0) {
-            i2 = (i2 & (-4113)) | (bgc.n() ? 16 : TLObject.FLAG_12);
+            i2 = (i2 & (-4113)) | (dgc.n() ? 16 : TLObject.FLAG_12);
         }
         return (d2 & i2) > 0;
     }
@@ -100,10 +100,10 @@ public abstract class mb6 {
     public static void g() {
         int i2 = c;
         int i3 = f;
-        if (vja.o() == 0) {
+        if (wja.o() == 0) {
             i2 = a;
             i3 = d;
-        } else if (vja.o() == 1) {
+        } else if (wja.o() == 1) {
             i2 = b;
             i3 = e;
         }
@@ -128,7 +128,7 @@ public abstract class mb6 {
                 }
             } else {
                 if (e1.contains("light_mode")) {
-                    i2 = (e1.getInt("light_mode", vja.o() == 0 ? 1 : 0) & 1) > 0 ? a : c;
+                    i2 = (e1.getInt("light_mode", wja.o() == 0 ? 1 : 0) & 1) > 0 ? a : c;
                 }
                 if (e1.contains("loopStickers")) {
                     i2 = e1.getBoolean("loopStickers", true) ? i2 | 2 : i2 & (-3);
@@ -161,11 +161,11 @@ public abstract class mb6 {
             if (intExtra < 0 || intExtra2 <= 0) {
                 return;
             }
-            int b2 = aze.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
+            int b2 = bze.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
             l = SystemClock.elapsedRealtime();
             if (k != b2) {
                 k = b2;
-                gl.d3(new pn3((byte) 24));
+                gl.d3(new on3((byte) 24));
             }
         }
     }
@@ -176,12 +176,12 @@ public abstract class mb6 {
             vl.t();
         }
         if ((i4 & 32) > 0) {
-            int[] iArr = ilb.u;
-            ilb.A = e(32);
-            ctb.s1(true);
+            int[] iArr = jlb.u;
+            jlb.A = e(32);
+            etb.s1(true);
         }
-        if (azd.a(i4, 256) || azd.a(i4, 262144)) {
-            k15.f();
+        if (bzd.a(i4, 256) || bzd.a(i4, 262144)) {
+            j15.f();
         }
     }
 

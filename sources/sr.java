@@ -7,7 +7,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class sr extends BroadcastReceiver {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final class sr extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    vd4.K.c(new agc((byte) 17, vd4.H(i), p));
+                    ud4.K.c(new cgc((byte) 17, ud4.H(i), p));
                 }
                 break;
             case 1:
@@ -42,18 +42,18 @@ public final class sr extends BroadcastReceiver {
             default:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (r11.a) {
-                        ae4.b("screen off");
+                        zd4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(bgc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(dgc.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (r11.a) {
-                        ae4.b("screen on");
+                        zd4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(bgc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(dgc.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                nr7.e().k(nr7.N4, new Object[0]);
+                or7.e().k(or7.N4, new Object[0]);
                 break;
         }
     }

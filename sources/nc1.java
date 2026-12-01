@@ -5,7 +5,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class nc1 {
     public final int a;
@@ -15,8 +15,8 @@ public final class nc1 {
     public final lm e;
     public final RectF f;
     public String g;
-    public spb h;
-    public spb i;
+    public upb h;
+    public upb i;
     public float j;
     public boolean k;
     public final /* synthetic */ oc1 l;
@@ -44,20 +44,20 @@ public final class nc1 {
     }
 
     public final void b(String str) {
-        spb spbVar;
+        upb upbVar;
         if (TextUtils.equals(str, this.g)) {
             return;
         }
         this.g = str;
         oc1 oc1Var = this.l;
         if (str == null) {
-            spbVar = null;
+            upbVar = null;
         } else {
-            spb spbVar2 = new spb(str, 14.0f, gl.o());
-            spbVar2.p = m00.d(110.0f, oc1Var.getWidth(), gl.M(40.0f));
-            spbVar = spbVar2;
+            upb upbVar2 = new upb(str, 14.0f, gl.o());
+            upbVar2.p = m00.d(110.0f, oc1Var.getWidth(), gl.M(40.0f));
+            upbVar = upbVar2;
         }
-        this.h = spbVar;
+        this.h = upbVar;
         oc1Var.invalidate();
     }
 }

@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzab extends alb implements hu4 {
+final class zzab extends blb implements gu4 {
     final /* synthetic */ zzxp zza;
     final /* synthetic */ zzad zzb;
 
@@ -21,14 +21,14 @@ final class zzab extends alb implements hu4 {
         return new zzab(this.zza, this.zzb, dy2Var);
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzab) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzab) create((zzhk) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     @Override // ag0
     public final Object invokeSuspend(Object obj) {
-        l3f.b(obj);
+        m3f.b(obj);
         zzxp zzxpVar = this.zza;
         int length = zzxpVar.zzl().length();
         zzad zzadVar = this.zzb;
@@ -40,6 +40,6 @@ final class zzab extends alb implements hu4 {
         Map singletonMap = Collections.singletonMap("_GRECAPTCHA_KC", zzxpVar.zzl());
         singletonMap.getClass();
         zzb.zzb(singletonMap);
-        return jec.a;
+        return lec.a;
     }
 }

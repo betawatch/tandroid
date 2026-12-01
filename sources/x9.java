@@ -5,7 +5,7 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class x9 extends Drawable {
     public final /* synthetic */ byte a;
@@ -18,7 +18,7 @@ public final class x9 extends Drawable {
             case 2:
                 break;
             default:
-                this.b = nr7.d4;
+                this.b = or7.d4;
                 break;
         }
     }
@@ -119,7 +119,7 @@ public final class x9 extends Drawable {
 
     public x9(zx zxVar) {
         this.a = (byte) 1;
-        this.b = nr7.d4;
+        this.b = or7.d4;
         this.c = zxVar;
     }
 

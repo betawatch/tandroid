@@ -1,47 +1,39 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ev4 extends AnimatorListenerAdapter {
+public final /* synthetic */ class ev4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hv4 b;
+    public final /* synthetic */ fv4 b;
 
-    public /* synthetic */ ev4(hv4 hv4Var, byte b) {
+    public /* synthetic */ ev4(fv4 fv4Var, byte b) {
         this.a = b;
-        this.b = hv4Var;
+        this.b = fv4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        hv4 hv4Var = this.b;
+        fv4 fv4Var = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                hv4Var.b.d = 0.0f;
-                hv4Var.e0 = null;
-                hv4Var.j(hv4Var.M);
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                hv4Var.b.d = 0.0f;
-                hv4Var.e0 = null;
-                hv4Var.j(hv4Var.M);
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                hv4Var.b.d = 0.0f;
-                hv4Var.e0 = null;
-                hv4Var.j(hv4Var.M);
+                if (fv4Var.d.K == fv4Var) {
+                    fv4Var.d.a0 = false;
+                    fv4Var.d.b0 = null;
+                    fv4Var.d.h();
+                    break;
+                }
                 break;
             default:
-                super.onAnimationEnd(animator);
-                hv4Var.b.d = 0.0f;
-                hv4Var.e0 = null;
-                hv4Var.j(hv4Var.M);
+                if (fv4Var.d.K == fv4Var && !fv4Var.b) {
+                    fv4Var.d.a0 = true;
+                    Runnable runnable = fv4Var.d.b0;
+                    fv4Var.d.b0 = null;
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
                 break;
         }
     }

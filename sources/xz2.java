@@ -6,45 +6,45 @@ import java.io.File;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class xz2 {
     public final v73 a;
-    public final v07 b;
+    public final u07 b;
 
-    public xz2(v73 v73Var, ef4 ef4Var) {
+    public xz2(v73 v73Var, df4 df4Var) {
         this.a = v73Var;
-        this.b = new v07(ef4Var);
+        this.b = new u07(df4Var);
     }
 
     public final String a(String str) {
         String substring;
-        v07 v07Var = this.b;
-        synchronized (v07Var) {
-            if (Objects.equals((String) v07Var.c, str)) {
-                return (String) v07Var.d;
+        u07 u07Var = this.b;
+        synchronized (u07Var) {
+            if (Objects.equals((String) u07Var.c, str)) {
+                return (String) u07Var.d;
             }
-            ef4 ef4Var = (ef4) v07Var.b;
-            wz2 wz2Var = v07.n;
-            File file = new File((File) ef4Var.d, str);
+            df4 df4Var = (df4) u07Var.b;
+            wz2 wz2Var = u07.n;
+            File file = new File((File) df4Var.d, str);
             file.mkdirs();
-            List g = ef4.g(file.listFiles(wz2Var));
+            List g = df4.g(file.listFiles(wz2Var));
             if (g.isEmpty()) {
                 substring = null;
                 Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
             } else {
-                substring = ((File) Collections.min(g, v07.r)).getName().substring(4);
+                substring = ((File) Collections.min(g, u07.r)).getName().substring(4);
             }
             return substring;
         }
     }
 
     public final void b(String str) {
-        v07 v07Var = this.b;
-        synchronized (v07Var) {
-            if (!Objects.equals((String) v07Var.c, str)) {
-                v07.e0((ef4) v07Var.b, str, (String) v07Var.d);
-                v07Var.c = str;
+        u07 u07Var = this.b;
+        synchronized (u07Var) {
+            if (!Objects.equals((String) u07Var.c, str)) {
+                u07.e0((df4) u07Var.b, str, (String) u07Var.d);
+                u07Var.c = str;
             }
         }
     }

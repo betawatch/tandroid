@@ -3,16 +3,16 @@
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class nj4 extends soe {
+public final class nj4 extends toe {
     public final /* synthetic */ sj4 a;
 
     public nj4(sj4 sj4Var) {
         this.a = sj4Var;
     }
 
-    @Override // soe
+    @Override // toe
     public final boolean b(int i, int i2) {
         sj4 sj4Var = this.a;
         qj4 qj4Var = (qj4) sj4Var.g3.get(i);
@@ -38,12 +38,12 @@ public final class nj4 extends soe {
         return (tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id;
     }
 
-    @Override // soe
+    @Override // toe
     public final int c() {
         return this.a.f3.size();
     }
 
-    @Override // soe
+    @Override // toe
     public final int d() {
         return this.a.g3.size();
     }

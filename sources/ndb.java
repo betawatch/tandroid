@@ -1,39 +1,28 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ndb implements Runnable {
+public final /* synthetic */ class ndb implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rdb b;
+    public final /* synthetic */ tdb b;
 
-    public /* synthetic */ ndb(rdb rdbVar, byte b) {
+    public /* synthetic */ ndb(tdb tdbVar, byte b) {
         this.a = b;
-        this.b = rdbVar;
+        this.b = tdbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        rdb rdbVar = this.b;
+        tdb tdbVar = this.b;
         switch (b) {
             case 0:
-                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
-                getwebpagepreview.message = rdbVar.P1.d.getText().toString();
-                rdbVar.Z1 = ConnectionsManager.getInstance(rdbVar.a).sendRequest(getwebpagepreview, new ru9(rdbVar, (byte) 13));
-                break;
-            case 1:
-                rdbVar.X0();
+                tdbVar.U0();
                 break;
             default:
-                iv3 iv3Var = rdbVar.P1;
-                if (rdbVar.isShowing()) {
-                    iv3Var.d.requestFocus();
-                    gl.F3(iv3Var.d);
-                    break;
-                }
+                tdbVar.X0();
                 break;
         }
     }

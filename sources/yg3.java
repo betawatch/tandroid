@@ -14,9 +14,9 @@ import android.view.ViewGroup;
 import android.view.Window;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class yg3 extends gr4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
+public class yg3 extends fr4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
     public Handler l0;
     public boolean u0;
     public Dialog w0;
@@ -31,10 +31,10 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
     public boolean r0 = true;
     public boolean s0 = true;
     public int t0 = -1;
-    public final tr9 v0 = new tr9((Object) this, (byte) 29);
+    public final vr9 v0 = new vr9((Object) this, (byte) 29);
     public boolean A0 = false;
 
-    @Override // gr4
+    @Override // fr4
     public final void B() {
         this.V = true;
         Dialog dialog = this.w0;
@@ -50,7 +50,7 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
         }
     }
 
-    @Override // gr4
+    @Override // fr4
     public final void C() {
         this.V = true;
         if (!this.z0 && !this.y0) {
@@ -60,7 +60,7 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
     }
 
     /* JADX WARN: Removed duplicated region for block: B:22:0x0042 A[Catch: all -> 0x0067, TryCatch #0 {all -> 0x0067, blocks: (B:10:0x0017, B:12:0x0023, B:17:0x002c, B:19:0x0032, B:20:0x003a, B:22:0x0042, B:23:0x0049, B:25:0x0037, B:26:0x0061), top: B:9:0x0017 }] */
-    @Override // gr4
+    @Override // fr4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -107,14 +107,14 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
                     this.u0 = false;
                 }
             }
-            if (js4.K(2)) {
+            if (is4.K(2)) {
                 Log.d("FragmentManager", "get layout inflater for DialogFragment " + this + " from dialog context");
             }
             Dialog dialog = this.w0;
             if (dialog != null) {
                 return D.cloneInContext(dialog.getContext());
             }
-        } else if (js4.K(2)) {
+        } else if (is4.K(2)) {
             String str = "getting layout inflater for DialogFragment " + this;
             if (!this.s0) {
                 Log.d("FragmentManager", "mShowsDialog = false: ".concat(str));
@@ -125,7 +125,7 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
         return D;
     }
 
-    @Override // gr4
+    @Override // fr4
     public final void G(Bundle bundle) {
         Dialog dialog = this.w0;
         if (dialog != null) {
@@ -155,7 +155,7 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
         }
     }
 
-    @Override // gr4
+    @Override // fr4
     public final void H() {
         this.V = true;
         Dialog dialog = this.w0;
@@ -170,7 +170,7 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
         }
     }
 
-    @Override // gr4
+    @Override // fr4
     public void I() {
         this.V = true;
         Dialog dialog = this.w0;
@@ -179,7 +179,7 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
         }
     }
 
-    @Override // gr4
+    @Override // fr4
     public final void J(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         Bundle bundle2;
         super.J(layoutInflater, viewGroup, bundle);
@@ -215,25 +215,25 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
             ud0Var.e(true, true);
             return;
         }
-        js4 p = p();
+        is4 p = p();
         int i = this.t0;
         if (i < 0) {
-            ue6.j(mm9.j(i, "Bad id: "));
+            te6.i(nm9.j(i, "Bad id: "));
         } else {
-            p.y(new hs4(p, i), true);
+            p.y(new gs4(p, i), true);
             this.t0 = -1;
         }
     }
 
     public Dialog P() {
-        if (js4.K(3)) {
+        if (is4.K(3)) {
             Log.d("FragmentManager", "onCreateDialog called for DialogFragment " + this);
         }
         return new ur2(K(), this.q0);
     }
 
-    @Override // gr4
-    public final bte h() {
+    @Override // fr4
+    public final cte h() {
         return new xg3(this, new xg3(this));
     }
 
@@ -242,51 +242,51 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
         if (this.x0) {
             return;
         }
-        if (js4.K(3)) {
+        if (is4.K(3)) {
             Log.d("FragmentManager", "onDismiss called for DialogFragment " + this);
         }
         O(true);
     }
 
-    @Override // gr4
+    @Override // fr4
     public final void w() {
         this.V = true;
     }
 
-    @Override // gr4
+    @Override // fr4
     public final void y(Context context) {
         Object obj;
         super.y(context);
         cn7 cn7Var = this.f0;
         cn7Var.getClass();
         cn7.a("observeForever");
-        tr9 tr9Var = this.v0;
-        wc6 wc6Var = new wc6(cn7Var, tr9Var);
-        hx9 hx9Var = cn7Var.b;
-        ex9 h = hx9Var.h(tr9Var);
+        vr9 vr9Var = this.v0;
+        vc6 vc6Var = new vc6(cn7Var, vr9Var);
+        ix9 ix9Var = cn7Var.b;
+        fx9 h = ix9Var.h(vr9Var);
         if (h != null) {
             obj = h.b;
         } else {
-            ex9 ex9Var = new ex9(tr9Var, wc6Var);
-            hx9Var.d++;
-            ex9 ex9Var2 = hx9Var.b;
-            if (ex9Var2 == null) {
-                hx9Var.a = ex9Var;
-                hx9Var.b = ex9Var;
+            fx9 fx9Var = new fx9(vr9Var, vc6Var);
+            ix9Var.d++;
+            fx9 fx9Var2 = ix9Var.b;
+            if (fx9Var2 == null) {
+                ix9Var.a = fx9Var;
+                ix9Var.b = fx9Var;
             } else {
-                ex9Var2.c = ex9Var;
-                ex9Var.d = ex9Var2;
-                hx9Var.b = ex9Var;
+                fx9Var2.c = fx9Var;
+                fx9Var.d = fx9Var2;
+                ix9Var.b = fx9Var;
             }
             obj = null;
         }
-        yc6 yc6Var = (yc6) obj;
-        if (yc6Var instanceof xc6) {
-            ue6.j("Cannot add the same observer with different lifecycles");
+        xc6 xc6Var = (xc6) obj;
+        if (xc6Var instanceof wc6) {
+            te6.i("Cannot add the same observer with different lifecycles");
             return;
         }
-        if (yc6Var == null) {
-            wc6Var.a(true);
+        if (xc6Var == null) {
+            vc6Var.a(true);
         }
         if (this.z0) {
             return;
@@ -294,7 +294,7 @@ public class yg3 extends gr4 implements DialogInterface.OnCancelListener, Dialog
         this.y0 = false;
     }
 
-    @Override // gr4
+    @Override // fr4
     public void z(Bundle bundle) {
         super.z(bundle);
         this.l0 = new Handler();

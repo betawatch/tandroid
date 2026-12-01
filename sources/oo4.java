@@ -2,20 +2,17 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class oo4 extends ey2 {
-    public no4 a;
-    public kt8 b;
-    public k11 c;
-    public boolean d;
-    public /* synthetic */ Object e;
-    public int f;
+    public Throwable a;
+    public /* synthetic */ Object b;
+    public int c;
 
     @Override // ag0
     public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.f |= TLObject.FLAG_31;
-        return hse.a(null, null, false, this);
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return lse.a(null, null, null, this);
     }
 }

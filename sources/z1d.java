@@ -1,31 +1,60 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z1d implements OnFailureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o51 b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class z1d implements u3a {
+    public final ct9 a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    public /* synthetic */ z1d(o51 o51Var, byte b) {
-        this.a = b;
-        this.b = o51Var;
+    public z1d(ct9 ct9Var, int i, long j, long j2) {
+        this.a = ct9Var;
+        this.b = i;
+        this.c = j;
+        long j3 = (j2 - j) / ct9Var.c;
+        this.d = j3;
+        this.e = i(j3);
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        o51 o51Var = this.b;
-        switch (b) {
-            case 0:
-                ae4.d("wear-auth: /answer send failed: " + exc.getMessage());
-                o51Var.setLoading(false);
-                break;
-            default:
-                ae4.d("wear-auth: /token send failed: " + exc.getMessage());
-                o51Var.setLoading(false);
-                break;
+    @Override // u3a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // u3a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // u3a
+    public final t3a e(long j) {
+        ct9 ct9Var = this.a;
+        long j2 = this.d - 1;
+        long j3 = mhc.j((ct9Var.b * j) / (this.b * 1000000), 0L, j2);
+        int i = ct9Var.c;
+        long j4 = this.c;
+        long i2 = i(j3);
+        w3a w3aVar = new w3a(i2, (i * j3) + j4);
+        if (i2 >= j || j3 == j2) {
+            return new t3a(w3aVar, w3aVar);
         }
+        long j5 = j3 + 1;
+        return new t3a(w3aVar, new w3a(i(j5), (i * j5) + j4));
+    }
+
+    @Override // u3a
+    public final long h() {
+        return this.e;
+    }
+
+    public final long i(long j) {
+        long j2 = j * this.b;
+        long j3 = this.a.b;
+        String str = mhc.a;
+        return mhc.b0(j2, 1000000L, j3, RoundingMode.DOWN);
     }
 }

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzim extends alb implements hu4 {
+final class zzim extends blb implements gu4 {
     public static final /* synthetic */ int zze = 0;
     int zza;
     final /* synthetic */ zziz zzb;
@@ -27,19 +27,19 @@ final class zzim extends alb implements hu4 {
         return zzimVar;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzim) create((yy2) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzim) create((yy2) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     @Override // ag0
     public final Object invokeSuspend(Object obj) {
         Object zzh;
         int i = this.zza;
-        jec jecVar = jec.a;
-        l3f.b(obj);
+        lec lecVar = lec.a;
+        m3f.b(obj);
         if (i != 0) {
-            return jecVar;
+            return lecVar;
         }
         yy2 yy2Var = (yy2) this.zzf;
         while (true) {
@@ -49,8 +49,8 @@ final class zzim extends alb implements hu4 {
             }
             List list = this.zzc;
             if (zzizVar.zza() < list.size()) {
-                hy5 hy5Var = (hy5) yy2Var.c().get(qi5.c);
-                if (!(hy5Var != null ? hy5Var.isActive() : true)) {
+                gy5 gy5Var = (gy5) yy2Var.c().get(pi5.c);
+                if (!(gy5Var != null ? gy5Var.isActive() : true)) {
                     break;
                 }
                 zzzu zzzuVar = (zzzu) list.get(zzizVar.zza());
@@ -58,11 +58,11 @@ final class zzim extends alb implements hu4 {
                     zzip.zzf(this.zzd, zzzuVar, zzizVar);
                 } catch (Exception e) {
                     zzzuVar.zzk();
-                    qzd.a(zzzuVar.zzg());
+                    rzd.a(zzzuVar.zzg());
                     List zzj = zzzuVar.zzj();
                     final zzip zzipVar = this.zzd;
-                    vm2.f(zzj, null, null, null, new tt4(zzipVar) { // from class: com.google.android.recaptcha.internal.zzil
-                        @Override // tt4
+                    vm2.f(zzj, null, null, null, new st4(zzipVar) { // from class: com.google.android.recaptcha.internal.zzil
+                        @Override // st4
                         public final Object invoke(Object obj2) {
                             ((zzzt) obj2).getClass();
                             return "";
@@ -80,6 +80,6 @@ final class zzim extends alb implements hu4 {
                 break;
             }
         }
-        return jecVar;
+        return lecVar;
     }
 }

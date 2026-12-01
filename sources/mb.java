@@ -11,7 +11,7 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class mb implements n83 {
     public final n83 a;
@@ -26,9 +26,9 @@ public final class mb implements n83 {
     }
 
     @Override // n83
-    public final void addTransferListener(y7c y7cVar) {
-        y7cVar.getClass();
-        this.a.addTransferListener(y7cVar);
+    public final void addTransferListener(a8c a8cVar) {
+        a8cVar.getClass();
+        this.a.addTransferListener(a8cVar);
     }
 
     @Override // n83
@@ -64,11 +64,11 @@ public final class mb implements n83 {
                 r83Var.d = true;
                 return -1L;
             } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
-                qmb.h(e);
+                rmb.h(e);
                 return 0L;
             }
         } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
-            qmb.h(e2);
+            rmb.h(e2);
             return 0L;
         }
     }

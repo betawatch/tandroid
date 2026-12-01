@@ -5,7 +5,7 @@ import android.os.SystemClock;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class sx1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,15 +38,15 @@ public final class sx1 implements Runnable {
                 gl.e3(sx1Var, 100L);
                 return;
             case 1:
-                zo3 zo3Var = chatActivityEnterView.z6;
-                if (zo3Var == null || !zo3Var.d) {
+                yo3 yo3Var = chatActivityEnterView.z6;
+                if (yo3Var == null || !yo3Var.d) {
                     j = 0;
                 } else {
-                    long j3 = zo3Var.e;
+                    long j3 = yo3Var.e;
                     if (j3 == 0) {
                         j2 = 0;
                     } else {
-                        j2 = j3 + zo3Var.a + (zo3Var.C ? 180L : 0L);
+                        j2 = j3 + yo3Var.a + (yo3Var.C ? 180L : 0L);
                     }
                     j = j2 - SystemClock.uptimeMillis();
                 }
@@ -58,9 +58,9 @@ public final class sx1 implements Runnable {
                 chatActivityEnterView.B6 = false;
                 chatActivityEnterView.C6 = true;
                 chatActivityEnterView.E6 = SystemClock.uptimeMillis();
-                zo3 zo3Var2 = chatActivityEnterView.z6;
-                if (zo3Var2 != null) {
-                    zo3Var2.c();
+                yo3 yo3Var2 = chatActivityEnterView.z6;
+                if (yo3Var2 != null) {
+                    yo3Var2.c();
                 }
                 try {
                     chatActivityEnterView.E1();
@@ -74,8 +74,8 @@ public final class sx1 implements Runnable {
                 if (chatActivityEnterView.N2 || chatActivityEnterView.u3 || chatActivityEnterView.F0 == null || qx1Var == null) {
                     return;
                 }
-                io3 io3Var = chatActivityEnterView.j1;
-                if (io3Var == null || !io3Var.s()) {
+                ho3 ho3Var = chatActivityEnterView.j1;
+                if (ho3Var == null || !ho3Var.s()) {
                     if (chatActivityEnterView.F0.length() == 0) {
                         return;
                     }

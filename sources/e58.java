@@ -1,25 +1,61 @@
 // default package
 
-import java.util.TimerTask;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class e58 extends TimerTask {
-    public final /* synthetic */ f58 a;
+public final class e58 implements TextWatcher {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ h58 b;
 
-    public e58(f58 f58Var) {
-        this.a = f58Var;
+    public e58(h58 h58Var, int i) {
+        this.b = h58Var;
+        this.a = i;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        f58 f58Var = this.a;
-        if (f58Var.w == null) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        h58 h58Var = this.b;
+        if (h58Var.I || (length = editable.length()) < 1) {
             return;
         }
-        double currentTimeMillis = System.currentTimeMillis();
-        f58Var.E = (int) (f58Var.E - (currentTimeMillis - f58Var.G));
-        f58Var.G = currentTimeMillis;
-        gl.d3(new gg7(this, (byte) 28));
+        int i = this.a;
+        if (length > 1) {
+            String obj = editable.toString();
+            h58Var.I = true;
+            for (int i2 = 0; i2 < Math.min(h58Var.P - i, length); i2++) {
+                if (i2 == 0) {
+                    editable.replace(0, length, obj.substring(i2, i2 + 1));
+                } else {
+                    h58Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+                }
+            }
+            h58Var.I = false;
+        }
+        if (i != h58Var.P - 1) {
+            int i3 = i + 1;
+            EditTextBoldCursor editTextBoldCursor = h58Var.d[i3];
+            editTextBoldCursor.setSelection(editTextBoldCursor.length());
+            h58Var.d[i3].requestFocus();
+        }
+        int i4 = h58Var.P;
+        if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+            code = h58Var.getCode();
+            if (code.length() == h58Var.P) {
+                h58Var.h(null);
+            }
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

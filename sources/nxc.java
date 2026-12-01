@@ -1,38 +1,34 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class nxc implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ lhc c;
-    public final /* synthetic */ TL_wallet.walletTransaction d;
-    public final /* synthetic */ String e;
+    public final /* synthetic */ ohc c;
 
-    public /* synthetic */ nxc(WalletEngine2 walletEngine2, lhc lhcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
+    public /* synthetic */ nxc(WalletEngine2 walletEngine2, ohc ohcVar, byte b) {
         this.a = b;
         this.b = walletEngine2;
-        this.c = lhcVar;
-        this.d = wallettransaction;
-        this.e = str;
+        this.c = ohcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        lhc lhcVar = this.c;
+        ohc ohcVar = this.c;
         WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$emulateRotateKey$32(lhcVar, wallettransaction, str);
+                walletEngine2.lambda$emulateRotateKey$33(ohcVar);
+                break;
+            case 1:
+                walletEngine2.lambda$prepareSendNFT$27(ohcVar);
                 break;
             default:
-                walletEngine2.lambda$previewTonConnect$1(lhcVar, wallettransaction, str);
+                walletEngine2.lambda$balance$17(ohcVar);
                 break;
         }
     }

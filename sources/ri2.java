@@ -3,11 +3,11 @@
 import android.net.Uri;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ri2 {
     public final String a;
-    public final qw6 b;
+    public final pw6 b;
     public final Uri c;
     public final String d;
     public final int e;
@@ -27,7 +27,7 @@ public final class ri2 {
     public ri2(qi2 qi2Var) {
         String str;
         int i;
-        qw6 qw6Var;
+        pw6 pw6Var;
         Bundle bundle;
         StringBuilder sb;
         StringBuilder sb2;
@@ -42,9 +42,9 @@ public final class ri2 {
             case "image/jpeg":
             case "image/png":
                 i = 4;
-                qw6Var = (qw6) qi2Var.h;
-                qw6Var = qw6Var == null ? new qw6(i) : qw6Var;
-                bundle = qw6Var.b;
+                pw6Var = (pw6) qi2Var.h;
+                pw6Var = pw6Var == null ? new pw6(i) : pw6Var;
+                bundle = pw6Var.b;
                 sb = new StringBuilder();
                 sb2 = new StringBuilder();
                 str2 = (String) qi2Var.e;
@@ -57,10 +57,10 @@ public final class ri2 {
                 }
                 i2 = qi2Var.a;
                 if (i2 != 0 && qi2Var.b != 0) {
-                    qw6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
+                    pw6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
                     bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
                     int i3 = qi2Var.b;
-                    qw6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
+                    pw6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
                     bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i3);
                     if (sb2.length() > 0) {
                         sb2.append(' ');
@@ -72,22 +72,22 @@ public final class ri2 {
                     sb2.append(")");
                 }
                 if (sb.length() > 0) {
-                    qw6Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
+                    pw6Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
                 } else {
-                    qw6Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
+                    pw6Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
                 }
                 if (sb2.length() > 0) {
-                    qw6Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
+                    pw6Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
                     break;
                 }
                 break;
             case "application/x-mpegURL":
             case "video/mp4":
                 i = 1;
-                qw6Var = (qw6) qi2Var.h;
-                if (qw6Var == null) {
+                pw6Var = (pw6) qi2Var.h;
+                if (pw6Var == null) {
                 }
-                bundle = qw6Var.b;
+                bundle = pw6Var.b;
                 sb = new StringBuilder();
                 sb2 = new StringBuilder();
                 str2 = (String) qi2Var.e;
@@ -98,10 +98,10 @@ public final class ri2 {
                 }
                 i2 = qi2Var.a;
                 if (i2 != 0) {
-                    qw6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
+                    pw6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
                     bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
                     int i32 = qi2Var.b;
-                    qw6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
+                    pw6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
                     bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i32);
                     if (sb2.length() > 0) {
                     }
@@ -119,13 +119,13 @@ public final class ri2 {
                 break;
             default:
                 if (!str.startsWith("audio/")) {
-                    qw6Var = null;
+                    pw6Var = null;
                     break;
                 }
-                qw6Var = (qw6) qi2Var.h;
-                if (qw6Var == null) {
+                pw6Var = (pw6) qi2Var.h;
+                if (pw6Var == null) {
                 }
-                bundle = qw6Var.b;
+                bundle = pw6Var.b;
                 sb = new StringBuilder();
                 sb2 = new StringBuilder();
                 str2 = (String) qi2Var.e;
@@ -143,7 +143,7 @@ public final class ri2 {
                 }
                 break;
         }
-        this.b = qw6Var;
+        this.b = pw6Var;
         this.c = (Uri) qi2Var.g;
         this.d = (String) qi2Var.d;
         this.e = qi2Var.a;

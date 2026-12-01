@@ -47,7 +47,7 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.ui.WallpapersListActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class i96 {
     public static final Pattern k = Pattern.compile("^[a-z0-9_]{1,32}$");
@@ -214,7 +214,7 @@ public final class i96 {
                                                             if (TextUtils.isEmpty(str2)) {
                                                             }
                                                             break;
-                                                        case nr7.j1 /* 99 */:
+                                                        case or7.j1 /* 99 */:
                                                             if (str3.equals("c")) {
                                                                 break;
                                                             }
@@ -309,7 +309,7 @@ public final class i96 {
                     }
                 }
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
                 return false;
             }
         }
@@ -348,7 +348,7 @@ public final class i96 {
             return false;
         }
         LaunchActivity launchActivity = this.a;
-        return (launchActivity.isFinishing() || launchActivity.isDestroyed() || !LaunchActivity.G1 || vja.w || vja.B || bgc.t0 != this.b) ? false : true;
+        return (launchActivity.isFinishing() || launchActivity.isDestroyed() || !LaunchActivity.G1 || wja.w || wja.B || dgc.t0 != this.b) ? false : true;
     }
 
     public final void b() {
@@ -378,12 +378,12 @@ public final class i96 {
         this.g = true;
     }
 
-    public final xn5 e() {
+    public final wn5 e() {
         return this.a.N();
     }
 
-    public final bgc f() {
-        return bgc.h(this.b);
+    public final dgc f() {
+        return dgc.h(this.b);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -392,7 +392,7 @@ public final class i96 {
     /* JADX WARN: Type inference failed for: r1v34, types: [int] */
     /* JADX WARN: Type inference failed for: r1v40 */
     /* JADX WARN: Type inference failed for: r1v51 */
-    /* JADX WARN: Type inference failed for: r2v56, types: [rfb, ydb] */
+    /* JADX WARN: Type inference failed for: r2v56, types: [sfb, zdb] */
     public final boolean g(Uri uri) {
         String str;
         Uri s;
@@ -402,7 +402,7 @@ public final class i96 {
         boolean z;
         Uri uri2 = uri;
         if (uri2 != null) {
-            ae4.b("link manager handle " + uri2);
+            zd4.b("link manager handle " + uri2);
             String scheme = uri2.getScheme();
             if ("tonsite".equalsIgnoreCase(scheme)) {
                 y01.r(this.a, uri2, true, true);
@@ -511,19 +511,19 @@ public final class i96 {
                                     String r = r(queryParameter2);
                                     boolean booleanQueryParameter = s.getBooleanQueryParameter("encrypted", false);
                                     try {
-                                        nzc nzcVar = new nzc(str6);
+                                        pzc pzcVar = new pzc(str6);
                                         if (l != null && l.longValue() > 0) {
-                                            nzcVar.s = l.longValue();
+                                            pzcVar.s = l.longValue();
                                         }
                                         if (!TextUtils.isEmpty(r)) {
-                                            nzcVar.h0 = r;
-                                            nzcVar.i0 = booleanQueryParameter;
+                                            pzcVar.h0 = r;
+                                            pzcVar.i0 = booleanQueryParameter;
                                         }
-                                        nzcVar.g0 = true;
-                                        u(nzcVar, false);
+                                        pzcVar.g0 = true;
+                                        u(pzcVar, false);
                                         return true;
                                     } catch (Throwable th) {
-                                        ae4.g(th, true);
+                                        zd4.g(th, true);
                                     }
                                 }
                                 return true;
@@ -606,7 +606,7 @@ public final class i96 {
                         }
                         if ("new".equalsIgnoreCase(str7)) {
                             if ("group".equalsIgnoreCase(str8)) {
-                                u(new sf5(new Bundle()), false);
+                                u(new rf5(new Bundle()), false);
                                 return true;
                             }
                             if ("contact".equalsIgnoreCase(str8)) {
@@ -628,7 +628,7 @@ public final class i96 {
                             if ("live".equalsIgnoreCase(str8)) {
                                 r1 = -1;
                             }
-                            ugb D = ugb.D(launchActivity, this.b);
+                            vgb D = vgb.D(launchActivity, this.b);
                             if (D.P1 == r1) {
                                 z = true;
                             } else {
@@ -685,7 +685,7 @@ public final class i96 {
         inputaicomposetoneslug.slug = str;
         gettone.tone = inputaicomposetoneslug;
         o();
-        ConnectionsManager.getInstance(this.b).sendRequestTyped(gettone, new hc((byte) 0), new fw4((Object) this, (byte) 14));
+        ConnectionsManager.getInstance(this.b).sendRequestTyped(gettone, new hc((byte) 0), new ew4((Object) this, (byte) 14));
         return true;
     }
 
@@ -698,7 +698,7 @@ public final class i96 {
         TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug = new TLRPC.TL_inputInvoiceSlug();
         tL_inputInvoiceSlug.slug = str;
         tL_payments_getPaymentForm.invoice = tL_inputInvoiceSlug;
-        this.h = ConnectionsManager.getInstance(this.b).sendRequest(tL_payments_getPaymentForm, new l95(this, tL_inputInvoiceSlug, str, (byte) 5));
+        this.h = ConnectionsManager.getInstance(this.b).sendRequest(tL_payments_getPaymentForm, new k95(this, tL_inputInvoiceSlug, str, (byte) 5));
         return true;
     }
 
@@ -719,7 +719,7 @@ public final class i96 {
         }
         o();
         TLRPC.User[] userArr = {null};
-        fg7.s1(this.b).a2().a(str, null, new et(this, userArr, new f95(this, S, userArr, tL_requestPeerTypeCreateBot, (byte) 12), (byte) 26));
+        fg7.s1(this.b).a2().a(str, null, new et(this, userArr, new e95(this, S, userArr, tL_requestPeerTypeCreateBot, (byte) 12), (byte) 26));
     }
 
     public final boolean k(Uri uri, String str) {
@@ -774,7 +774,7 @@ public final class i96 {
         j = 0;
         long j2 = j;
         if (TextUtils.isEmpty(queryParameter2)) {
-            u(new cwc(), false);
+            u(new dwc(), false);
             return true;
         }
         if (queryParameter2.startsWith("@") || queryParameter2.matches("[a-zA-Z0-9_]{1,32}")) {
@@ -789,12 +789,12 @@ public final class i96 {
                 return true;
             }
         } else if (WalletEngine2.isValidRecipientAddress(queryParameter2)) {
-            nzc nzcVar = new nzc(queryParameter2);
-            nzcVar.s = j2;
-            nzcVar.h0 = r;
-            nzcVar.i0 = booleanQueryParameter;
-            nzcVar.g0 = true;
-            u(nzcVar, false);
+            pzc pzcVar = new pzc(queryParameter2);
+            pzcVar.s = j2;
+            pzcVar.h0 = r;
+            pzcVar.i0 = booleanQueryParameter;
+            pzcVar.g0 = true;
+            u(pzcVar, false);
             return true;
         }
         return true;
@@ -818,13 +818,13 @@ public final class i96 {
         int i2;
         int i3;
         e S;
-        mm6 mm6Var;
+        lm6 lm6Var;
         if (list == null) {
             return false;
         }
         byte b = 1;
         if (list.isEmpty()) {
-            t(new qga());
+            t(new rga());
             return true;
         }
         String str3 = (String) list.get(0);
@@ -839,7 +839,7 @@ public final class i96 {
         if ("devices".equalsIgnoreCase(str3)) {
             SessionsActivity sessionsActivity = new SessionsActivity(0);
             if ("link-desktop".equalsIgnoreCase(str4)) {
-                sessionsActivity.p0();
+                sessionsActivity.q0();
             }
             t(sessionsActivity);
             if ("terminate-sessions".equalsIgnoreCase(str4)) {
@@ -855,7 +855,7 @@ public final class i96 {
             FiltersSetupActivity filtersSetupActivity = new FiltersSetupActivity();
             t(new FiltersSetupActivity());
             if ("create".equalsIgnoreCase(str4)) {
-                gl.e3(new d96(this, filtersSetupActivity, b), 300L);
+                gl.e3(new c96(this, filtersSetupActivity, b), 300L);
             }
             if (!"show-tags".equalsIgnoreCase(str4)) {
                 return true;
@@ -898,20 +898,20 @@ public final class i96 {
         int i4 = this.b;
         if (equalsIgnoreCase) {
             o();
-            this.h = ConnectionsManager.getInstance(i4).sendRequest(new TL_account.getPassword(), new m45(this, b2), 10);
+            this.h = ConnectionsManager.getInstance(i4).sendRequest(new TL_account.getPassword(), new l45(this, b2), 10);
             return true;
         }
         if ("chats".equalsIgnoreCase(str3)) {
-            xn5 e = e();
+            wn5 e = e();
             int size = e.getFragmentStack().size() - 1;
             while (true) {
                 z = b;
                 if (size < 0) {
-                    mm6Var = null;
+                    lm6Var = null;
                     break;
                 }
-                if (e.getFragmentStack().get(size) instanceof mm6) {
-                    mm6Var = (mm6) e.getFragmentStack().get(size);
+                if (e.getFragmentStack().get(size) instanceof lm6) {
+                    lm6Var = (lm6) e.getFragmentStack().get(size);
                     break;
                 }
                 if (size > 0) {
@@ -920,21 +920,21 @@ public final class i96 {
                 size++;
                 b = z ? 1 : 0;
             }
-            if (mm6Var != null && "search".equalsIgnoreCase(str4)) {
-                mm6Var.c.E(2);
+            if (lm6Var != null && "search".equalsIgnoreCase(str4)) {
+                lm6Var.c.E(2);
                 return z;
             }
         } else {
             z = 1;
         }
         if ("saved-messages".equalsIgnoreCase(str3)) {
-            t(ov1.fa(f().e()));
+            t(ov1.ga(f().e()));
             return z;
         }
         if ("calls".equalsIgnoreCase(str3)) {
             if ("start-call".equalsIgnoreCase(str4)) {
                 boolean z2 = z;
-                t(new f96(this, et2.l("isCall", z2)));
+                t(new e96(this, et2.l("isCall", z2)));
                 return z2;
             }
             boolean z3 = z;
@@ -943,7 +943,7 @@ public final class i96 {
         }
         if ("qr-code".equalsIgnoreCase(str3)) {
             if ("scan".equalsIgnoreCase(str4) && (S = LaunchActivity.S()) != null) {
-                j49.c0(S);
+                l49.d0(S);
                 return z;
             }
             if ("share".equalsIgnoreCase(str4)) {
@@ -954,7 +954,7 @@ public final class i96 {
             }
             Bundle bundle2 = new Bundle();
             bundle2.putLong("user_id", f().e());
-            t(new j49(bundle2));
+            t(new l49(bundle2));
             return true;
         }
         String str8 = str7;
@@ -1004,10 +1004,10 @@ public final class i96 {
                     }
                     ProfileActivity profileActivity = new ProfileActivity(bundle3);
                     if ("gifts".equalsIgnoreCase(str4)) {
-                        profileActivity.whenFullyVisible(new c96(profileActivity, (byte) 2));
+                        profileActivity.whenFullyVisible(new b96(profileActivity, (byte) 2));
                     }
                     if ("posts".equalsIgnoreCase(str4)) {
-                        profileActivity.whenFullyVisible(new c96(profileActivity, (byte) 3));
+                        profileActivity.whenFullyVisible(new b96(profileActivity, (byte) 3));
                     }
                     t(profileActivity);
                     return true;
@@ -1030,7 +1030,7 @@ public final class i96 {
                         }
                         NotificationsSettingsActivity notificationsSettingsActivity = new NotificationsSettingsActivity();
                         o();
-                        notificationsSettingsActivity.E0(new ew2((byte) 2, i3, str9, this, notificationsSettingsActivity));
+                        notificationsSettingsActivity.F0(new ew2(this, notificationsSettingsActivity, i3, str9, (byte) 2));
                         return true;
                     }
                     t(new NotificationsSettingsActivity());
@@ -1093,7 +1093,7 @@ public final class i96 {
                         return true;
                     }
                     if (!TextUtils.isEmpty(str9) && "blocked".equalsIgnoreCase(str4)) {
-                        t(new ns8());
+                        t(new os8());
                         return true;
                     }
                     if (!TextUtils.isEmpty(str9) && "active-websites".equalsIgnoreCase(str4)) {
@@ -1105,21 +1105,21 @@ public final class i96 {
                         return true;
                     }
                     if (!TextUtils.isEmpty(str9) && "passcode".equalsIgnoreCase(str4)) {
-                        a96 a96Var = new a96(this, str9, (byte) 0);
-                        e m0 = PasscodeActivity.m0();
-                        t(m0);
-                        if (m0 instanceof u8) {
-                            ((u8) m0).E = a96Var;
+                        z86 z86Var = new z86(this, str9, (byte) 0);
+                        e n0 = PasscodeActivity.n0();
+                        t(n0);
+                        if (n0 instanceof u8) {
+                            ((u8) n0).E = z86Var;
                             return true;
                         }
-                        if (m0 instanceof PasscodeActivity) {
-                            ((PasscodeActivity) m0).V = a96Var;
+                        if (n0 instanceof PasscodeActivity) {
+                            ((PasscodeActivity) n0).V = z86Var;
                             return true;
                         }
                     } else {
                         if (!TextUtils.isEmpty(str9) && "2sv".equalsIgnoreCase(str4)) {
                             o();
-                            this.h = ConnectionsManager.getInstance(i4).sendRequest(new TL_account.getPassword(), new wx3(this, str9, (byte) 16), 10);
+                            this.h = ConnectionsManager.getInstance(i4).sendRequest(new TL_account.getPassword(), new vx3(this, str9, (byte) 16), 10);
                             return true;
                         }
                         if (TextUtils.isEmpty(str9) || !"passkey".equalsIgnoreCase(str4)) {
@@ -1131,7 +1131,7 @@ public final class i96 {
                             if (Build.VERSION.SDK_INT >= 28) {
                                 o();
                                 byte b3 = 0;
-                                this.h = ConnectionsManager.getInstance(i4).sendRequestTyped(new TL_account.getPasskeys(), new hc(b3), new b96(this, str9, b3));
+                                this.h = ConnectionsManager.getInstance(i4).sendRequestTyped(new TL_account.getPasskeys(), new hc(b3), new a96(this, str9, b3));
                                 return true;
                             }
                         }
@@ -1312,7 +1312,7 @@ public final class i96 {
                             ga3Var.b.e(3, 3);
                         }
                         if ("reset".equalsIgnoreCase(str9)) {
-                            ga3Var.w0();
+                            ga3Var.x0();
                             return true;
                         }
                     } else {
@@ -1366,7 +1366,7 @@ public final class i96 {
                             }
                         }
                         if (!TextUtils.isEmpty(str6) && "save-to-photos".equalsIgnoreCase(str4)) {
-                            t(new SaveToGallerySettingsActivity(sw6.j("groups".equalsIgnoreCase(str9) ? 2 : "channels".equalsIgnoreCase(str9) ? 4 : 1, TeXSymbolParser.TYPE_ATTR)));
+                            t(new SaveToGallerySettingsActivity(rw6.j("groups".equalsIgnoreCase(str9) ? 2 : "channels".equalsIgnoreCase(str9) ? 4 : 1, TeXSymbolParser.TYPE_ATTR)));
                             if ("max-video-size".equalsIgnoreCase(str6)) {
                                 x("maxVideoSizeRow");
                             }
@@ -1448,7 +1448,7 @@ public final class i96 {
                         }
                     } else {
                         if (!TextUtils.isEmpty(str9) && ("your-color".equalsIgnoreCase(str4) || "color".equalsIgnoreCase(str4))) {
-                            t(new q88());
+                            t(new r88());
                             return true;
                         }
                         if (TextUtils.isEmpty(str9) || !"stickers-and-emoji".equalsIgnoreCase(str4)) {
@@ -1525,7 +1525,7 @@ public final class i96 {
                         LaunchActivity launchActivity = this.a;
                         if (equalsIgnoreCase2) {
                             if ("top-up".equalsIgnoreCase(str4)) {
-                                new c4b(launchActivity, null).show();
+                                new d4b(launchActivity, null).show();
                                 return true;
                             }
                             if ("stats".equalsIgnoreCase(str4)) {
@@ -1533,15 +1533,15 @@ public final class i96 {
                                 return true;
                             }
                             if ("gift".equalsIgnoreCase(str4)) {
-                                i2b.t(i4).r();
-                                qz4.b1(ak0.a(i4).b());
+                                j2b.t(i4).r();
+                                pz4.b1(ak0.a(i4).b());
                                 return true;
                             }
                             if ("earn".equalsIgnoreCase(str4)) {
                                 t(new bh1(f().e()));
                                 return true;
                             }
-                            t(new l4b());
+                            t(new m4b());
                             return true;
                         }
                         if ("premium".equalsIgnoreCase(str3)) {
@@ -1557,15 +1557,15 @@ public final class i96 {
                             return true;
                         }
                         if ("ton".equalsIgnoreCase(str3)) {
-                            t(new vmb());
+                            t(new wmb());
                             return true;
                         }
                         if ("send-gift".equalsIgnoreCase(str3)) {
                             if ("self".equalsIgnoreCase(str4)) {
-                                new n05(this.a, this.b, f().e(), null, null).show();
+                                new m05(this.a, this.b, f().e(), null, null).show();
                                 return true;
                             }
-                            qz4.a1(false, ak0.a(i4).b());
+                            pz4.a1(false, ak0.a(i4).b());
                             return true;
                         }
                         if ("ask-question".equalsIgnoreCase(str3) || "ask-a-question".equalsIgnoreCase(str3)) {
@@ -1573,42 +1573,42 @@ public final class i96 {
                             return true;
                         }
                         if ("faq".equalsIgnoreCase(str3)) {
-                            y01.u(launchActivity, ve6.L0(2131743885));
+                            y01.u(launchActivity, ue6.L0(2131743883));
                             return true;
                         }
                         if ("features".equalsIgnoreCase(str3)) {
-                            y01.u(launchActivity, ve6.L0(2131743883));
+                            y01.u(launchActivity, ue6.L0(2131743881));
                             return true;
                         }
                         if ("privacy-policy".equalsIgnoreCase(str3)) {
-                            y01.u(launchActivity, ve6.L0(2131746502));
+                            y01.u(launchActivity, ue6.L0(2131746500));
                             return true;
                         }
-                        t(new qga());
+                        t(new rga());
                         return true;
                     }
                     ub6 ub6Var = new ub6();
                     t(ub6Var);
                     if ("videos".equalsIgnoreCase(str4)) {
-                        ub6Var.Z(1024);
+                        ub6Var.a0(1024);
                     }
                     if ("gifs".equalsIgnoreCase(str4)) {
-                        ub6Var.Z(2048);
+                        ub6Var.a0(2048);
                     }
                     if ("stickers".equalsIgnoreCase(str4)) {
-                        ub6Var.Z(3);
+                        ub6Var.a0(3);
                     }
                     if ("emoji".equalsIgnoreCase(str4)) {
-                        ub6Var.Z(28700);
+                        ub6Var.a0(28700);
                     }
                     if ("effects".equalsIgnoreCase(str4)) {
-                        ub6Var.Z(360928);
+                        ub6Var.a0(360928);
                     }
                     if ("call-animations".equalsIgnoreCase(str4)) {
-                        ub6Var.Z(512);
+                        ub6Var.a0(512);
                     }
                     if ("particles".equalsIgnoreCase(str4)) {
-                        ub6Var.Z(131072);
+                        ub6Var.a0(131072);
                     }
                     if ("transitions".equalsIgnoreCase(str4)) {
                         int i5 = 0;
@@ -1633,7 +1633,7 @@ public final class i96 {
             x("browserRow");
             return true;
         }
-        t(new a3d(null));
+        t(new b3d(null));
         if ("enable-browser".equalsIgnoreCase(str5)) {
             x("enableRow");
         }
@@ -1697,7 +1697,7 @@ public final class i96 {
                         }
                     }
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return false;
                 }
             }
@@ -1719,7 +1719,7 @@ public final class i96 {
             hdVar.setOnCancelListener(new os0(this, (byte) 11));
             this.e.q(300L);
         } else {
-            x01Var.b = new e96(this, (byte) 0);
+            x01Var.b = new d96(this, (byte) 0);
             x01Var.d();
         }
         this.f = true;
@@ -1744,7 +1744,7 @@ public final class i96 {
             if (!launchActivity.isFinishing() && !launchActivity.isDestroyed()) {
                 TL_wallet.tonConnectGetPending tonconnectgetpending = new TL_wallet.tonConnectGetPending();
                 tonconnectgetpending.dapp_client_id = str;
-                this.h = ConnectionsManager.getInstance(this.b).sendRequestTyped(tonconnectgetpending, new hc((byte) 0), new e75(this, str, str2, str3, i));
+                this.h = ConnectionsManager.getInstance(this.b).sendRequestTyped(tonconnectgetpending, new hc((byte) 0), new d75(this, str, str2, str3, i));
                 return;
             }
         }

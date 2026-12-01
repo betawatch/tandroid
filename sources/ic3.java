@@ -5,9 +5,9 @@ import java.io.InterruptedIOException;
 import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ic3 implements m94 {
+public final class ic3 implements l94 {
     public final f83 b;
     public final long c;
     public long d;
@@ -17,7 +17,7 @@ public final class ic3 implements m94 {
     public final byte[] a = new byte[TLObject.FLAG_12];
 
     static {
-        kw6.a("media3.extractor");
+        jw6.a("media3.extractor");
     }
 
     public ic3(f83 f83Var, long j, long j2) {
@@ -46,12 +46,12 @@ public final class ic3 implements m94 {
         return true;
     }
 
-    @Override // m94
+    @Override // l94
     public final void b(int i, int i2, byte[] bArr) {
         d(bArr, i, i2, false);
     }
 
-    @Override // m94
+    @Override // l94
     public final boolean c(byte[] bArr, int i, int i2, boolean z) {
         int min;
         int i3 = this.h;
@@ -72,7 +72,7 @@ public final class ic3 implements m94 {
         return i4 != -1;
     }
 
-    @Override // m94
+    @Override // l94
     public final boolean d(byte[] bArr, int i, int i2, boolean z) {
         if (!a(i2, z)) {
             return false;
@@ -81,7 +81,7 @@ public final class ic3 implements m94 {
         return true;
     }
 
-    @Override // m94
+    @Override // l94
     public final long e() {
         return this.d + this.f;
     }
@@ -90,21 +90,21 @@ public final class ic3 implements m94 {
         int i2 = this.f + i;
         byte[] bArr = this.e;
         if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, jhc.i(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
+            this.e = Arrays.copyOf(this.e, mhc.i(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
         }
     }
 
-    @Override // m94
+    @Override // l94
     public final void g(int i) {
         a(i, false);
     }
 
-    @Override // m94
+    @Override // l94
     public final long getLength() {
         return this.c;
     }
 
-    @Override // m94
+    @Override // l94
     public final long getPosition() {
         return this.d;
     }
@@ -163,7 +163,7 @@ public final class ic3 implements m94 {
         return min;
     }
 
-    @Override // m94
+    @Override // l94
     public final void k() {
         this.f = 0;
     }
@@ -192,7 +192,7 @@ public final class ic3 implements m94 {
         this.e = bArr2;
     }
 
-    @Override // m94
+    @Override // l94
     public final void n(int i) {
         l(i, false);
     }
@@ -220,7 +220,7 @@ public final class ic3 implements m94 {
         return i4;
     }
 
-    @Override // m94
+    @Override // l94
     public final void readFully(byte[] bArr, int i, int i2) {
         c(bArr, i, i2, false);
     }

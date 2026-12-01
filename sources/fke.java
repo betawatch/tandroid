@@ -1,47 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class fke extends cpf {
-    private static final fke zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private int zzj;
-    private int zzk;
-    private int zzl;
-    private int zzm;
-    private int zzn;
-    private int zzo;
-    private boolean zzp;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        fke fkeVar = new fke();
-        zzb = fkeVar;
-        cpf.e(fke.class, fkeVar);
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class fke extends c4 {
+    public static final Parcelable.Creator<fke> CREATOR = new a9e((byte) 15);
+    public final String a;
+    public final String b;
+    public final long c;
+
+    public fke(long j, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
     }
 
-    @Override // cpf
-    public final Object h(int i, cpf cpfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new zqf(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", qcf.h, "zzh", wff.h, "zzi", mge.e, "zzj", lof.f, "zzk", jpf.n, "zzl", dk7.f, "zzm", "zzn", "zzo", "zzp"});
-        }
-        if (i2 == 3) {
-            return new fke();
-        }
-        if (i2 == 4) {
-            return new dje(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 2, this.a);
+        y3f.l(parcel, 3, this.b);
+        y3f.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        y3f.s(parcel, r);
     }
 }

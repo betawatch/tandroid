@@ -5,18 +5,18 @@ import android.text.TextUtils;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class yla extends j1a {
-    public final /* synthetic */ eoa J;
+public final class yla extends k1a {
+    public final /* synthetic */ foa J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yla(eoa eoaVar, Context context, e eVar, int i, long j, ysb ysbVar) {
-        super(context, eVar, i, j, ysbVar);
-        this.J = eoaVar;
+    public yla(foa foaVar, Context context, e eVar, int i, long j, atb atbVar) {
+        super(context, eVar, i, j, atbVar);
+        this.J = foaVar;
     }
 
-    @Override // j1a
+    @Override // k1a
     public final void b(boolean z) {
         bma bmaVar = this.J.L0;
         bmaVar.setAlpha(1.0f - this.F);
@@ -26,65 +26,65 @@ public final class yla extends j1a {
         bmaVar.setScaleY(((1.0f - this.F) * 0.2f) + 0.8f);
     }
 
-    @Override // j1a
-    public final boolean f(m99 m99Var) {
+    @Override // k1a
+    public final boolean f(o99 o99Var) {
         mma mmaVar;
-        eoa eoaVar = this.J;
-        r7 r7Var = eoaVar.q0;
+        foa foaVar = this.J;
+        r7 r7Var = foaVar.q0;
         if (r7Var == null) {
             return false;
         }
-        eoaVar.Z0 = m99Var;
+        foaVar.Z0 = o99Var;
         String obj = r7Var.getSearchField().getText().toString();
-        eoaVar.X0 = (obj.length() == 0 && eoaVar.Z0 == null) ? false : true;
-        eoaVar.z1(false);
-        int i = eoaVar.n0[0].F;
+        foaVar.X0 = (obj.length() == 0 && foaVar.Z0 == null) ? false : true;
+        foaVar.z1(false);
+        int i = foaVar.n0[0].F;
         if (i == 11) {
-            qna qnaVar = eoaVar.V;
-            if (qnaVar != null) {
-                qnaVar.E(eoaVar.Z0, obj);
+            rna rnaVar = foaVar.V;
+            if (rnaVar != null) {
+                rnaVar.E(foaVar.Z0, obj);
             }
             gl.u1(r7Var.getSearchField());
             return true;
         }
-        if (i == 12 && (mmaVar = eoaVar.W) != null) {
+        if (i == 12 && (mmaVar = foaVar.W) != null) {
             vv1 vv1Var = mmaVar.a;
             ms1 ms1Var = vv1Var.D1;
             if (ms1Var != null) {
-                ms1Var.e(m99Var, true);
+                ms1Var.e(o99Var, true);
             }
             boolean z = (TextUtils.isEmpty(vv1Var.I3) && vv1Var.F3 == null) ? false : true;
             vv1Var.H3 = z;
             vv1Var.r0 = z;
-            vv1Var.Nc(false);
-            vv1Var.od();
+            vv1Var.Oc(false);
+            vv1Var.pd();
         }
         return true;
     }
 
-    @Override // j1a
+    @Override // k1a
     public final void h(boolean z) {
         super.h(z);
-        eoa eoaVar = this.J;
-        yla ylaVar = eoaVar.M0;
-        g(eoaVar.Y0 && (eoaVar.getSelectedTab() == 11 || eoaVar.getSelectedTab() == 12) && ylaVar.a());
-        r7 r7Var = eoaVar.p0;
+        foa foaVar = this.J;
+        yla ylaVar = foaVar.M0;
+        g(foaVar.Y0 && (foaVar.getSelectedTab() == 11 || foaVar.getSelectedTab() == 12) && ylaVar.a());
+        r7 r7Var = foaVar.p0;
         if (r7Var != null) {
-            int i = (a() && eoaVar.y1.getUserConfig().p()) ? R.drawable.navbar_search_tag : R.drawable.outline_header_search;
-            u69 u69Var = r7Var.y;
-            if (u69Var != null && r7Var.E != i) {
+            int i = (a() && foaVar.y1.getUserConfig().p()) ? R.drawable.navbar_search_tag : R.drawable.outline_header_search;
+            w69 w69Var = r7Var.y;
+            if (w69Var != null && r7Var.E != i) {
                 if (z) {
                     r7Var.E = i;
-                    gl.M3(u69Var, i);
+                    gl.M3(w69Var, i);
                 } else {
                     r7Var.E = i;
-                    u69Var.setImageResource(i);
+                    w69Var.setImageResource(i);
                 }
             }
         }
-        r7 r7Var2 = eoaVar.q0;
+        r7 r7Var2 = foaVar.q0;
         if (r7Var2 != null) {
-            r7Var2.setSearchFieldHint(ve6.M0((ylaVar != null && ylaVar.a() && eoaVar.getSelectedTab() == 11) ? 2131745588 : 2131745556, null));
+            r7Var2.setSearchFieldHint(ue6.M0((ylaVar != null && ylaVar.a() && foaVar.getSelectedTab() == 11) ? 2131745586 : 2131745554, null));
         }
     }
 }

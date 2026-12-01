@@ -1,18 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class b69 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public int i;
-    public orb j;
-    public float k;
-    public float l;
+public final class b69 extends View {
+    public final HashMap a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final int d;
+
+    public b69(Activity activity) {
+        super(activity);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = dgc.t0;
+    }
+
+    public static String b(yc2 yc2Var) {
+        z77 messageObject = yc2Var.getMessageObject();
+        if (messageObject == null) {
+            return null;
+        }
+        return messageObject.x0() + "_" + messageObject.e1();
+    }
+
+    public final boolean a() {
+        Iterator it = this.a.entrySet().iterator();
+        while (it.hasNext()) {
+            if (!((a69) ((Map.Entry) it.next()).getValue()).P) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        super.invalidateDrawable(drawable);
+        if (drawable instanceof a69) {
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            ((a69) ((Map.Entry) it.next()).getValue()).e();
+        }
+        hashMap.clear();
+        this.b.clear();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            ((a69) ((Map.Entry) it.next()).getValue()).draw(canvas);
+        }
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            a69 a69Var = (a69) hashMap.remove((String) obj);
+            if (a69Var != null) {
+                a69Var.e();
+            }
+        }
+        arrayList.clear();
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Iterator it = this.a.entrySet().iterator();
+        while (it.hasNext()) {
+            ((a69) ((Map.Entry) it.next()).getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        }
+    }
 }

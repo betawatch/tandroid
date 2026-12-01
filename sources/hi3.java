@@ -6,7 +6,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hi3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final /* synthetic */ class hi3 implements Runnable {
                 yk3Var.presentFragment(new ThemeActivity(1));
                 break;
             case 2:
-                yk3Var.getMessagesController().W4(yk3Var.w3(), false);
+                yk3Var.getMessagesController().W4(yk3Var.x3(), false);
                 break;
             case 3:
                 if (LaunchActivity.Q() != null) {
@@ -44,7 +44,7 @@ public final /* synthetic */ class hi3 implements Runnable {
                         xk3Var.a.requestLayout();
                     }
                 }
-                yk3Var.n5();
+                yk3Var.o5();
                 View view = yk3Var.fragmentView;
                 if (view != null) {
                     view.invalidate();
@@ -65,10 +65,10 @@ public final /* synthetic */ class hi3 implements Runnable {
                 }
             case 6:
                 if (yk3Var.T0 != 10) {
-                    yk3Var.A3(false);
+                    yk3Var.B3(false);
                 }
-                if (!yk3Var.M || !yk3Var.u3().H()) {
-                    yk3Var.Q4(true, true);
+                if (!yk3Var.M || !yk3Var.v3().H()) {
+                    yk3Var.R4(true, true);
                     break;
                 } else {
                     yk3Var.F0.h();
@@ -80,8 +80,8 @@ public final /* synthetic */ class hi3 implements Runnable {
                 if (bb2Var != null) {
                     bb2Var.d();
                 }
-                yk3Var.N2();
                 yk3Var.O2();
+                yk3Var.P2();
                 ij3 ij3Var = yk3Var.E1;
                 if (ij3Var != null) {
                     ij3Var.setTranslationY(-yk3Var.w.d());
@@ -89,45 +89,45 @@ public final /* synthetic */ class hi3 implements Runnable {
                 }
                 break;
             case 8:
-                yk3Var.v4();
+                yk3Var.w4();
                 break;
             case 9:
-                yk3Var.T3();
+                yk3Var.U3();
                 break;
             case 10:
                 yk3Var.getNotificationCenter().k(24, new Object[0]);
                 break;
             case 11:
-                yk3Var.h3();
+                yk3Var.i3();
                 break;
             case 12:
-                yk3Var.p5();
+                yk3Var.q5();
                 break;
             case 13:
-                yk3Var.P3();
+                yk3Var.Q3();
                 break;
             case 14:
-                yk3Var.K3();
+                yk3Var.L3();
                 break;
             case 15:
                 yk3Var.getMessagesController().v4(0L, "SETUP_LOGIN_EMAIL");
                 break;
             case 16:
-                lj5 lj5Var = yk3Var.r0;
-                if (lj5Var != null) {
-                    lj5Var.f(true);
+                kj5 kj5Var = yk3Var.r0;
+                if (kj5Var != null) {
+                    kj5Var.f(true);
                 }
                 yk3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 break;
             case 17:
                 yk3Var.f0[0].a.requestLayout();
                 qj3 qj3Var = yk3Var.H3;
-                w4c w4cVar = (qj3Var == null || !(qj3Var.getFragment() instanceof w4c)) ? null : (w4c) yk3Var.H3.getFragment();
-                if (w4cVar != null) {
-                    w4cVar.B0();
+                y4c y4cVar = (qj3Var == null || !(qj3Var.getFragment() instanceof y4c)) ? null : (y4c) yk3Var.H3.getFragment();
+                if (y4cVar != null) {
+                    y4cVar.C0();
                 }
-                yk3Var.b3(false);
-                yk3Var.n5();
+                yk3Var.c3(false);
+                yk3Var.o5();
                 fk3 fk3Var2 = yk3Var.D0;
                 if (fk3Var2 != null) {
                     fk3Var2.invalidate();
@@ -135,7 +135,7 @@ public final /* synthetic */ class hi3 implements Runnable {
                 }
                 break;
             case 18:
-                yk3Var.x5();
+                yk3Var.y5();
                 break;
             default:
                 h31.e();

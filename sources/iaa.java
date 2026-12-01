@@ -1,48 +1,100 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class iaa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nca b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ a87 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ yba f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ yba n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ HashMap s;
-    public final /* synthetic */ boolean w;
+    public final /* synthetic */ CharSequence b;
+    public final /* synthetic */ k5 c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int n;
 
-    public /* synthetic */ iaa(nca ncaVar, TLObject tLObject, a87 a87Var, String str, yba ybaVar, boolean z, yba ybaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
+    public /* synthetic */ iaa(CharSequence charSequence, k5 k5Var, long j, long j2, boolean z, int i, int i2, byte b) {
         this.a = b;
-        this.b = ncaVar;
-        this.c = tLObject;
-        this.d = a87Var;
-        this.e = str;
-        this.f = ybaVar;
-        this.h = z;
-        this.n = ybaVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+        this.b = charSequence;
+        this.c = k5Var;
+        this.d = j;
+        this.e = j2;
+        this.f = z;
+        this.h = i;
+        this.n = i2;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v0 */
+    /* JADX WARN: Type inference failed for: r14v3 */
     @Override // java.lang.Runnable
     public final void run() {
+        z77 z77Var;
+        TLRPC.TL_forumTopic f;
+        TLRPC.Message message;
         switch (this.a) {
             case 0:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                CharSequence charSequence = this.b;
+                k5 k5Var = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                boolean z = this.f;
+                int i = this.h;
+                int i2 = this.n;
+                CharSequence G = oca.G(charSequence);
+                int i3 = k5Var.a;
+                int t1 = fg7.s1(i3).t1();
+                if (G != null && G.length() != 0) {
+                    int ceil = (int) Math.ceil(G.length() / t1);
+                    char c = 0;
+                    int i4 = 1;
+                    if (j == 0 || (f = fg7.s1(i3).h4.f(-j2, j)) == null || (message = f.topicStartMessage) == null) {
+                        z77Var = null;
+                    } else {
+                        z77Var = new z77(i3, message, false, false);
+                        z77Var.p = true;
+                    }
+                    int i5 = 0;
+                    while (i5 < ceil) {
+                        int i6 = i5 + 1;
+                        CharSequence[] charSequenceArr = new CharSequence[i4];
+                        charSequenceArr[c] = G.subSequence(i5 * t1, Math.min(i6 * t1, G.length()));
+                        ArrayList Y = nv6.d0(i3).Y(charSequenceArr, i4, i4);
+                        int i7 = i;
+                        char c2 = c;
+                        boolean z2 = i4;
+                        int i8 = ceil;
+                        CharSequence charSequence2 = G;
+                        int i9 = i2;
+                        int i10 = t1;
+                        z77 z77Var2 = z77Var;
+                        mca b = mca.b(charSequenceArr[c].toString(), j2, z77Var2, z77Var, null, true, null, null, null, z, i7, i9, null, false);
+                        b.w = Y;
+                        if (i5 == 0) {
+                            b.O = 0L;
+                        }
+                        oca.B(i3).q0(b);
+                        G = charSequence2;
+                        z77Var = z77Var2;
+                        i = i7;
+                        i2 = i9;
+                        i5 = i6;
+                        t1 = i10;
+                        c = c2;
+                        i4 = z2;
+                        ceil = i8;
+                    }
+                    break;
+                }
                 break;
             case 1:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                Utilities.d.c(new iaa(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 2));
                 break;
             default:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                gl.d3(new iaa(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
                 break;
         }
     }

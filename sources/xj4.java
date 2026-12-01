@@ -10,7 +10,7 @@ import java.util.Locale;
 import org.telegram.messenger.a;
 import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xj4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,13 +28,13 @@ public final /* synthetic */ class xj4 implements Runnable {
         boolean z = this.b;
         switch (b) {
             case 0:
-                KeyPairGenerator keyPairGenerator = ere.b;
+                KeyPairGenerator keyPairGenerator = fre.b;
                 if (keyPairGenerator == null) {
                     try {
                         keyPairGenerator = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
-                        ere.b = keyPairGenerator;
+                        fre.b = keyPairGenerator;
                     } catch (Exception e) {
-                        ae4.g(e, true);
+                        zd4.g(e, true);
                         keyPairGenerator = null;
                     }
                 }
@@ -57,26 +57,26 @@ public final /* synthetic */ class xj4 implements Runnable {
                         gl.d3(new xj4(b2, z));
                         break;
                     } catch (InvalidAlgorithmParameterException e2) {
-                        ae4.g(e2, true);
+                        zd4.g(e2, true);
                         return;
                     } catch (Exception e3) {
                         if (e3.getClass().getName().equals("android.security.KeyStoreException")) {
                             return;
                         }
-                        ae4.g(e3, true);
+                        zd4.g(e3, true);
                         return;
                     }
                 }
                 break;
             case 1:
-                nr7.e().k(nr7.Q1, Boolean.valueOf(z));
+                or7.e().k(or7.Q1, Boolean.valueOf(z));
                 break;
             case 2:
                 Iterator it = mb6.n.iterator();
                 while (it.hasNext()) {
-                    shc shcVar = (shc) it.next();
-                    if (shcVar != null) {
-                        shcVar.a(Boolean.valueOf(z));
+                    vhc vhcVar = (vhc) it.next();
+                    if (vhcVar != null) {
+                        vhcVar.a(Boolean.valueOf(z));
                     }
                 }
                 break;
@@ -84,7 +84,7 @@ public final /* synthetic */ class xj4 implements Runnable {
                 OpusDred.lambda$loadDocument$9(z);
                 break;
             default:
-                nr7.e().k(nr7.q4, Boolean.FALSE, Boolean.valueOf(z));
+                or7.e().k(or7.q4, Boolean.FALSE, Boolean.valueOf(z));
                 break;
         }
     }

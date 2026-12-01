@@ -4,50 +4,50 @@ import android.content.Context;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ms1 extends j1a {
+public final class ms1 extends k1a {
     public final /* synthetic */ ov1 J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ms1(ov1 ov1Var, Context context, ov1 ov1Var2, int i, long j, ysb ysbVar) {
-        super(context, ov1Var2, i, j, ysbVar);
+    public ms1(ov1 ov1Var, Context context, ov1 ov1Var2, int i, long j, atb atbVar) {
+        super(context, ov1Var2, i, j, atbVar);
         this.J = ov1Var;
     }
 
-    @Override // j1a
+    @Override // k1a
     public final void b(boolean z) {
         ov1 ov1Var = this.J;
-        ov1Var.E5();
-        ov1Var.C5();
+        ov1Var.F5();
+        ov1Var.D5();
         us1 us1Var = ov1Var.Qb;
         if (us1Var != null) {
             us1Var.setTranslationY(ov1Var.V9 + getCurrentHeight());
         }
         if (z) {
             ov1Var.ca = true;
-            ov1Var.Pc();
+            ov1Var.Qc();
         }
     }
 
-    @Override // j1a
-    public final boolean f(m99 m99Var) {
+    @Override // k1a
+    public final boolean f(o99 o99Var) {
         int i;
         ov1 ov1Var = this.J;
-        ov1Var.F3 = m99Var;
-        ov1Var.G3 = m99Var != null;
-        if (m99Var == null) {
-            ov6 mediaDataController = ov1Var.getMediaDataController();
+        ov1Var.F3 = o99Var;
+        ov1Var.G3 = o99Var != null;
+        if (o99Var == null) {
+            nv6 mediaDataController = ov1Var.getMediaDataController();
             mediaDataController.Z0.clear();
             mediaDataController.a1.clear();
             mediaDataController.b1.clear();
-            ov1Var.Ib(false);
-            ov1Var.ld(0, 0, -1);
+            ov1Var.Jb(false);
+            ov1Var.md(0, 0, -1);
         }
-        ov1Var.od();
-        ov1Var.bd();
+        ov1Var.pd();
+        ov1Var.cd();
         ov1Var.I3 = ov1Var.k0.getSearchField().getText().toString();
-        ov6 mediaDataController2 = ov1Var.getMediaDataController();
+        nv6 mediaDataController2 = ov1Var.getMediaDataController();
         String str = ov1Var.I3;
         long j = ov1Var.l6;
         long j2 = ov1Var.d7;
@@ -57,7 +57,7 @@ public final class ms1 extends j1a {
         return true;
     }
 
-    @Override // j1a
+    @Override // k1a
     public final void h(boolean z) {
         super.h(z);
         ov1 ov1Var = this.J;

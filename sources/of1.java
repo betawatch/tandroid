@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class of1 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -35,10 +35,10 @@ public final /* synthetic */ class of1 implements RequestDelegate {
                             kg1 kg1Var2 = kg1Var;
                             switch (b4) {
                                 case 0:
-                                    kg1Var2.U0(tL_channels_adminLogResults2);
+                                    kg1Var2.V0(tL_channels_adminLogResults2);
                                     break;
                                 default:
-                                    kg1Var2.V0(tL_channels_adminLogResults2);
+                                    kg1Var2.W0(tL_channels_adminLogResults2);
                                     break;
                             }
                         }
@@ -75,10 +75,10 @@ public final /* synthetic */ class of1 implements RequestDelegate {
                             kg1 kg1Var2 = kg1Var;
                             switch (b4) {
                                 case 0:
-                                    kg1Var2.U0(tL_channels_adminLogResults22);
+                                    kg1Var2.V0(tL_channels_adminLogResults22);
                                     break;
                                 default:
-                                    kg1Var2.V0(tL_channels_adminLogResults22);
+                                    kg1Var2.W0(tL_channels_adminLogResults22);
                                     break;
                             }
                         }

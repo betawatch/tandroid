@@ -1,31 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class bpb extends yob {
-    public final Runnable c;
+public abstract class bpb {
+    public final ga4[] a;
+    public final boolean b;
+    public final char c;
 
-    public bpb(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
+    /* JADX WARN: Multi-variable type inference failed */
+    public bpb(ga4[] ga4VarArr, boolean z, int i) {
+        this.a = ga4VarArr;
+        boolean z2 = false;
+        if (ga4VarArr != null && z) {
+            z2 = true;
+        }
+        this.b = z2;
+        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.run();
+    public static apb b() {
+        apb apbVar = new apb();
+        apbVar.b = true;
+        apbVar.d = (char) 0;
+        return apbVar;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(ra3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.b ? "Blocking" : "Non-blocking");
-        sb.append(']');
-        return sb.toString();
-    }
+    public abstract void c(s25 s25Var, TaskCompletionSource taskCompletionSource);
 }

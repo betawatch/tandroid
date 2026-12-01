@@ -1,120 +1,127 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w48 implements RequestDelegate {
+public final class w48 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ z48 b;
+    public final /* synthetic */ l58 b;
 
-    public /* synthetic */ w48(z48 z48Var, byte b) {
+    public /* synthetic */ w48(l58 l58Var, byte b) {
         this.a = b;
-        this.b = z48Var;
+        this.b = l58Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        int indexOf;
         byte b = this.a;
-        final byte b2 = 1;
-        final z48 z48Var = this.b;
+        l58 l58Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new Runnable() { // from class: y48
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (b2) {
-                            case 0:
-                                z48 z48Var2 = z48Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) z48Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new w48(z48Var2, (byte) 3), 8);
-                                    break;
-                                } else {
-                                    Utilities.e.c(new zg7(z48Var2, z48Var2.b, z48Var2.d, (byte) 23));
-                                    break;
-                                }
-                                break;
-                            default:
-                                z48 z48Var3 = z48Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                j58 j58Var = z48Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) j58Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new w48(z48Var3, (byte) 4), 8);
-                                    break;
-                                } else {
-                                    if (j58Var.E == null) {
-                                        j58Var.E = new TL_account.authorizationForm();
-                                    }
-                                    z48Var3.a();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 1:
-                gl.d3(new x48(z48Var, tLObject, tL_error));
-                break;
-            case 2:
-                final byte b3 = 0;
-                gl.d3(new Runnable() { // from class: y48
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (b3) {
-                            case 0:
-                                z48 z48Var2 = z48Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) z48Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new w48(z48Var2, (byte) 3), 8);
-                                    break;
-                                } else {
-                                    Utilities.e.c(new zg7(z48Var2, z48Var2.b, z48Var2.d, (byte) 23));
-                                    break;
-                                }
-                                break;
-                            default:
-                                z48 z48Var3 = z48Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                j58 j58Var = z48Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) j58Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new w48(z48Var3, (byte) 4), 8);
-                                    break;
-                                } else {
-                                    if (j58Var.E == null) {
-                                        j58Var.E = new TL_account.authorizationForm();
-                                    }
-                                    z48Var3.a();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 3:
-                gl.d3(new x48(z48Var, tL_error, tLObject, b2));
+                if (!l58Var.a1 && l58Var.U0 != 0 && l58Var.Z[0].length() == l58Var.U0) {
+                    l58Var.M.callOnClick();
+                    break;
+                }
                 break;
             default:
-                gl.d3(new x48(z48Var, tL_error, tLObject, (byte) 2));
+                ArrayList arrayList = l58Var.V0;
+                HashMap hashMap = l58Var.X0;
+                if (!l58Var.a1) {
+                    l58Var.a1 = true;
+                    String h = pb8.h(l58Var.Z[1].getText().toString(), false);
+                    l58Var.Z[1].setText(h);
+                    fj5 fj5Var = (fj5) l58Var.Z[2];
+                    if (h.length() == 0) {
+                        fj5Var.setHintText((String) null);
+                        fj5Var.setHint(ue6.M0(2131747089, null));
+                        l58Var.Z[0].setText(ue6.M0(2131752091, null));
+                    } else {
+                        int i = 4;
+                        if (h.length() > 4) {
+                            while (true) {
+                                if (i >= 1) {
+                                    String substring = h.substring(0, i);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        String str2 = h.substring(i) + l58Var.Z[2].getText().toString();
+                                        l58Var.Z[1].setText(substring);
+                                        str = str2;
+                                        h = substring;
+                                        z = true;
+                                    } else {
+                                        i--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = h.substring(1) + l58Var.Z[2].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = l58Var.Z[1];
+                                h = h.substring(0, 1);
+                                editTextBoldCursor.setText(h);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str3 = (String) hashMap.get(h);
+                        if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
+                            fj5Var.setHintText((String) null);
+                            fj5Var.setHint(ue6.M0(2131747089, null));
+                            l58Var.Z[0].setText(ue6.M0(2131742407, null));
+                        } else {
+                            l58Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
+                            String str4 = (String) l58Var.Y0.get(h);
+                            if (str4 != null) {
+                                fj5Var.setHintText(str4.replace('X', (char) 8211));
+                                fj5Var.setHint((CharSequence) null);
+                            }
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = l58Var.Z[1];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            fj5Var.requestFocus();
+                            fj5Var.setText(str);
+                            fj5Var.setSelection(fj5Var.length());
+                        }
+                    }
+                    l58Var.a1 = false;
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

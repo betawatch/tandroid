@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class c6 extends f6 {
     public final /* synthetic */ byte d = 0;
@@ -15,13 +15,13 @@ public final class c6 extends f6 {
         this.e = nj3Var;
     }
 
-    @Override // f6, pf9
-    public final void e(qf9 qf9Var) {
+    @Override // f6, qf9
+    public final void e(rf9 rf9Var) {
         byte b = this.d;
         FrameLayout frameLayout = this.e;
         switch (b) {
             case 0:
-                super.e(qf9Var);
+                super.e(rf9Var);
                 float totalVisibility = getTotalVisibility();
                 b6 b6Var = ((h20) frameLayout).G0;
                 if (b6Var != null) {
@@ -30,15 +30,15 @@ public final class c6 extends f6 {
                 }
                 break;
             default:
-                super.e(qf9Var);
+                super.e(rf9Var);
                 ((nj3) frameLayout).invalidate();
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c6(h20 h20Var, Context context, ysb ysbVar, wj4 wj4Var) {
-        super(context, ysbVar, wj4Var);
+    public c6(h20 h20Var, Context context, atb atbVar, wj4 wj4Var) {
+        super(context, atbVar, wj4Var);
         this.e = h20Var;
     }
 }

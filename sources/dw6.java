@@ -1,83 +1,64 @@
 // default package
 
-import android.os.Bundle;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class dw6 {
-    public static final dw6 f = new dw6(new cw6());
-    public static final String g;
-    public static final String h;
     public static final String i;
     public static final String j;
     public static final String k;
-    public final long a;
-    public final long b;
-    public final long c;
-    public final float d;
-    public final float e;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Uri a;
+    public final String b;
+    public final aw6 c;
+    public final uv6 d;
+    public final List e;
+    public final String f;
+    public final or5 g;
+    public final long h;
 
     static {
-        String str = jhc.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
+        String str = mhc.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    public dw6(cw6 cw6Var) {
-        long j2 = cw6Var.a;
-        long j3 = cw6Var.b;
-        long j4 = cw6Var.c;
-        float f2 = cw6Var.d;
-        float f3 = cw6Var.e;
-        this.a = j2;
-        this.b = j3;
-        this.c = j4;
-        this.d = f2;
-        this.e = f3;
-    }
-
-    public final cw6 a() {
-        cw6 cw6Var = new cw6();
-        cw6Var.a = this.a;
-        cw6Var.b = this.b;
-        cw6Var.c = this.c;
-        cw6Var.d = this.d;
-        cw6Var.e = this.e;
-        return cw6Var;
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        dw6 dw6Var = f;
-        long j2 = dw6Var.a;
-        long j3 = this.a;
-        if (j3 != j2) {
-            bundle.putLong(g, j3);
+    public dw6(Uri uri, String str, aw6 aw6Var, uv6 uv6Var, List list, String str2, or5 or5Var, long j2) {
+        this.a = uri;
+        this.b = pj7.n(str);
+        this.c = aw6Var;
+        this.d = uv6Var;
+        this.e = list;
+        this.f = str2;
+        this.g = or5Var;
+        lr5 p2 = or5.p();
+        for (int i2 = 0; i2 < or5Var.size(); i2++) {
+            hw6 hw6Var = (hw6) or5Var.get(i2);
+            gw6 gw6Var = new gw6();
+            gw6Var.a = hw6Var.a;
+            gw6Var.b = hw6Var.b;
+            gw6Var.c = hw6Var.c;
+            gw6Var.d = hw6Var.d;
+            gw6Var.e = hw6Var.e;
+            gw6Var.f = hw6Var.f;
+            gw6Var.g = hw6Var.g;
+            p2.c(new fw6(gw6Var));
         }
-        long j4 = dw6Var.b;
-        long j5 = this.b;
-        if (j5 != j4) {
-            bundle.putLong(h, j5);
-        }
-        long j6 = dw6Var.c;
-        long j7 = this.c;
-        if (j7 != j6) {
-            bundle.putLong(i, j7);
-        }
-        float f2 = dw6Var.d;
-        float f3 = this.d;
-        if (f3 != f2) {
-            bundle.putFloat(j, f3);
-        }
-        float f4 = dw6Var.e;
-        float f5 = this.e;
-        if (f5 != f4) {
-            bundle.putFloat(k, f5);
-        }
-        return bundle;
+        p2.f();
+        this.h = j2;
     }
 
     public final boolean equals(Object obj) {
@@ -88,18 +69,17 @@ public final class dw6 {
             return false;
         }
         dw6 dw6Var = (dw6) obj;
-        return this.a == dw6Var.a && this.b == dw6Var.b && this.c == dw6Var.c && this.d == dw6Var.d && this.e == dw6Var.e;
+        return this.a.equals(dw6Var.a) && Objects.equals(this.b, dw6Var.b) && Objects.equals(this.c, dw6Var.c) && Objects.equals(this.d, dw6Var.d) && this.e.equals(dw6Var.e) && Objects.equals(this.f, dw6Var.f) && this.g.equals(dw6Var.g) && this.h == dw6Var.h;
     }
 
     public final int hashCode() {
-        long j2 = this.a;
-        long j3 = this.b;
-        int i2 = ((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31;
-        long j4 = this.c;
-        int i3 = (i2 + ((int) (j4 ^ (j4 >>> 32)))) * 31;
-        float f2 = this.d;
-        int floatToIntBits = (i3 + (f2 != 0.0f ? Float.floatToIntBits(f2) : 0)) * 31;
-        float f3 = this.e;
-        return floatToIntBits + (f3 != 0.0f ? Float.floatToIntBits(f3) : 0);
+        int hashCode = this.a.hashCode() * 31;
+        String str = this.b;
+        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
+        aw6 aw6Var = this.c;
+        int hashCode3 = (hashCode2 + (aw6Var == null ? 0 : aw6Var.hashCode())) * 31;
+        uv6 uv6Var = this.d;
+        int hashCode4 = (this.e.hashCode() + ((hashCode3 + (uv6Var == null ? 0 : uv6Var.hashCode())) * 31)) * 31;
+        return (int) (((this.g.hashCode() + ((hashCode4 + (this.f != null ? r0.hashCode() : 0)) * 31)) * 31 * 31) + this.h);
     }
 }

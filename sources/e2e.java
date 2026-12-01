@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class e2e {
-    public static void a(Object obj, Object obj2) {
-        if (obj == null) {
-            throw new NullPointerException("null key in entry: null=" + obj2);
-        }
-        if (obj2 != null) {
-            return;
-        }
-        throw new NullPointerException("null value in entry: " + obj + "=null");
+public final class e2e implements hv7 {
+    public static final e2e a = new e2e();
+
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
+        throw null;
     }
 }

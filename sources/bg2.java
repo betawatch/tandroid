@@ -5,21 +5,21 @@ import java.util.List;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class bg2 implements ResultCallback {
-    public final /* synthetic */ fub a;
+    public final /* synthetic */ hub a;
     public final /* synthetic */ sl1 b;
 
-    public bg2(fub fubVar, sl1 sl1Var) {
-        this.a = fubVar;
+    public bg2(hub hubVar, sl1 sl1Var) {
+        this.a = hubVar;
         this.b = sl1Var;
     }
 
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
         sl1 sl1Var;
-        n04 n04Var;
+        m04 m04Var;
         Iterator it = ((List) obj).iterator();
         do {
             boolean hasNext = it.hasNext();
@@ -28,10 +28,10 @@ public final class bg2 implements ResultCallback {
                 sl1Var.onComplete(null);
                 return;
             }
-            n04Var = (n04) it.next();
-        } while (!this.a.equals(n04Var.c));
-        n04Var.k();
-        sl1Var.onComplete(n04Var);
+            m04Var = (m04) it.next();
+        } while (!this.a.equals(m04Var.c));
+        m04Var.k();
+        sl1Var.onComplete(m04Var);
     }
 
     @Override // org.telegram.tgnet.ResultCallback

@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lm0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,12 +29,12 @@ public final /* synthetic */ class lm0 implements Runnable {
             case 0:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(ov1.ea(i, j));
+                    S.presentFragment(ov1.fa(i, j));
                     break;
                 }
                 break;
             case 1:
-                nca.B(i).q0(lca.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                oca.B(i).q0(mca.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 break;
             case 2:
                 try {
@@ -46,7 +46,7 @@ public final /* synthetic */ class lm0 implements Runnable {
                     executeFast.dispose();
                     break;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             default:
@@ -59,11 +59,11 @@ public final /* synthetic */ class lm0 implements Runnable {
                             bundle.putLong("chat_id", j2);
                             bundle.putInt(TeXSymbolParser.TYPE_ATTR, 3);
                             eh2 eh2Var = new eh2(bundle);
-                            eh2Var.A0(fg7.s1(i).N0(j2));
+                            eh2Var.B0(fg7.s1(i).N0(j2));
                             S2.presentFragment(eh2Var);
                             break;
                         } else {
-                            S2.presentFragment(new yn8(j2));
+                            S2.presentFragment(new zn8(j2));
                             break;
                         }
                     } else {

@@ -1,38 +1,107 @@
 // default package
 
-import j$.util.Objects;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class vfc extends xo5 {
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class vfc extends ReplacementSpan {
+    public View a;
+    public float d;
+    public boolean e;
+    public long f;
+    public boolean n;
+    public boolean r;
+    public int b = 1;
+    public int c = 2;
+    public final q53 h = new q53(0.0f, 0.5f, 0.5f, 1.0f);
 
-    public vfc(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static CharSequence a(TextView textView, String str) {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = null;
+        int i3 = 0;
+        while (i3 < str.length()) {
+            if (str.charAt(i3) == 8230) {
+                i2 = 1;
+            } else {
+                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
+                    i2 = 3;
+                }
+                i3++;
+            }
+            if (spannableStringBuilder == null) {
+                spannableStringBuilder = new SpannableStringBuilder(str);
+            }
+            vfc vfcVar = new vfc();
+            vfcVar.a = textView;
+            vfcVar.n = false;
+            spannableStringBuilder.setSpan(vfcVar, i3, i3 + i2, 33);
+            i3 += i2 - 1;
+            i3++;
         }
-        if (obj == null || vfc.class != obj.getClass()) {
-            return false;
+        return spannableStringBuilder == null ? str : spannableStringBuilder;
+    }
+
+    public final void b(rl1 rl1Var) {
+        this.a = rl1Var;
+        this.n = false;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        TextPaint textPaint = (TextPaint) paint;
+        float measureText = paint.measureText("…") / 3.0f;
+        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
+        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
+        float f5 = f3 - f4;
+        if (!this.e) {
+            float f6 = this.d + 0.053333335f;
+            this.d = f6;
+            if (f6 > 1.0f) {
+                this.d = 0.0f;
+                int i6 = this.b - 1;
+                this.b = i6;
+                this.c--;
+                if (i6 < 0) {
+                    this.b = 1;
+                    this.c = 2;
+                    this.e = true;
+                    this.f = System.currentTimeMillis();
+                }
+            }
+        } else if (System.currentTimeMillis() - this.f > 1000) {
+            this.e = false;
         }
-        vfc vfcVar = (vfc) obj;
-        return this.a.equals(vfcVar.a) && Objects.equals(this.b, vfcVar.b) && this.c.equals(vfcVar.c);
+        for (int i7 = 0; i7 < 3; i7++) {
+            float f7 = measureText / 2.0f;
+            float f8 = (i7 * measureText) + f + f7;
+            if (i7 == this.b) {
+                f8 = gl.S1(f8, et2.i(measureText, i7 + 1, f, f7), this.d);
+                float f9 = this.d;
+                f2 = gl.S1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : nf4.y(f9, 0.5f, 0.5f, 1.0f)));
+            } else {
+                if (i7 == this.c) {
+                    f8 = gl.S1(f8, et2.i(measureText, i7 - 1, f, f7), this.d);
+                }
+                f2 = f5;
+            }
+            canvas.drawCircle(f8, f2, f4, paint);
+        }
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 
-    public final int hashCode() {
-        int j = et2.j(527, 31, this.a);
-        String str = this.b;
-        return this.c.hashCode() + ((j + (str != null ? str.hashCode() : 0)) * 31);
-    }
-
-    @Override // xo5
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) paint.measureText("…");
     }
 }

@@ -1,0 +1,111 @@
+// default package
+
+import android.hardware.camera2.CameraDevice;
+import android.os.HandlerThread;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class js9 extends CameraDevice.StateCallback {
+    public final CameraDevice.StateCallback a;
+    public final boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public final /* synthetic */ ks9 f;
+
+    public js9(ks9 ks9Var, CameraDevice.StateCallback stateCallback, boolean z) {
+        this.f = ks9Var;
+        this.a = stateCallback;
+        this.b = z;
+        ks9Var.w0++;
+    }
+
+    public final void a() {
+        boolean z = this.b;
+        ks9 ks9Var = this.f;
+        if (z) {
+            if (ks9Var.v0 == this) {
+                ks9Var.v0 = null;
+            }
+        } else if (ks9Var.u0 == this) {
+            ks9Var.u0 = null;
+        }
+    }
+
+    public final boolean b() {
+        if (this.f.t0) {
+            return false;
+        }
+        boolean z = this.b;
+        ks9 ks9Var = this.f;
+        return (z ? ks9Var.v0 : ks9Var.u0) == this;
+    }
+
+    public final void c() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        ks9 ks9Var = this.f;
+        int i = ks9Var.w0 - 1;
+        ks9Var.w0 = i;
+        HandlerThread handlerThread = ks9Var.x0;
+        if (i > 0 || handlerThread == null) {
+            return;
+        }
+        ks9Var.x0 = null;
+        ks9Var.j.b("camera open results settled after release; quitting thread");
+        handlerThread.quitSafely();
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onClosed(CameraDevice cameraDevice) {
+        if (!this.e || this.f.t0) {
+            return;
+        }
+        this.a.onClosed(cameraDevice);
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onDisconnected(CameraDevice cameraDevice) {
+        boolean b = b();
+        c();
+        if (this.f.t0 || !(this.d || b)) {
+            cameraDevice.close();
+            return;
+        }
+        a();
+        this.e = true;
+        this.a.onDisconnected(cameraDevice);
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onError(CameraDevice cameraDevice, int i) {
+        boolean b = b();
+        c();
+        if (!this.f.t0 && (this.d || b)) {
+            a();
+            this.e = true;
+            this.a.onError(cameraDevice, i);
+            return;
+        }
+        this.f.j.b("stale camera error ignored: id=" + cameraDevice.getId() + ", error=" + ks9.e(i) + ", warm=" + this.b);
+        cameraDevice.close();
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onOpened(CameraDevice cameraDevice) {
+        boolean b = b();
+        a();
+        c();
+        if (b) {
+            this.d = true;
+            this.e = true;
+            this.f.r0.add(cameraDevice);
+            this.a.onOpened(cameraDevice);
+            return;
+        }
+        this.f.j.b("stale camera open closed: id=" + cameraDevice.getId() + ", warm=" + this.b + ", released=" + this.f.t0);
+        cameraDevice.close();
+    }
+}

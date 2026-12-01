@@ -9,9 +9,9 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h6 implements uv7, ed, h15 {
+public final /* synthetic */ class h6 implements vv7, ed, g15 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e b;
 
@@ -20,15 +20,15 @@ public final /* synthetic */ class h6 implements uv7, ed, h15 {
         this.b = eVar;
     }
 
-    @Override // h15
+    @Override // g15
     public final int g() {
-        return this.b.getThemedColor(ctb.a7);
+        return this.b.getThemedColor(etb.a7);
     }
 
-    @Override // uv7
-    public final e8d q0(View view, e8d e8dVar) {
+    @Override // vv7
+    public final f8d q0(View view, f8d f8dVar) {
         byte b = this.a;
-        return this.b.onInsetsInternal(view, e8dVar);
+        return this.b.onInsetsInternal(view, f8dVar);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:26:0x006e  */
@@ -66,7 +66,7 @@ public final /* synthetic */ class h6 implements uv7, ed, h15 {
                                 user = TLdeserialize;
                             }
                         } catch (Exception e) {
-                            ae4.g(e, true);
+                            zd4.g(e, true);
                         }
                     }
                     if (user == null) {
@@ -88,7 +88,7 @@ public final /* synthetic */ class h6 implements uv7, ed, h15 {
                 }
                 break;
             default:
-                eVar.presentFragment(new scc(6, null));
+                eVar.presentFragment(new ucc(6, null));
                 break;
         }
     }

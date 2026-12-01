@@ -1,88 +1,125 @@
 // default package
 
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.Timer;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fv5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mz2 b;
-    public final /* synthetic */ String c;
+public final class fv5 extends tb9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public Timer f;
+    public boolean h;
+    public final /* synthetic */ iv5 n;
 
-    public /* synthetic */ fv5(mz2 mz2Var, String str, byte b) {
-        this.a = b;
-        this.b = mz2Var;
-        this.c = str;
+    public fv5(iv5 iv5Var, Context context) {
+        this.n = iv5Var;
+        this.c = context;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v2 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                Utilities.g.c(new fv5(this.b, this.c, b));
-                break;
-            default:
-                mz2 mz2Var = this.b;
-                String str = this.c;
-                gv5 gv5Var = (gv5) mz2Var.c;
-                String lowerCase = str.trim().toLowerCase();
-                if (!lowerCase.isEmpty()) {
-                    ?? r5 = 0;
-                    String S0 = ve6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.isEmpty()) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < gv5Var.n.w.size()) {
-                        mw2 mw2Var = (mw2) gv5Var.n.w.get(i2);
-                        String lowerCase2 = pw2.m(r5, mw2Var.i, mw2Var.j).toLowerCase();
-                        String S02 = ve6.D0().S0(lowerCase2, true, r5);
-                        if (lowerCase2.equals(S02)) {
-                            S02 = null;
-                        }
-                        int i3 = r5;
-                        int i4 = i3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str2 = strArr[i3];
-                                if (lowerCase2.startsWith(str2) || mm9.s(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || mm9.s(" ", str2, S02)))) {
-                                    i4 = 1;
-                                }
-                                if (i4 != 0) {
-                                    arrayList2.add(gl.s0(mw2Var.i, mw2Var.j, str2));
-                                    arrayList.add(mw2Var);
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r5 = 0;
-                    }
-                    gl.d3(new ug4(gv5Var, arrayList, arrayList2, (byte) 28));
-                    break;
-                } else {
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList arrayList4 = new ArrayList();
-                    gv5Var.getClass();
-                    gl.d3(new ug4(gv5Var, arrayList3, arrayList4, (byte) 28));
-                    break;
-                }
-                break;
+    @Override // cc9
+    public final void A(zc9 zc9Var) {
+        View view = zc9Var.a;
+        if (view instanceof nw5) {
+            ((nw5) view).a.getImageReceiver().c();
         }
+    }
+
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
+        return zc9Var.f != 2;
+    }
+
+    public final void E(String str) {
+        byte b = 1;
+        try {
+            Timer timer = this.f;
+            if (timer != null) {
+                timer.cancel();
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+        if (str == null) {
+            this.d.clear();
+            this.e.clear();
+            f();
+        } else {
+            Timer timer2 = new Timer();
+            this.f = timer2;
+            timer2.schedule(new mz2(this, str, b), 200L, 300L);
+        }
+    }
+
+    @Override // cc9
+    public final int b() {
+        return this.h ? this.d.size() : this.n.w.size() + 2;
+    }
+
+    @Override // cc9
+    public final int d(int i) {
+        if (this.h) {
+            return 0;
+        }
+        if (i == 0) {
+            return 1;
+        }
+        return i == 1 ? 2 : 0;
+    }
+
+    @Override // cc9
+    public final void f() {
+        super.f();
+        iv5 iv5Var = this.n;
+        fv5 fv5Var = iv5Var.s;
+        if (fv5Var == null || iv5Var.y) {
+            return;
+        }
+        iv5Var.r.setVisibility(fv5Var.b() == 2 ? 0 : 4);
+    }
+
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
+        mw2 mw2Var;
+        CharSequence charSequence;
+        if (zc9Var.f == 0) {
+            nw5 nw5Var = (nw5) zc9Var.a;
+            boolean z = this.h;
+            iv5 iv5Var = this.n;
+            if (z) {
+                mw2Var = (mw2) this.d.get(i);
+                charSequence = (CharSequence) this.e.get(i);
+            } else {
+                mw2Var = (mw2) iv5Var.w.get(i - 2);
+                charSequence = null;
+            }
+            nw5Var.a(mw2Var, charSequence);
+            boolean containsKey = iv5Var.E.containsKey(mw2Var.b);
+            qh2 qh2Var = nw5Var.e;
+            if (qh2Var != null) {
+                qh2Var.a(containsKey, false);
+            }
+        }
+    }
+
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = this.c;
+        if (i == 1) {
+            xpb xpbVar = new xpb(context);
+            int i2 = etb.G6;
+            xpbVar.g(i2, i2);
+            xpbVar.u(ue6.M0(2131745145, null), "", false, R.drawable.msg_shareout, false);
+            view = xpbVar;
+        } else {
+            view = i == 2 ? new pha(context, (nm9) null) : new nw5(context, true);
+        }
+        return new eb9(view);
     }
 }

@@ -5,48 +5,48 @@ import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class lr0 extends s85 {
+public final class lr0 extends r85 {
     public final /* synthetic */ byte Q;
     public final /* synthetic */ KeyEvent.Callback R;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lr0(t9b t9bVar) {
+    public lr0(u9b u9bVar) {
         super(5);
         this.Q = (byte) 4;
-        this.R = t9bVar;
+        this.R = u9bVar;
     }
 
-    @Override // b86
+    @Override // a86
     public final boolean X0() {
         switch (this.Q) {
             case 4:
-                return ((t9b) this.R).M1 != null && ve6.a0;
+                return ((u9b) this.R).M1 != null && ue6.a0;
             default:
                 return super.X0();
         }
     }
 
-    @Override // s85, b86, jc9
-    public final void a0(qi2 qi2Var, vc9 vc9Var) {
+    @Override // r85, a86, kc9
+    public final void a0(qi2 qi2Var, wc9 wc9Var) {
         switch (this.Q) {
             case 3:
-                super.a0(qi2Var, vc9Var);
-                zv4 zv4Var = (zv4) this.R;
-                if (zv4Var.V) {
-                    zv4Var.V = false;
-                    zv4Var.a();
+                super.a0(qi2Var, wc9Var);
+                yv4 yv4Var = (yv4) this.R;
+                if (yv4Var.V) {
+                    yv4Var.V = false;
+                    yv4Var.a();
                     break;
                 }
                 break;
             default:
-                super.a0(qi2Var, vc9Var);
+                super.a0(qi2Var, wc9Var);
                 break;
         }
     }
 
-    @Override // b86, jc9
+    @Override // a86, kc9
     public final boolean e() {
         switch (this.Q) {
             case 2:
@@ -56,21 +56,21 @@ public final class lr0 extends s85 {
         }
     }
 
-    @Override // s85, b86, jc9
-    public final int n0(int i, qi2 qi2Var, vc9 vc9Var) {
+    @Override // r85, a86, kc9
+    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
         switch (this.Q) {
             case 0:
                 if (((rr0) this.R).b) {
                     i = 0;
                 }
-                return super.n0(i, qi2Var, vc9Var);
+                return super.n0(i, qi2Var, wc9Var);
             default:
-                return super.n0(i, qi2Var, vc9Var);
+                return super.n0(i, qi2Var, wc9Var);
         }
     }
 
-    @Override // jc9
-    public final void u0(RecyclerView recyclerView, vc9 vc9Var, int i) {
+    @Override // kc9
+    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
         switch (this.Q) {
             case 1:
                 f32 f32Var = new f32(this, recyclerView.getContext());
@@ -83,12 +83,12 @@ public final class lr0 extends s85 {
                 v0(m62Var);
                 break;
             default:
-                super.u0(recyclerView, vc9Var, i);
+                super.u0(recyclerView, wc9Var, i);
                 break;
         }
     }
 
-    @Override // s85, b86, jc9
+    @Override // r85, a86, kc9
     public final boolean x0() {
         switch (this.Q) {
             case 0:

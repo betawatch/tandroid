@@ -3,7 +3,7 @@ package org.telegram.messenger.time;
 import java.util.Calendar;
 import java.util.TimeZone;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public class SunDate {
     private static final double DEGRAD = 0.017453292519943295d;
@@ -46,7 +46,7 @@ public class SunDate {
     }
 
     private static long days_since_2000_Jan_0(int i, int i2, int i3) {
-        return ((((i * 367) - (((((i2 + 9) / 12) + i) * 7) / 4)) + ((i2 * nr7.x4) / 9)) + i3) - 730530;
+        return ((((i * 367) - (((((i2 + 9) / 12) + i) * 7) / 4)) + ((i2 * or7.x4) / 9)) + i3) - 730530;
     }
 
     private static double rev180(double d) {

@@ -1,33 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class dhe extends uhe {
-    public final char[] e;
+public final class dhe extends eee {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-    public dhe(xge xgeVar) {
-        super(xgeVar, (Character) null);
-        this.e = new char[512];
-        if (xgeVar.b.length != 16) {
-            ze8.d();
-            throw null;
-        }
-        for (int i = 0; i < 256; i++) {
-            char[] cArr = this.e;
-            char[] cArr2 = xgeVar.b;
-            cArr[i] = cArr2[i >>> 4];
-            cArr[i | 256] = cArr2[i & 15];
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public dhe(int i, int i2, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
-    @Override // uhe
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        xaf.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        dcf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.w;
     }
 }

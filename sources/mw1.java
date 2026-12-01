@@ -2,36 +2,36 @@
 
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mw1 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ lj5 c;
+    public final /* synthetic */ kj5 c;
 
-    public /* synthetic */ mw1(ChatActivityEnterView chatActivityEnterView, lj5 lj5Var, byte b) {
+    public /* synthetic */ mw1(ChatActivityEnterView chatActivityEnterView, kj5 kj5Var, byte b) {
         this.a = b;
         this.b = chatActivityEnterView;
-        this.c = lj5Var;
+        this.c = kj5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        lj5 lj5Var = this.c;
+        kj5 kj5Var = this.c;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
                 int i = ChatActivityEnterView.X7;
-                gl.C2(lj5Var);
-                if (chatActivityEnterView.G6 == lj5Var) {
+                gl.C2(kj5Var);
+                if (chatActivityEnterView.G6 == kj5Var) {
                     chatActivityEnterView.G6 = null;
                     break;
                 }
                 break;
             default:
                 int i2 = ChatActivityEnterView.X7;
-                chatActivityEnterView.removeView(lj5Var);
+                chatActivityEnterView.removeView(kj5Var);
                 break;
         }
     }

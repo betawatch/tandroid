@@ -1,54 +1,70 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class nc5 extends soe {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ qc5 c;
+public final /* synthetic */ class nc5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ View f;
 
-    public nc5(qc5 qc5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = qc5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public /* synthetic */ nc5(View view, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    @Override // soe
-    public final boolean a(int i, int i2) {
-        return true;
-    }
-
-    @Override // soe
-    public final boolean b(int i, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        qc5 qc5Var = this.c;
-        if (i < size && i2 < qc5Var.e.size()) {
-            return ((zd2) arrayList.get(i)).equals(qc5Var.e.get(i2));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
+        switch (b) {
+            case 0:
+                oc5 oc5Var = (oc5) view;
+                oc5Var.M = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                oc5Var.N = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                oc5Var.G.setColorFilter(new PorterDuffColorFilter(oc5Var.M, PorterDuff.Mode.MULTIPLY));
+                oc5Var.F.setColor(oc5Var.M);
+                oc5Var.r.setColor(oc5Var.N);
+                oc5Var.K.d(yn2.o(oc5Var.N, 38));
+                oc5Var.invalidate();
+                break;
+            case 1:
+                kd5 kd5Var = (kd5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kd5Var.B0 = yn2.f(floatValue, i4, i3);
+                int f = yn2.f(floatValue, i2, i);
+                kd5Var.D0 = f;
+                kd5Var.T.setColor(f);
+                if (kd5Var.S > 0.0f) {
+                    kd5Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                a5b a5bVar = (a5b) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                a5bVar.r = yn2.f(floatValue2, i4, i3);
+                a5bVar.s = yn2.f(floatValue2, i2, i);
+                a5bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{a5bVar.r, a5bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                a5bVar.invalidate();
+                break;
         }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = qc5Var.e;
-        ArrayList arrayList3 = qc5Var.e;
-        ArrayList arrayList4 = qc5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
-            return a87.B1((i < arrayList.size() ? ((zd2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == a87.B1((i2 < arrayList3.size() ? ((zd2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
-        }
-        return a87.B1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == a87.B1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
-    }
-
-    @Override // soe
-    public final int c() {
-        qc5 qc5Var = this.c;
-        return qc5Var.f.size() + qc5Var.e.size();
-    }
-
-    @Override // soe
-    public final int d() {
-        return this.b.size() + this.a.size();
     }
 }

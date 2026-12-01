@@ -1,21 +1,63 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class xmf implements IInterface {
-    public final IBinder a;
-    public final String b;
+public final class xmf extends icf implements ScheduledFuture, bb6, Future {
+    public final dmf c;
+    public final ScheduledFuture d;
 
-    public xmf(IBinder iBinder, String str) {
-        this.a = iBinder;
-        this.b = str;
+    public xmf(dmf dmfVar, ScheduledFuture scheduledFuture) {
+        this.c = dmfVar;
+        this.d = scheduledFuture;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    @Override // bb6
+    public final void b(Runnable runnable, Executor executor) {
+        this.c.b(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean cancel = this.c.cancel(z);
+        if (cancel) {
+            this.d.cancel(z);
+        }
+        return cancel;
+    }
+
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
+        return this.d.compareTo(delayed);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.c.get();
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.d.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.c.a instanceof vlf;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.c.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.c.get(j, timeUnit);
     }
 }

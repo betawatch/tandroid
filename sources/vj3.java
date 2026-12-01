@@ -5,9 +5,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class vj3 implements xf5 {
+public final class vj3 implements wf5 {
     public final /* synthetic */ hd a;
     public final /* synthetic */ yk3 b;
 
@@ -16,20 +16,20 @@ public final class vj3 implements xf5 {
         this.a = hdVar;
     }
 
-    @Override // xf5
-    public final void a(yf5 yf5Var, final long j) {
+    @Override // wf5
+    public final void a(xf5 xf5Var, final long j) {
         final byte b = 0;
         final byte b2 = 1;
-        final e[] eVarArr = {yf5Var, null};
+        final e[] eVarArr = {xf5Var, null};
         final byte b3 = 0;
-        shc shcVar = new shc(this) { // from class: tj3
+        vhc vhcVar = new vhc(this) { // from class: tj3
             public final /* synthetic */ vj3 b;
 
             {
                 this.b = this;
             }
 
-            @Override // shc
+            @Override // vhc
             public final void a(Object obj) {
                 byte b4 = b3;
                 e[] eVarArr2 = eVarArr;
@@ -56,20 +56,20 @@ public final class vj3 implements xf5 {
                         }
                     default:
                         yk3 yk3Var2 = vj3Var.b;
-                        yk3Var2.l5(yk3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new bi3(vj3Var, eVarArr2, (byte) 4));
+                        yk3Var2.m5(yk3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new bi3(vj3Var, eVarArr2, (byte) 4));
                         break;
                 }
             }
         };
         final byte b4 = 1;
-        shc shcVar2 = new shc(this) { // from class: tj3
+        vhc vhcVar2 = new vhc(this) { // from class: tj3
             public final /* synthetic */ vj3 b;
 
             {
                 this.b = this;
             }
 
-            @Override // shc
+            @Override // vhc
             public final void a(Object obj) {
                 byte b42 = b4;
                 e[] eVarArr2 = eVarArr;
@@ -96,20 +96,20 @@ public final class vj3 implements xf5 {
                         }
                     default:
                         yk3 yk3Var2 = vj3Var.b;
-                        yk3Var2.l5(yk3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new bi3(vj3Var, eVarArr2, (byte) 4));
+                        yk3Var2.m5(yk3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new bi3(vj3Var, eVarArr2, (byte) 4));
                         break;
                 }
             }
         };
         hd hdVar = this.a;
-        Utilities.u(0, shcVar, shcVar2, new s9c((Object) this, (Object) hdVar, j, (byte) 2), new shc(this) { // from class: uj3
+        Utilities.u(0, vhcVar, vhcVar2, new v9c((Object) this, (Object) hdVar, j, (byte) 2), new vhc(this) { // from class: uj3
             public final /* synthetic */ vj3 b;
 
             {
                 this.b = this;
             }
 
-            @Override // shc
+            @Override // vhc
             public final void a(Object obj) {
                 byte b5 = b;
                 vj3 vj3Var = this.b;
@@ -139,19 +139,19 @@ public final class vj3 implements xf5 {
                         } else {
                             fg7 messagesController2 = yk3Var2.getMessagesController();
                             long j2 = j;
-                            yk3Var2.getMessagesController().d5(j2, bgc.h(yk3Var2.getAccountInstance().a).f(), te2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
+                            yk3Var2.getMessagesController().d5(j2, dgc.h(yk3Var2.getAccountInstance().a).f(), te2.p0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
                             break;
                         }
                 }
             }
-        }, new shc(this) { // from class: uj3
+        }, new vhc(this) { // from class: uj3
             public final /* synthetic */ vj3 b;
 
             {
                 this.b = this;
             }
 
-            @Override // shc
+            @Override // vhc
             public final void a(Object obj) {
                 byte b5 = b2;
                 vj3 vj3Var = this.b;
@@ -181,11 +181,11 @@ public final class vj3 implements xf5 {
                         } else {
                             fg7 messagesController2 = yk3Var2.getMessagesController();
                             long j2 = j;
-                            yk3Var2.getMessagesController().d5(j2, bgc.h(yk3Var2.getAccountInstance().a).f(), te2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
+                            yk3Var2.getMessagesController().d5(j2, dgc.h(yk3Var2.getAccountInstance().a).f(), te2.p0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
                             break;
                         }
                 }
             }
-        }, new u9c((Object) this, (Object) hdVar, j, (Object) eVarArr, (byte) 3));
+        }, new x9c((Object) this, (Object) hdVar, j, (Object) eVarArr, (byte) 3));
     }
 }

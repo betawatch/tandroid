@@ -10,9 +10,9 @@ import android.graphics.RectF;
 import android.graphics.RenderNode;
 import android.os.Build;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class sl0 extends ezd {
+public final class sl0 extends fzd {
     public final float a = gl.O(0.55f);
     public final Outline b = new Outline();
     public final Rect c = new Rect();
@@ -40,28 +40,28 @@ public final class sl0 extends ezd {
         paint.setColor(0);
     }
 
-    @Override // ezd
+    @Override // fzd
     public final void a() {
         this.d.discardDisplayList();
         this.e.discardDisplayList();
         this.h = true;
     }
 
-    @Override // ezd
-    public final void b(Canvas canvas, c25 c25Var) {
+    @Override // fzd
+    public final void b(Canvas canvas, b25 b25Var) {
         ul0 ul0Var = this.k;
         tl0 tl0Var = ul0Var.S;
         if (!this.d.hasDisplayList() || this.h) {
             e();
         }
-        int p1 = ctb.p1(this.d.getAlpha() * ul0Var.X, ul0Var.x);
+        int p1 = etb.p1(this.d.getAlpha() * ul0Var.X, ul0Var.x);
         int alpha = Color.alpha(p1);
         Paint paint = this.f;
         if (alpha != 0) {
             paint.setShadowLayer(ul0Var.V, 0.0f, ul0Var.W, p1);
             tl0Var.d(canvas, paint, ul0Var.U);
         }
-        int p12 = ctb.p1(this.d.getAlpha() * ul0Var.X, ul0Var.G);
+        int p12 = etb.p1(this.d.getAlpha() * ul0Var.X, ul0Var.G);
         if (Color.alpha(p12) != 0) {
             paint.setShadowLayer(this.a, 0.0f, 0.0f, p12);
             tl0Var.d(canvas, paint, ul0Var.U);
@@ -143,16 +143,16 @@ public final class sl0 extends ezd {
         float f14 = rect.right + f9;
         float f15 = rect.bottom + f12;
         if (this.g != null && Build.VERSION.SDK_INT >= 33) {
-            c25 c25Var = ul0Var3.r;
-            if (c25Var instanceof l15) {
-                l15 l15Var = (l15) c25Var;
-                if (l15Var.h()) {
-                    i = Math.max(l15Var.f(), 1);
+            b25 b25Var = ul0Var3.r;
+            if (b25Var instanceof k15) {
+                k15 k15Var = (k15) b25Var;
+                if (k15Var.h()) {
+                    i = Math.max(k15Var.f(), 1);
                     if (i <= 1) {
-                        l15 l15Var2 = (l15) ul0Var3.r;
+                        k15 k15Var2 = (k15) ul0Var3.r;
                         float f16 = i;
-                        float k = q15.k(f10, l15Var2.g(), i) - f16;
-                        f2 = q15.k(f13, l15Var2.a(), i) - f16;
+                        float k = p15.k(f10, k15Var2.g(), i) - f16;
+                        f2 = p15.k(f13, k15Var2.a(), i) - f16;
                         i2 = 1;
                         ul0Var = ul0Var3;
                         this.e.setPosition(0, 0, ((int) Math.ceil((f14 - k) / f16)) + 1, ((int) Math.ceil((f15 - f2) / f16)) + 1);
@@ -253,7 +253,7 @@ public final class sl0 extends ezd {
                     if (i <= 1) {
                         RectF rectF4 = this.j;
                         rectF4.set(f10, f13, f14, f15);
-                        ((l15) ul0Var2.r).d(f3, f4, i, beginRecording, rectF4);
+                        ((k15) ul0Var2.r).d(f3, f4, i, beginRecording, rectF4);
                     } else {
                         beginRecording.save();
                         beginRecording.translate(-f10, -f13);

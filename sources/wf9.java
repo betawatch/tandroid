@@ -1,51 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wf9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ shc c;
-
-    public /* synthetic */ wf9(i2b i2bVar, boolean[] zArr, shc shcVar) {
-        this.a = (byte) 2;
-        this.b = zArr;
-        this.c = shcVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        shc shcVar = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0] && shcVar != null) {
-                    zArr[0] = true;
-                    shcVar.a(Boolean.FALSE);
-                    break;
-                }
-                break;
-            case 1:
-                if (!zArr[0] && shcVar != null) {
-                    zArr[0] = true;
-                    shcVar.a(Boolean.TRUE);
-                }
-                gl.e3(new xj6((byte) 19), 220L);
-                break;
-            default:
-                if (!zArr[0] && shcVar != null) {
-                    shcVar.a("cancelled");
-                    zArr[0] = true;
-                    break;
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ wf9(byte b, shc shcVar, boolean[] zArr) {
-        this.a = b;
-        this.b = zArr;
-        this.c = shcVar;
-    }
+public abstract class wf9 extends yx0 {
+    public vf9 h1;
+    public EditTextBoldCursor i1;
 }

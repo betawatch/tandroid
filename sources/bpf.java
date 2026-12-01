@@ -1,64 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class bpf implements Cloneable {
-    public final cpf a;
-    public cpf b;
+public final class bpf implements lqf {
+    public static final bpf b = new bpf(0);
+    public final /* synthetic */ byte a;
 
-    public bpf(cpf cpfVar) {
-        this.a = cpfVar;
-        if (cpfVar.g()) {
-            ue6.j("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (cpf) cpfVar.h(4, null);
+    public /* synthetic */ bpf(byte b2) {
+        this.a = b2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
-    
-        if (r2 != false) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final cpf a() {
-        cpf b = b();
-        byte byteValue = ((Byte) b.h(1, null)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue != 0) {
-                boolean f = xqf.c.a(b.getClass()).f(b);
-                b.h(2, true == f ? b : null);
-            }
-            throw new cr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    @Override // lqf
+    public final arf zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!dpf.class.isAssignableFrom(cls)) {
+                    te6.i("Unsupported message type: ".concat(cls.getName()));
+                    return null;
+                }
+                try {
+                    return (arf) dpf.k(cls.asSubclass(dpf.class)).h(3, null);
+                } catch (Exception e) {
+                    nic.g("Unable to get message info for ".concat(cls.getName()), e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        return b;
     }
 
-    public final cpf b() {
-        boolean g = this.b.g();
-        cpf cpfVar = this.b;
-        if (!g) {
-            return cpfVar;
+    @Override // lqf
+    public final boolean zzc(Class cls) {
+        switch (this.a) {
+            case 0:
+                return dpf.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        cpfVar.getClass();
-        xqf.c.a(cpfVar.getClass()).a(cpfVar);
-        cpfVar.d();
-        return this.b;
-    }
-
-    public final void c() {
-        if (this.b.g()) {
-            return;
-        }
-        cpf cpfVar = (cpf) this.a.h(4, null);
-        xqf.c.a(cpfVar.getClass()).c(cpfVar, this.b);
-        this.b = cpfVar;
-    }
-
-    public final Object clone() {
-        bpf bpfVar = (bpf) this.a.h(5, null);
-        bpfVar.b = b();
-        return bpfVar;
     }
 }

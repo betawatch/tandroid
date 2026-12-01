@@ -5,9 +5,9 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class fl3 extends lqb {
+public final class fl3 extends nqb {
     public long E;
     public int F;
     public int G;
@@ -21,7 +21,7 @@ public final class fl3 extends lqb {
         this.H = jl3Var;
     }
 
-    @Override // lqb
+    @Override // nqb
     public final void a() {
         jl3 jl3Var = this.H;
         Drawable drawable = jl3Var.P;
@@ -33,7 +33,7 @@ public final class fl3 extends lqb {
         }
     }
 
-    @Override // lqb
+    @Override // nqb
     public final void b() {
         jl3 jl3Var = this.H;
         Drawable drawable = jl3Var.P;

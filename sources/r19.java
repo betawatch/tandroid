@@ -1,13 +1,49 @@
 // default package
 
-import android.widget.Button;
-import android.widget.TextView;
+import android.app.Activity;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class r19 extends TextView {
-    @Override // android.widget.TextView, android.view.View
-    public final CharSequence getAccessibilityClassName() {
-        return Button.class.getName();
+public final class r19 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ u19 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r19(u19 u19Var, Activity activity) {
+        super(activity);
+        this.b = u19Var;
+        this.a = false;
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        u19 u19Var = this.b;
+        pu7 pu7Var = u19Var.I;
+        pu7 pu7Var2 = u19Var.H;
+        this.a = true;
+        Point point = gl.q;
+        int i3 = point.x > point.y ? 3 : 5;
+        pu7Var2.setItemCount(i3);
+        pu7Var.setItemCount(i3);
+        pu7Var2.getLayoutParams().height = gl.M(54.0f) * i3;
+        pu7Var.getLayoutParams().height = gl.M(54.0f) * i3;
+        this.a = false;
+        int size = View.MeasureSpec.getSize(i);
+        u19Var.O = size;
+        if (size != 0) {
+            u19Var.c(false);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

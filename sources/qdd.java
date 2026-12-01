@@ -1,42 +1,40 @@
 // default package
 
-import android.os.Bundle;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qdd implements a35, b35 {
-    public final yn a;
-    public final boolean b;
-    public acd c;
+public final class qdd implements bb8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ cb8 c;
 
-    public qdd(yn ynVar, boolean z) {
-        this.a = ynVar;
-        this.b = z;
+    public qdd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, cb8 cb8Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = cb8Var;
     }
 
-    @Override // a35
-    public final void onConnected(Bundle bundle) {
-        w1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override // b35
-    public final void onConnectionFailed(zt2 zt2Var) {
-        yn ynVar = this.a;
-        boolean z = this.b;
-        w1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        acd acdVar = this.c;
-        acdVar.a.lock();
-        try {
-            acdVar.m.A1(zt2Var, ynVar, z);
-        } finally {
-            acdVar.a.unlock();
+    @Override // bb8
+    public final void a(Status status) {
+        if (!status.b()) {
+            this.b.setException(rwd.a(status));
+            return;
         }
-    }
-
-    @Override // a35
-    public final void onConnectionSuspended(int i) {
-        w1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+        BasePendingResult basePendingResult = this.a;
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        x1f.j("Result has already been consumed.", !basePendingResult.j);
+        try {
+            if (!basePendingResult.d.await(0L, timeUnit)) {
+                basePendingResult.e(Status.n);
+            }
+        } catch (InterruptedException unused) {
+            basePendingResult.e(Status.f);
+        }
+        x1f.j("Result is not ready.", basePendingResult.g());
+        this.b.setResult(this.c.J(basePendingResult.j()));
     }
 }

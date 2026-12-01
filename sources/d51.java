@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class d51 {
     public static volatile d51[] e = new d51[4];
@@ -49,9 +49,9 @@ public final class d51 {
             ArrayList arrayList = this.b;
             int indexOf = arrayList.indexOf(c);
             arrayList.remove(c);
-            nr7.f(this.a).k(nr7.J1, new Object[0]);
+            or7.f(this.a).k(or7.J1, new Object[0]);
             byte b = 8;
-            p31.b0(z41Var).U(ve6.M0(2131752688, null), true, new mi7(this, indexOf, c, b), new fv0(this, str, c, b)).j();
+            p31.b0(z41Var).U(ue6.M0(2131752688, null), true, new li7(this, indexOf, c, b), new fv0(this, str, c, b)).j();
         }
     }
 

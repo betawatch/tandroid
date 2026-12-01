@@ -4,9 +4,9 @@ import java.security.AccessController;
 import java.security.PrivilegedActionException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class s2 extends jvd {
+public final class s2 extends kvd {
     public static final Unsafe a;
     public static final long b;
     public static final long c;
@@ -30,14 +30,14 @@ public final class s2 extends jvd {
                 f = unsafe.objectFieldOffset(t2.class.getDeclaredField("b"));
                 a = unsafe;
             } catch (NoSuchFieldException e2) {
-                qmb.h(e2);
+                rmb.h(e2);
             }
         } catch (PrivilegedActionException e3) {
-            kic.g("Could not initialize intrinsics", e3.getCause());
+            nic.g("Could not initialize intrinsics", e3.getCause());
         }
     }
 
-    @Override // jvd
+    @Override // kvd
     public final boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
         while (true) {
             Unsafe unsafe = a;
@@ -57,7 +57,7 @@ public final class s2 extends jvd {
         }
     }
 
-    @Override // jvd
+    @Override // kvd
     public final boolean b(u2 u2Var, Object obj, Object obj2) {
         while (true) {
             Unsafe unsafe = a;
@@ -77,7 +77,7 @@ public final class s2 extends jvd {
         }
     }
 
-    @Override // jvd
+    @Override // kvd
     public final boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
         while (true) {
             Unsafe unsafe = a;
@@ -97,7 +97,7 @@ public final class s2 extends jvd {
         }
     }
 
-    @Override // jvd
+    @Override // kvd
     public final l2 d(u2 u2Var) {
         l2 l2Var;
         l2 l2Var2 = l2.d;
@@ -110,7 +110,7 @@ public final class s2 extends jvd {
         return l2Var;
     }
 
-    @Override // jvd
+    @Override // kvd
     public final t2 e(u2 u2Var) {
         t2 t2Var;
         t2 t2Var2 = t2.c;
@@ -123,12 +123,12 @@ public final class s2 extends jvd {
         return t2Var;
     }
 
-    @Override // jvd
+    @Override // kvd
     public final void f(t2 t2Var, t2 t2Var2) {
         a.putObject(t2Var, f, t2Var2);
     }
 
-    @Override // jvd
+    @Override // kvd
     public final void g(t2 t2Var, Thread thread) {
         a.putObject(t2Var, e, thread);
     }

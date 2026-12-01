@@ -1,163 +1,78 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.RadialProgress2;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rx8 extends ne0 implements sra {
-    public final int H;
-    public RadialProgress2 I;
-    public ValueAnimator J;
-    public float K;
-    public long L;
-    public boolean M;
-    public final int N;
-    public final Paint O;
-    public Runnable P;
-    public final /* synthetic */ wx8 Q;
+public final class rx8 implements jnc {
+    public final /* synthetic */ cv8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rx8(wx8 wx8Var, Context context, int i, Paint paint) {
-        super(context);
-        this.Q = wx8Var;
-        this.H = gl.M(64.0f);
-        this.L = -1L;
-        this.N = i;
-        this.O = paint;
-        setLayerNum(wx8Var.m1);
+    public rx8(cv8 cv8Var) {
+        this.a = cv8Var;
     }
 
-    @Override // sra
-    public final void d(Runnable runnable) {
-        this.P = runnable;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        wx8 wx8Var = this.Q;
-        if (wx8Var.h1) {
-            wx8Var.invalidate();
+    @Override // jnc
+    public final void a(int i) {
+        cv8 cv8Var = this.a;
+        int i2 = cv8Var.p1;
+        boolean z = i >= i2;
+        if (i != i2) {
+            cv8Var.p1 = i;
         }
-        Runnable runnable = this.P;
-        if (runnable != null) {
-            runnable.run();
+        of7 of7Var = cv8Var.T0;
+        if (of7Var != null) {
+            wx8 wx8Var = cv8Var.E0;
+            of7Var.b(i - (wx8Var != null ? wx8Var.j() : 0), z);
         }
     }
 
-    @Override // ne0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        wx8 wx8Var = this.Q;
-        float[] fArr = wx8Var.P0;
-        ArrayList arrayList = wx8Var.c1;
-        RectF rectF = wx8Var.O0;
-        ri8 ri8Var = wx8Var.i1;
-        if (ri8Var == null || !ri8Var.n) {
-            if (this.I != null) {
-                int k = wx8Var.E0.k(this.N);
-                if (wx8Var.j1) {
-                    k--;
-                }
-                Drawable t = getImageReceiver().t();
-                long j = 0;
-                if (k >= arrayList.size() || arrayList.get(k) == null ? t == null || (this.M && (!(t instanceof km) || ((km) t).d[4] <= 0)) : ((Float) arrayList.get(k)).floatValue() < 1.0f) {
-                    if (this.L < 0) {
-                        this.L = System.currentTimeMillis();
-                    } else {
-                        long currentTimeMillis = System.currentTimeMillis() - this.L;
-                        long j2 = this.M ? 250L : 750L;
-                        if (currentTimeMillis <= 250 + j2 && currentTimeMillis > j2) {
-                            this.I.E = q53.f.getInterpolation((currentTimeMillis - j2) / 250.0f);
+    @Override // jnc
+    public final void b(float f, int i, int i2) {
+        iq5 iq5Var;
+        cv8 cv8Var = this.a;
+        cv8Var.B(f, i);
+        if (i2 == 0) {
+            int k = cv8Var.E0.k(i);
+            cv8Var.getCurrentItemView();
+            int childCount = cv8Var.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = cv8Var.getChildAt(i3);
+                if (childAt instanceof ne0) {
+                    wx8 wx8Var = cv8Var.E0;
+                    int k2 = wx8Var.k(wx8Var.d.indexOf(childAt));
+                    ImageReceiver imageReceiver = ((ne0) childAt).getImageReceiver();
+                    boolean z = imageReceiver.u0;
+                    if (k2 >= 0 && k2 < cv8Var.X0.size()) {
+                        if (k2 == k) {
+                            if (!z) {
+                                imageReceiver.u0 = true;
+                                imageReceiver.w0(false);
+                            }
+                            iq5 iq5Var2 = (iq5) cv8Var.X0.get(k2);
+                            if (iq5Var2 != null) {
+                                ud4 H = ud4.H(cv8Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = iq5Var2.f;
+                                if (tL_fileLocationToBeDeprecated != null) {
+                                    ud4.K.c(new h14(H, tL_fileLocationToBeDeprecated, (byte) 17));
+                                }
+                            }
+                        } else if (z) {
+                            km m = imageReceiver.m();
+                            if (m != null && (iq5Var = (iq5) cv8Var.X0.get(k2)) != null) {
+                                m.y(iq5Var.j, false, true);
+                            }
+                            imageReceiver.u0 = false;
+                            imageReceiver.x0();
                         }
                     }
-                    if (wx8Var.h1) {
-                        invalidate();
-                    } else {
-                        postInvalidateOnAnimation();
-                    }
-                    invalidate();
-                } else if (this.J == null) {
-                    RadialProgress2 radialProgress2 = this.I;
-                    if ((radialProgress2.c ? radialProgress2.j : radialProgress2.i).w < 1.0f) {
-                        radialProgress2.o(true, 1.0f);
-                        j = 100;
-                    }
-                    this.K = this.I.E;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    this.J = ofFloat;
-                    ofFloat.setStartDelay(j);
-                    this.J.setDuration((long) (this.K * 250.0f));
-                    this.J.setInterpolator(q53.f);
-                    this.J.addUpdateListener(new vs7(this, (byte) 23));
-                    this.J.addListener(new cn(this, k, (byte) 7));
-                    this.J.start();
-                }
-                int i = wx8Var.n1;
-                Paint paint = this.O;
-                if (i == 0 && wx8Var.o1 == 0) {
-                    canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-                } else if (i == wx8Var.o1) {
-                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                    float f = wx8Var.n1;
-                    canvas.drawRoundRect(rectF, f, f, paint);
-                } else {
-                    wx8Var.N0.reset();
-                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                    for (int i2 = 0; i2 < 4; i2++) {
-                        fArr[i2] = wx8Var.n1;
-                        fArr[i2 + 4] = wx8Var.o1;
-                    }
-                    wx8Var.N0.addRoundRect(rectF, fArr, Path.Direction.CW);
-                    canvas.drawPath(wx8Var.N0, paint);
                 }
             }
-            super.onDraw(canvas);
-            RadialProgress2 radialProgress22 = this.I;
-            if (radialProgress22 == null || radialProgress22.E <= 0.0f) {
-                return;
-            }
-            radialProgress22.draw(canvas);
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (this.I != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + (this.Q.A0.getOccupyStatusBar() ? gl.m : 0);
-            int N = gl.N(80.0f);
-            RadialProgress2 radialProgress2 = this.I;
-            int i5 = this.H;
-            int i6 = (i2 - currentActionBarHeight) - N;
-            radialProgress2.p((i - i5) / 2, yo8.g(i6, i5, 2, currentActionBarHeight), (i + i5) / 2, ((i6 + i5) / 2) + currentActionBarHeight);
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(Rect rect) {
-        super.invalidate(rect);
-        Runnable runnable = this.P;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        Runnable runnable = this.P;
-        if (runnable != null) {
-            runnable.run();
-        }
+    @Override // jnc
+    public final void c(int i) {
     }
 }

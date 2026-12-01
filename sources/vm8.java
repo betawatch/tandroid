@@ -1,153 +1,71 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
+import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class vm8 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zm8 b;
+public final class vm8 implements View.OnClickListener {
+    public final /* synthetic */ j97 a;
+    public final /* synthetic */ ov1 b;
+    public final /* synthetic */ ub9 c;
+    public final /* synthetic */ LinearLayout d;
+    public final /* synthetic */ hx5 e;
+    public final /* synthetic */ hx5 f;
+    public final /* synthetic */ an8 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vm8(zm8 zm8Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = zm8Var;
+    public vm8(an8 an8Var, j97 j97Var, ov1 ov1Var, ub9 ub9Var, LinearLayout linearLayout, hx5 hx5Var, hx5 hx5Var2) {
+        this.h = an8Var;
+        this.a = j97Var;
+        this.b = ov1Var;
+        this.c = ub9Var;
+        this.d = linearLayout;
+        this.e = hx5Var;
+        this.f = hx5Var2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        yc2 yc2Var;
-        switch (this.a) {
-            case 0:
-                zm8 zm8Var = this.b;
-                if (zm8Var.E <= 0.0f || zm8Var.x == null) {
-                    canvas2 = canvas;
-                } else {
-                    zm8Var.y.reset();
-                    float width = getWidth() / zm8Var.s.getWidth();
-                    zm8Var.y.postScale(width, width);
-                    zm8Var.w.setLocalMatrix(zm8Var.y);
-                    zm8Var.x.setAlpha((int) (zm8Var.E * 255.0f));
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), zm8Var.x);
-                }
-                if (zm8Var.P && (yc2Var = zm8Var.M) != null) {
-                    yc2Var.d6 = zm8Var.Q;
-                    yc2Var.invalidate();
-                    zm8Var.P = false;
-                }
-                super.dispatchDraw(canvas2);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        j97 j97Var = this.a;
+        ArrayList arrayList = j97Var.b;
+        ArrayList arrayList2 = j97Var.c;
+        if (arrayList2.isEmpty()) {
+            return;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
-        switch (this.a) {
-            case 0:
-                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
-                    return super.dispatchKeyEventPreIme(keyEvent);
-                }
-                this.b.b(true);
-                return true;
-            default:
-                return super.dispatchKeyEventPreIme(keyEvent);
+        int size = arrayList2.size();
+        an8 an8Var = this.h;
+        ov1 ov1Var = this.b;
+        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+            TLObject tLObject = (TLObject) arrayList2.get(0);
+            if (tLObject == null) {
+                return;
+            }
+            Bundle bundle = new Bundle();
+            if (tLObject instanceof TLRPC.User) {
+                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+            }
+            ov1Var.presentFragment(new ProfileActivity(bundle, null));
+            an8Var.b(false);
+            return;
         }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 1:
-                zm8 zm8Var = this.b;
-                if (view != zm8Var.L && view != zm8Var.K) {
-                    return super.drawChild(canvas, view, j);
-                }
-                canvas.save();
-                canvas.clipRect(0.0f, gl.S1(zm8Var.N, 0.0f, zm8Var.E), getWidth(), gl.S1(zm8Var.O, getHeight(), zm8Var.E));
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
+        if (wja.Y0 > 0 && ov1Var.m1.getKeyboardHeight() < gl.M(20.0f)) {
+            h31 t = new p31(a21.a(an8Var.getContext()), an8Var.b).t(gl.T2(ue6.M0(2131748234, null)), null);
+            ov1Var.C1 = t;
+            t.j = 4000;
+            t.j();
+            wja.P(wja.Y0 - 1);
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                this.b.d();
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 2:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                zm8 zm8Var = this.b;
-                zm8Var.e();
-                for (int i3 = 0; i3 < getChildCount(); i3++) {
-                    View childAt = getChildAt(i3);
-                    ViewGroup viewGroup = zm8Var.U;
-                    if (childAt == viewGroup) {
-                        float f = zm8Var.V;
-                        if (f > 0.0f) {
-                            viewGroup.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                        }
-                    }
-                    ViewGroup viewGroup2 = zm8Var.S;
-                    if (childAt == viewGroup2) {
-                        float f2 = zm8Var.T;
-                        if (f2 > 0.0f) {
-                            viewGroup2.measure(View.MeasureSpec.makeMeasureSpec(Math.min(size, (int) f2), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                        }
-                    }
-                    y89 y89Var = zm8Var.R;
-                    if (childAt == y89Var) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(y89Var.getTotalWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-                    }
-                }
-                setMeasuredDimension(size, size2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onSizeChanged(i, i2, i3, i4);
-                zm8 zm8Var = this.b;
-                fl0.d(zm8Var.G, zm8Var.c);
-                zm8Var.H.d();
-                break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
-        }
+        ub9 ub9Var = this.c;
+        ub9Var.requestLayout();
+        this.d.requestLayout();
+        ub9Var.getAdapter().f();
+        this.e.N(this.f);
     }
 }

@@ -1,72 +1,136 @@
 // default package
 
-import android.graphics.Canvas;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.graphics.RectF;
-import android.view.ViewGroup;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class fv8 extends ri8 {
-    public final /* synthetic */ ProfileActivity T;
+public final class fv8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fv8(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = profileActivity;
+    public /* synthetic */ fv8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // ri8
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 1:
+                profileActivity.U5 = null;
+                break;
+            case 4:
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        j15 j15Var;
         a aVar;
-        a aVar2;
-        a aVar3;
-        if (f > 0.0f) {
-            RectF rectF = gl.P;
-            ProfileActivity profileActivity = this.T;
-            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), gl.M(30.0f) + profileActivity.o0.getMeasuredHeight());
-            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
-            profileActivity.Z.draw(canvas);
-            canvas.save();
-            aVar = ((e) profileActivity).actionBar;
-            float x = aVar.getX();
-            aVar2 = ((e) profileActivity).actionBar;
-            canvas.translate(x, aVar2.getY());
-            aVar3 = ((e) profileActivity).actionBar;
-            aVar3.draw(canvas);
-            canvas.restore();
-            u69 u69Var = profileActivity.s;
-            if (u69Var != null && u69Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
-                canvas.save();
-                float f6 = (f * 0.5f) + 0.5f;
-                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
-                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
-                profileActivity.s.draw(canvas);
-                canvas.restore();
-            }
-            canvas.restore();
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                j15Var = ((e) profileActivity).glassEngine;
+                j15Var.g();
+                aVar = ((e) profileActivity).actionBar;
+                aVar.K(profileActivity.q2 ? 1090519039 : profileActivity.n6 != null ? 553648127 : etb.v0(etb.f8, profileActivity.A0), false);
+                bv8 bv8Var = profileActivity.f0;
+                ImageReceiver imageReceiver = bv8Var.V;
+                km m = imageReceiver.m();
+                if (m != null) {
+                    m.w(bv8Var);
+                }
+                imageReceiver.f();
+                lq5 lq5Var = bv8Var.a0;
+                if (lq5Var != null) {
+                    lq5Var.a();
+                    bv8Var.a0 = null;
+                }
+                bv8Var.W = 0.0f;
+                bv8Var.invalidate();
+                profileActivity.I0 = false;
+                profileActivity.i4(false);
+                break;
+            case 1:
+                if (profileActivity.U5 != null && !profileActivity.X5) {
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    profileActivity.V5 = animatorSet;
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(profileActivity, profileActivity.p5, 1.0f));
+                    profileActivity.V5.setDuration(100L);
+                    profileActivity.V5.addListener(new ua8(this, (byte) 22));
+                    profileActivity.V5.start();
+                }
+                profileActivity.i4(false);
+                profileActivity.U5 = null;
+                break;
+            case 2:
+                super.onAnimationEnd(animator);
+                RectF rectF = ProfileActivity.Z6;
+                profileActivity.O2(true);
+                break;
+            case 3:
+                AnimatorSet animatorSet2 = profileActivity.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    profileActivity.w = null;
+                    break;
+                }
+                break;
+            case 4:
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+                profileActivity.k2.removeListener(this);
+                profileActivity.d1.setBackgroundColor(-16777216);
+                profileActivity.Y.setVisibility(8);
+                profileActivity.o0.setVisibility(0);
+                profileActivity.o0.setAlpha(1.0f);
+                break;
+            case 5:
+                profileActivity.k2.removeListener(this);
+                profileActivity.o0.setVisibility(8);
+                profileActivity.o0.setAlpha(1.0f);
+                break;
+            default:
+                profileActivity.x0 = null;
+                profileActivity.fragmentView.invalidate();
+                break;
         }
     }
 
-    @Override // ri8
-    public final void f() {
-        super.f();
-        ProfileActivity profileActivity = this.T;
-        profileActivity.fragmentView.invalidate();
-        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
-            profileActivity.o0.getChildAt(i).invalidate();
-        }
-        u69 u69Var = profileActivity.s;
-        if (u69Var != null) {
-            u69Var.invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            case 4:
+                RectF rectF = ProfileActivity.Z6;
+                ProfileActivity profileActivity = this.b;
+                profileActivity.t3(false);
+                profileActivity.o0.setAnimatedFileMaybe(profileActivity.f0.getImageReceiver().m());
+                profileActivity.o0.L();
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
     }
 
-    @Override // ri8
-    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
-        return super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1;
+    private final void a(Animator animator) {
     }
 }

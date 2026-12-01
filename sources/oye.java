@@ -1,46 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class oye extends lce {
-    private static final oye zzb;
-    private int zzd;
-    private jde zze = xke.e;
-    private String zzf = "";
-    private boolean zzg;
+public final class oye implements hv7 {
+    public static final oye a = new oye();
 
     static {
-        oye oyeVar = new oye();
-        zzb = oyeVar;
-        lce.k(oye.class, oyeVar);
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
     }
 
-    public static /* synthetic */ void n(oye oyeVar, boolean z) {
-        oyeVar.zzd |= 2;
-        oyeVar.zzg = z;
-    }
-
-    public static oye o() {
-        return zzb;
-    }
-
-    @Override // lce
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new dle(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", eye.class, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new oye();
-        }
-        if (i2 == 4) {
-            return new oxe(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

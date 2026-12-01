@@ -1,10 +1,109 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class v05 extends Exception {
-    public v05(String str, ce9 ce9Var) {
-        super(str);
-        pr5.q(ce9Var);
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class v05 {
+    public final RenderNode e;
+    public final RenderNode f;
+    public final RenderNode g;
+    public final RenderNode h;
+    public final RenderNode i;
+    public ColorMatrixColorFilter j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public byte o;
+    public byte p;
+    public float s;
+    public float t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public final RectF a = new RectF();
+    public final Rect b = new Rect();
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public int q = 1;
+    public final RectF r = new RectF();
+
+    public v05(int i) {
+        jl1.p();
+        RenderNode renderNode = new RenderNode("cap-" + i);
+        this.e = renderNode;
+        renderNode.setUseCompositingLayer(true, null);
+        jl1.p();
+        RenderNode renderNode2 = new RenderNode("glass-" + i);
+        this.f = renderNode2;
+        renderNode2.setRenderEffect(hy.o());
+        jl1.p();
+        this.g = new RenderNode("glass-frosted-" + i);
+        jl1.p();
+        RenderNode renderNode3 = new RenderNode("filtered-" + i);
+        this.h = renderNode3;
+        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(x05.v));
+        jl1.p();
+        this.i = new RenderNode("frosted-filtered-" + i);
+    }
+
+    public final RenderNode a(int i) {
+        int F = zo8.F(i);
+        if (F == 0) {
+            return this.e;
+        }
+        if (F == 1) {
+            return this.f;
+        }
+        if (F == 2) {
+            return this.g;
+        }
+        if (F == 3) {
+            return this.i;
+        }
+        te6.i("Unknown source index: ".concat(nf4.B(i)));
+        return null;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(int i, int i2, int i3) {
+        if (this.o != i) {
+            this.o = i;
+            float O = gl.O(7.0f);
+            float max = O <= 0.0f ? 0.0f : Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+            this.s = max;
+            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
+        }
+        if (this.p != i2) {
+            this.p = i2;
+            float O2 = gl.O(36.0f);
+            float max2 = O2 > 0.0f ? Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f) : 0.0f;
+            this.t = max2;
+            RenderNode renderNode = this.g;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(max2, max2, tileMode));
+            RenderNode renderNode2 = this.i;
+            float f = this.t;
+            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
+        }
+        this.q = i3;
+    }
+
+    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
+        if (this.j != colorMatrixColorFilter) {
+            this.j = colorMatrixColorFilter;
+            RenderNode renderNode = this.h;
+            if (colorMatrixColorFilter == null) {
+                colorMatrixColorFilter = x05.v;
+            }
+            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
+        }
     }
 }

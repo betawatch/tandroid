@@ -14,21 +14,21 @@ import android.widget.FrameLayout;
 import java.io.File;
 import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public class ShutterButton extends View {
     public Drawable a;
     public DecelerateInterpolator b;
     public Paint c;
     public Paint d;
-    public qpa e;
-    public rpa f;
+    public rpa e;
+    public spa f;
     public boolean h;
     public float n;
     public long r;
     public long s;
     public boolean w;
-    public zoa x;
+    public apa x;
 
     private void setHighlighted(boolean z) {
         AnimatorSet animatorSet = new AnimatorSet();
@@ -45,23 +45,23 @@ public class ShutterButton extends View {
         animatorSet.start();
     }
 
-    public final void a(rpa rpaVar) {
-        if (this.f != rpaVar) {
-            this.f = rpaVar;
+    public final void a(spa spaVar) {
+        if (this.f != spaVar) {
+            this.f = spaVar;
             this.r = System.currentTimeMillis();
             this.s = 0L;
-            if (this.f != rpa.b) {
+            if (this.f != spa.b) {
                 this.n = 0.0f;
             }
             invalidate();
         }
     }
 
-    public qpa getDelegate() {
+    public rpa getDelegate() {
         return this.e;
     }
 
-    public rpa getState() {
+    public spa getState() {
         return this.f;
     }
 
@@ -86,9 +86,9 @@ public class ShutterButton extends View {
         float f = measuredWidth;
         float f2 = measuredHeight;
         canvas.drawCircle(f, f2, gl.M(26.0f), paint2);
-        rpa rpaVar = this.f;
+        spa spaVar = this.f;
         float f3 = this.n;
-        if (rpaVar != rpa.b) {
+        if (spaVar != spa.b) {
             if (f3 != 0.0f) {
                 canvas.drawCircle(f, f2, gl.M(26.5f) * scaleX, paint);
                 return;
@@ -118,8 +118,8 @@ public class ShutterButton extends View {
         accessibilityNodeInfo.setClassName("android.widget.Button");
         accessibilityNodeInfo.setClickable(true);
         accessibilityNodeInfo.setLongClickable(true);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK.getId(), ve6.M0(2131754922, null)));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK.getId(), ve6.M0(2131754924, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK.getId(), ue6.M0(2131754922, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_LONG_CLICK.getId(), ue6.M0(2131754924, null)));
     }
 
     @Override // android.view.View
@@ -142,12 +142,12 @@ public class ShutterButton extends View {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         float f;
         float f2;
-        zoa zoaVar = this.x;
+        apa apaVar = this.x;
         float x = motionEvent.getX();
         float y = motionEvent.getY();
         int action = motionEvent.getAction();
         if (action == 0) {
-            gl.e3(zoaVar, 800L);
+            gl.e3(apaVar, 800L);
             this.h = true;
             this.w = true;
             setHighlighted(true);
@@ -155,7 +155,7 @@ public class ShutterButton extends View {
         }
         if (action == 1) {
             setHighlighted(false);
-            gl.r(zoaVar);
+            gl.r(apaVar);
             if (this.w) {
                 ((d62) this.e).a();
             }
@@ -168,7 +168,7 @@ public class ShutterButton extends View {
             }
             d62 d62Var = (d62) this.e;
             ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = d62Var.e;
-            j9d j9dVar = chatAttachAlertPhotoLayout.x0;
+            k9d k9dVar = chatAttachAlertPhotoLayout.x0;
             FrameLayout frameLayout = d62Var.d;
             if (frameLayout.getWidth() < frameLayout.getHeight()) {
                 f2 = x;
@@ -181,12 +181,12 @@ public class ShutterButton extends View {
                 if (f < 0.0f) {
                     boolean z = ChatAttachAlertPhotoLayout.J1;
                     chatAttachAlertPhotoLayout.M0(true);
-                    j9dVar.b(true, (-f) / gl.M(200.0f));
+                    k9dVar.b(true, (-f) / gl.M(200.0f));
                     d62Var.b = true;
                     return true;
                 }
                 if (d62Var.b) {
-                    j9dVar.b(true, 0.0f);
+                    k9dVar.b(true, 0.0f);
                 }
                 if (x == 0.0f && y == 0.0f) {
                     d62Var.b = false;
@@ -194,8 +194,8 @@ public class ShutterButton extends View {
                 if (!d62Var.b) {
                     if (x == 0.0f) {
                     }
-                    gl.r(zoaVar);
-                    if (this.f == rpa.b) {
+                    gl.r(apaVar);
+                    if (this.f == spa.b) {
                         this.w = false;
                         setHighlighted(false);
                         d62 d62Var2 = (d62) this.e;
@@ -208,7 +208,7 @@ public class ShutterButton extends View {
                         boolean z2 = ChatAttachAlertPhotoLayout.J1;
                         chatAttachAlertPhotoLayout2.E0();
                         CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout2.e0.getCameraSession(), true);
-                        a(rpa.a);
+                        a(spa.a);
                         return true;
                     }
                 }
@@ -221,8 +221,8 @@ public class ShutterButton extends View {
         return true;
     }
 
-    public void setDelegate(qpa qpaVar) {
-        this.e = qpaVar;
+    public void setDelegate(rpa rpaVar) {
+        this.e = rpaVar;
     }
 
     @Override // android.view.View

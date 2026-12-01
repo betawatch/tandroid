@@ -1,43 +1,44 @@
 // default package
 
 import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zf9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ p31 c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ ysb e;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ atb d;
+    public final /* synthetic */ ko9 e;
 
-    public /* synthetic */ zf9(Runnable runnable, p31 p31Var, Context context, ysb ysbVar, byte b) {
+    public /* synthetic */ zf9(e eVar, Context context, atb atbVar, ko9 ko9Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = p31Var;
-        this.d = context;
-        this.e = ysbVar;
+        this.b = eVar;
+        this.c = context;
+        this.d = atbVar;
+        this.e = ko9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ysb ysbVar = this.e;
-        Context context = this.d;
-        p31 p31Var = this.c;
-        Runnable runnable = this.b;
+        ko9 ko9Var = this.e;
+        atb atbVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                p31Var.c(gl.O2(ve6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 10), ysbVar)).j();
+                p31.b0(eVar).c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 11), atbVar)).j();
+                gl.d3(ko9Var);
                 break;
             case 1:
-                runnable.run();
-                p31Var.c(gl.O2(ve6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 12), ysbVar)).j();
+                p31.b0(eVar).c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 9), atbVar)).j();
+                gl.d3(ko9Var);
                 break;
             default:
-                runnable.run();
-                p31Var.c(gl.O2(ve6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 13), ysbVar)).j();
+                p31.b0(eVar).c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 14), atbVar)).j();
+                gl.d3(ko9Var);
                 break;
         }
     }

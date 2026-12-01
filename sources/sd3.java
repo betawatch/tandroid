@@ -1,61 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class sd3 {
     public final String a;
     public int b;
     public long c;
-    public final z27 d;
+    public final y27 d;
     public boolean e;
     public boolean f;
     public final /* synthetic */ td3 g;
 
-    public sd3(td3 td3Var, String str, int i, z27 z27Var) {
+    public sd3(td3 td3Var, String str, int i, y27 y27Var) {
         this.g = td3Var;
         this.a = str;
         this.b = i;
-        this.c = z27Var == null ? -1L : z27Var.d;
-        if (z27Var == null || !z27Var.c()) {
+        this.c = y27Var == null ? -1L : y27Var.d;
+        if (y27Var == null || !y27Var.c()) {
             return;
         }
-        this.d = z27Var;
+        this.d = y27Var;
     }
 
     public final boolean a(tj tjVar) {
-        z27 z27Var = tjVar.d;
-        cxb cxbVar = tjVar.b;
-        if (z27Var == null) {
+        y27 y27Var = tjVar.d;
+        exb exbVar = tjVar.b;
+        if (y27Var == null) {
             return this.b != tjVar.c;
         }
         long j = this.c;
         if (j == -1) {
             return false;
         }
-        if (z27Var.d > j) {
+        if (y27Var.d > j) {
             return true;
         }
-        z27 z27Var2 = this.d;
-        if (z27Var2 == null) {
+        y27 y27Var2 = this.d;
+        if (y27Var2 == null) {
             return false;
         }
-        int i = z27Var2.b;
-        int b = cxbVar.b(z27Var.a);
-        int b2 = cxbVar.b(z27Var2.a);
-        if (z27Var.d < z27Var2.d || b < b2) {
+        int i = y27Var2.b;
+        int b = exbVar.b(y27Var.a);
+        int b2 = exbVar.b(y27Var2.a);
+        if (y27Var.d < y27Var2.d || b < b2) {
             return false;
         }
         if (b > b2) {
             return true;
         }
-        if (!z27Var.c()) {
-            int i2 = z27Var.e;
+        if (!y27Var.c()) {
+            int i2 = y27Var.e;
             return i2 == -1 || i2 > i;
         }
-        int i3 = z27Var.b;
-        int i4 = z27Var.c;
+        int i3 = y27Var.b;
+        int i4 = y27Var.c;
         if (i3 <= i) {
-            return i3 == i && i4 > z27Var2.c;
+            return i3 == i && i4 > y27Var2.c;
         }
         return true;
     }
@@ -67,23 +67,23 @@ public final class sd3 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean b(cxb cxbVar, cxb cxbVar2) {
-        z27 z27Var;
+    public final boolean b(exb exbVar, exb exbVar2) {
+        y27 y27Var;
         int i = this.b;
-        if (i < cxbVar.o()) {
+        if (i < exbVar.o()) {
             td3 td3Var = this.g;
-            bxb bxbVar = td3Var.a;
-            cxbVar.n(i, bxbVar);
-            for (int i2 = bxbVar.m; i2 <= bxbVar.n; i2++) {
-                int b = cxbVar2.b(cxbVar.l(i2));
+            dxb dxbVar = td3Var.a;
+            exbVar.n(i, dxbVar);
+            for (int i2 = dxbVar.m; i2 <= dxbVar.n; i2++) {
+                int b = exbVar2.b(exbVar.l(i2));
                 if (b != -1) {
-                    i = cxbVar2.f(b, td3Var.b, false).c;
+                    i = exbVar2.f(b, td3Var.b, false).c;
                     break;
                 }
             }
             i = -1;
         }
         this.b = i;
-        return i != -1 && ((z27Var = this.d) == null || cxbVar2.b(z27Var.a) != -1);
+        return i != -1 && ((y27Var = this.d) == null || exbVar2.b(y27Var.a) != -1);
     }
 }

@@ -3,7 +3,7 @@
 import android.text.TextUtils;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ih2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,7 +22,7 @@ public final /* synthetic */ class ih2 implements Runnable {
             case 0:
                 oh2Var.K.manage_stories = !r1.manage_stories;
                 oh2Var.c.g3.O(true);
-                oh2Var.Z(true);
+                oh2Var.a0(true);
                 break;
             case 1:
                 TL_account.TL_businessBotRights tL_businessBotRights = oh2Var.K;
@@ -32,7 +32,7 @@ public final /* synthetic */ class ih2 implements Runnable {
                 tL_businessBotRights.sell_gifts = true;
                 tL_businessBotRights.view_gifts = true;
                 oh2Var.c.g3.O(true);
-                oh2Var.Z(true);
+                oh2Var.a0(true);
                 break;
             case 2:
                 TL_account.TL_businessBotRights tL_businessBotRights2 = oh2Var.K;
@@ -41,11 +41,11 @@ public final /* synthetic */ class ih2 implements Runnable {
                 tL_businessBotRights2.edit_bio = true;
                 tL_businessBotRights2.edit_name = true;
                 oh2Var.c.g3.O(true);
-                oh2Var.Z(true);
+                oh2Var.a0(true);
                 break;
             case 3:
                 oh2Var.c.g3.O(true);
-                oh2Var.Z(true);
+                oh2Var.a0(true);
                 break;
             default:
                 String obj = oh2Var.f.getText().toString();
@@ -53,11 +53,11 @@ public final /* synthetic */ class ih2 implements Runnable {
                 if (str == null || !TextUtils.equals(str, obj)) {
                     oh2Var.y = false;
                     if (!TextUtils.isEmpty(obj)) {
-                        l0a l0aVar = oh2Var.d;
+                        m0a m0aVar = oh2Var.d;
                         oh2Var.E = obj;
                         int i = oh2Var.F;
                         oh2Var.F = i + 1;
-                        l0aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                        m0aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
                         break;
                     } else {
                         oh2Var.E = null;

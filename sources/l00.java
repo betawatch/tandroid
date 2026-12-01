@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l00 implements okb {
+public final /* synthetic */ class l00 implements pkb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class l00 implements okb {
         this.b = context;
     }
 
-    @Override // okb
+    @Override // pkb
     public final Object get() {
         byte b = this.a;
         Context context = this.b;
@@ -27,7 +27,7 @@ public final /* synthetic */ class l00 implements okb {
             case 3:
                 return new pd3(context, new jc3());
             case 4:
-                return new se3(context, new wff((byte) 13));
+                return new se3(context, new xff((byte) 13));
             default:
                 return rb3.d(context);
         }

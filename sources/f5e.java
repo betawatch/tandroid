@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class f5e implements gv7 {
-    public static final f5e a = new f5e();
+public interface f5e {
+    Object a();
 
-    static {
-        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
-    }
+    void b(Object obj);
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, eld eldVar);
+
+    void d(gtd gtdVar, gtd gtdVar2);
+
+    int e(gtd gtdVar);
+
+    boolean f(gtd gtdVar, gtd gtdVar2);
+
+    boolean g(Object obj);
 }

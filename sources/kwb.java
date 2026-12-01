@@ -1,16 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class kwb implements no4 {
-    public final Throwable a;
+import sun.misc.Unsafe;
 
-    public kwb(Throwable th) {
-        this.a = th;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class kwb extends ky5 {
+    public static final /* synthetic */ long h = dx.a.objectFieldOffset(kwb.class.getDeclaredField("_state$volatile"));
+    private volatile /* synthetic */ int _state$volatile;
+    public final Thread e = Thread.currentThread();
+    public kq3 f;
+
+    public static void n(int i) {
+        throw new IllegalStateException(("Illegal state " + i).toString());
     }
 
-    @Override // no4
-    public final Object c(Object obj, dy2 dy2Var) {
-        throw this.a;
+    @Override // ky5
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // ky5
+    public final void l(Throwable th) {
+        while (true) {
+            Unsafe unsafe = dx.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1 || intVolatile == 2 || intVolatile == 3) {
+                    return;
+                }
+                n(intVolatile);
+                throw null;
+            }
+            kwb kwbVar = this;
+            if (unsafe.compareAndSwapInt(kwbVar, h, intVolatile, 2)) {
+                kwbVar.e.interrupt();
+                unsafe.putIntVolatile(kwbVar, j, 3);
+                return;
+            }
+            this = kwbVar;
+        }
+    }
+
+    public final void m() {
+        kwb kwbVar;
+        while (true) {
+            Unsafe unsafe = dx.a;
+            long j = h;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == 0) {
+                kwbVar = this;
+                if (unsafe.compareAndSwapInt(kwbVar, j, intVolatile, 1)) {
+                    kq3 kq3Var = kwbVar.f;
+                    if (kq3Var != null) {
+                        kq3Var.dispose();
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                if (intVolatile != 2) {
+                    if (intVolatile == 3) {
+                        Thread.interrupted();
+                        return;
+                    } else {
+                        n(intVolatile);
+                        throw null;
+                    }
+                }
+                kwbVar = this;
+            }
+            this = kwbVar;
+        }
     }
 }

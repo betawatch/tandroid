@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gi3 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -41,7 +41,7 @@ public final /* synthetic */ class gi3 implements View.OnLongClickListener {
                             z2 = false;
                         }
                     }
-                    boolean z3 = yk3Var.y3() && yk3Var.F2();
+                    boolean z3 = yk3Var.z3() && yk3Var.G2();
                     if (z3) {
                         ArrayList arrayList2 = yk3Var.F2;
                         int size = arrayList2.size();
@@ -50,7 +50,7 @@ public final /* synthetic */ class gi3 implements View.OnLongClickListener {
                             if (i2 < size) {
                                 Object obj = arrayList2.get(i2);
                                 i2++;
-                                if (((sr6) obj).b()) {
+                                if (((rr6) obj).b()) {
                                     z3 = false;
                                 }
                             }
@@ -58,24 +58,24 @@ public final /* synthetic */ class gi3 implements View.OnLongClickListener {
                     }
                     ArrayList arrayList3 = yk3Var.F2;
                     boolean z4 = arrayList3 != null && arrayList3.size() > 1;
-                    ix5 K = ix5.K(yk3Var, view);
-                    K.l(R.drawable.msg_sendfile, ve6.M0(z4 ? 2131745355 : 2131745356, null), new wh3(yk3Var, (byte) 22), z3);
-                    K.b(R.drawable.input_notify_off, ve6.M0(2131745303, null), new wh3(yk3Var, (byte) 23), false);
-                    K.l(R.drawable.msg_calendar2, ve6.M0(z ? 2131745234 : 2131745579, null), new agc((byte) 15, yk3Var, z), z2);
+                    hx5 K = hx5.K(yk3Var, view);
+                    K.l(R.drawable.msg_sendfile, ue6.M0(z4 ? 2131745353 : 2131745354, null), new wh3(yk3Var, (byte) 22), z3);
+                    K.b(R.drawable.input_notify_off, ue6.M0(2131745301, null), new wh3(yk3Var, (byte) 23), false);
+                    K.l(R.drawable.msg_calendar2, ue6.M0(z ? 2131745232 : 2131745577, null), new cgc((byte) 15, yk3Var, z), z2);
                     K.c0();
                     break;
                 }
                 break;
             case 1:
                 yk3 yk3Var2 = this.b;
-                yk3Var2.J4(yk3Var2.K2, nr7.o1, true, true, null);
+                yk3Var2.K4(yk3Var2.K2, or7.o1, true, true, null);
                 break;
             case 2:
-                yk3Var.D4(view);
+                yk3Var.E4(view);
                 break;
             default:
                 yk3Var.getContactsController().B();
-                yk3Var.e5();
+                yk3Var.f5();
                 break;
         }
         return true;

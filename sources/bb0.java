@@ -2,7 +2,7 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class bb0 {
     public final boolean a;
@@ -11,13 +11,13 @@ public final class bb0 {
         String str = Build.VERSION.RELEASE;
         String str2 = Build.VERSION.CODENAME;
         if (str == null) {
-            s5d.j("Null osRelease");
+            u5d.j("Null osRelease");
             throw null;
         }
         if (str2 != null) {
             this.a = z;
         } else {
-            s5d.j("Null osCodeName");
+            u5d.j("Null osCodeName");
             throw null;
         }
     }

@@ -11,7 +11,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class do7 extends FrameLayout {
     public final lm a;
@@ -29,7 +29,7 @@ public final class do7 extends FrameLayout {
         this.b = paint;
         this.c = new Path();
         setWillNotDraw(false);
-        paint.setColor(ctb.v0(ctb.h5, fo7Var.H0));
+        paint.setColor(etb.v0(etb.h5, fo7Var.H0));
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -37,7 +37,7 @@ public final class do7 extends FrameLayout {
         float f;
         fo7 fo7Var = this.e;
         Integer num = fo7Var.l1;
-        int intValue = num != null ? num.intValue() : ctb.v0(ctb.h5, fo7Var.H0);
+        int intValue = num != null ? num.intValue() : etb.v0(etb.h5, fo7Var.H0);
         Paint paint = this.b;
         paint.setColor(intValue);
         View[] viewPages = fo7Var.h1.getViewPages();

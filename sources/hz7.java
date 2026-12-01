@@ -1,68 +1,38 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class hz7 {
-    public final long a;
-    public final float b;
-    public final float c;
-    public final r69 d;
-    public final Paint e;
-    public final ImageReceiver f;
-    public final spb g;
-    public boolean h;
-    public final lm i;
-    public final lm j;
+public final /* synthetic */ class hz7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jz7 b;
 
-    public hz7(iz7 iz7Var, View view, int i, long j, int i2, boolean z) {
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.a = j;
-        h9d h9dVar = Utilities.c;
-        this.b = Utilities.l(h9dVar.nextFloat());
-        this.c = Utilities.l(h9dVar.nextFloat());
-        if (z) {
-            int[] iArr = iz7Var.f;
-            r69 r69Var = new r69(iArr[h9dVar.nextInt(iArr.length)], gl.M(70.0f), gl.M(70.0f));
-            this.d = r69Var;
-            r69Var.M(view);
-            r69Var.E(true);
-            r69Var.F(0);
-            r69Var.start();
+    public /* synthetic */ hz7(jz7 jz7Var, byte b) {
+        this.a = b;
+        this.b = jz7Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jz7 jz7Var = this.b;
+        switch (b) {
+            case 0:
+                jz7Var.invalidate();
+                jz7Var.b();
+                break;
+            default:
+                ArrayList arrayList = jz7Var.e;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((t69) obj).x(true);
+                }
+                arrayList.clear();
+                break;
         }
-        TLObject b2 = fg7.s1(i).b2(j);
-        bc0 bc0Var = new bc0((ysb) null);
-        bc0Var.k(b2);
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.f = imageReceiver;
-        imageReceiver.i0(gl.M(2.0f), gl.M(2.0f), gl.M(14.0f), gl.M(14.0f));
-        imageReceiver.q0(gl.M(7.0f));
-        imageReceiver.U(b2, bc0Var, null);
-        view.addOnAttachStateChangeListener(new wc(this, (byte) 12));
-        if (view.isAttachedToWindow()) {
-            imageReceiver.I();
-        }
-        paint.setColor(-1135603);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
-        zn2 zn2Var = new zn2(R.drawable.star, 0);
-        zn2Var.H = 0.875f;
-        spannableStringBuilder.setSpan(zn2Var, 0, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) ve6.E(i2, ','));
-        this.g = new spb(spannableStringBuilder, 10.0f, gl.o1("fonts/num.otf"));
-        lm lmVar = new lm(2000L, view, new LinearInterpolator());
-        this.i = lmVar;
-        lmVar.e(true, 0.0f);
-        lmVar.e(false, 1.0f);
-        this.j = new lm(view, 350L, 240L, q53.h);
     }
 }

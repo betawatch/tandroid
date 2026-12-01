@@ -1,83 +1,60 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jea implements zw4 {
-    public static final jea a;
-    private static final lda descriptor;
+public final class jea {
+    public static final iea Companion = new iea();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-    static {
-        jea jeaVar = new jea();
-        a = jeaVar;
-        jl8 jl8Var = new jl8("com.google.firebase.sessions.SessionData", jeaVar, 3);
-        jl8Var.j("sessionDetails", false);
-        jl8Var.j("backgroundTime", true);
-        jl8Var.j("processDataMap", true);
-        descriptor = jl8Var;
-    }
-
-    @Override // zw4
-    public final j06[] a() {
-        return new j06[]{nea.a, k0e.a(owb.a), k0e.a((j06) lea.d[2].getValue())};
-    }
-
-    @Override // j06
-    public final void b(m30 m30Var, Object obj) {
-        lea leaVar = (lea) obj;
-        leaVar.getClass();
-        lda ldaVar = descriptor;
-        m30 a2 = m30Var.a(ldaVar);
-        k56[] k56VarArr = lea.d;
-        nea neaVar = nea.a;
-        pea peaVar = leaVar.a;
-        Map map = leaVar.c;
-        qwb qwbVar = leaVar.b;
-        a2.i(ldaVar, 0, neaVar, peaVar);
-        if (a2.p(ldaVar) || qwbVar != null) {
-            a2.h(ldaVar, 1, owb.a, qwbVar);
+    public /* synthetic */ jea(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 != (i & 31)) {
+            r1f.a(i, 31, hea.a.d());
+            throw null;
         }
-        if (a2.p(ldaVar) || map != null) {
-            a2.h(ldaVar, 2, (j06) k56VarArr[2].getValue(), map);
-        }
-        a2.l(ldaVar);
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 
-    @Override // j06
-    public final Object c(pqf pqfVar) {
-        lda ldaVar = descriptor;
-        pqf a2 = pqfVar.a(ldaVar);
-        k56[] k56VarArr = lea.d;
-        pea peaVar = null;
-        boolean z = true;
-        int i = 0;
-        qwb qwbVar = null;
-        Map map = null;
-        while (z) {
-            int b = a2.b(ldaVar);
-            if (b == -1) {
-                z = false;
-            } else if (b == 0) {
-                peaVar = (pea) a2.k(ldaVar, 0, nea.a, peaVar);
-                i |= 1;
-            } else if (b == 1) {
-                qwbVar = (qwb) a2.j(ldaVar, 1, owb.a, qwbVar);
-                i |= 2;
-            } else {
-                if (b != 2) {
-                    throw new a06(b);
-                }
-                map = (Map) a2.j(ldaVar, 2, (j06) k56VarArr[2].getValue(), map);
-                i |= 4;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        a2.o(ldaVar);
-        return new lea(i, peaVar, qwbVar, map);
+        if (!(obj instanceof jea)) {
+            return false;
+        }
+        jea jeaVar = (jea) obj;
+        return uu5.a(this.a, jeaVar.a) && uu5.a(this.b, jeaVar.b) && uu5.a(this.c, jeaVar.c) && uu5.a(this.d, jeaVar.d) && uu5.a(this.e, jeaVar.e);
     }
 
-    @Override // j06
-    public final lda d() {
-        return descriptor;
+    public final int hashCode() {
+        Boolean bool = this.a;
+        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
+        Double d = this.b;
+        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
+        Integer num = this.c;
+        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
+        Integer num2 = this.d;
+        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
+        Long l = this.e;
+        return hashCode4 + (l != null ? l.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public jea(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

@@ -3,7 +3,7 @@
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final /* synthetic */ class i implements Runnable {
         p31 p31Var = this.b;
         switch (b) {
             case 0:
-                new np8(42, p31Var.c, p31Var.X()).show();
+                new op8(42, p31Var.c, p31Var.X()).show();
                 break;
             default:
                 if (LaunchActivity.S() != null) {
@@ -28,7 +28,7 @@ public final /* synthetic */ class i implements Runnable {
                         p31Var = p31.b0(LaunchActivity.S());
                     }
                     if (p31Var != null) {
-                        h31 I = p31Var.I(R.raw.msg_antispam, ve6.M0(2131745941, null), ve6.M0(2131745904, null));
+                        h31 I = p31Var.I(R.raw.msg_antispam, ue6.M0(2131745939, null), ue6.M0(2131745902, null));
                         I.j = 5000;
                         I.j();
                         break;

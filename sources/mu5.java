@@ -1,37 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class mu5 {
-    public final int a;
-    public final int b;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public mu5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class mu5 implements Parcelable {
+    public static final Parcelable.Creator<mu5> CREATOR = new s31((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
+
+    public mu5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && mu5.class == obj.getClass()) {
-            mu5 mu5Var = (mu5) obj;
-            if (this.a == mu5Var.a && this.b == mu5Var.b) {
-                return true;
-            }
-        }
-        return false;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return mm9.k(sb, this.b, ")");
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

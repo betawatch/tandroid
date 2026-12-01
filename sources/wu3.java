@@ -1,62 +1,159 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Editable;
+import android.text.TextUtils;
 import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class wu3 implements View.OnFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public abstract class wu3 extends FrameLayout implements xsb {
+    public boolean E;
+    public boolean a;
+    public final tu3 b;
+    public final atb c;
+    public final int d;
+    public boolean e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public final kl w;
+    public int x;
+    public final gn y;
 
-    public /* synthetic */ wu3(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public wu3(Context context, wra wraVar, String str, boolean z, int i, atb atbVar) {
+        super(context);
+        this.f = -1;
+        this.r = true;
+        byte b = 0;
+        gn gnVar = new gn(false, true, true);
+        this.y = gnVar;
+        gnVar.n(0.2f, 160L, q53.h);
+        gnVar.w(gl.M(15.33f));
+        gnVar.b = 5;
+        this.d = i;
+        tu3 tu3Var = new tu3(this, context, wraVar, atbVar, z);
+        this.b = tu3Var;
+        fv3 editText = tu3Var.getEditText();
+        editText.setDelegate(new t07(this, editText, (byte) 23));
+        tu3Var.setWillNotDraw(false);
+        this.w = new kl(tu3Var);
+        gnVar.setCallback(tu3Var);
+        editText.setTextSize(1, 17.0f);
+        cub.D(editText, etb.H6, atbVar);
+        int i2 = etb.G6;
+        cub.X(editText, i2, atbVar);
+        editText.setBackground(null);
+        if (z) {
+            editText.setMaxLines(5);
+            editText.setSingleLine(false);
+        } else {
+            editText.setMaxLines(1);
+            editText.setSingleLine(true);
+        }
+        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), gl.M(0.0f), editText.getPaddingBottom());
+        editText.setGravity((ue6.a0 ? 5 : 3) | 48);
+        editText.setInputType((z ? 131072 : 0) | 573441);
+        editText.setRawInputType(573441);
+        editText.setHint(str);
+        cub.l(editText, 30, i2, atbVar);
+        this.c = atbVar;
+        editText.setCursorSize(gl.M(19.0f));
+        editText.setCursorWidth(1.5f);
+        editText.addTextChangedListener(new uu3(this, i, editText, z));
+        editText.setOnFocusChangeListener(new vu3(this, b));
+        addView(tu3Var, vxe.e(-1, -1, 48));
+        c();
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                xu3 xu3Var = (xu3) callback;
-                xu3Var.n = z;
-                if (xu3Var.h) {
-                    xu3Var.c();
-                    break;
-                }
-                break;
-            case 1:
-                iv3 iv3Var = (iv3) callback;
-                iv3Var.s = z;
-                if (iv3Var.n) {
-                    iv3Var.c();
-                }
-                iv3Var.a(z);
-                break;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    break;
-                }
-                break;
-            default:
-                if (z) {
-                    l6a l6aVar = (l6a) callback;
-                    l6aVar.Z1 = true;
-                    b86 b86Var = (b86) l6aVar.j1.getLayoutManager();
-                    d86 d86Var = new d86(l6aVar.getContext(), 2);
-                    d86Var.a = 1;
-                    d86Var.p = (a.getCurrentActionBarHeight() + gl.m) - gl.M(1.0f);
-                    b86Var.v0(d86Var);
-                    break;
-                }
-                break;
+    public int a() {
+        return vl.f();
+    }
+
+    public final void c() {
+        int i;
+        tu3 tu3Var = this.b;
+        if (tu3Var == null || tu3Var.getEditText() == null) {
+            return;
         }
+        this.x = this.d - getText().length();
+        this.y.t(((!TextUtils.isEmpty(getText()) || this.e) && (!this.h || this.n) && ((i = this.f) == -1 || this.x <= i)) ? String.valueOf(this.x) : "", true, true);
+    }
+
+    public CharSequence getText() {
+        return this.b.getText();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.E) {
+            canvas.drawLine(ue6.a0 ? 0.0f : gl.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ue6.a0 ? gl.M(22.0f) : 0), getMeasuredHeight() - 1, etb.j0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setDivider(boolean z) {
+        this.E = z;
+        setWillNotDraw(!z);
+    }
+
+    public void setEmojiViewCacheType(int i) {
+        this.b.setEmojiViewCacheType(i);
+    }
+
+    public void setShowLimitOnFocus(boolean z) {
+        this.h = z;
+    }
+
+    public void setShowLimitWhenEmpty(boolean z) {
+        this.e = z;
+        if (z) {
+            c();
+        }
+    }
+
+    public void setShowLimitWhenNear(int i) {
+        this.f = i;
+        c();
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a = true;
+        tu3 tu3Var = this.b;
+        tu3Var.setText(charSequence);
+        tu3Var.setSelection(tu3Var.getText().length());
+        this.a = false;
+    }
+
+    @Override // xsb
+    public final void updateColors() {
+        tu3 tu3Var = this.b;
+        if (tu3Var != null) {
+            try {
+                if (tu3Var.getEditText() != null) {
+                    tu3Var.getEditText().setCursorColor(etb.v0(etb.G6, this.c));
+                }
+            } catch (Exception e) {
+                zd4.g(e, true);
+            }
+        }
+    }
+
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b(Editable editable) {
     }
 }

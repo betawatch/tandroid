@@ -19,27 +19,27 @@ import android.widget.TextView;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class rq extends TextView implements dyb {
-    public final pw4 a;
+public class rq extends TextView implements fyb {
+    public final ow4 a;
     public final oq b;
     public final gq c;
     public hp d;
     public boolean e;
-    public yl6 f;
+    public xl6 f;
     public Future h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public rq(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        byb.a(context);
+        dyb.a(context);
         this.e = false;
         this.f = null;
-        ewb.a(getContext(), this);
-        pw4 pw4Var = new pw4(this);
-        this.a = pw4Var;
-        pw4Var.h(attributeSet, i);
+        gwb.a(getContext(), this);
+        ow4 ow4Var = new ow4(this);
+        this.a = ow4Var;
+        ow4Var.h(attributeSet, i);
         oq oqVar = new oq(this);
         this.b = oqVar;
         oqVar.f(attributeSet, i);
@@ -63,9 +63,9 @@ public class rq extends TextView implements dyb {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.b();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.b();
         }
         oq oqVar = this.b;
         if (oqVar != null) {
@@ -75,7 +75,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeMaxTextSize() {
-        if (ioc.b) {
+        if (moc.b) {
             return super.getAutoSizeMaxTextSize();
         }
         oq oqVar = this.b;
@@ -87,7 +87,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeMinTextSize() {
-        if (ioc.b) {
+        if (moc.b) {
             return super.getAutoSizeMinTextSize();
         }
         oq oqVar = this.b;
@@ -99,7 +99,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeStepGranularity() {
-        if (ioc.b) {
+        if (moc.b) {
             return super.getAutoSizeStepGranularity();
         }
         oq oqVar = this.b;
@@ -111,7 +111,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public int[] getAutoSizeTextAvailableSizes() {
-        if (ioc.b) {
+        if (moc.b) {
             return super.getAutoSizeTextAvailableSizes();
         }
         oq oqVar = this.b;
@@ -120,7 +120,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeTextType() {
-        if (ioc.b) {
+        if (moc.b) {
             return super.getAutoSizeTextType() == 1 ? 1 : 0;
         }
         oq oqVar = this.b;
@@ -132,7 +132,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return y5f.d(super.getCustomSelectionActionModeCallback());
+        return z5f.d(super.getCustomSelectionActionModeCallback());
     }
 
     @Override // android.widget.TextView
@@ -146,9 +146,9 @@ public class rq extends TextView implements dyb {
     }
 
     public pq getSuperCaller() {
-        yl6 yl6Var = this.f;
-        if (yl6Var != null) {
-            return yl6Var;
+        xl6 xl6Var = this.f;
+        if (xl6Var != null) {
+            return xl6Var;
         }
         int i = Build.VERSION.SDK_INT;
         if (i >= 28) {
@@ -157,25 +157,25 @@ public class rq extends TextView implements dyb {
             return qqVar;
         }
         if (i < 26) {
-            return yl6Var;
+            return xl6Var;
         }
-        yl6 yl6Var2 = new yl6(this, (byte) 5);
-        this.f = yl6Var2;
-        return yl6Var2;
+        xl6 xl6Var2 = new xl6(this, (byte) 5);
+        this.f = xl6Var2;
+        return xl6Var2;
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            return pw4Var.f();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            return ow4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            return pw4Var.g();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            return ow4Var.g();
         }
         return null;
     }
@@ -200,7 +200,7 @@ public class rq extends TextView implements dyb {
                 if (Build.VERSION.SDK_INT >= 29) {
                     throw null;
                 }
-                y5f.a(this);
+                z5f.a(this);
                 throw null;
             } catch (InterruptedException | ExecutionException unused) {
             }
@@ -218,8 +218,8 @@ public class rq extends TextView implements dyb {
         return textClassifier == null ? fq.a(gqVar.a) : textClassifier;
     }
 
-    public do8 getTextMetricsParamsCompat() {
-        return y5f.a(this);
+    public eo8 getTextMetricsParamsCompat() {
+        return z5f.a(this);
     }
 
     @Override // android.widget.TextView, android.view.View
@@ -227,7 +227,7 @@ public class rq extends TextView implements dyb {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         this.b.getClass();
         oq.h(editorInfo, onCreateInputConnection, this);
-        uwd.a(editorInfo, onCreateInputConnection, this);
+        vwd.a(editorInfo, onCreateInputConnection, this);
         return onCreateInputConnection;
     }
 
@@ -235,7 +235,7 @@ public class rq extends TextView implements dyb {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         oq oqVar = this.b;
-        if (oqVar == null || ioc.b) {
+        if (oqVar == null || moc.b) {
             return;
         }
         oqVar.i.a();
@@ -253,7 +253,7 @@ public class rq extends TextView implements dyb {
                 if (Build.VERSION.SDK_INT >= 29) {
                     throw null;
                 }
-                y5f.a(this);
+                z5f.a(this);
                 throw null;
             } catch (InterruptedException | ExecutionException unused) {
             }
@@ -267,7 +267,7 @@ public class rq extends TextView implements dyb {
         oq oqVar = this.b;
         if (oqVar != null) {
             yq yqVar = oqVar.i;
-            if (ioc.b || !yqVar.f()) {
+            if (moc.b || !yqVar.f()) {
                 return;
             }
             yqVar.a();
@@ -282,7 +282,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (ioc.b) {
+        if (moc.b) {
             super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
             return;
         }
@@ -294,7 +294,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (ioc.b) {
+        if (moc.b) {
             super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
             return;
         }
@@ -306,7 +306,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (ioc.b) {
+        if (moc.b) {
             super.setAutoSizeTextTypeWithDefaults(i);
             return;
         }
@@ -319,18 +319,18 @@ public class rq extends TextView implements dyb {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.i();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.j(i);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.j(i);
         }
     }
 
@@ -355,7 +355,7 @@ public class rq extends TextView implements dyb {
     @Override // android.widget.TextView
     public final void setCompoundDrawablesRelativeWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         Context context = getContext();
-        setCompoundDrawablesRelativeWithIntrinsicBounds(i != 0 ? vwd.a(context, i) : null, i2 != 0 ? vwd.a(context, i2) : null, i3 != 0 ? vwd.a(context, i3) : null, i4 != 0 ? vwd.a(context, i4) : null);
+        setCompoundDrawablesRelativeWithIntrinsicBounds(i != 0 ? wwd.a(context, i) : null, i2 != 0 ? wwd.a(context, i2) : null, i3 != 0 ? wwd.a(context, i3) : null, i4 != 0 ? wwd.a(context, i4) : null);
         oq oqVar = this.b;
         if (oqVar != null) {
             oqVar.b();
@@ -365,7 +365,7 @@ public class rq extends TextView implements dyb {
     @Override // android.widget.TextView
     public final void setCompoundDrawablesWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         Context context = getContext();
-        setCompoundDrawablesWithIntrinsicBounds(i != 0 ? vwd.a(context, i) : null, i2 != 0 ? vwd.a(context, i2) : null, i3 != 0 ? vwd.a(context, i3) : null, i4 != 0 ? vwd.a(context, i4) : null);
+        setCompoundDrawablesWithIntrinsicBounds(i != 0 ? wwd.a(context, i) : null, i2 != 0 ? wwd.a(context, i2) : null, i3 != 0 ? wwd.a(context, i3) : null, i4 != 0 ? wwd.a(context, i4) : null);
         oq oqVar = this.b;
         if (oqVar != null) {
             oqVar.b();
@@ -374,7 +374,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(y5f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(z5f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -383,7 +383,7 @@ public class rq extends TextView implements dyb {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((xpe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((ype) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     @Override // android.widget.TextView
@@ -391,7 +391,7 @@ public class rq extends TextView implements dyb {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().p0(i);
         } else {
-            y5f.b(this, i);
+            z5f.b(this, i);
         }
     }
 
@@ -400,14 +400,14 @@ public class rq extends TextView implements dyb {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().Z(i);
         } else {
-            y5f.c(this, i);
+            z5f.c(this, i);
         }
     }
 
     @Override // android.widget.TextView
     public void setLineHeight(int i) {
         if (i < 0) {
-            ze8.d();
+            af8.d();
             return;
         }
         if (i != getPaint().getFontMetricsInt(null)) {
@@ -415,36 +415,36 @@ public class rq extends TextView implements dyb {
         }
     }
 
-    public void setPrecomputedText(eo8 eo8Var) {
+    public void setPrecomputedText(fo8 fo8Var) {
         if (Build.VERSION.SDK_INT >= 29) {
             throw null;
         }
-        y5f.a(this);
+        z5f.a(this);
         throw null;
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.p(colorStateList);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.q(mode);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.q(mode);
         }
     }
 
-    @Override // dyb
+    @Override // fyb
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         oq oqVar = this.b;
         oqVar.l(colorStateList);
         oqVar.b();
     }
 
-    @Override // dyb
+    @Override // fyb
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         oq oqVar = this.b;
         oqVar.m(mode);
@@ -470,16 +470,16 @@ public class rq extends TextView implements dyb {
         }
     }
 
-    public void setTextFuture(Future<eo8> future) {
+    public void setTextFuture(Future<fo8> future) {
         this.h = future;
         if (future != null) {
             requestLayout();
         }
     }
 
-    public void setTextMetricsParamsCompat(do8 do8Var) {
+    public void setTextMetricsParamsCompat(eo8 eo8Var) {
         TextDirectionHeuristic textDirectionHeuristic;
-        TextDirectionHeuristic textDirectionHeuristic2 = do8Var.b;
+        TextDirectionHeuristic textDirectionHeuristic2 = eo8Var.b;
         TextDirectionHeuristic textDirectionHeuristic3 = TextDirectionHeuristics.FIRSTSTRONG_RTL;
         int i = 1;
         if (textDirectionHeuristic2 != textDirectionHeuristic3 && textDirectionHeuristic2 != (textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR)) {
@@ -498,14 +498,14 @@ public class rq extends TextView implements dyb {
             }
         }
         setTextDirection(i);
-        getPaint().set(do8Var.a);
-        setBreakStrategy(do8Var.c);
-        setHyphenationFrequency(do8Var.d);
+        getPaint().set(eo8Var.a);
+        setBreakStrategy(eo8Var.c);
+        setHyphenationFrequency(eo8Var.d);
     }
 
     @Override // android.widget.TextView
     public final void setTextSize(int i, float f) {
-        boolean z = ioc.b;
+        boolean z = moc.b;
         if (z) {
             super.setTextSize(i, f);
             return;
@@ -530,9 +530,9 @@ public class rq extends TextView implements dyb {
             typeface2 = null;
         } else {
             Context context = getContext();
-            o7f o7fVar = vcc.a;
+            p7f p7fVar = xcc.a;
             if (context == null) {
-                ue6.j("Context cannot be null");
+                te6.i("Context cannot be null");
                 return;
             }
             typeface2 = Typeface.create(typeface, i);

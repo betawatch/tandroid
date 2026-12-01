@@ -1,45 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class p87 extends a8 {
-    public final /* synthetic */ byte W;
+public final class p87 extends hrb {
+    public final /* synthetic */ v87 w0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ p87(Context context, int i, boolean z, boolean z2, ysb ysbVar, byte b) {
-        super(i, ysbVar, context, z, z2);
-        this.W = b;
+    public p87(v87 v87Var) {
+        this.w0 = v87Var;
+        this.g0 = v87Var.d0.G;
     }
 
-    @Override // a8
-    public final void l() {
-        switch (this.W) {
-            case 0:
-                setBackground(null);
-                break;
-            default:
-                setBackground(null);
-                break;
+    @Override // srb
+    public final void H(int i, int i2, z77 z77Var) {
+        dv1 dv1Var;
+        z77 z77Var2;
+        v87 v87Var = this.w0;
+        p87 p87Var = v87Var.e;
+        int i3 = p87Var.v - p87Var.u;
+        b97 b97Var = v87Var.d0;
+        if (i3 > fg7.s1(b97Var.x).l4.W1.f()) {
+            v87Var.f();
+            return;
+        }
+        d87 d87Var = b97Var.d;
+        d87Var.e = p87Var.u;
+        d87Var.f = p87Var.v;
+        z77 a = v87Var.a(z77Var);
+        if (a != null && ((dv1Var = b97Var.d.d) == null || dv1Var.m || (z77Var2 = dv1Var.a) == null || z77Var2.e1() != a.e1())) {
+            b97Var.d.d = dv1.b(i, i2, a);
+        }
+        b97Var.b();
+        b97Var.a(true);
+    }
+
+    @Override // srb
+    public final boolean a() {
+        z77 a;
+        TLRPC.Message message;
+        v87 v87Var = this.w0;
+        if (v87Var.a == 0 && (a = v87Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
+            return false;
+        }
+        d87 d87Var = v87Var.d0.d;
+        return d87Var == null || !d87Var.s;
+    }
+
+    @Override // srb
+    public final boolean d() {
+        z77 a;
+        TLRPC.Message message;
+        v87 v87Var = this.w0;
+        int i = v87Var.a;
+        if (i != 0 || v87Var.d0.d.i) {
+            return false;
+        }
+        return i != 0 || (a = v87Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || fq9.c(v87Var.a(null));
+    }
+
+    @Override // srb
+    public final atb p() {
+        return this.g0;
+    }
+
+    @Override // hrb, srb
+    public final void v() {
+        super.v();
+        eu euVar = this.w0.f;
+        if (euVar != null) {
+            euVar.invalidate();
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.W) {
-            case 0:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    break;
-                }
-                break;
-            default:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // srb
+    public final boolean y(z77 z77Var) {
+        v87 v87Var = this.w0;
+        return v87Var.a == 0 && !v87Var.d0.d.i && w();
     }
 }

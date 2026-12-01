@@ -6,9 +6,9 @@ import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nf1 implements pi7 {
+public final /* synthetic */ class nf1 implements oi7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,16 +17,16 @@ public final /* synthetic */ class nf1 implements pi7 {
         this.b = obj;
     }
 
-    @Override // pi7
+    @Override // oi7
     public final void a(int i) {
-        mh8 mh8Var;
+        nh8 nh8Var;
         byte b = this.a;
         oj ojVar = oj.b;
         oj ojVar2 = oj.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((kg1) obj).W0(true);
+                ((kg1) obj).X0(true);
                 break;
             case 1:
                 p52 p52Var = (p52) obj;
@@ -34,21 +34,21 @@ public final /* synthetic */ class nf1 implements pi7 {
                 ij.X(j22Var.N2, j22Var.k0(), j22Var.f0() + 1, new uq0(p52Var, i, (byte) 1));
                 break;
             case 2:
-                dz4 dz4Var = (dz4) obj;
+                cz4 cz4Var = (cz4) obj;
                 if (i == 0) {
                     ojVar = ojVar2;
                 }
-                dz4Var.z0(nj.j(0L, ojVar), true, false, true);
-                dz4Var.n1.setText("");
+                cz4Var.z0(nj.j(0L, ojVar), true, false, true);
+                cz4Var.n1.setText("");
                 break;
             case 3:
-                ((NotificationsCustomSettingsActivity) obj).p0(true);
+                ((NotificationsCustomSettingsActivity) obj).q0(true);
                 break;
             case 4:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
                 Drawable[] drawableArr = PhotoViewer.e9;
-                if (photoViewer.E != null && (mh8Var = photoViewer.f0) != null && i > 0) {
-                    p31.F(mh8Var, true).j();
+                if (photoViewer.E != null && (nh8Var = photoViewer.f0) != null && i > 0) {
+                    p31.F(nh8Var, true).j();
                     break;
                 }
                 break;
@@ -66,20 +66,20 @@ public final /* synthetic */ class nf1 implements pi7 {
                     break;
                 }
             case 6:
-                bza bzaVar = (bza) obj;
+                cza czaVar = (cza) obj;
                 if (i == 0) {
                     ojVar = ojVar2;
                 }
-                bzaVar.t = ojVar;
-                bzaVar.a(true);
+                czaVar.t = ojVar;
+                czaVar.a(true);
                 break;
             default:
-                w4c w4cVar = ((c4c) obj).a;
+                y4c y4cVar = ((e4c) obj).a;
                 if (i != 0) {
-                    w4cVar.finishFragment();
+                    y4cVar.finishFragment();
                     break;
                 } else {
-                    w4cVar.R0(false);
+                    y4cVar.S0(false);
                     break;
                 }
         }

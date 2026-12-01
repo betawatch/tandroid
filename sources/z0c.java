@@ -1,31 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum z0c extends v1c {
+public enum z0c extends x1c {
     public z0c() {
-        super("Doctype", 50);
+        super("CharacterReferenceInRcdata", 3);
     }
 
-    @Override // v1c
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        a1c a1cVar = v1c.p0;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            fzbVar.c = a1cVar;
-            return;
+    @Override // x1c
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        int[] c = hzbVar.c(null, false);
+        if (c == null) {
+            hzbVar.f('&');
+        } else {
+            hzbVar.h(new String(c, 0, c.length));
         }
-        if (d != '>') {
-            if (d != 65535) {
-                fzbVar.m(this);
-                fzbVar.c = a1cVar;
-                return;
-            }
-            fzbVar.l(this);
-        }
-        fzbVar.m(this);
-        fzbVar.m.s();
-        fzbVar.j();
-        fzbVar.c = v1c.a;
+        hzbVar.c = x1c.c;
     }
 }

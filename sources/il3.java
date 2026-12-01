@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class il3 extends FrameLayout {
     public boolean a;
@@ -54,14 +54,14 @@ public final class il3 extends FrameLayout {
                     size2 = (gl.q.y - a.getCurrentActionBarHeight()) - gl.m;
                 }
                 int i8 = size2 - i6;
-                int M = gl.M(vja.l1 ? 76.0f : 70.0f);
+                int M = gl.M(wja.l1 ? 76.0f : 70.0f);
                 int i9 = 0;
                 for (int i10 = 0; i10 < size; i10++) {
                     int i11 = ((hl3) jl3Var.N.get(i10)).a;
                     ArrayList arrayList = jl3Var.N;
                     if (i11 == 0) {
                         if (((hl3) arrayList.get(i10)).f && !z2) {
-                            i9 += gl.M(vja.l1 ? 86.0f : 91.0f);
+                            i9 += gl.M(wja.l1 ? 86.0f : 91.0f);
                         }
                         i9 += M;
                     } else {
@@ -73,7 +73,7 @@ public final class il3 extends FrameLayout {
                 int i12 = (size - 1) + i9;
                 ArrayList arrayList2 = jl3Var.d;
                 if (arrayList2 != null) {
-                    i12 = mm9.v(52.0f, (jl3Var.d.size() - 1) + (gl.M(58.0f) * arrayList2.size()), i12);
+                    i12 = nm9.v(52.0f, (jl3Var.d.size() - 1) + (gl.M(58.0f) * arrayList2.size()), i12);
                 }
                 int i13 = z ? M + 1 : 0;
                 if (i12 < i8) {

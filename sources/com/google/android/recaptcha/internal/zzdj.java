@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zzdj {
     private Object zza;
@@ -32,7 +32,7 @@ public final class zzdj {
                     Object obj2 = zzdgVar.zzb;
                     i = zzdgVar.zzd;
                     if (i != 0) {
-                        l3f.b(obj2);
+                        m3f.b(obj2);
                         hn7 hn7Var = this.zzb;
                         zzdgVar.zze = (zzmc) obj;
                         zzdgVar.zza = hn7Var;
@@ -45,19 +45,19 @@ public final class zzdj {
                         }
                     } else {
                         if (i != 1) {
-                            qmb.g("call to 'resume' before 'invoke' with coroutine");
+                            rmb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         ?? r5 = (hn7) zzdgVar.zza;
                         zzmc zzmcVar = zzdgVar.zze;
-                        l3f.b(obj2);
+                        m3f.b(obj2);
                         jn7Var = r5;
                         obj = zzmcVar;
                     }
-                    return Boolean.valueOf(vu5.a(this.zza, obj));
+                    return Boolean.valueOf(uu5.a(this.zza, obj));
                 }
             }
-            return Boolean.valueOf(vu5.a(this.zza, obj));
+            return Boolean.valueOf(uu5.a(this.zza, obj));
         } finally {
             jn7Var.f(null);
         }
@@ -88,7 +88,7 @@ public final class zzdj {
                     Object obj = zzdhVar.zzb;
                     i = zzdhVar.zzd;
                     if (i != 0) {
-                        l3f.b(obj);
+                        m3f.b(obj);
                         hn7 hn7Var = this.zzb;
                         zzdhVar.zze = (zzmc[]) objArr;
                         zzdhVar.zza = hn7Var;
@@ -101,12 +101,12 @@ public final class zzdj {
                         }
                     } else {
                         if (i != 1) {
-                            qmb.g("call to 'resume' before 'invoke' with coroutine");
+                            rmb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         ?? r5 = (hn7) zzdhVar.zza;
                         zzmc[] zzmcVarArr = zzdhVar.zze;
-                        l3f.b(obj);
+                        m3f.b(obj);
                         jn7Var = r5;
                         objArr = zzmcVarArr;
                     }
@@ -144,7 +144,7 @@ public final class zzdj {
                     Object obj2 = zzdiVar.zzb;
                     i = zzdiVar.zzd;
                     if (i != 0) {
-                        l3f.b(obj2);
+                        m3f.b(obj2);
                         hn7 hn7Var = this.zzb;
                         zzdiVar.zze = (zzmc) obj;
                         zzdiVar.zza = hn7Var;
@@ -157,23 +157,23 @@ public final class zzdj {
                         }
                     } else {
                         if (i != 1) {
-                            qmb.g("call to 'resume' before 'invoke' with coroutine");
+                            rmb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         ?? r5 = (hn7) zzdiVar.zza;
                         zzmc zzmcVar = zzdiVar.zze;
-                        l3f.b(obj2);
+                        m3f.b(obj2);
                         jn7Var = r5;
                         obj = zzmcVar;
                     }
                     this.zza = obj;
                     jn7Var.f(null);
-                    return jec.a;
+                    return lec.a;
                 }
             }
             this.zza = obj;
             jn7Var.f(null);
-            return jec.a;
+            return lec.a;
         } catch (Throwable th) {
             jn7Var.f(null);
             throw th;

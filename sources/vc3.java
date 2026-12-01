@@ -20,15 +20,15 @@ import java.util.regex.Pattern;
 import java.util.zip.GZIPInputStream;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class vc3 extends cg0 {
     public final boolean a;
     public final int b;
     public final int c;
     public final String d;
-    public final ap4 e;
-    public final ap4 f;
+    public final zo4 e;
+    public final zo4 f;
     public t83 h;
     public HttpURLConnection n;
     public InputStream r;
@@ -37,14 +37,14 @@ public final class vc3 extends cg0 {
     public long x;
     public long y;
 
-    public vc3(String str, int i, int i2, boolean z, ap4 ap4Var) {
+    public vc3(String str, int i, int i2, boolean z, zo4 zo4Var) {
         super(true);
         this.d = str;
         this.b = i;
         this.c = i2;
         this.a = z;
-        this.e = ap4Var;
-        this.f = new ap4();
+        this.e = zo4Var;
+        this.f = new zo4();
     }
 
     public final void a() {
@@ -53,7 +53,7 @@ public final class vc3 extends cg0 {
             try {
                 httpURLConnection.disconnect();
             } catch (Exception e) {
-                ald.d("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
+                bld.d("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
             }
         }
     }
@@ -67,8 +67,8 @@ public final class vc3 extends cg0 {
                 try {
                     inputStream.close();
                 } catch (IOException e) {
-                    String str = jhc.a;
-                    throw new ml5(e, 2000, 3);
+                    String str = mhc.a;
+                    throw new ll5(e, 2000, 3);
                 }
             }
         } finally {
@@ -86,27 +86,27 @@ public final class vc3 extends cg0 {
 
     public final URL f(URL url, String str) {
         if (str == null) {
-            throw new ml5("Null location redirect", 2001);
+            throw new ll5("Null location redirect", 2001);
         }
         try {
             URL url2 = new URL(url, str);
             String protocol = url2.getProtocol();
             if (!"https".equals(protocol) && !"http".equals(protocol)) {
-                throw new ml5(m00.i("Unsupported protocol redirect: ", protocol), 2001);
+                throw new ll5(m00.i("Unsupported protocol redirect: ", protocol), 2001);
             }
             if (this.a || protocol.equals(url.getProtocol())) {
                 return url2;
             }
-            throw new ml5("Disallowed cross-protocol redirect (" + url.getProtocol() + " to " + protocol + ")", 2001);
+            throw new ll5("Disallowed cross-protocol redirect (" + url.getProtocol() + " to " + protocol + ")", 2001);
         } catch (MalformedURLException e) {
-            throw new ml5(e, 2001, 1);
+            throw new ll5(e, 2001, 1);
         }
     }
 
     @Override // cg0, n83
     public final Map getResponseHeaders() {
         HttpURLConnection httpURLConnection = this.n;
-        return httpURLConnection == null ? he9.h : new uc3(httpURLConnection.getHeaderFields());
+        return httpURLConnection == null ? ie9.h : new uc3(httpURLConnection.getHeaderFields());
     }
 
     @Override // n83
@@ -138,7 +138,7 @@ public final class vc3 extends cg0 {
         while (true) {
             int i3 = i2 + 1;
             if (i2 > 20) {
-                throw new ml5(new NoRouteToHostException(mm9.j(i3, "Too many redirects: ")), 2001, 1);
+                throw new ll5(new NoRouteToHostException(nm9.j(i3, "Too many redirects: ")), 2001, 1);
             }
             i = i(url, b, bArr, j, j2, z, false, t83Var.d);
             int responseCode = i.getResponseCode();
@@ -174,11 +174,11 @@ public final class vc3 extends cg0 {
         for (Map.Entry entry : hashMap.entrySet()) {
             httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
         }
-        Pattern pattern = rl5.a;
+        Pattern pattern = ql5.a;
         if (j == 0 && j2 == -1) {
             sb = null;
         } else {
-            StringBuilder o = yo8.o(j, "bytes=", "-");
+            StringBuilder o = zo8.o(j, "bytes=", "-");
             if (j2 != -1) {
                 o.append((j + j2) - 1);
             }
@@ -201,7 +201,7 @@ public final class vc3 extends cg0 {
             str = "POST";
         } else {
             if (i != 3) {
-                qmb.c();
+                rmb.c();
                 return null;
             }
             str = "HEAD";
@@ -225,13 +225,13 @@ public final class vc3 extends cg0 {
             while (j > 0) {
                 int min = (int) Math.min(j, 4096L);
                 InputStream inputStream = this.r;
-                String str = jhc.a;
+                String str = mhc.a;
                 int read = inputStream.read(bArr, 0, min);
                 if (Thread.currentThread().isInterrupted()) {
-                    throw new ml5(new InterruptedIOException(), 2000, 1);
+                    throw new ll5(new InterruptedIOException(), 2000, 1);
                 }
                 if (read == -1) {
-                    throw new ml5();
+                    throw new ll5();
                 }
                 j -= read;
                 bytesTransferred(read);
@@ -271,12 +271,12 @@ public final class vc3 extends cg0 {
                 Map<String, List<String>> headerFields = h.getHeaderFields();
                 if (this.w == 416) {
                     String headerField = h.getHeaderField("Content-Range");
-                    Pattern pattern = rl5.a;
+                    Pattern pattern = ql5.a;
                     if (TextUtils.isEmpty(headerField)) {
                         j = -1;
                         z = true;
                     } else {
-                        Matcher matcher = rl5.b.matcher(headerField);
+                        Matcher matcher = ql5.b.matcher(headerField);
                         z = true;
                         if (matcher.matches()) {
                             String group = matcher.group(1);
@@ -300,13 +300,13 @@ public final class vc3 extends cg0 {
                     if (errorStream != null) {
                         v51.b(errorStream);
                     } else {
-                        String str = jhc.a;
+                        String str = mhc.a;
                     }
                 } catch (IOException unused) {
-                    String str2 = jhc.a;
+                    String str2 = mhc.a;
                 }
                 a();
-                throw new ol5(this.w, this.w == 416 ? new q83(2008) : null, headerFields);
+                throw new nl5(this.w, this.w == 416 ? new q83(2008) : null, headerFields);
             }
             h.getContentType();
             if (this.w != 200 || j4 == 0) {
@@ -322,16 +322,16 @@ public final class vc3 extends cg0 {
             } else {
                 String headerField2 = h.getHeaderField("Content-Length");
                 String headerField3 = h.getHeaderField("Content-Range");
-                Pattern pattern2 = rl5.a;
+                Pattern pattern2 = ql5.a;
                 if (!TextUtils.isEmpty(headerField2)) {
                     try {
                         j2 = -1;
                         j5 = Long.parseLong(headerField2);
                     } catch (NumberFormatException unused2) {
-                        ald.c("HttpUtil", "Unexpected Content-Length [" + headerField2 + "]");
+                        bld.c("HttpUtil", "Unexpected Content-Length [" + headerField2 + "]");
                     }
                     if (!TextUtils.isEmpty(headerField3)) {
-                        Matcher matcher2 = rl5.a.matcher(headerField3);
+                        Matcher matcher2 = ql5.a.matcher(headerField3);
                         if (matcher2.matches()) {
                             try {
                                 String group2 = matcher2.group(2);
@@ -345,10 +345,10 @@ public final class vc3 extends cg0 {
                                     j5 = parseLong2;
                                 } else if (j5 != parseLong2) {
                                     try {
-                                        ald.f("HttpUtil", "Inconsistent headers [" + headerField2 + "] [" + headerField3 + "]");
+                                        bld.f("HttpUtil", "Inconsistent headers [" + headerField2 + "] [" + headerField3 + "]");
                                         j5 = Math.max(j5, parseLong2);
                                     } catch (NumberFormatException unused3) {
-                                        ald.c("HttpUtil", "Unexpected Content-Range [" + headerField3 + "]");
+                                        bld.c("HttpUtil", "Unexpected Content-Range [" + headerField3 + "]");
                                         this.x = j5 == j2 ? j5 - j4 : j2;
                                         this.r = httpURLConnection.getInputStream();
                                         if (equalsIgnoreCase) {
@@ -386,18 +386,18 @@ public final class vc3 extends cg0 {
                     return this.x;
                 } catch (IOException e) {
                     a();
-                    if (e instanceof ml5) {
-                        throw ((ml5) e);
+                    if (e instanceof ll5) {
+                        throw ((ll5) e);
                     }
-                    throw new ml5(e, 2000, 1);
+                    throw new ll5(e, 2000, 1);
                 }
             } catch (IOException e2) {
                 a();
-                throw new ml5(e2, 2000, 1);
+                throw new ll5(e2, 2000, 1);
             }
         } catch (IOException e3) {
             a();
-            throw ml5.a(e3, 1);
+            throw ll5.a(e3, 1);
         }
     }
 
@@ -416,7 +416,7 @@ public final class vc3 extends cg0 {
                 return -1;
             }
             InputStream inputStream = this.r;
-            String str = jhc.a;
+            String str = mhc.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 this.y += read;
@@ -425,8 +425,8 @@ public final class vc3 extends cg0 {
             }
             return -1;
         } catch (IOException e) {
-            String str2 = jhc.a;
-            throw ml5.a(e, 2);
+            String str2 = mhc.a;
+            throw ll5.a(e, 2);
         }
     }
 }

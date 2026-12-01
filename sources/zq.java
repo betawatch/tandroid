@@ -9,19 +9,19 @@ import android.text.InputFilter;
 import android.util.AttributeSet;
 import android.widget.ToggleButton;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class zq extends ToggleButton implements dyb {
-    public final pw4 a;
+public final class zq extends ToggleButton implements fyb {
+    public final ow4 a;
     public final oq b;
     public hp c;
 
     public zq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.buttonStyleToggle);
-        ewb.a(getContext(), this);
-        pw4 pw4Var = new pw4(this);
-        this.a = pw4Var;
-        pw4Var.h(attributeSet, R.attr.buttonStyleToggle);
+        gwb.a(getContext(), this);
+        ow4 ow4Var = new ow4(this);
+        this.a = ow4Var;
+        ow4Var.h(attributeSet, R.attr.buttonStyleToggle);
         oq oqVar = new oq(this);
         this.b = oqVar;
         oqVar.f(attributeSet, R.attr.buttonStyleToggle);
@@ -41,9 +41,9 @@ public final class zq extends ToggleButton implements dyb {
     @Override // android.widget.ToggleButton, android.widget.CompoundButton, android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.b();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.b();
         }
         oq oqVar = this.b;
         if (oqVar != null) {
@@ -52,17 +52,17 @@ public final class zq extends ToggleButton implements dyb {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            return pw4Var.f();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            return ow4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            return pw4Var.g();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            return ow4Var.g();
         }
         return null;
     }
@@ -84,18 +84,18 @@ public final class zq extends ToggleButton implements dyb {
     @Override // android.widget.ToggleButton, android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.i();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.j(i);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.j(i);
         }
     }
 
@@ -123,31 +123,31 @@ public final class zq extends ToggleButton implements dyb {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((xpe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((ype) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.p(colorStateList);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.q(mode);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.q(mode);
         }
     }
 
-    @Override // dyb
+    @Override // fyb
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         oq oqVar = this.b;
         oqVar.l(colorStateList);
         oqVar.b();
     }
 
-    @Override // dyb
+    @Override // fyb
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         oq oqVar = this.b;
         oqVar.m(mode);

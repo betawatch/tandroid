@@ -1,39 +1,62 @@
 // default package
 
-import android.text.TextUtils;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class rv4 extends yv4 {
-    public final /* synthetic */ zv4 y;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rv4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sv4 b;
+    public final /* synthetic */ uv4 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rv4(zv4 zv4Var) {
-        super(zv4Var);
-        this.y = zv4Var;
+    public /* synthetic */ rv4(sv4 sv4Var, uv4 uv4Var, byte b) {
+        this.a = b;
+        this.b = sv4Var;
+        this.c = uv4Var;
     }
 
-    @Override // yv4
-    public final void F(boolean z) {
-        zv4 zv4Var = this.y;
-        r7 r7Var = zv4Var.H;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
-        }
-        zv4Var.s.e(z, true);
-    }
-
-    @Override // bc9
-    public final void f() {
-        super.f();
-        boolean isEmpty = TextUtils.isEmpty(this.f);
-        z7b z7bVar = this.y.s;
-        if (isEmpty) {
-            z7bVar.setStickerType(11);
-            z7bVar.d.setText(ve6.M0(2131745480, null));
-        } else {
-            z7bVar.setStickerType(1);
-            z7bVar.d.setText(ve6.a0(null, null, 2131747889, this.f));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uv4 uv4Var = this.c;
+        sv4 sv4Var = this.b;
+        switch (b) {
+            case 0:
+                eu euVar = sv4Var.c.d;
+                euVar.getClass();
+                int S = RecyclerView.S(uv4Var);
+                if (S != -1) {
+                    ib9 ib9Var = euVar.U0;
+                    if (ib9Var == null) {
+                        jb9 jb9Var = euVar.V0;
+                        if (jb9Var != null) {
+                            jb9Var.h(0.0f, 0.0f, S, uv4Var);
+                            break;
+                        }
+                    } else {
+                        ib9Var.c(S, uv4Var);
+                        break;
+                    }
+                }
+                break;
+            default:
+                eu euVar2 = sv4Var.c.d;
+                euVar2.getClass();
+                int S2 = RecyclerView.S(uv4Var);
+                if (S2 != -1) {
+                    kb9 kb9Var = euVar2.W0;
+                    if (kb9Var == null) {
+                        lb9 lb9Var = euVar2.X0;
+                        if (lb9Var != null) {
+                            lb9Var.h(0.0f, 0.0f, S2, uv4Var);
+                            break;
+                        }
+                    } else {
+                        kb9Var.c(S2, uv4Var);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

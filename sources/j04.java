@@ -1,19 +1,77 @@
 // default package
 
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
 import android.widget.EditText;
-import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class j04 extends ny3 {
-    public final WeakReference a;
+public final class j04 implements TextWatcher {
+    public final EditText a;
+    public i04 b;
+    public boolean c = true;
 
     public j04(EditText editText) {
-        this.a = new WeakReference(editText);
+        this.a = editText;
     }
 
-    @Override // ny3
-    public final void a() {
-        k04.a((EditText) this.a.get(), 1);
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            py3 a = py3.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
+            }
+            a.e(0, length, editableText);
+            if (selectionStart < 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionEnd);
+                }
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionStart, selectionEnd);
+            } else {
+                Selection.setSelection(editableText, selectionStart);
+            }
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (editText.isInEditMode() || !this.c || py3.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
+            return;
+        }
+        int b = py3.a().b();
+        if (b != 0) {
+            if (b == 1) {
+                py3.a().e(i, i3 + i, (Spannable) charSequence);
+                return;
+            } else if (b != 3) {
+                return;
+            }
+        }
+        py3 a = py3.a();
+        i04 i04Var = this.b;
+        if (i04Var == null) {
+            i04Var = new i04(editText);
+            this.b = i04Var;
+        }
+        a.f(i04Var);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

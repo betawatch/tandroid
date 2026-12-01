@@ -1,70 +1,118 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import java.util.ArrayList;
 import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class tme extends c4 {
-    public static final Parcelable.Creator<tme> CREATOR = new zre((byte) 4);
-    public final boolean a;
-    public final yke b;
+public final class tme extends wl6 {
+    public boolean d = true;
+    public final t7f e;
+    public final zld f;
+    public final ief g;
+    public final i8f h;
 
-    public tme(boolean z, yke ykeVar) {
-        this.a = z;
-        this.b = ykeVar;
+    public tme(kp5 kp5Var, zld zldVar, ief iefVar) {
+        x1f.i(kp5Var, "ImageLabelerOptions can not be null");
+        this.f = zldVar;
+        this.g = iefVar;
+        zed zedVar = new zed((byte) 8);
+        zedVar.b = Float.valueOf(kp5Var.a);
+        this.e = new t7f(zedVar);
+        this.h = new i8f(vj7.c().b(), (byte) 1);
     }
 
-    public final JSONObject b() {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            if (this.a) {
-                jSONObject.put("enabled", true);
+    @Override // ek7
+    public final synchronized void b() {
+        this.f.zzb();
+        ief iefVar = this.g;
+        dp dpVar = new dp();
+        dpVar.c = d3f.b;
+        qob qobVar = new qob((byte) 19, false);
+        qobVar.b = this.e;
+        omd omdVar = zmd.f;
+        Object[] objArr = {i3f.b};
+        dbf.a(1, objArr);
+        qobVar.c = new spd(1, objArr);
+        dpVar.d = new k7f(qobVar);
+        psb.c(1, new rd1(iefVar, new px(dpVar, 0), o3f.e, iefVar.b(), (byte) 4));
+    }
+
+    @Override // ek7
+    public final synchronized void c() {
+        this.f.zzc();
+        this.d = true;
+        ief iefVar = this.g;
+        dp dpVar = new dp();
+        dpVar.c = d3f.b;
+        psb.c(1, new rd1(iefVar, new px(dpVar, 0), o3f.d, iefVar.b(), (byte) 4));
+    }
+
+    @Override // wl6
+    public final Object e(it5 it5Var) {
+        ArrayList a;
+        synchronized (this) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            try {
+                a = this.f.a(it5Var);
+                f(i3f.b, it5Var, elapsedRealtime);
+                this.d = false;
+            } catch (wj7 e) {
+                f(e.a == 14 ? i3f.c : i3f.d, it5Var, elapsedRealtime);
+                throw e;
             }
-            yke ykeVar = this.b;
-            byte[] p = ykeVar == null ? null : ykeVar.p();
-            if (p != null) {
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
-                if (p.length == 64) {
-                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
-                }
-                jSONObject.put("results", jSONObject2);
+        }
+        return a;
+    }
+
+    public final void f(i3f i3fVar, it5 it5Var, long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
+        ief iefVar = this.g;
+        o3f o3fVar = o3f.b;
+        iefVar.getClass();
+        long elapsedRealtime2 = SystemClock.elapsedRealtime();
+        boolean z = false;
+        if (iefVar.c(o3fVar, elapsedRealtime2)) {
+            iefVar.i.put(o3fVar, Long.valueOf(elapsedRealtime2));
+            dp dpVar = new dp();
+            dpVar.c = d3f.b;
+            nxd nxdVar = new nxd((byte) 9);
+            dn2 dn2Var = new dn2((byte) 20, z);
+            dn2Var.b = Long.valueOf(Long.MAX_VALUE & elapsedRealtime);
+            dn2Var.c = i3fVar;
+            dn2Var.d = Boolean.valueOf(this.d);
+            Boolean bool = Boolean.TRUE;
+            dn2Var.e = bool;
+            dn2Var.f = bool;
+            nxdVar.b = new v1f(dn2Var);
+            Bitmap bitmap = it5Var.a;
+            x1f.h(bitmap);
+            int allocationByteCount = bitmap.getAllocationByteCount();
+            xhb xhbVar = new xhb((byte) 17, z);
+            xhbVar.b = t0f.b;
+            xhbVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
+            nxdVar.d = new d1f(xhbVar);
+            nxdVar.c = this.e;
+            dpVar.e = new z6f(nxdVar);
+            psb.c(1, new rd1(iefVar, new px(dpVar, 0), o3fVar, iefVar.b(), (byte) 4));
+        }
+        nxd nxdVar2 = new nxd((byte) 2);
+        nxdVar2.d = this.e;
+        nxdVar2.b = i3fVar;
+        nxdVar2.c = Boolean.valueOf(this.d);
+        psb.c(1, new cef(this.g, new lzd(nxdVar2), elapsedRealtime));
+        long currentTimeMillis = System.currentTimeMillis();
+        i8f i8fVar = this.h;
+        short s = i3fVar.a;
+        long j2 = currentTimeMillis - elapsedRealtime;
+        synchronized (i8fVar) {
+            long elapsedRealtime3 = SystemClock.elapsedRealtime();
+            if (i8fVar.b.get() == -1 || elapsedRealtime3 - i8fVar.b.get() > 1800000) {
+                i8fVar.a.i(new npb(0, Arrays.asList(new nj7(24305, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new bi2(i8fVar, elapsedRealtime3, (byte) 11));
             }
-            return jSONObject;
-        } catch (JSONException e) {
-            kic.g("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
-            return null;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof tme)) {
-            return false;
-        }
-        tme tmeVar = (tme) obj;
-        return this.a == tmeVar.a && r0f.a(this.b, tmeVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return sw6.o("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        yke ykeVar = this.b;
-        x3f.c(parcel, 2, ykeVar == null ? null : ykeVar.p());
-        x3f.s(parcel, r);
     }
 }

@@ -1,51 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ugd extends chd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ chd w;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ugd(chd chdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = chdVar;
-        this.r = i;
-        this.s = i2;
+public final class ugd extends s25 {
+    @Override // sg0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        return queryLocalInterface instanceof tfd ? (tfd) queryLocalInterface : new tfd(iBinder);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        bff.a(i, this.s);
-        return this.w.get(i + this.r);
+    @Override // sg0
+    public final int i() {
+        return 12600000;
     }
 
-    @Override // t9d
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    @Override // sg0
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
     }
 
-    @Override // t9d
-    public final int s() {
-        return this.w.s() + this.r;
+    @Override // sg0
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // t9d
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // chd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final chd subList(int i, int i2) {
-        bff.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // sg0
+    public final boolean x() {
+        return true;
     }
 }

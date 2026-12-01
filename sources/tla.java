@@ -4,25 +4,25 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class tla extends sm4 {
+public final class tla extends rm4 {
     public final /* synthetic */ gla V;
-    public final /* synthetic */ eoa W;
+    public final /* synthetic */ foa W;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tla(eoa eoaVar, Context context, gla glaVar) {
+    public tla(foa foaVar, Context context, gla glaVar) {
         super(context, null);
-        this.W = eoaVar;
+        this.W = foaVar;
         this.V = glaVar;
     }
 
-    @Override // sm4
+    @Override // rm4
     public final int getColumnsCount() {
-        return this.W.p1[eoa.j0(this.V.F) ? 1 : 0];
+        return this.W.p1[foa.j0(this.V.F) ? 1 : 0];
     }
 
-    @Override // sm4
+    @Override // rm4
     public final int getViewType() {
         setIsSingleCell(false);
         int i = this.V.F;
@@ -42,7 +42,7 @@ public final class tla extends sm4 {
                         setIsSingleCell(true);
                         return 1;
                     }
-                } else if (eoa.j0(i)) {
+                } else if (foa.j0(i)) {
                     return 27;
                 }
                 return 1;
@@ -51,11 +51,11 @@ public final class tla extends sm4 {
         return 6;
     }
 
-    @Override // sm4, android.view.View
+    @Override // rm4, android.view.View
     public final void onDraw(Canvas canvas) {
-        eoa eoaVar = this.W;
-        Paint paint = eoaVar.W0;
-        paint.setColor(eoaVar.c0(ctb.d6));
+        foa foaVar = this.W;
+        Paint paint = foaVar.W0;
+        paint.setColor(foaVar.c0(etb.d6));
         canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
         super.onDraw(canvas);
     }

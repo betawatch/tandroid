@@ -1,82 +1,92 @@
 // default package
 
-import java.io.EOFException;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class qv7 {
-    public final rv7 a = new rv7();
-    public final m28 b = new m28(0, new byte[65025]);
-    public int c = -1;
-    public int d;
-    public boolean e;
+    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
+    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
+    public ByteBuffer a;
+    public int b;
+    public int c;
 
-    public final int a(int i) {
-        int i2;
-        int i3 = 0;
-        this.d = 0;
-        do {
-            int i4 = this.d;
-            int i5 = i + i4;
-            rv7 rv7Var = this.a;
-            if (i5 >= rv7Var.c) {
+    public qv7(ByteBuffer byteBuffer, byte b) {
+        switch (b) {
+            case 2:
+                this.c = 0;
+                this.a = byteBuffer;
+                this.b = byteBuffer.position();
                 break;
-            }
-            int[] iArr = rv7Var.f;
-            this.d = i4 + 1;
-            i2 = iArr[i5];
-            i3 += i2;
-        } while (i2 == 255);
-        return i3;
+            default:
+                this.a = byteBuffer;
+                this.b = byteBuffer.position();
+                break;
+        }
     }
 
-    public final boolean b(ic3 ic3Var) {
-        int i;
-        x1f.p(ic3Var != null);
-        boolean z = this.e;
-        m28 m28Var = this.b;
-        if (z) {
-            this.e = false;
-            m28Var.K(0);
+    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
+        byteBuffer.put((byte) 79);
+        byteBuffer.put((byte) 103);
+        byteBuffer.put((byte) 103);
+        byteBuffer.put((byte) 83);
+        byteBuffer.put((byte) 0);
+        byteBuffer.put(z ? (byte) 2 : (byte) 0);
+        byteBuffer.putLong(j);
+        byteBuffer.putInt(0);
+        byteBuffer.putInt(i);
+        byteBuffer.putInt(0);
+        byteBuffer.put(z7f.a(i2));
+    }
+
+    public final int a(int i) {
+        int a;
+        ByteBuffer byteBuffer = this.a;
+        int i2 = this.b;
+        int i3 = byteBuffer.get((this.c / 8) + i2);
+        if (i3 < 0) {
+            i3 += 256;
         }
-        while (!this.e) {
-            int i2 = this.c;
-            rv7 rv7Var = this.a;
-            if (i2 < 0) {
-                if (rv7Var.b(ic3Var, -1L) && rv7Var.a(ic3Var, true)) {
-                    int i3 = rv7Var.d;
-                    if ((rv7Var.a & 1) == 1 && m28Var.c == 0) {
-                        i3 += a(0);
-                        i = this.d;
-                    } else {
-                        i = 0;
-                    }
-                    try {
-                        ic3Var.l(i3, false);
-                        this.c = i;
-                        i2 = i;
-                    } catch (EOFException unused) {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            int a = a(i2);
-            int i4 = this.c + this.d;
-            if (a > 0) {
-                m28Var.c(m28Var.c + a);
-                try {
-                    ic3Var.c(m28Var.a, m28Var.c, a, false);
-                    m28Var.M(m28Var.c + a);
-                    this.e = rv7Var.f[i4 + (-1)] != 255;
-                } catch (EOFException unused2) {
-                }
-            }
-            if (i4 == rv7Var.c) {
-                i4 = -1;
-            }
-            this.c = i4;
+        int i4 = this.c;
+        int i5 = 8 - (i4 % 8);
+        if (i <= i5) {
+            a = ((i3 << (i4 % 8)) & or7.d4) >> ((i5 - i) + (i4 % 8));
+            this.c = i4 + i;
+        } else {
+            int i6 = i - i5;
+            a = (a(i5) << i6) + a(i6);
         }
-        return true;
+        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
+        return a;
+    }
+
+    public final boolean b() {
+        return a(1) == 1;
+    }
+
+    public final void c(int i, int i2) {
+        int i3 = this.b;
+        ByteBuffer byteBuffer = this.a;
+        int i4 = this.c;
+        int i5 = 8 - (i4 % 8);
+        if (i2 <= i5) {
+            int i6 = byteBuffer.get((i4 / 8) + i3);
+            if (i6 < 0) {
+                i6 += 256;
+            }
+            int i7 = i6 + (i << (i5 - i2));
+            int i8 = (this.c / 8) + i3;
+            if (i7 > 127) {
+                i7 -= 256;
+            }
+            byteBuffer.put(i8, (byte) i7);
+            this.c += i2;
+        } else {
+            int i9 = i2 - i5;
+            c(i >> i9, i5);
+            c(i & ((1 << i9) - 1), i9);
+        }
+        int i10 = this.c;
+        byteBuffer.position((i10 / 8) + i3 + (i10 % 8 <= 0 ? 0 : 1));
     }
 }

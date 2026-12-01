@@ -2,7 +2,7 @@
 
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class p38 extends o38 {
     public final /* synthetic */ q38 k0;
@@ -19,9 +19,9 @@ public final class p38 extends o38 {
         if (launchActivity == null) {
             return;
         }
-        ls3 ls3Var = launchActivity.y0;
-        ls3Var.setScaleX(gl.S1(1.0f, 1.25f, f));
-        ls3Var.setScaleY(gl.S1(1.0f, 1.25f, f));
+        ks3 ks3Var = launchActivity.y0;
+        ks3Var.setScaleX(gl.S1(1.0f, 1.25f, f));
+        ks3Var.setScaleY(gl.S1(1.0f, 1.25f, f));
     }
 
     @Override // o38
@@ -31,8 +31,8 @@ public final class p38 extends o38 {
         if (launchActivity == null) {
             return;
         }
-        ls3 ls3Var = launchActivity.y0;
-        ls3Var.setScaleX(1.0f);
-        ls3Var.setScaleY(1.0f);
+        ks3 ks3Var = launchActivity.y0;
+        ks3Var.setScaleX(1.0f);
+        ks3Var.setScaleY(1.0f);
     }
 }

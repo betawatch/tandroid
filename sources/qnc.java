@@ -1,46 +1,110 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qnc implements ib9, jb9 {
-    public final /* synthetic */ wnc a;
+public final class qnc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boc b;
 
-    public /* synthetic */ qnc(wnc wncVar) {
-        this.a = wncVar;
+    public /* synthetic */ qnc(boc bocVar, byte b) {
+        this.a = b;
+        this.b = bocVar;
     }
 
-    @Override // jb9
-    public final boolean c(int i, View view) {
-        mhc mhcVar = this.a.b;
-        if (mhcVar == null) {
-            return false;
-        }
-        return ((Boolean) mhcVar.g(Integer.valueOf(((unc) view).a.a), view)).booleanValue();
-    }
-
-    @Override // ib9
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    @Override // ib9
-    public final void h(float f, float f2, int i, View view) {
-        wnc wncVar = this.a;
-        vnc vncVar = wncVar.E;
-        if (vncVar == null || vncVar.b()) {
-            unc uncVar = (unc) view;
-            if (i != wncVar.G || wncVar.E == null) {
-                mhc mhcVar = wncVar.m0;
-                if (mhcVar == null || !((Boolean) mhcVar.g(Integer.valueOf(uncVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                    wncVar.e(uncVar.a.a, i);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boc bocVar = this.b;
+        switch (b) {
+            case 0:
+                View[] viewArr = bocVar.e;
+                View[] viewArr2 = bocVar.e;
+                if (viewArr[1] != null) {
+                    bocVar.G();
+                    bocVar.h.put(bocVar.f[1], viewArr2[1]);
+                    bocVar.removeView(viewArr2[1]);
+                    bocVar.F(viewArr2[0], 0.0f);
+                    viewArr2[1] = null;
                 }
-            }
+                bocVar.T = null;
+                bocVar.x(true);
+                rnc rncVar = bocVar.N;
+                if (rncVar != null) {
+                    rncVar.w.invalidate();
+                    bocVar.N.w.l1();
+                    bocVar.N.invalidate();
+                }
+                bocVar.t();
+                bocVar.K.e();
+                break;
+            case 1:
+                bocVar.x = null;
+                View[] viewArr3 = bocVar.e;
+                if (viewArr3[1] != null) {
+                    if (!bocVar.G) {
+                        bocVar.G();
+                    }
+                    bocVar.h.put(bocVar.f[1], viewArr3[1]);
+                    bocVar.removeView(viewArr3[1]);
+                    viewArr3[1].setVisibility(8);
+                    viewArr3[1] = null;
+                }
+                bocVar.y = false;
+                bocVar.J = false;
+                rnc rncVar2 = bocVar.N;
+                if (rncVar2 != null) {
+                    rncVar2.setEnabled(true);
+                }
+                bocVar.x(false);
+                bocVar.t();
+                bocVar.K.e();
+                break;
+            case 2:
+                bocVar.x = null;
+                View[] viewArr4 = bocVar.e;
+                View view = viewArr4[1];
+                if (view != null) {
+                    bocVar.removeView(view);
+                    viewArr4[1] = null;
+                }
+                bocVar.y = false;
+                rnc rncVar3 = bocVar.N;
+                if (rncVar3 != null) {
+                    rncVar3.setEnabled(true);
+                    rnc rncVar4 = bocVar.N;
+                    rncVar4.K = false;
+                    rncVar4.a = 1.0f;
+                    rncVar4.w.l1();
+                    bocVar.N.invalidate();
+                    break;
+                }
+                break;
+            default:
+                bocVar.x = null;
+                View[] viewArr5 = bocVar.e;
+                if (viewArr5[1] != null) {
+                    if (!bocVar.G) {
+                        bocVar.G();
+                    }
+                    bocVar.h.put(bocVar.f[1], viewArr5[1]);
+                    bocVar.removeView(viewArr5[1]);
+                    viewArr5[1].setVisibility(8);
+                    viewArr5[1] = null;
+                }
+                bocVar.y = false;
+                bocVar.J = false;
+                rnc rncVar5 = bocVar.N;
+                if (rncVar5 != null) {
+                    rncVar5.setEnabled(true);
+                }
+                bocVar.x(false);
+                bocVar.t();
+                bocVar.K.e();
+                break;
         }
-    }
-
-    @Override // ib9
-    public final void H(View view, float f, float f2) {
     }
 }

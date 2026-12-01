@@ -6,9 +6,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ListTemplate implements npb {
+public final class ListTemplate implements ppb {
     static final int MAX_ALLOWED_ITEMS = 100;
     static final int MAX_MESSAGES_PER_CONVERSATION = 10;
     private final ActionStrip mActionStrip;
@@ -24,9 +24,9 @@ public final class ListTemplate implements npb {
         this.mTitle = xa6Var.d;
         this.mHeaderAction = xa6Var.e;
         this.mSingleList = xa6Var.b;
-        this.mSectionedLists = j2e.a(xa6Var.c);
+        this.mSectionedLists = k2e.a(xa6Var.c);
         this.mActionStrip = xa6Var.f;
-        this.mActions = j2e.a(xa6Var.g);
+        this.mActions = k2e.a(xa6Var.g);
     }
 
     public static List<SectionedItemList> getTruncatedCopy(List<SectionedItemList> list) {
@@ -43,19 +43,19 @@ public final class ListTemplate implements npb {
     }
 
     public static ItemList truncate(ItemList itemList, ya6 ya6Var) {
-        uw5 uw5Var = new uw5(itemList);
-        ArrayList arrayList = uw5Var.a;
+        tw5 tw5Var = new tw5(itemList);
+        ArrayList arrayList = tw5Var.a;
         arrayList.clear();
-        for (tw5 tw5Var : itemList.getItems()) {
-            if (!(tw5Var instanceof ConversationItem)) {
+        for (sw5 sw5Var : itemList.getItems()) {
+            if (!(sw5Var instanceof ConversationItem)) {
                 if (ya6Var.a < 1) {
                     break;
                 }
-                Objects.requireNonNull(tw5Var);
-                arrayList.add(tw5Var);
+                Objects.requireNonNull(sw5Var);
+                arrayList.add(sw5Var);
                 ya6Var.a--;
             } else {
-                ConversationItem conversationItem = (ConversationItem) tw5Var;
+                ConversationItem conversationItem = (ConversationItem) sw5Var;
                 if (ya6Var.a < 2) {
                     break;
                 }
@@ -70,13 +70,13 @@ public final class ListTemplate implements npb {
                 ya6Var.a -= min2;
             }
         }
-        if (uw5Var.c != null) {
+        if (tw5Var.c != null) {
             int size2 = arrayList.size();
             if (size2 == 0) {
-                qmb.g("A selectable list cannot be empty");
+                rmb.g("A selectable list cannot be empty");
                 return null;
             }
-            int i2 = uw5Var.b;
+            int i2 = tw5Var.b;
             if (i2 >= size2) {
                 throw new IllegalStateException("The selected item index (" + i2 + ") is larger than the size of the list (" + size2 + ")");
             }
@@ -85,18 +85,18 @@ public final class ListTemplate implements npb {
             while (i3 < size3) {
                 Object obj = arrayList.get(i3);
                 i3++;
-                tw5 tw5Var2 = (tw5) obj;
-                if (ItemList.getOnClickDelegate(tw5Var2) != null) {
-                    qmb.g("Items that belong to selectable lists can't have an onClickListener. Use the OnSelectedListener of the list instead");
+                sw5 sw5Var2 = (sw5) obj;
+                if (ItemList.getOnClickDelegate(sw5Var2) != null) {
+                    rmb.g("Items that belong to selectable lists can't have an onClickListener. Use the OnSelectedListener of the list instead");
                     return null;
                 }
-                if (ItemList.getToggle(tw5Var2) != null) {
-                    qmb.g("Items that belong to selectable lists can't have a toggle");
+                if (ItemList.getToggle(sw5Var2) != null) {
+                    rmb.g("Items that belong to selectable lists can't have a toggle");
                     return null;
                 }
             }
         }
-        return new ItemList(uw5Var);
+        return new ItemList(tw5Var);
     }
 
     public boolean equals(Object obj) {

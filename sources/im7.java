@@ -2,9 +2,9 @@
 
 import androidx.datastore.core.NativeSharedCounter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class im7 extends alb implements hu4 {
+public final class im7 extends blb implements gu4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ mm7 b;
 
@@ -27,28 +27,28 @@ public final class im7 extends alb implements hu4 {
         }
     }
 
-    @Override // hu4
+    @Override // gu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         yy2 yy2Var = (yy2) obj;
         dy2 dy2Var = (dy2) obj2;
         switch (b) {
         }
-        return ((im7) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+        return ((im7) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
     }
 
     @Override // ag0
     public final Object invokeSuspend(Object obj) {
         byte b = this.a;
-        NativeSharedCounter nativeSharedCounter = wja.b;
+        NativeSharedCounter nativeSharedCounter = xja.b;
         mm7 mm7Var = this.b;
-        l3f.b(obj);
+        m3f.b(obj);
         switch (b) {
             case 0:
-                return new Integer(nativeSharedCounter.nativeGetCounterValue(((wja) mm7Var.i.getValue()).a));
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((xja) mm7Var.i.getValue()).a));
             default:
-                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((wja) mm7Var.i.getValue()).a));
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((xja) mm7Var.i.getValue()).a));
         }
     }
 }

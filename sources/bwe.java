@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.io.Serializable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class bwe implements gv7 {
-    public static final bwe a = new bwe();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class bwe {
+    public static final Object a(dn7 dn7Var, qo8 qo8Var, Serializable serializable) {
+        dn7Var.getClass();
+        qo8Var.getClass();
+        Object obj = dn7Var.a.get(qo8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        throw null;
+        return obj == null ? serializable : obj;
     }
 }

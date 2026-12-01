@@ -2,22 +2,39 @@
 
 import android.net.Uri;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class od6 {
-    public long a;
-    public t83 b;
-    public long c;
-    public Uri d;
-    public Map e = he9.h;
-    public long f;
-    public long g;
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final t83 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
 
-    public od6(long j, t83 t83Var, long j2) {
-        this.a = j;
-        this.b = t83Var;
-        this.d = t83Var.a;
-        this.c = j2;
+    public od6(nd6 nd6Var) {
+        this.a = nd6Var.a;
+        this.b = nd6Var.b;
+        this.c = nd6Var.d;
+        this.d = nd6Var.e;
+        this.e = nd6Var.c;
+        this.f = nd6Var.f;
+        this.g = nd6Var.g;
+    }
+
+    public final nd6 a() {
+        nd6 nd6Var = new nd6();
+        nd6Var.a = this.a;
+        nd6Var.b = this.b;
+        nd6Var.d = this.c;
+        nd6Var.e = this.d;
+        nd6Var.c = this.e;
+        nd6Var.f = this.f;
+        nd6Var.g = this.g;
+        return nd6Var;
     }
 }

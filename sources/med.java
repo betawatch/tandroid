@@ -1,51 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class med extends ned {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ ned w;
+public final class med extends n9d implements IInterface {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ ped c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public med(ned nedVar, int i, int i2) {
-        super((byte) 1);
-        this.w = nedVar;
-        this.r = i;
-        this.s = i2;
+    public med(ped pedVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = pedVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        m9f.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // t9d
-    public final int m() {
-        return this.w.n() + this.r + this.s;
-    }
-
-    @Override // t9d
-    public final int n() {
-        return this.w.n() + this.r;
-    }
-
-    @Override // t9d
-    public final Object[] o() {
-        return this.w.o();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // ned, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final ned subList(int i, int i2) {
-        m9f.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // n9d
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        ped pedVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                ged.b(parcel);
+                u5d.b();
+                return false;
+            case or7.m1 /* 102 */:
+                Status status = (Status) ged.a(parcel, Status.CREATOR);
+                ged.b(parcel);
+                switch (b) {
+                    case 0:
+                        pedVar.a(status);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case or7.n1 /* 103 */:
+                Status status2 = (Status) ged.a(parcel, Status.CREATOR);
+                ged.b(parcel);
+                switch (b) {
+                    case 1:
+                        pedVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

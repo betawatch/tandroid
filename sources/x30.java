@@ -1,5 +1,6 @@
 // default package
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
 import android.util.Log;
@@ -8,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
 import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.messenger.Utilities;
@@ -23,7 +25,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class x30 implements Runnable {
     public final /* synthetic */ byte a;
@@ -41,8 +43,8 @@ public final /* synthetic */ class x30 implements Runnable {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:233:0x05ec  */
-    /* JADX WARN: Removed duplicated region for block: B:292:0x0785  */
+    /* JADX WARN: Removed duplicated region for block: B:247:0x060c  */
+    /* JADX WARN: Removed duplicated region for block: B:306:0x07a5  */
     /* JADX WARN: Type inference failed for: r9v7, types: [int] */
     /* JADX WARN: Type inference failed for: r9v8 */
     @Override // java.lang.Runnable
@@ -56,19 +58,19 @@ public final /* synthetic */ class x30 implements Runnable {
         boolean z3;
         TLRPC.InputReplyTo inputReplyTo;
         String sb;
-        boolean z4;
         SQLiteCursor sQLiteCursor;
         int i;
         SQLiteCursor queryFinalized;
-        boolean z5;
+        boolean z4;
         int i2;
         int i3;
         SparseArray sparseArray;
         ArrayList arrayList;
         TLRPC.TL_messageService c;
-        rcb rcbVar;
-        vn3 vn3Var;
+        scb scbVar;
+        un3 un3Var;
         int i4;
+        boolean z5;
         int i5 = 3;
         int i6 = 2;
         int i7 = 1;
@@ -80,8 +82,8 @@ public final /* synthetic */ class x30 implements Runnable {
                 long j2 = this.b;
                 long j3 = this.c;
                 y30 y30Var = (y30) ni2Var.c;
-                String str2 = jhc.a;
-                kb3 kb3Var = ((u74) y30Var).a.s;
+                String str2 = mhc.a;
+                kb3 kb3Var = ((t74) y30Var).a.s;
                 tj U = kb3Var.U();
                 kb3Var.V(U, 1008, new kv2(U, str, j3, j2));
                 return;
@@ -92,26 +94,26 @@ public final /* synthetic */ class x30 implements Runnable {
                 yk3 yk3Var = (yk3) this.d;
                 long j4 = this.b;
                 long j5 = this.c;
-                w4c w4cVar = (w4c) this.e;
+                y4c y4cVar = (y4c) this.e;
                 if (yk3Var.E2 == null) {
                     yk3Var.finishFragment();
                     return;
                 }
                 ArrayList arrayList2 = new ArrayList();
                 arrayList2.add(ui7.a(j4, j5));
-                yk3Var.E2.q(yk3Var, arrayList2, null, false, yk3Var.L2, yk3Var.M2, yk3Var.N2, w4cVar);
+                yk3Var.E2.q(yk3Var, arrayList2, null, false, yk3Var.L2, yk3Var.M2, yk3Var.N2, y4cVar);
                 if (yk3Var.k2) {
                     yk3Var.E2 = null;
                     return;
                 }
                 return;
             case 3:
-                lf4 lf4Var = (lf4) this.d;
+                kf4 kf4Var = (kf4) this.d;
                 Float f = (Float) this.e;
                 long j6 = this.b;
                 long j7 = this.c;
-                boolean[] zArr = lf4Var.R;
-                if (f != null && lf4Var.G != 0 && j6 == 0) {
+                boolean[] zArr = kf4Var.R;
+                if (f != null && kf4Var.G != 0 && j6 == 0) {
                     if (f.floatValue() > 0.75f) {
                         z = true;
                         z = true;
@@ -125,7 +127,7 @@ public final /* synthetic */ class x30 implements Runnable {
                                 z3 = z ? 1 : 0;
                             }
                             if (z3) {
-                                lf4Var.G = (long) (j7 / f.floatValue());
+                                kf4Var.G = (long) (j7 / f.floatValue());
                             }
                         }
                     } else {
@@ -138,23 +140,23 @@ public final /* synthetic */ class x30 implements Runnable {
                     if (z3) {
                     }
                 }
-                if (lf4Var.G == 0 || j6 == 0) {
+                if (kf4Var.G == 0 || j6 == 0) {
                     j = 0;
                 } else {
-                    lf4Var.G = 0L;
-                    lf4Var.t = j6;
-                    lf4Var.a();
-                    if (!lf4Var.P && lf4Var.J) {
-                        lf4Var.f();
+                    kf4Var.G = 0L;
+                    kf4Var.t = j6;
+                    kf4Var.a();
+                    if (!kf4Var.P && kf4Var.J) {
+                        kf4Var.f();
                     }
                     j = 0;
                 }
                 if (j6 <= j) {
                     j6 = j7;
                 }
-                lf4Var.O = j6;
-                if (lf4Var.K < lf4Var.e) {
-                    lf4Var.d();
+                kf4Var.O = j6;
+                if (kf4Var.K < kf4Var.e) {
+                    kf4Var.d();
                     return;
                 }
                 return;
@@ -168,55 +170,55 @@ public final /* synthetic */ class x30 implements Runnable {
                 ov1 ov1Var = (ov1) this.e;
                 String str3 = LaunchActivity.C1;
                 TLRPC.TL_forumTopic f2 = fg7.s1(launchActivity.P).h4.f(j8, j9);
-                StringBuilder o = yo8.o(j8, "LaunchActivity openForum after load ", " ");
+                StringBuilder o = zo8.o(j8, "LaunchActivity openForum after load ", " ");
                 o.append(j9);
                 o.append(" TL_forumTopic ");
                 o.append(f2);
-                ae4.b(o.toString());
+                zd4.b(o.toString());
                 if (launchActivity.p0 != null) {
-                    rq4.a(ov1Var, ui7.a(-j8, j9));
+                    qq4.a(ov1Var, ui7.a(-j8, j9));
                     ((ActionBarLayout) launchActivity.N()).S(ov1Var);
                     return;
                 }
                 return;
             case 6:
-                ((vc6) this.d).m(this.b, (TLRPC.TL_textWithEntities) this.e, this.c);
+                ((uc6) this.d).m(this.b, (TLRPC.TL_textWithEntities) this.e, this.c);
                 return;
             case 7:
-                ov6 ov6Var = (ov6) this.d;
+                nv6 nv6Var = (nv6) this.d;
                 long j10 = this.b;
                 long j11 = this.c;
                 TLRPC.Message message = (TLRPC.Message) this.e;
-                gl6 gl6Var = ov6Var.v1;
-                gl6 gl6Var2 = (gl6) ov6Var.u1.f(j10);
-                TLRPC.DraftMessage draftMessage = gl6Var2 != null ? (TLRPC.DraftMessage) gl6Var2.f(j11) : null;
+                fl6 fl6Var = nv6Var.v1;
+                fl6 fl6Var2 = (fl6) nv6Var.u1.f(j10);
+                TLRPC.DraftMessage draftMessage = fl6Var2 != null ? (TLRPC.DraftMessage) fl6Var2.f(j11) : null;
                 if (draftMessage == null || (inputReplyTo = draftMessage.reply_to) == null || inputReplyTo.reply_to_msg_id != message.id) {
                     return;
                 }
-                gl6 gl6Var3 = (gl6) gl6Var.f(j10);
-                gl6 gl6Var4 = gl6Var3;
-                if (gl6Var3 == null) {
-                    gl6 gl6Var5 = new gl6();
-                    gl6Var.k(j10, gl6Var5);
-                    gl6Var4 = gl6Var5;
+                fl6 fl6Var3 = (fl6) fl6Var.f(j10);
+                fl6 fl6Var4 = fl6Var3;
+                if (fl6Var3 == null) {
+                    fl6 fl6Var5 = new fl6();
+                    fl6Var.k(j10, fl6Var5);
+                    fl6Var4 = fl6Var5;
                 }
-                gl6Var4.k(j11, message);
+                fl6Var4.k(j11, message);
                 SerializedData serializedData = new SerializedData(message.getObjectSize());
                 message.serializeToStream(serializedData);
-                SharedPreferences.Editor edit = ov6Var.w1.edit();
+                SharedPreferences.Editor edit = nv6Var.w1.edit();
                 if (j11 == 0) {
-                    sb = sw6.n(j10, "r_");
+                    sb = rw6.n(j10, "r_");
                 } else {
-                    StringBuilder o2 = yo8.o(j10, "rt_", "_");
+                    StringBuilder o2 = zo8.o(j10, "rt_", "_");
                     o2.append(j11);
                     sb = o2.toString();
                 }
                 edit.putString(sb, Utilities.f(serializedData.toByteArray())).commit();
-                ov6Var.getNotificationCenter().k(86, Long.valueOf(j10));
+                nv6Var.getNotificationCenter().k(86, Long.valueOf(j10));
                 serializedData.cleanup();
                 return;
             case 8:
-                ((ov6) this.d).S0(this.b, this.c, (ArrayList) this.e, false);
+                ((nv6) this.d).S0(this.b, this.c, (ArrayList) this.e, false);
                 return;
             case 9:
                 ((vi7) this.d).getMessagesController().Y(null, null, null, this.b, true, 1, false, this.c, (TLRPC.TL_messages_deleteScheduledMessages) this.e, 0);
@@ -246,11 +248,10 @@ public final /* synthetic */ class x30 implements Runnable {
                         try {
                             int intValue = sQLiteCursor.next() ? sQLiteCursor.intValue(i) : 0;
                             sQLiteCursor.dispose();
-                            gl.d3(new zh7((Object) qn1Var, intValue, (byte) 0));
+                            gl.d3(new xh7((Object) qn1Var, intValue, (byte) 0));
                         } catch (Exception e) {
                             e = e;
-                            z4 = true;
-                            vi7Var.p(e, z4);
+                            vi7Var.p(e, true);
                             if (sQLiteCursor == null) {
                                 return;
                             }
@@ -266,7 +267,6 @@ public final /* synthetic */ class x30 implements Runnable {
                     }
                 } catch (Exception e2) {
                     e = e2;
-                    z4 = true;
                     sQLiteCursor = null;
                 } catch (Throwable th2) {
                     th = th2;
@@ -278,19 +278,19 @@ public final /* synthetic */ class x30 implements Runnable {
                 sQLiteCursor.dispose();
                 return;
             case 12:
-                du7 du7Var = (du7) this.d;
+                eu7 eu7Var = (eu7) this.d;
                 long j14 = this.b;
                 long j15 = this.c;
                 TLRPC.PeerNotifySettings peerNotifySettings = (TLRPC.PeerNotifySettings) this.e;
-                String p = ot7.p(j14, j15, true);
-                int i9 = du7Var.a;
+                String p = pt7.p(j14, j15, true);
+                int i9 = eu7Var.a;
                 fg7 s1 = fg7.s1(i9);
                 ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i9);
                 vi7 a0 = vi7.a0(i9);
-                ot7 n = ot7.n(i9);
-                int g = sw6.g("notify2_", p, du7Var.b(), -1);
-                int g2 = sw6.g("notifyuntil_", p, du7Var.b(), 0);
-                SharedPreferences.Editor edit2 = du7Var.b().edit();
+                pt7 n = pt7.n(i9);
+                int g = rw6.g("notify2_", p, eu7Var.b(), -1);
+                int g2 = rw6.g("notifyuntil_", p, eu7Var.b(), 0);
+                SharedPreferences.Editor edit2 = eu7Var.b().edit();
                 if ((peerNotifySettings.flags & 2) != 0) {
                     edit2.putBoolean(m00.i("silent_", p), peerNotifySettings.silent);
                 } else {
@@ -311,9 +311,9 @@ public final /* synthetic */ class x30 implements Runnable {
                             dialog.notify_settings.mute_until = 0;
                         }
                         edit2.remove("notify2_" + p);
-                        z5 = true;
+                        z4 = true;
                     } else {
-                        z5 = false;
+                        z4 = false;
                     }
                     if (j15 == 0) {
                         a0.G1(j14, 0L);
@@ -325,21 +325,21 @@ public final /* synthetic */ class x30 implements Runnable {
                             if (dialog != null) {
                                 dialog.notify_settings.mute_until = ConnectionsManager.DEFAULT_DATACENTER_ID;
                             }
-                            z5 = true;
+                            z4 = true;
                         } else {
-                            z5 = false;
+                            z4 = false;
                         }
                         i3 = 0;
                     } else {
                         if (g == 3 && g2 == peerNotifySettings.mute_until) {
-                            z5 = false;
+                            z4 = false;
                         } else {
                             edit2.putInt("notify2_" + p, 3);
                             edit2.putInt("notifyuntil_" + p, peerNotifySettings.mute_until);
                             if (dialog != null) {
                                 dialog.notify_settings.mute_until = 0;
                             }
-                            z5 = true;
+                            z4 = true;
                         }
                         i3 = peerNotifySettings.mute_until;
                     }
@@ -349,7 +349,7 @@ public final /* synthetic */ class x30 implements Runnable {
                     }
                 } else {
                     if (g == 0 || g == 1) {
-                        z5 = false;
+                        z4 = false;
                     } else {
                         if (dialog != null) {
                             TLRPC.PeerNotifySettings peerNotifySettings2 = dialog.notify_settings;
@@ -359,45 +359,45 @@ public final /* synthetic */ class x30 implements Runnable {
                             i2 = 0;
                         }
                         edit2.putInt("notify2_" + p, i2);
-                        z5 = true;
+                        z4 = true;
                     }
                     if (j15 == 0) {
                         a0.G1(j14, 0L);
                     }
                 }
-                du7Var.a(peerNotifySettings.android_sound, edit2, j14, j15, 0);
+                eu7Var.a(peerNotifySettings.android_sound, edit2, j14, j15, 0);
                 edit2.apply();
-                if (z5) {
-                    gl.d3(new gg7(du7Var, (byte) 14));
+                if (z4) {
+                    gl.d3(new ja7(eu7Var, (byte) 17));
                     return;
                 }
                 return;
             case 13:
-                cu9 cu9Var = (cu9) this.d;
-                yt9 yt9Var = (yt9) this.e;
+                du9 du9Var = (du9) this.d;
+                zt9 zt9Var = (zt9) this.e;
                 long j16 = this.b;
                 long j17 = this.c;
-                synchronized (cu9Var.g) {
-                    if (yt9Var.d || yt9Var.e) {
+                synchronized (du9Var.g) {
+                    if (zt9Var.d || zt9Var.e) {
                         return;
                     }
-                    ((kpb) cu9Var.e).a(yt9Var.a, yt9Var.b, j16, j17);
+                    ((mpb) du9Var.e).a(zt9Var.a, zt9Var.b, j16, j17);
                     return;
                 }
             case 14:
                 Object obj = null;
-                q2a q2aVar = (q2a) this.d;
+                r2a r2aVar = (r2a) this.d;
                 long j18 = this.b;
                 TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) this.e;
                 long j19 = this.c;
                 try {
-                    if (encryptedChat.admin_id == q2aVar.getUserConfig().e() && (j18 & 1) == 0) {
+                    if (encryptedChat.admin_id == r2aVar.getUserConfig().e() && (j18 & 1) == 0) {
                         j18++;
                     }
                     if (j18 <= j19) {
                         int i10 = (int) j18;
                         int i11 = (int) j19;
-                        SQLiteDatabase sQLiteDatabase2 = q2aVar.getMessagesStorage().b;
+                        SQLiteDatabase sQLiteDatabase2 = r2aVar.getMessagesStorage().b;
                         Locale locale3 = Locale.US;
                         SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT uid FROM requested_holes WHERE uid = " + encryptedChat.id + " AND ((seq_out_start >= " + i10 + " AND " + i10 + " <= seq_out_end) OR (seq_out_start >= " + i11 + " AND " + i11 + " <= seq_out_end))", new Object[0]);
                         boolean next = queryFinalized2.next();
@@ -413,7 +413,7 @@ public final /* synthetic */ class x30 implements Runnable {
                             j18 += 2;
                             obj = null;
                         }
-                        SQLiteDatabase sQLiteDatabase3 = q2aVar.getMessagesStorage().b;
+                        SQLiteDatabase sQLiteDatabase3 = r2aVar.getMessagesStorage().b;
                         Locale locale4 = Locale.US;
                         SQLiteCursor queryFinalized3 = sQLiteDatabase3.queryFinalized("SELECT m.data, r.random_id, s.seq_in, s.seq_out, m.ttl, s.mid FROM messages_seq as s LEFT JOIN randoms_v2 as r ON r.mid = s.mid LEFT JOIN messages_v2 as m ON m.mid = s.mid WHERE m.uid = " + E + " AND m.out = 1 AND s.seq_out >= " + i10 + " AND s.seq_out <= " + i11 + " ORDER BY seq_out ASC", new Object[0]);
                         while (queryFinalized3.next()) {
@@ -421,7 +421,6 @@ public final /* synthetic */ class x30 implements Runnable {
                             if (longValue == 0) {
                                 longValue = Utilities.b.nextLong();
                             }
-                            long j20 = longValue;
                             SparseArray sparseArray3 = sparseArray2;
                             int intValue2 = queryFinalized3.intValue(2);
                             int intValue3 = queryFinalized3.intValue(i5);
@@ -429,21 +428,21 @@ public final /* synthetic */ class x30 implements Runnable {
                             NativeByteBuffer byteBufferValue = queryFinalized3.byteBufferValue(0);
                             if (byteBufferValue != null) {
                                 TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                                TLdeserialize.readAttachPath(byteBufferValue, q2aVar.getUserConfig().n);
+                                TLdeserialize.readAttachPath(byteBufferValue, r2aVar.getUserConfig().n);
                                 byteBufferValue.reuse();
-                                TLdeserialize.random_id = j20;
+                                TLdeserialize.random_id = longValue;
                                 TLdeserialize.dialog_id = E;
                                 TLdeserialize.seq_in = intValue2;
                                 TLdeserialize.seq_out = intValue3;
                                 TLdeserialize.ttl = queryFinalized3.intValue(4);
                                 c = TLdeserialize;
-                                q2aVar = q2aVar;
+                                r2aVar = r2aVar;
                                 arrayList = arrayList3;
                                 sparseArray = sparseArray3;
                             } else {
                                 sparseArray = sparseArray3;
                                 arrayList = arrayList3;
-                                c = q2aVar.c(intValue4, intValue3, intValue2, j20, encryptedChat);
+                                c = r2aVar.c(intValue4, intValue3, intValue2, longValue, encryptedChat);
                             }
                             arrayList.add(c);
                             sparseArray.remove(intValue3);
@@ -457,55 +456,55 @@ public final /* synthetic */ class x30 implements Runnable {
                         if (sparseArray4.size() != 0) {
                             for (int i12 = 0; i12 < sparseArray4.size(); i12++) {
                                 int keyAt = sparseArray4.keyAt(i12);
-                                arrayList4.add(q2aVar.c(q2aVar.getUserConfig().i(), keyAt, keyAt + 1, Utilities.b.nextLong(), encryptedChat));
+                                arrayList4.add(r2aVar.c(r2aVar.getUserConfig().i(), keyAt, keyAt + 1, Utilities.b.nextLong(), encryptedChat));
                             }
-                            q2aVar.getUserConfig().u(false);
+                            r2aVar.getUserConfig().u(false);
                         }
-                        Collections.sort(arrayList4, new yp7((byte) 21));
+                        Collections.sort(arrayList4, new zp7((byte) 21));
                         ArrayList arrayList5 = new ArrayList();
                         arrayList5.add(encryptedChat);
-                        gl.d3(new o2a(q2aVar, arrayList4, (byte) 0));
-                        nca sendMessagesHelper = q2aVar.getSendMessagesHelper();
+                        gl.d3(new p2a(r2aVar, arrayList4, (byte) 0));
+                        oca sendMessagesHelper = r2aVar.getSendMessagesHelper();
                         ArrayList arrayList6 = new ArrayList();
                         ArrayList arrayList7 = new ArrayList();
                         sendMessagesHelper.getClass();
                         gl.d3(new jc7((Object) sendMessagesHelper, (Object) arrayList6, (Object) arrayList7, (Object) arrayList5, (Object) arrayList4, (Object) null, (byte) 1));
-                        SQLiteDatabase sQLiteDatabase4 = q2aVar.getMessagesStorage().b;
+                        SQLiteDatabase sQLiteDatabase4 = r2aVar.getMessagesStorage().b;
                         Locale locale5 = Locale.US;
                         sQLiteDatabase4.executeFast("REPLACE INTO requested_holes VALUES(" + encryptedChat.id + ", " + i10 + ", " + i11 + ")").stepThis().dispose();
                         return;
                     }
                     return;
                 } catch (Exception e3) {
-                    ae4.g(e3, true);
+                    zd4.g(e3, true);
                     return;
                 }
             case 15:
-                wza wzaVar = (wza) this.d;
-                b4b b4bVar = new b4b(wzaVar.getContext(), wzaVar.H0, this.b, 11, null, new p59((Object) wzaVar, (Object) new boolean[]{false}, this.c, this.e, (byte) 5), 0L);
-                b4bVar.setOnDismissListener(new rxa(wzaVar, (byte) 1));
-                b4bVar.show();
+                xza xzaVar = (xza) this.d;
+                c4b c4bVar = new c4b(xzaVar.getContext(), xzaVar.H0, this.b, 11, null, new r59((Object) xzaVar, (Object) new boolean[]{false}, this.c, this.e, (byte) 5), 0L);
+                c4bVar.setOnDismissListener(new sxa(xzaVar, (byte) 1));
+                c4bVar.show();
                 return;
             case 16:
-                rcb rcbVar2 = (rcb) this.d;
-                long j21 = this.b;
-                long j22 = this.c;
-                pcb pcbVar = (pcb) this.e;
+                scb scbVar2 = (scb) this.d;
+                long j20 = this.b;
+                long j21 = this.c;
+                qcb qcbVar = (qcb) this.e;
                 try {
-                    long[] jArr = {j21};
-                    long[] jArr2 = rcb.y;
+                    long[] jArr = {j20};
+                    long[] jArr2 = scb.y;
                     int i13 = 0;
-                    vn3 vn3Var2 = null;
+                    un3 un3Var2 = null;
                     while (true) {
                         if (i13 < i6) {
                             try {
-                                long j23 = jArr2[i13];
-                                int i14 = (j22 <= j21 || j22 > (j21 + j23) + 500) ? i8 : i7;
+                                long j22 = jArr2[i13];
+                                int i14 = (j21 <= j20 || j21 > (j20 + j22) + 500) ? i8 : i7;
                                 long elapsedRealtime = SystemClock.elapsedRealtime();
                                 long[] jArr3 = jArr;
-                                float[] b = rcb.b(pcbVar, j21, i14 != 0 ? j22 : j21 + j23, jArr3, rcbVar2);
-                                pcb pcbVar2 = pcbVar;
-                                rcbVar = rcbVar2;
+                                float[] b = scb.b(qcbVar, j20, i14 != 0 ? j21 : j20 + j22, jArr3, scbVar2);
+                                qcb qcbVar2 = qcbVar;
+                                scbVar = scbVar2;
                                 int i15 = i8;
                                 float f3 = 0.0f;
                                 while (true) {
@@ -519,10 +518,10 @@ public final /* synthetic */ class x30 implements Runnable {
                                             }
                                         } catch (Throwable th3) {
                                             th = th3;
-                                            vn3Var = vn3Var2;
+                                            un3Var = un3Var2;
                                             Log.e("Dictation", "captions: can't hear the video", th);
-                                            ae4.g(th, true);
-                                            gl.d3(new y1b(rcbVar, vn3Var, (byte) 26));
+                                            zd4.g(th, true);
+                                            gl.d3(new w1b((Object) scbVar, (Object) un3Var, (byte) 27));
                                             return;
                                         }
                                     } else {
@@ -533,22 +532,39 @@ public final /* synthetic */ class x30 implements Runnable {
                                 sb2.append("captions: ");
                                 sb2.append(b == null ? "no audio" : (b.length / 16) + " ms of audio (peak " + Math.round(f3 * 100.0f) + "%)");
                                 sb2.append(" from ");
-                                sb2.append(j21);
+                                sb2.append(j20);
                                 sb2.append(" ms, decoded in ");
                                 sb2.append(SystemClock.elapsedRealtime() - elapsedRealtime);
                                 sb2.append(" ms");
                                 Log.d("Dictation", sb2.toString());
-                                if (b != null && !rcbVar.h) {
-                                    tn3[] tn3VarArr = DictationAsr.a;
-                                    DictationLid.a(a.b);
-                                    vn3 Y = DictationAsr.Y(null);
-                                    if (Y == null || b.length == 0 || (vn3Var2 = DictationAsr.r(b, Y)) == Y) {
-                                        vn3Var2 = null;
+                                if (b != null && !scbVar.h) {
+                                    sn3[] sn3VarArr = DictationAsr.a;
+                                    Context context = a.b;
+                                    ExecutorService executorService = DictationLid.a;
+                                    sn3[] O = DictationAsr.O();
+                                    int length = O.length;
+                                    int i16 = i4;
+                                    while (true) {
+                                        if (i16 < length) {
+                                            sn3 sn3Var = O[i16];
+                                            if (DictationAsr.z(sn3Var) && DictationAsr.D(sn3Var)) {
+                                                z5 = 1;
+                                            } else {
+                                                i16++;
+                                            }
+                                        } else {
+                                            z5 = i4;
+                                        }
                                     }
-                                    if (vn3Var2 == null && i14 == 0 && b.length / 16 >= j23 - 2000) {
+                                    DictationLid.a(context, z5, true);
+                                    un3 Y = DictationAsr.Y(null);
+                                    if (Y == null || b.length == 0 || (un3Var2 = DictationAsr.r(b, Y)) == Y) {
+                                        un3Var2 = null;
+                                    }
+                                    if (un3Var2 == null && i14 == 0 && b.length / 16 >= j22 - 2000) {
                                         i13++;
-                                        rcbVar2 = rcbVar;
-                                        pcbVar = pcbVar2;
+                                        scbVar2 = scbVar;
+                                        qcbVar = qcbVar2;
                                         jArr = jArr3;
                                         i8 = i4;
                                         i6 = 2;
@@ -557,42 +573,42 @@ public final /* synthetic */ class x30 implements Runnable {
                                 }
                             } catch (Throwable th4) {
                                 th = th4;
-                                rcbVar = rcbVar2;
+                                scbVar = scbVar2;
                             }
                         } else {
-                            rcbVar = rcbVar2;
+                            scbVar = scbVar2;
                         }
                     }
-                    vn3Var = vn3Var2;
-                } catch (Throwable th5) {
-                    th = th5;
-                    rcbVar = rcbVar2;
-                    vn3Var = null;
-                }
-                try {
-                    StringBuilder sb3 = new StringBuilder();
-                    sb3.append("captions: ");
-                    sb3.append(vn3Var != null ? "can be made, " + vn3Var : "can't be made (no speech in a language with a model)");
-                    Log.d("Dictation", sb3.toString());
+                    un3Var = un3Var2;
+                    try {
+                        StringBuilder sb3 = new StringBuilder();
+                        sb3.append("captions: ");
+                        sb3.append(un3Var != null ? "can be made, " + un3Var : "can't be made (no speech in a language with a model)");
+                        Log.d("Dictation", sb3.toString());
+                    } catch (Throwable th5) {
+                        th = th5;
+                        Log.e("Dictation", "captions: can't hear the video", th);
+                        zd4.g(th, true);
+                        gl.d3(new w1b((Object) scbVar, (Object) un3Var, (byte) 27));
+                        return;
+                    }
                 } catch (Throwable th6) {
                     th = th6;
-                    Log.e("Dictation", "captions: can't hear the video", th);
-                    ae4.g(th, true);
-                    gl.d3(new y1b(rcbVar, vn3Var, (byte) 26));
-                    return;
+                    scbVar = scbVar2;
+                    un3Var = null;
                 }
-                gl.d3(new y1b(rcbVar, vn3Var, (byte) 26));
+                gl.d3(new w1b((Object) scbVar, (Object) un3Var, (byte) 27));
                 return;
             default:
-                whb whbVar = (whb) this.d;
+                xhb xhbVar = (xhb) this.d;
                 String str4 = (String) this.e;
-                long j24 = this.b;
-                long j25 = this.c;
-                zkc zkcVar = (zkc) whbVar.c;
-                String str5 = jhc.a;
-                kb3 kb3Var2 = ((u74) zkcVar).a.s;
+                long j23 = this.b;
+                long j24 = this.c;
+                clc clcVar = (clc) xhbVar.c;
+                String str5 = mhc.a;
+                kb3 kb3Var2 = ((t74) clcVar).a.s;
                 tj U2 = kb3Var2.U();
-                kb3Var2.V(U2, 1016, new gb3(U2, str4, j25, j24));
+                kb3Var2.V(U2, 1016, new gb3(U2, str4, j24, j23));
                 return;
         }
     }

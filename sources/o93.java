@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class o93 extends alb implements hu4 {
+public final class o93 extends blb implements gu4 {
     public final /* synthetic */ byte a;
     public byte b;
     public /* synthetic */ boolean c;
@@ -35,16 +35,16 @@ public final class o93 extends alb implements hu4 {
         }
     }
 
-    @Override // hu4
+    @Override // gu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         Boolean bool = (Boolean) obj;
         bool.booleanValue();
         dy2 dy2Var = (dy2) obj2;
         switch (b) {
         }
-        return ((o93) create(bool, dy2Var)).invokeSuspend(jecVar);
+        return ((o93) create(bool, dy2Var)).invokeSuspend(lecVar);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -61,7 +61,7 @@ public final class o93 extends alb implements hu4 {
     */
     public final Object invokeSuspend(Object obj) {
         Throwable th;
-        g5b g5bVar;
+        h5b h5bVar;
         boolean z;
         boolean z2;
         Object obj2;
@@ -76,7 +76,7 @@ public final class o93 extends alb implements hu4 {
                 } catch (Throwable th2) {
                     th = th2;
                     if (z3 != 0) {
-                        ou5 c = u93Var.c();
+                        nu5 c = u93Var.c();
                         this.f = th;
                         this.c = z3;
                         this.b = (byte) 2;
@@ -90,7 +90,7 @@ public final class o93 extends alb implements hu4 {
                     }
                 }
                 if (z3 == 0) {
-                    l3f.b(obj);
+                    m3f.b(obj);
                     boolean z4 = this.c;
                     this.c = z4;
                     this.b = (byte) 1;
@@ -102,54 +102,54 @@ public final class o93 extends alb implements hu4 {
                 } else {
                     if (z3 != 1) {
                         if (z3 != 2) {
-                            qmb.g("call to 'resume' before 'invoke' with coroutine");
+                            rmb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         boolean z5 = this.c;
                         th = (Throwable) this.f;
-                        l3f.b(obj);
+                        m3f.b(obj);
                         z3 = z5;
                         i = ((Number) obj).intValue();
                         th = th;
-                        g5bVar = new q99(i, th);
+                        h5bVar = new s99(i, th);
                         z = z3;
-                        return new z18(g5bVar, Boolean.valueOf(z));
+                        return new a28(h5bVar, Boolean.valueOf(z));
                     }
                     boolean z6 = this.c;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     z3 = z6;
                 }
-                g5bVar = (g5b) obj;
+                h5bVar = (h5b) obj;
                 z = z3;
-                return new z18(g5bVar, Boolean.valueOf(z));
+                return new a28(h5bVar, Boolean.valueOf(z));
             default:
                 byte b3 = this.b;
                 if (b3 == 0) {
-                    l3f.b(obj);
+                    m3f.b(obj);
                     z2 = this.c;
                     this.c = z2;
                     this.b = (byte) 1;
-                    obj = ((cf4) u93Var.j.getValue()).a(new d93(3, (dy2) null), this);
+                    obj = ((bf4) u93Var.j.getValue()).a(new d93(3, (dy2) null), this);
                     if (obj == zy2Var) {
                         return zy2Var;
                     }
                 } else {
                     if (b3 != 1) {
                         if (b3 != 2) {
-                            qmb.g("call to 'resume' before 'invoke' with coroutine");
+                            rmb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         obj2 = this.f;
-                        l3f.b(obj);
+                        m3f.b(obj);
                         i = ((Number) obj).intValue();
                         obj = obj2;
                         return new q73(obj == null ? obj.hashCode() : 0, i, obj);
                     }
                     z2 = this.c;
-                    l3f.b(obj);
+                    m3f.b(obj);
                 }
                 if (z2) {
-                    ou5 c2 = u93Var.c();
+                    nu5 c2 = u93Var.c();
                     this.f = obj;
                     this.b = (byte) 2;
                     Object b4 = c2.b(this);

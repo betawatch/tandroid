@@ -3,54 +3,88 @@
 import android.content.Context;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class oga extends edc {
-    static {
-        edc.h(new oga());
+public final class oga extends LinearLayout implements xsb {
+    public final atb a;
+    public final w87 b;
+    public final FrameLayout c;
+    public final ImageView d;
+    public final TextView e;
+    public final TextView f;
+    public final TextView h;
+    public boolean n;
+    public boolean r;
+
+    public oga(Context context, atb atbVar) {
+        super(context);
+        this.n = true;
+        this.a = atbVar;
+        setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        w87 w87Var = new w87((byte) 1);
+        this.b = w87Var;
+        frameLayout.setBackground(w87Var);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, vxe.e(24, 24, 17));
+        LinearLayout i = nm9.i(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = zo8.m(i, textView, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        this.f = m;
+        m.setTextSize(1, 13.0f);
+        TextView m2 = zo8.m(i, m, vxe.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
+        this.h = m2;
+        m2.setTextSize(1, 16.0f);
+        if (ue6.a0) {
+            addView(m2, vxe.t(-2, -2, 16, 20, 0, 0, 0));
+            addView(i, vxe.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
+            addView(frameLayout, vxe.t(28, 28, 21, 0, 0, 18, 0));
+        } else {
+            addView(frameLayout, vxe.t(28, 28, 19, 18, 0, 0, 0));
+            addView(i, vxe.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
+            addView(m2, vxe.t(-2, -2, 16, 0, 0, 20, 0));
+        }
+        updateColors();
     }
 
-    public static fdc i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
-        fdc L = fdc.L(oga.class);
-        L.m = str;
-        L.n = charSequence;
-        L.o = str2;
-        L.E = onClickListener;
-        L.p = charSequence2;
-        L.F = onClickListener2;
-        return L;
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(etb.G6));
+        hashSet.add(Integer.valueOf(etb.y6));
+        hashSet.add(Integer.valueOf(etb.n6));
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        pga pgaVar = (pga) view;
-        CharSequence charSequence = fdcVar.m;
-        CharSequence charSequence2 = fdcVar.n;
-        CharSequence charSequence3 = fdcVar.o;
-        View.OnClickListener onClickListener = fdcVar.E;
-        CharSequence charSequence4 = fdcVar.p;
-        View.OnClickListener onClickListener2 = fdcVar.F;
-        o51 o51Var = pgaVar.e;
-        t96 t96Var = pgaVar.b;
-        t96Var.setText(zw3.m(charSequence, t96Var.getPaint().getFontMetricsInt(), false, null, 0));
-        t96 t96Var2 = pgaVar.c;
-        t96Var2.setText(zw3.m(charSequence2, t96Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        o51 o51Var2 = pgaVar.d;
-        o51Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
-        o51Var2.setText(charSequence3);
-        o51Var2.setOnClickListener(onClickListener);
-        o51Var.setText(charSequence4);
-        o51Var.setOnClickListener(onClickListener2);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(this.r ? 60.0f : 50.0f), TLObject.FLAG_30));
     }
 
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new pga(context, ysbVar);
+    public void setValue(CharSequence charSequence) {
+        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
+        TextView textView = this.h;
+        textView.setVisibility(i);
+        textView.setText(charSequence);
     }
 
-    @Override // edc
-    public final boolean f() {
-        return false;
+    @Override // xsb
+    public final void updateColors() {
+        int i = etb.G6;
+        atb atbVar = this.a;
+        this.e.setTextColor(etb.v0(i, atbVar));
+        this.f.setTextColor(etb.v0(etb.y6, atbVar));
+        this.h.setTextColor(etb.v0(etb.n6, atbVar));
+        this.b.b = this.n && (atbVar == null ? etb.I.o() : atbVar.b());
     }
 }

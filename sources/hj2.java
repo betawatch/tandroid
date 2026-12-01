@@ -4,9 +4,9 @@ import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hj2 implements fnc {
+public final class hj2 implements jnc {
     public final /* synthetic */ byte a;
     public int b;
     public final /* synthetic */ View c;
@@ -16,23 +16,23 @@ public final class hj2 implements fnc {
         this.c = view;
     }
 
-    @Override // fnc
+    @Override // jnc
     public final void a(int i) {
         switch (this.a) {
             case 0:
                 break;
             default:
-                qw8 qw8Var = (qw8) this.c;
-                ProfileActivity profileActivity = qw8Var.n;
+                rw8 rw8Var = (rw8) this.c;
+                ProfileActivity profileActivity = rw8Var.n;
                 int k = profileActivity.o0.E0.k(i);
-                qw8Var.a(this.b != k);
+                rw8Var.a(this.b != k);
                 this.b = k;
                 if (profileActivity.r0 != null) {
                     if (!profileActivity.T0.y()) {
-                        qw8Var.c();
+                        rw8Var.c();
                         break;
                     } else {
-                        gl.e3(new dl8(qw8Var, (byte) 13), 500L);
+                        gl.e3(new bj8(rw8Var, (byte) 15), 500L);
                         break;
                     }
                 }
@@ -40,26 +40,26 @@ public final class hj2 implements fnc {
         }
     }
 
-    @Override // fnc
+    @Override // jnc
     public final void b(float f, int i, int i2) {
-        k15 k15Var;
+        j15 j15Var;
         byte b = this.a;
         View view = this.c;
         switch (b) {
             case 0:
-                if (i == ((wx8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                if (i == ((xx8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
                     d();
                     break;
                 }
                 break;
             default:
-                k15Var = ((e) ((qw8) view).n).glassEngine;
-                k15Var.g();
+                j15Var = ((e) ((rw8) view).n).glassEngine;
+                j15Var.g();
                 break;
         }
     }
 
-    @Override // fnc
+    @Override // jnc
     public final void c(int i) {
         switch (this.a) {
             case 0:
@@ -72,12 +72,12 @@ public final class hj2 implements fnc {
     }
 
     public final void d() {
-        wx8 wx8Var = (wx8) this.c;
-        if (wx8Var.x0 != null) {
-            int currentItem = wx8Var.getCurrentItem();
-            int k = wx8Var.x0.k(currentItem) + wx8Var.x0.j();
+        xx8 xx8Var = (xx8) this.c;
+        if (xx8Var.x0 != null) {
+            int currentItem = xx8Var.getCurrentItem();
+            int k = xx8Var.x0.k(currentItem) + xx8Var.x0.j();
             if (currentItem != k) {
-                wx8Var.x(k, false);
+                xx8Var.x(k, false);
             }
         }
     }

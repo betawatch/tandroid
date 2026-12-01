@@ -6,9 +6,9 @@ import android.os.Build;
 import android.os.Handler;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class fj0 implements jv7 {
+public final class fj0 implements kv7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ mj0 b;
 
@@ -18,7 +18,7 @@ public final class fj0 implements jv7 {
     }
 
     /* JADX WARN: Removed duplicated region for block: B:33:0x00f7  */
-    @Override // jv7
+    @Override // kv7
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -57,8 +57,8 @@ public final class fj0 implements jv7 {
                     int i2 = Build.VERSION.SDK_INT;
                     int i3 = 0;
                     if (i2 < 29 && ((i == 7 || i == 9) && n != null)) {
-                        KeyguardManager a = v06.a(n);
-                        if ((a == null ? false : v06.b(a)) && dyd.b(mj0Var.m0.c())) {
+                        KeyguardManager a = u06.a(n);
+                        if ((a == null ? false : u06.b(a)) && eyd.b(mj0Var.m0.c())) {
                             mj0Var.T();
                             xj0 xj0Var = mj0Var.m0;
                             cn7Var = xj0Var.q;
@@ -72,7 +72,7 @@ public final class fj0 implements jv7 {
                     }
                     if (mj0Var.S()) {
                         if (charSequence == null) {
-                            charSequence = gqe.a(mj0Var.n(), i);
+                            charSequence = hqe.a(mj0Var.n(), i);
                         }
                         xj0 xj0Var2 = mj0Var.m0;
                         if (i == 5) {

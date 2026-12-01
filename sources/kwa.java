@@ -1,75 +1,70 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kwa implements shc {
+public final /* synthetic */ class kwa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wza b;
+    public final /* synthetic */ xza b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ kwa(wza wzaVar, byte b) {
+    public /* synthetic */ kwa(xza xzaVar, long j, byte b) {
         this.a = b;
-        this.b = wzaVar;
+        this.b = xzaVar;
+        this.c = j;
     }
 
-    @Override // shc
-    public final void a(Object obj) {
-        TLRPC.Message message;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        wza wzaVar = this.b;
+        long j = this.c;
+        xza xzaVar = this.b;
         switch (b) {
             case 0:
-                ((Boolean) obj).booleanValue();
-                wzaVar.dismiss();
+                xzaVar.T1(j);
                 break;
             case 1:
-                if (((Boolean) obj).booleanValue()) {
-                    wzaVar.M0 = true;
-                }
-                wzaVar.dismiss();
+                xzaVar.T1(j);
                 break;
             case 2:
-                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
-                if (stargiftupgradepreview != null) {
-                    wzaVar.i3 = stargiftupgradepreview.sample_attributes;
-                    wzaVar.j3 = stargiftupgradepreview.prices;
-                    wzaVar.k3 = stargiftupgradepreview.next_prices;
-                    wzaVar.Z1();
-                    break;
-                } else {
-                    wzaVar.getClass();
+                iwa iwaVar = xzaVar.o3;
+                xzaVar.u2(1, true, null);
+                if (j > 0) {
+                    gl.r(iwaVar);
+                    gl.d3(iwaVar);
                     break;
                 }
+                break;
+            case 3:
+                xzaVar.T1(j);
+                break;
+            case 4:
+                xzaVar.T1(j);
+                break;
+            case 5:
+                c4b c4bVar = new c4b(xzaVar.getContext(), xzaVar.H0, this.c, 10, null, new vba(xzaVar, new boolean[]{false}, (byte) 23), 0L);
+                c4bVar.setOnDismissListener(new sxa(xzaVar, (byte) 0));
+                c4bVar.show();
+                break;
+            case 6:
+                xzaVar.P1(j);
+                break;
+            case 7:
+                xzaVar.T1(j);
+                break;
+            case 8:
+                xzaVar.P1(j);
+                break;
+            case 9:
+                xzaVar.T1(j);
+                break;
+            case 10:
+                xzaVar.P1(j);
+                break;
+            case 11:
+                xzaVar.T1(j);
+                break;
             default:
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                wzaVar.E2 = false;
-                wzaVar.F2 = true;
-                if (savedStarGift != null) {
-                    wzaVar.g3 = Boolean.valueOf(savedStarGift.unsaved);
-                    a87 a87Var = wzaVar.y2;
-                    if (a87Var != null && (message = a87Var.k) != null) {
-                        TLRPC.MessageAction messageAction = message.action;
-                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
-                            boolean z = tL_messageActionStarGiftUnique.saved;
-                            boolean z2 = !savedStarGift.unsaved;
-                            if (z != z2) {
-                                tL_messageActionStarGiftUnique.saved = z2;
-                            }
-                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
-                            boolean z3 = tL_messageActionStarGift.saved;
-                            boolean z4 = !savedStarGift.unsaved;
-                            if (z3 != z4) {
-                                tL_messageActionStarGift.saved = z4;
-                            }
-                        }
-                        wzaVar.g2(a87Var, null);
-                        break;
-                    }
-                }
+                xzaVar.P1(j);
                 break;
         }
     }

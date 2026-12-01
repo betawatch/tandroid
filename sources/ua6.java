@@ -2,7 +2,7 @@
 
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ua6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,18 +19,18 @@ public final class ua6 implements Runnable {
         wa6 wa6Var = this.b;
         switch (b) {
             case 0:
-                dt3 dt3Var = wa6Var.c;
-                if (dt3Var != null) {
-                    dt3Var.setListSelectionHidden(true);
-                    dt3Var.requestLayout();
+                ct3 ct3Var = wa6Var.c;
+                if (ct3Var != null) {
+                    ct3Var.setListSelectionHidden(true);
+                    ct3Var.requestLayout();
                     break;
                 }
                 break;
             default:
-                dt3 dt3Var2 = wa6Var.c;
-                if (dt3Var2 != null) {
-                    WeakHashMap weakHashMap = lmc.a;
-                    if (dt3Var2.isAttachedToWindow() && wa6Var.c.getCount() > wa6Var.c.getChildCount() && wa6Var.c.getChildCount() <= wa6Var.y) {
+                ct3 ct3Var2 = wa6Var.c;
+                if (ct3Var2 != null) {
+                    WeakHashMap weakHashMap = pmc.a;
+                    if (ct3Var2.isAttachedToWindow() && wa6Var.c.getCount() > wa6Var.c.getChildCount() && wa6Var.c.getChildCount() <= wa6Var.y) {
                         wa6Var.P.setInputMethodMode(2);
                         wa6Var.h();
                         break;

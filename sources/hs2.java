@@ -2,32 +2,32 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hs2 implements fda {
-    public final ce9 a;
+public final class hs2 implements gda {
+    public final de9 a;
     public long b;
 
     public hs2(List list, List list2) {
-        mr5 p = pr5.p();
-        x1f.f(list.size() == list2.size());
+        lr5 p = or5.p();
+        y1f.f(list.size() == list2.size());
         for (int i = 0; i < list.size(); i++) {
-            p.c(new gs2((fda) list.get(i), (List) list2.get(i)));
+            p.c(new gs2((gda) list.get(i), (List) list2.get(i)));
         }
         this.a = p.f();
         this.b = -9223372036854775807L;
     }
 
-    @Override // fda
+    @Override // gda
     public final long e() {
         int i = 0;
         long j = Long.MAX_VALUE;
         while (true) {
-            ce9 ce9Var = this.a;
-            if (i >= ce9Var.d) {
+            de9 de9Var = this.a;
+            if (i >= de9Var.d) {
                 break;
             }
-            long e = ((gs2) ce9Var.get(i)).a.e();
+            long e = ((gs2) de9Var.get(i)).a.e();
             if (e != Long.MIN_VALUE) {
                 j = Math.min(j, e);
             }
@@ -39,23 +39,23 @@ public final class hs2 implements fda {
         return j;
     }
 
-    @Override // fda
+    @Override // gda
     public final boolean f() {
         int i = 0;
         while (true) {
-            ce9 ce9Var = this.a;
-            if (i >= ce9Var.d) {
+            de9 de9Var = this.a;
+            if (i >= de9Var.d) {
                 return false;
             }
-            if (((gs2) ce9Var.get(i)).a.f()) {
+            if (((gs2) de9Var.get(i)).a.f()) {
                 return true;
             }
             i++;
         }
     }
 
-    @Override // fda
-    public final boolean r(de6 de6Var) {
+    @Override // gda
+    public final boolean r(ce6 ce6Var) {
         boolean z;
         boolean z2 = false;
         do {
@@ -66,14 +66,14 @@ public final class hs2 implements fda {
             int i = 0;
             z = false;
             while (true) {
-                ce9 ce9Var = this.a;
-                if (i >= ce9Var.d) {
+                de9 de9Var = this.a;
+                if (i >= de9Var.d) {
                     break;
                 }
-                long e2 = ((gs2) ce9Var.get(i)).a.e();
-                boolean z3 = e2 != Long.MIN_VALUE && e2 <= de6Var.a;
+                long e2 = ((gs2) de9Var.get(i)).a.e();
+                boolean z3 = e2 != Long.MIN_VALUE && e2 <= ce6Var.a;
                 if (e2 == e || z3) {
-                    z |= ((gs2) ce9Var.get(i)).a.r(de6Var);
+                    z |= ((gs2) de9Var.get(i)).a.r(ce6Var);
                 }
                 i++;
             }
@@ -82,20 +82,20 @@ public final class hs2 implements fda {
         return z2;
     }
 
-    @Override // fda
+    @Override // gda
     public final long s() {
         int i = 0;
         long j = Long.MAX_VALUE;
         long j2 = Long.MAX_VALUE;
         while (true) {
-            ce9 ce9Var = this.a;
-            if (i >= ce9Var.d) {
+            de9 de9Var = this.a;
+            if (i >= de9Var.d) {
                 break;
             }
-            gs2 gs2Var = (gs2) ce9Var.get(i);
+            gs2 gs2Var = (gs2) de9Var.get(i);
             long s = gs2Var.a.s();
-            pr5 pr5Var = gs2Var.b;
-            if ((pr5Var.contains(1) || pr5Var.contains(2) || pr5Var.contains(4)) && s != Long.MIN_VALUE) {
+            or5 or5Var = gs2Var.b;
+            if ((or5Var.contains(1) || or5Var.contains(2) || or5Var.contains(4)) && s != Long.MIN_VALUE) {
                 j = Math.min(j, s);
             }
             if (s != Long.MIN_VALUE) {
@@ -114,15 +114,15 @@ public final class hs2 implements fda {
         return j3 != -9223372036854775807L ? j3 : j2;
     }
 
-    @Override // fda
+    @Override // gda
     public final void t(long j) {
         int i = 0;
         while (true) {
-            ce9 ce9Var = this.a;
-            if (i >= ce9Var.d) {
+            de9 de9Var = this.a;
+            if (i >= de9Var.d) {
                 return;
             }
-            ((gs2) ce9Var.get(i)).t(j);
+            ((gs2) de9Var.get(i)).t(j);
             i++;
         }
     }

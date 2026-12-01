@@ -7,7 +7,7 @@ import android.graphics.RuntimeShader;
 import java.util.Arrays;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class aa6 {
     public float A;
@@ -41,7 +41,7 @@ public final class aa6 {
 
     public aa6(RenderNode renderNode) {
         this.a = renderNode;
-        RuntimeShader b = mo3.b(gl.w2(null, R.raw.liquid_glass_shader));
+        RuntimeShader b = lo3.b(gl.w2(null, R.raw.liquid_glass_shader));
         this.b = b;
         this.d = b;
         RenderEffect createRuntimeShaderEffect = RenderEffect.createRuntimeShaderEffect(b, "img");
@@ -93,8 +93,8 @@ public final class aa6 {
             if (this.t > 0.0f) {
                 RuntimeShader runtimeShader = this.c;
                 if (runtimeShader == null) {
-                    mo3.c();
-                    runtimeShader = mo3.b(gl.w2(null, R.raw.liquid_glass_arrow_shader));
+                    lo3.c();
+                    runtimeShader = lo3.b(gl.w2(null, R.raw.liquid_glass_arrow_shader));
                     this.c = runtimeShader;
                 }
                 this.d = runtimeShader;

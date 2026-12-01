@@ -1,33 +1,15 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ii5 extends d0b {
-    public final /* synthetic */ li5 r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ii5(li5 li5Var, Context context) {
-        super(context);
-        this.r = li5Var;
-    }
-
-    @Override // d0b, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.r.b.setPaused(false);
-    }
-
-    @Override // d0b, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.r.b.setPaused(true);
-    }
-
-    @Override // d0b, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - gl.M(52.0f));
+public final class ii5 extends ViewOutlineProvider {
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        float M = gl.M(12.0f);
+        outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M), M);
     }
 }

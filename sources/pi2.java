@@ -26,14 +26,14 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class pi2 extends ao7 {
     public static final ri2 l;
     public static final HashMap m;
     public final ExtendedDefaultDataSourceFactory e;
     public final x22 f;
-    public final wff g;
+    public final xff g;
     public final HashMap h;
     public Pair i;
     public boolean j;
@@ -56,7 +56,7 @@ public final class pi2 extends ao7 {
         this.j = false;
         this.k = new AtomicInteger();
         this.f = new x22((byte) 13);
-        this.g = new wff((byte) 19);
+        this.g = new xff((byte) 19);
         this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
     }
 
@@ -76,21 +76,21 @@ public final class pi2 extends ao7 {
                     }
                 }
             } catch (SocketException e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         }
-        return (String.valueOf(ipAddress & nr7.d4) + '.' + ((ipAddress >> 8) & nr7.d4) + '.' + ((ipAddress >> 16) & nr7.d4) + '.' + ((ipAddress >> 24) & nr7.d4)).concat(":61578");
+        return (String.valueOf(ipAddress & or7.d4) + '.' + ((ipAddress >> 8) & or7.d4) + '.' + ((ipAddress >> 16) & or7.d4) + '.' + ((ipAddress >> 24) & or7.d4)).concat(":61578");
     }
 
     public static String i(String str, String str2) {
-        return sw6.o("http://", str, str2);
+        return rw6.o("http://", str, str2);
     }
 
     @Override // ao7
     public final yn7 d(wn7 wn7Var) {
         String str;
         int incrementAndGet = this.k.incrementAndGet();
-        StringBuilder l2 = mm9.l(incrementAndGet, "Request ", " ");
+        StringBuilder l2 = nm9.l(incrementAndGet, "Request ", " ");
         switch (wn7Var.g) {
             case 1:
                 str = "GET";
@@ -181,7 +181,7 @@ public final class pi2 extends ao7 {
                 this.j = true;
                 return;
             } catch (IOException e) {
-                qmb.h(e);
+                rmb.h(e);
                 return;
             }
         }
@@ -229,7 +229,7 @@ public final class pi2 extends ao7 {
         StringBuilder l2 = m00.l("http://", str2);
         l2.append(wn7Var.f);
         String path = Uri.parse(l2.toString()).getPath();
-        if (yo8.c(6, wn7Var.g)) {
+        if (zo8.c(6, wn7Var.g)) {
             return ao7.b(2, "text/plain", "");
         }
         boolean equals = TextUtils.equals(path, "/");
@@ -250,12 +250,12 @@ public final class pi2 extends ao7 {
                         sb.append('\n');
                     }
                     sb.append(i(str2, (String) entry.getKey()));
-                    qw6 qw6Var = ((ri2) entry.getValue()).b;
-                    if (qw6Var != null) {
-                        Bundle bundle = qw6Var.b;
-                        qw6.c(1, "com.google.android.gms.cast.metadata.TITLE");
+                    pw6 pw6Var = ((ri2) entry.getValue()).b;
+                    if (pw6Var != null) {
+                        Bundle bundle = pw6Var.b;
+                        pw6.c(1, "com.google.android.gms.cast.metadata.TITLE");
                         String string = bundle.getString("com.google.android.gms.cast.metadata.TITLE");
-                        qw6.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
+                        pw6.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
                         String string2 = bundle.getString("com.google.android.gms.cast.metadata.SUBTITLE");
                         if (string != null) {
                             sb.append(' ');

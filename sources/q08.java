@@ -1,30 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q08 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l18 b;
-    public final /* synthetic */ iu9 c;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ q08(l18 l18Var, iu9 iu9Var, byte b) {
-        this.a = b;
-        this.b = l18Var;
-        this.c = iu9Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q08 implements k8, rhc {
+    public final /* synthetic */ m18 a;
+
+    public /* synthetic */ q08(m18 m18Var) {
+        this.a = m18Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        iu9 iu9Var = this.c;
-        l18 l18Var = this.b;
-        switch (b) {
-            case 0:
-                l18Var.C0(iu9Var, true);
-                break;
-            default:
-                l18Var.B0(iu9Var);
-                break;
+    @Override // rhc
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        m18 m18Var = this.a;
+        m18Var.f2 = true;
+        e18 k0 = m18Var.k0(obj, document);
+        if (bool.booleanValue()) {
+            k0.setScale(1.5f);
+        }
+        m18Var.a0(k0);
+    }
+
+    @Override // k8
+    public final void m(KeyEvent keyEvent) {
+        m18 m18Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (m18Var = this.a).x1) != null && m8Var.isShowing()) {
+            m18Var.x1.d(true);
         }
     }
 }

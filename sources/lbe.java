@@ -1,50 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class lbe extends wxe {
-    private static final lbe zzd;
-    private static volatile l6f zze;
-    private tze zzc = c7f.d;
+public final class lbe extends xxe {
+    private static final lbe zzg;
+    private static volatile m6f zzh;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
     static {
         lbe lbeVar = new lbe();
-        zzd = lbeVar;
-        wxe.g(lbe.class, lbeVar);
+        zzg = lbeVar;
+        xxe.g(lbe.class, lbeVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, l6f] */
-    @Override // wxe
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, m6f] */
+    @Override // xxe
     public final Object d(int i) {
-        l6f l6fVar;
-        switch (uce.a[i - 1]) {
+        m6f m6fVar;
+        switch (vce.a[i - 1]) {
             case 1:
                 return new lbe();
             case 2:
-                return new ibe(zzd);
+                return new jbe(zzg);
             case 3:
-                return new a7f(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", dce.class});
+                return new b7f(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", lde.h, "zze", lde.i, "zzf"});
             case 4:
-                return zzd;
+                return zzg;
             case 5:
-                l6f l6fVar2 = zze;
-                if (l6fVar2 != null) {
-                    return l6fVar2;
+                m6f m6fVar2 = zzh;
+                if (m6fVar2 != null) {
+                    return m6fVar2;
                 }
                 synchronized (lbe.class) {
-                    l6f l6fVar3 = zze;
-                    l6fVar = l6fVar3;
-                    if (l6fVar3 == null) {
-                        ?? rxeVar = new rxe();
-                        zze = rxeVar;
-                        l6fVar = rxeVar;
+                    m6f m6fVar3 = zzh;
+                    m6fVar = m6fVar3;
+                    if (m6fVar3 == null) {
+                        ?? sxeVar = new sxe();
+                        zzh = sxeVar;
+                        m6fVar = sxeVar;
                     }
                 }
-                return l6fVar;
+                return m6fVar;
             case 6:
                 return (byte) 1;
             default:
-                s5d.b();
+                u5d.b();
             case 7:
                 return null;
         }

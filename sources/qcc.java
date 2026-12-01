@@ -1,56 +1,128 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.method.TransformationMethod;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class qcc extends ViewGroup {
-    public final /* synthetic */ w28 a;
-    public final /* synthetic */ scc b;
+public final class qcc implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ucc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qcc(scc sccVar, Context context, w28 w28Var) {
-        super(context);
-        this.b = sccVar;
-        this.a = w28Var;
+    public /* synthetic */ qcc(ucc uccVar, byte b) {
+        this.a = b;
+        this.b = uccVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        scc sccVar = this.b;
-        aVar = ((e) sccVar).actionBar;
-        aVar2 = ((e) sccVar).actionBar;
-        int measuredWidth = aVar2.getMeasuredWidth();
-        aVar3 = ((e) sccVar).actionBar;
-        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
-        m81 m81Var = sccVar.E;
-        m81Var.layout(0, 0, m81Var.getMeasuredWidth(), sccVar.E.getMeasuredHeight());
-        w28 w28Var = this.a;
-        w28Var.layout(0, 0, w28Var.getMeasuredWidth(), w28Var.getMeasuredHeight());
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        t69 t69Var;
+        byte b = this.a;
+        ucc uccVar = this.b;
+        switch (b) {
+            case 0:
+                if (!uccVar.N) {
+                    byte b2 = uccVar.P;
+                    if (b2 != 0) {
+                        if (b2 != 1) {
+                            if (b2 == 8 && editable.length() > 0) {
+                                uccVar.M0(true);
+                                break;
+                            }
+                        } else {
+                            try {
+                                uccVar.g0[6].K((int) ((Math.min(1.0f, uccVar.n.getLayout().getLineWidth(0) / uccVar.n.getWidth()) * 142.0f) + 18.0f));
+                                uccVar.a.d();
+                                break;
+                            } catch (Exception e) {
+                                zd4.g(e, true);
+                                return;
+                            }
+                        }
+                    } else {
+                        t69 animatedDrawable = uccVar.a.getAnimatedDrawable();
+                        if (uccVar.n.length() <= 0) {
+                            if (animatedDrawable != uccVar.g0[3] || uccVar.n.getTransformationMethod() != null) {
+                                t69[] t69VarArr = uccVar.g0;
+                                if (animatedDrawable != t69VarArr[5]) {
+                                    t69VarArr[2].K(-1);
+                                    t69 t69Var2 = uccVar.g0[2];
+                                    if (animatedDrawable != t69Var2) {
+                                        uccVar.a.setAnimation(t69Var2);
+                                        uccVar.g0[2].I(49, false, false);
+                                    }
+                                    uccVar.a.d();
+                                    break;
+                                }
+                            }
+                            uccVar.a.setAnimation(uccVar.g0[4]);
+                            uccVar.g0[4].O(false, 0.0f);
+                            uccVar.a.d();
+                            break;
+                        } else {
+                            TransformationMethod transformationMethod = uccVar.n.getTransformationMethod();
+                            t69[] t69VarArr2 = uccVar.g0;
+                            if (transformationMethod != null) {
+                                if (animatedDrawable != t69VarArr2[3]) {
+                                    t69 t69Var3 = t69VarArr2[2];
+                                    if (animatedDrawable == t69Var3) {
+                                        if (t69Var3.b0 < 49) {
+                                            t69Var3.K(49);
+                                            break;
+                                        }
+                                    } else {
+                                        uccVar.a.setAnimation(t69Var3);
+                                        uccVar.g0[2].K(49);
+                                        uccVar.g0[2].O(false, 0.0f);
+                                        uccVar.a.d();
+                                        break;
+                                    }
+                                }
+                            } else if (animatedDrawable != t69VarArr2[3] && animatedDrawable != (t69Var = t69VarArr2[5])) {
+                                uccVar.a.setAnimation(t69Var);
+                                uccVar.g0[5].O(false, 0.0f);
+                                uccVar.a.d();
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            default:
+                if (uccVar.G) {
+                    if (uccVar.F.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        gl.U3(uccVar.F, true, 0.1f, true, true);
+                        break;
+                    } else if (uccVar.F.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        gl.U3(uccVar.F, false, 0.1f, true, true);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        scc sccVar = this.b;
-        aVar = ((e) sccVar).actionBar;
-        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
-        m81 m81Var = sccVar.E;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        aVar2 = ((e) sccVar).actionBar;
-        m81Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(3.0f) + aVar2.getMeasuredHeight(), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
-        setMeasuredDimension(size, size2);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

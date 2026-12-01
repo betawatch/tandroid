@@ -3,7 +3,7 @@
 import java.util.Collections;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class hr2 {
     public String a = null;
@@ -21,16 +21,16 @@ public final class hr2 {
         this.d = (byte) 0;
         this.e = false;
         this.g = new HashSet();
-        hashSet.add(a59.a(cls));
+        hashSet.add(c59.a(cls));
         for (Class cls2 : clsArr) {
-            y1f.a(cls2, "Null interface");
-            this.b.add(a59.a(cls2));
+            z1f.a(cls2, "Null interface");
+            this.b.add(c59.a(cls2));
         }
     }
 
     public final void a(wf3 wf3Var) {
         if (this.b.contains(wf3Var.a)) {
-            ue6.j("Components are not allowed to depend on interfaces they themselves provide.");
+            te6.i("Components are not allowed to depend on interfaces they themselves provide.");
         } else {
             this.c.add(wf3Var);
         }
@@ -38,7 +38,7 @@ public final class hr2 {
 
     public final ir2 b() {
         if (!(this.f != null)) {
-            qmb.g("Missing required property: factory.");
+            rmb.g("Missing required property: factory.");
             return null;
         }
         return new ir2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
@@ -49,21 +49,21 @@ public final class hr2 {
         if (this.d == 0) {
             this.d = i;
         } else {
-            qmb.g("Instantiation type has already been set.");
+            rmb.g("Instantiation type has already been set.");
         }
     }
 
-    public hr2(a59 a59Var, a59... a59VarArr) {
+    public hr2(c59 c59Var, c59... c59VarArr) {
         HashSet hashSet = new HashSet();
         this.b = hashSet;
         this.c = new HashSet();
         this.d = (byte) 0;
         this.e = false;
         this.g = new HashSet();
-        hashSet.add(a59Var);
-        for (a59 a59Var2 : a59VarArr) {
-            y1f.a(a59Var2, "Null interface");
+        hashSet.add(c59Var);
+        for (c59 c59Var2 : c59VarArr) {
+            z1f.a(c59Var2, "Null interface");
         }
-        Collections.addAll(this.b, a59VarArr);
+        Collections.addAll(this.b, c59VarArr);
     }
 }

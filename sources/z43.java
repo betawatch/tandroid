@@ -15,7 +15,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class z43 extends FrameLayout {
     public final Paint a;
@@ -38,19 +38,19 @@ public final class z43 extends FrameLayout {
         Paint.Style style = Paint.Style.FILL;
         paint.setStyle(style);
         paint.setColor(-1);
-        paint.setAlpha(nr7.d4);
+        paint.setAlpha(or7.d4);
         final byte b = 1;
         paint.setAntiAlias(true);
         Paint paint2 = new Paint();
         this.b = paint2;
         paint2.setStyle(style);
         paint2.setColor(-11420173);
-        paint2.setAlpha(nr7.d4);
+        paint2.setAlpha(or7.d4);
         paint2.setAntiAlias(true);
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(R.drawable.msg_photo_flip);
-        imageView.setBackgroundDrawable(ctb.f0(1090519039, 1, -1));
+        imageView.setBackgroundDrawable(etb.f0(1090519039, 1, -1));
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         final byte b2 = 0;
@@ -91,12 +91,12 @@ public final class z43 extends FrameLayout {
             }
         });
         imageView.setOnLongClickListener(new xs(this, (byte) 3));
-        imageView.setContentDescription(ve6.M0(2131754835, null));
-        addView(imageView, uxe.e(70, 64, 19));
+        imageView.setContentDescription(ue6.M0(2131754835, null));
+        addView(imageView, vxe.e(70, 64, 19));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setImageResource(R.drawable.msg_photo_cropfix);
-        imageView2.setBackgroundDrawable(ctb.f0(1090519039, 1, -1));
+        imageView2.setBackgroundDrawable(etb.f0(1090519039, 1, -1));
         imageView2.setScaleType(scaleType);
         imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: x43
             public final /* synthetic */ z43 b;
@@ -135,12 +135,12 @@ public final class z43 extends FrameLayout {
             }
         });
         imageView2.setVisibility(8);
-        imageView2.setContentDescription(ve6.M0(2131754918, null));
-        addView(imageView2, uxe.e(70, 64, 19));
+        imageView2.setContentDescription(ue6.M0(2131754918, null));
+        addView(imageView2, vxe.e(70, 64, 19));
         ImageView imageView3 = new ImageView(context);
         this.d = imageView3;
         imageView3.setImageResource(R.drawable.msg_photo_rotate);
-        imageView3.setBackgroundDrawable(ctb.f0(1090519039, 1, -1));
+        imageView3.setBackgroundDrawable(etb.f0(1090519039, 1, -1));
         imageView3.setScaleType(scaleType);
         final byte b3 = 2;
         imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: x43
@@ -179,8 +179,8 @@ public final class z43 extends FrameLayout {
                 }
             }
         });
-        imageView3.setContentDescription(ve6.M0(2131754778, null));
-        addView(imageView3, uxe.e(70, 64, 21));
+        imageView3.setContentDescription(ue6.M0(2131754778, null));
+        addView(imageView3, vxe.e(70, 64, 21));
         TextPaint textPaint = new TextPaint(1);
         this.h = textPaint;
         textPaint.setColor(-1);
@@ -195,7 +195,7 @@ public final class z43 extends FrameLayout {
         int M2 = (int) ((i2 / 2.0f) - gl.M(70.0f));
         int cos = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
         float abs = Math.abs(r8) / M2;
-        int min = Math.min(nr7.d4, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
+        int min = Math.min(or7.d4, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
         if (z) {
             paint = this.b;
         }
@@ -239,11 +239,11 @@ public final class z43 extends FrameLayout {
             if (i >= 16) {
                 z43 z43Var = this;
                 Canvas canvas2 = canvas;
-                paint.setAlpha(nr7.d4);
+                paint.setAlpha(or7.d4);
                 float M = (width - gl.M(2.5f)) / 2;
                 RectF rectF = z43Var.r;
                 rectF.left = M;
-                rectF.top = yo8.D(22.0f, height, 2);
+                rectF.top = zo8.D(22.0f, height, 2);
                 rectF.right = (gl.M(2.5f) + width) / 2;
                 rectF.bottom = (gl.M(22.0f) + height) / 2;
                 canvas2.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint);
@@ -293,7 +293,7 @@ public final class z43 extends FrameLayout {
                 return true;
             }
             if (actionMasked == 2) {
-                float f = nsb.f(this.n, (float) ((((this.s - x) / gl.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
+                float f = psb.f(this.n, (float) ((((this.s - x) / gl.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
                 if (Build.VERSION.SDK_INT >= 27) {
                     try {
                         if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
@@ -329,11 +329,11 @@ public final class z43 extends FrameLayout {
     }
 
     public void setMirrored(boolean z) {
-        this.e.setColorFilter(z ? new PorterDuffColorFilter(ctb.w0(null, ctb.qg, false), PorterDuff.Mode.MULTIPLY) : null);
+        this.e.setColorFilter(z ? new PorterDuffColorFilter(etb.w0(null, etb.qg, false), PorterDuff.Mode.MULTIPLY) : null);
     }
 
     public void setRotated(boolean z) {
-        this.d.setColorFilter(z ? new PorterDuffColorFilter(ctb.w0(null, ctb.qg, false), PorterDuff.Mode.MULTIPLY) : null);
+        this.d.setColorFilter(z ? new PorterDuffColorFilter(etb.w0(null, etb.qg, false), PorterDuff.Mode.MULTIPLY) : null);
     }
 
     public void setFreeform(boolean z) {

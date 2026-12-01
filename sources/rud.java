@@ -1,57 +1,30 @@
 // default package
 
-import android.location.Location;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class rud extends m9d {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
+public final class rud extends afc {
+    public static final Object c = new Object();
+    public Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rud(TaskCompletionSource taskCompletionSource, byte b) {
-        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = taskCompletionSource;
-                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
-                break;
-            default:
-                this.c = taskCompletionSource;
-                break;
-        }
+    public rud(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
-    @Override // m9d
-    public final boolean e(Parcel parcel, int i) {
-        byte b = this.b;
-        TaskCompletionSource taskCompletionSource = this.c;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    Status status = (Status) ard.a(parcel, Status.CREATOR);
-                    Location location = (Location) ard.a(parcel, Location.CREATOR);
-                    ard.b(parcel);
-                    q5f.a(status, location, taskCompletionSource);
-                    break;
-                }
-                break;
-            default:
-                if (i == 1) {
-                    wg6 wg6Var = (wg6) ard.a(parcel, wg6.CREATOR);
-                    ard.b(parcel);
-                    Status status2 = wg6Var.a;
-                    vg6 vg6Var = new vg6();
-                    vg6Var.a = wg6Var;
-                    q5f.a(status2, vg6Var, taskCompletionSource);
-                    break;
-                }
-                break;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
         }
-        return true;
+        a95.m();
+        return null;
     }
 }

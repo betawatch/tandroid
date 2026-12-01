@@ -1,59 +1,38 @@
 // default package
 
-import java.util.Map;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ee9 extends bs5 {
-    public final transient tr5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
+public final class ee9 extends or5 {
+    public final /* synthetic */ fe9 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ee9(tr5 tr5Var, Object[] objArr, int i, int i2) {
-        this.d = tr5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public ee9(fe9 fe9Var) {
+        this.c = fe9Var;
     }
 
-    @Override // jr5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
-        }
-        return false;
+    @Override // java.util.List
+    public final Object get(int i) {
+        fe9 fe9Var = this.c;
+        y1f.j(i, fe9Var.h);
+        Object[] objArr = fe9Var.e;
+        int i2 = i << 1;
+        boolean z = fe9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // jr5
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
-    }
-
-    @Override // jr5
+    @Override // ir5
     public final boolean m() {
         return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final yec iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override // bs5
-    public final pr5 r() {
-        return new de9(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.h;
+        return this.c.h;
     }
 }

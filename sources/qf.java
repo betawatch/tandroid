@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qf implements mu7 {
+public final /* synthetic */ class qf implements nu7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ou7 b;
-    public final /* synthetic */ ou7 c;
-    public final /* synthetic */ ou7 d;
+    public final /* synthetic */ pu7 b;
+    public final /* synthetic */ pu7 c;
+    public final /* synthetic */ pu7 d;
 
-    public /* synthetic */ qf(ou7 ou7Var, ou7 ou7Var2, ou7 ou7Var3, byte b) {
+    public /* synthetic */ qf(pu7 pu7Var, pu7 pu7Var2, pu7 pu7Var3, byte b) {
         this.a = b;
-        this.b = ou7Var;
-        this.c = ou7Var2;
-        this.d = ou7Var3;
+        this.b = pu7Var;
+        this.c = pu7Var2;
+        this.d = pu7Var3;
     }
 
-    @Override // mu7
-    public final void e(ou7 ou7Var, int i) {
+    @Override // nu7
+    public final void e(pu7 pu7Var, int i) {
         byte b = this.a;
-        ou7 ou7Var2 = this.d;
-        ou7 ou7Var3 = this.c;
-        ou7 ou7Var4 = this.b;
+        pu7 pu7Var2 = this.d;
+        pu7 pu7Var3 = this.c;
+        pu7 pu7Var4 = this.b;
         switch (b) {
             case 0:
-                ij.v0(ou7Var4, ou7Var3, ou7Var2);
+                ij.v0(pu7Var4, pu7Var3, pu7Var2);
                 break;
             case 1:
-                ij.v0(ou7Var4, ou7Var3, ou7Var2);
+                ij.v0(pu7Var4, pu7Var3, pu7Var2);
                 break;
             default:
-                ij.b(ou7Var4, ou7Var3, ou7Var2);
+                ij.b(pu7Var4, pu7Var3, pu7Var2);
                 break;
         }
     }

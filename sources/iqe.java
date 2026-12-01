@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.lang.reflect.Method;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class iqe implements gv7 {
-    public static final iqe a = new iqe();
-
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class iqe {
+    public static void a(Throwable th, Throwable th2) {
+        th.getClass();
+        th2.getClass();
+        if (th != th2) {
+            Integer num = tx5.a;
+            if (num == null || num.intValue() >= 19) {
+                th.addSuppressed(th2);
+                return;
+            }
+            Method method = vj8.a;
+            if (method != null) {
+                method.invoke(th, th2);
+            }
         }
-        throw null;
     }
 }

@@ -1,7 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface uu4 extends mo4 {
-    mo4 D(int i, j11 j11Var);
+public interface uu4 {
+    void j(Throwable th);
+
+    void onSuccess(Object obj);
 }

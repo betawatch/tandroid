@@ -1,31 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class inf {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final eod e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-    public /* synthetic */ inf(y2f y2fVar) {
-        this.a = y2fVar.a;
-        this.b = y2fVar.b;
-        this.c = y2fVar.c;
-        this.d = y2fVar.d;
-        this.e = (eod) y2fVar.k;
-        this.f = y2fVar.e;
-        this.g = y2fVar.f;
-        this.h = y2fVar.g;
-        this.i = y2fVar.h;
-        this.j = y2fVar.i;
-        this.k = y2fVar.j;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class inf extends vmf implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
+
+    public inf(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
+    }
+
+    @Override // vmf, java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.j(this);
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        mnf mnfVar = new mnf(Executors.callable(runnable, null));
+        return new xmf(mnfVar, this.b.schedule(mnfVar, j, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        hnf hnfVar = new hnf(runnable);
+        return new xmf(hnfVar, this.b.scheduleAtFixedRate(hnfVar, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        hnf hnfVar = new hnf(runnable);
+        return new xmf(hnfVar, this.b.scheduleWithFixedDelay(hnfVar, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        mnf mnfVar = new mnf(callable);
+        return new xmf(mnfVar, this.b.schedule(mnfVar, j, timeUnit));
     }
 }

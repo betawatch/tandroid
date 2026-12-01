@@ -22,7 +22,7 @@ import java.util.WeakHashMap;
 import java.util.function.Consumer;
 import org.telegram.messenger.FilesMigrationService;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yz2 implements Consumer {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class yz2 implements Consumer {
     /* renamed from: accept */
     public final void x(Object obj) {
         int i;
-        p39 p39Var;
+        q39 q39Var;
         float f;
         float f2;
         float[] fArr;
@@ -60,11 +60,11 @@ public final /* synthetic */ class yz2 implements Consumer {
                     try {
                         Files.move(path, file.toPath(), new CopyOption[0]);
                     } catch (Exception e) {
-                        ae4.g(e, false);
+                        zd4.g(e, false);
                         try {
                             path.toFile().delete();
                         } catch (Exception e2) {
-                            ae4.g(e2, true);
+                            zd4.g(e2, true);
                         }
                     }
                     filesMigrationService.b++;
@@ -78,17 +78,17 @@ public final /* synthetic */ class yz2 implements Consumer {
                 }
                 break;
             case 2:
-                j49 j49Var = (j49) obj3;
-                p39 p39Var2 = (p39) obj2;
+                l49 l49Var = (l49) obj3;
+                q39 q39Var2 = (q39) obj2;
                 Canvas canvas = (Canvas) obj;
-                wz3 wz3Var = j49Var.y;
-                RectF rectF = wz3Var.N;
-                WeakHashMap weakHashMap = wz3Var.O;
-                Paint paint = wz3Var.c;
-                long currentTimeMillis = System.currentTimeMillis() - wz3.g0;
-                while (i2 < p39Var2.getChildCount()) {
-                    View childAt = p39Var2.getChildAt(i2);
-                    if ((childAt instanceof o39) && childAt.getVisibility() == 0) {
+                vz3 vz3Var = l49Var.y;
+                RectF rectF = vz3Var.N;
+                WeakHashMap weakHashMap = vz3Var.O;
+                Paint paint = vz3Var.c;
+                long currentTimeMillis = System.currentTimeMillis() - vz3.g0;
+                while (i2 < q39Var2.getChildCount()) {
+                    View childAt = q39Var2.getChildAt(i2);
+                    if ((childAt instanceof p39) && childAt.getVisibility() == 0) {
                         if (weakHashMap.containsKey(childAt)) {
                             f = 10.0f;
                             f2 = 2.5f;
@@ -101,9 +101,9 @@ public final /* synthetic */ class yz2 implements Consumer {
                             f = 10.0f;
                             childAt.setBackground(new RippleDrawable(ColorStateList.valueOf(788529151), null, new InsetDrawable((Drawable) gradientDrawable, (int) gl.O(2.5f))));
                         }
-                        String key = ((o39) childAt).getKey();
-                        if (key != null && (fArr = (float[]) wz3Var.n.get(key)) != null) {
-                            float b2 = wz3.b(fArr, currentTimeMillis);
+                        String key = ((p39) childAt).getKey();
+                        if (key != null && (fArr = (float[]) vz3Var.n.get(key)) != null) {
+                            float b2 = vz3.b(fArr, currentTimeMillis);
                             if (b2 > 0.004f) {
                                 float translationX = childAt.getTranslationX() + childAt.getLeft();
                                 float translationY = childAt.getTranslationY() + childAt.getTop();
@@ -111,7 +111,7 @@ public final /* synthetic */ class yz2 implements Consumer {
                                 float height = childAt.getHeight();
                                 i = i2;
                                 float O = (int) gl.O(f2);
-                                p39Var = p39Var2;
+                                q39Var = q39Var2;
                                 rectF.set(translationX + O, translationY + O, (translationX + width) - O, (translationY + height) - O);
                                 if (!childAt.isPressed()) {
                                     paint.setColor(788529151);
@@ -119,23 +119,23 @@ public final /* synthetic */ class yz2 implements Consumer {
                                     canvas.drawRoundRect(rectF, gl.M(f), gl.M(f), paint);
                                 }
                                 i2 = i + 1;
-                                p39Var2 = p39Var;
+                                q39Var2 = q39Var;
                             }
                         }
                     }
                     i = i2;
-                    p39Var = p39Var2;
+                    q39Var = q39Var2;
                     i2 = i + 1;
-                    p39Var2 = p39Var;
+                    q39Var2 = q39Var;
                 }
-                if (!j49Var.d.J.isEmpty()) {
-                    j49Var.y.invalidate();
+                if (!l49Var.d.J.isEmpty()) {
+                    l49Var.y.invalidate();
                     break;
                 }
                 break;
             default:
                 String str = (String) obj2;
-                j13 j13Var = ((cfa) obj3).b;
+                j13 j13Var = ((dfa) obj3).b;
                 u80 u80Var = new u80(new v80(((Integer) obj).intValue()));
                 try {
                     j13.g.getClass();

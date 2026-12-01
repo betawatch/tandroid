@@ -1,85 +1,146 @@
 // default package
 
-import android.R;
-import android.net.Uri;
-import org.telegram.messenger.Utilities;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ng8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z31 b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class ng8 extends rkc {
+    public final /* synthetic */ byte o0;
+    public final /* synthetic */ kr7 p0;
 
-    public /* synthetic */ ng8(z31 z31Var, byte b) {
-        this.a = b;
-        this.b = z31Var;
+    public /* synthetic */ ng8(kr7 kr7Var, byte b) {
+        this.o0 = b;
+        this.p0 = kr7Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
-    
-        if (r1 != 7) goto L28;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        en2 en2Var;
-        byte b = this.a;
-        z31 z31Var = this.b;
+    @Override // rkc
+    public final void f0() {
+        byte b = this.o0;
+        kr7 kr7Var = this.p0;
         switch (b) {
             case 0:
-                PhotoViewer photoViewer = (PhotoViewer) z31Var.c;
-                lh8 lh8Var = photoViewer.F2;
-                if (lh8Var != null) {
-                    okc okcVar = photoViewer.G2;
-                    if (lh8Var.e != okcVar) {
-                        lh8Var.c = false;
-                        lh8Var.d = false;
-                        if (lh8Var.b) {
-                            lh8Var.a++;
-                            lh8Var.b = false;
-                        }
-                        lh8Var.setImageResource(R.color.transparent);
-                    }
-                    if (okcVar != null) {
-                        z74 z74Var = okcVar.d;
-                        if (z74Var != null) {
-                            try {
-                                z74Var.y1();
-                                kq4 kq4Var = z74Var.S;
-                                if (kq4Var != null && (en2Var = kq4Var.L) != null) {
-                                    int i = en2Var.c;
-                                    if (i != 6) {
-                                        break;
-                                    }
-                                }
-                            } catch (Exception unused) {
-                            }
-                        }
-                        long U = okcVar.U() - okcVar.S();
-                        if (!lh8Var.c && !lh8Var.d && !lh8Var.b && U < 5250.0f) {
-                            Uri uri = okcVar.G;
-                            int i2 = lh8Var.a + 1;
-                            lh8Var.a = i2;
-                            Utilities.e.c(new k95((Object) lh8Var, (Object) uri, i2, (byte) 23));
-                            lh8Var.b = true;
-                        }
-                    }
-                    lh8Var.e = okcVar;
+                super.f0();
+                PhotoViewer photoViewer = (PhotoViewer) kr7Var;
+                if (photoViewer.t4 == 0) {
+                    photoViewer.q1(false);
+                }
+                if (!photoViewer.U8) {
+                    fo.F(S());
+                    fo.z(false);
                     break;
                 }
                 break;
-            case 1:
-                lh8 lh8Var2 = ((PhotoViewer) z31Var.c).F2;
-                int i3 = lh8.r;
-                lh8Var2.a();
+            default:
+                super.f0();
+                ((SecretMediaViewer) kr7Var).V.a(false, true);
+                break;
+        }
+    }
+
+    @Override // rkc
+    public final void g0() {
+        byte b = this.o0;
+        kr7 kr7Var = this.p0;
+        switch (b) {
+            case 0:
+                super.g0();
+                PhotoViewer photoViewer = (PhotoViewer) kr7Var;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.q1(true);
+                if (!photoViewer.U8) {
+                    fo.F(S());
+                    fo.z(true);
+                    break;
+                }
                 break;
             default:
-                lh8 lh8Var3 = ((PhotoViewer) z31Var.c).F2;
-                int i4 = lh8.r;
-                lh8Var3.a();
+                super.g0();
+                ((SecretMediaViewer) kr7Var).V.a(true, true);
+                break;
+        }
+    }
+
+    @Override // rkc
+    public final void o0(long j) {
+        switch (this.o0) {
+            case 0:
+                p0(j, false);
+                PhotoViewer photoViewer = (PhotoViewer) this.p0;
+                if (photoViewer.s1) {
+                    photoViewer.B1(j);
+                }
+                if (!photoViewer.U8) {
+                    fo.F(j);
+                    break;
+                }
+                break;
+            default:
+                super.o0(j);
+                break;
+        }
+    }
+
+    @Override // rkc, rk8
+    public final void onRenderedFirstFrame() {
+        ek8 i;
+        switch (this.o0) {
+            case 0:
+                super.onRenderedFirstFrame();
+                PhotoViewer photoViewer = (PhotoViewer) this.p0;
+                boolean z = true;
+                photoViewer.S = true;
+                if (photoViewer.E2) {
+                    photoViewer.f0.invalidate();
+                }
+                photoViewer.N2();
+                if (!fo.w() && !photoViewer.r) {
+                    z = false;
+                }
+                s0(z);
+                if (!photoViewer.U8) {
+                    fo.F(S());
+                    y74 y74Var = this.d;
+                    float f = 1.0f;
+                    if (y74Var != null && (i = y74Var.i()) != null) {
+                        f = i.a;
+                    }
+                    fo.B(f);
+                    break;
+                }
+                break;
+            default:
+                super.onRenderedFirstFrame();
+                break;
+        }
+    }
+
+    @Override // rkc
+    public final void t0(boolean z) {
+        switch (this.o0) {
+            case 1:
+                super.t0(z);
+                ((SecretMediaViewer) this.p0).V.a(z, true);
+                break;
+            default:
+                super.t0(z);
+                break;
+        }
+    }
+
+    @Override // rkc
+    public final void u0(float f) {
+        switch (this.o0) {
+            case 0:
+                super.u0(f);
+                if (!((PhotoViewer) this.p0).U8) {
+                    fo.B(f);
+                    break;
+                }
+                break;
+            default:
+                super.u0(f);
                 break;
         }
     }

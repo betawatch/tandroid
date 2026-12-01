@@ -1,39 +1,77 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class mr7 implements jr7 {
-    public final nr7 a;
-    public final WeakReference b;
-    public final int c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class mr7 extends ArrayList {
+    public HashSet a;
 
-    public mr7(nr7 nr7Var, jr7 jr7Var) {
-        this.a = nr7Var;
-        this.b = new WeakReference(jr7Var);
-        this.c = System.identityHashCode(jr7Var);
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
+        }
+        return false;
     }
 
-    @Override // jr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        jr7 jr7Var = (jr7) this.b.get();
-        if (jr7Var != null) {
-            jr7Var.didReceivedNotification(i, i2, objArr);
-        } else {
-            this.a.n(this, i);
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        Iterator it = collection.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            if (add(it.next())) {
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        this.a.clear();
+        super.clear();
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
+        }
+        return false;
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
         }
     }
 
-    public final boolean equals(Object obj) {
-        jr7 jr7Var;
-        if (this != obj) {
-            return (obj instanceof mr7) && (jr7Var = (jr7) this.b.get()) != null && jr7Var == ((mr7) obj).b.get();
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
         }
-        return true;
+        return remove;
     }
 
-    public final int hashCode() {
-        return this.c;
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

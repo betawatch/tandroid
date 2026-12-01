@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zzcq implements zzbt {
     private final Context zza;
@@ -35,7 +35,7 @@ public final class zzcq implements zzbt {
                 ArrayList arrayList = new ArrayList();
                 int i = 0;
                 for (File file : listFiles) {
-                    if (oib.d(file.getName(), this.zzb)) {
+                    if (pib.d(file.getName(), this.zzb)) {
                         arrayList.add(file);
                     }
                 }
@@ -74,7 +74,7 @@ public final class zzcq implements zzbt {
                 uk1Var.c = i + 1;
             } else {
                 if (!z) {
-                    b95.m();
+                    a95.m();
                     return;
                 }
                 uk1Var.b = false;
@@ -97,7 +97,7 @@ public final class zzcq implements zzbt {
                         break;
                     }
                     File file2 = listFiles[i];
-                    if (vu5.a(file2.getName(), this.zzb + str)) {
+                    if (uu5.a(file2.getName(), this.zzb + str)) {
                         file = file2;
                         break;
                     }

@@ -1,36 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class s64 {
-    public final double a;
-    public final r64 b = new r64(9.0d);
-    public final r64 c = new r64(3.0d);
-    public final r64 d = new r64(9.0d);
+public final class s64 extends c4 {
+    public static final Parcelable.Creator<s64> CREATOR = new vjd((byte) 12);
+    public String a;
+    public String b;
 
-    public s64(double d) {
-        this.a = d;
-    }
-
-    public final double a() {
-        r64 r64Var = this.c;
-        return r64Var.c >= 0.001d ? Math.min(r64Var.a(), this.b.a()) : this.a;
-    }
-
-    public final double b() {
-        r64 r64Var = this.d;
-        if (r64Var.c >= 0.001d) {
-            return r64Var.a();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return 100.0d;
+        if (obj instanceof s64) {
+            s64 s64Var = (s64) obj;
+            if (s0f.a(this.a, s64Var.a) && s0f.a(this.b, s64Var.b)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public final void c(double d, long j) {
-        if (j <= 0) {
-            return;
-        }
-        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
-        this.c.b(1.0d, max);
-        this.b.b(1.0d, max);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 1, this.a);
+        y3f.l(parcel, 2, this.b);
+        y3f.s(parcel, r);
     }
 }

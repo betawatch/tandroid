@@ -5,76 +5,113 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.util.Log;
 import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class p8c extends hn {
-    public final Paint s;
-    public final q96 w;
-    public final /* synthetic */ r8c x;
+public final class p8c extends FrameLayout implements xsb {
+    private Path a;
+    public final Paint b;
+    public Boolean c;
+    public final /* synthetic */ w8c d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p8c(r8c r8cVar, Context context) {
-        super(context, false, false, false);
-        this.x = r8cVar;
-        this.s = new Paint(1);
-        this.w = new q96();
+    public p8c(w8c w8cVar, Context context) {
+        super(context);
+        this.d = w8cVar;
+        this.a = new Path();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(etb.v0(etb.h5, w8cVar.H0));
+        etb.m(paint);
     }
 
-    @Override // hn, android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (ve6.a0) {
-            rectF = gl.P;
-            rectF.set(getWidth() - d(), (getHeight() - gl.M(18.0f)) / 2.0f, getWidth(), (gl.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = gl.P;
-            rectF.set(0.0f, (getHeight() - gl.M(18.0f)) / 2.0f, d(), (gl.M(18.0f) + getHeight()) / 2.0f);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        w8c w8cVar = this.d;
+        float A0 = w8cVar.A0(true);
+        float V1 = gl.V1(bze.a(A0 / gl.O(24.0f), 0.0f, 1.0f), 0, gl.M(12.0f));
+        w8cVar.s1.setTranslationY(Math.max(gl.m, A0));
+        boolean z = A0 <= ((float) gl.m) / 2.0f;
+        Boolean bool = this.c;
+        if (bool == null || bool.booleanValue() != z) {
+            this.c = Boolean.valueOf(z);
+            gl.o3(w8cVar.getWindow(), gl.B(z ? etb.v0(etb.h5, w8cVar.H0) : etb.v(etb.v0(etb.s8, w8cVar.H0), 855638016)) > 0.721f);
         }
-        u8c u8cVar = this.x.n;
-        int i = ctb.Gj;
-        String[] strArr = u8c.N1;
-        int p1 = ctb.p1(0.1175f, ctb.v0(i, u8cVar.H0));
-        Paint paint = this.s;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
+        w8cVar.E.setTranslationY(Math.max(w8cVar.E.getHeight() + gl.M(56.0f) + gl.m, A0) + getTranslationY() + ((-r1.getTop()) - w8cVar.E.getHeight()));
+        this.a.rewind();
+        RectF rectF = gl.P;
+        rectF.set(0.0f, A0, getWidth(), getHeight() + V1);
+        this.a.addRoundRect(rectF, V1, V1, Path.Direction.CW);
+        canvas.drawPath(this.a, this.b);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        w8c w8cVar = this.d;
+        rrb rrbVar = w8cVar.F1;
+        grb grbVar = w8cVar.E1;
+        if (grbVar != null && rrbVar != null) {
+            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 1) {
+                Log.d("TA2", "container dispatch act=" + motionEvent.getAction() + " inSel=" + grbVar.w());
+            }
+            if (grbVar.w() && rrbVar.onTouchEvent(motionEvent)) {
+                Log.d("TA2", "overlay consumed (handle)");
+                return true;
+            }
+            boolean b = rrbVar.b(motionEvent);
+            if (motionEvent.getAction() == 1) {
+                Log.d("TA2", "checkOnTap=" + b);
+            }
+            if (b) {
+                motionEvent.setAction(3);
+            }
         }
-        super.onDraw(canvas);
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(R.id.bulletin_delegate_tag, new az((byte) 17));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(R.id.bulletin_delegate_tag, null);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        u8c u8cVar = this.x.n;
-        int action = motionEvent.getAction();
-        q96 q96Var = this.w;
-        if (action != 0) {
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (motionEvent.getAction() == 1) {
-                    performClick();
-                }
-                q96Var.e(true);
-                invalidate();
-            }
-            return super.onTouchEvent(motionEvent);
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        w8c w8cVar = this.d;
+        w8cVar.E.setTranslationY(Math.max(w8cVar.E.getHeight() + gl.M(56.0f) + gl.m, w8cVar.A0(true)) + ((-r0.getTop()) - w8cVar.E.getHeight()) + f);
+    }
+
+    @Override // xsb
+    public final void updateColors() {
+        try {
+            this.b.setColor(etb.v0(etb.h5, this.d.H0));
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
-        String[] strArr = u8c.N1;
-        u96 u96Var = new u96(null, u8cVar.H0, motionEvent.getX(), motionEvent.getY(), 0);
-        u96Var.d(ctb.p1(0.1175f, ctb.v0(ctb.Gj, u8cVar.H0)));
-        j96 b = u96Var.b();
-        if (ve6.a0) {
-            rectF = gl.P;
-            rectF.set(getWidth() - d(), (getHeight() - gl.M(18.0f)) / 2.0f, getWidth(), (gl.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = gl.P;
-            rectF.set(0.0f, (getHeight() - gl.M(18.0f)) / 2.0f, d(), (gl.M(18.0f) + getHeight()) / 2.0f);
-        }
-        b.addRect(rectF, Path.Direction.CW);
-        q96Var.a(u96Var, null);
-        invalidate();
-        return true;
+    }
+
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

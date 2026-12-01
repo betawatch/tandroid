@@ -1,47 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k9c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dac b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ a87 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ k9c(dac dacVar, String str, a87 a87Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = dacVar;
-        this.c = str;
-        this.d = a87Var;
-        this.e = j;
-        this.f = i;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class k9c extends ScrollView {
+    public Drawable a;
+    public lm b;
+    public boolean c;
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float e = this.b.e(false, canScrollVertically(-1) ? 1.0f : 0.0f) * 0.5f;
+        if (e > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(R.drawable.header_shadow);
+                this.a = drawable;
+            }
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (e * 255.0f));
+            this.a.draw(canvas);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 0:
-                dac dacVar = this.b;
-                a87 a87Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                lxe.b(str, new o9c(dacVar, a87Var, j, i), new o9c(dacVar, a87Var, j, i), false);
-                break;
-            default:
-                if (str == null) {
-                    str = "und";
-                }
-                a87 a87Var2 = this.d;
-                a87Var2.k.originalLanguage = str;
-                dac dacVar2 = this.b;
-                dacVar2.getMessagesStorage().Z1(this.e, a87Var2.k);
-                dacVar2.w.remove(Integer.valueOf(this.f));
-                dacVar2.e(a87Var2);
-                break;
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
         }
     }
 }

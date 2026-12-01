@@ -1,13 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class esd extends m9d {
-    public final phf b;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-    public esd(phf phfVar) {
-        super((byte) 3, false);
-        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
-        this.b = phfVar;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class esd extends ppd {
+    public final /* synthetic */ lsd c;
+
+    public esd(lsd lsdVar) {
+        this.c = lsdVar;
+    }
+
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        lsd lsdVar = this.c;
+        raf.a(i, lsdVar.e);
+        Object[] objArr = lsdVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // yod
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.e;
     }
 }

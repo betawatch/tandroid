@@ -2,99 +2,136 @@
 
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Message;
 import android.os.Process;
 import android.os.SystemClock;
-import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class aq3 extends Thread {
-    public volatile Handler a;
-    public final Object b = new Object();
-    public ArrayList c = new ArrayList();
-    public final CountDownLatch d = new CountDownLatch(1);
-    public final int e = -1000;
+public class aq3 extends Thread {
+    private static final int THREAD_PRIORITY_DEFAULT = -1000;
+    private static int indexPointer;
+    public final int index;
+    private long lastTaskTime;
+    private int threadPriority;
+    private volatile Handler handler = null;
+    private CountDownLatch syncLatch = new CountDownLatch(1);
 
-    public aq3(String str) {
+    public aq3(String str, boolean z) {
+        int i = indexPointer;
+        indexPointer = i + 1;
+        this.index = i;
+        this.threadPriority = THREAD_PRIORITY_DEFAULT;
         setName(str);
-        start();
-    }
-
-    public final void a(Runnable runnable) {
-        Handler handler = this.a;
-        if (handler != null) {
-            handler.removeCallbacks(runnable);
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                this.a.removeCallbacks(runnable);
-                return;
-            }
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                if (((zp3) this.c.get(size)).b == runnable) {
-                    this.c.remove(size);
-                }
-            }
+        if (z) {
+            start();
         }
     }
 
-    public final Handler b() {
+    public void cancelRunnable(Runnable runnable) {
         try {
-            this.d.await();
+            this.syncLatch.await();
+            this.handler.removeCallbacks(runnable);
         } catch (Exception e) {
-            ae4.g(e, false);
+            zd4.g(e, false);
         }
-        return this.a;
     }
 
-    public final void c(Runnable runnable) {
-        SystemClock.elapsedRealtime();
-        d(runnable, 0L);
-    }
-
-    public final boolean d(Runnable runnable, long j) {
-        Handler handler = this.a;
-        if (handler != null) {
-            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-        }
-        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                return this.a.postAtTime(runnable, max);
+    public void cancelRunnables(Runnable[] runnableArr) {
+        try {
+            this.syncLatch.await();
+            for (Runnable runnable : runnableArr) {
+                this.handler.removeCallbacks(runnable);
             }
-            arrayList.add(new zp3(0, max, runnable));
-            return true;
+        } catch (Exception e) {
+            zd4.g(e, false);
         }
+    }
+
+    public void cleanupQueue() {
+        try {
+            this.syncLatch.await();
+            this.handler.removeCallbacksAndMessages(null);
+        } catch (Exception e) {
+            zd4.g(e, false);
+        }
+    }
+
+    public Handler getHandler() {
+        return this.handler;
+    }
+
+    public long getLastTaskTime() {
+        return this.lastTaskTime;
+    }
+
+    public boolean isReady() {
+        return this.syncLatch.getCount() == 0;
+    }
+
+    public boolean postRunnable(Runnable runnable, long j) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            zd4.g(e, false);
+        }
+        Handler handler = this.handler;
+        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
+    }
+
+    public boolean postToFrontRunnable(Runnable runnable) {
+        try {
+            this.syncLatch.await();
+        } catch (Exception e) {
+            zd4.g(e, false);
+        }
+        return this.handler.postAtFrontOfQueue(runnable);
+    }
+
+    public void recycle() {
+        this.handler.getLooper().quit();
     }
 
     @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
+    public void run() {
         Looper.prepare();
-        Handler handler = new Handler(Looper.myLooper(), new yp3());
-        synchronized (this.b) {
-            for (int i = 0; i < this.c.size(); i++) {
-                zp3 zp3Var = (zp3) this.c.get(i);
-                boolean z = zp3Var.a;
-                if (!z) {
-                    handler.postAtTime(zp3Var.b, zp3Var.c);
-                } else if (z) {
-                    handler.postAtFrontOfQueue(zp3Var.b);
-                } else {
-                    handler.sendMessageAtTime(null, zp3Var.c);
-                }
-            }
-            this.c = null;
-            this.a = handler;
-        }
-        this.d.countDown();
-        int i2 = this.e;
-        if (i2 != -1000) {
-            Process.setThreadPriority(i2);
+        this.handler = new Handler(Looper.myLooper(), new wp3(this, (byte) 0));
+        this.syncLatch.countDown();
+        int i = this.threadPriority;
+        if (i != THREAD_PRIORITY_DEFAULT) {
+            Process.setThreadPriority(i);
         }
         Looper.loop();
+    }
+
+    public void sendMessage(Message message, int i) {
+        try {
+            this.syncLatch.await();
+            Handler handler = this.handler;
+            if (i <= 0) {
+                handler.sendMessage(message);
+            } else {
+                handler.sendMessageDelayed(message, i);
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public void handleMessage(Message message) {
+    }
+
+    public boolean postRunnable(Runnable runnable) {
+        this.lastTaskTime = SystemClock.elapsedRealtime();
+        return postRunnable(runnable, 0L);
+    }
+
+    public aq3(String str, int i) {
+        int i2 = indexPointer;
+        indexPointer = i2 + 1;
+        this.index = i2;
+        this.threadPriority = i;
+        setName(str);
+        start();
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class kx implements vf3 {
     public final char a;
@@ -18,27 +18,27 @@ public final class kx implements vf3 {
     }
 
     @Override // vf3
-    public final void a(tpb tpbVar, tpb tpbVar2, int i) {
+    public final void a(vpb vpbVar, vpb vpbVar2, int i) {
         String.valueOf(this.a);
-        y34 y34Var = i == 1 ? new y34((byte) 0) : new y34((byte) 3);
-        fm6 fm6Var = (fm6) tpbVar.f;
-        while (fm6Var != null && fm6Var != tpbVar2) {
-            fm6 fm6Var2 = (fm6) fm6Var.f;
-            y34Var.b(fm6Var);
-            fm6Var = fm6Var2;
+        x34 x34Var = i == 1 ? new x34((byte) 0) : new x34((byte) 3);
+        em6 em6Var = (em6) vpbVar.f;
+        while (em6Var != null && em6Var != vpbVar2) {
+            em6 em6Var2 = (em6) em6Var.f;
+            x34Var.b(em6Var);
+            em6Var = em6Var2;
         }
-        y34Var.g();
-        fm6 fm6Var3 = (fm6) tpbVar.f;
-        y34Var.f = fm6Var3;
-        if (fm6Var3 != null) {
-            fm6Var3.e = y34Var;
+        x34Var.g();
+        em6 em6Var3 = (em6) vpbVar.f;
+        x34Var.f = em6Var3;
+        if (em6Var3 != null) {
+            em6Var3.e = x34Var;
         }
-        y34Var.e = tpbVar;
-        tpbVar.f = y34Var;
-        fm6 fm6Var4 = (fm6) tpbVar.b;
-        y34Var.b = fm6Var4;
-        if (((fm6) y34Var.f) == null) {
-            fm6Var4.d = y34Var;
+        x34Var.e = vpbVar;
+        vpbVar.f = x34Var;
+        em6 em6Var4 = (em6) vpbVar.b;
+        x34Var.b = em6Var4;
+        if (((em6) x34Var.f) == null) {
+            em6Var4.d = x34Var;
         }
     }
 

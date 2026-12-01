@@ -5,7 +5,7 @@ import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class b32 extends GestureDetector.SimpleOnGestureListener {
     public final /* synthetic */ byte a;
@@ -94,11 +94,11 @@ public final class b32 extends GestureDetector.SimpleOnGestureListener {
             default:
                 return super.onFling(motionEvent, motionEvent2, f, f2);
             case 2:
-                wn8 wn8Var = (wn8) viewGroup;
-                if (!wn8Var.f && !wn8Var.h && f >= 600.0f) {
-                    wn8Var.e = false;
-                    wn8Var.h = false;
-                    wn8Var.a(0.0f, f / 6000.0f);
+                xn8 xn8Var = (xn8) viewGroup;
+                if (!xn8Var.f && !xn8Var.h && f >= 600.0f) {
+                    xn8Var.e = false;
+                    xn8Var.h = false;
+                    xn8Var.a(0.0f, f / 6000.0f);
                 }
                 return false;
         }
@@ -147,7 +147,7 @@ public final class b32 extends GestureDetector.SimpleOnGestureListener {
                     }
                 }
                 if (!d32Var.c && !d32Var.d && d32Var.N && (!d32Var.O || d32Var.r != (-d32Var.f) + d32Var.e || d32Var.b(false))) {
-                    if (((Boolean) d32Var.J.i(null)).booleanValue() && d32Var.r == (-d32Var.f) + d32Var.e) {
+                    if (((Boolean) d32Var.J.j(null)).booleanValue() && d32Var.r == (-d32Var.f) + d32Var.e) {
                         d32Var.d = true;
                     } else {
                         float f7 = i;
@@ -178,7 +178,7 @@ public final class b32 extends GestureDetector.SimpleOnGestureListener {
                         } else {
                             if (d32Var.y != null) {
                                 float scrollY = r5.getScrollY() + f3;
-                                d32Var.y.setScrollY((int) aze.a(scrollY, 0.0f, Math.max(r1.getContentHeight(), d32Var.y.getHeight()) - d32Var.e));
+                                d32Var.y.setScrollY((int) bze.a(scrollY, 0.0f, Math.max(r1.getContentHeight(), d32Var.y.getHeight()) - d32Var.e));
                                 if (scrollY < 0.0f) {
                                     d32Var.r -= scrollY;
                                 }
@@ -191,10 +191,10 @@ public final class b32 extends GestureDetector.SimpleOnGestureListener {
                         d32Var.r = f9;
                         if (d32Var.y != null && f9 < (-d32Var.f) + d32Var.e) {
                             float scrollY2 = r1.getScrollY() - ((d32Var.r + d32Var.f) - d32Var.e);
-                            d32Var.y.setScrollY((int) aze.a(scrollY2, 0.0f, Math.max(r3.getContentHeight(), d32Var.y.getHeight()) - d32Var.e));
+                            d32Var.y.setScrollY((int) bze.a(scrollY2, 0.0f, Math.max(r3.getContentHeight(), d32Var.y.getHeight()) - d32Var.e));
                         }
                     }
-                    float a = aze.a(d32Var.r, (-d32Var.f) + d32Var.e, (d32Var.getHeight() - d32Var.f) + d32Var.e);
+                    float a = bze.a(d32Var.r, (-d32Var.f) + d32Var.e, (d32Var.getHeight() - d32Var.f) + d32Var.e);
                     d32Var.r = a;
                     if (d32Var.K && !d32Var.M) {
                         d32Var.r = Math.min(a, (-d32Var.f) + d32Var.e);
@@ -215,32 +215,32 @@ public final class b32 extends GestureDetector.SimpleOnGestureListener {
                 }
                 return false;
             default:
-                wn8 wn8Var = (wn8) viewGroup;
-                if (wn8Var.e || wn8Var.h) {
+                xn8 xn8Var = (xn8) viewGroup;
+                if (xn8Var.e || xn8Var.h) {
                     motionEvent3 = motionEvent2;
                 } else {
-                    if (wn8Var.E || wn8Var.b != 1.0f || f > (-i) || Math.abs(f) < Math.abs(1.5f * f2)) {
+                    if (xn8Var.E || xn8Var.b != 1.0f || f > (-i) || Math.abs(f) < Math.abs(1.5f * f2)) {
                         motionEvent3 = motionEvent2;
                     } else {
                         motionEvent3 = motionEvent2;
-                        if (!wn8Var.d(wn8Var.getChildAt(wn8Var.b > 0.5f ? 1 : 0), motionEvent3)) {
-                            wn8Var.e = true;
+                        if (!xn8Var.d(xn8Var.getChildAt(xn8Var.b > 0.5f ? 1 : 0), motionEvent3)) {
+                            xn8Var.e = true;
                             MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                            while (i2 < wn8Var.getChildCount()) {
-                                wn8Var.getChildAt(i2).dispatchTouchEvent(obtain2);
+                            while (i2 < xn8Var.getChildCount()) {
+                                xn8Var.getChildAt(i2).dispatchTouchEvent(obtain2);
                                 i2++;
                             }
                             obtain2.recycle();
                         }
                     }
-                    wn8Var.h = true;
+                    xn8Var.h = true;
                 }
-                if (wn8Var.e) {
-                    wn8Var.c = -1.0f;
-                    wn8Var.b = 1.0f - Math.max(0.0f, Math.min(1.0f, (motionEvent3.getX() - motionEvent.getX()) / wn8Var.getWidth()));
-                    wn8Var.c(true);
+                if (xn8Var.e) {
+                    xn8Var.c = -1.0f;
+                    xn8Var.b = 1.0f - Math.max(0.0f, Math.min(1.0f, (motionEvent3.getX() - motionEvent.getX()) / xn8Var.getWidth()));
+                    xn8Var.c(true);
                 }
-                return wn8Var.e;
+                return xn8Var.e;
         }
     }
 }

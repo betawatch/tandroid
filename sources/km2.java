@@ -4,7 +4,7 @@ import android.view.KeyEvent;
 import android.view.TextureView;
 import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class km2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -31,14 +31,14 @@ public final /* synthetic */ class km2 implements Runnable {
         switch (b) {
             case 0:
                 mm2 mm2Var = (mm2) ((lm2) obj).b;
-                cdb cdbVar = mm2Var.n;
-                if (cdbVar != null) {
-                    if (cdbVar.k0 == i3 && cdbVar.l0 == i2 && cdbVar.Q == i) {
+                ddb ddbVar = mm2Var.n;
+                if (ddbVar != null) {
+                    if (ddbVar.k0 == i3 && ddbVar.l0 == i2 && ddbVar.Q == i) {
                         return;
                     }
-                    cdbVar.k0 = i3;
-                    cdbVar.l0 = i2;
-                    cdbVar.Q = i;
+                    ddbVar.k0 = i3;
+                    ddbVar.l0 = i2;
+                    ddbVar.Q = i;
                     TextureView textureView = mm2Var.e;
                     if (textureView != null) {
                         textureView.requestLayout();
@@ -73,15 +73,15 @@ public final /* synthetic */ class km2 implements Runnable {
                     throw th;
                 }
             case 2:
-                hn9 hn9Var = (hn9) obj;
-                KeyEvent.Callback I4 = hn9Var.I4(i3);
-                if (I4 instanceof drb) {
-                    hn9Var.v3.a0(i2, i, (drb) I4);
+                in9 in9Var = (in9) obj;
+                KeyEvent.Callback I4 = in9Var.I4(i3);
+                if (I4 instanceof frb) {
+                    in9Var.v3.a0(i2, i, (frb) I4);
                     return;
                 }
                 return;
             default:
-                ((xm9) obj).b.E4(i3, i2, i);
+                ((ym9) obj).b.E4(i3, i2, i);
                 return;
         }
     }

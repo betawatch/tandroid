@@ -1,61 +1,64 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y66 implements RequestDelegate {
+public final /* synthetic */ class y66 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p76 b;
+    public final /* synthetic */ o76 b;
 
-    public /* synthetic */ y66(p76 p76Var, byte b) {
+    public /* synthetic */ y66(o76 o76Var, byte b) {
         this.a = b;
-        this.b = p76Var;
+        this.b = o76Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        p76 p76Var = this.b;
+        o76 o76Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new uj5(p76Var, tLObject, (byte) 28));
-                break;
-            case 1:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    gl.d3(p76Var.y2);
+                if (LaunchActivity.Q() != null) {
+                    lg0 lg0Var = new lg0();
+                    lg0Var.a = true;
+                    o76Var.B2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), lg0Var);
                     break;
                 }
                 break;
+            case 1:
+                o76Var.o2.h(o76Var.S1, false);
+                o76Var.f1();
+                break;
+            case 2:
+                HashSet hashSet = o76Var.p2;
+                p31 Y = p31.Y();
+                if (Y != null) {
+                    m00.v(hashSet.size() == 1 ? ue6.a0(null, null, 2131748889, pw2.p((TLRPC.User) hashSet.iterator().next())) : ue6.G(hashSet.size(), "InviteLinkSent", Integer.valueOf(hashSet.size())), Y, R.raw.voip_invite, 36);
+                    break;
+                }
+                break;
+            case 3:
+                o51 o51Var = o76Var.J2;
+                TLRPC.ChatFull N0 = fg7.s1(o76Var.a).N0(-o76Var.R1);
+                o51Var.c(Math.max(N0.boosts_unrestrict - N0.boosts_applied, 0), false);
+                break;
             default:
-                if (tL_error == null) {
-                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
-                    ArrayList arrayList = new ArrayList();
-                    int min = Math.min(tL_messages_inactiveChats.chats.size(), tL_messages_inactiveChats.dates.size());
-                    int i = 0;
-                    while (true) {
-                        p76 p76Var2 = this.b;
-                        if (i >= min) {
-                            gl.d3(new b76((Object) p76Var2, (Object) arrayList, min, (Object) tL_messages_inactiveChats, (byte) 0));
-                            break;
-                        } else {
-                            TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i);
-                            int currentTime = (ConnectionsManager.getInstance(p76Var2.a).getCurrentTime() - tL_messages_inactiveChats.dates.get(i).intValue()) / 86400;
-                            String G = currentTime < 30 ? ve6.G(currentTime, "Days", new Object[0]) : currentTime < 365 ? ve6.G(currentTime / 30, "Months", new Object[0]) : ve6.G(currentTime / 365, "Years", new Object[0]);
-                            if (ae2.n0(chat)) {
-                                arrayList.add(ve6.a0("InactiveChatSignature", null, 2131748957, ve6.G(chat.participants_count, "Members", new Object[0]), G));
-                            } else if (ae2.T(chat)) {
-                                arrayList.add(ve6.a0("InactiveChannelSignature", null, 2131748958, G));
-                            } else {
-                                arrayList.add(ve6.a0("InactiveChatSignature", null, 2131748957, ve6.G(chat.participants_count, "Members", new Object[0]), G));
-                            }
-                            i++;
-                        }
+                if (ae2.N(o76Var.Z0())) {
+                    if (o76Var.v2.getParent() != null) {
+                        ((ViewGroup) o76Var.v2.getParent()).removeView(o76Var.v2);
                     }
+                    sb sbVar = o76Var.C2;
+                    if (sbVar != null && sbVar.getParent() != null) {
+                        ((ViewGroup) o76Var.C2.getParent()).removeView(o76Var.C2);
+                    }
+                    o76Var.j1.setPadding(0, 0, 0, 0);
+                    break;
                 }
                 break;
         }

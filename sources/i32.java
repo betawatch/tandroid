@@ -4,9 +4,9 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i32 implements jb9, n32 {
+public final /* synthetic */ class i32 implements kb9, n32 {
     public final /* synthetic */ w32 a;
 
     public /* synthetic */ i32(w32 w32Var) {
@@ -20,11 +20,11 @@ public final /* synthetic */ class i32 implements jb9, n32 {
         w32Var.V.b(tL_userContact_old2, z, i, j);
     }
 
-    @Override // jb9
+    @Override // kb9
     public final boolean c(int i, View view) {
         Object O;
         w32 w32Var = this.a;
-        bc9 adapter = w32Var.L.getAdapter();
+        cc9 adapter = w32Var.L.getAdapter();
         s32 s32Var = w32Var.R;
         if (adapter == s32Var) {
             O = s32Var.E(i);

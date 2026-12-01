@@ -1,50 +1,182 @@
 // default package
 
-import java.io.File;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class rr9 implements jr7 {
-    public final int a;
-    public final String b;
-    public boolean c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class rr9 {
+    public static volatile long g;
+    public static volatile long h;
+    public static final HashSet i = new HashSet(Arrays.asList("audio/mpeg3", "audio/mpeg", "audio/ogg", "audio/m4a"));
+    public final long a;
+    public final int c;
+    public int d;
+    public boolean f;
+    public String b = null;
+    public final ArrayList e = new ArrayList();
 
-    public rr9(String str, int i) {
-        this.a = i;
-        this.b = str;
-        nr7.f(i).a(this, nr7.U1);
-        nr7.f(i).a(this, nr7.V1);
-        vd4.H(i).j0(false, ConnectionsManager.FileTypeAudio, str, true);
+    public rr9(int i2) {
+        this.c = i2;
+        this.a = dgc.h(i2).n;
+        SharedPreferences d = d();
+        try {
+            g = d.getLong("hash", 0L);
+            h = d.getLong("lastReload", 0L);
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+        gl.d3(new pr9(this, (byte) 0));
     }
 
-    public final void a() {
-        int i = this.a;
-        nr7.f(i).n(this, nr7.U1);
-        nr7.f(i).n(this, nr7.V1);
+    public final void a(TLRPC.Document document) {
+        if (document == null || c(document.id) != null) {
+            return;
+        }
+        qr9 qr9Var = new qr9();
+        qr9Var.a = document;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        qr9Var.c = i2;
+        qr9Var.d = false;
+        this.e.add(qr9Var);
+        h();
     }
 
-    @Override // jr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.U1) {
-            String str = (String) objArr[0];
-            if (this.c || !str.equals(this.b)) {
+    public final void b() {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        Utilities.e.c(new ko9(this, new ArrayList(this.e), (byte) 3));
+    }
+
+    public final TLRPC.Document c(long j) {
+        ArrayList arrayList = this.e;
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            try {
+                if (arrayList.get(i2) != null && ((qr9) arrayList.get(i2)).a != null && ((qr9) arrayList.get(i2)).a.id == j) {
+                    return ((qr9) arrayList.get(i2)).a;
+                }
+            } catch (Exception e) {
+                zd4.g(e, true);
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public final SharedPreferences d() {
+        if (this.b == null) {
+            this.b = "ringtones_pref_" + this.a;
+        }
+        return a.b.getSharedPreferences(this.b, 0);
+    }
+
+    public final String e(long j) {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 >= arrayList.size()) {
+                return "NoSound";
+            }
+            if (((qr9) arrayList.get(i2)).a != null && ((qr9) arrayList.get(i2)).a.id == j) {
+                if (!TextUtils.isEmpty(((qr9) arrayList.get(i2)).b)) {
+                    return ((qr9) arrayList.get(i2)).b;
+                }
+                ud4.H(this.c);
+                return ud4.J(((qr9) arrayList.get(i2)).a).toString();
+            }
+            i2++;
+        }
+    }
+
+    public final void f(boolean z) {
+        SharedPreferences d = d();
+        int i2 = d.getInt("count", 0);
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        for (int i3 = 0; i3 < i2; i3++) {
+            String string = d.getString("tone_document" + i3, "");
+            String string2 = d.getString("tone_local_path" + i3, "");
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            try {
+                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                qr9 qr9Var = new qr9();
+                qr9Var.a = TLdeserialize;
+                qr9Var.b = string2;
+                int i4 = this.d;
+                this.d = i4 + 1;
+                qr9Var.c = i4;
+                arrayList.add(qr9Var);
+            } catch (Throwable th) {
+                boolean z2 = r11.a;
+                zd4.g(th, true);
+            }
+        }
+        if (z) {
+            gl.d3(new pr9(this, (byte) 1));
+        }
+    }
+
+    public final void g(boolean z) {
+        boolean z2 = z || System.currentTimeMillis() - h > 86400000;
+        TL_account.getSavedRingtones getsavedringtones = new TL_account.getSavedRingtones();
+        getsavedringtones.hash = g;
+        if (z2) {
+            ConnectionsManager.getInstance(this.c).sendRequest(getsavedringtones, new l45(this, (byte) 28));
+            return;
+        }
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        b();
+    }
+
+    public final void h() {
+        SharedPreferences d = d();
+        d.edit().clear().apply();
+        SharedPreferences.Editor edit = d.edit();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 >= arrayList.size()) {
+                edit.putInt("count", i3);
+                edit.apply();
+                or7.f(this.c).k(or7.h5, new Object[0]);
                 return;
             }
-            TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-            TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
-            uploadringtone.file = inputFile;
-            uploadringtone.file_name = inputFile.name;
-            String E = vd4.E(new File(inputFile.name));
-            uploadringtone.mime_type = E;
-            if ("ogg".equals(E)) {
-                uploadringtone.mime_type = "audio/ogg";
-            } else {
-                uploadringtone.mime_type = "audio/mpeg";
+            if (!((qr9) arrayList.get(i2)).d) {
+                i3++;
+                TLRPC.Document document = ((qr9) arrayList.get(i2)).a;
+                String str = ((qr9) arrayList.get(i2)).b;
+                SerializedData serializedData = new SerializedData(document.getObjectSize());
+                document.serializeToStream(serializedData);
+                edit.putString("tone_document" + i2, Utilities.f(serializedData.toByteArray()));
+                if (str != null) {
+                    edit.putString("tone_local_path" + i2, str);
+                }
             }
-            ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new m45(this, (byte) 29));
+            i2++;
         }
     }
 }

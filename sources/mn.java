@@ -5,7 +5,7 @@ import android.os.SystemClock;
 import android.view.Choreographer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class mn implements Choreographer.FrameCallback {
     public final /* synthetic */ byte a;
@@ -23,67 +23,67 @@ public final class mn implements Choreographer.FrameCallback {
         boolean z2;
         switch (this.a) {
             case 0:
-                nn nnVar = (nn) ((m25) ((v07) this.b).b).a;
+                nn nnVar = (nn) ((l25) ((u07) this.b).b).a;
                 long uptimeMillis = SystemClock.uptimeMillis();
                 ArrayList arrayList = nnVar.b;
                 long uptimeMillis2 = SystemClock.uptimeMillis();
                 for (int i = 0; i < arrayList.size(); i++) {
-                    tua tuaVar = (tua) arrayList.get(i);
-                    if (tuaVar != null) {
-                        uqa uqaVar = nnVar.a;
-                        Long l = (Long) uqaVar.get(tuaVar);
+                    uua uuaVar = (uua) arrayList.get(i);
+                    if (uuaVar != null) {
+                        vqa vqaVar = nnVar.a;
+                        Long l = (Long) vqaVar.get(uuaVar);
                         if (l != null) {
                             if (l.longValue() < uptimeMillis2) {
-                                uqaVar.remove(tuaVar);
+                                vqaVar.remove(uuaVar);
                             }
                         }
-                        long j2 = tuaVar.i;
+                        long j2 = uuaVar.i;
                         if (j2 == 0) {
-                            tuaVar.i = uptimeMillis;
-                            tuaVar.g(tuaVar.b);
+                            uuaVar.i = uptimeMillis;
+                            uuaVar.g(uuaVar.b);
                         } else {
                             long j3 = uptimeMillis - j2;
-                            tuaVar.i = uptimeMillis;
-                            float f2 = tuaVar.n;
-                            uua uuaVar = tuaVar.m;
+                            uuaVar.i = uptimeMillis;
+                            float f2 = uuaVar.n;
+                            vua vuaVar = uuaVar.m;
                             if (f2 != Float.MAX_VALUE) {
-                                double d = uuaVar.i;
+                                double d = vuaVar.i;
                                 z = true;
                                 long j4 = j3 / 2;
-                                s1 c = uuaVar.c(tuaVar.b, tuaVar.a, j4);
-                                uua uuaVar2 = tuaVar.m;
-                                uuaVar2.i = tuaVar.n;
-                                tuaVar.n = Float.MAX_VALUE;
-                                s1 c2 = uuaVar2.c(c.a, c.b, j4);
+                                s1 c = vuaVar.c(uuaVar.b, uuaVar.a, j4);
+                                vua vuaVar2 = uuaVar.m;
+                                vuaVar2.i = uuaVar.n;
+                                uuaVar.n = Float.MAX_VALUE;
+                                s1 c2 = vuaVar2.c(c.a, c.b, j4);
                                 f = c2.a;
-                                tuaVar.b = f;
-                                tuaVar.a = c2.b;
+                                uuaVar.b = f;
+                                uuaVar.a = c2.b;
                             } else {
                                 z = true;
-                                s1 c3 = uuaVar.c(tuaVar.b, tuaVar.a, j3);
+                                s1 c3 = vuaVar.c(uuaVar.b, uuaVar.a, j3);
                                 f = c3.a;
-                                tuaVar.b = f;
-                                tuaVar.a = c3.b;
+                                uuaVar.b = f;
+                                uuaVar.a = c3.b;
                             }
-                            float max = Math.max(f, tuaVar.h);
-                            tuaVar.b = max;
-                            tuaVar.b = Math.min(max, tuaVar.g);
-                            float f3 = tuaVar.a;
-                            uua uuaVar3 = tuaVar.m;
-                            if (Math.abs(f3) >= uuaVar3.e || Math.abs(r9 - ((float) uuaVar3.i)) >= uuaVar3.d) {
+                            float max = Math.max(f, uuaVar.h);
+                            uuaVar.b = max;
+                            uuaVar.b = Math.min(max, uuaVar.g);
+                            float f3 = uuaVar.a;
+                            vua vuaVar3 = uuaVar.m;
+                            if (Math.abs(f3) >= vuaVar3.e || Math.abs(r9 - ((float) vuaVar3.i)) >= vuaVar3.d) {
                                 z2 = false;
                             } else {
-                                tuaVar.b = (float) tuaVar.m.i;
-                                tuaVar.a = 0.0f;
+                                uuaVar.b = (float) uuaVar.m.i;
+                                uuaVar.a = 0.0f;
                                 z2 = z;
                             }
-                            float min = Math.min(tuaVar.b, tuaVar.g);
-                            tuaVar.b = min;
-                            float max2 = Math.max(min, tuaVar.h);
-                            tuaVar.b = max2;
-                            tuaVar.g(max2);
+                            float min = Math.min(uuaVar.b, uuaVar.g);
+                            uuaVar.b = min;
+                            float max2 = Math.max(min, uuaVar.h);
+                            uuaVar.b = max2;
+                            uuaVar.g(max2);
                             if (z2) {
-                                tuaVar.e(false);
+                                uuaVar.e(false);
                             }
                         }
                     }
@@ -97,23 +97,23 @@ public final class mn implements Choreographer.FrameCallback {
                     nnVar.e = false;
                 }
                 if (arrayList.size() > 0) {
-                    v07 v07Var = nnVar.d;
-                    if (v07Var == null) {
-                        v07Var = new v07(nnVar.c);
-                        nnVar.d = v07Var;
+                    u07 u07Var = nnVar.d;
+                    if (u07Var == null) {
+                        u07Var = new u07(nnVar.c);
+                        nnVar.d = u07Var;
                     }
-                    ((Choreographer) v07Var.c).postFrameCallback((mn) v07Var.d);
+                    ((Choreographer) u07Var.c).postFrameCallback((mn) u07Var.d);
                     break;
                 }
                 break;
             default:
-                isb isbVar = ((ksb) this.b).a;
-                if (isbVar != null) {
-                    Handler handler = isbVar.getHandler();
-                    if (handler != null && isbVar.b.get()) {
+                ksb ksbVar = ((msb) this.b).a;
+                if (ksbVar != null) {
+                    Handler handler = ksbVar.getHandler();
+                    if (handler != null && ksbVar.b.get()) {
                         handler.sendMessage(handler.obtainMessage(0));
                     }
-                    if (((ksb) this.b).a.T) {
+                    if (((msb) this.b).a.T) {
                         Choreographer.getInstance().postFrameCallback(this);
                         break;
                     }

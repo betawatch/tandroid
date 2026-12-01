@@ -1,31 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class t86 extends u1 {
-    public final /* synthetic */ byte b = 1;
+public final class t86 extends EditText {
+    public final /* synthetic */ byte a;
 
-    public /* synthetic */ t86(Context context) {
-        super(context, (byte) 9);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ t86(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                super.dispatchDraw(canvas);
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
                 break;
             default:
-                super.dispatchDraw(canvas);
-                invalidate();
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
                 break;
         }
-    }
-
-    public t86(z86 z86Var, Context context) {
-        super(context, (byte) 9);
+        return super.onTouchEvent(motionEvent);
     }
 }

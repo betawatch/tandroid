@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class q31 {
     public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
@@ -58,21 +58,21 @@ public abstract class q31 {
         return sb.toString();
     }
 
-    public static ce9 b(du4 du4Var, ArrayList arrayList) {
-        mr5 p = pr5.p();
+    public static de9 b(cu4 cu4Var, ArrayList arrayList) {
+        lr5 p = or5.p();
         for (int i = 0; i < arrayList.size(); i++) {
             Bundle bundle = (Bundle) arrayList.get(i);
             bundle.getClass();
-            p.c(du4Var.apply(bundle));
+            p.c(cu4Var.apply(bundle));
         }
         return p.f();
     }
 
-    public static ArrayList c(Collection collection, du4 du4Var) {
+    public static ArrayList c(Collection collection, cu4 cu4Var) {
         ArrayList arrayList = new ArrayList(collection.size());
         Iterator it = collection.iterator();
         while (it.hasNext()) {
-            arrayList.add((Bundle) du4Var.apply(it.next()));
+            arrayList.add((Bundle) cu4Var.apply(it.next()));
         }
         return arrayList;
     }

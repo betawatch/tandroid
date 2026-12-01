@@ -1,17 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class sg8 extends oo6 {
-    public final /* synthetic */ PhotoViewer L;
+public final class sg8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ PhotoViewer c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sg8(PhotoViewer photoViewer, Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, kr6 kr6Var) {
-        super(context, i, bitmap, bitmap2, i2, kr6Var);
-        this.L = photoViewer;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ sg8(PhotoViewer photoViewer, int i, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = i;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        byte b2 = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                tg8 tg8Var = photoViewer.O1;
+                tg8Var.e.setVisibility(0);
+                FrameLayout frameLayout = tg8Var.r;
+                frameLayout.setVisibility(0);
+                frameLayout.setTranslationY(gl.M(18.0f));
+                ViewPropertyAnimator translationY = frameLayout.animate().alpha(1.0f).translationY(0.0f);
+                q53 q53Var = q53.h;
+                zo8.t(translationY, q53Var, 320L);
+                tg8Var.x.animate().alpha(1.0f).translationX(0.0f).setInterpolator(q53Var).setDuration(320L).start();
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
+                break;
+            default:
+                photoViewer.t4 = b2;
+                photoViewer.p6 = null;
+                photoViewer.n6 = -1;
+                break;
+        }
     }
 }

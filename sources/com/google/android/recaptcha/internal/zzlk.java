@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzlk extends alb implements hu4 {
+final class zzlk extends blb implements gu4 {
     int zza;
     final /* synthetic */ zzly zzb;
     final /* synthetic */ String zzc;
@@ -24,9 +24,9 @@ final class zzlk extends alb implements hu4 {
         return zzlkVar;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlk) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzlk) create((zzhk) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0107, code lost:
@@ -83,10 +83,10 @@ final class zzlk extends alb implements hu4 {
             if (xq2Var != null) {
                 ((yq2) xq2Var).P(zza3);
             }
-            a = l3f.a(zza3);
+            a = m3f.a(zza3);
         }
         if (i == 0) {
-            l3f.b(obj);
+            m3f.b(obj);
             zzhkVar = (zzhk) this.zzd;
             zzdj zzn = this.zzb.zzn();
             zzmc zzmcVar = zzmc.zzd;
@@ -95,11 +95,11 @@ final class zzlk extends alb implements hu4 {
             zza = zzn.zza(zzmcVar, this);
         } else if (i == 1) {
             zzhkVar = (zzhk) this.zzd;
-            l3f.b(obj);
+            m3f.b(obj);
             zza = obj;
         } else if (i == 2) {
             zzhkVar = (zzhk) this.zzd;
-            l3f.b(obj);
+            m3f.b(obj);
             zza2 = obj;
             if (!((Boolean) zza2).booleanValue()) {
                 zzly zzlyVar2 = this.zzb;
@@ -112,18 +112,18 @@ final class zzlk extends alb implements hu4 {
             this.zza = 5;
         } else if (i == 3) {
             zzhkVar = (zzhk) this.zzd;
-            l3f.b(obj);
+            m3f.b(obj);
             zzu = obj;
             this.zzd = null;
             this.zza = 4;
         } else if (i == 4) {
-            l3f.b(obj);
+            m3f.b(obj);
             xq2 zzz2 = this.zzb.zzz();
             this.zzd = null;
             this.zza = 5;
         } else {
             if (i != 5) {
-                l3f.b(obj);
+                m3f.b(obj);
                 h = obj;
                 zzxx zzxxVar = (zzxx) h;
                 zzxw zzf = zzxx.zzf();
@@ -138,8 +138,8 @@ final class zzlk extends alb implements hu4 {
                 a = zzf.zzk();
                 return new cj9(a);
             }
-            l3f.b(obj);
-            yq2 a2 = g4e.a();
+            m3f.b(obj);
+            yq2 a2 = h4e.a();
             zzly zzlyVar3 = this.zzb;
             map2 = zzlyVar3.zzd;
             String str2 = this.zzc;
@@ -149,7 +149,7 @@ final class zzlk extends alb implements hu4 {
             byte[] zzd = ((zzzf) zzf4.zzk()).zzd();
             String zzi = zzpp.zzh().zzi(zzd, 0, zzd.length);
             zzD = zzlyVar3.zzD();
-            j0e.b(zzD.zzb(), new zzlj(zzlyVar3, zzi, null));
+            k0e.b(zzD.zzb(), new zzlj(zzlyVar3, zzi, null));
             this.zza = 6;
             h = a2.h(this);
         }

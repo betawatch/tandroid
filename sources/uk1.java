@@ -2,7 +2,7 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class uk1 implements Iterator {
     public final int a;
@@ -11,7 +11,7 @@ public final class uk1 implements Iterator {
 
     public uk1(char c, char c2) {
         this.a = c2;
-        boolean z = vu5.b(c, c2) <= 0;
+        boolean z = uu5.b(c, c2) <= 0;
         this.b = z;
         this.c = z ? c : c2;
     }
@@ -28,7 +28,7 @@ public final class uk1 implements Iterator {
             this.c = i + 1;
         } else {
             if (!this.b) {
-                b95.m();
+                a95.m();
                 return null;
             }
             this.b = false;

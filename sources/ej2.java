@@ -4,7 +4,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ej2 {
     public final RectF a = new RectF();
@@ -41,7 +41,7 @@ public final class ej2 {
         this.g = 0.0f;
         this.h = 5.0f;
         this.p = 1.0f;
-        this.t = nr7.d4;
+        this.t = or7.d4;
         paint.setStrokeCap(Paint.Cap.SQUARE);
         paint.setAntiAlias(true);
         paint.setStyle(Paint.Style.STROKE);

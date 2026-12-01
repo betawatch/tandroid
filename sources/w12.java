@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w12 {
     public final /* synthetic */ byte a;
@@ -23,16 +23,16 @@ public final /* synthetic */ class w12 {
                 x12Var.g(canvas, rectF);
                 break;
             case 1:
-                tb9 tb9Var = (tb9) x12Var.y;
-                int width = tb9Var.getWidth();
-                int height = tb9Var.getHeight();
-                if ((tb9Var.getParent() instanceof ViewGroup) && ((ViewGroup) tb9Var.getParent()).getClipChildren()) {
+                ub9 ub9Var = (ub9) x12Var.y;
+                int width = ub9Var.getWidth();
+                int height = ub9Var.getHeight();
+                if ((ub9Var.getParent() instanceof ViewGroup) && ((ViewGroup) ub9Var.getParent()).getClipChildren()) {
                     canvas.clipRect(0, 0, width, height);
                 }
-                if (tb9Var.getClipToPadding()) {
-                    canvas.clipRect(tb9Var.getPaddingLeft(), tb9Var.getPaddingTop(), width - tb9Var.getPaddingRight(), height - tb9Var.getPaddingBottom());
+                if (ub9Var.getClipToPadding()) {
+                    canvas.clipRect(ub9Var.getPaddingLeft(), ub9Var.getPaddingTop(), width - ub9Var.getPaddingRight(), height - ub9Var.getPaddingBottom());
                 }
-                tb9Var.e(canvas, rectF);
+                ub9Var.e(canvas, rectF);
                 break;
             default:
                 x12Var.f(canvas, rectF);

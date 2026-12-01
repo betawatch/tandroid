@@ -1,12 +1,105 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t74 implements du4 {
-    public final /* synthetic */ int a;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+import android.view.TextureView;
+import java.util.ArrayList;
 
-    @Override // du4
-    public final Object apply(Object obj) {
-        return Integer.valueOf(this.a);
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class t74 implements clc, y30, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
+    public final /* synthetic */ y74 a;
+
+    public t74(y74 y74Var) {
+        this.a = y74Var;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        y74 y74Var = this.a;
+        sf2 sf2Var = y74Var.s0;
+        if (sf2Var != null) {
+            sf2Var.execute(new oq1((Object) this, (Object) surfaceTexture, i, i2, (byte) 5));
+            return;
+        }
+        Surface surface = new Surface(surfaceTexture);
+        y74Var.q1(surface);
+        y74Var.U = surface;
+        y74Var.f1(i, i2);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        y74 y74Var = this.a;
+        ArrayList arrayList = y74Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((rkc) ((jkc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
+                return false;
+            }
+        }
+        sf2 sf2Var = y74Var.s0;
+        if (sf2Var != null) {
+            sf2Var.execute(new zw3(this, surfaceTexture));
+            return true;
+        }
+        y74Var.q1(null);
+        y74Var.f1(0, 0);
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        y74 y74Var = this.a;
+        sf2 sf2Var = y74Var.s0;
+        if (sf2Var != null) {
+            sf2Var.execute(new zs(this, surfaceTexture, i, i2));
+        } else {
+            y74Var.f1(i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        y74 y74Var = this.a;
+        sf2 sf2Var = y74Var.s0;
+        if (sf2Var != null) {
+            sf2Var.execute(new h14(this, surfaceTexture, (byte) 9));
+            return;
+        }
+        ArrayList arrayList = y74Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((rkc) ((jkc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
+        }
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
+        this.a.f1(i2, i3);
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
+        y74 y74Var = this.a;
+        if (y74Var.W) {
+            y74Var.q1(surfaceHolder.getSurface());
+        }
+    }
+
+    @Override // android.view.SurfaceHolder.Callback
+    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+        y74 y74Var = this.a;
+        if (y74Var.W) {
+            y74Var.q1(null);
+        }
+        y74Var.f1(0, 0);
     }
 }

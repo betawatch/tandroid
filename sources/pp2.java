@@ -8,9 +8,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pp2 implements qhc, uv7, rhc {
+public final /* synthetic */ class pp2 implements thc, vv7, uhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ aq2 b;
 
@@ -19,14 +19,14 @@ public final /* synthetic */ class pp2 implements qhc, uv7, rhc {
         this.b = aq2Var;
     }
 
-    @Override // rhc
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
+    @Override // uhc
+    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
         boolean z;
         long j;
         boolean z2;
         boolean z3;
         int i = aq2.L1;
-        Object obj = fdcVar.H;
+        Object obj = hdcVar.H;
         boolean z4 = obj instanceof TLRPC.Chat;
         aq2 aq2Var = this.b;
         boolean z5 = true;
@@ -34,7 +34,7 @@ public final /* synthetic */ class pp2 implements qhc, uv7, rhc {
             if (obj instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) obj;
                 long j2 = user.id;
-                boolean v = ogc.v(user);
+                boolean v = rgc.v(user);
                 TLRPC.Chat chat = aq2Var.l1;
                 z = chat != null && ((user.bot && user.bot_can_edit) || ae2.y(27, chat));
                 j = j2;
@@ -53,8 +53,8 @@ public final /* synthetic */ class pp2 implements qhc, uv7, rhc {
         z3 = V;
         z2 = false;
         if (z) {
-            ix5 I = ix5.I(aq2Var.c, null, view);
-            I.b(R.drawable.msg_cancel, ve6.M0(2131751872, null), new qm1(aq2Var, z2, z3, j, (byte) 2), true);
+            hx5 I = hx5.I(aq2Var.c, null, view);
+            I.b(R.drawable.msg_cancel, ue6.M0(2131751872, null), new qm1(aq2Var, z2, z3, j, (byte) 2), true);
             I.Z(aq2Var.q1.d.Z0(view, true));
             I.c0();
             return Boolean.valueOf(z5);
@@ -63,36 +63,36 @@ public final /* synthetic */ class pp2 implements qhc, uv7, rhc {
         return Boolean.valueOf(z5);
     }
 
-    @Override // qhc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+    @Override // thc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         long j;
         TLRPC.Chat chat;
         byte b = this.a;
         aq2 aq2Var = this.b;
-        fdc fdcVar = (fdc) obj;
+        hdc hdcVar = (hdc) obj;
         View view = (View) obj2;
         switch (b) {
             case 0:
-                aq2Var.B0(fdcVar);
+                aq2Var.B0(hdcVar);
                 break;
             case 1:
             default:
                 int i = aq2.L1;
-                aq2Var.y0(fdcVar);
+                aq2Var.y0(hdcVar);
                 break;
             case 2:
                 int i2 = aq2.L1;
-                aq2Var.B0(fdcVar);
+                aq2Var.B0(hdcVar);
                 break;
             case 3:
                 int i3 = aq2.L1;
                 e eVar = aq2Var.p1;
-                if (!aq2Var.y0(fdcVar)) {
-                    int i4 = fdcVar.d;
+                if (!aq2Var.y0(hdcVar)) {
+                    int i4 = hdcVar.d;
                     boolean z = false;
                     if (i4 != 101) {
                         if (i4 != 100) {
-                            Object obj3 = fdcVar.H;
+                            Object obj3 = hdcVar.H;
                             if (obj3 instanceof TLRPC.Chat) {
                                 TLRPC.Chat chat2 = (TLRPC.Chat) obj3;
                                 z = ae2.V(chat2);
@@ -110,9 +110,9 @@ public final /* synthetic */ class pp2 implements qhc, uv7, rhc {
                                         break;
                                     }
                                 } else {
-                                    mz5 mz5Var = new mz5(aq2Var.getContext(), chat, null, aq2Var.p1, aq2Var.H0);
-                                    mz5Var.o1 = new p31((FrameLayout) aq2Var.b, aq2Var.H0);
-                                    mz5Var.show();
+                                    lz5 lz5Var = new lz5(aq2Var.getContext(), chat, null, aq2Var.p1, aq2Var.H0);
+                                    lz5Var.o1 = new p31((FrameLayout) aq2Var.b, aq2Var.H0);
+                                    lz5Var.show();
                                     break;
                                 }
                             } else {
@@ -135,10 +135,10 @@ public final /* synthetic */ class pp2 implements qhc, uv7, rhc {
                                     eVar.presentFragment(new ov1(bundle));
                                 } else if (ae2.a(chat)) {
                                     ov1 ov1Var2 = new ov1(bundle);
-                                    rq4.a(ov1Var2, ui7.a(j, fg7.s1(aq2Var.a).Y3.getLong(sw6.n(chat.id, "forumlasttopic"), 1L)));
+                                    qq4.a(ov1Var2, ui7.a(j, fg7.s1(aq2Var.a).Y3.getLong(rw6.n(chat.id, "forumlasttopic"), 1L)));
                                     eVar.presentFragment(ov1Var2);
                                 } else {
-                                    eVar.presentFragment(new w4c(bundle));
+                                    eVar.presentFragment(new y4c(bundle));
                                 }
                                 aq2Var.dismiss();
                                 break;
@@ -151,11 +151,11 @@ public final /* synthetic */ class pp2 implements qhc, uv7, rhc {
                     } else {
                         aq2Var.m1 = !aq2Var.m1;
                         fg7.s1(aq2Var.a).s5(aq2Var.k1, aq2Var.m1);
-                        if (!(view instanceof ypb)) {
+                        if (!(view instanceof aqb)) {
                             aq2Var.q1.d.g3.O(false);
                             break;
                         } else {
-                            ((ypb) view).getCheckBox().c(aq2Var.m1, true);
+                            ((aqb) view).getCheckBox().c(aq2Var.m1, true);
                             break;
                         }
                     }
@@ -164,15 +164,15 @@ public final /* synthetic */ class pp2 implements qhc, uv7, rhc {
         }
     }
 
-    @Override // uv7
-    public final e8d q0(View view, e8d e8dVar) {
-        b8d b8dVar = e8dVar.a;
-        lt5 f = b8dVar.f(527);
+    @Override // vv7
+    public final f8d q0(View view, f8d f8dVar) {
+        c8d c8dVar = f8dVar.a;
+        kt5 f = c8dVar.f(527);
         aq2 aq2Var = this.b;
         aq2Var.J1 = f;
-        aq2Var.K1 = b8dVar.f(519);
+        aq2Var.K1 = c8dVar.f(519);
         aq2Var.v1.j(gl.M(56.0f) + aq2Var.J1.b, aq2Var.J1.d, false);
         aq2Var.x1.invalidate();
-        return e8d.b;
+        return f8d.b;
     }
 }

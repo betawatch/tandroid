@@ -2,7 +2,7 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ut extends x01 {
     public final /* synthetic */ byte d = 0;
@@ -10,9 +10,9 @@ public final class ut extends x01 {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object g;
 
-    public ut(yu1 yu1Var, a87 a87Var, yc2 yc2Var) {
+    public ut(yu1 yu1Var, z77 z77Var, yc2 yc2Var) {
         this.g = yu1Var;
-        this.e = a87Var;
+        this.e = z77Var;
         this.f = yc2Var;
     }
 
@@ -20,9 +20,9 @@ public final class ut extends x01 {
     public final void b() {
         switch (this.d) {
             case 0:
-                yl5 yl5Var = (yl5) this.e;
-                yl5Var.c.m(yl5Var.w, true);
-                View view = yl5Var.s;
+                xl5 xl5Var = (xl5) this.e;
+                xl5Var.c.m(xl5Var.w, true);
+                View view = xl5Var.s;
                 if (view != null) {
                     view.invalidate();
                 }
@@ -58,20 +58,20 @@ public final class ut extends x01 {
         switch (b) {
             case 0:
                 u96 u96Var = (u96) obj3;
-                yl5 yl5Var = (yl5) obj2;
-                yl5Var.getClass();
-                q96 q96Var = yl5Var.c;
+                xl5 xl5Var = (xl5) obj2;
+                xl5Var.getClass();
+                q96 q96Var = xl5Var.c;
                 aw awVar = (aw) obj;
-                yl5Var.s = awVar != null ? awVar.b : null;
-                q96Var.m(yl5Var.w, true);
+                xl5Var.s = awVar != null ? awVar.b : null;
+                q96Var.m(xl5Var.w, true);
                 if (awVar != null) {
-                    yl5Var.w = q96.j(awVar.d, u96Var.i, 0.0f);
-                    int w0 = ctb.w0(null, ctb.Ce, false);
-                    yl5Var.w.g(ctb.p1(0.8f, w0), ctb.p1(1.3f, w0), ctb.p1(1.0f, w0), ctb.p1(4.0f, w0));
-                    yl5Var.w.x.setStrokeWidth(gl.O(1.25f));
-                    q96Var.b(yl5Var.w, awVar);
+                    xl5Var.w = q96.j(awVar.d, u96Var.i, 0.0f);
+                    int w0 = etb.w0(null, etb.Ce, false);
+                    xl5Var.w.g(etb.p1(0.8f, w0), etb.p1(1.3f, w0), etb.p1(1.0f, w0), etb.p1(4.0f, w0));
+                    xl5Var.w.x.setStrokeWidth(gl.O(1.25f));
+                    q96Var.b(xl5Var.w, awVar);
                 }
-                View view = yl5Var.s;
+                View view = xl5Var.s;
                 if (view != null) {
                     view.invalidate();
                 }
@@ -79,7 +79,7 @@ public final class ut extends x01 {
                 break;
             default:
                 ov1 ov1Var = ((yu1) obj3).a;
-                ov1Var.pc = ((a87) obj2).e1();
+                ov1Var.pc = ((z77) obj2).e1();
                 ov1Var.qc = 0;
                 ov1Var.rc = null;
                 ((yc2) obj).invalidate();
@@ -87,8 +87,8 @@ public final class ut extends x01 {
         }
     }
 
-    public ut(yl5 yl5Var, aw awVar, u96 u96Var) {
-        this.e = yl5Var;
+    public ut(xl5 xl5Var, aw awVar, u96 u96Var) {
+        this.e = xl5Var;
         this.f = awVar;
         this.g = u96Var;
     }

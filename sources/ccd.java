@@ -1,18 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ccd implements zd0 {
-    public final /* synthetic */ d35 a;
+public abstract class ccd {
+    public static final ExecutorService a;
 
-    public ccd(d35 d35Var) {
-        this.a = d35Var;
-    }
-
-    @Override // zd0
-    public final void a(boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        ud9 ud9Var = this.a.y;
-        ud9Var.sendMessage(ud9Var.obtainMessage(1, valueOf));
+    static {
+        su7 su7Var = new su7();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), su7Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

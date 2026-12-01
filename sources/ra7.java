@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ra7 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -25,10 +25,10 @@ public final /* synthetic */ class ra7 implements RequestDelegate {
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
         byte b2 = 4;
-        byte b3 = 6;
+        byte b3 = 5;
         byte b4 = 2;
         byte b5 = 3;
-        byte b6 = 5;
+        byte b6 = 6;
         final byte b7 = 1;
         final byte b8 = 0;
         final fg7 fg7Var = this.b;
@@ -40,7 +40,7 @@ public final /* synthetic */ class ra7 implements RequestDelegate {
                 } else if (tLObject instanceof TLRPC.TL_help_termsOfServiceUpdate) {
                     TLRPC.TL_help_termsOfServiceUpdate tL_help_termsOfServiceUpdate = (TLRPC.TL_help_termsOfServiceUpdate) tLObject;
                     fg7Var.y2 = tL_help_termsOfServiceUpdate.expires;
-                    gl.d3(new tq6((Object) fg7Var, (Object) tL_help_termsOfServiceUpdate, (byte) 27));
+                    gl.d3(new sq6((Object) fg7Var, (Object) tL_help_termsOfServiceUpdate, (byte) 27));
                 } else {
                     fg7Var.y2 = fg7Var.getConnectionsManager().getCurrentTime() + 3600;
                 }
@@ -65,8 +65,8 @@ public final /* synthetic */ class ra7 implements RequestDelegate {
                     if (X1 != null) {
                         TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
                         ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
-                        TLRPC.PhotoSize x = vd4.x(arrayList, 100, false, null, false);
-                        TLRPC.PhotoSize x2 = vd4.x(arrayList, 1000, false, null, false);
+                        TLRPC.PhotoSize x = ud4.x(arrayList, 100, false, null, false);
+                        TLRPC.PhotoSize x2 = ud4.x(arrayList, 1000, false, null, false);
                         TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
                         X1.photo = tL_userProfilePhoto;
                         tL_userProfilePhoto.photo_id = tL_photos_photo.photo.id;
@@ -151,14 +151,14 @@ public final /* synthetic */ class ra7 implements RequestDelegate {
                 fg7Var.getClass();
                 if (tLObject != null) {
                     fg7Var.Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new ae7(fg7Var, b3));
+                    gl.d3(new ae7(fg7Var, b6));
                     break;
                 }
                 break;
             case 11:
                 if (tLObject != null) {
                     fg7Var.Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new ae7(fg7Var, b6));
+                    gl.d3(new ae7(fg7Var, b3));
                     break;
                 }
                 break;
@@ -185,7 +185,7 @@ public final /* synthetic */ class ra7 implements RequestDelegate {
                 }
                 break;
             case 16:
-                gl.d3(new mb7(fg7Var, tLObject, b6));
+                gl.d3(new mb7(fg7Var, tLObject, b3));
                 break;
             case 17:
                 if (tLObject instanceof Vector) {
@@ -196,7 +196,7 @@ public final /* synthetic */ class ra7 implements RequestDelegate {
                         b8++;
                     }
                     vi7 messagesStorage = fg7Var.getMessagesStorage();
-                    messagesStorage.a.c(new zg7(messagesStorage, arrayList5, new vb7(fg7Var, b4), b6));
+                    messagesStorage.a.c(new ah7(messagesStorage, arrayList5, new vb7(fg7Var, b4), b6));
                     break;
                 } else if (tLObject instanceof TLRPC.TL_messages_dialogFilters) {
                     TLRPC.TL_messages_dialogFilters tL_messages_dialogFilters = (TLRPC.TL_messages_dialogFilters) tLObject;
@@ -209,10 +209,10 @@ public final /* synthetic */ class ra7 implements RequestDelegate {
                         gl.d3(new vb7(fg7Var, b5));
                     }
                     vi7 messagesStorage2 = fg7Var.getMessagesStorage();
-                    messagesStorage2.a.c(new zg7(messagesStorage2, tL_messages_dialogFilters.filters, new vb7(fg7Var, b2), b6));
+                    messagesStorage2.a.c(new ah7(messagesStorage2, tL_messages_dialogFilters.filters, new vb7(fg7Var, b2), b6));
                     break;
                 } else {
-                    gl.d3(new vb7(fg7Var, b6));
+                    gl.d3(new vb7(fg7Var, b3));
                     break;
                 }
             case 18:
@@ -375,7 +375,7 @@ public final /* synthetic */ class ra7 implements RequestDelegate {
                 break;
             default:
                 fg7Var.getClass();
-                gl.d3(new mb7(fg7Var, tLObject, b3));
+                gl.d3(new mb7(fg7Var, tLObject, b6));
                 break;
         }
     }

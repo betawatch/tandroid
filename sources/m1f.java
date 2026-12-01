@@ -1,63 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class m1f extends lce {
-    private static final m1f zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
+public final class m1f implements hv7 {
+    public static final m1f a = new m1f();
 
     static {
-        m1f m1fVar = new m1f();
-        zzb = m1fVar;
-        lce.k(m1f.class, m1fVar);
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)));
     }
 
-    public static /* synthetic */ void n(m1f m1fVar, boolean z) {
-        m1fVar.zzd |= 8;
-        m1fVar.zzh = z;
-    }
-
-    public static /* synthetic */ void o(m1f m1fVar, int i) {
-        m1fVar.zzd |= 16;
-        m1fVar.zzi = i;
-    }
-
-    public static /* synthetic */ void p(m1f m1fVar, long j) {
-        m1fVar.zzd |= 4;
-        m1fVar.zzg = j;
-    }
-
-    public static /* synthetic */ void q(m1f m1fVar) {
-        m1fVar.zzd |= 2;
-        m1fVar.zzf = true;
-    }
-
-    public static e1f r() {
-        return (e1f) zzb.f();
-    }
-
-    @Override // lce
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new dle(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new m1f();
-        }
-        if (i2 == 4) {
-            return new e1f(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

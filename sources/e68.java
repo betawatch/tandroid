@@ -1,70 +1,34 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.p;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e68 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class e68 extends c4 {
+    public static final Parcelable.Creator<e68> CREATOR = new ffd(4);
+    public String a;
+    public pd1 b;
+    public UserAddress c;
+    public m78 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
-    public /* synthetic */ e68(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final p pVar = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new Runnable() { // from class: m68
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        p pVar2 = pVar;
-                        switch (b3) {
-                            case 0:
-                                pVar2.p0(tLObject2);
-                                break;
-                            default:
-                                pVar2.r0(tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                gl.d3(new k68(pVar, tL_error, tLObject, b2));
-                break;
-            case 2:
-                gl.d3(new cp7(pVar, tL_error, (byte) 29));
-                break;
-            default:
-                final byte b3 = 1;
-                gl.d3(new Runnable() { // from class: m68
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        p pVar2 = pVar;
-                        switch (b32) {
-                            case 0:
-                                pVar2.p0(tLObject2);
-                                break;
-                            default:
-                                pVar2.r0(tLObject2);
-                                break;
-                        }
-                    }
-                });
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 1, this.a);
+        y3f.k(parcel, 2, this.b, i);
+        y3f.k(parcel, 3, this.c, i);
+        y3f.k(parcel, 4, this.d, i);
+        y3f.l(parcel, 5, this.e);
+        y3f.b(parcel, 6, this.f);
+        y3f.l(parcel, 7, this.h);
+        y3f.b(parcel, 8, this.n);
+        y3f.s(parcel, r);
     }
 }

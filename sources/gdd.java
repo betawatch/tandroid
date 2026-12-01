@@ -1,27 +1,26 @@
 // default package
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class gdd {
-    public final byte a;
+public final class gdd extends c4 {
+    public static final Parcelable.Creator<gdd> CREATOR = new lbd((byte) 11);
+    public final int a;
+    public final tdd b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public gdd(int i) {
+    public gdd(int i, tdd tddVar) {
         this.a = i;
+        this.b = tddVar;
     }
 
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        y3f.k(parcel, 2, this.b, i);
+        y3f.s(parcel, r);
     }
-
-    public abstract void a(Status status);
-
-    public abstract void b(RuntimeException runtimeException);
-
-    public abstract void c(pob pobVar, boolean z);
-
-    public abstract void d(dcd dcdVar);
 }

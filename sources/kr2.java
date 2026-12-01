@@ -4,9 +4,9 @@ import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kr2 implements ny9 {
+public final /* synthetic */ class kr2 implements oy9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class kr2 implements ny9 {
         this.b = obj;
     }
 
-    @Override // ny9
+    @Override // oy9
     public final Bundle c() {
         byte b = this.a;
         Object obj = this.b;
@@ -31,15 +31,15 @@ public final /* synthetic */ class kr2 implements ny9 {
                 bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) mr2Var.g.clone());
                 return bundle;
             case 1:
-                jr4 jr4Var = (jr4) obj;
-                while (jr4.v(jr4Var.u())) {
+                ir4 ir4Var = (ir4) obj;
+                while (ir4.v(ir4Var.u())) {
                 }
-                jr4Var.L.e(b66.ON_STOP);
+                ir4Var.L.e(a66.ON_STOP);
                 return new Bundle();
             case 2:
-                return ((js4) obj).Y();
+                return ((is4) obj).Y();
             default:
-                return hy9.a((hy9) obj);
+                return iy9.a((iy9) obj);
         }
     }
 }

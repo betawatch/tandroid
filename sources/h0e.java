@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class h0e implements gv7 {
-    public static final h0e a = new h0e();
-
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public final class h0e {
+    public static uzd a(Object obj, Object obj2) {
+        uzd uzdVar = (uzd) obj;
+        uzd uzdVar2 = (uzd) obj2;
+        if (!uzdVar2.isEmpty()) {
+            if (!uzdVar.a) {
+                if (uzdVar.isEmpty()) {
+                    uzdVar = new uzd();
+                } else {
+                    uzd uzdVar3 = new uzd(uzdVar);
+                    uzdVar3.a = true;
+                    uzdVar = uzdVar3;
+                }
+            }
+            uzdVar.b();
+            if (!uzdVar2.isEmpty()) {
+                uzdVar.putAll(uzdVar2);
+            }
         }
-        throw null;
+        return uzdVar;
     }
 }

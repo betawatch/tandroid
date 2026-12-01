@@ -4,16 +4,16 @@ import android.content.Context;
 import android.widget.FrameLayout;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class p5 extends zy0 {
     public final List O1;
-    public final zx4 P1;
-    public oec Q1;
+    public final yx4 P1;
+    public qec Q1;
 
-    public p5(Context context, ysb ysbVar, zx4 zx4Var, List list) {
-        super(context, null, false, false, 2, ysbVar);
-        this.P1 = zx4Var;
+    public p5(Context context, atb atbVar, yx4 yx4Var, List list) {
+        super(context, null, false, false, 2, atbVar);
+        this.P1 = yx4Var;
         this.O1 = list;
         this.q1 = 0.2f;
         this.B1 = false;
@@ -23,10 +23,10 @@ public final class p5 extends zy0 {
         this.j1.setPadding(this.s0, gl.M(9.0f), this.s0, gl.M(64.0f));
         this.j1.setOnItemClickListener(new m5((byte) 0));
         this.j1.setOverScrollMode(2);
-        o51 o51Var = new o51(ysbVar, context, true);
+        o51 o51Var = new o51(atbVar, context, true);
         o51Var.setOnClickListener(new k1(this, (byte) 2));
-        o51Var.i(ve6.M0(2131747550, null), false, true);
-        FrameLayout.LayoutParams d = uxe.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
+        o51Var.i(ue6.M0(2131747548, null), false, true);
+        FrameLayout.LayoutParams d = vxe.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
         int i = d.leftMargin;
         int i2 = this.s0;
         d.leftMargin = i + i2;
@@ -36,11 +36,11 @@ public final class p5 extends zy0 {
     }
 
     @Override // zy0
-    public final sb9 B0(tb9 tb9Var) {
-        oec oecVar = new oec(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 3), this.H0);
-        this.Q1 = oecVar;
-        oecVar.r = false;
-        return oecVar;
+    public final tb9 B0(ub9 ub9Var) {
+        qec qecVar = new qec(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 3), this.H0);
+        this.Q1 = qecVar;
+        qecVar.r = false;
+        return qecVar;
     }
 
     @Override // zy0
@@ -49,6 +49,6 @@ public final class p5 extends zy0 {
         if (list == null) {
             return null;
         }
-        return ve6.G(list.size(), "Gift2AuctionsAcquiredGifts", new Object[0]);
+        return ue6.G(list.size(), "Gift2AuctionsAcquiredGifts", new Object[0]);
     }
 }

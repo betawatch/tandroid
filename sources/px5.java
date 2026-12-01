@@ -2,91 +2,19 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class px5 extends yec {
-    public int b;
-    public Object c;
-    public final /* synthetic */ byte d;
-    public final Iterator e;
-    public final /* synthetic */ Object f;
+public final class px5 extends c8c {
+    public final /* synthetic */ cu4 b;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public px5(zfa zfaVar) {
-        this();
-        this.d = (byte) 1;
-        this.f = zfaVar;
-        this.e = zfaVar.a.iterator();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public px5(Iterator it, cu4 cu4Var) {
+        super(it);
+        this.b = cu4Var;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        Object next;
-        x1f.p(this.b != 4);
-        int F = yo8.F(this.b);
-        if (F == 0) {
-            return true;
-        }
-        if (F != 2) {
-            this.b = 4;
-            byte b = this.d;
-            Object obj = null;
-            Object obj2 = this.f;
-            Iterator it = this.e;
-            switch (b) {
-                case 0:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((fo8) obj2).apply(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                default:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((zfa) obj2).b.contains(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-            }
-            this.c = obj;
-            if (this.b != 3) {
-                this.b = 1;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            b95.m();
-            return null;
-        }
-        this.b = 2;
-        Object obj = this.c;
-        this.c = null;
-        return obj;
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public px5(Iterator it, fo8 fo8Var) {
-        this();
-        this.d = (byte) 0;
-        this.e = it;
-        this.f = fo8Var;
-    }
-
-    public px5() {
-        super((byte) 0);
-        this.b = 2;
+    @Override // c8c
+    public final Object a(Object obj) {
+        return this.b.apply(obj);
     }
 }

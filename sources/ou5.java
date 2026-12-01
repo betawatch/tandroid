@@ -1,15 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.List;
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface ou5 {
-    Object a(t93 t93Var);
-
-    Object b(dy2 dy2Var);
-
-    Object c(tt4 tt4Var, dy2 dy2Var);
-
-    mo4 d();
-
-    Object e(hu4 hu4Var, dy2 dy2Var);
+public interface ou5 extends List, RandomAccess {
 }

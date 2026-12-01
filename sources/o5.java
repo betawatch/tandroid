@@ -3,17 +3,17 @@
 import android.content.Context;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class o5 extends FrameLayout {
     public static final /* synthetic */ int c = 0;
-    public final ysb a;
+    public final atb a;
     public final int b;
 
-    public o5(int i, ysb ysbVar, Context context) {
+    public o5(int i, atb atbVar, Context context) {
         super(context);
         this.b = i;
-        this.a = ysbVar;
+        this.a = atbVar;
         setPadding(gl.M(18.0f), gl.M(9.0f), gl.M(18.0f), gl.M(9.0f));
     }
 }

@@ -3,38 +3,38 @@
 import android.app.Activity;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class qj1 extends FrameLayout {
-    public final tec a;
-    public final ysb b;
+    public final vec a;
+    public final atb b;
     public final int c;
     public final int d;
     public final yd e;
     public final /* synthetic */ sj1 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qj1(sj1 sj1Var, Activity activity, int i, int i2, int i3, yd ydVar, ysb ysbVar) {
+    public qj1(sj1 sj1Var, Activity activity, int i, int i2, int i3, yd ydVar, atb atbVar) {
         super(activity);
         this.f = sj1Var;
         this.d = i;
         this.c = i2;
-        this.b = ysbVar;
+        this.b = atbVar;
         this.e = ydVar;
-        tec tecVar = new tec(activity, i2, i3, true, new c(this, (byte) 25), new fe1((Object) this, (byte) 3), null, ysbVar);
-        this.a = tecVar;
+        vec vecVar = new vec(activity, i2, i3, true, new c(this, (byte) 25), new fe1((Object) this, (byte) 3), null, atbVar);
+        this.a = vecVar;
         setClipChildren(false);
         setClipToPadding(false);
-        tecVar.setClipToPadding(false);
-        tecVar.y1(gl.M(12.0f), gl.M(16.0f), false);
-        tecVar.g3.r = false;
-        tecVar.setCaptureSectionsDecoratorAllowed(true);
-        tecVar.setOverScrollMode(0);
-        addView(tecVar, uxe.c(-1.0f, -1));
-        tecVar.setOnScrollListener(new pj1(this, ydVar, (byte) 0));
-        k15 k15Var = sj1Var.x.d1;
-        if (k15Var != null) {
-            k15Var.b(tecVar);
+        vecVar.setClipToPadding(false);
+        vecVar.y1(gl.M(12.0f), gl.M(16.0f), false);
+        vecVar.g3.r = false;
+        vecVar.setCaptureSectionsDecoratorAllowed(true);
+        vecVar.setOverScrollMode(0);
+        addView(vecVar, vxe.c(-1.0f, -1));
+        vecVar.setOnScrollListener(new pj1(this, ydVar, (byte) 0));
+        j15 j15Var = sj1Var.x.d1;
+        if (j15Var != null) {
+            j15Var.b(vecVar);
         }
     }
 

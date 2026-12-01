@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ht3 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final long e;
+public final /* synthetic */ class ht3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ it3 b;
 
-    public ht3(String str, int i, int i2, int i3, long j) {
-        this.a = str;
-        this.c = i;
-        this.b = i2;
-        this.d = i3;
-        this.e = j;
+    public /* synthetic */ ht3(it3 it3Var, byte b) {
+        this.a = b;
+        this.b = it3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        it3 it3Var = this.b;
+        switch (b) {
+            case 0:
+                if (it3Var.L > 0) {
+                    it3Var.dualToggleShape();
+                    try {
+                        it3Var.performHapticFeedback(0, 1);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            default:
+                it3Var.focusToPoint((int) it3Var.J, (int) it3Var.K);
+                break;
+        }
     }
 }

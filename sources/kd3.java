@@ -5,12 +5,12 @@ import j$.util.concurrent.ConcurrentHashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class kd3 {
-    public static final ce9 q;
-    public final bxb a;
-    public final zwb b;
+    public static final de9 q;
+    public final dxb a;
+    public final bxb b;
     public final mf0 c;
     public final long d;
     public final long e;
@@ -22,15 +22,15 @@ public final class kd3 {
     public final long k;
     public final boolean l;
     public final long m;
-    public final tr5 n;
+    public final sr5 n;
     public final ConcurrentHashMap o;
     public long p;
 
     static {
-        nr5 nr5Var = pr5.b;
+        mr5 mr5Var = or5.b;
         Object[] objArr = {"file", "content", "data", "android.resource", "rawresource", "asset"};
-        n0f.a(6, objArr);
-        q = pr5.o(6, objArr);
+        o0f.a(6, objArr);
+        q = or5.o(6, objArr);
     }
 
     public kd3(mf0 mf0Var, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z, Map map) {
@@ -45,31 +45,31 @@ public final class kd3 {
         a(i3, i, "maxBufferMs", "minBufferMs");
         a(i4, i2, "maxBufferForLocalPlaybackMs", "minBufferForLocalPlaybackMs");
         a(0, 0, "backBufferDurationMs", "0");
-        this.a = new bxb();
-        this.b = new zwb();
+        this.a = new dxb();
+        this.b = new bxb();
         this.c = mf0Var;
-        this.d = jhc.T(i);
-        this.e = jhc.T(i2);
-        this.f = jhc.T(i3);
-        this.g = jhc.T(i4);
-        this.h = jhc.T(i5);
-        this.i = jhc.T(i6);
-        this.j = jhc.T(i7);
-        this.k = jhc.T(i8);
+        this.d = mhc.T(i);
+        this.e = mhc.T(i2);
+        this.f = mhc.T(i3);
+        this.g = mhc.T(i4);
+        this.h = mhc.T(i5);
+        this.i = mhc.T(i6);
+        this.j = mhc.T(i7);
+        this.k = mhc.T(i8);
         this.l = z;
-        this.m = jhc.T(0L);
+        this.m = mhc.T(0L);
         this.o = new ConcurrentHashMap();
-        this.n = tr5.b(map);
+        this.n = sr5.b(map);
         this.p = -1L;
     }
 
     public static void a(int i, int i2, String str, String str2) {
-        x1f.i(i >= i2, "%s cannot be less than %s", str, str2);
+        y1f.i(i >= i2, "%s cannot be less than %s", str, str2);
     }
 
-    public final int b(wk8 wk8Var) {
+    public final int b(yk8 yk8Var) {
         int i;
-        jd3 jd3Var = (jd3) this.o.get(wk8Var);
+        jd3 jd3Var = (jd3) this.o.get(yk8Var);
         jd3Var.getClass();
         synchronized (jd3Var) {
             i = jd3Var.d;
@@ -87,7 +87,7 @@ public final class kd3 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean c(ld6 ld6Var) {
+    public final boolean c(kd6 kd6Var) {
         boolean z;
         long j;
         long j2;
@@ -97,20 +97,20 @@ public final class kd3 {
         boolean z2;
         boolean z3;
         int i;
-        wk8 wk8Var = ld6Var.a;
-        jd3 jd3Var = (jd3) this.o.get(wk8Var);
+        yk8 yk8Var = kd6Var.a;
+        jd3 jd3Var = (jd3) this.o.get(yk8Var);
         jd3Var.getClass();
-        int b = b(wk8Var);
-        jd3 jd3Var2 = (jd3) this.o.get(wk8Var);
+        int b = b(yk8Var);
+        jd3 jd3Var2 = (jd3) this.o.get(yk8Var);
         jd3Var2.getClass();
         boolean z4 = b >= jd3Var2.c;
-        if (wk8Var.equals(wk8.c)) {
+        if (yk8Var.equals(yk8.c)) {
             return !z4;
         }
-        cxb cxbVar = ld6Var.b;
-        ew6 ew6Var = cxbVar.m(cxbVar.g(ld6Var.c.a, this.b).c, this.a, 0L).b.b;
-        if (ew6Var != null) {
-            String scheme = ew6Var.a.getScheme();
+        exb exbVar = kd6Var.b;
+        dw6 dw6Var = exbVar.m(exbVar.g(kd6Var.c.a, this.b).c, this.a, 0L).b.b;
+        if (dw6Var != null) {
+            String scheme = dw6Var.a.getScheme();
             if (TextUtils.isEmpty(scheme) || q.contains(scheme)) {
                 z = true;
                 if (z) {
@@ -120,12 +120,12 @@ public final class kd3 {
                     j = this.e;
                     j2 = this.g;
                 }
-                f = ld6Var.e;
+                f = kd6Var.e;
                 if (f > 1.0f) {
-                    j = Math.min(jhc.D(j, f), j2);
+                    j = Math.min(mhc.D(j, f), j2);
                 }
                 max = Math.max(j, 500000L);
-                j3 = ld6Var.d;
+                j3 = kd6Var.d;
                 if (j3 >= max) {
                     boolean z5 = z ? this.l : false;
                     Runtime runtime = Runtime.getRuntime();
@@ -141,10 +141,10 @@ public final class kd3 {
                             z3 = (z5 && z2) || !z4;
                             jd3Var.b = z3;
                             if (!z3 && z5 && !z2) {
-                                ald.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
+                                bld.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
                             }
-                            if (!jd3Var.b && ld6Var.d < 500000) {
-                                ald.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
+                            if (!jd3Var.b && kd6Var.d < 500000) {
+                                bld.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
                             }
                         }
                     }
@@ -152,10 +152,10 @@ public final class kd3 {
                     if (z5) {
                         jd3Var.b = z3;
                         if (!z3) {
-                            ald.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
+                            bld.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
                         }
                         if (!jd3Var.b) {
-                            ald.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
+                            bld.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
                         }
                     }
                     jd3Var.b = z3;
@@ -172,11 +172,11 @@ public final class kd3 {
         z = false;
         if (z) {
         }
-        f = ld6Var.e;
+        f = kd6Var.e;
         if (f > 1.0f) {
         }
         max = Math.max(j, 500000L);
-        j3 = ld6Var.d;
+        j3 = kd6Var.d;
         if (j3 >= max) {
         }
         return jd3Var.b;

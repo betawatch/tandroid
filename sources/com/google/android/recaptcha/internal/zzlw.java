@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzlw extends alb implements hu4 {
+final class zzlw extends blb implements gu4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -20,14 +20,14 @@ final class zzlw extends alb implements hu4 {
         return new zzlw(this.zzc, this.zzd, dy2Var);
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlw) create((yy2) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzlw) create((yy2) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:14:0x003b, code lost:
     
-        if (c6f.a(20000, r12, r11) != r3) goto L16;
+        if (d6f.a(20000, r12, r11) != r3) goto L16;
      */
     /* JADX WARN: Code restructure failed: missing block: B:15:0x006d, code lost:
     
@@ -46,20 +46,20 @@ final class zzlw extends alb implements hu4 {
         zy2 zy2Var = zy2.a;
         try {
             if (i == 0) {
-                l3f.b(obj);
+                m3f.b(obj);
                 zzly zzlyVar = this.zzc;
                 this.zzb = 1;
             } else {
                 if (i != 1) {
                     if (i == 2) {
-                        l3f.b(obj);
-                        return jec.a;
+                        m3f.b(obj);
+                        return lec.a;
                     }
                     zzcg zzcgVar = (zzcg) this.zza;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     throw zzcgVar;
                 }
-                l3f.b(obj);
+                m3f.b(obj);
             }
             zzlv zzlvVar = new zzlv(this.zzc, this.zzd, null);
             this.zzb = 2;

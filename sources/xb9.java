@@ -1,29 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class xb9 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 
-    public final void a(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        this.f = this.b <= f4 + 0.5f;
-        this.e = 0.0f;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public abstract class xb9 extends ub9 {
+    public boolean f3;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ub9
+    public final void N0(Canvas canvas, RectF rectF, long j) {
+        super.N0(canvas, rectF, j);
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof wb9) {
+                float x = childAt.getX();
+                float y = childAt.getY();
+                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
+                    canvas.save();
+                    canvas.translate(x, y);
+                    y7b y7bVar = (y7b) ((wb9) childAt);
+                    if (y7bVar.M) {
+                        y7bVar.b(canvas, this);
+                    }
+                    canvas.restore();
+                }
+            }
+        }
     }
 
-    public final float b() {
-        if (this.f) {
-            return this.c;
+    @Override // ub9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        this.f3 = false;
+        for (int i = 0; i < getChildCount(); i++) {
+            if (getChildAt(i) instanceof wb9) {
+                wb9 wb9Var = (wb9) getChildAt(i);
+                canvas.save();
+                canvas.translate(wb9Var.getX(), wb9Var.getY());
+                y7b y7bVar = (y7b) wb9Var;
+                if (y7bVar.M) {
+                    y7bVar.b(canvas, this);
+                }
+                canvas.restore();
+            }
         }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (this.f3) {
+            return;
+        }
+        super.invalidate();
+        this.f3 = true;
     }
 }

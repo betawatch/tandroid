@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ae7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -79,7 +79,7 @@ public final /* synthetic */ class ae7 implements Runnable {
                 fg7Var.g2 = null;
                 break;
             case 14:
-                ae4.b("cleanup: isUpdating = false");
+                zd4.b("cleanup: isUpdating = false");
                 fg7Var.getConnectionsManager().setIsUpdating(false);
                 fg7Var.N0.b();
                 fg7Var.O0.clear();
@@ -91,8 +91,8 @@ public final /* synthetic */ class ae7 implements Runnable {
                 fg7Var.t0.b();
                 break;
             case 15:
-                fg7Var.getNotificationCenter().k(nr7.R2, new Object[0]);
-                fg7Var.getNotificationCenter().k(nr7.N2, new Object[0]);
+                fg7Var.getNotificationCenter().k(or7.R2, new Object[0]);
+                fg7Var.getNotificationCenter().k(or7.N2, new Object[0]);
                 fg7Var.getNotificationCenter().k(3, new Object[0]);
                 break;
             case 16:

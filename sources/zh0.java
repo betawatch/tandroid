@@ -6,7 +6,7 @@ import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zh0 {
     public static zh0 m;
@@ -44,7 +44,7 @@ public final class zh0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return "";
         }
     }
@@ -53,7 +53,7 @@ public final class zh0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return 0;
         }
     }
@@ -94,7 +94,7 @@ public final class zh0 {
         }
         this.h = true;
         this.g = false;
-        new pl5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
+        new ol5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
     }
 
     public final void b(boolean z) {
@@ -105,16 +105,16 @@ public final class zh0 {
         this.j = true;
         this.k = 0.0f;
         final byte b2 = 0;
-        nr7.e().k(nr7.U4, new Object[0]);
+        or7.e().k(or7.U4, new Object[0]);
         if (!TextUtils.isEmpty(this.f)) {
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new shc(this) { // from class: yh0
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new vhc(this) { // from class: yh0
                 public final /* synthetic */ zh0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // shc
+                @Override // vhc
                 public final void a(Object obj) {
                     byte b3 = b2;
                     zh0 zh0Var = this.b;
@@ -124,18 +124,18 @@ public final class zh0 {
                             break;
                         default:
                             zh0Var.k = ((Float) obj).floatValue();
-                            nr7.e().k(nr7.U4, new Object[0]);
+                            or7.e().k(or7.U4, new Object[0]);
                             break;
                     }
                 }
-            }, new shc(this) { // from class: yh0
+            }, new vhc(this) { // from class: yh0
                 public final /* synthetic */ zh0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // shc
+                @Override // vhc
                 public final void a(Object obj) {
                     byte b3 = b;
                     zh0 zh0Var = this.b;
@@ -145,7 +145,7 @@ public final class zh0 {
                             break;
                         default:
                             zh0Var.k = ((Float) obj).floatValue();
-                            nr7.e().k(nr7.U4, new Object[0]);
+                            or7.e().k(or7.U4, new Object[0]);
                             break;
                     }
                 }

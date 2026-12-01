@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gzd implements gv7 {
-    public static final gzd a = new gzd();
+public final class gzd implements y0e {
+    public y0e[] a;
 
-    static {
-        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)));
+    @Override // y0e
+    public final boolean zza(Class cls) {
+        for (y0e y0eVar : this.a) {
+            if (y0eVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // y0e
+    public final p4e zzb(Class cls) {
+        for (y0e y0eVar : this.a) {
+            if (y0eVar.zza(cls)) {
+                return y0eVar.zzb(cls);
+            }
         }
-        throw null;
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

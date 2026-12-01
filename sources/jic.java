@@ -1,35 +1,59 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jic implements shc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ OutputSerializedData b;
+public final class jic extends c4 {
+    public static final Parcelable.Creator<jic> CREATOR = new a0e(7);
+    public final String a;
+    public final String b;
 
-    public /* synthetic */ jic(OutputSerializedData outputSerializedData, byte b) {
-        this.a = b;
-        this.b = outputSerializedData;
+    public jic(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // shc
-    public final void a(Object obj) {
-        byte b = this.a;
-        OutputSerializedData outputSerializedData = this.b;
-        switch (b) {
-            case 0:
-                outputSerializedData.writeInt64(((Long) obj).longValue());
-                break;
-            case 1:
-                outputSerializedData.writeInt32(((Integer) obj).intValue());
-                break;
-            case 2:
-                outputSerializedData.writeByteArray((byte[]) obj);
-                break;
-            default:
-                outputSerializedData.writeString((String) obj);
-                break;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str = this.a;
+            if (str != null) {
+                jSONObject.put("adTagUrl", str);
+            }
+            String str2 = this.b;
+            if (str2 != null) {
+                jSONObject.put("adsResponse", str2);
+            }
+        } catch (JSONException unused) {
         }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof jic)) {
+            return false;
+        }
+        jic jicVar = (jic) obj;
+        return ee1.d(this.a, jicVar.a) && ee1.d(this.b, jicVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 2, this.a);
+        y3f.l(parcel, 3, this.b);
+        y3f.s(parcel, r);
     }
 }

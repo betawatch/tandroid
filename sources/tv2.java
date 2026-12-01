@@ -8,7 +8,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class tv2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class tv2 implements Runnable {
         synchronized (pw2Var.c) {
             pw2Var.b = false;
         }
-        pw2Var.getNotificationCenter().k(nr7.N, new Object[0]);
+        pw2Var.getNotificationCenter().k(or7.N, new Object[0]);
     }
 
     @Override // java.lang.Runnable
@@ -53,7 +53,7 @@ public final /* synthetic */ class tv2 implements Runnable {
                         int i2 = 0;
                         while (true) {
                             if (i2 < 4) {
-                                TLRPC.User f = bgc.h(i2).f();
+                                TLRPC.User f = dgc.h(i2).f();
                                 if (f != null) {
                                     if (account.name.equals("" + f.id)) {
                                         if (i2 == pw2Var.currentAccount) {
@@ -95,7 +95,7 @@ public final /* synthetic */ class tv2 implements Runnable {
             case 1:
                 pw2 pw2Var2 = this.b;
                 if (r11.a) {
-                    ae4.b("force import contacts");
+                    zd4.b("force import contacts");
                 }
                 pw2Var2.F(new HashMap(), true, true, true, true, false, false);
                 return;
@@ -106,7 +106,7 @@ public final /* synthetic */ class tv2 implements Runnable {
                 pw2 pw2Var3 = this.b;
                 if (pw2Var3.e()) {
                     if (r11.a) {
-                        ae4.b("detected contacts change");
+                        zd4.b("detected contacts change");
                     }
                     pw2Var3.F(pw2.q(pw2Var3.Z), true, false, true, false, true, false);
                     return;
@@ -136,7 +136,7 @@ public final /* synthetic */ class tv2 implements Runnable {
                 return;
             case 8:
                 vi7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.c(new vh7(messagesStorage, z, b));
+                messagesStorage.a.c(new uh7(messagesStorage, z, b));
                 return;
             default:
                 pw2 pw2Var6 = this.b;

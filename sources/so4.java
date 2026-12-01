@@ -6,15 +6,14 @@ import org.telegram.tgnet.TLObject;
 public final class so4 extends ey2 {
     public /* synthetic */ Object a;
     public int b;
-    public final /* synthetic */ jl4 c;
-    public jl4 d;
-    public no4 e;
-    public zw9 f;
+    public final /* synthetic */ t07 c;
+    public t07 d;
+    public mo4 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public so4(jl4 jl4Var, dy2 dy2Var) {
+    public so4(t07 t07Var, dy2 dy2Var) {
         super(dy2Var);
-        this.c = jl4Var;
+        this.c = t07Var;
     }
 
     @Override // ag0

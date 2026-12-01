@@ -1,22 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class vs9 {
-    public long a = Long.MIN_VALUE;
-    public long b = Long.MIN_VALUE;
-    public long c = Long.MIN_VALUE;
-    public long d;
+    public final boolean a;
+    public final ByteBuffer b;
+    public final MediaCodec.BufferInfo c;
 
-    public vs9(long j) {
-        this.d = j;
-    }
-
-    public final long a() {
-        long j = this.c;
-        if (j == Long.MIN_VALUE) {
-            return 0L;
-        }
-        return Math.max(1L, this.d) + j;
+    public vs9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = z;
+        this.b = byteBuffer;
+        this.c = bufferInfo;
     }
 }

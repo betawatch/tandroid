@@ -5,195 +5,195 @@ import android.os.SystemClock;
 import android.util.SparseArray;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class kb3 implements pk8, d37, vs3 {
-    public final xlb a;
-    public final zwb b;
-    public final bxb c;
+public final class kb3 implements rk8, c37, us3 {
+    public final ylb a;
+    public final bxb b;
+    public final dxb c;
     public final dp d;
     public final SparseArray e;
     public ib6 f;
-    public z74 h;
-    public zlb n;
+    public y74 h;
+    public amb n;
     public boolean r;
 
-    public kb3(xlb xlbVar) {
-        xlbVar.getClass();
-        this.a = xlbVar;
-        this.f = new ib6(jhc.z().getThread());
-        zwb zwbVar = new zwb();
-        this.b = zwbVar;
-        this.c = new bxb();
+    public kb3(ylb ylbVar) {
+        ylbVar.getClass();
+        this.a = ylbVar;
+        this.f = new ib6(mhc.z().getThread());
+        bxb bxbVar = new bxb();
+        this.b = bxbVar;
+        this.c = new dxb();
         dp dpVar = new dp();
-        dpVar.a = zwbVar;
-        nr5 nr5Var = pr5.b;
-        dpVar.b = ce9.e;
-        dpVar.c = he9.h;
+        dpVar.a = bxbVar;
+        mr5 mr5Var = or5.b;
+        dpVar.b = de9.e;
+        dpVar.c = ie9.h;
         this.d = dpVar;
         this.e = new SparseArray();
     }
 
-    @Override // pk8
-    public final void A(int i, qk8 qk8Var, qk8 qk8Var2) {
+    @Override // rk8
+    public final void A(int i, sk8 sk8Var, sk8 sk8Var2) {
         if (i == 1) {
             this.r = false;
         }
-        z74 z74Var = this.h;
-        z74Var.getClass();
+        y74 y74Var = this.h;
+        y74Var.getClass();
         dp dpVar = this.d;
-        dpVar.d = dp.e(z74Var, (pr5) dpVar.b, (z27) dpVar.e, (zwb) dpVar.a);
+        dpVar.d = dp.e(y74Var, (or5) dpVar.b, (y27) dpVar.e, (bxb) dpVar.a);
         tj Q = Q();
-        V(Q, 11, new hb3(Q, i, qk8Var, qk8Var2));
+        V(Q, 11, new hb3(Q, i, sk8Var, sk8Var2));
     }
 
-    @Override // pk8
-    public final void B(rw6 rw6Var) {
+    @Override // rk8
+    public final void B(qw6 qw6Var) {
         tj Q = Q();
-        V(Q, 14, new gb3(Q, rw6Var, (byte) 11));
+        V(Q, 14, new gb3(Q, qw6Var, (byte) 11));
     }
 
-    @Override // pk8
-    public final void C(rw6 rw6Var) {
+    @Override // rk8
+    public final void C(qw6 qw6Var) {
         tj Q = Q();
-        V(Q, 15, new jb3(Q, rw6Var, (byte) 5));
+        V(Q, 15, new jb3(Q, qw6Var, (byte) 5));
     }
 
-    @Override // pk8
-    public final void D(cxb cxbVar, int i) {
-        z74 z74Var = this.h;
-        z74Var.getClass();
+    @Override // rk8
+    public final void D(exb exbVar, int i) {
+        y74 y74Var = this.h;
+        y74Var.getClass();
         dp dpVar = this.d;
-        dpVar.d = dp.e(z74Var, (pr5) dpVar.b, (z27) dpVar.e, (zwb) dpVar.a);
-        dpVar.s(z74Var.y0());
+        dpVar.d = dp.e(y74Var, (or5) dpVar.b, (y27) dpVar.e, (bxb) dpVar.a);
+        dpVar.s(y74Var.y0());
         tj Q = Q();
         V(Q, 0, new jb3(Q, i));
     }
 
-    @Override // pk8
-    public final void E(l74 l74Var) {
-        z27 z27Var;
-        tj Q = (!(l74Var instanceof l74) || (z27Var = l74Var.r) == null) ? Q() : R(z27Var);
-        V(Q, 10, new kv2(Q, l74Var, (byte) 26));
+    @Override // rk8
+    public final void E(k74 k74Var) {
+        y27 y27Var;
+        tj Q = (!(k74Var instanceof k74) || (y27Var = k74Var.r) == null) ? Q() : R(y27Var);
+        V(Q, 10, new kv2(Q, k74Var, (byte) 26));
     }
 
-    @Override // pk8
-    public final void F(l74 l74Var) {
-        z27 z27Var;
-        tj Q = (!(l74Var instanceof l74) || (z27Var = l74Var.r) == null) ? Q() : R(z27Var);
-        V(Q, 10, new ku2(Q, l74Var, (byte) 15));
+    @Override // rk8
+    public final void F(k74 k74Var) {
+        y27 y27Var;
+        tj Q = (!(k74Var instanceof k74) || (y27Var = k74Var.r) == null) ? Q() : R(y27Var);
+        V(Q, 10, new ku2(Q, k74Var, (byte) 15));
     }
 
-    @Override // pk8
-    public final void G(ce9 ce9Var) {
+    @Override // rk8
+    public final void G(de9 de9Var) {
         tj Q = Q();
-        V(Q, 27, new gb3(Q, ce9Var, (byte) 0));
+        V(Q, 27, new gb3(Q, de9Var, (byte) 0));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void H(int i, boolean z) {
         tj Q = Q();
         V(Q, -1, new kv2(Q, z, i, (byte) 19));
     }
 
-    @Override // vs3
-    public final void I(int i, z27 z27Var) {
-        tj T = T(i, z27Var);
+    @Override // us3
+    public final void I(int i, y27 y27Var) {
+        tj T = T(i, y27Var);
         V(T, 1027, new gb3(T, (byte) 26));
     }
 
-    @Override // pk8
-    public final void J(ck8 ck8Var) {
+    @Override // rk8
+    public final void J(ek8 ek8Var) {
         tj Q = Q();
-        V(Q, 12, new kv2(Q, ck8Var, (byte) 17));
+        V(Q, 12, new kv2(Q, ek8Var, (byte) 17));
     }
 
-    @Override // pk8
-    public final void K(nk8 nk8Var) {
+    @Override // rk8
+    public final void K(pk8 pk8Var) {
         tj Q = Q();
-        V(Q, 13, new jb3(Q, nk8Var, (byte) 8));
+        V(Q, 13, new jb3(Q, pk8Var, (byte) 8));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void L(gj7 gj7Var) {
         tj Q = Q();
         V(Q, 28, new kv2(Q, gj7Var, (byte) 21));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void M(int i, int i2) {
         tj U = U();
         V(U, 24, new gb3(U, i, i2));
     }
 
-    @Override // vs3
-    public final void N(int i, z27 z27Var, tk2 tk2Var) {
-        tj T = T(i, z27Var);
+    @Override // us3
+    public final void N(int i, y27 y27Var, tk2 tk2Var) {
+        tj T = T(i, y27Var);
         V(T, 1023, new jb3(T, tk2Var, (byte) 3));
     }
 
-    @Override // d37
-    public final void O(int i, z27 z27Var, pd6 pd6Var, nw6 nw6Var, int i2) {
-        tj T = T(i, z27Var);
-        V(T, 1000, new gb3(T, pd6Var, nw6Var, i2));
+    @Override // c37
+    public final void O(int i, y27 y27Var, od6 od6Var, mw6 mw6Var, int i2) {
+        tj T = T(i, y27Var);
+        V(T, 1000, new gb3(T, od6Var, mw6Var, i2));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void P(boolean z) {
         tj Q = Q();
         V(Q, 7, new kv2(Q, z));
     }
 
     public final tj Q() {
-        return R((z27) this.d.d);
+        return R((y27) this.d.d);
     }
 
-    public final tj R(z27 z27Var) {
+    public final tj R(y27 y27Var) {
         this.h.getClass();
-        cxb cxbVar = z27Var == null ? null : (cxb) ((he9) this.d.c).get(z27Var);
-        if (z27Var != null && cxbVar != null) {
-            return S(cxbVar, cxbVar.g(z27Var.a, this.b).c, z27Var);
+        exb exbVar = y27Var == null ? null : (exb) ((ie9) this.d.c).get(y27Var);
+        if (y27Var != null && exbVar != null) {
+            return S(exbVar, exbVar.g(y27Var.a, this.b).c, y27Var);
         }
         int l0 = this.h.l0();
-        cxb y0 = this.h.y0();
+        exb y0 = this.h.y0();
         if (l0 >= y0.o()) {
-            y0 = cxb.a;
+            y0 = exb.a;
         }
         return S(y0, l0, null);
     }
 
-    public final tj S(cxb cxbVar, int i, z27 z27Var) {
-        z27 z27Var2 = cxbVar.p() ? null : z27Var;
+    public final tj S(exb exbVar, int i, y27 y27Var) {
+        y27 y27Var2 = exbVar.p() ? null : y27Var;
         this.a.getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = cxbVar.equals(this.h.y0()) && i == this.h.l0();
+        boolean z = exbVar.equals(this.h.y0()) && i == this.h.l0();
         long j = 0;
-        if (z27Var2 == null || !z27Var2.c()) {
+        if (y27Var2 == null || !y27Var2.c()) {
             if (z) {
                 j = this.h.Y();
-            } else if (!cxbVar.p()) {
-                j = jhc.i0(cxbVar.m(i, this.c, 0L).k);
+            } else if (!exbVar.p()) {
+                j = mhc.i0(exbVar.m(i, this.c, 0L).k);
             }
-        } else if (z && this.h.k0() == z27Var2.b && this.h.L() == z27Var2.c) {
+        } else if (z && this.h.k0() == y27Var2.b && this.h.L() == y27Var2.c) {
             j = this.h.k();
         }
-        return new tj(elapsedRealtime, cxbVar, i, z27Var2, j, this.h.y0(), this.h.l0(), (z27) this.d.d, this.h.k(), this.h.o());
+        return new tj(elapsedRealtime, exbVar, i, y27Var2, j, this.h.y0(), this.h.l0(), (y27) this.d.d, this.h.k(), this.h.o());
     }
 
-    public final tj T(int i, z27 z27Var) {
+    public final tj T(int i, y27 y27Var) {
         this.h.getClass();
-        if (z27Var != null) {
-            return ((cxb) ((he9) this.d.c).get(z27Var)) != null ? R(z27Var) : S(cxb.a, i, z27Var);
+        if (y27Var != null) {
+            return ((exb) ((ie9) this.d.c).get(y27Var)) != null ? R(y27Var) : S(exb.a, i, y27Var);
         }
-        cxb y0 = this.h.y0();
+        exb y0 = this.h.y0();
         if (i >= y0.o()) {
-            y0 = cxb.a;
+            y0 = exb.a;
         }
         return S(y0, i, null);
     }
 
     public final tj U() {
-        return R((z27) this.d.f);
+        return R((y27) this.d.f);
     }
 
     public final void V(tj tjVar, int i, fb6 fb6Var) {
@@ -201,168 +201,168 @@ public final class kb3 implements pk8, d37, vs3 {
         this.f.e(i, fb6Var);
     }
 
-    public final void W(z74 z74Var, Looper looper) {
-        x1f.p(this.h == null || ((pr5) this.d.b).isEmpty());
-        this.h = z74Var;
+    public final void W(y74 y74Var, Looper looper) {
+        y1f.p(this.h == null || ((or5) this.d.b).isEmpty());
+        this.h = y74Var;
         this.n = this.a.a(looper, null);
         ib6 ib6Var = this.f;
-        r82 r82Var = new r82((Object) this, (Object) z74Var, (byte) 19);
-        xlb xlbVar = this.a;
-        x1f.p(xlbVar != null);
-        this.f = new ib6(ib6Var.d, looper, looper.getThread(), xlbVar, r82Var, ib6Var.i);
+        r82 r82Var = new r82((Object) this, (Object) y74Var, (byte) 19);
+        ylb ylbVar = this.a;
+        y1f.p(ylbVar != null);
+        this.f = new ib6(ib6Var.d, looper, looper.getThread(), ylbVar, r82Var, ib6Var.i);
     }
 
-    @Override // pk8
-    public final void a(klc klcVar) {
+    @Override // rk8
+    public final void a(nlc nlcVar) {
         tj U = U();
-        V(U, 25, new ib3(U, klcVar));
+        V(U, 25, new ib3(U, nlcVar));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void b(int i) {
         tj Q = Q();
         V(Q, 6, new kv2(Q, i));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void f(int i) {
         tj U = U();
         V(U, 21, new gb3(U, i, (byte) 21));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void g(int i) {
         tj Q = Q();
         V(Q, 8, new gb3(Q, i, (byte) 3));
     }
 
-    @Override // vs3
-    public final void h(int i, z27 z27Var, Exception exc) {
-        tj T = T(i, z27Var);
+    @Override // us3
+    public final void h(int i, y27 y27Var, Exception exc) {
+        tj T = T(i, y27Var);
         V(T, 1024, new gb3(T, exc, (byte) 17));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void i(boolean z) {
         tj U = U();
         V(U, 23, new gb3(U, z, (byte) 29));
     }
 
-    @Override // d37
-    public final void j(int i, z27 z27Var, nw6 nw6Var) {
-        tj T = T(i, z27Var);
-        V(T, 1004, new r82((Object) T, (Object) nw6Var, (byte) 20));
+    @Override // c37
+    public final void j(int i, y27 y27Var, mw6 mw6Var) {
+        tj T = T(i, y27Var);
+        V(T, 1004, new r82((Object) T, (Object) mw6Var, (byte) 20));
     }
 
-    @Override // d37
-    public final void k(int i, z27 z27Var, nw6 nw6Var) {
-        tj T = T(i, z27Var);
-        V(T, 1005, new gb3(T, nw6Var, (byte) 25));
+    @Override // c37
+    public final void k(int i, y27 y27Var, mw6 mw6Var) {
+        tj T = T(i, y27Var);
+        V(T, 1005, new gb3(T, mw6Var, (byte) 25));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void l(a00 a00Var) {
         tj U = U();
         V(U, 20, new kv2(U, a00Var, (byte) 20));
     }
 
-    @Override // pk8
-    public final void m(f7c f7cVar) {
+    @Override // rk8
+    public final void m(h7c h7cVar) {
         tj Q = Q();
-        V(Q, 19, new gb3(Q, f7cVar, (byte) 28));
+        V(Q, 19, new gb3(Q, h7cVar, (byte) 28));
     }
 
-    @Override // vs3
-    public final void n(int i, z27 z27Var, int i2) {
-        tj T = T(i, z27Var);
+    @Override // us3
+    public final void n(int i, y27 y27Var, int i2) {
+        tj T = T(i, y27Var);
         V(T, 1022, new gb3(T, i2, (byte) 16));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void o(boolean z) {
         tj Q = Q();
         V(Q, 3, new gb3(Q, z, (byte) 22));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void p(int i, boolean z) {
         tj Q = Q();
         V(Q, 5, new kv2(Q, z, i, (byte) 28));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void q(float f) {
         tj U = U();
         V(U, 22, new jb3(U, f));
     }
 
-    @Override // pk8
-    public final void r(int i, jw6 jw6Var) {
+    @Override // rk8
+    public final void r(int i, iw6 iw6Var) {
         tj Q = Q();
-        V(Q, 1, new jb3(Q, jw6Var, i));
+        V(Q, 1, new jb3(Q, iw6Var, i));
     }
 
-    @Override // d37
-    public final void s(int i, z27 z27Var, pd6 pd6Var, nw6 nw6Var) {
-        tj T = T(i, z27Var);
-        V(T, 1002, new gb3(T, (Object) pd6Var, (Object) nw6Var, (byte) 14));
+    @Override // c37
+    public final void s(int i, y27 y27Var, od6 od6Var, mw6 mw6Var) {
+        tj T = T(i, y27Var);
+        V(T, 1002, new gb3(T, (Object) od6Var, (Object) mw6Var, (byte) 14));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void t(int i) {
         tj Q = Q();
         V(Q, 4, new gb3(Q, i, (byte) 2));
     }
 
-    @Override // d37
-    public final void u(int i, z27 z27Var, pd6 pd6Var, nw6 nw6Var) {
-        tj T = T(i, z27Var);
-        V(T, 1001, new gb3(T, (Object) pd6Var, (Object) nw6Var, (byte) 18));
+    @Override // c37
+    public final void u(int i, y27 y27Var, od6 od6Var, mw6 mw6Var) {
+        tj T = T(i, y27Var);
+        V(T, 1001, new gb3(T, (Object) od6Var, (Object) mw6Var, (byte) 18));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void v(boolean z) {
         tj Q = Q();
         V(Q, 9, new jb3(Q, z));
     }
 
-    @Override // d37
-    public final void w(int i, z27 z27Var, pd6 pd6Var, nw6 nw6Var, IOException iOException, boolean z) {
-        tj T = T(i, z27Var);
-        V(T, 1003, new ku2(T, pd6Var, nw6Var, iOException, z));
+    @Override // c37
+    public final void w(int i, y27 y27Var, od6 od6Var, mw6 mw6Var, IOException iOException, boolean z) {
+        tj T = T(i, y27Var);
+        V(T, 1003, new ku2(T, od6Var, mw6Var, iOException, z));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void x(t53 t53Var) {
         tj Q = Q();
         V(Q, 27, new gb3(Q, t53Var, (byte) 4));
     }
 
-    @Override // vs3
-    public final void y(int i, z27 z27Var) {
-        tj T = T(i, z27Var);
+    @Override // us3
+    public final void y(int i, y27 y27Var) {
+        tj T = T(i, y27Var);
         V(T, 1025, new jb3(T));
     }
 
-    @Override // pk8
-    public final void z(i7c i7cVar) {
+    @Override // rk8
+    public final void z(k7c k7cVar) {
         tj Q = Q();
-        V(Q, 2, new kv2(Q, i7cVar, (byte) 27));
+        V(Q, 2, new kv2(Q, k7cVar, (byte) 27));
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void onRenderedFirstFrame() {
     }
 
-    @Override // pk8
-    public final void c(ok8 ok8Var) {
+    @Override // rk8
+    public final void c(qk8 qk8Var) {
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void d(boolean z) {
     }
 
-    @Override // pk8
+    @Override // rk8
     public final void e(int i) {
     }
 }

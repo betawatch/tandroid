@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.Build;
+import java.lang.reflect.Field;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class w0f implements gv7 {
-    public static final w0f a = new w0f();
+public abstract class w0f {
+    public static Boolean a;
+    public static int b;
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean a() {
+        Boolean bool;
+        int intValue;
+        Boolean bool2 = a;
+        if (bool2 != null) {
+            return bool2.booleanValue();
         }
-        throw null;
+        try {
+            Field declaredField = Build.VERSION.class.getDeclaredField("SEM_PLATFORM_INT");
+            declaredField.setAccessible(true);
+            intValue = ((Integer) declaredField.get(null)).intValue();
+        } catch (Exception unused) {
+            bool = Boolean.FALSE;
+            a = bool;
+        }
+        if (intValue < 100000) {
+            return false;
+        }
+        b = intValue - 90000;
+        bool = Boolean.TRUE;
+        a = bool;
+        return bool.booleanValue();
     }
 }

@@ -3,7 +3,7 @@
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cb7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final /* synthetic */ class cb7 implements Runnable {
                 gl.d3(new cb7(fg7Var, tL_updatePeerBlocked, b2));
                 break;
             default:
-                long B1 = a87.B1(tL_updatePeerBlocked.peer_id);
+                long B1 = z77.B1(tL_updatePeerBlocked.peer_id);
                 boolean z = tL_updatePeerBlocked.blocked;
                 LongSparseIntArray longSparseIntArray = fg7Var.x0;
                 if (!z) {

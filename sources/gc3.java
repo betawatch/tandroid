@@ -5,9 +5,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class gc3 extends l64 implements Runnable {
+public final class gc3 extends k64 implements Runnable {
     private static volatile Thread _thread;
     private static volatile int debugStatus;
     public static final gc3 w;
@@ -26,19 +26,19 @@ public final class gc3 extends l64 implements Runnable {
         x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
     }
 
-    @Override // l64, cf3
-    public final lq3 a(long j, qxb qxbVar, qy2 qy2Var) {
+    @Override // k64, cf3
+    public final kq3 a(long j, sxb sxbVar, qy2 qy2Var) {
         long j2 = j > 0 ? j >= 9223372036854L ? Long.MAX_VALUE : 1000000 * j : 0L;
         if (j2 >= 4611686018427387903L) {
-            return vq7.a;
+            return wq7.a;
         }
         long nanoTime = System.nanoTime();
-        i64 i64Var = new i64(j2 + nanoTime, qxbVar);
-        p(nanoTime, i64Var);
-        return i64Var;
+        h64 h64Var = new h64(j2 + nanoTime, sxbVar);
+        p(nanoTime, h64Var);
+        return h64Var;
     }
 
-    @Override // l64
+    @Override // k64
     public final void j(Runnable runnable) {
         if (debugStatus == 4) {
             throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
@@ -46,7 +46,7 @@ public final class gc3 extends l64 implements Runnable {
         super.j(runnable);
     }
 
-    @Override // l64
+    @Override // k64
     public final Thread m() {
         Thread thread;
         Thread thread2 = _thread;
@@ -66,8 +66,8 @@ public final class gc3 extends l64 implements Runnable {
         return thread;
     }
 
-    @Override // l64
-    public final void o(long j, j64 j64Var) {
+    @Override // k64
+    public final void o(long j, i64 i64Var) {
         throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
     }
 
@@ -76,8 +76,8 @@ public final class gc3 extends l64 implements Runnable {
         if (i == 2 || i == 3) {
             debugStatus = 3;
             Unsafe unsafe = dx.a;
-            unsafe.putObjectVolatile(this, l64.r, (Object) null);
-            unsafe.putObjectVolatile(this, l64.h, (Object) null);
+            unsafe.putObjectVolatile(this, k64.r, (Object) null);
+            unsafe.putObjectVolatile(this, k64.h, (Object) null);
             notifyAll();
         }
     }
@@ -85,7 +85,7 @@ public final class gc3 extends l64 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         boolean n;
-        fwb.a.set(this);
+        hwb.a.set(this);
         try {
             synchronized (this) {
                 int i = debugStatus;
@@ -139,7 +139,7 @@ public final class gc3 extends l64 implements Runnable {
         }
     }
 
-    @Override // l64, g64
+    @Override // k64, f64
     public final void shutdown() {
         debugStatus = 4;
         super.shutdown();

@@ -1,21 +1,7 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class dkd extends c4 {
-    public static final Parcelable.Creator<dkd> CREATOR = new ujd((byte) 4);
-    public String a;
-    public Bundle b;
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 2, this.a);
-        x3f.b(parcel, 3, this.b);
-        x3f.s(parcel, r);
-    }
+public abstract class dkd {
+    public static final tk2 a = new tk2((byte) 20);
 }

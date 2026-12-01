@@ -1,43 +1,11 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class jy5 extends vy5 {
-    public final boolean d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jy5() {
-        super(true);
-        boolean z = true;
-        y(null);
-        Unsafe unsafe = dx.a;
-        long j = vy5.a;
-        zh2 zh2Var = (zh2) unsafe.getObjectVolatile(this, j);
-        ai2 ai2Var = zh2Var instanceof ai2 ? (ai2) zh2Var : null;
-        if (ai2Var != null) {
-            vy5 j2 = ai2Var.j();
-            while (!j2.s()) {
-                zh2 zh2Var2 = (zh2) dx.a.getObjectVolatile(j2, j);
-                ai2 ai2Var2 = zh2Var2 instanceof ai2 ? (ai2) zh2Var2 : null;
-                if (ai2Var2 != null) {
-                    j2 = ai2Var2.j();
-                }
-            }
-            this.d = z;
-        }
-        z = false;
-        this.d = z;
-    }
-
-    @Override // vy5
-    public final boolean s() {
-        return this.d;
-    }
-
-    @Override // vy5
-    public final boolean t() {
-        return true;
+public final /* synthetic */ class jy5 extends su4 implements st4 {
+    @Override // st4
+    public final Object invoke(Object obj) {
+        ((ky5) this.receiver).l((Throwable) obj);
+        return lec.a;
     }
 }

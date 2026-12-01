@@ -1,18 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class fr3 {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public int e;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-    public fr3(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class fr3 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final LimitPreviewView c;
+
+    public fr3(Context context, atb atbVar) {
+        super(context);
+        setOrientation(1);
+        setPadding(gl.M(6.0f), 0, gl.M(6.0f), 0);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        et2.s(textView, 1, 15.0f);
+        cub.X(textView, etb.G6, atbVar);
+        addView(textView, vxe.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        cub.X(textView2, etb.y6, atbVar);
+        textView2.setTextSize(1, 14.0f);
+        addView(textView2, vxe.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, atbVar);
+        this.c = limitPreviewView;
+        addView(limitPreviewView, vxe.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
+    }
+
+    public final void a(er3 er3Var) {
+        this.a.setText(er3Var.a);
+        this.b.setText(er3Var.b);
+        LimitPreviewView limitPreviewView = this.c;
+        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(er3Var.d)));
+        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(er3Var.c)));
     }
 }

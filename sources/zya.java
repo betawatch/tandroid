@@ -1,43 +1,42 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class zya {
-    public final oj a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final nj c;
+    public final byte a;
+    public final byte b;
+    public float c;
 
-    public zya(oj ojVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = ojVar;
-        this.b = tL_payments_paymentFormStarGift;
-        i2b[][] i2bVarArr = i2b.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zya(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final float a(int i) {
+        byte b = this.b;
+        byte b2 = this.a;
+        if (b == i) {
+            if (b2 == i) {
+                return 1.0f;
             }
-        } else {
-            j = 0;
+            return this.c;
         }
-        oj ojVar2 = oj.a;
-        if (ojVar == ojVar2) {
-            this.c = nj.h(j, ojVar2);
-            return;
+        if (b2 == i) {
+            return 1.0f - this.c;
         }
-        oj ojVar3 = oj.b;
-        if (ojVar == ojVar3) {
-            this.c = nj.j(j, ojVar3);
-        } else {
-            this.c = nj.j(0L, ojVar2);
-        }
+        return 0.0f;
+    }
+
+    public final boolean b(int i) {
+        return this.a == i || this.b == i;
+    }
+
+    public final boolean c(int i) {
+        return this.b == i;
+    }
+
+    public final boolean d(int i) {
+        return this.b == i;
     }
 }

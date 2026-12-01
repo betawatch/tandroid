@@ -1,7 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class o35 implements xm5 {
-    public rn6 a;
+public final /* synthetic */ class o35 {
+    public final /* synthetic */ dn2 a;
+    public final /* synthetic */ su2 b;
+
+    public /* synthetic */ o35(dn2 dn2Var, su2 su2Var) {
+        this.a = dn2Var;
+        this.b = su2Var;
+    }
 }

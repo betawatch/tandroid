@@ -19,7 +19,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class g6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -35,9 +35,9 @@ public final class g6 implements View.OnClickListener {
     public final void onClick(View view) {
         Message message;
         MenuItem.OnMenuItemClickListener onMenuItemClickListener;
-        cz6 cz6Var;
-        cz6 cz6Var2;
-        cz6 cz6Var3;
+        bz6 bz6Var;
+        bz6 bz6Var2;
+        bz6 bz6Var3;
         Message message2 = null;
         message2 = null;
         byte b = 0;
@@ -75,8 +75,8 @@ public final class g6 implements View.OnClickListener {
                     if (i2 >= 0 && i3 >= 0) {
                         x81Var.Q = i2;
                         x81Var.R = i3;
-                        x81Var.B0();
-                        x81Var.s0();
+                        x81Var.C0();
+                        x81Var.t0();
                         break;
                     }
                 }
@@ -90,7 +90,7 @@ public final class g6 implements View.OnClickListener {
                 ov1 ov1Var = rf2Var.q1;
                 j22 j22Var = new j22(ov1Var.getParentActivity(), ov1Var, false, false, false, ov1Var.getResourceProvider());
                 rf2Var.N1 = j22Var;
-                j22Var.Y0(ve6.M0(2131752096, null));
+                j22Var.Y0(ue6.M0(2131752096, null));
                 j22 j22Var2 = rf2Var.N1;
                 j22Var2.d3 = new kf2(rf2Var);
                 j22Var2.X0(1, false);
@@ -102,221 +102,221 @@ public final class g6 implements View.OnClickListener {
                 hn hnVar = new hn(rf2Var.getContext(), true, true, true);
                 rf2Var.P1 = hnVar;
                 hnVar.setTextSize(gl.M(14.0f));
-                rf2Var.P1.setText(ve6.M0(2131745257, null));
+                rf2Var.P1.setText(ue6.M0(2131745255, null));
                 rf2Var.P1.setGravity(17);
                 hn hnVar2 = rf2Var.P1;
-                int i4 = ctb.Fi;
-                aub.U(hnVar2, i4, rf2Var.H0);
-                rf2Var.O1.addView(rf2Var.P1, uxe.e(-1, -2, 17));
+                int i4 = etb.Fi;
+                cub.U(hnVar2, i4, rf2Var.H0);
+                rf2Var.O1.addView(rf2Var.P1, vxe.e(-1, -2, 17));
                 rt rtVar = rf2Var.O1;
                 int M = gl.M(0.0f);
-                int i5 = ctb.d6;
-                int v0 = ctb.v0(i5, rf2Var.H0);
-                int o = yn2.o(ctb.v0(i4, rf2Var.H0), 76);
-                aub.R(rtVar, ctb.i0(M, M, M, M, v0, o, o), aub.M(i5), aub.g(i4, 76), rf2Var.H0);
+                int i5 = etb.d6;
+                int v0 = etb.v0(i5, rf2Var.H0);
+                int o = yn2.o(etb.v0(i4, rf2Var.H0), 76);
+                cub.R(rtVar, etb.i0(M, M, M, M, v0, o, o), cub.M(i5), cub.g(i4, 76), rf2Var.H0);
                 rf2Var.O1.setOnClickListener(new cf2(rf2Var, b));
-                rf2Var.N1.y2.addView(rf2Var.O1, uxe.e(-1, -2, 80));
+                rf2Var.N1.y2.addView(rf2Var.O1, vxe.e(-1, -2, 80));
                 break;
             case 5:
                 boolean[] zArr = new boolean[1];
-                x24 x24Var = (x24) this.b;
-                x34 x34Var = x24Var.G;
-                red redVar = new red(x34Var.getContext(), null);
-                LinearLayout linearLayout = new LinearLayout(x34Var.getContext());
+                w24 w24Var = (w24) this.b;
+                w34 w34Var = w24Var.G;
+                sed sedVar = new sed(w34Var.getContext(), null);
+                LinearLayout linearLayout = new LinearLayout(w34Var.getContext());
                 linearLayout.setOrientation(1);
                 linearLayout.setPadding(gl.M(21.0f), 0, gl.M(21.0f), 0);
-                ImageView imageView = new ImageView(x34Var.getContext());
+                ImageView imageView = new ImageView(w34Var.getContext());
                 imageView.setImageResource(R.drawable.smiles_info);
-                linearLayout.addView(imageView, uxe.t(-2, -2, 49, 0, 15, 0, 0));
-                TextView textView = new TextView(x34Var.getContext());
-                of4.v(15.0f, 2131751121, 1, textView, null);
-                aub.X(textView, ctb.n5, x34Var.a2);
-                textView.setGravity(ve6.a0 ? 5 : 3);
+                linearLayout.addView(imageView, vxe.t(-2, -2, 49, 0, 15, 0, 0));
+                TextView textView = new TextView(w34Var.getContext());
+                nf4.v(15.0f, 2131751121, 1, textView, null);
+                cub.X(textView, etb.n5, w34Var.a2);
+                textView.setGravity(ue6.a0 ? 5 : 3);
                 textView.setTypeface(gl.o());
-                linearLayout.addView(textView, uxe.t(-2, -2, 51, 0, 24, 0, 0));
-                TextView textView2 = new TextView(x34Var.getContext());
-                textView2.setText(gl.T2(ve6.M0(2131751120, null)));
+                linearLayout.addView(textView, vxe.t(-2, -2, 51, 0, 24, 0, 0));
+                TextView textView2 = new TextView(w34Var.getContext());
+                textView2.setText(gl.T2(ue6.M0(2131751120, null)));
                 textView2.setTextSize(1, 15.0f);
-                aub.X(textView2, ctb.j5, x34Var.a2);
-                textView2.setGravity(ve6.a0 ? 5 : 3);
-                linearLayout.addView(textView2, uxe.t(-2, -2, 51, 0, 11, 0, 0));
-                TextView textView3 = new TextView(x34Var.getContext());
-                Object obj = x24Var.x;
+                cub.X(textView2, etb.j5, w34Var.a2);
+                textView2.setGravity(ue6.a0 ? 5 : 3);
+                linearLayout.addView(textView2, vxe.t(-2, -2, 51, 0, 11, 0, 0));
+                TextView textView3 = new TextView(w34Var.getContext());
+                Object obj = w24Var.x;
                 if (obj == null) {
-                    obj = x34Var.X0;
+                    obj = w34Var.X0;
                 }
-                textView3.setText(ve6.a0("EmojiSuggestionsUrl", null, 2131751119, obj));
+                textView3.setText(ue6.a0("EmojiSuggestionsUrl", null, 2131751119, obj));
                 textView3.setTextSize(1, 15.0f);
-                aub.X(textView3, ctb.k5, x34Var.a2);
-                textView3.setGravity(ve6.a0 ? 5 : 3);
-                linearLayout.addView(textView3, uxe.t(-2, -2, 51, 0, 18, 0, 16));
-                textView3.setOnClickListener(new u24(this, zArr, redVar));
-                ((yx0) redVar.a).N = linearLayout;
-                redVar.W0();
+                cub.X(textView3, etb.k5, w34Var.a2);
+                textView3.setGravity(ue6.a0 ? 5 : 3);
+                linearLayout.addView(textView3, vxe.t(-2, -2, 51, 0, 18, 0, 16));
+                textView3.setOnClickListener(new t24(this, zArr, sedVar));
+                ((yx0) sedVar.a).N = linearLayout;
+                sedVar.W0();
                 break;
             case 6:
-                if ((view.getTag() instanceof MenuItem) && (onMenuItemClickListener = ((jo4) this.b).K) != null) {
+                if ((view.getTag() instanceof MenuItem) && (onMenuItemClickListener = ((io4) this.b).K) != null) {
                     onMenuItemClickListener.onMenuItemClick((MenuItem) view.getTag());
                     break;
                 }
                 break;
             case 7:
-                ag5 ag5Var = (ag5) view;
-                boolean z = ag5Var.E;
-                nw5 nw5Var = (nw5) this.b;
+                zf5 zf5Var = (zf5) view;
+                boolean z = zf5Var.E;
+                mw5 mw5Var = (mw5) this.b;
                 if (z) {
-                    nw5Var.Z1 = null;
-                    nw5Var.V1.l(ag5Var.getUid());
-                    nw5Var.K1.b(ag5Var);
-                    nw5Var.I0(true);
-                    gl.W3(nw5Var.j1);
+                    mw5Var.Z1 = null;
+                    mw5Var.V1.l(zf5Var.getUid());
+                    mw5Var.K1.b(zf5Var);
+                    mw5Var.I0(true);
+                    gl.W3(mw5Var.j1);
                     break;
                 } else {
-                    ag5 ag5Var2 = nw5Var.Z1;
-                    if (ag5Var2 != null) {
-                        ag5Var2.a();
+                    zf5 zf5Var2 = mw5Var.Z1;
+                    if (zf5Var2 != null) {
+                        zf5Var2.a();
                     }
-                    nw5Var.Z1 = ag5Var;
-                    ag5Var.b();
+                    mw5Var.Z1 = zf5Var;
+                    zf5Var.b();
                     break;
                 }
             case 8:
-                ((m86) this.b).e.callOnClick();
+                ((l86) this.b).e.callOnClick();
                 break;
             case 9:
-                ((py6) this.b).dismiss();
+                ((oy6) this.b).dismiss();
                 break;
             case 10:
-                sy6 sy6Var = (sy6) this.b;
-                az6 az6Var = sy6Var.y;
-                if (az6Var.N != null) {
-                    az6Var.I.removeMessages(2);
+                ry6 ry6Var = (ry6) this.b;
+                zy6 zy6Var = ry6Var.y;
+                if (zy6Var.N != null) {
+                    zy6Var.I.removeMessages(2);
                 }
-                az6Var.N = sy6Var.v;
+                zy6Var.N = ry6Var.v;
                 boolean isActivated = view.isActivated();
                 boolean z2 = !isActivated;
                 if (isActivated) {
-                    Integer num = (Integer) az6Var.O.get(sy6Var.v.c);
+                    Integer num = (Integer) zy6Var.O.get(ry6Var.v.c);
                     i = num == null ? 1 : Math.max(1, num.intValue());
                 }
-                sy6Var.u(z2);
-                sy6Var.x.setProgress(i);
-                sy6Var.v.j(i);
-                az6Var.I.sendEmptyMessageDelayed(2, 500L);
+                ry6Var.u(z2);
+                ry6Var.x.setProgress(i);
+                ry6Var.v.j(i);
+                zy6Var.I.sendEmptyMessageDelayed(2, 500L);
                 break;
             case 11:
-                ty6 ty6Var = (ty6) this.b;
-                pz6 pz6Var = ty6Var.B.x.f;
-                nz6 nz6Var = ty6Var.A;
-                pz6Var.getClass();
-                if (nz6Var != null) {
-                    pz6.b();
-                    q25 c = pz6.c();
-                    if (c.e instanceof dz6) {
-                        tq3 b2 = c.d.b(nz6Var);
-                        if (b2 == null || (cz6Var = (cz6) b2.a) == null || !cz6Var.e) {
+                sy6 sy6Var = (sy6) this.b;
+                oz6 oz6Var = sy6Var.B.x.f;
+                mz6 mz6Var = sy6Var.A;
+                oz6Var.getClass();
+                if (mz6Var != null) {
+                    oz6.b();
+                    p25 c = oz6.c();
+                    if (c.e instanceof cz6) {
+                        sq3 b2 = c.d.b(mz6Var);
+                        if (b2 == null || (bz6Var = (bz6) b2.a) == null || !bz6Var.e) {
                             Log.w("GlobalMediaRouter", "Ignoring attempt to transfer to a non-transferable route.");
                         } else {
-                            ((dz6) c.e).o(Collections.singletonList(nz6Var.b));
+                            ((cz6) c.e).o(Collections.singletonList(mz6Var.b));
                         }
-                        ty6Var.w.setVisibility(4);
-                        ty6Var.x.setVisibility(0);
+                        sy6Var.w.setVisibility(4);
+                        sy6Var.x.setVisibility(0);
                         break;
                     } else {
-                        qmb.g("There is no currently selected dynamic group route.");
+                        rmb.g("There is no currently selected dynamic group route.");
                         break;
                     }
                 } else {
-                    s5d.j("route must not be null");
+                    u5d.j("route must not be null");
                     break;
                 }
                 break;
             case 12:
-                xy6 xy6Var = (xy6) this.b;
-                boolean v = xy6Var.v(xy6Var.v);
+                wy6 wy6Var = (wy6) this.b;
+                boolean v = wy6Var.v(wy6Var.v);
                 boolean z3 = !v;
-                boolean e = xy6Var.v.e();
-                yy6 yy6Var = xy6Var.I;
+                boolean e = wy6Var.v.e();
+                xy6 xy6Var = wy6Var.I;
                 if (!v) {
-                    pz6 pz6Var2 = yy6Var.x.f;
-                    nz6 nz6Var2 = xy6Var.v;
-                    pz6Var2.getClass();
-                    if (nz6Var2 == null) {
-                        s5d.j("route must not be null");
+                    oz6 oz6Var2 = xy6Var.x.f;
+                    mz6 mz6Var2 = wy6Var.v;
+                    oz6Var2.getClass();
+                    if (mz6Var2 == null) {
+                        u5d.j("route must not be null");
                         break;
                     } else {
-                        pz6.b();
-                        q25 c2 = pz6.c();
-                        if (!(c2.e instanceof dz6)) {
-                            qmb.g("There is no currently selected dynamic group route.");
+                        oz6.b();
+                        p25 c2 = oz6.c();
+                        if (!(c2.e instanceof cz6)) {
+                            rmb.g("There is no currently selected dynamic group route.");
                             break;
                         } else {
-                            tq3 b3 = c2.d.b(nz6Var2);
-                            if (DesugarCollections.unmodifiableList(c2.d.v).contains(nz6Var2) || b3 == null || (cz6Var3 = (cz6) b3.a) == null || !cz6Var3.d) {
-                                Log.w("GlobalMediaRouter", "Ignoring attempt to add a non-groupable route to dynamic group : " + nz6Var2);
+                            sq3 b3 = c2.d.b(mz6Var2);
+                            if (DesugarCollections.unmodifiableList(c2.d.v).contains(mz6Var2) || b3 == null || (bz6Var3 = (bz6) b3.a) == null || !bz6Var3.d) {
+                                Log.w("GlobalMediaRouter", "Ignoring attempt to add a non-groupable route to dynamic group : " + mz6Var2);
                             } else {
-                                ((dz6) c2.e).m(nz6Var2.b);
+                                ((cz6) c2.e).m(mz6Var2.b);
                             }
                         }
                     }
                 } else {
-                    pz6 pz6Var3 = yy6Var.x.f;
-                    nz6 nz6Var3 = xy6Var.v;
-                    pz6Var3.getClass();
-                    if (nz6Var3 == null) {
-                        s5d.j("route must not be null");
+                    oz6 oz6Var3 = xy6Var.x.f;
+                    mz6 mz6Var3 = wy6Var.v;
+                    oz6Var3.getClass();
+                    if (mz6Var3 == null) {
+                        u5d.j("route must not be null");
                         break;
                     } else {
-                        pz6.b();
-                        q25 c3 = pz6.c();
-                        if (!(c3.e instanceof dz6)) {
-                            qmb.g("There is no currently selected dynamic group route.");
+                        oz6.b();
+                        p25 c3 = oz6.c();
+                        if (!(c3.e instanceof cz6)) {
+                            rmb.g("There is no currently selected dynamic group route.");
                             break;
                         } else {
-                            tq3 b4 = c3.d.b(nz6Var3);
-                            if (!DesugarCollections.unmodifiableList(c3.d.v).contains(nz6Var3) || b4 == null || ((cz6Var2 = (cz6) b4.a) != null && !cz6Var2.c)) {
-                                Log.w("GlobalMediaRouter", "Ignoring attempt to remove a non-unselectable member route : " + nz6Var3);
+                            sq3 b4 = c3.d.b(mz6Var3);
+                            if (!DesugarCollections.unmodifiableList(c3.d.v).contains(mz6Var3) || b4 == null || ((bz6Var2 = (bz6) b4.a) != null && !bz6Var2.c)) {
+                                Log.w("GlobalMediaRouter", "Ignoring attempt to remove a non-unselectable member route : " + mz6Var3);
                             } else if (DesugarCollections.unmodifiableList(c3.d.v).size() <= 1) {
                                 Log.w("GlobalMediaRouter", "Ignoring attempt to remove the last member route.");
                             } else {
-                                ((dz6) c3.e).n(nz6Var3.b);
+                                ((cz6) c3.e).n(mz6Var3.b);
                             }
                         }
                     }
                 }
-                xy6Var.w(z3, !e);
+                wy6Var.w(z3, !e);
                 if (e) {
-                    List unmodifiableList = DesugarCollections.unmodifiableList(yy6Var.x.r.v);
-                    for (nz6 nz6Var4 : DesugarCollections.unmodifiableList(xy6Var.v.v)) {
-                        if (unmodifiableList.contains(nz6Var4) != z3) {
-                            sy6 sy6Var2 = (sy6) yy6Var.x.M.get(nz6Var4.c);
-                            if (sy6Var2 instanceof xy6) {
-                                ((xy6) sy6Var2).w(z3, true);
+                    List unmodifiableList = DesugarCollections.unmodifiableList(xy6Var.x.r.v);
+                    for (mz6 mz6Var4 : DesugarCollections.unmodifiableList(wy6Var.v.v)) {
+                        if (unmodifiableList.contains(mz6Var4) != z3) {
+                            ry6 ry6Var2 = (ry6) xy6Var.x.M.get(mz6Var4.c);
+                            if (ry6Var2 instanceof wy6) {
+                                ((wy6) ry6Var2).w(z3, true);
                             }
                         }
                     }
                 }
-                az6 az6Var2 = yy6Var.x;
-                nz6 nz6Var5 = xy6Var.v;
-                List unmodifiableList2 = DesugarCollections.unmodifiableList(az6Var2.r.v);
+                zy6 zy6Var2 = xy6Var.x;
+                mz6 mz6Var5 = wy6Var.v;
+                List unmodifiableList2 = DesugarCollections.unmodifiableList(zy6Var2.r.v);
                 int max = Math.max(1, unmodifiableList2.size());
-                if (nz6Var5.e()) {
-                    Iterator it = DesugarCollections.unmodifiableList(nz6Var5.v).iterator();
+                if (mz6Var5.e()) {
+                    Iterator it = DesugarCollections.unmodifiableList(mz6Var5.v).iterator();
                     while (it.hasNext()) {
-                        if (unmodifiableList2.contains((nz6) it.next()) != z3) {
+                        if (unmodifiableList2.contains((mz6) it.next()) != z3) {
                             max += !v ? 1 : -1;
                         }
                     }
                 } else {
                     max += v ? -1 : 1;
                 }
-                boolean z4 = az6Var2.j0 && DesugarCollections.unmodifiableList(az6Var2.r.v).size() > 1;
-                boolean z5 = az6Var2.j0 && max >= 2;
+                boolean z4 = zy6Var2.j0 && DesugarCollections.unmodifiableList(zy6Var2.r.v).size() > 1;
+                boolean z5 = zy6Var2.j0 && max >= 2;
                 if (z4 != z5) {
-                    yc9 L = az6Var2.J.L(0);
-                    if (L instanceof uy6) {
-                        uy6 uy6Var = (uy6) L;
-                        yy6Var.D(z5 ? uy6Var.A : 0, uy6Var.a);
+                    zc9 L = zy6Var2.J.L(0);
+                    if (L instanceof ty6) {
+                        ty6 ty6Var = (ty6) L;
+                        xy6Var.D(z5 ? ty6Var.A : 0, ty6Var.a);
                         break;
                     }
                 }
@@ -343,25 +343,25 @@ public final class g6 implements View.OnClickListener {
                 }
                 break;
             case 14:
-                if (((vfa) this.b).a.getImageReceiver().y() != null && !((vfa) this.b).a.getImageReceiver().y().l0) {
-                    ((vfa) this.b).a.getImageReceiver().y().I(0, false, false);
-                    ((vfa) this.b).a.getImageReceiver().y().C(false);
+                if (((wfa) this.b).a.getImageReceiver().y() != null && !((wfa) this.b).a.getImageReceiver().y().l0) {
+                    ((wfa) this.b).a.getImageReceiver().y().I(0, false, false);
+                    ((wfa) this.b).a.getImageReceiver().y().C(false);
                     break;
                 }
                 break;
             case 15:
-                y01.u((Activity) this.b, ve6.M0(2131744904, null));
+                y01.u((Activity) this.b, ue6.M0(2131744902, null));
                 break;
             case 16:
-                j2c j2cVar = ((Toolbar) this.b).f0;
-                o57 o57Var = j2cVar != null ? j2cVar.b : null;
-                if (o57Var != null) {
-                    o57Var.collapseActionView();
+                l2c l2cVar = ((Toolbar) this.b).f0;
+                n57 n57Var = l2cVar != null ? l2cVar.b : null;
+                if (n57Var != null) {
+                    n57Var.collapseActionView();
                     break;
                 }
                 break;
             default:
-                ((w4c) this.b).K0(true);
+                ((y4c) this.b).L0(true);
                 break;
         }
     }

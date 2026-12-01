@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class js extends AbstractList implements List {
     public static final Object[] d = new Object[0];
@@ -22,7 +22,7 @@ public final class js extends AbstractList implements List {
         int i2;
         int i3 = this.c;
         if (i < 0 || i > i3) {
-            et3.g(m00.h(i, i3, "index: ", ", size: "));
+            dt3.g(m00.h(i, i3, "index: ", ", size: "));
             return;
         }
         if (i == i3) {
@@ -86,7 +86,7 @@ public final class js extends AbstractList implements List {
         collection.getClass();
         int i2 = this.c;
         if (i < 0 || i > i2) {
-            et3.g(m00.h(i, i2, "index: ", ", size: "));
+            dt3.g(m00.h(i, i2, "index: ", ", size: "));
             return false;
         }
         if (collection.isEmpty()) {
@@ -204,7 +204,7 @@ public final class js extends AbstractList implements List {
         if (i >= 0 && i < i2) {
             return this.b[m(this.a + i)];
         }
-        et3.g(m00.h(i, i2, "index: ", ", size: "));
+        dt3.g(m00.h(i, i2, "index: ", ", size: "));
         return null;
     }
 
@@ -224,7 +224,7 @@ public final class js extends AbstractList implements List {
 
     public final void i(int i) {
         if (i < 0) {
-            qmb.g("Deque is too big.");
+            rmb.g("Deque is too big.");
             return;
         }
         Object[] objArr = this.b;
@@ -263,7 +263,7 @@ public final class js extends AbstractList implements List {
         int i2 = this.a;
         if (i2 < m) {
             while (i2 < m) {
-                if (vu5.a(obj, this.b[i2])) {
+                if (uu5.a(obj, this.b[i2])) {
                     i = this.a;
                 } else {
                     i2++;
@@ -278,14 +278,14 @@ public final class js extends AbstractList implements List {
         while (true) {
             if (i2 >= length) {
                 for (int i3 = 0; i3 < m; i3++) {
-                    if (vu5.a(obj, this.b[i3])) {
+                    if (uu5.a(obj, this.b[i3])) {
                         i2 = i3 + this.b.length;
                         i = this.a;
                     }
                 }
                 return -1;
             }
-            if (vu5.a(obj, this.b[i2])) {
+            if (uu5.a(obj, this.b[i2])) {
                 i = this.a;
                 break;
             }
@@ -330,7 +330,7 @@ public final class js extends AbstractList implements List {
         if (i2 < m) {
             length = m - 1;
             if (i2 <= length) {
-                while (!vu5.a(obj, this.b[length])) {
+                while (!uu5.a(obj, this.b[length])) {
                     if (length != i2) {
                         length--;
                     }
@@ -349,14 +349,14 @@ public final class js extends AbstractList implements List {
                     length = objArr.length - 1;
                     int i3 = this.a;
                     if (i3 <= length) {
-                        while (!vu5.a(obj, this.b[length])) {
+                        while (!uu5.a(obj, this.b[length])) {
                             if (length != i3) {
                                 length--;
                             }
                         }
                         i = this.a;
                     }
-                } else if (vu5.a(obj, objArr[m])) {
+                } else if (uu5.a(obj, objArr[m])) {
                     length = m + this.b.length;
                     i = this.a;
                     break;
@@ -378,7 +378,7 @@ public final class js extends AbstractList implements List {
     public final Object o(int i) {
         int i2 = this.c;
         if (i < 0 || i >= i2) {
-            et3.g(m00.h(i, i2, "index: ", ", size: "));
+            dt3.g(m00.h(i, i2, "index: ", ", size: "));
             return null;
         }
         if (i == i2 - 1) {
@@ -531,7 +531,7 @@ public final class js extends AbstractList implements List {
 
     @Override // java.util.AbstractList
     public final void removeRange(int i, int i2) {
-        svd.a(i, i2, this.c);
+        tvd.a(i, i2, this.c);
         int i3 = i2 - i;
         if (i3 == 0) {
             return;
@@ -657,7 +657,7 @@ public final class js extends AbstractList implements List {
     public final Object set(int i, Object obj) {
         int i2 = this.c;
         if (i < 0 || i >= i2) {
-            et3.g(m00.h(i, i2, "index: ", ", size: "));
+            dt3.g(m00.h(i, i2, "index: ", ", size: "));
             return null;
         }
         int m = m(this.a + i);

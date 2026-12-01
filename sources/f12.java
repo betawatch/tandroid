@@ -7,11 +7,11 @@ import android.graphics.RectF;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class f12 extends FrameLayout {
     private final Path a;
-    public final vn3 b;
+    public final un3 b;
     public int c;
     public final /* synthetic */ j22 d;
 
@@ -20,7 +20,7 @@ public final class f12 extends FrameLayout {
         super(context);
         this.d = j22Var;
         this.a = new Path();
-        this.b = new vn3((byte) 8);
+        this.b = new un3((byte) 8);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -41,13 +41,13 @@ public final class f12 extends FrameLayout {
         this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
         canvas.save();
         canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, nr7.d4, 31);
+        canvas.saveLayerAlpha(rectF, or7.d4, 31);
         super.dispatchDraw(canvas);
         rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), gl.M(6.0f) + M2);
-        vn3 vn3Var = this.b;
-        vn3Var.s(canvas, rectF, 1, 1.0f);
+        un3 un3Var = this.b;
+        un3Var.s(canvas, rectF, 1, 1.0f);
         rectF.set(getPaddingLeft(), (getHeight() - M3) - gl.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
-        vn3Var.s(canvas, rectF, 3, 1.0f);
+        un3Var.s(canvas, rectF, 3, 1.0f);
         canvas.restore();
         canvas.restore();
     }

@@ -1,117 +1,30 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Date;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class uv6 extends h2 {
-    public static final /* synthetic */ mi4 E;
-    public static final /* synthetic */ mi4 F;
-    public static final /* synthetic */ mi4 G;
-    public static final /* synthetic */ mi4 H;
-    public static final /* synthetic */ mi4 I;
-    public static final /* synthetic */ mi4 J;
-    public static final /* synthetic */ mi4 s;
-    public static final /* synthetic */ mi4 w;
-    public static final /* synthetic */ mi4 x;
-    public static final /* synthetic */ mi4 y;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public String r;
+public final class uv6 {
+    public static final String b;
+    public final Uri a;
 
     static {
-        ba4 ba4Var = new ba4(uv6.class, "MediaHeaderBox.java");
-        s = ba4Var.e(ba4Var.d("getCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
-        w = ba4Var.e(ba4Var.d("getModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.util.Date"));
-        J = ba4Var.e(ba4Var.d("toString", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
-        x = ba4Var.e(ba4Var.d("getTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
-        y = ba4Var.e(ba4Var.d("getDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "long"));
-        E = ba4Var.e(ba4Var.d("getLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "", "", "java.lang.String"));
-        F = ba4Var.e(ba4Var.d("setCreationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "creationTime", "void"));
-        ba4Var.e(ba4Var.d("setModificationTime", "com.coremedia.iso.boxes.MediaHeaderBox", "java.util.Date", "modificationTime", "void"));
-        G = ba4Var.e(ba4Var.d("setTimescale", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "timescale", "void"));
-        H = ba4Var.e(ba4Var.d("setDuration", "com.coremedia.iso.boxes.MediaHeaderBox", "long", "duration", "void"));
-        I = ba4Var.e(ba4Var.d("setLanguage", "com.coremedia.iso.boxes.MediaHeaderBox", "java.lang.String", "language", "void"));
+        String str = mhc.a;
+        b = "0";
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = qne.b(wve.h(byteBuffer));
-            this.f = qne.b(wve.h(byteBuffer));
-            this.h = wve.g(byteBuffer);
-            this.n = wve.h(byteBuffer);
-        } else {
-            this.e = qne.b(wve.g(byteBuffer));
-            this.f = qne.b(wve.g(byteBuffer));
-            this.h = wve.g(byteBuffer);
-            this.n = wve.g(byteBuffer);
-        }
-        int f = wve.f(byteBuffer);
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 3; i++) {
-            sb.append((char) (((f >> ((2 - i) * 5)) & 31) + 96));
-        }
-        this.r = sb.toString();
-        wve.f(byteBuffer);
+    public uv6(li4 li4Var) {
+        this.a = (Uri) li4Var.b;
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(qne.a(date));
-            byteBuffer.putLong(qne.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putLong(this.n);
-        } else {
-            byteBuffer.putInt((int) qne.a(date));
-            byteBuffer.putInt((int) qne.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt((int) this.n);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            return (obj instanceof uv6) && this.a.equals(((uv6) obj).a);
         }
-        String str = this.r;
-        if (str.getBytes().length != 3) {
-            ue6.j(sw6.o("\"", str, "\" language string isn't exactly 3 characters long!"));
-            return;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < 3; i2++) {
-            i += (str.getBytes()[i2] - 96) << ((2 - i2) * 5);
-        }
-        yve.d(i, byteBuffer);
-        yve.d(0, byteBuffer);
+        return true;
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        return (e() == 1 ? 32L : 20L) + 4;
-    }
-
-    public final String toString() {
-        d4d b = ba4.b(J, this, this);
-        ug9.a().getClass();
-        ug9.b(b);
-        StringBuilder sb = new StringBuilder("MediaHeaderBox[creationTime=");
-        pp1.r(ba4.b(s, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        pp1.r(ba4.b(w, this, this));
-        sb.append(this.f);
-        sb.append(";timescale=");
-        pp1.r(ba4.b(x, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        pp1.r(ba4.b(y, this, this));
-        sb.append(this.n);
-        sb.append(";language=");
-        pp1.r(ba4.b(E, this, this));
-        return m00.k(sb, this.r, "]");
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
     }
 }

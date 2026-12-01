@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class zw0 extends d32 {
     public final /* synthetic */ byte d0;
@@ -62,7 +62,7 @@ public final class zw0 extends d32 {
                         if (ex0Var != null && ex0Var.getTotalHeight() > 0) {
                             size -= ex0Var.getTotalHeight();
                         }
-                        super.onMeasure(i, yo8.E(24.0f, size, TLObject.FLAG_30));
+                        super.onMeasure(i, zo8.E(24.0f, size, TLObject.FLAG_30));
                         break;
                     }
                 }
@@ -86,7 +86,7 @@ public final class zw0 extends d32 {
                 if (ex0Var != null) {
                     size -= ex0Var.getTotalHeight();
                 }
-                super.onMeasure(i, yo8.E(24.0f, size, TLObject.FLAG_30));
+                super.onMeasure(i, zo8.E(24.0f, size, TLObject.FLAG_30));
             default:
                 e32 e32Var = (e32) obj;
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - e32Var.d.N0()) - gl.M(84.0f)) + e32Var.b0, TLObject.FLAG_30));

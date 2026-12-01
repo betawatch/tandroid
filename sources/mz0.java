@@ -2,7 +2,7 @@
 
 import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class mz0 {
     public final boolean a;
@@ -13,10 +13,10 @@ public final class mz0 {
     public final Object f;
     public final Object g;
 
-    public mz0(tpb tpbVar, int i, mz0 mz0Var, uf3 uf3Var, boolean z) {
+    public mz0(vpb vpbVar, int i, mz0 mz0Var, uf3 uf3Var, boolean z) {
         this.c = true;
         this.d = false;
-        this.e = tpbVar;
+        this.e = vpbVar;
         this.b = i;
         this.a = z;
         this.f = mz0Var;

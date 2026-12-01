@@ -7,9 +7,9 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class zi3 extends b86 {
+public final class zi3 extends a86 {
     public boolean I;
     public boolean J;
     public ValueAnimator K;
@@ -21,31 +21,31 @@ public final class zi3 extends b86 {
         this.L = xk3Var;
     }
 
-    @Override // b86
+    @Override // a86
     public final int Q0() {
         xk3 xk3Var = this.L;
-        return (xk3Var.s == 0 && this.M.x3() && xk3Var.w == 2) ? 1 : 0;
+        return (xk3Var.s == 0 && this.M.y3() && xk3Var.w == 2) ? 1 : 0;
     }
 
-    @Override // b86, jc9
-    public final void a0(qi2 qi2Var, vc9 vc9Var) {
+    @Override // a86, kc9
+    public final void a0(qi2 qi2Var, wc9 wc9Var) {
         boolean z = r11.a;
         try {
-            super.a0(qi2Var, vc9Var);
+            super.a0(qi2Var, wc9Var);
         } catch (IndexOutOfBoundsException e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             gl.d3(new yi3(this.L, (byte) 0));
         }
     }
 
-    @Override // b86
+    @Override // a86
     public final void a1(View view, View view2, int i, int i2) {
         this.I = true;
         super.a1(view, view2, i, i2);
         this.I = false;
     }
 
-    @Override // jc9
+    @Override // kc9
     public final void e0() {
         ValueAnimator valueAnimator = this.K;
         if (valueAnimator != null) {
@@ -64,7 +64,7 @@ public final class zi3 extends b86 {
         }
     }
 
-    @Override // b86
+    @Override // a86
     public final void g1(int i, int i2) {
         if (this.I) {
             i2 -= this.L.a.getPaddingTop();
@@ -74,7 +74,7 @@ public final class zi3 extends b86 {
 
     /* JADX WARN: Code restructure failed: missing block: B:11:0x002b, code lost:
     
-        if (r4.I2(r6) != false) goto L14;
+        if (r4.J2(r6) != false) goto L14;
      */
     /* JADX WARN: Code restructure failed: missing block: B:19:0x0045, code lost:
     
@@ -113,13 +113,13 @@ public final class zi3 extends b86 {
     /* JADX WARN: Type inference failed for: r20v1 */
     /* JADX WARN: Type inference failed for: r20v7 */
     /* JADX WARN: Type inference failed for: r20v8 */
-    /* JADX WARN: Type inference failed for: r5v4, types: [jc9, zi3] */
-    /* JADX WARN: Type inference failed for: r8v12, types: [jc9, zi3] */
-    @Override // b86, jc9
+    /* JADX WARN: Type inference failed for: r5v4, types: [kc9, zi3] */
+    /* JADX WARN: Type inference failed for: r8v12, types: [kc9, zi3] */
+    @Override // a86, kc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int n0(int i, qi2 qi2Var, vc9 vc9Var) {
+    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
         boolean z;
         int M;
         ?? r20;
@@ -170,8 +170,8 @@ public final class zi3 extends b86 {
                 } else {
                     f3 = f4;
                 }
-                yk3Var.Z4(xk3Var, f3);
-                return super.n0(i6, qi2Var, vc9Var);
+                yk3Var.a5(xk3Var, f3);
+                return super.n0(i6, qi2Var, wc9Var);
             }
             if (yk3Var.L && yk3Var.a3 == 0) {
                 aVar5 = ((e) yk3Var).actionBar;
@@ -185,7 +185,7 @@ public final class zi3 extends b86 {
                     if (yk3Var.a3 == 0) {
                         fg7 messagesController = yk3Var.getMessagesController();
                         messagesController.getClass();
-                        if (vja.m1) {
+                        if (wja.m1) {
                             ?? r202 = 1;
                             boolean z7 = z;
                             z2 = z7;
@@ -222,7 +222,7 @@ public final class zi3 extends b86 {
                                                     top = 1.0f;
                                                 }
                                                 xk3Var.a.setOverScrollMode(2);
-                                                i4 = (int) nsb.B(top, 0.25f, 0.45f, i);
+                                                i4 = (int) psb.B(top, 0.25f, 0.45f, i);
                                                 if (i4 > -1) {
                                                     i4 = -1;
                                                 }
@@ -241,9 +241,9 @@ public final class zi3 extends b86 {
                                             }
                                             if (xk3Var.s == 0) {
                                             }
-                                            n0 = super.n0(i3, qi2Var, vc9Var);
+                                            n0 = super.n0(i3, qi2Var, wc9Var);
                                             if (n0 == 0) {
-                                                yk3Var.Z4(xk3Var, yk3Var.U - (yk3Var.F0.getOverScrollCoef() * i));
+                                                yk3Var.a5(xk3Var, yk3Var.U - (yk3Var.F0.getOverScrollCoef() * i));
                                             }
                                             return n0;
                                         }
@@ -254,9 +254,9 @@ public final class zi3 extends b86 {
                                                 dj3 dj3Var = xk3Var.d;
                                                 if (((hl3) dj3Var.N.get(i2)).a == 0) {
                                                     if (!((hl3) dj3Var.N.get(i2)).f || dj3Var.K) {
-                                                        M2 = gl.M(vja.l1 ? 76.0f : 70.0f);
+                                                        M2 = gl.M(wja.l1 ? 76.0f : 70.0f);
                                                     } else {
-                                                        M2 = gl.M(vja.l1 ? 86.0f : 91.0f);
+                                                        M2 = gl.M(wja.l1 ? 86.0f : 91.0f);
                                                     }
                                                     i5 = M2 + 1;
                                                 } else {
@@ -296,14 +296,14 @@ public final class zi3 extends b86 {
                                                     }
                                                     xk3Var.a.setViewsOffset(f2);
                                                 }
-                                                if (xk3Var.s == 0 || xk3Var.w == 0 || !yk3Var.x3() || yk3Var.S) {
-                                                    n0 = super.n0(i3, qi2Var, vc9Var);
+                                                if (xk3Var.s == 0 || xk3Var.w == 0 || !yk3Var.y3() || yk3Var.S) {
+                                                    n0 = super.n0(i3, qi2Var, wc9Var);
                                                     if (n0 == 0 && i < 0 && z6 && !yk3Var.H3.c() && z5 && yk3Var.w3 == 0.0f) {
-                                                        yk3Var.Z4(xk3Var, yk3Var.U - (yk3Var.F0.getOverScrollCoef() * i));
+                                                        yk3Var.a5(xk3Var, yk3Var.U - (yk3Var.F0.getOverScrollCoef() * i));
                                                     }
                                                     return n0;
                                                 }
-                                                int n02 = super.n0(i3, qi2Var, vc9Var);
+                                                int n02 = super.n0(i3, qi2Var, wc9Var);
                                                 cj3 cj3Var2 = xk3Var.n;
                                                 if (cj3Var2 != null) {
                                                     cj3Var2.a = n02;
@@ -316,7 +316,7 @@ public final class zi3 extends b86 {
                                                     boolean z9 = xk3Var.w != 2;
                                                     xk3Var.w = (byte) 2;
                                                     if (z9 && gl.B1()) {
-                                                        gl.h2(ve6.M0(2131754920, null));
+                                                        gl.h2(ue6.M0(2131754920, null));
                                                     }
                                                     cj3 cj3Var3 = xk3Var.n;
                                                     if (cj3Var3 != null) {
@@ -375,7 +375,7 @@ public final class zi3 extends b86 {
                                                     m4.invalidate();
                                                 }
                                                 if (xk3Var.w == 1 && n02 == 0 && i < 0 && z6 && !yk3Var.H3.c() && z5 && yk3Var.w3 == 0.0f) {
-                                                    yk3Var.Z4(xk3Var, yk3Var.U - (gl.S1(0.2f, 0.5f, yk3Var.F0.o0) * i));
+                                                    yk3Var.a5(xk3Var, yk3Var.U - (gl.S1(0.2f, 0.5f, yk3Var.F0.o0) * i));
                                                 }
                                                 return n02;
                                             }
@@ -388,7 +388,7 @@ public final class zi3 extends b86 {
                                     }
                                     if (xk3Var.s == 0) {
                                     }
-                                    n0 = super.n0(i3, qi2Var, vc9Var);
+                                    n0 = super.n0(i3, qi2Var, wc9Var);
                                     if (n0 == 0) {
                                     }
                                     return n0;
@@ -452,14 +452,14 @@ public final class zi3 extends b86 {
         return 0;
     }
 
-    @Override // jc9
-    public final void u0(RecyclerView recyclerView, vc9 vc9Var, int i) {
-        if (this.M.x3() && i == 1) {
-            super.u0(recyclerView, vc9Var, i);
+    @Override // kc9
+    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
+        if (this.M.y3() && i == 1) {
+            super.u0(recyclerView, wc9Var, i);
             return;
         }
-        d86 d86Var = new d86(recyclerView.getContext(), 0);
-        d86Var.a = i;
-        v0(d86Var);
+        c86 c86Var = new c86(recyclerView.getContext(), 0);
+        c86Var.a = i;
+        v0(c86Var);
     }
 }

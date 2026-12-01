@@ -1,11 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.text.TextUtils;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class jec {
-    public static final jec a = new jec();
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
+
+    public jec(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.c = optString;
+        this.d = jSONObject.has("statusCode") ? jSONObject.optInt("statusCode") : 0;
+        if (TextUtils.isEmpty(optString)) {
+            te6.i("Product type cannot be empty.");
+            throw null;
+        }
+        jSONObject.optString("serializedDocid");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof jec) {
+            return TextUtils.equals(this.a, ((jec) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 
     public final String toString() {
-        return "kotlin.Unit";
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return nm9.k(sb, this.d, "}");
     }
 }

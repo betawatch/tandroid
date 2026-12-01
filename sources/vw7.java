@@ -1,38 +1,37 @@
 // default package
 
-import org.telegram.messenger.PushListenerController;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vw7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vw7 implements vhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
     public final /* synthetic */ int c;
+    public final /* synthetic */ atb d;
+    public final /* synthetic */ uw7 e;
 
-    public /* synthetic */ vw7(int i, String str) {
+    public /* synthetic */ vw7(Context context, int i, atb atbVar, uw7 uw7Var, byte b) {
+        this.a = b;
+        this.b = context;
         this.c = i;
-        this.b = str;
+        this.d = atbVar;
+        this.e = uw7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // vhc
+    public final void a(Object obj) {
         byte b = this.a;
-        int i = this.c;
-        String str = this.b;
+        uw7 uw7Var = this.e;
         switch (b) {
             case 0:
-                h31 t = cx7.h().t(ve6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
+                p31 j = uw7Var.j();
+                qx7.t(this.b, this.c, this.d, j, (String) obj, null);
                 break;
             default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                p31 j2 = uw7Var.j();
+                qx7.t(this.b, this.c, this.d, j2, (String) obj, null);
                 break;
         }
-    }
-
-    public /* synthetic */ vw7(String str, int i) {
-        this.b = str;
-        this.c = i;
     }
 }

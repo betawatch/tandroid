@@ -1,20 +1,45 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class iga extends xw8 {
-    public final /* synthetic */ qga H;
+public final /* synthetic */ class iga implements thc, uhc, vv7 {
+    public final /* synthetic */ rga a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iga(qga qgaVar, qga qgaVar2, Context context) {
-        super(qgaVar2, context);
-        this.H = qgaVar;
+    public /* synthetic */ iga(rga rgaVar) {
+        this.a = rgaVar;
     }
 
-    @Override // bc9
-    public final void f() {
-        this.H.c.g3.O(true);
+    @Override // uhc
+    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.j0(hdcVar, view));
+    }
+
+    @Override // thc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.i0((hdc) obj);
+    }
+
+    @Override // vv7
+    public final f8d q0(View view, f8d f8dVar) {
+        kt5 I0 = gl.I0(f8dVar, false);
+        int i = I0.d;
+        rga rgaVar = this.a;
+        rgaVar.d0 = i;
+        int i2 = I0.b;
+        if (rgaVar.Q != null) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
+            ViewGroup.LayoutParams layoutParams = rgaVar.Q.getLayoutParams();
+            if (layoutParams.height != currentActionBarHeight) {
+                layoutParams.height = currentActionBarHeight;
+                rgaVar.Q.setLayoutParams(layoutParams);
+            }
+        }
+        pg0.i(rgaVar.c, i2, i, gl.M(12.0f), rgaVar.e0);
+        return f8d.b;
     }
 }

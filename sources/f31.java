@@ -8,10 +8,10 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class f31 extends b21 implements vsb {
-    public final ysb a;
+public final class f31 extends b21 implements xsb {
+    public final atb a;
     public Runnable b;
     public Runnable c;
     public h31 d;
@@ -20,40 +20,40 @@ public final class f31 extends b21 implements vsb {
     public final Drawable h;
     public final Drawable n;
 
-    public f31(ysb ysbVar, Context context, boolean z, boolean z2) {
+    public f31(atb atbVar, Context context, boolean z, boolean z2) {
         super(context);
         float f;
-        this.a = ysbVar;
-        int i = ctb.xj;
-        int i2 = ysbVar != null ? ysbVar.i(i) : ctb.w0(null, i, false);
+        this.a = atbVar;
+        int i = etb.xj;
+        int i2 = atbVar != null ? atbVar.i(i) : etb.w0(null, i, false);
         if (z) {
             TextView textView = new TextView(context);
             this.e = textView;
-            textView.setBackground(ctb.f0((i2 & 16777215) | 419430400, 7, -1));
+            textView.setBackground(etb.f0((i2 & 16777215) | 419430400, 7, -1));
             this.h = textView.getBackground();
             et2.s(textView, 1, 14.0f);
-            yo8.x(textView, i, ysbVar, null, 2131743532);
+            zo8.x(textView, i, atbVar, null, 2131743530);
             textView.setGravity(16);
             float f2 = z2 ? 34.0f : 12.0f;
-            if (ve6.a0) {
+            if (ue6.a0) {
                 f = 12.0f;
             } else {
                 f = f2;
                 f2 = 12.0f;
             }
-            i8f.a(textView, f, 8.0f, f2, 8.0f);
-            addView(textView, uxe.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
+            j8f.a(textView, f, 8.0f, f2, 8.0f);
+            addView(textView, vxe.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
         if (z2) {
             ImageView imageView = new ImageView(getContext());
             imageView.setImageResource(R.drawable.chats_undo);
-            aub.s(imageView, i, ysbVar, PorterDuff.Mode.MULTIPLY);
+            cub.s(imageView, i, atbVar, PorterDuff.Mode.MULTIPLY);
             if (!z) {
-                imageView.setBackground(ctb.f0((i2 & 16777215) | 419430400, 1, -1));
+                imageView.setBackground(etb.f0((i2 & 16777215) | 419430400, 1, -1));
                 this.n = imageView.getBackground();
             }
-            i8f.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
-            addView(imageView, uxe.h(56.0f, 48.0f, 16));
+            j8f.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
+            addView(imageView, vxe.h(56.0f, 48.0f, 16));
         }
         setOnClickListener(new k1(this, (byte) 24));
     }
@@ -94,31 +94,31 @@ public final class f31 extends b21 implements vsb {
         }
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         Drawable drawable;
         try {
-            int i = ctb.xj;
-            ysb ysbVar = this.a;
-            int i2 = ((ysbVar != null ? ysbVar.i(i) : ctb.w0(null, i, false)) & 16777215) | 419430400;
+            int i = etb.xj;
+            atb atbVar = this.a;
+            int i2 = ((atbVar != null ? atbVar.i(i) : etb.w0(null, i, false)) & 16777215) | 419430400;
             TextView textView = this.e;
             if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
-                ctb.F1(drawable, i2, true);
+                etb.F1(drawable, i2, true);
             }
             Drawable drawable2 = this.n;
             if (drawable2 != null) {
-                ctb.F1(drawable2, i2, true);
+                etb.F1(drawable2, i2, true);
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public f31(ysb ysbVar, Context context, boolean z) {
-        this(ysbVar, context, z, !z);
+    public f31(atb atbVar, Context context, boolean z) {
+        this(atbVar, context, z, !z);
     }
 }

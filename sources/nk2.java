@@ -1,10 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class nk2 implements cx6, bx6 {
-    public final cx6 a;
-    public bx6 b;
+public final class nk2 implements bx6, ax6 {
+    public final bx6 a;
+    public ax6 b;
     public mk2[] c = new mk2[0];
     public long d;
     public boolean e;
@@ -14,22 +14,22 @@ public final class nk2 implements cx6, bx6 {
     public long r;
     public pk2 s;
 
-    public nk2(cx6 cx6Var, boolean z, long j, long j2, int i) {
-        this.a = cx6Var;
+    public nk2(bx6 bx6Var, boolean z, long j, long j2, int i) {
+        this.a = bx6Var;
         this.d = z ? j : -9223372036854775807L;
         this.h = -9223372036854775807L;
         this.n = j;
         this.r = j2;
     }
 
-    @Override // bx6
-    public final void a(cx6 cx6Var) {
+    @Override // ax6
+    public final void a(bx6 bx6Var) {
         if (this.s != null) {
             return;
         }
-        bx6 bx6Var = this.b;
-        bx6Var.getClass();
-        bx6Var.a(this);
+        ax6 ax6Var = this.b;
+        ax6Var.getClass();
+        ax6Var.a(this);
     }
 
     public final boolean b() {
@@ -40,31 +40,31 @@ public final class nk2 implements cx6, bx6 {
     
         if (r4 == false) goto L34;
      */
-    @Override // cx6
+    @Override // bx6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final long c(l84[] l84VarArr, boolean[] zArr, tx9[] tx9VarArr, boolean[] zArr2, long j) {
+    public final long c(k84[] k84VarArr, boolean[] zArr, ux9[] ux9VarArr, boolean[] zArr2, long j) {
         boolean z;
-        l84 l84Var;
-        this.c = new mk2[tx9VarArr.length];
-        tx9[] tx9VarArr2 = new tx9[tx9VarArr.length];
+        k84 k84Var;
+        this.c = new mk2[ux9VarArr.length];
+        ux9[] ux9VarArr2 = new ux9[ux9VarArr.length];
         int i = 0;
         while (true) {
-            tx9 tx9Var = null;
-            if (i >= tx9VarArr.length) {
+            ux9 ux9Var = null;
+            if (i >= ux9VarArr.length) {
                 break;
             }
             mk2[] mk2VarArr = this.c;
-            mk2 mk2Var = (mk2) tx9VarArr[i];
+            mk2 mk2Var = (mk2) ux9VarArr[i];
             mk2VarArr[i] = mk2Var;
             if (mk2Var != null) {
-                tx9Var = mk2Var.a;
+                ux9Var = mk2Var.a;
             }
-            tx9VarArr2[i] = tx9Var;
+            ux9VarArr2[i] = ux9Var;
             i++;
         }
-        long c = this.a.c(l84VarArr, zArr, tx9VarArr2, zArr2, j);
+        long c = this.a.c(k84VarArr, zArr, ux9VarArr2, zArr2, j);
         long j2 = this.r;
         long max = Math.max(c, j);
         if (j2 != Long.MIN_VALUE) {
@@ -74,35 +74,35 @@ public final class nk2 implements cx6, bx6 {
         boolean z2 = false;
         while (true) {
             boolean z3 = true;
-            if (i2 >= tx9VarArr.length) {
+            if (i2 >= ux9VarArr.length) {
                 break;
             }
-            tx9 tx9Var2 = tx9VarArr2[i2];
+            ux9 ux9Var2 = ux9VarArr2[i2];
             mk2[] mk2VarArr2 = this.c;
-            if (tx9Var2 == null) {
+            if (ux9Var2 == null) {
                 mk2VarArr2[i2] = null;
             } else {
                 mk2 mk2Var2 = mk2VarArr2[i2];
-                if (mk2Var2 == null || mk2Var2.a != tx9Var2) {
+                if (mk2Var2 == null || mk2Var2.a != ux9Var2) {
                     if (b()) {
                         if (c < j) {
                             z = true;
-                        } else if (c == 0 || (l84Var = l84VarArr[i2]) == null) {
+                        } else if (c == 0 || (k84Var = k84VarArr[i2]) == null) {
                             z = false;
                         } else {
-                            kq4 n = l84Var.n();
+                            jq4 n = k84Var.n();
                             z = !pj7.a(n.t, n.l);
                         }
                     }
                     z3 = false;
                     mk2[] mk2VarArr3 = this.c;
-                    tx9 tx9Var3 = tx9VarArr2[i2];
-                    tx9Var3.getClass();
-                    mk2VarArr3[i2] = new mk2(this, tx9Var3, z3);
+                    ux9 ux9Var3 = ux9VarArr2[i2];
+                    ux9Var3.getClass();
+                    mk2VarArr3[i2] = new mk2(this, ux9Var3, z3);
                     z2 |= z3;
                 }
             }
-            tx9VarArr[i2] = this.c[i2];
+            ux9VarArr[i2] = this.c[i2];
             i2++;
         }
         this.d = z2 ? max : -9223372036854775807L;
@@ -112,13 +112,13 @@ public final class nk2 implements cx6, bx6 {
         return max;
     }
 
-    @Override // cx6
+    @Override // bx6
     public final void d() {
         this.f = true;
         this.a.d();
     }
 
-    @Override // fda
+    @Override // gda
     public final long e() {
         long e = this.a.e();
         if (e != Long.MIN_VALUE) {
@@ -130,28 +130,28 @@ public final class nk2 implements cx6, bx6 {
         return Long.MIN_VALUE;
     }
 
-    @Override // fda
+    @Override // gda
     public final boolean f() {
         return this.a.f();
     }
 
-    @Override // cx6
-    public final long h(long j, u3a u3aVar) {
+    @Override // bx6
+    public final long h(long j, v3a v3aVar) {
         long j2 = this.n;
         if (j == j2) {
             return j2;
         }
-        long j3 = jhc.j(u3aVar.a, 0L, j - j2);
-        long j4 = u3aVar.b;
+        long j3 = mhc.j(v3aVar.a, 0L, j - j2);
+        long j4 = v3aVar.b;
         long j5 = this.r;
-        long j6 = jhc.j(j4, 0L, j5 == Long.MIN_VALUE ? Long.MAX_VALUE : j5 - j);
-        if (j3 != u3aVar.a || j6 != u3aVar.b) {
-            u3aVar = new u3a(j3, j6);
+        long j6 = mhc.j(j4, 0L, j5 == Long.MIN_VALUE ? Long.MAX_VALUE : j5 - j);
+        if (j3 != v3aVar.a || j6 != v3aVar.b) {
+            v3aVar = new v3a(j3, j6);
         }
-        return this.a.h(j, u3aVar);
+        return this.a.h(j, v3aVar);
     }
 
-    @Override // cx6
+    @Override // bx6
     public final void j() {
         pk2 pk2Var = this.s;
         if (pk2Var != null) {
@@ -160,7 +160,7 @@ public final class nk2 implements cx6, bx6 {
         this.a.j();
     }
 
-    @Override // cx6
+    @Override // bx6
     public final long k(long j) {
         this.d = -9223372036854775807L;
         for (mk2 mk2Var : this.c) {
@@ -175,12 +175,12 @@ public final class nk2 implements cx6, bx6 {
         return j3 != Long.MIN_VALUE ? Math.min(max, j3) : max;
     }
 
-    @Override // cx6
+    @Override // bx6
     public final void l(long j) {
         this.a.l(j);
     }
 
-    @Override // cx6
+    @Override // bx6
     public final long n() {
         if (b()) {
             this.e = true;
@@ -206,23 +206,23 @@ public final class nk2 implements cx6, bx6 {
         return -9223372036854775807L;
     }
 
-    @Override // cx6
-    public final void o(bx6 bx6Var, long j) {
-        this.b = bx6Var;
+    @Override // bx6
+    public final void o(ax6 ax6Var, long j) {
+        this.b = ax6Var;
         this.a.o(this, j);
     }
 
-    @Override // cx6
-    public final x6c q() {
+    @Override // bx6
+    public final z6c q() {
         return this.a.q();
     }
 
-    @Override // fda
-    public final boolean r(de6 de6Var) {
-        return this.a.r(de6Var);
+    @Override // gda
+    public final boolean r(ce6 ce6Var) {
+        return this.a.r(ce6Var);
     }
 
-    @Override // fda
+    @Override // gda
     public final long s() {
         long s = this.a.s();
         if (s != Long.MIN_VALUE) {
@@ -234,15 +234,15 @@ public final class nk2 implements cx6, bx6 {
         return Long.MIN_VALUE;
     }
 
-    @Override // fda
+    @Override // gda
     public final void t(long j) {
         this.a.t(j);
     }
 
-    @Override // eda
-    public final void z(fda fdaVar) {
-        bx6 bx6Var = this.b;
-        bx6Var.getClass();
-        bx6Var.z(this);
+    @Override // fda
+    public final void z(gda gdaVar) {
+        ax6 ax6Var = this.b;
+        ax6Var.getClass();
+        ax6Var.z(this);
     }
 }

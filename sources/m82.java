@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class m82 implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,9 +19,9 @@ public final /* synthetic */ class m82 implements Runnable {
             case 0:
                 w82 w82Var2 = this.b;
                 w82Var2.W(true, 2147483646, 0, 0L, false);
-                aa7 aa7Var = w82Var2.l0;
-                if (aa7Var != null) {
-                    aa7Var.f(false);
+                z97 z97Var = w82Var2.l0;
+                if (z97Var != null) {
+                    z97Var.f(false);
                     w82Var2.l0 = null;
                     break;
                 }
@@ -29,16 +29,16 @@ public final /* synthetic */ class m82 implements Runnable {
             case 1:
                 w82 w82Var3 = this.b;
                 w82Var3.W(false, 0, 0, 0L, false);
-                aa7 aa7Var2 = w82Var3.l0;
-                if (aa7Var2 != null) {
-                    aa7Var2.f(true);
+                z97 z97Var2 = w82Var3.l0;
+                if (z97Var2 != null) {
+                    z97Var2.f(true);
                     w82Var3.l0 = null;
                     break;
                 }
                 break;
             case 2:
-                if (!bgc.h(w82Var.J).p()) {
-                    new np8(w82Var.d.k1, w82Var.getContext(), w82Var.J, 43, true).show();
+                if (!dgc.h(w82Var.J).p()) {
+                    new op8(w82Var.d.k1, w82Var.getContext(), w82Var.J, 43, true).show();
                     break;
                 }
                 break;
@@ -49,9 +49,9 @@ public final /* synthetic */ class m82 implements Runnable {
                 }
                 break;
             case 4:
-                mn9 mn9Var = w82Var.L;
-                if (mn9Var != null) {
-                    mn9Var.setSendEnabled(w82Var.K.O3());
+                nn9 nn9Var = w82Var.L;
+                if (nn9Var != null) {
+                    nn9Var.setSendEnabled(w82Var.K.O3());
                     break;
                 }
                 break;

@@ -2,7 +2,7 @@
 
 import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class gx implements Runnable {
     public final /* synthetic */ byte a;
@@ -30,9 +30,9 @@ public final class gx implements Runnable {
                 }
                 break;
             default:
-                ou7 ou7Var = (ou7) obj;
-                ou7Var.a(this.b);
-                ou7Var.postDelayed(this, ou7Var.N);
+                pu7 pu7Var = (pu7) obj;
+                pu7Var.a(this.b);
+                pu7Var.postDelayed(this, pu7Var.N);
                 break;
         }
     }

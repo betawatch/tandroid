@@ -4,9 +4,9 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nh1 implements nhc {
+public final /* synthetic */ class nh1 implements qhc {
     public final /* synthetic */ ki1 a;
     public final /* synthetic */ int b;
     public final /* synthetic */ View c;
@@ -17,7 +17,7 @@ public final /* synthetic */ class nh1 implements nhc {
         this.c = view;
     }
 
-    @Override // nhc
+    @Override // qhc
     public final void a(Object obj, Object obj2, Object obj3) {
         Long l = (Long) obj;
         Integer num = (Integer) obj2;
@@ -27,10 +27,10 @@ public final /* synthetic */ class nh1 implements nhc {
         int i2 = this.b;
         if (i2 == i) {
             ki1Var.n = l.longValue();
-            ki1Var.g1(true);
+            ki1Var.h1(true);
         } else if (i2 == ki1Var.d0) {
             ki1Var.x = l.longValue();
-            ki1Var.h1();
+            ki1Var.i1();
         } else if (i2 == ki1Var.g0) {
             if (l.longValue() == 0) {
                 ki1Var.E = null;
@@ -52,10 +52,10 @@ public final /* synthetic */ class nh1 implements nhc {
                 }
                 ki1Var.E = tL_emojiStatus;
             }
-            ki1Var.h1();
+            ki1Var.i1();
         }
-        ki1Var.d1(true);
+        ki1Var.e1(true);
         ((yh1) this.c).c(l.longValue(), tL_starGiftUnique != null, true);
-        ki1Var.f1(true);
+        ki1Var.g1(true);
     }
 }

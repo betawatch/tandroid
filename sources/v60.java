@@ -2,27 +2,27 @@
 
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class v60 implements gv7 {
+public final class v60 implements hv7 {
     public static final v60 a = new v60();
-    public static final qc4 b = qc4.c("timestamp");
-    public static final qc4 c = qc4.c(TeXSymbolParser.TYPE_ATTR);
-    public static final qc4 d = qc4.c("app");
-    public static final qc4 e = qc4.c("device");
-    public static final qc4 f = qc4.c("log");
-    public static final qc4 g = qc4.c("rollouts");
+    public static final pc4 b = pc4.c("timestamp");
+    public static final pc4 c = pc4.c(TeXSymbolParser.TYPE_ATTR);
+    public static final pc4 d = pc4.c("app");
+    public static final pc4 e = pc4.c("device");
+    public static final pc4 f = pc4.c("log");
+    public static final pc4 g = pc4.c("rollouts");
 
-    @Override // u44
+    @Override // t44
     public final void a(Object obj, Object obj2) {
         b13 b13Var = (b13) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.g(b, ((d90) b13Var).a);
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.g(b, ((d90) b13Var).a);
         d90 d90Var = (d90) b13Var;
-        hv7Var.a(c, d90Var.b);
-        hv7Var.a(d, d90Var.c);
-        hv7Var.a(e, d90Var.d);
-        hv7Var.a(f, d90Var.e);
-        hv7Var.a(g, d90Var.f);
+        iv7Var.a(c, d90Var.b);
+        iv7Var.a(d, d90Var.c);
+        iv7Var.a(e, d90Var.d);
+        iv7Var.a(f, d90Var.e);
+        iv7Var.a(g, d90Var.f);
     }
 }

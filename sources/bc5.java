@@ -4,9 +4,9 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class bc5 extends af5 {
+public final class bc5 extends ze5 {
     public final /* synthetic */ ec5 h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -15,14 +15,14 @@ public final class bc5 extends af5 {
         this.h0 = ec5Var;
     }
 
-    @Override // af5
-    public final void d(af5 af5Var) {
+    @Override // ze5
+    public final void d(ze5 ze5Var) {
         jc5 jc5Var = this.h0.N;
         jc5 jc5Var2 = jc5.o5;
-        jc5Var.v1(af5Var);
+        jc5Var.v1(ze5Var);
     }
 
-    @Override // af5, android.widget.FrameLayout, android.view.View
+    @Override // ze5, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         if (gl.P1()) {
             super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);

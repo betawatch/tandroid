@@ -12,7 +12,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vz0 implements Comparator {
     public final /* synthetic */ byte a;
@@ -50,19 +50,19 @@ public final /* synthetic */ class vz0 implements Comparator {
                 return Integer.compare(((g01) arrayList.get(((Integer) obj).intValue())).b, ((g01) arrayList.get(((Integer) obj2).intValue())).b);
             case 1:
                 g02 g02Var = (g02) obj3;
-                return Integer.compare(g02Var.d((v77) obj), g02Var.d((v77) obj2));
+                return Integer.compare(g02Var.d((u77) obj), g02Var.d((u77) obj2));
             case 2:
                 List list = (List) obj3;
-                iv4 iv4Var = (iv4) obj;
-                iv4 iv4Var2 = (iv4) obj2;
+                hv4 hv4Var = (hv4) obj;
+                hv4 hv4Var2 = (hv4) obj2;
                 boolean z = ChatAttachAlertPhotoLayout.J1;
-                if (iv4Var.b == 0) {
+                if (hv4Var.b == 0) {
                     break;
-                } else if (iv4Var2.b == 0) {
+                } else if (hv4Var2.b == 0) {
                     return 1;
                 }
-                int indexOf = list.indexOf(iv4Var);
-                int indexOf2 = list.indexOf(iv4Var2);
+                int indexOf = list.indexOf(hv4Var);
+                int indexOf2 = list.indexOf(hv4Var2);
                 if (indexOf > indexOf2) {
                     return 1;
                 }
@@ -71,7 +71,7 @@ public final /* synthetic */ class vz0 implements Comparator {
                 }
                 return -1;
             case 3:
-                ArrayList arrayList2 = ((k14) obj3).H0.e1;
+                ArrayList arrayList2 = ((j14) obj3).H0.e1;
                 int indexOf3 = arrayList2.indexOf((TLRPC.TL_messages_stickerSet) obj);
                 int indexOf4 = arrayList2.indexOf((TLRPC.TL_messages_stickerSet) obj2);
                 if (indexOf3 < 0 || indexOf4 < 0) {
@@ -80,11 +80,11 @@ public final /* synthetic */ class vz0 implements Comparator {
                 return indexOf3 - indexOf4;
             case 4:
                 SparseIntArray sparseIntArray = (SparseIntArray) obj3;
-                return sparseIntArray.get(((ra4) obj).e, ConnectionsManager.DEFAULT_DATACENTER_ID) - sparseIntArray.get(((ra4) obj2).e, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                return sparseIntArray.get(((qa4) obj).e, ConnectionsManager.DEFAULT_DATACENTER_ID) - sparseIntArray.get(((qa4) obj2).e, ConnectionsManager.DEFAULT_DATACENTER_ID);
             case 5:
-                bq6 bq6Var = (bq6) obj3;
-                a = bq6Var.a(obj2);
-                a2 = bq6Var.a(obj);
+                aq6 aq6Var = (aq6) obj3;
+                a = aq6Var.a(obj2);
+                a2 = aq6Var.a(obj);
                 break;
             case 6:
                 int[] iArr = (int[]) obj3;
@@ -96,7 +96,7 @@ public final /* synthetic */ class vz0 implements Comparator {
                 }
                 return i2 != i ? Integer.compare(i2, i) : Integer.compare(num.intValue(), num2.intValue());
             case 7:
-                float[] fArr = ((pya) obj3).r;
+                float[] fArr = ((qya) obj3).r;
                 return Float.compare(fArr[((Integer) obj).intValue()], fArr[((Integer) obj2).intValue()]);
             case 8:
                 StickersActivity stickersActivity = (StickersActivity) obj3;
@@ -107,18 +107,18 @@ public final /* synthetic */ class vz0 implements Comparator {
                 }
                 return indexOf5 - indexOf6;
             case 9:
-                dbb dbbVar = (dbb) obj3;
-                int i3 = dbbVar.a;
+                ebb ebbVar = (ebb) obj3;
+                int i3 = ebbVar.a;
                 TL_stories.PeerStories peerStories = (TL_stories.PeerStories) obj;
                 TL_stories.PeerStories peerStories2 = (TL_stories.PeerStories) obj2;
                 long n = bh3.n(peerStories.peer);
                 long n2 = bh3.n(peerStories2.peer);
-                boolean L = dbbVar.L(n);
-                boolean L2 = dbbVar.L(n2);
-                boolean K = dbbVar.K(n);
-                boolean K2 = dbbVar.K(n2);
-                boolean G = dbbVar.G(n);
-                boolean G2 = dbbVar.G(n2);
+                boolean L = ebbVar.L(n);
+                boolean L2 = ebbVar.L(n2);
+                boolean K = ebbVar.K(n);
+                boolean K2 = ebbVar.K(n2);
+                boolean G = ebbVar.G(n);
+                boolean G2 = ebbVar.G(n2);
                 if (G != G2) {
                     return (G2 ? 1 : 0) - (G ? 1 : 0);
                 }
@@ -128,8 +128,8 @@ public final /* synthetic */ class vz0 implements Comparator {
                 if (K != K2) {
                     return (K2 ? 1 : 0) - (K ? 1 : 0);
                 }
-                boolean C = ogc.C(n);
-                boolean C2 = ogc.C(n2);
+                boolean C = rgc.C(n);
+                boolean C2 = rgc.C(n2);
                 if (C != C2) {
                     return (C2 ? 1 : 0) - (C ? 1 : 0);
                 }
@@ -142,16 +142,16 @@ public final /* synthetic */ class vz0 implements Comparator {
                 }
                 return r0 - r12;
             case 10:
-                dob dobVar = (dob) obj3;
+                eob eobVar = (eob) obj3;
                 TL_iv.pageTableCell pagetablecell = (TL_iv.pageTableCell) obj;
                 TL_iv.pageTableCell pagetablecell2 = (TL_iv.pageTableCell) obj2;
-                int b2 = dobVar.b(pagetablecell);
-                int b3 = dobVar.b(pagetablecell2);
-                return b2 != b3 ? Integer.compare(b2, b3) : Integer.compare(dobVar.a(pagetablecell), dobVar.a(pagetablecell2));
+                int b2 = eobVar.b(pagetablecell);
+                int b3 = eobVar.b(pagetablecell2);
+                return b2 != b3 ? Integer.compare(b2, b3) : Integer.compare(eobVar.a(pagetablecell), eobVar.a(pagetablecell2));
             default:
                 SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) obj3;
-                a = spannableStringBuilder.getSpanStart((jrb) obj2);
-                a2 = spannableStringBuilder.getSpanStart((jrb) obj);
+                a = spannableStringBuilder.getSpanStart((lrb) obj2);
+                a2 = spannableStringBuilder.getSpanStart((lrb) obj);
                 break;
         }
         return a - a2;

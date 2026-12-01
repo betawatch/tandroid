@@ -1,37 +1,31 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class cpb {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final qcf f;
+public final class cpb extends zob {
+    public final Runnable c;
 
-    static {
-        String str;
-        int i = emb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
-        }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = m5f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = emb.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = m5f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = m5f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(m5f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = qcf.d;
+    public cpb(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.run();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(ra3.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.b ? "Blocking" : "Non-blocking");
+        sb.append(']');
+        return sb.toString();
     }
 }

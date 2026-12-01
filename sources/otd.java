@@ -1,45 +1,11 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class otd {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public interface otd {
+    public static final /* synthetic */ int D = 0;
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw new fvd("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            }
-            if ((0 - 0) + length > Integer.MAX_VALUE) {
-                throw fvd.a();
-            }
-        } catch (fvd e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public static ftd a(Object obj, Object obj2) {
-        ftd ftdVar = (ftd) ((rjd) obj);
-        dtd dtdVar = (dtd) ftdVar.a(5);
-        dtdVar.a(ftdVar);
-        rjd rjdVar = (rjd) obj2;
-        if (dtdVar.a.getClass().isInstance(rjdVar)) {
-            dtdVar.a((ftd) rjdVar);
-            return dtdVar.c();
-        }
-        ue6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+        btd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", nue.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", nue.d, "com.android.vending.billing.ALTERNATIVE_BILLING", nue.e}, null);
     }
 }

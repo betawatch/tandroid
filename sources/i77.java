@@ -1,178 +1,111 @@
 // default package
 
-import android.graphics.ColorFilter;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class i77 implements ysb {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final TextPaint c;
-    public final Paint d;
-    public final Paint e;
-    public final /* synthetic */ c18 f;
+public final class i77 extends n54 {
+    public final Paint n;
+    private Path r;
 
-    public i77(c18 c18Var) {
-        this.f = c18Var;
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint();
-        this.b = textPaint2;
-        TextPaint textPaint3 = new TextPaint();
-        this.c = textPaint3;
-        new Paint(3);
-        this.d = new Paint(3);
-        Paint paint = new Paint(3);
-        this.e = paint;
-        textPaint.setTextSize(gl.M(Math.max(16, vja.S0) - 2));
-        textPaint2.setTextSize(gl.M(Math.max(16, vja.S0) - 2));
-        textPaint3.setTextSize(gl.M(15.0f));
-        textPaint3.setTypeface(gl.o());
-        paint.setColor(352321536);
+    public i77(j77 j77Var, Context context) {
+        super(j77Var, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    @Override // ysb
-    public final boolean b() {
-        return this.f.D0;
-    }
-
-    @Override // ysb
-    public final void c(float f, float f2, int i, int i2) {
-        ctb.q(f, f2, i, i2);
-    }
-
-    @Override // ysb
-    public final ColorFilter d() {
-        return ctb.v3;
-    }
-
-    @Override // ysb
-    public final Paint e(String str) {
-        str.getClass();
-        switch (str) {
-            case "paintChatActionText2":
-                return this.b;
-            case "paintChatBotButton":
-                return this.c;
-            case "paintChatActionBackgroundDarken":
-                return this.e;
-            case "paintChatActionBackgroundSelected":
-                return this.d;
-            case "paintChatActionText":
-                return this.a;
-            default:
-                return ctb.T0(str);
+    @Override // n54
+    public final int a(float f, float f2) {
+        float M = gl.M(1.0f);
+        float M2 = gl.M(19.5f);
+        float f3 = M + M2;
+        float f4 = f3 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f4;
+        float measuredHeight = getMeasuredHeight() - f4;
+        float f5 = (measuredHeight / 2.0f) + f3;
+        if (f > f3 - M2 && f2 > f5 - M2 && f < f3 + M2 && f2 < f5 + M2) {
+            return 1;
         }
+        float f6 = f3 + measuredWidth;
+        if (f <= f6 - M2 || f2 <= f5 - M2 || f >= f6 + M2 || f2 >= f5 + M2) {
+            return (f <= f3 || f >= measuredWidth || f2 <= f3 || f2 >= measuredHeight) ? 0 : 3;
+        }
+        return 2;
     }
 
-    @Override // ysb
-    public final boolean f() {
-        return vja.D0;
-    }
-
-    @Override // ysb
-    public final int g(int i) {
-        return i(i);
-    }
-
-    @Override // ysb
-    public final Drawable getDrawable(String str) {
-        c18 c18Var = this.f;
-        i77 i77Var = c18Var.F0;
-        if (str.equals("drawableMsgIn")) {
-            z67 z67Var = c18Var.G0;
-            if (z67Var != null) {
-                return z67Var;
-            }
-            z67 z67Var2 = new z67(0, false, false, i77Var);
-            c18Var.G0 = z67Var2;
-            return z67Var2;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
         }
-        if (str.equals("drawableMsgInSelected")) {
-            z67 z67Var3 = c18Var.H0;
-            if (z67Var3 != null) {
-                return z67Var3;
-            }
-            z67 z67Var4 = new z67(0, false, true, i77Var);
-            c18Var.H0 = z67Var4;
-            return z67Var4;
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
         }
-        if (str.equals("drawableMsgOut")) {
-            z67 z67Var5 = c18Var.I0;
-            if (z67Var5 != null) {
-                return z67Var5;
-            }
-            z67 z67Var6 = new z67(0, true, false, i77Var);
-            c18Var.I0 = z67Var6;
-            return z67Var6;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            z67 z67Var7 = c18Var.J0;
-            if (z67Var7 != null) {
-                return z67Var7;
-            }
-            z67 z67Var8 = new z67(0, true, true, i77Var);
-            c18Var.J0 = z67Var8;
-            return z67Var8;
-        }
-        if (str.equals("drawableMsgInMedia")) {
-            z67 z67Var9 = c18Var.K0;
-            if (z67Var9 == null) {
-                z67Var9 = new z67(1, false, false, i77Var);
-                c18Var.K0 = z67Var9;
-            }
-            z67Var9.invalidateSelf();
-            return c18Var.K0;
-        }
-        if (str.equals("drawableMsgInMediaSelected")) {
-            z67 z67Var10 = c18Var.L0;
-            if (z67Var10 != null) {
-                return z67Var10;
-            }
-            z67 z67Var11 = new z67(1, false, true, i77Var);
-            c18Var.L0 = z67Var11;
-            return z67Var11;
-        }
-        if (str.equals("drawableMsgOutMedia")) {
-            z67 z67Var12 = c18Var.M0;
-            if (z67Var12 != null) {
-                return z67Var12;
-            }
-            z67 z67Var13 = new z67(1, true, false, i77Var);
-            c18Var.M0 = z67Var13;
-            return z67Var13;
-        }
-        if (!str.equals("drawableMsgOutMediaSelected")) {
-            return ctb.P0(str);
-        }
-        z67 z67Var14 = c18Var.N0;
-        if (z67Var14 != null) {
-            return z67Var14;
-        }
-        z67 z67Var15 = new z67(1, true, true, i77Var);
-        c18Var.N0 = z67Var15;
-        return z67Var15;
-    }
-
-    @Override // ysb
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // ysb
-    public final int i(int i) {
-        return this.f.E0.get(i, ctb.w0(null, i, false));
-    }
-
-    @Override // ysb
-    public final int k(int i) {
-        return i(i);
-    }
-
-    @Override // ysb
-    public final void j(int i, int i2) {
+        float M = gl.M(2.0f);
+        float O = gl.O(5.66f);
+        float M2 = M + O + gl.M(15.0f);
+        float f = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = gl.P;
+        float f2 = M2 + measuredWidth;
+        float f3 = M2 + measuredHeight;
+        rectF.set(M2, M2, f2, f3);
+        float M3 = gl.M(12.0f);
+        float min = Math.min(M3, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M3, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M2 + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M2 + f7;
+        rectF.set(M2, M2, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M2, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M2, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M2 + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M2, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), or7.d4, 31);
+        float f12 = M2 + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M2, f12, M2, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (gl.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M2, f11, (O + gl.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

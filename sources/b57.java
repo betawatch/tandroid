@@ -1,46 +1,67 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class b57 {
-    public final /* synthetic */ e a;
-    public final /* synthetic */ g57 b;
+public final class b57 extends lh8 {
+    public final /* synthetic */ f57 a;
 
-    public b57(g57 g57Var, e eVar) {
-        this.b = g57Var;
-        this.a = eVar;
+    public b57(f57 f57Var) {
+        this.a = f57Var;
     }
 
-    public final void a(boolean z) {
-        g57 g57Var = this.b;
-        w47 w47Var = g57Var.f;
-        if (g57Var.getNeededLayoutManager() != g57Var.getCurrentLayoutManager() && g57Var.a()) {
-            if (w47Var.N0 > 0) {
-                g57Var.P = true;
-                g57Var.o(false);
-                return;
+    @Override // lh8, rh8
+    public final void L(int i, vjc vjcVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            f57 f57Var = this.a;
+            if (i < f57Var.R.size()) {
+                f57Var.y.z((TLRPC.BotInlineResult) f57Var.R.get(i), z, i2);
             }
-            g57Var.b.setLayoutManager(g57Var.getNeededLayoutManager());
         }
-        if (z && !g57Var.a()) {
-            z = false;
-        }
-        g57Var.o((!z || w47Var.K() > 0) ? z : false);
     }
 
-    public final void b(boolean z) {
-        this.b.l(z);
-    }
-
-    public final void c() {
-        g57 g57Var = this.b;
-        ac6 ac6Var = g57Var.L;
-        if (g57Var.b.getLayoutManager() == g57Var.d || !g57Var.K) {
-            return;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0065 A[LOOP:0: B:6:0x001d->B:13:0x0065, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x003c A[SYNTHETIC] */
+    @Override // lh8, rh8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        if (i >= 0) {
+            f57 f57Var = this.a;
+            if (i < f57Var.R.size()) {
+                int childCount = f57Var.getListView().getChildCount();
+                Object obj = f57Var.R.get(i);
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = f57Var.getListView().getChildAt(i2);
+                    if (childAt instanceof zx2) {
+                        zx2 zx2Var = (zx2) childAt;
+                        if (zx2Var.getResult() == obj) {
+                            imageReceiver = zx2Var.getPhotoImage();
+                            if (imageReceiver == null) {
+                                int[] iArr = new int[2];
+                                childAt.getLocationInWindow(iArr);
+                                sh8 sh8Var = new sh8();
+                                sh8Var.b = iArr[0];
+                                sh8Var.c = iArr[1];
+                                sh8Var.d = f57Var.getListView();
+                                sh8Var.a = imageReceiver;
+                                sh8Var.e = imageReceiver.p();
+                                sh8Var.h = imageReceiver.z();
+                                return sh8Var;
+                            }
+                        }
+                    }
+                    imageReceiver = null;
+                    if (imageReceiver == null) {
+                    }
+                }
+            }
         }
-        gl.r(ac6Var);
-        gl.e3(ac6Var, this.a.getFragmentBeginToShow() ? 0L : 100L);
+        return null;
     }
 }

@@ -1,29 +1,24 @@
 // default package
 
-import java.util.List;
 import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtcError;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
+import org.webrtc.RtpReceiver;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ow9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ List a;
+public final /* synthetic */ class ow9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final /* synthetic */ RtpReceiver a;
 
-    public /* synthetic */ ow9(List list) {
-        this.a = list;
+    public /* synthetic */ ow9(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtcError lambda$setCodecPreferences$7;
-        lambda$setCodecPreferences$7 = RtpTransceiver.lambda$setCodecPreferences$7(this.a, j);
-        return lambda$setCodecPreferences$7;
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        this.a.lambda$dispose$2(j);
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
     public final void run(long j) {
-        RtpSender.lambda$setStreams$2(this.a, j);
+        this.a.lambda$SetObserver$3(j);
     }
 }

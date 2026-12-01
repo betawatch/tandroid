@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class ah0 extends lp6 {
+public abstract class ah0 extends kp6 {
     public int[] E;
     public final long w;
     public final long x;
     public ni2 y;
 
-    public ah0(n83 n83Var, t83 t83Var, kq4 kq4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(n83Var, t83Var, kq4Var, i, obj, j, j2, j5, null);
+    public ah0(n83 n83Var, t83 t83Var, jq4 jq4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
+        super(n83Var, t83Var, jq4Var, i, obj, j, j2, j5, null);
         this.w = j3;
         this.x = j4;
     }

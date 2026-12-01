@@ -1,19 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class npe implements gv7 {
-    public static final npe a = new npe();
+import java.util.concurrent.TimeUnit;
 
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)));
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class npe {
+    public static final long a(long j) {
+        long j2 = (j << 1) + 1;
+        int i = jt3.d;
+        int i2 = lt3.a;
+        return j2;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final long b(long j) {
+        long j2 = j << 1;
+        int i = jt3.d;
+        int i2 = lt3.a;
+        return j2;
+    }
+
+    public static final long c(int i, nt3 nt3Var) {
+        if (nt3Var.compareTo(nt3.d) > 0) {
+            return d(i, nt3Var);
         }
-        throw null;
+        return b(TimeUnit.NANOSECONDS.convert(i, nt3Var.a));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
+    
+        if (r5 > 4611686018427387903L) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long d(long j, nt3 nt3Var) {
+        TimeUnit timeUnit = nt3Var.a;
+        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
+        long convert = timeUnit.convert(4611686018426999999L, timeUnit2);
+        if ((-convert) <= j && j <= convert) {
+            return b(timeUnit2.convert(j, timeUnit));
+        }
+        long convert2 = TimeUnit.MILLISECONDS.convert(j, timeUnit);
+        long j2 = convert2 >= -4611686018427387903L ? 4611686018427387903L : -4611686018427387903L;
+        convert2 = j2;
+        return a(convert2);
     }
 }

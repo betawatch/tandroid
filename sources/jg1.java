@@ -2,10 +2,10 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class jg1 extends z2f {
-    public a87 a;
+public final class jg1 extends a3f {
+    public z77 a;
     public int b = 0;
     public boolean c = true;
     public int d = 0;
@@ -16,12 +16,12 @@ public final class jg1 extends z2f {
         this.f = kg1Var;
     }
 
-    @Override // z2f
+    @Override // a3f
     public final void a() {
-        a87 a87Var = this.a;
+        z77 z77Var = this.a;
         kg1 kg1Var = this.f;
-        if (a87Var != null) {
-            int indexOf = kg1Var.q0.indexOf(a87Var) + kg1Var.F.f;
+        if (z77Var != null) {
+            int indexOf = kg1Var.q0.indexOf(z77Var) + kg1Var.F.f;
             if (indexOf >= 0) {
                 kg1Var.y.h1(indexOf, this.e, false);
             }
@@ -30,17 +30,17 @@ public final class jg1 extends z2f {
         }
         this.a = null;
         kg1Var.W = true;
-        kg1Var.h1();
+        kg1Var.i1();
         gl.d3(new gs0(this, (byte) 27));
     }
 
-    @Override // z2f
+    @Override // a3f
     public final void c() {
         kg1 kg1Var = this.f;
         kg1Var.L0 = kg1Var.getNotificationCenter().p(kg1.S0, kg1Var.L0, true);
     }
 
-    @Override // z2f
+    @Override // a3f
     public final void d(View view) {
         if (view instanceof yc2) {
             this.f.h.add((yc2) view);

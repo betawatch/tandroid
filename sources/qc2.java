@@ -4,7 +4,7 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class qc2 extends wc2 {
     public final /* synthetic */ boolean d;
@@ -18,7 +18,7 @@ public final class qc2 extends wc2 {
 
     @Override // wc2
     public final void a() {
-        s77 s77Var;
+        r77 r77Var;
         ed2 ed2Var;
         Rect bounds = getBounds();
         float f = bounds.left;
@@ -41,21 +41,21 @@ public final class qc2 extends wc2 {
             this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
             return;
         }
-        a87 a87Var = yc2Var.Q5;
-        boolean z2 = a87Var != null && a87Var.O3();
+        z77 z77Var = yc2Var.Q5;
+        boolean z2 = z77Var != null && z77Var.O3();
         for (int i2 = 0; i2 < 4; i2++) {
             if (!yc2Var.E2) {
                 if (i2 == (z2 ? 3 : 2)) {
                     float[] fArr = yc2.Jd;
                     int i3 = i2 << 1;
-                    float M2 = gl.M(vja.U0);
+                    float M2 = gl.M(wja.U0);
                     fArr[i3 + 1] = M2;
                     fArr[i3] = M2;
                 } else if (((yc2Var.C6 && yc2Var.M == null) || yc2Var.G) && (i2 == 2 || i2 == 3)) {
                     float[] fArr2 = yc2.Jd;
                     int i4 = i2 << 1;
                     int i5 = i4 + 1;
-                    float M3 = gl.M(yc2Var.G ? Math.min(5, vja.U0) : vja.U0);
+                    float M3 = gl.M(yc2Var.G ? Math.min(5, wja.U0) : wja.U0);
                     fArr2[i5] = M3;
                     fArr2[i4] = M3;
                 }
@@ -65,7 +65,7 @@ public final class qc2 extends wc2 {
             fArr3[i6 + 1] = 0.0f;
             fArr3[i6] = 0.0f;
         }
-        if (z2 || yc2Var.K || (s77Var = yc2Var.M) != null || (s77Var != null && ((ed2Var = yc2Var.x2) == null || !ed2Var.b))) {
+        if (z2 || yc2Var.K || (r77Var = yc2Var.M) != null || (r77Var != null && ((ed2Var = yc2Var.x2) == null || !ed2Var.b))) {
             this.c.addRoundRect(rectF, yc2.Jd, Path.Direction.CW);
         } else {
             this.c.moveTo(rectF.left + gl.M(6.0f), rectF.top);

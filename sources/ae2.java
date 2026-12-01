@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class ae2 {
     public static boolean A(int i, TLRPC.Chat chat, int i2) {
@@ -193,7 +193,7 @@ public abstract class ae2 {
     }
 
     public static String L(int i, TLRPC.Chat chat) {
-        return i == 23 ? (chat == null || P(i, chat)) ? ve6.M0(2131749308, null) : gl.C1(chat.banned_rights) ? ve6.a0("AttachGifRestrictedForever", null, 2131753954, new Object[0]) : ve6.a0("AttachGifRestricted", null, 2131753955, ve6.v(chat.banned_rights.until_date)) : i == 8 ? (chat == null || P(i, chat)) ? ve6.M0(2131749302, null) : gl.C1(chat.banned_rights) ? ve6.a0("AttachStickersRestrictedForever", null, 2131753919, new Object[0]) : ve6.a0("AttachStickersRestricted", null, 2131753920, ve6.v(chat.banned_rights.until_date)) : i == 16 ? (chat == null || P(i, chat)) ? ve6.M0(2131749305, null) : gl.C1(chat.banned_rights) ? ve6.a0("AttachPhotoRestrictedForever", null, 2131753930, new Object[0]) : ve6.a0("AttachPhotoRestricted", null, 2131753931, ve6.v(chat.banned_rights.until_date)) : i == 17 ? (chat == null || P(i, chat)) ? ve6.M0(2131749301, null) : gl.C1(chat.banned_rights) ? ve6.a0("AttachVideoRestrictedForever", null, 2131753915, new Object[0]) : ve6.a0("AttachVideoRestricted", null, 2131753916, ve6.v(chat.banned_rights.until_date)) : i == 19 ? (chat == null || P(i, chat)) ? ve6.M0(2131749310, null) : gl.C1(chat.banned_rights) ? ve6.a0("AttachDocumentsRestrictedForever", null, 2131753958, new Object[0]) : ve6.a0("AttachDocumentsRestricted", null, 2131753959, ve6.v(chat.banned_rights.until_date)) : i == 7 ? (chat == null || P(i, chat)) ? ve6.M0(2131749306, null) : gl.C1(chat.banned_rights) ? ve6.a0("AttachMediaRestrictedForever", null, 2131753940, new Object[0]) : ve6.a0("AttachMediaRestricted", null, 2131753941, ve6.v(chat.banned_rights.until_date)) : i == 18 ? (chat == null || P(i, chat)) ? ve6.M0(2131749311, null) : gl.C1(chat.banned_rights) ? ve6.a0("AttachAudioRestrictedForever", null, 2131753965, new Object[0]) : ve6.a0("AttachAudioRestricted", null, 2131753966, ve6.v(chat.banned_rights.until_date)) : i == 22 ? (chat == null || P(i, chat)) ? ve6.M0(2131749304, null) : gl.C1(chat.banned_rights) ? ve6.a0("AttachPlainRestrictedForever", null, 2131753928, new Object[0]) : ve6.a0("AttachPlainRestricted", null, 2131753929, ve6.v(chat.banned_rights.until_date)) : i == 21 ? (chat == null || P(i, chat)) ? ve6.M0(2131749303, null) : gl.C1(chat.banned_rights) ? ve6.a0("AttachRoundRestrictedForever", null, 2131753923, new Object[0]) : ve6.a0("AttachRoundRestricted", null, 2131753924, ve6.v(chat.banned_rights.until_date)) : i == 20 ? (chat == null || P(i, chat)) ? ve6.M0(2131749300, null) : gl.C1(chat.banned_rights) ? ve6.a0("AttachVoiceRestrictedForever", null, 2131753912, new Object[0]) : ve6.a0("AttachVoiceRestricted", null, 2131753913, ve6.v(chat.banned_rights.until_date)) : "";
+        return i == 23 ? (chat == null || P(i, chat)) ? ue6.M0(2131749308, null) : gl.C1(chat.banned_rights) ? ue6.a0("AttachGifRestrictedForever", null, 2131753954, new Object[0]) : ue6.a0("AttachGifRestricted", null, 2131753955, ue6.v(chat.banned_rights.until_date)) : i == 8 ? (chat == null || P(i, chat)) ? ue6.M0(2131749302, null) : gl.C1(chat.banned_rights) ? ue6.a0("AttachStickersRestrictedForever", null, 2131753919, new Object[0]) : ue6.a0("AttachStickersRestricted", null, 2131753920, ue6.v(chat.banned_rights.until_date)) : i == 16 ? (chat == null || P(i, chat)) ? ue6.M0(2131749305, null) : gl.C1(chat.banned_rights) ? ue6.a0("AttachPhotoRestrictedForever", null, 2131753930, new Object[0]) : ue6.a0("AttachPhotoRestricted", null, 2131753931, ue6.v(chat.banned_rights.until_date)) : i == 17 ? (chat == null || P(i, chat)) ? ue6.M0(2131749301, null) : gl.C1(chat.banned_rights) ? ue6.a0("AttachVideoRestrictedForever", null, 2131753915, new Object[0]) : ue6.a0("AttachVideoRestricted", null, 2131753916, ue6.v(chat.banned_rights.until_date)) : i == 19 ? (chat == null || P(i, chat)) ? ue6.M0(2131749310, null) : gl.C1(chat.banned_rights) ? ue6.a0("AttachDocumentsRestrictedForever", null, 2131753958, new Object[0]) : ue6.a0("AttachDocumentsRestricted", null, 2131753959, ue6.v(chat.banned_rights.until_date)) : i == 7 ? (chat == null || P(i, chat)) ? ue6.M0(2131749306, null) : gl.C1(chat.banned_rights) ? ue6.a0("AttachMediaRestrictedForever", null, 2131753940, new Object[0]) : ue6.a0("AttachMediaRestricted", null, 2131753941, ue6.v(chat.banned_rights.until_date)) : i == 18 ? (chat == null || P(i, chat)) ? ue6.M0(2131749311, null) : gl.C1(chat.banned_rights) ? ue6.a0("AttachAudioRestrictedForever", null, 2131753965, new Object[0]) : ue6.a0("AttachAudioRestricted", null, 2131753966, ue6.v(chat.banned_rights.until_date)) : i == 22 ? (chat == null || P(i, chat)) ? ue6.M0(2131749304, null) : gl.C1(chat.banned_rights) ? ue6.a0("AttachPlainRestrictedForever", null, 2131753928, new Object[0]) : ue6.a0("AttachPlainRestricted", null, 2131753929, ue6.v(chat.banned_rights.until_date)) : i == 21 ? (chat == null || P(i, chat)) ? ue6.M0(2131749303, null) : gl.C1(chat.banned_rights) ? ue6.a0("AttachRoundRestrictedForever", null, 2131753923, new Object[0]) : ue6.a0("AttachRoundRestricted", null, 2131753924, ue6.v(chat.banned_rights.until_date)) : i == 20 ? (chat == null || P(i, chat)) ? ue6.M0(2131749300, null) : gl.C1(chat.banned_rights) ? ue6.a0("AttachVoiceRestrictedForever", null, 2131753912, new Object[0]) : ue6.a0("AttachVoiceRestricted", null, 2131753913, ue6.v(chat.banned_rights.until_date)) : "";
     }
 
     public static long M(TLRPC.Chat chat, TLRPC.ChatFull chatFull, boolean z) {
@@ -216,7 +216,7 @@ public abstract class ae2 {
             }
         } else {
             if (chat == null || !V(chat) || chat.signatures) {
-                return bgc.h(bgc.t0).e();
+                return dgc.h(dgc.t0).e();
             }
             j = chat.id;
             if (!z) {
@@ -313,7 +313,7 @@ public abstract class ae2 {
     }
 
     public static boolean a(TLRPC.Chat chat) {
-        if (vja.m) {
+        if (wja.m) {
             return true;
         }
         return chat != null && chat.forum_tabs;
@@ -365,8 +365,8 @@ public abstract class ae2 {
             if (!w(13, chat)) {
                 if (q0(i, tL_forumTopic) && (message = tL_forumTopic.topMessage) != null && (message2 = tL_forumTopic.topicStartMessage) != null) {
                     int i2 = message.id - message2.id;
-                    ArrayList<a87> arrayList = tL_forumTopic.groupedMessages;
-                    if (i2 > Math.max(1, arrayList == null ? 0 : arrayList.size()) || !a87.u5(tL_forumTopic.from_id, tL_forumTopic.topMessage.from_id)) {
+                    ArrayList<z77> arrayList = tL_forumTopic.groupedMessages;
+                    if (i2 > Math.max(1, arrayList == null ? 0 : arrayList.size()) || !z77.u5(tL_forumTopic.from_id, tL_forumTopic.topMessage.from_id)) {
                     }
                 }
             }
@@ -401,7 +401,7 @@ public abstract class ae2 {
                 TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
                 i2++;
                 TL_communities.CommunityPeer communityPeer2 = communityPeer;
-                if (bh3.n(communityPeer2.peer) == j2 && azd.a(communityPeer2.flags, 1) && !communityPeer2.visible) {
+                if (bh3.n(communityPeer2.peer) == j2 && bzd.a(communityPeer2.flags, 1) && !communityPeer2.visible) {
                     return true;
                 }
             }
@@ -432,7 +432,7 @@ public abstract class ae2 {
 
     public static boolean h0(TLRPC.Chat chat) {
         if (chat != null) {
-            return i0(fg7.s1(bgc.t0).N0(chat.id));
+            return i0(fg7.s1(dgc.t0).N0(chat.id));
         }
         return false;
     }
@@ -557,7 +557,7 @@ public abstract class ae2 {
             return true;
         }
         TLRPC.Peer peer = tL_forumTopic.from_id;
-        return (peer instanceof TLRPC.TL_peerUser) && peer.user_id == bgc.h(i).n;
+        return (peer instanceof TLRPC.TL_peerUser) && peer.user_id == dgc.h(i).n;
     }
 
     public static boolean r(TLRPC.Chat chat) {
@@ -583,7 +583,7 @@ public abstract class ae2 {
 
     public static boolean s0(TLRPC.Chat chat) {
         TLRPC.ChatFull N0;
-        return (chat == null || (N0 = fg7.s1(bgc.t0).N0(chat.id)) == null || N0.boosts_unrestrict <= 0) ? false : true;
+        return (chat == null || (N0 = fg7.s1(dgc.t0).N0(chat.id)) == null || N0.boosts_unrestrict <= 0) ? false : true;
     }
 
     public static boolean t(TLRPC.Chat chat) {

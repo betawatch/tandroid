@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ma2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -24,47 +24,47 @@ public final /* synthetic */ class ma2 implements View.OnClickListener {
             case 0:
                 TLRPC.Chat currentChannel = ((jb) view.getParent()).getCurrentChannel();
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wa2Var.getParentActivity());
-                String M0 = ve6.M0(R.string.AppName, null);
+                String M0 = ue6.M0(R.string.AppName, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 byte b2 = 2;
                 if (wa2Var.b0) {
-                    hdVar.U = gl.T2(ve6.a0("RevokeLinkAlertChannel", null, 2131745740, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
+                    hdVar.U = gl.T2(ue6.a0("RevokeLinkAlertChannel", null, 2131745738, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
                 } else {
-                    hdVar.U = gl.T2(ve6.a0("RevokeLinkAlert", null, 2131745741, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
+                    hdVar.U = gl.T2(ue6.a0("RevokeLinkAlert", null, 2131745739, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
                 }
-                alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-                alertDialog$Builder.j(ve6.M0(2131745743, null), new r82(wa2Var, currentChannel, b2));
+                alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                alertDialog$Builder.j(ue6.M0(2131745741, null), new r82(wa2Var, currentChannel, b2));
                 wa2Var.showDialog(hdVar);
                 break;
             case 1:
                 if (!wa2Var.W) {
                     wa2Var.W = true;
-                    wa2Var.g0();
+                    wa2Var.h0();
                     break;
                 }
                 break;
             case 2:
                 if (wa2Var.W) {
                     if (!wa2Var.d0) {
-                        wa2Var.e0();
+                        wa2Var.f0();
                         break;
                     } else {
                         wa2Var.W = false;
-                        wa2Var.g0();
+                        wa2Var.h0();
                         break;
                     }
                 }
                 break;
             case 3:
-                jn6 jn6Var = new jn6(wa2Var.a0, 0, 0L);
-                jn6Var.l0(wa2Var.Z, wa2Var.m0);
-                wa2Var.presentFragment(jn6Var);
+                in6 in6Var = new in6(wa2Var.a0, 0, 0L);
+                in6Var.m0(wa2Var.Z, wa2Var.m0);
+                wa2Var.presentFragment(in6Var);
                 break;
             default:
                 boolean z = !wa2Var.c0;
                 wa2Var.c0 = z;
-                ((zpb) view).setChecked(z);
+                ((bqb) view).setChecked(z);
                 break;
         }
     }

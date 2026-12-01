@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class pj3 extends b86 {
+public final class pj3 extends a86 {
     public final /* synthetic */ xk3 I;
     public final /* synthetic */ qj3 J;
 
@@ -11,9 +11,9 @@ public final class pj3 extends b86 {
         this.I = xk3Var;
     }
 
-    @Override // b86
+    @Override // a86
     public final int Q0() {
         xk3 xk3Var = this.I;
-        return (xk3Var.s == 0 && this.J.a0.x3() && xk3Var.w == 2) ? 1 : 0;
+        return (xk3Var.s == 0 && this.J.a0.y3() && xk3Var.w == 2) ? 1 : 0;
     }
 }

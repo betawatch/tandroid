@@ -37,12 +37,12 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class y01 {
-    public static u07 a;
+    public static t07 a;
     public static ni2 b;
-    public static qda c;
+    public static rda c;
     public static String d;
     public static WeakReference e;
     public static Pattern f;
@@ -160,7 +160,7 @@ public abstract class y01 {
         try {
             str = IDN.toASCII(str, 1);
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
         if (str != null) {
             String[] split = str.split("\\.");
@@ -172,7 +172,7 @@ public abstract class y01 {
                 try {
                     return IDN.toUnicode(str, 1);
                 } catch (Exception e3) {
-                    ae4.g(e3, true);
+                    zd4.g(e3, true);
                     return str;
                 }
             }
@@ -262,28 +262,28 @@ public abstract class y01 {
             }
             return sb.toString();
         } catch (Exception e2) {
-            ae4.g(e2, false);
+            zd4.g(e2, false);
             return str;
         }
     }
 
-    public static u07 e() {
+    public static t07 e() {
         ni2 ni2Var = b;
-        u07 u07Var = null;
+        t07 t07Var = null;
         if (ni2Var == null) {
             a = null;
         } else if (a == null) {
-            q9f q9fVar = new q9f((byte) 14);
-            cm5 cm5Var = (cm5) ni2Var.b;
-            v63 v63Var = new v63(q9fVar);
+            r9f r9fVar = new r9f((byte) 14);
+            bm5 bm5Var = (bm5) ni2Var.b;
+            v63 v63Var = new v63(r9fVar);
             try {
-                if (((am5) cm5Var).a(v63Var)) {
-                    u07Var = new u07(v63Var, (ComponentName) ni2Var.c, false, (byte) 19);
+                if (((zl5) bm5Var).a(v63Var)) {
+                    t07Var = new t07(v63Var, (ComponentName) ni2Var.c, false, (byte) 19);
                 }
             } catch (RemoteException unused) {
             }
-            a = u07Var;
-            new WeakReference(u07Var);
+            a = t07Var;
+            new WeakReference(t07Var);
         }
         return a;
     }
@@ -314,7 +314,7 @@ public abstract class y01 {
                 try {
                     strArr[i] = queryIntentActivities.get(i).activityInfo.packageName;
                     if (r11.a) {
-                        ae4.b("default browser name = " + strArr[i]);
+                        zd4.b("default browser name = " + strArr[i]);
                     }
                 } catch (Exception unused2) {
                 }
@@ -349,7 +349,7 @@ public abstract class y01 {
             }
             if (r11.a) {
                 for (int i4 = 0; i4 < list.size(); i4++) {
-                    ae4.b("device has " + list.get(i4).activityInfo.packageName + " to open " + str);
+                    zd4.b("device has " + list.get(i4).activityInfo.packageName + " to open " + str);
                 }
             }
             return (list == null || list.isEmpty()) ? false : true;
@@ -372,7 +372,7 @@ public abstract class y01 {
         Typeface typeface = gl.a;
         String K0 = uri == null ? null : gl.K0(uri.toString(), false);
         String lowerCase = K0 != null ? K0.toLowerCase() : "";
-        if (!fg7.s1(bgc.t0).l4.K3.f.contains(lowerCase)) {
+        if (!fg7.s1(dgc.t0).l4.K3.f.contains(lowerCase)) {
             Matcher matcher = LaunchActivity.D1.matcher(lowerCase);
             if (matcher.find()) {
                 StringBuilder sb = new StringBuilder("https://t.me/");
@@ -448,9 +448,9 @@ public abstract class y01 {
 
     public static boolean i(String str) {
         try {
-            return TextUtils.equals(gl.K0(str, false), fg7.s1(bgc.t0).N2);
+            return TextUtils.equals(gl.K0(str, false), fg7.s1(dgc.t0).N2);
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return false;
         }
     }
@@ -558,9 +558,9 @@ public abstract class y01 {
                     return true;
                 }
             } catch (ActivityNotFoundException e2) {
-                ae4.g(e2, false);
+                zd4.g(e2, false);
             } catch (Exception e3) {
-                ae4.g(e3, true);
+                zd4.g(e3, true);
             }
         }
         return false;
@@ -569,7 +569,7 @@ public abstract class y01 {
     public static boolean o(Context context, String str, boolean z, String str2) {
         Intent intent;
         if (str != null) {
-            cc4.g.K(str);
+            bc4.g.K(str);
             try {
                 Uri parse = Uri.parse(str);
                 if (parse.getScheme() == null || !parse.getScheme().equalsIgnoreCase("intent")) {
@@ -592,7 +592,7 @@ public abstract class y01 {
                 context.startActivity(intent);
                 return true;
             } catch (Exception e2) {
-                ae4.g(e2, true);
+                zd4.g(e2, true);
                 return false;
             }
         }
@@ -604,7 +604,7 @@ public abstract class y01 {
         jy0 jy0Var;
         m[] mVarArr;
         m mVar;
-        cc4.g.K(str);
+        bc4.g.K(str);
         LaunchActivity launchActivity = LaunchActivity.H1;
         if (launchActivity != null && (O = launchActivity.O()) != null) {
             if (!TextUtils.isEmpty(str)) {
@@ -695,7 +695,7 @@ public abstract class y01 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:222:0x0255, code lost:
     
-        ae4.g(r0, true);
+        zd4.g(r0, true);
      */
     /* JADX WARN: Code restructure failed: missing block: B:224:0x03ef, code lost:
     
@@ -747,9 +747,9 @@ public abstract class y01 {
         if (context == null || uri == null) {
             return;
         }
-        cc4.g.K(uri.toString());
+        bc4.g.K(uri.toString());
         Uri C = !z7 ? C(uri) : uri;
-        int i2 = bgc.t0;
+        int i2 = dgc.t0;
         boolean[] zArr = {false};
         boolean g = g(C, false, zArr);
         byte b2 = 9;
@@ -827,7 +827,7 @@ public abstract class y01 {
                     K0 = C == null ? null : gl.K0(C.toString(), false);
                 } catch (Exception unused) {
                 }
-                if (bgc.h(bgc.t0).f() != null) {
+                if (dgc.h(dgc.t0).f() != null) {
                     if (j(K0, true, false)) {
                         z10 = false;
                     } else {
@@ -858,12 +858,12 @@ public abstract class y01 {
                         K02 = gl.K0(C.toString().toLowerCase(), z15);
                         if (fg7.s1(k5.a(i).a).l4.L3.f.contains(K02)) {
                             try {
-                                C = C.buildUpon().appendQueryParameter("autologin_token", URLEncoder.encode(fg7.s1(k5.a(bgc.t0).a).A3, "UTF-8")).build();
+                                C = C.buildUpon().appendQueryParameter("autologin_token", URLEncoder.encode(fg7.s1(k5.a(dgc.t0).a).A3, "UTF-8")).build();
                             } catch (Exception e2) {
                                 e = e2;
                                 z13 = true;
                                 z12 = false;
-                                ae4.g(e, z13);
+                                zd4.g(e, z13);
                                 if (z5) {
                                 }
                                 if (!k(C.toString())) {
@@ -919,7 +919,7 @@ public abstract class y01 {
                                         }
                                     }
                                 } catch (Exception e3) {
-                                    ae4.g(e3, true);
+                                    zd4.g(e3, true);
                                     return;
                                 }
                             }
@@ -950,7 +950,7 @@ public abstract class y01 {
                             intent3.setAction("android.intent.action.SEND");
                             try {
                                 PendingIntent broadcast = PendingIntent.getBroadcast(a.b, 0, new Intent(a.b, (Class<?>) CustomTabsCopyReceiver.class), 167772160);
-                                u07 e4 = e();
+                                t07 e4 = e();
                                 intent = new Intent("android.intent.action.VIEW");
                                 if (e4 != null) {
                                     intent.setPackage(((ComponentName) e4.c).getPackageName());
@@ -958,17 +958,17 @@ public abstract class y01 {
                                 Bundle bundle = new Bundle();
                                 bundle.putBinder("android.support.customtabs.extra.SESSION", e4 == null ? null : (v63) e4.b);
                                 intent.putExtras(bundle);
-                                String M02 = ve6.M0(2131751719, null);
+                                String M02 = ue6.M0(2131751719, null);
                                 arrayList = new ArrayList<>();
                                 Bundle bundle2 = new Bundle();
                                 bundle2.putString("android.support.customtabs.customaction.MENU_ITEM_TITLE", M02);
                                 bundle2.putParcelable("android.support.customtabs.customaction.PENDING_INTENT", broadcast);
                                 arrayList.add(bundle2);
                                 z15 = false;
-                                intent.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", ctb.w0(null, ctb.S8, false));
+                                intent.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", etb.w0(null, etb.S8, false));
                                 intent.putExtra("android.support.customtabs.extra.TITLE_VISIBILITY", 1);
                                 decodeResource = BitmapFactory.decodeResource(context.getResources(), R.drawable.msg_filled_shareout);
-                                M0 = ve6.M0(2131745179, null);
+                                M0 = ue6.M0(2131745177, null);
                                 z12 = false;
                             } catch (Exception e5) {
                                 e = e5;
@@ -992,7 +992,7 @@ public abstract class y01 {
                             } catch (Exception e6) {
                                 e = e6;
                                 z13 = true;
-                                ae4.g(e, z13);
+                                zd4.g(e, z13);
                                 if (z5) {
                                 }
                                 if (!k(C.toString())) {
@@ -1015,7 +1015,7 @@ public abstract class y01 {
                     str3 = str2;
                     z11 = z8;
                     try {
-                        int sendRequest = ConnectionsManager.getInstance(bgc.t0).sendRequest(getwebpagepreview, new mt(x01Var2, hdVarArr, i2, C, context, z11));
+                        int sendRequest = ConnectionsManager.getInstance(dgc.t0).sendRequest(getwebpagepreview, new mt(x01Var2, hdVarArr, i2, C, context, z11));
                         if (x01Var2 != null) {
                             x01Var2.d();
                             return;

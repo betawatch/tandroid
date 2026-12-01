@@ -9,7 +9,7 @@ import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract /* synthetic */ class et2 {
     public static void A(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
@@ -23,13 +23,13 @@ public abstract /* synthetic */ class et2 {
         return f4 - ((f + f2) / f3);
     }
 
-    public static void C(rs3 rs3Var, rs3 rs3Var2) {
-        if (rs3Var != rs3Var2) {
-            if (rs3Var2 != null) {
-                rs3Var2.d(null);
+    public static void C(qs3 qs3Var, qs3 qs3Var2) {
+        if (qs3Var != qs3Var2) {
+            if (qs3Var2 != null) {
+                qs3Var2.d(null);
             }
-            if (rs3Var != null) {
-                rs3Var.c(null);
+            if (qs3Var != null) {
+                qs3Var.c(null);
             }
         }
     }
@@ -163,7 +163,7 @@ public abstract /* synthetic */ class et2 {
 
     public static void q(float f, int i, int i2, TextView textView, String str) {
         textView.setTextSize(i, f);
-        textView.setText(ve6.M0(i2, str));
+        textView.setText(ue6.M0(i2, str));
     }
 
     public static void r(jl3 jl3Var, int i, ArrayList arrayList) {
@@ -179,11 +179,11 @@ public abstract /* synthetic */ class et2 {
         if (obj == null) {
             return;
         }
-        kic.d();
+        nic.d();
     }
 
     public static void u(String str, int i, p31 p31Var, int i2, int i3) {
-        p31Var.Q(i2, i3, ve6.M0(i, str)).j();
+        p31Var.Q(i2, i3, ue6.M0(i, str)).j();
     }
 
     public static void v(StringBuilder sb, int i, String str, int i2, String str2) {

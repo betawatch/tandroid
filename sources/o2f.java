@@ -1,95 +1,161 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class o2f extends c4 {
-    public static final Parcelable.Creator<o2f> CREATOR = new zre(26);
-    public final String a;
-    public final ymf b;
-    public final int c;
-    public final byte[] d;
+public final class o2f {
+    public static final oh6 j = new oh6("ApplicationAnalytics", null);
+    public final qge a;
+    public final bhd b;
+    public final naf c;
+    public final SharedPreferences f;
+    public w6f g;
+    public ae1 h;
+    public boolean i;
+    public final vd9 e = new vd9(Looper.getMainLooper(), (byte) 3);
+    public final and d = new and((Object) this, (byte) 3);
 
-    static {
-        ArrayList arrayList = new ArrayList();
+    public o2f(SharedPreferences sharedPreferences, qge qgeVar, bhd bhdVar, Bundle bundle, String str) {
+        this.f = sharedPreferences;
+        this.a = qgeVar;
+        this.b = bhdVar;
+        this.c = new naf(str, bundle);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0018  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public o2f(String str, ymf ymfVar, int i, byte[] bArr) {
+    public static void a(o2f o2fVar, int i) {
+        j.b("log session ended with error = %d", Integer.valueOf(i));
+        o2fVar.c();
+        o2fVar.a.a(o2fVar.c.a(o2fVar.g, i), or7.E3);
+        o2fVar.e.removeCallbacks(o2fVar.d);
+        if (o2fVar.i) {
+            return;
+        }
+        o2fVar.g = null;
+    }
+
+    public static void b(o2f o2fVar) {
+        w6f w6fVar = o2fVar.g;
+        SharedPreferences sharedPreferences = o2fVar.f;
+        w6fVar.getClass();
+        if (sharedPreferences == null) {
+            return;
+        }
+        w6f.k.b("Save the ApplicationAnalyticsSession to SharedPreferences %s", sharedPreferences);
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putString("application_id", w6fVar.b);
+        edit.putString("receiver_metrics_id", w6fVar.c);
+        edit.putLong("analytics_session_id", w6fVar.d);
+        edit.putInt("event_sequence_number", w6fVar.e);
+        edit.putString("receiver_session_id", w6fVar.f);
+        edit.putInt("device_capabilities", w6fVar.g);
+        edit.putString("device_model_name", w6fVar.h);
+        edit.putInt("analytics_session_start_type", w6fVar.j);
+        edit.putBoolean("is_output_switcher_enabled", w6fVar.i);
+        edit.apply();
+    }
+
+    public final void c() {
+        CastDevice castDevice;
+        w6f w6fVar;
+        if (!f()) {
+            oh6 oh6Var = j;
+            Log.w(oh6Var.a, oh6Var.d("The analyticsSession should not be null for logging. Create a dummy one.", new Object[0]));
+            d();
+            return;
+        }
+        ae1 ae1Var = this.h;
+        if (ae1Var != null) {
+            x1f.e("Must be called from the main thread.");
+            castDevice = ae1Var.k;
+        } else {
+            castDevice = null;
+        }
+        if (castDevice != null) {
+            String str = castDevice.x;
+            if (!TextUtils.equals(this.g.c, str) && (w6fVar = this.g) != null) {
+                w6fVar.c = str;
+                w6fVar.g = castDevice.r;
+                w6fVar.h = castDevice.e;
+            }
+        }
+        x1f.h(this.g);
+    }
+
+    public final void d() {
+        CastDevice castDevice;
+        w6f w6fVar;
+        j.b("Create a new ApplicationAnalyticsSession based on CastSession", new Object[0]);
+        w6f w6fVar2 = new w6f(this.b);
+        w6f.l++;
+        this.g = w6fVar2;
+        ae1 ae1Var = this.h;
+        w6fVar2.i = ae1Var != null && ae1Var.g.f;
+        oh6 oh6Var = wd1.l;
+        x1f.e("Must be called from the main thread.");
+        wd1 wd1Var = wd1.n;
+        x1f.h(wd1Var);
+        x1f.e("Must be called from the main thread.");
+        w6fVar2.b = wd1Var.e.a;
+        ae1 ae1Var2 = this.h;
+        if (ae1Var2 == null) {
+            castDevice = null;
+        } else {
+            x1f.e("Must be called from the main thread.");
+            castDevice = ae1Var2.k;
+        }
+        if (castDevice != null && (w6fVar = this.g) != null) {
+            w6fVar.c = castDevice.x;
+            w6fVar.g = castDevice.r;
+            w6fVar.h = castDevice.e;
+        }
+        w6f w6fVar3 = this.g;
+        x1f.h(w6fVar3);
+        ae1 ae1Var3 = this.h;
+        w6fVar3.j = ae1Var3 != null ? ae1Var3.e() : 0;
+        x1f.h(this.g);
+    }
+
+    public final void e() {
+        this.e.postDelayed(this.d, 300000L);
+    }
+
+    public final boolean f() {
+        String str;
+        oh6 oh6Var = j;
+        if (this.g == null) {
+            oh6Var.b("The analytics session is null when matching with application ID.", new Object[0]);
+            return false;
+        }
+        oh6 oh6Var2 = wd1.l;
+        x1f.e("Must be called from the main thread.");
+        wd1 wd1Var = wd1.n;
+        x1f.h(wd1Var);
+        x1f.e("Must be called from the main thread.");
+        String str2 = wd1Var.e.a;
+        if (str2 == null || (str = this.g.b) == null || !TextUtils.equals(str, str2)) {
+            oh6Var.b("The analytics session doesn't match the application ID %s", str2);
+            return false;
+        }
+        x1f.h(this.g);
+        return true;
+    }
+
+    public final boolean g(String str) {
         String str2;
-        String str3;
-        String str4;
-        boolean z = true;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr = vjf.a;
-                if (i < 10) {
-                    str4 = strArr[i];
-                    if (str4 == null) {
-                        z = false;
-                    }
-                }
-            } else {
-                String[] strArr2 = vjf.a;
-            }
-            str4 = null;
-            if (str4 == null) {
-            }
+        if (!f()) {
+            return false;
         }
-        StringBuilder sb = new StringBuilder(32);
-        sb.append("Invalid section type ");
-        sb.append(i);
-        w1f.a(sb.toString(), z);
-        this.a = str;
-        this.b = ymfVar;
-        this.c = i;
-        this.d = bArr;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr3 = vjf.a;
-                if (i < 10) {
-                    str3 = strArr3[i];
-                    if (str3 == null) {
-                        StringBuilder sb2 = new StringBuilder(32);
-                        sb2.append("Invalid section type ");
-                        sb2.append(i);
-                        str2 = sb2.toString();
-                        if (str2 != null) {
-                            return;
-                        }
-                        ue6.j(str2);
-                        throw null;
-                    }
-                }
-            } else {
-                String[] strArr4 = vjf.a;
-            }
-            str3 = null;
-            if (str3 == null) {
-            }
+        x1f.h(this.g);
+        if (str != null && (str2 = this.g.f) != null && TextUtils.equals(str2, str)) {
+            return true;
         }
-        str2 = (str == null || bArr == null) ? null : "Both content and blobContent set";
-        if (str2 != null) {
-        }
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 1, this.a);
-        x3f.k(parcel, 3, this.b, i);
-        x3f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        x3f.c(parcel, 5, this.d);
-        x3f.s(parcel, r);
+        j.b("The analytics session doesn't match the receiver session ID %s.", str);
+        return false;
     }
 }

@@ -1,26 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class t67 extends gm {
-    public final /* synthetic */ v67 a;
+public final class t67 extends CharacterStyle {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t67(v67 v67Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = v67Var;
+    public t67(u67 u67Var) {
+        this.a = (byte) 0;
     }
 
-    @Override // gm, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        v67 v67Var = this.a;
-        int i6 = v67Var.E;
-        int i7 = i5 + i3;
-        int i8 = this.measuredSize;
-        v67Var.c.set((int) f, yo8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setTypeface(gl.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(etb.w0(null, etb.n6, false));
+                textPaint.setAlpha(alpha);
+                break;
+            case 1:
+                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
+                textPaint.setColor(etb.T2.getColor());
+                break;
+            case 2:
+                textPaint.setColor(etb.o2.linkColor);
+                break;
+            case 3:
+                break;
+            default:
+                textPaint.setAlpha(128);
+                break;
+        }
+    }
+
+    public /* synthetic */ t67(byte b) {
+        this.a = b;
+    }
+
+    private final void a(TextPaint textPaint) {
     }
 }

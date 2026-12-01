@@ -1,20 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ghd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public final class ghd extends mhd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ mhd w;
 
-    public ghd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ghd(mhd mhdVar, int i, int i2) {
+        super((byte) 3);
+        this.w = mhdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(sw6.p(String.valueOf(obj), "=", String.valueOf(this.c), nsb.m("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    @Override // java.util.List
+    public final Object get(int i) {
+        ref.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // u9d
+    public final Object[] r() {
+        return this.w.r();
+    }
+
+    @Override // u9d
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // u9d
+    public final int t() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override // mhd, java.util.List
+    /* renamed from: z */
+    public final mhd subList(int i, int i2) {
+        ref.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

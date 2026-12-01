@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gj1 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -16,9 +16,9 @@ public final /* synthetic */ class gj1 implements RequestDelegate {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ gj1(qx3 qx3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
+    public /* synthetic */ gj1(px3 px3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
         this.a = (byte) 4;
-        this.c = qx3Var;
+        this.c = px3Var;
         this.b = z;
         this.d = tL_messages_getInlineBotResults;
         this.e = str;
@@ -32,16 +32,16 @@ public final /* synthetic */ class gj1 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                gl.d3(new tba((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
+                gl.d3(new uba((KeyEvent.Callback) obj3, tL_error, obj, obj2, this.b, tLObject, (byte) 2));
                 break;
             case 1:
                 gl.d3(new ge7(obj3, obj, (Object) tLObject, obj2, this.b, (byte) 7));
                 break;
             case 2:
-                gl.d3(new tba((ta2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
+                gl.d3(new uba((ta2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
                 break;
             case 3:
-                gl.d3(new tba((n23) obj3, tLObject, (o51) obj, this.b, (HashSet) obj2, tL_error));
+                gl.d3(new uba((n23) obj3, tLObject, (o51) obj, this.b, (HashSet) obj2, tL_error));
                 break;
             case 4:
                 gl.d3(new ge7(obj3, (Object) tLObject, this.b, obj, obj2, (byte) 11));
@@ -53,15 +53,15 @@ public final /* synthetic */ class gj1 implements RequestDelegate {
                 gl.d3(new ge7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 13));
                 break;
             default:
-                gl.d3(new tba((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 13));
+                gl.d3(new uba((KeyEvent.Callback) obj3, tL_error, obj2, obj, this.b, tLObject, (byte) 13));
                 break;
         }
     }
 
-    public /* synthetic */ gj1(wza wzaVar, q75 q75Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+    public /* synthetic */ gj1(xza xzaVar, p75 p75Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
         this.a = (byte) 7;
-        this.c = wzaVar;
-        this.e = q75Var;
+        this.c = xzaVar;
+        this.e = p75Var;
         this.d = twoStepVerificationActivity;
         this.b = z;
     }

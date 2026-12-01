@@ -4,7 +4,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class cl2 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -73,11 +73,11 @@ public final class cl2 implements TextWatcher {
                 }
                 break;
             case 1:
-                xk6 xk6Var = (xk6) obj;
-                uk6 uk6Var = xk6Var.b;
-                if (!xk6Var.M) {
-                    int selectionStart = uk6Var.getSelectionStart();
-                    String obj3 = uk6Var.getText().toString();
+                wk6 wk6Var = (wk6) obj;
+                tk6 tk6Var = wk6Var.b;
+                if (!wk6Var.M) {
+                    int selectionStart = tk6Var.getSelectionStart();
+                    String obj3 = tk6Var.getText().toString();
                     if (this.b == 3) {
                         obj3 = obj3.substring(0, this.c).concat(obj3.substring(this.c + 1));
                         selectionStart--;
@@ -92,8 +92,8 @@ public final class cl2 implements TextWatcher {
                         }
                         i15 = i16;
                     }
-                    xk6Var.M = true;
-                    String hintText = uk6Var.getHintText();
+                    wk6Var.M = true;
+                    String hintText = tk6Var.getHintText();
                     if (hintText != null) {
                         int i17 = 0;
                         while (true) {
@@ -118,11 +118,11 @@ public final class cl2 implements TextWatcher {
                     }
                     editable.replace(0, editable.length(), sb);
                     if (selectionStart >= 0) {
-                        uk6Var.setSelection(Math.min(selectionStart, uk6Var.length()));
+                        tk6Var.setSelection(Math.min(selectionStart, tk6Var.length()));
                     }
-                    uk6Var.invalidate();
-                    xk6Var.q();
-                    xk6Var.M = false;
+                    tk6Var.invalidate();
+                    wk6Var.q();
+                    wk6Var.M = false;
                     break;
                 }
                 break;
@@ -181,11 +181,11 @@ public final class cl2 implements TextWatcher {
                 }
                 break;
             case 3:
-                j58 j58Var = (j58) obj;
-                if (!j58Var.b1) {
-                    gj5 gj5Var = (gj5) j58Var.Z[2];
-                    int selectionStart3 = gj5Var.getSelectionStart();
-                    String obj5 = gj5Var.getText().toString();
+                l58 l58Var = (l58) obj;
+                if (!l58Var.b1) {
+                    fj5 fj5Var = (fj5) l58Var.Z[2];
+                    int selectionStart3 = fj5Var.getSelectionStart();
+                    String obj5 = fj5Var.getText().toString();
                     if (this.b == 3) {
                         obj5 = obj5.substring(0, this.c).concat(obj5.substring(this.c + 1));
                         selectionStart3--;
@@ -200,8 +200,8 @@ public final class cl2 implements TextWatcher {
                         }
                         i21 = i22;
                     }
-                    j58Var.b1 = true;
-                    String hintText3 = gj5Var.getHintText();
+                    l58Var.b1 = true;
+                    String hintText3 = fj5Var.getHintText();
                     if (hintText3 != null) {
                         int i23 = 0;
                         while (true) {
@@ -224,21 +224,21 @@ public final class cl2 implements TextWatcher {
                             }
                         }
                     }
-                    gj5Var.setText(sb3);
+                    fj5Var.setText(sb3);
                     if (selectionStart3 >= 0) {
-                        gj5Var.setSelection(Math.min(selectionStart3, gj5Var.length()));
+                        fj5Var.setSelection(Math.min(selectionStart3, fj5Var.length()));
                     }
-                    gj5Var.invalidate();
-                    j58Var.b1 = false;
+                    fj5Var.invalidate();
+                    l58Var.b1 = false;
                     break;
                 }
                 break;
             default:
                 p pVar = (p) obj;
                 if (!pVar.o0) {
-                    gj5 gj5Var2 = (gj5) pVar.f[9];
-                    int selectionStart4 = gj5Var2.getSelectionStart();
-                    String obj6 = gj5Var2.getText().toString();
+                    fj5 fj5Var2 = (fj5) pVar.f[9];
+                    int selectionStart4 = fj5Var2.getSelectionStart();
+                    String obj6 = fj5Var2.getText().toString();
                     if (this.b == 3) {
                         obj6 = obj6.substring(0, this.c).concat(obj6.substring(this.c + 1));
                         selectionStart4--;
@@ -254,7 +254,7 @@ public final class cl2 implements TextWatcher {
                         i24 = i25;
                     }
                     pVar.o0 = true;
-                    String hintText4 = gj5Var2.getHintText();
+                    String hintText4 = fj5Var2.getHintText();
                     if (hintText4 != null) {
                         int i26 = 0;
                         while (true) {
@@ -277,11 +277,11 @@ public final class cl2 implements TextWatcher {
                             }
                         }
                     }
-                    gj5Var2.setText(sb4);
+                    fj5Var2.setText(sb4);
                     if (selectionStart4 >= 0) {
-                        gj5Var2.setSelection(Math.min(selectionStart4, gj5Var2.length()));
+                        fj5Var2.setSelection(Math.min(selectionStart4, fj5Var2.length()));
                     }
-                    gj5Var2.invalidate();
+                    fj5Var2.invalidate();
                     pVar.o0 = false;
                     break;
                 }

@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class zob {
-    public le9 a;
+public abstract class zob implements Runnable {
+    public long a;
     public boolean b;
-    public ha4[] c;
-    public char d;
 
-    public final scd a() {
-        w1f.a("execute parameter required", this.a != null);
-        return new scd(this, this.c, this.b, this.d);
+    public zob(long j, boolean z) {
+        this.a = j;
+        this.b = z;
     }
 }

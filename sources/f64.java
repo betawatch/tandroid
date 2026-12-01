@@ -1,16 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class f64 {
-    public final n19 a;
+public abstract class f64 extends ty2 {
+    public static final /* synthetic */ int f = 0;
+    public long c;
+    public boolean d;
+    public js e;
 
-    public f64(n19 n19Var) {
-        n19Var.getClass();
-        this.a = n19Var;
+    public final void f(boolean z) {
+        long j = this.c - (z ? 4294967296L : 1L);
+        this.c = j;
+        if (j > 0 || !this.d) {
+            return;
+        }
+        shutdown();
     }
 
-    public final void a(rea reaVar) {
-        ((iac) ((hac) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new w44("json"), new et3(this, (byte) 11)).a(z90.a(reaVar), new qmb((byte) 21));
+    public final void g(boolean z) {
+        this.c = (z ? 4294967296L : 1L) + this.c;
+        if (z) {
+            return;
+        }
+        this.d = true;
     }
+
+    public abstract long h();
+
+    public final boolean i() {
+        js jsVar = this.e;
+        if (jsVar == null) {
+            return false;
+        }
+        gq3 gq3Var = (gq3) (jsVar.isEmpty() ? null : jsVar.removeFirst());
+        if (gq3Var == null) {
+            return false;
+        }
+        gq3Var.run();
+        return true;
+    }
+
+    public abstract void shutdown();
 }

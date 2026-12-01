@@ -1,56 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class zdf {
-    public static String a(ate ateVar) {
-        StringBuilder sb = new StringBuilder(ateVar.i());
-        for (int i = 0; i < ateVar.i(); i++) {
-            byte h = ateVar.h(i);
-            if (h == 34) {
-                sb.append("\\\"");
-            } else if (h == 39) {
-                sb.append("\\'");
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            sb.append((char) ((h & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) h);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
+public final class zdf {
+    public final wdf a;
+    public final Integer b;
+
+    public /* synthetic */ zdf(qob qobVar) {
+        this.a = (wdf) qobVar.b;
+        this.b = (Integer) qobVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return sb.toString();
+        if (!(obj instanceof zdf)) {
+            return false;
+        }
+        zdf zdfVar = (zdf) obj;
+        return s0f.a(this.a, zdfVar.a) && s0f.a(this.b, zdfVar.b) && s0f.a(null, null) && s0f.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

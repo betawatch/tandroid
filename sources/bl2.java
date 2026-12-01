@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class bl2 extends rl2 {
     public final /* synthetic */ int i2;
@@ -17,16 +17,16 @@ public final class bl2 extends rl2 {
         this.i2 = i;
         this.j2 = i2;
         this.Q1 = 1.0f;
-        this.R1 = new tua(this, rl2.e2);
-        this.S1 = new tua(this, rl2.f2);
-        this.T1 = new tua(this, rl2.g2);
-        this.U1 = new tua(this, rl2.h2);
+        this.R1 = new uua(this, rl2.e2);
+        this.S1 = new uua(this, rl2.f2);
+        this.T1 = new uua(this, rl2.g2);
+        this.U1 = new uua(this, rl2.h2);
         this.V1 = true;
         this.W1 = 1.0f;
         this.X1 = 1.0f;
         this.d2 = false;
         setBackground(null);
-        aub.X(this, ctb.G6, null);
+        cub.X(this, etb.G6, null);
         setMovementMethod(null);
         addTextChangedListener(new b7(this, (byte) 14));
     }

@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class wf7 {
     public final boolean a;
     public final int b;
     public final ArrayList c = new ArrayList();
-    public final gl6 d = new gl6();
+    public final fl6 d = new fl6();
 
     /* JADX WARN: Multi-variable type inference failed */
     public wf7(int i, int i2) {
@@ -79,7 +79,7 @@ public final class wf7 {
                     i6 = i9;
                     i13 = i14;
                 }
-                int indexOf3 = str3.indexOf(nr7.G1);
+                int indexOf3 = str3.indexOf(or7.G1);
                 if (indexOf3 < 0) {
                     vf7Var = vf7Var3;
                     i3 = i10;
@@ -99,7 +99,7 @@ public final class wf7 {
                         e = e2;
                         i8 = i11;
                         boolean z2 = i8;
-                        ae4.g(e, z2);
+                        zd4.g(e, z2);
                         i4 = z2;
                         vf7Var = null;
                         i5 = i4;
@@ -142,7 +142,7 @@ public final class wf7 {
                     } catch (Exception e3) {
                         e = e3;
                         boolean z22 = i8;
-                        ae4.g(e, z22);
+                        zd4.g(e, z22);
                         i4 = z22;
                         vf7Var = null;
                         i5 = i4;
@@ -193,7 +193,7 @@ public final class wf7 {
             }
             return wf7Var;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return null;
         }
     }

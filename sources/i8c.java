@@ -1,36 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class i8c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lhc b;
-    public final /* synthetic */ String c;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ i8c(lhc lhcVar, String str, byte b) {
-        this.a = b;
-        this.b = lhcVar;
-        this.c = str;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class i8c extends pc9 {
+    public final /* synthetic */ w8c a;
+
+    public i8c(w8c w8cVar) {
+        this.a = w8cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        lhc lhcVar = this.b;
-        switch (b) {
-            case 0:
-                lhcVar.a(str, Boolean.FALSE);
-                break;
-            case 1:
-                lhcVar.a(null, str);
-                break;
-            case 2:
-                lhcVar.a(null, str);
-                break;
-            default:
-                lhcVar.a(null, str);
-                break;
+    @Override // pc9
+    public final void a(RecyclerView recyclerView, int i) {
+        w8c w8cVar = this.a;
+        h8c h8cVar = w8cVar.C1;
+        if (i == 0) {
+            w8cVar.B1 = false;
+        } else if (i != 2) {
+            return;
+        }
+        if (w8cVar.A0(false) <= 0.0f || w8cVar.A0(false) >= gl.M(96.0f) || !h8cVar.canScrollVertically(1) || !w8cVar.D0()) {
+            return;
+        }
+        w8cVar.B1 = true;
+        h8cVar.A0(0, (int) w8cVar.A0(false), null);
+    }
+
+    @Override // pc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        w8c w8cVar = this.a;
+        w8cVar.b.invalidate();
+        boolean canScrollVertically = w8cVar.C1.canScrollVertically(1);
+        View view = w8cVar.G1;
+        Boolean bool = w8cVar.M1;
+        if (bool == null || bool.booleanValue() != canScrollVertically) {
+            w8cVar.M1 = Boolean.valueOf(canScrollVertically);
+            view.animate().cancel();
+            zo8.t(view.animate().alpha(canScrollVertically ? 1.0f : 0.0f), q53.h, 320L);
         }
     }
 }

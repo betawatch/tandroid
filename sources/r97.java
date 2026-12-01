@@ -1,44 +1,12 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class r97 extends pz1 {
-    public final /* synthetic */ boolean A0;
-    public final /* synthetic */ aa7 B0;
-    public final /* synthetic */ pz1 z0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r97(aa7 aa7Var, Context context, int i, ysb ysbVar, pz1 pz1Var, boolean z) {
-        super(i, ysbVar, context, false);
-        this.B0 = aa7Var;
-        this.z0 = pz1Var;
-        this.A0 = z;
-    }
-
-    @Override // pz1
-    public final boolean b() {
-        return this.z0.b();
-    }
-
-    @Override // pz1
-    public final boolean c() {
-        return this.z0.c();
-    }
-
-    @Override // pz1
-    public final boolean d() {
-        return (this.A0 && this.B0.u0 && this.w <= 0) ? false : true;
-    }
-
-    @Override // pz1
-    public final int getFillColor() {
-        return this.z0.getFillColor();
-    }
-
-    @Override // pz1
-    public final boolean j() {
-        return this.z0.j();
+public final class r97 extends a99 {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        setPivotX(getMeasuredWidth());
+        setPivotY(getMeasuredHeight());
     }
 }

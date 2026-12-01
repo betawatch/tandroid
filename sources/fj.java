@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class fj {
     public final int a;
@@ -16,7 +16,7 @@ public final class fj {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public fj(ysb ysbVar) {
+    public fj(atb atbVar) {
         this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
         int i;
         int w0;
@@ -27,17 +27,17 @@ public final class fj {
         int i6;
         int i7;
         int i8;
-        if (ysbVar != null) {
-            int g = ysbVar.g(ctb.j5);
-            int g2 = ysbVar.g(ctb.h5);
-            ysbVar.g(ctb.Aj);
-            int g3 = ysbVar.g(ctb.Ej);
-            int g4 = ysbVar.g(ctb.E8);
-            int g5 = ysbVar.g(ctb.G8);
-            int g6 = ysbVar.g(ctb.i6);
-            int g7 = ysbVar.g(ctb.Ji);
-            int g8 = ysbVar.g(ctb.Fi);
-            w0 = ysbVar.g(ctb.Hi);
+        if (atbVar != null) {
+            int g = atbVar.g(etb.j5);
+            int g2 = atbVar.g(etb.h5);
+            atbVar.g(etb.Aj);
+            int g3 = atbVar.g(etb.Ej);
+            int g4 = atbVar.g(etb.E8);
+            int g5 = atbVar.g(etb.G8);
+            int g6 = atbVar.g(etb.i6);
+            int g7 = atbVar.g(etb.Ji);
+            int g8 = atbVar.g(etb.Fi);
+            w0 = atbVar.g(etb.Hi);
             i = g;
             i2 = g2;
             i3 = g3;
@@ -47,17 +47,17 @@ public final class fj {
             i7 = g7;
             i8 = g8;
         } else {
-            int w02 = ctb.w0(null, ctb.j5, false);
-            int w03 = ctb.w0(null, ctb.h5, false);
-            ctb.w0(null, ctb.Aj, false);
-            int w04 = ctb.w0(null, ctb.Ej, false);
-            int w05 = ctb.w0(null, ctb.E8, false);
-            int w06 = ctb.w0(null, ctb.G8, false);
-            int w07 = ctb.w0(null, ctb.i6, false);
-            int w08 = ctb.w0(null, ctb.Ji, false);
-            int w09 = ctb.w0(null, ctb.Fi, false);
+            int w02 = etb.w0(null, etb.j5, false);
+            int w03 = etb.w0(null, etb.h5, false);
+            etb.w0(null, etb.Aj, false);
+            int w04 = etb.w0(null, etb.Ej, false);
+            int w05 = etb.w0(null, etb.E8, false);
+            int w06 = etb.w0(null, etb.G8, false);
+            int w07 = etb.w0(null, etb.i6, false);
+            int w08 = etb.w0(null, etb.Ji, false);
+            int w09 = etb.w0(null, etb.Fi, false);
             i = w02;
-            w0 = ctb.w0(null, ctb.Hi, false);
+            w0 = etb.w0(null, etb.Hi, false);
             i2 = w03;
             i3 = w04;
             i4 = w05;

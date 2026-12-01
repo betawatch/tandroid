@@ -1,94 +1,115 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.PointF;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class zc8 {
-    public final float a;
-    public final float b;
-    public final PointF c;
-    public final PointF d;
-    public final float e;
-    public final PointF f;
-    public final PointF g;
+public final class zc8 extends View {
+    public Paint a;
+    public Paint b;
+    public int c;
+    public int d;
+    public float e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public yc8 r;
 
-    public zc8(p94 p94Var, Bitmap bitmap, pra praVar, boolean z) {
-        PointF pointF = null;
-        PointF pointF2 = null;
-        PointF pointF3 = null;
-        PointF pointF4 = null;
-        for (e26 e26Var : p94Var.b) {
-            PointF pointF5 = e26Var.a;
-            int i = e26Var.b;
-            if (i == 4) {
-                pointF = b(pointF5, bitmap, praVar, z);
-            } else if (i == 5) {
-                pointF3 = b(pointF5, bitmap, praVar, z);
-            } else if (i == 10) {
-                pointF2 = b(pointF5, bitmap, praVar, z);
-            } else if (i == 11) {
-                pointF4 = b(pointF5, bitmap, praVar, z);
+    public final void a(int i, boolean z) {
+        yc8 yc8Var;
+        int i2 = this.h;
+        if (i < i2) {
+            i = i2;
+        } else {
+            byte b = this.n;
+            if (i > b) {
+                i = b;
             }
         }
-        if (pointF != null && pointF2 != null) {
-            if (pointF.x < pointF2.x) {
-                PointF pointF6 = pointF2;
-                pointF2 = pointF;
-                pointF = pointF6;
-            }
-            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
-            this.d = pointF7;
-            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
-            this.e = hypot;
-            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
-            this.a = 2.35f * hypot;
-            float f = hypot * 0.8f;
-            double radians = (float) Math.toRadians(r0 - 90.0f);
-            this.c = new PointF((((float) Math.cos(radians)) * f) + pointF7.x, (f * ((float) Math.sin(radians))) + pointF7.y);
-        }
-        if (pointF3 == null || pointF4 == null) {
+        this.e = (i - i2) / (this.n - i2);
+        invalidate();
+        if (!z || (yc8Var = this.r) == null) {
             return;
         }
-        if (pointF3.x < pointF4.x) {
-            PointF pointF8 = pointF4;
-            pointF4 = pointF3;
-            pointF3 = pointF8;
-        }
-        PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
-        this.f = pointF9;
-        float f2 = this.e * 0.7f;
-        double radians2 = (float) Math.toRadians(this.b + 90.0f);
-        this.g = new PointF((((float) Math.cos(radians2)) * f2) + pointF9.x, (f2 * ((float) Math.sin(radians2))) + pointF9.y);
+        yc8Var.k(((Integer) getTag()).intValue(), getProgress());
     }
 
-    public static PointF b(PointF pointF, Bitmap bitmap, pra praVar, boolean z) {
-        float width;
-        int height;
-        if (z) {
-            width = bitmap.getHeight();
-            height = bitmap.getWidth();
+    public int getProgress() {
+        return (int) ((this.e * (this.n - r0)) + this.h);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint = this.b;
+        int measuredHeight = getMeasuredHeight();
+        int i = this.c;
+        int i2 = (measuredHeight - i) / 2;
+        int measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+        float f2 = i / 2;
+        canvas.drawRect(f2, (getMeasuredHeight() / 2) - gl.M(1.0f), getMeasuredWidth() - r9, gl.M(1.0f) + (getMeasuredHeight() / 2), this.a);
+        if (this.h == 0) {
+            canvas.drawRect(f2, (getMeasuredHeight() / 2) - gl.M(1.0f), measuredWidth, gl.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            f = f2;
         } else {
-            width = bitmap.getWidth();
-            height = bitmap.getHeight();
+            f = f2;
+            if (this.e > 0.5f) {
+                canvas.drawRect((getMeasuredWidth() / 2) - gl.M(1.0f), (getMeasuredHeight() - i) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i) / 2, paint);
+                paint = paint;
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - gl.M(1.0f), measuredWidth, gl.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            } else {
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i) / 2, gl.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i) / 2, paint);
+                paint = paint;
+                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - gl.M(1.0f), getMeasuredWidth() / 2, gl.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            }
         }
-        return new PointF((praVar.a * pointF.x) / width, (praVar.b * pointF.y) / height);
+        canvas.drawCircle(measuredWidth + r9, r9 + i2, f, paint);
     }
 
-    public final PointF a(int i) {
-        if (i == 0) {
-            return this.c;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = this.c;
+        if (motionEvent != null) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+            if (motionEvent.getAction() == 0) {
+                float measuredHeight = (getMeasuredHeight() - i) / 2;
+                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
+                    this.f = true;
+                    this.d = (int) (x - measuredWidth);
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                if (this.f) {
+                    this.f = false;
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 2 && this.f) {
+                float f = (int) (x - this.d);
+                this.e = (f >= 0.0f ? f > ((float) (getMeasuredWidth() - i)) ? getMeasuredWidth() - i : f : 0.0f) / (getMeasuredWidth() - i);
+                yc8 yc8Var = this.r;
+                if (yc8Var != null) {
+                    yc8Var.k(((Integer) getTag()).intValue(), getProgress());
+                }
+                invalidate();
+                return true;
+            }
         }
-        if (i == 1) {
-            return this.d;
-        }
-        if (i == 2) {
-            return this.f;
-        }
-        if (i != 3) {
-            return null;
-        }
-        return this.g;
+        return false;
+    }
+
+    public void setDelegate(yc8 yc8Var) {
+        this.r = yc8Var;
+    }
+
+    public void setProgress(int i) {
+        a(i, true);
     }
 }

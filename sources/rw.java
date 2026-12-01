@@ -14,7 +14,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class rw implements kg0, py0 {
     public ValueAnimator E;
@@ -35,7 +35,7 @@ public final class rw implements kg0, py0 {
     public boolean n;
     public boolean r;
     public boolean s;
-    public fa8 w;
+    public ga8 w;
     public float x;
     public float y;
 
@@ -45,7 +45,7 @@ public final class rw implements kg0, py0 {
         eVar.getResourceProvider();
         qw qwVar = new qw(this, eVar.getContext());
         this.c = qwVar;
-        new t06(qwVar, true, new wf2(this, (byte) 4));
+        new s06(qwVar, true, new wf2(this, (byte) 4));
     }
 
     public final void A() {
@@ -89,9 +89,9 @@ public final class rw implements kg0, py0 {
         jy0Var.J = oVar;
         m mVar = oVar.v0[0];
         Bitmap bitmap = null;
-        jy0Var.q = (mVar == null || !vja.s0) ? ctb.w0(null, ctb.Gl, false) : mVar.getActionBarColor();
+        jy0Var.q = (mVar == null || !wja.s0) ? etb.w0(null, etb.Gl, false) : mVar.getActionBarColor();
         m mVar2 = oVar.v0[0];
-        jy0Var.r = (mVar2 == null || !vja.s0) ? ctb.w0(null, ctb.Gl, false) : mVar2.getBackgroundColor();
+        jy0Var.r = (mVar2 == null || !wja.s0) ? etb.w0(null, etb.Gl, false) : mVar2.getBackgroundColor();
         jy0Var.n = true;
         jy0Var.I = !this.G ? 0.0f : oVar.v0[0].getProgress();
         m mVar3 = oVar.v0[0];
@@ -106,7 +106,7 @@ public final class rw implements kg0, py0 {
             jy0Var.h = jy0Var.c.getHeight();
         }
         jy0Var.i = y();
-        jy0Var.D = ctb.I.o();
+        jy0Var.D = etb.I.o();
         return jy0Var;
     }
 
@@ -136,11 +136,11 @@ public final class rw implements kg0, py0 {
         int f;
         float min = this.n ? 0.0f : (1.0f - this.J) * Math.min(this.x, 1.0f - this.y);
         if (this.G && min > 0.25f) {
-            if (vja.s0) {
+            if (wja.s0) {
                 o oVar = this.L;
                 f = yn2.f(1.0f - (oVar.v0[0].getVisibility() == 0 ? 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth()) : 0.0f), oVar.v0[0].getActionBarColor(), oVar.v0[1].getActionBarColor());
             } else {
-                f = ctb.w0(null, ctb.Gl, false);
+                f = etb.w0(null, etb.Gl, false);
             }
             if (gl.B(f) >= 0.721f) {
                 return true;
@@ -215,7 +215,7 @@ public final class rw implements kg0, py0 {
 
     @Override // kg0
     public final void n(Runnable runnable) {
-        this.w = (fa8) runnable;
+        this.w = (ga8) runnable;
     }
 
     public final void o() {
@@ -287,7 +287,7 @@ public final class rw implements kg0, py0 {
             try {
                 ey0Var.show();
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         }
         o oVar = this.L;
@@ -365,9 +365,9 @@ public final class rw implements kg0, py0 {
         if (this.e == null) {
             gl.C2(this.c);
         }
-        fa8 fa8Var = this.w;
-        if (fa8Var != null) {
-            fa8Var.run();
+        ga8 ga8Var = this.w;
+        if (ga8Var != null) {
+            ga8Var.run();
             this.w = null;
         }
         o.d1.remove(oVar);
@@ -396,10 +396,10 @@ public final class rw implements kg0, py0 {
         ey0 ey0Var2 = this.e;
         if (ey0Var2 == null) {
             LaunchActivity.H1.H(true, true, true);
-            gl.k3(qwVar, gl.B(e(ctb.w0(null, ctb.a7, false))) >= 0.721f);
+            gl.k3(qwVar, gl.B(e(etb.w0(null, etb.a7, false))) >= 0.721f);
             return;
         }
-        int e = ey0Var2.a.e(ctb.w0(null, ctb.a7, false));
+        int e = ey0Var2.a.e(etb.w0(null, etb.a7, false));
         ey0Var2.d.setColor(e);
         ey0Var2.c.invalidate();
         gl.p3(ey0Var2, e, true, null);
@@ -408,8 +408,8 @@ public final class rw implements kg0, py0 {
     }
 
     public final int v() {
-        if (!vja.s0) {
-            return ctb.w0(null, ctb.Jl, false);
+        if (!wja.s0) {
+            return etb.w0(null, etb.Jl, false);
         }
         o oVar = this.L;
         return yn2.f(1.0f - (oVar.v0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth())), oVar.v0[0].getBackgroundColor(), oVar.v0[1].getBackgroundColor());
@@ -418,7 +418,7 @@ public final class rw implements kg0, py0 {
     public final int w() {
         int M = gl.M(16.0f);
         View view = this.d;
-        return mm9.f(20.0f, y(), M + (view == null ? gl.q.y : view.getHeight()));
+        return nm9.f(20.0f, y(), M + (view == null ? gl.q.y : view.getHeight()));
     }
 
     @Override // kg0

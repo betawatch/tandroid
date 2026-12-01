@@ -3,32 +3,32 @@
 import android.widget.LinearLayout;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hb2 extends LinearLayout implements jr7 {
+public final class hb2 extends LinearLayout implements kr7 {
     public ne0 a;
-    public fe6 b;
+    public ee6 b;
     public int c;
 
     public final void a() {
         ne0 ne0Var = this.a;
         int i = this.c;
-        TLRPC.TL_messages_stickerSet q0 = ov6.d0(i).q0("tg_placeholders_android");
+        TLRPC.TL_messages_stickerSet q0 = nv6.d0(i).q0("tg_placeholders_android");
         if (q0 == null) {
-            q0 = ov6.d0(i).o0("tg_placeholders_android");
+            q0 = nv6.d0(i).o0("tg_placeholders_android");
         }
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
         if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 3) {
-            ne0Var.o(jq5.b(tL_messages_stickerSet.documents.get(2)), "104_104", "tgs", this.b, tL_messages_stickerSet);
+            ne0Var.o(iq5.b(tL_messages_stickerSet.documents.get(2)), "104_104", "tgs", this.b, tL_messages_stickerSet);
         } else {
-            ov6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
+            nv6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
             ne0Var.setImageDrawable(this.b);
         }
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.y0 && "tg_placeholders_android".equals((String) objArr[0])) {
+        if (i == or7.y0 && "tg_placeholders_android".equals((String) objArr[0])) {
             a();
         }
     }
@@ -37,12 +37,12 @@ public final class hb2 extends LinearLayout implements jr7 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         a();
-        nr7.f(this.c).b(this, nr7.y0);
+        or7.f(this.c).b(this, or7.y0);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        nr7.f(this.c).n(this, nr7.y0);
+        or7.f(this.c).n(this, or7.y0);
     }
 }

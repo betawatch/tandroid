@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class vi0 implements t3a {
+public final class vi0 implements u3a {
     public final xi0 a;
     public final long b;
     public final long c;
@@ -19,23 +19,23 @@ public final class vi0 implements t3a {
         this.f = j5;
     }
 
-    @Override // t3a
+    @Override // u3a
     public final boolean c() {
         return true;
     }
 
-    @Override // t3a
+    @Override // u3a
     public final boolean d() {
         return false;
     }
 
-    @Override // t3a
-    public final s3a e(long j) {
-        v3a v3aVar = new v3a(j, wi0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
-        return new s3a(v3aVar, v3aVar);
+    @Override // u3a
+    public final t3a e(long j) {
+        w3a w3aVar = new w3a(j, wi0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
+        return new t3a(w3aVar, w3aVar);
     }
 
-    @Override // t3a
+    @Override // u3a
     public final long h() {
         return this.b;
     }

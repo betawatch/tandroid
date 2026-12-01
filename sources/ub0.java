@@ -4,9 +4,9 @@ import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ub0 extends tb9 {
+public final class ub0 extends ub9 {
     public final ArrayList f3;
     public final int g3;
     public int h3;
@@ -20,11 +20,11 @@ public final class ub0 extends tb9 {
         byte b;
         this.k3 = yb0Var;
         this.f3 = new ArrayList();
-        this.g3 = nr7.d3;
+        this.g3 = or7.d3;
         this.h3 = -1;
-        b86 b86Var = new b86();
-        b86Var.i1(0);
-        setLayoutManager(b86Var);
+        a86 a86Var = new a86();
+        a86Var.i1(0);
+        setLayoutManager(a86Var);
         int i = 0;
         while (true) {
             b = 1;
@@ -85,7 +85,7 @@ public final class ub0 extends tb9 {
         this.i3.f();
     }
 
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i) / this.i3.b();
         yb0 yb0Var = this.k3;

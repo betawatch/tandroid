@@ -14,7 +14,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ng1 implements View.OnClickListener {
     public final /* synthetic */ byte a = 1;
@@ -24,14 +24,14 @@ public final /* synthetic */ class ng1 implements View.OnClickListener {
     public final /* synthetic */ int e;
     public final /* synthetic */ yx0 f;
     public final /* synthetic */ boolean h;
-    public final /* synthetic */ ysb n;
+    public final /* synthetic */ atb n;
     public final /* synthetic */ Object r;
     public final /* synthetic */ Object s;
     public final /* synthetic */ Object w;
 
-    public /* synthetic */ ng1(o51 o51Var, vob vobVar, fg7 fg7Var, long j, TLRPC.User user, String[] strArr, int i, yx0 yx0Var, boolean z, ysb ysbVar) {
+    public /* synthetic */ ng1(o51 o51Var, wob wobVar, fg7 fg7Var, long j, TLRPC.User user, String[] strArr, int i, yx0 yx0Var, boolean z, atb atbVar) {
         this.b = o51Var;
-        this.r = vobVar;
+        this.r = wobVar;
         this.s = fg7Var;
         this.c = j;
         this.d = user;
@@ -39,7 +39,7 @@ public final /* synthetic */ class ng1 implements View.OnClickListener {
         this.e = i;
         this.f = yx0Var;
         this.h = z;
-        this.n = ysbVar;
+        this.n = atbVar;
     }
 
     @Override // android.view.View.OnClickListener
@@ -65,34 +65,34 @@ public final /* synthetic */ class ng1 implements View.OnClickListener {
                     final yx0 yx0Var = this.f;
                     final long j2 = this.c;
                     final boolean z = this.h;
-                    final ysb ysbVar = this.n;
+                    final atb atbVar = this.n;
                     final TLRPC.User user = this.d;
                     connectionsManager.sendRequest(connectstarrefbot, new RequestDelegate() { // from class: og1
                         @Override // org.telegram.tgnet.RequestDelegate
                         public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                            gl.d3(new sg1(o51.this, tLObject, i, j, yx0Var, starrefprogram, j2, z, context, ysbVar, user, tL_error));
+                            gl.d3(new sg1(o51.this, tLObject, i, j, yx0Var, starrefprogram, j2, z, context, atbVar, user, tL_error));
                         }
                     });
                     break;
                 }
                 break;
             default:
-                vob vobVar = (vob) obj3;
-                om8 om8Var = vobVar.h;
+                wob wobVar = (wob) obj3;
+                pm8 pm8Var = wobVar.h;
                 final fg7 fg7Var = (fg7) obj2;
                 String[] strArr = (String[]) obj;
                 final o51 o51Var2 = this.b;
                 if (!o51Var2.R) {
-                    EditTextBoldCursor textView = om8Var.getTextView();
+                    EditTextBoldCursor textView = pm8Var.getTextView();
                     if (textView.getText().toString().trim().length() > 16) {
-                        float f = -vobVar.E;
-                        vobVar.E = f;
+                        float f = -wobVar.E;
+                        wobVar.E = f;
                         gl.B3(f, textView, null);
                         jx0.E.a();
                         break;
                     } else {
                         o51Var2.setLoading(true);
-                        gl.u1(om8Var);
+                        gl.u1(pm8Var);
                         final TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank = new TLRPC.TL_messages_editChatParticipantRank();
                         final long j3 = this.c;
                         tL_messages_editChatParticipantRank.peer = fg7Var.j1(j3);
@@ -103,16 +103,16 @@ public final /* synthetic */ class ng1 implements View.OnClickListener {
                         hc hcVar = new hc((byte) 0);
                         final yx0 yx0Var2 = this.f;
                         final boolean z2 = this.h;
-                        final ysb ysbVar2 = this.n;
-                        connectionsManager2.sendRequestTyped(tL_messages_editChatParticipantRank, hcVar, new lhc() { // from class: nob
-                            @Override // lhc
+                        final atb atbVar2 = this.n;
+                        connectionsManager2.sendRequestTyped(tL_messages_editChatParticipantRank, hcVar, new ohc() { // from class: oob
+                            @Override // ohc
                             public final void a(Object obj4, Object obj5) {
                                 TLRPC.Updates updates = (TLRPC.Updates) obj4;
                                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj5;
                                 yx0 yx0Var3 = yx0Var2;
                                 if (updates == null) {
                                     if (tL_error != null) {
-                                        yo8.u(yx0Var3.E, ysbVar2, tL_error, false);
+                                        zo8.u(yx0Var3.E, atbVar2, tL_error, false);
                                         o51Var2.setLoading(false);
                                         return;
                                     }
@@ -130,7 +130,7 @@ public final /* synthetic */ class ng1 implements View.OnClickListener {
                                 if (TextUtils.isEmpty(tL_messages_editChatParticipantRank2.rank) || S == null) {
                                     return;
                                 }
-                                h31 I = p31.b0(S).I(R.raw.contact_check, ve6.M0(z2 ? 2131743933 : 2131743932, null), tL_messages_editChatParticipantRank2.rank);
+                                h31 I = p31.b0(S).I(R.raw.contact_check, ue6.M0(z2 ? 2131743931 : 2131743930, null), tL_messages_editChatParticipantRank2.rank);
                                 l21 l21Var = I.e;
                                 if (l21Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
                                     ((FrameLayout.LayoutParams) l21Var.getLayoutParams()).width = -2;
@@ -146,7 +146,7 @@ public final /* synthetic */ class ng1 implements View.OnClickListener {
         }
     }
 
-    public /* synthetic */ ng1(o51 o51Var, long[] jArr, int i, TL_payments.starRefProgram starrefprogram, yx0 yx0Var, long j, boolean z, Context context, ysb ysbVar, TLRPC.User user) {
+    public /* synthetic */ ng1(o51 o51Var, long[] jArr, int i, TL_payments.starRefProgram starrefprogram, yx0 yx0Var, long j, boolean z, Context context, atb atbVar, TLRPC.User user) {
         this.b = o51Var;
         this.r = jArr;
         this.e = i;
@@ -155,7 +155,7 @@ public final /* synthetic */ class ng1 implements View.OnClickListener {
         this.c = j;
         this.h = z;
         this.w = context;
-        this.n = ysbVar;
+        this.n = atbVar;
         this.d = user;
     }
 }

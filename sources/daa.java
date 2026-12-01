@@ -2,30 +2,33 @@
 
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class daa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nca b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
+    public final /* synthetic */ oca b;
+    public final /* synthetic */ TL_update.TL_updateNewMessage c;
 
-    public /* synthetic */ daa(nca ncaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
+    public /* synthetic */ daa(oca ocaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
         this.a = b;
-        this.b = ncaVar;
-        this.c = tL_updateNewChannelMessage;
+        this.b = ocaVar;
+        this.c = tL_updateNewMessage;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        nca ncaVar = this.b;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        oca ocaVar = this.b;
         switch (b) {
             case 0:
-                ncaVar.getMessagesController().V3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                ocaVar.getMessagesController().W3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+            case 1:
+                ocaVar.getMessagesController().W3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 break;
             default:
-                ncaVar.getMessagesController().V3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                ocaVar.getMessagesController().W3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 break;
         }
     }

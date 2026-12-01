@@ -1,124 +1,85 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class tu3 extends View {
-    public final spb a;
-    public final Drawable b;
-    public final ImageReceiver c;
-    public final Rect d;
-    public final RectF e;
-    public ul0 f;
+public final class tu3 extends tv3 {
+    public final /* synthetic */ atb d0;
+    public final /* synthetic */ boolean e0;
+    public final /* synthetic */ wu3 f0;
 
-    public tu3(Context context, String str) {
-        super(context);
-        this.d = new Rect();
-        this.e = new RectF();
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        imageReceiver.q0(gl.M(22.66f));
-        this.a = new spb(str, 14.0f, gl.o());
-        Drawable e = m00.e(context, R.drawable.arrow_newchat);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tu3(wu3 wu3Var, Context context, wra wraVar, atb atbVar, boolean z) {
+        super(context, wraVar, null, 4, true, null);
+        this.f0 = wu3Var;
+        this.d0 = atbVar;
+        this.e0 = z;
     }
 
-    public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize x = vd4.x(photo.sizes, gl.M(48.0f), false, null, true);
-        TLRPC.PhotoSize x2 = vd4.x(photo.sizes, gl.M(24.0f), false, x, false);
-        this.c.Z(jq5.i(x, photo), "24_24", jq5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
+    @Override // tv3
+    public final boolean a() {
+        return this.f0.r && super.a();
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
-            return super.dispatchTouchEvent(motionEvent);
+    @Override // tv3
+    public final boolean b() {
+        return this.f0.s;
+    }
+
+    @Override // tv3
+    public final int i() {
+        return this.f0.a();
+    }
+
+    @Override // tv3
+    public final void j(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(R.id.menu_bold) != null) {
+            return;
         }
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
+        menu.removeItem(android.R.id.shareText);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, ue6.M0(2131744909, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131753656, null));
+        spannableStringBuilder.setSpan(new edc(gl.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 7, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ue6.M0(2131748833, null));
+        spannableStringBuilder2.setSpan(new edc(gl.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 8, spannableStringBuilder2);
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ue6.M0(2131744080, null));
+        wrb wrbVar = new wrb();
+        wrbVar.a |= 8;
+        spannableStringBuilder3.setSpan(new xrb(wrbVar, 0), 0, spannableStringBuilder3.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 9, spannableStringBuilder3);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, ue6.M0(2131746054, null));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.c;
-        boolean B = imageReceiver.B();
-        int M = gl.M(19.0f) + ((int) Math.ceil(this.a.c)) + gl.M(B ? 30.33f : 11.33f);
-        int M2 = gl.M(24.0f);
-        int width = (getWidth() - M) / 2;
-        int height = getHeight() / 2;
-        int i = height - (M2 / 2);
-        int i2 = M + width;
-        Rect rect = this.d;
-        rect.set(width, i, i2, M2 + i);
-        rect.inset(-gl.M(4.0f), -gl.M(4.0f));
-        ul0 ul0Var = this.f;
-        if (ul0Var != null) {
-            ul0Var.setBounds(rect);
-            this.f.draw(canvas);
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
+        super.onDraw(canvas);
+        canvas.restore();
+        wu3 wu3Var = this.f0;
+        gn gnVar = wu3Var.y;
+        kl klVar = wu3Var.w;
+        if (klVar != null) {
+            gnVar.u(klVar.a(etb.v0(wu3Var.x <= 0 ? etb.p7 : etb.P5, this.d0), false));
         }
-        if (B) {
-            float M3 = gl.M(0.66f) + width;
-            float f = height;
-            float M4 = f - (gl.M(22.66f) / 2.0f);
-            float M5 = gl.M(23.32f) + width;
-            float M6 = (gl.M(22.66f) / 2.0f) + f;
-            RectF rectF = this.e;
-            rectF.set(M3, M4, M5, M6);
-            imageReceiver.k0(rectF);
-            imageReceiver.h(canvas, null);
-        }
-        this.a.c(width + r2, height, 1.0f, -1, canvas);
-        int M7 = i2 - gl.M(17.0f);
-        int M8 = height - gl.M(6.0f);
-        int M9 = i2 - gl.M(5.0f);
-        int M10 = gl.M(6.0f) + height;
-        Drawable drawable = this.b;
-        drawable.setBounds(M7, M8, M9, M10);
-        drawable.draw(canvas);
+        int min = Math.min(gl.M(48.0f), getHeight());
+        boolean z = this.e0;
+        float f = z ? 0.0f : -gl.M(1.0f);
+        gnVar.o(getScrollX(), (getHeight() + f) - min, (getWidth() + getScrollX()) - gl.M((z ? 0 : 44) + 12), f + getHeight());
+        gnVar.draw(canvas);
     }
 
-    public void setBlurredBackgroundDrawable(ul0 ul0Var) {
-        ul0Var.r(gl.M(4.0f));
-        ul0Var.s(gl.M(11.0f));
-        this.f = ul0Var;
-    }
-
-    public void setImage(String str) {
-        if (str == null) {
-            setImage((Bitmap) null);
-        } else {
-            Utilities.e.c(new bi3(this, str, (byte) 22));
-        }
-    }
-
-    public void setImage(Bitmap bitmap) {
-        this.c.f0(bitmap);
-        invalidate();
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.f0.y || super.verifyDrawable(drawable);
     }
 }

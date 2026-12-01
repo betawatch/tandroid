@@ -1,202 +1,105 @@
 // default package
 
-import android.app.Activity;
+import android.R;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ml8 extends FrameLayout implements ViewTreeObserver.OnPreDrawListener, vsb {
-    public final int[] E;
-    public final Rect F;
-    public ViewTreeObserver G;
-    public int H;
-    public final qm0 I;
-    public final qm0 J;
-    public final bz a;
-    public final vn4 b;
-    public final nl8 c;
-    public final ov1 d;
-    public final FrameLayout.LayoutParams e;
-    public final dra f;
-    public ol8 h;
-    public yc2 n;
+public final class ml8 extends bm8 implements y94 {
+    public final qm0 d;
+    public final int[] e;
+    public final Drawable f;
+    public final TextPaint h;
+    public StaticLayout n;
     public int r;
-    public un1 s;
-    public final b6 w;
-    public final b6 x;
-    public final int y;
+    public int s;
 
-    public ml8(ov1 ov1Var, ysb ysbVar, Activity activity) {
-        super(activity);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(0, -2);
-        this.e = layoutParams;
-        this.E = new int[2];
-        this.F = new Rect();
-        byte b = 9;
-        d38 d38Var = new d38(this, b);
-        q53 q53Var = q53.h;
-        this.I = new qm0(0, d38Var, q53Var, 380L, false);
-        this.J = new qm0(0, new d38(this, b), q53Var, 380L, false);
-        this.d = ov1Var;
-        this.y = ov1Var.getMessagesController().l4.T.f();
-        bz bzVar = new bz(this, activity, ysbVar, (byte) 1);
-        this.a = bzVar;
-        bzVar.setAllowTextEntitiesIntersection(true);
-        aub.X(bzVar, ctb.G6, ysbVar);
-        aub.G(bzVar, ctb.Xc, ysbVar);
-        aub.D(bzVar, ctb.H6, ysbVar);
-        bzVar.setHint(ve6.M0(2131746902, null));
-        bzVar.setTextSize(1, 15.0f);
-        bzVar.setMaxLines(ConnectionsManager.DEFAULT_DATACENTER_ID);
-        bzVar.setBackground(null);
-        bzVar.setImeOptions(268435462);
-        bzVar.setInputType(bzVar.getInputType() | TLObject.FLAG_14);
-        bzVar.addTextChangedListener(new vk6(this, (byte) 7));
-        vn4 vn4Var = new vn4(activity);
-        this.b = vn4Var;
-        int i = ctb.Mi;
-        rf0 f0 = ctb.f0(ctb.v0(i, ysbVar), 1, -1);
-        wtb M = aub.M(i);
-        vn4Var.setBackground(f0);
-        aub.j(vn4Var, f0, null, M, ysbVar);
-        f4f.a(vn4Var);
-        nl8 nl8Var = new nl8(getContext(), 36);
-        this.c = nl8Var;
-        rf0 f02 = ctb.f0(ctb.v0(i, ysbVar), 1, -1);
-        wtb M2 = aub.M(i);
-        nl8Var.setBackground(f02);
-        aub.j(nl8Var, f02, null, M2, ysbVar);
-        nl8Var.setOnClickListener(new xy5(this, ov1Var, (byte) 23));
-        f4f.a(nl8Var);
-        dra draVar = new dra(getContext());
-        this.f = draVar;
-        draVar.setTextSize(13);
-        draVar.setGravity(17);
-        draVar.setTranslationY(gl.M(44.0f));
-        draVar.setVisibility(8);
-        b6 b6Var = new b6(activity, (byte) 28);
-        this.x = b6Var;
-        addView(b6Var, layoutParams);
-        b6 b6Var2 = new b6(activity, (byte) 27);
-        this.w = b6Var2;
-        b6Var.addView(b6Var2, uxe.c(-2.0f, -1));
-        b6Var2.addView(draVar, uxe.e(54, 24, 53));
-        b6Var2.addView(vn4Var, uxe.e(44, 44, 51));
-        b6Var2.addView(nl8Var, uxe.d(44, 44.0f, 53, 0.0f, 0.0f, 5.0f, 0.0f));
-        b6Var2.addView(bzVar, uxe.d(-1, -2.0f, nr7.D1, 39.0f, 0.0f, 47.0f, 0.0f));
-        bzVar.setPadding(gl.M(5.0f), gl.M(11.0f), gl.M(5.0f), gl.M(11.0f));
-    }
-
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.A6));
-        hashSet.add(Integer.valueOf(ctb.p7));
-    }
-
-    public ol8 getAttachedMedia() {
-        return this.h;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ViewTreeObserver viewTreeObserver = getViewTreeObserver();
-        this.G = viewTreeObserver;
-        viewTreeObserver.addOnPreDrawListener(this);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        ViewTreeObserver viewTreeObserver = this.G;
-        if (viewTreeObserver != null && viewTreeObserver.isAlive()) {
-            this.G.removeOnPreDrawListener(this);
+    public ml8(Context context, atb atbVar) {
+        super(atbVar);
+        this.d = new qm0(0, this, q53.h, 320L, false);
+        this.e = new int[]{R.attr.state_enabled, R.attr.state_pressed};
+        this.f = m00.e(context, org.telegram.messenger.beta.R.drawable.outline_poll_add_24);
+        this.h = new TextPaint(etb.P2);
+        int v0 = etb.v0(etb.i6, atbVar);
+        if (this.b != v0) {
+            etb.F1(this.a, v0, false);
+            this.b = v0;
         }
-        this.G = null;
-        super.onDetachedFromWindow();
+        b();
+        c();
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        ed2 ed2Var;
-        ll8 ll8Var;
-        yc2 yc2Var = this.n;
-        if (yc2Var != null) {
-            int e1 = yc2Var.getMessageObject().e1();
-            if (this.n.isAttachedToWindow() && this.r == e1 && (ed2Var = this.n.x2) != null && (ll8Var = ed2Var.l) != null && ed2Var.s) {
-                Rect bounds = ll8Var.getBounds();
-                Rect rect = this.F;
-                rect.set(bounds);
-                yc2 yc2Var2 = this.n;
-                int[] iArr = this.E;
-                yc2Var2.getLocationInWindow(iArr);
-                int i = iArr[0];
-                int i2 = iArr[1];
-                getLocationInWindow(iArr);
-                rect.offset(i - iArr[0], i2 - iArr[1]);
-                int width = rect.width();
-                FrameLayout.LayoutParams layoutParams = this.e;
-                int i3 = layoutParams.width;
-                b6 b6Var = this.x;
-                if (i3 != width) {
-                    layoutParams.width = width;
-                    b6Var.setLayoutParams(layoutParams);
-                }
-                b6Var.setTranslationX(rect.left);
-                b6Var.setTranslationY(gl.M(0.66f) + rect.top);
-                return true;
-            }
-            un1 un1Var = this.s;
-            if (un1Var != null) {
-                un1Var.run();
-                this.s = null;
-            }
-        }
-        return true;
+    @Override // bm8
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        b();
+        c();
     }
 
-    public void setAnimatedVisibility(float f) {
-        this.w.setAlpha(f);
+    public final void b() {
+        this.f.setAlpha((int) ((1.0f - this.d.e) * this.c));
     }
 
-    public void setCellToWatch(yc2 yc2Var) {
-        this.n = yc2Var;
-        this.r = yc2Var.getMessageObject().e1();
+    public final void c() {
+        this.h.setAlpha((int) ((1.0f - this.d.e) * this.c));
     }
 
-    public void setColor(int i) {
-        if (this.H != i) {
-            this.H = i;
-            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-            vn4 vn4Var = this.b;
-            ((Drawable) vn4Var.c).setColorFilter(porterDuffColorFilter);
-            ((Drawable) vn4Var.d).setColorFilter(porterDuffColorFilter);
-            this.c.a.setColorFilter(porterDuffColorFilter);
-            bz bzVar = this.a;
-            bzVar.setCursorColor(i);
-            bzVar.setHandlesColor(i);
-            bzVar.setHintTextColor(i);
+    public final void d(boolean z, boolean z2) {
+        this.d.a(z, z2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        this.a.draw(canvas);
+        is3.b(canvas, this.f, 1.0f - this.d.e);
+        if (this.n != null) {
+            canvas.save();
+            canvas.translate(gl.M(44.0f) + bounds.left, gl.M(13.66f) + bounds.top);
+            this.n.draw(canvas);
+            canvas.restore();
         }
     }
 
-    @Override // vsb
-    public final void updateColors() {
-        ov1 ov1Var;
-        try {
-            dra draVar = this.f;
-            if (draVar == null || (ov1Var = this.d) == null) {
-                return;
-            }
-            draVar.setTextColor(yn2.f(this.J.e, ctb.v0(ctb.A6, ov1Var.getResourceProvider()), ctb.v0(ctb.p7, ov1Var.getResourceProvider())));
-        } catch (Exception e) {
-            ae4.g(e, true);
+    public final void e(int i) {
+        if (this.s != i) {
+            this.s = i;
+            this.h.setColor(i);
+            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            c();
         }
+    }
+
+    @Override // bm8, android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float exactCenterY = rect.exactCenterY();
+        float M = gl.M(22.33f) + rect.left;
+        gl.M(27.0f);
+        is3.d(this.f, M, exactCenterY, 17);
+        int width = rect.width() - gl.M(56.0f);
+        if (this.n == null || this.r != width) {
+            this.r = width;
+            this.n = new StaticLayout(ue6.M0(2131746901, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+    }
+
+    @Override // y94
+    public final void v(int i, float f, float f2, z94 z94Var) {
+        b();
+        c();
+        invalidateSelf();
+    }
+
+    @Override // y94
+    public final void D(float f, int i) {
     }
 }

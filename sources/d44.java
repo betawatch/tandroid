@@ -1,40 +1,20 @@
 // default package
 
-import java.io.Serializable;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class d44 implements qy2, Serializable {
-    public static final d44 a = new d44();
+public final class d44 extends pr5 {
+    public static final d44 h = new d44(ie9.h, 0);
 
-    @Override // qy2
-    public final oy2 get(py2 py2Var) {
-        py2Var.getClass();
-        return null;
+    @Override // pr5, r3
+    public final Map a() {
+        return this.e;
     }
 
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // qy2
-    public final qy2 minusKey(py2 py2Var) {
-        py2Var.getClass();
-        return this;
-    }
-
-    @Override // qy2
-    public final qy2 plus(qy2 qy2Var) {
-        qy2Var.getClass();
-        return qy2Var;
-    }
-
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override // qy2
-    public final Object fold(Object obj, hu4 hu4Var) {
-        return obj;
+    @Override // pr5
+    /* renamed from: m */
+    public final sr5 a() {
+        return this.e;
     }
 }

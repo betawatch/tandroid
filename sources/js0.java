@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class js0 implements RequestDelegate {
     public final /* synthetic */ byte a = 1;
@@ -23,12 +23,12 @@ public final /* synthetic */ class js0 implements RequestDelegate {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ js0(int i, hd hdVar, Context context, long j, ysb ysbVar, nu0 nu0Var, p pVar) {
+    public /* synthetic */ js0(int i, hd hdVar, Context context, long j, atb atbVar, nu0 nu0Var, p pVar) {
         this.b = i;
         this.d = hdVar;
         this.e = context;
         this.c = j;
-        this.f = ysbVar;
+        this.f = atbVar;
         this.g = nu0Var;
         this.h = pVar;
     }
@@ -44,7 +44,7 @@ public final /* synthetic */ class js0 implements RequestDelegate {
         Object obj5 = this.d;
         switch (b) {
             case 0:
-                gl.d3(new ms0(tLObject, this.b, (hd) obj5, (Context) obj3, this.c, (ysb) obj4, (nu0) obj2, (p) obj));
+                gl.d3(new ms0(tLObject, this.b, (hd) obj5, (Context) obj3, this.c, (atb) obj4, (nu0) obj2, (p) obj));
                 break;
             case 1:
                 gl.d3(new ms0(this.b, tL_error, (ct0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (hz) obj2, (e) obj, this.c));
@@ -68,7 +68,7 @@ public final /* synthetic */ class js0 implements RequestDelegate {
                     }
                 }
                 if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    gl.d3(new f95(jc5Var, hashSet, yd2Var, str, (byte) 1));
+                    gl.d3(new e95(jc5Var, hashSet, yd2Var, str, (byte) 1));
                     break;
                 }
                 break;
@@ -78,27 +78,27 @@ public final /* synthetic */ class js0 implements RequestDelegate {
                 break;
             default:
                 Activity activity = (Activity) obj5;
-                ysb ysbVar = (ysb) obj4;
+                atb atbVar = (atb) obj4;
                 byte[] bArr = (byte[]) obj3;
                 ov1 ov1Var = (ov1) obj2;
-                a87 a87Var = (a87) obj;
+                z77 z77Var = (z77) obj;
                 if (tLObject == null) {
                     if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        gl.e3(new xf9(ov1Var, activity, ysbVar, a87Var, (byte) 1), 200L);
+                        gl.e3(new yf9(ov1Var, activity, atbVar, z77Var, (byte) 1), 200L);
                         break;
                     }
                 } else if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption)) {
                     if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported)) {
                         if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                            gl.e3(new hm1(ov1Var, i, a87Var), 200L);
+                            gl.e3(new hm1(ov1Var, i, z77Var), 200L);
                             break;
                         }
                     } else {
-                        gl.e3(new xf9(ov1Var, activity, ysbVar, a87Var, (byte) 0), 200L);
+                        gl.e3(new yf9(ov1Var, activity, atbVar, z77Var, (byte) 0), 200L);
                         break;
                     }
                 } else {
-                    gl.d3(new xs6(tLObject, (Object) activity, (Object) ysbVar, this.c, (Object) bArr, (Object) ov1Var, (Object) a87Var, (byte) 4));
+                    gl.d3(new ws6(tLObject, (Object) activity, (Object) atbVar, this.c, (Object) bArr, (Object) ov1Var, (Object) z77Var, (byte) 4));
                     break;
                 }
                 break;
@@ -125,13 +125,13 @@ public final /* synthetic */ class js0 implements RequestDelegate {
         this.h = str;
     }
 
-    public /* synthetic */ js0(Activity activity, ysb ysbVar, long j, byte[] bArr, ov1 ov1Var, a87 a87Var, int i) {
+    public /* synthetic */ js0(Activity activity, atb atbVar, long j, byte[] bArr, ov1 ov1Var, z77 z77Var, int i) {
         this.d = activity;
-        this.f = ysbVar;
+        this.f = atbVar;
         this.c = j;
         this.e = bArr;
         this.g = ov1Var;
-        this.h = a87Var;
+        this.h = z77Var;
         this.b = i;
     }
 

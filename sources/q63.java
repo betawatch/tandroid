@@ -9,7 +9,7 @@ import android.widget.EditText;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class q63 extends ViewGroup {
     public final o63 a;
@@ -75,10 +75,10 @@ public final class q63 extends ViewGroup {
             }
             i2++;
         }
-        o63 o63Var = new o63(this, context, new tq3(context, new b32(this, ViewConfiguration.get(context).getScaledTouchSlop(), b)));
+        o63 o63Var = new o63(this, context, new sq3(context, new b32(this, ViewConfiguration.get(context).getScaledTouchSlop(), b)));
         this.a = o63Var;
         o63Var.setImageResource(R.drawable.msg_clear_input);
-        aub.s(o63Var, ctb.G6, null, PorterDuff.Mode.SRC_ATOP);
+        cub.s(o63Var, etb.G6, null, PorterDuff.Mode.SRC_ATOP);
         int M = gl.M(11.0f);
         o63Var.setPadding(M, M, M, M);
         o63Var.setOnClickListener(new i10(b));
@@ -91,7 +91,7 @@ public final class q63 extends ViewGroup {
             }
             View view = viewArr[i];
             if (view != null) {
-                f4f.b(view, 0.02f, 1.2f);
+                g4f.b(view, 0.02f, 1.2f);
                 a(i, view);
             }
             i++;
@@ -104,9 +104,9 @@ public final class q63 extends ViewGroup {
         boolean z2 = i2 == 0;
         boolean z3 = i2 == 2;
         boolean z4 = i > 8;
-        int i3 = ctb.i6;
-        int w0 = ctb.w0(null, i3, false);
-        int o = yn2.o(ctb.w0(null, i3, false), 30);
+        int i3 = etb.i6;
+        int w0 = etb.w0(null, i3, false);
+        int o = yn2.o(etb.w0(null, i3, false), 30);
         float f = 12.0f;
         int M = gl.M((z2 && z) ? 24.0f : 12.0f);
         int M2 = gl.M((z3 && z) ? 24.0f : 12.0f);
@@ -114,11 +114,11 @@ public final class q63 extends ViewGroup {
         if (z2 && z4) {
             f = 24.0f;
         }
-        rf0 i0 = ctb.i0(M, M2, M3, gl.M(f), w0, o, o);
-        wtb M4 = aub.M(i3);
-        wtb g = aub.g(i3, 30);
+        rf0 i0 = etb.i0(M, M2, M3, gl.M(f), w0, o, o);
+        ytb M4 = cub.M(i3);
+        ytb g = cub.g(i3, 30);
         view.setBackground(i0);
-        aub.j(view, i0, M4, g, null);
+        cub.j(view, i0, M4, g, null);
     }
 
     @Override // android.view.View
@@ -128,8 +128,8 @@ public final class q63 extends ViewGroup {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int D = yo8.D(32.0f, getWidth(), 3);
-        int D2 = yo8.D(42.0f, getHeight(), 4);
+        int D = zo8.D(32.0f, getWidth(), 3);
+        int D2 = zo8.D(42.0f, getHeight(), 4);
         int i5 = 0;
         while (true) {
             View[] viewArr = this.c;
@@ -151,8 +151,8 @@ public final class q63 extends ViewGroup {
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
         setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int D = yo8.D(32.0f, getWidth(), 3);
-        int D2 = yo8.D(42.0f, getHeight(), 4);
+        int D = zo8.D(32.0f, getWidth(), 3);
+        int D2 = zo8.D(42.0f, getHeight(), 4);
         for (View view : this.c) {
             if (view != null) {
                 view.measure(View.MeasureSpec.makeMeasureSpec(D, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(D2, TLObject.FLAG_30));

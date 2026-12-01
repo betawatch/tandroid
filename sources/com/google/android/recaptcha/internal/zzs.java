@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzs extends alb implements hu4 {
+final class zzs extends blb implements gu4 {
     final /* synthetic */ zzu zza;
     final /* synthetic */ zzxn zzb;
 
@@ -21,15 +21,15 @@ final class zzs extends alb implements hu4 {
         return new zzs(this.zza, this.zzb, dy2Var);
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzs) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzs) create((zzhk) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     @Override // ag0
     public final Object invokeSuspend(Object obj) {
         zzcz zzczVar;
-        l3f.b(obj);
+        m3f.b(obj);
         zzu zzuVar = this.zza;
         zzczVar = zzuVar.zza;
         if (!zzczVar.zzb(zzu.zzl(zzuVar))) {
@@ -40,17 +40,17 @@ final class zzs extends alb implements hu4 {
             return new cj9(new bj9(new zzcg(zzce.zzb, zzcd.zzaD, null, null, 12, null)));
         }
         zzuVar.zzb = zzxnVar.zzg().zzf().zzm();
-        ps5 ps5Var = new ps5();
+        os5 os5Var = new os5();
         Application zzl = zzu.zzl(zzuVar);
         zzl.getClass();
-        oc4 oc4Var = new oc4(zzl, oc4.s, vn.g, w25.c);
-        zob b = apb.b();
-        b.c = new ha4[]{gpd.b};
-        b.a = new nsd(ps5Var, (byte) 4);
+        nc4 nc4Var = new nc4(zzl, nc4.s, vn.g, v25.c);
+        apb b = bpb.b();
+        b.c = new ga4[]{hpd.b};
+        b.a = new osd(os5Var, (byte) 4);
         b.d = (char) 34001;
-        Task e = oc4Var.e(0, b.a());
+        Task e = nc4Var.e(0, b.a());
         e.getClass();
         zzuVar.zzc = zzdf.zza(e);
-        return new cj9(jec.a);
+        return new cj9(lec.a);
     }
 }

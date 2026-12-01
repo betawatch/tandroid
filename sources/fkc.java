@@ -1,48 +1,61 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.hardware.display.DisplayManager;
+import android.os.Handler;
+import android.view.Choreographer;
+import android.view.Choreographer$VsyncCallback;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class fkc extends c4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public static final ph6 d = new ph6("VideoInfo", null);
-    public static final Parcelable.Creator<fkc> CREATOR = new zzd((byte) 9);
+public final class fkc extends dkc implements Choreographer$VsyncCallback {
+    public final Handler e;
 
-    public fkc(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public fkc(Choreographer choreographer, DisplayManager displayManager) {
+        super(choreographer, displayManager);
+        this.e = mhc.q(null);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // dkc
+    public final void a() {
+        this.b.registerDisplayListener(this, mhc.q(null));
+        Choreographer choreographer = this.a;
+        choreographer.removeVsyncCallback(this);
+        choreographer.postVsyncCallback(this);
+    }
+
+    @Override // dkc
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.e.removeCallbacksAndMessages(null);
+        this.a.removeVsyncCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
+
+    public final /* synthetic */ void c() {
+        this.a.postVsyncCallback(this);
+    }
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayChanged(int i) {
+        if (i == 0) {
+            this.e.removeCallbacksAndMessages(null);
+            Choreographer choreographer = this.a;
+            choreographer.removeVsyncCallback(this);
+            choreographer.postVsyncCallback(this);
         }
-        if (!(obj instanceof fkc)) {
-            return false;
+    }
+
+    public final void onVsync(Choreographer.FrameData frameData) {
+        this.c = frameData.getFrameTimeNanos();
+        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
+        if (frameTimelines.length >= 2) {
+            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
+            this.d = expectedPresentationTimeNanos != 0 ? expectedPresentationTimeNanos : -9223372036854775807L;
+        } else {
+            this.d = -9223372036854775807L;
         }
-        fkc fkcVar = (fkc) obj;
-        return this.b == fkcVar.b && this.a == fkcVar.a && this.c == fkcVar.c;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        x3f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        x3f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        x3f.s(parcel, r);
+        this.e.removeCallbacksAndMessages(null);
+        this.e.postDelayed(new hxb(this, (byte) 21), 500L);
     }
 }

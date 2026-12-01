@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h implements shc {
+public final /* synthetic */ class h implements vhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class h implements shc {
         this.b = b1Var;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         byte b = this.a;
         int i = 0;
@@ -24,9 +24,9 @@ public final /* synthetic */ class h implements shc {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 a1 a1Var = b1Var.q2;
-                lj5 lj5Var = b1Var.u2;
-                if (lj5Var != null) {
-                    lj5Var.f(true);
+                kj5 kj5Var = b1Var.u2;
+                if (kj5Var != null) {
+                    kj5Var.f(true);
                 }
                 if (!(aiComposeTone instanceof u0)) {
                     if (aiComposeTone != null) {
@@ -66,7 +66,7 @@ public final /* synthetic */ class h implements shc {
                             i++;
                         }
                         int i3 = i2 + 1;
-                        boolean p = bgc.h(b1Var.a).p();
+                        boolean p = dgc.h(b1Var.a).p();
                         int i4 = b1Var.a;
                         if (i3 <= (p ? fg7.s1(i4).l4.e0.f() : fg7.s1(i4).l4.d0.f())) {
                             s0 s0Var = new s0(b1Var.getContext(), b1Var.H0);
@@ -89,7 +89,7 @@ public final /* synthetic */ class h implements shc {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 b1Var.n2.b.add(0, aiComposeTone2);
                 b1Var.q1();
-                new p31(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, ve6.a0(null, null, 2131754953, aiComposeTone2.title), ve6.M0(2131754954, null)).j();
+                new p31(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, ue6.a0(null, null, 2131754953, aiComposeTone2.title), ue6.M0(2131754954, null)).j();
                 break;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
@@ -114,9 +114,9 @@ public final /* synthetic */ class h implements shc {
                 int intValue = ((Integer) obj).intValue();
                 a1 a1Var2 = b1Var.p2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    lj5 lj5Var2 = b1Var.u2;
-                    if (lj5Var2 != null) {
-                        lj5Var2.f(true);
+                    kj5 kj5Var2 = b1Var.u2;
+                    if (kj5Var2 != null) {
+                        kj5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
                     b1Var.g1();

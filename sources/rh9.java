@@ -8,37 +8,37 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class rh9 extends TextView {
     public final zn2 a;
     public final int b;
     public final boolean c;
 
-    public rh9(ysb ysbVar, Context context, boolean z) {
+    public rh9(atb atbVar, Context context, boolean z) {
         super(context);
         this.c = z;
         if (z) {
-            aub.X(this, ctb.G6, ysbVar);
+            cub.X(this, etb.G6, atbVar);
             setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
             setTextSize(1, 15.0f);
             this.b = gl.M(40.0f);
         } else {
-            int i = ctb.y8;
-            int v0 = ctb.v0(i, ysbVar);
-            aub.X(this, i, ysbVar);
-            rf0 Z = ctb.Z(ctb.p1(0.08f, v0), ctb.p1(0.15f, v0), gl.M(13.0f), gl.M(13.0f));
-            wtb K = aub.K(0.08f, i);
-            wtb K2 = aub.K(0.15f, i);
+            int i = etb.y8;
+            int v0 = etb.v0(i, atbVar);
+            cub.X(this, i, atbVar);
+            rf0 Z = etb.Z(etb.p1(0.08f, v0), etb.p1(0.15f, v0), gl.M(13.0f), gl.M(13.0f));
+            ytb K = cub.K(0.08f, i);
+            ytb K2 = cub.K(0.15f, i);
             setBackground(Z);
-            aub.j(this, Z, K, K2, ysbVar);
+            cub.j(this, Z, K, K2, atbVar);
             setPadding(gl.M(11.0f), 0, gl.M(11.0f), 0);
             this.b = gl.M(26.0f);
         }
         setGravity(17);
         setTypeface(gl.o());
         if (!z) {
-            f4f.a(this);
+            g4f.a(this);
         }
         zn2 zn2Var = new zn2(R.drawable.arrows_select, 0);
         this.a = zn2Var;
@@ -69,13 +69,13 @@ public final class rh9 extends TextView {
         if (yh9Var == yh9.b) {
             zn2Var = new zn2(R.drawable.mini_gift_sorting_date, 0);
             spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) ve6.M0(2131745861, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131745859, null));
         } else {
             if (yh9Var != yh9.a) {
                 if (yh9Var == yh9.c) {
                     zn2Var = new zn2(R.drawable.mini_gift_sorting_num, 0);
                     spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-                    spannableStringBuilder.append((CharSequence) ve6.M0(2131745859, null));
+                    spannableStringBuilder.append((CharSequence) ue6.M0(2131745857, null));
                 }
                 if (zn2Var2 != null) {
                     float M = gl.M(1.0f);
@@ -86,7 +86,7 @@ public final class rh9 extends TextView {
             }
             zn2Var = new zn2(R.drawable.mini_gift_sorting_price, 0);
             spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) ve6.M0(2131745857, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131745855, null));
         }
         zn2Var2 = zn2Var;
         if (zn2Var2 != null) {

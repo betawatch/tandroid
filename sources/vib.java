@@ -1,81 +1,90 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
+import java.util.HashSet;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class vib extends Drawable {
-    public nl0 a;
-    public int b;
-    public int c;
-    public int f;
-    public x15 j;
-    public boolean l;
-    public float m;
-    public float d = 1.0f;
-    public final RectF e = new RectF();
-    public final Paint g = new Paint(1);
-    public final a25 h = new a25();
-    public final float[] i = new float[8];
-    public int k = aub.b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class vib extends SSLSocketFactory {
+    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
+    public final boolean b;
+    public final boolean c;
 
-    public final void a() {
-        this.k = aub.b;
-        nl0 nl0Var = this.a;
-        if (nl0Var == null) {
-            return;
+    public vib() {
+        String[] strArr;
+        try {
+            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
+        } catch (NoSuchAlgorithmException unused) {
+            strArr = new String[0];
         }
-        this.b = ctb.p1(this.d, nl0Var.V());
-        this.c = ctb.p1(this.d, this.a.u0());
-        this.j = new x15(gl.O(1.0f), this.b, gl.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k != aub.b) {
-            try {
-                a();
-            } catch (Exception e) {
-                ae4.g(e, true);
+        boolean z = false;
+        boolean z2 = false;
+        for (String str : strArr) {
+            if (str.equals("TLSv1.1")) {
+                z = true;
+            } else if (str.equals("TLSv1.2")) {
+                z2 = true;
             }
         }
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
-        RectF rectF = this.e;
-        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
-        if (this.l) {
-            rectF.set(getBounds());
-            min = this.m;
-        }
-        Paint paint = this.g;
-        if (Color.alpha(paint.getColor()) > 0) {
-            canvas.drawCircle(centerX, centerY, min, paint);
-        }
-        if (this.j != null) {
-            Arrays.fill(this.i, min);
-            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
-        }
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public final Socket a(Socket socket) {
+        if (!(socket instanceof SSLSocket)) {
+            return socket;
+        }
+        SSLSocket sSLSocket = (SSLSocket) socket;
+        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
+        if (this.b) {
+            hashSet.add("TLSv1.1");
+        }
+        if (this.c) {
+            hashSet.add("TLSv1.2");
+        }
+        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
+        return sSLSocket;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        a();
+    @Override // javax.net.ssl.SSLSocketFactory
+    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
+        return a(this.a.createSocket(socket, str, i, z));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // javax.net.ssl.SSLSocketFactory
+    public final String[] getDefaultCipherSuites() {
+        return this.a.getDefaultCipherSuites();
+    }
+
+    @Override // javax.net.ssl.SSLSocketFactory
+    public final String[] getSupportedCipherSuites() {
+        return this.a.getSupportedCipherSuites();
+    }
+
+    @Override // javax.net.SocketFactory
+    public final Socket createSocket(String str, int i) {
+        return a(this.a.createSocket(str, i));
+    }
+
+    @Override // javax.net.SocketFactory
+    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
+        return a(this.a.createSocket(str, i, inetAddress, i2));
+    }
+
+    @Override // javax.net.SocketFactory
+    public final Socket createSocket(InetAddress inetAddress, int i) {
+        return a(this.a.createSocket(inetAddress, i));
+    }
+
+    @Override // javax.net.SocketFactory
+    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
+        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
     }
 }

@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class tvd implements gv7 {
-    public static final tvd a = new tvd();
-
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class tvd {
+    public static void a(int i, int i2, int i3) {
+        if (i < 0 || i2 > i3) {
+            te6.g(i3, et2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        } else {
+            if (i <= i2) {
+                return;
+            }
+            te6.i(m00.h(i, i2, "fromIndex: ", " > toIndex: "));
         }
-        throw null;
     }
 }

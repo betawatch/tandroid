@@ -4,31 +4,31 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class aq0 implements lhc {
+public final /* synthetic */ class aq0 implements ohc {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ aq0(byte b) {
         this.a = b;
     }
 
-    @Override // lhc
+    @Override // ohc
     public final void a(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
                 break;
             case 1:
                 ArrayList arrayList = (ArrayList) obj;
-                ArrayList m = dac.m();
+                ArrayList m = gac.m();
                 int size = m.size();
                 int i = 0;
                 while (i < size) {
                     Object obj3 = m.get(i);
                     i++;
                     int i2 = sr0.b;
-                    fdc L = fdc.L(sr0.class);
-                    L.H = (w9c) obj3;
+                    hdc L = hdc.L(sr0.class);
+                    L.H = (z9c) obj3;
                     arrayList.add(L);
                 }
                 break;

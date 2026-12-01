@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.Random;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class y40 {
     public float f;
@@ -144,22 +144,22 @@ public final class y40 {
             aj2Var4.a(f, f2, canvas, paint);
             canvas.restore();
             canvas.rotate(60.0f, f, f2);
-            float A = of4.A(1.0f, this.f, 0.04f, 1.0f);
+            float A = nf4.A(1.0f, this.f, 0.04f, 1.0f);
             canvas.scale(A, A, f, f2);
             aj2VarArr[z3 ? 1 : 0].a(f, f2, canvas, paint);
             canvas.restore();
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, ysb ysbVar) {
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, atb atbVar) {
         if (mb6.e(32)) {
             byte b = this.n;
             Paint paint = this.h;
             if (z) {
-                paint.setColor(ctb.v0(ctb.Ec, ysbVar));
+                paint.setColor(etb.v0(etb.Ec, atbVar));
                 paint.setAlpha((int) (b * f3));
             } else {
-                paint.setColor(ctb.v0(ctb.Ze, ysbVar));
+                paint.setColor(etb.v0(etb.Ze, atbVar));
                 paint.setAlpha((int) (b * f3));
             }
             b(canvas, f, f2);
@@ -201,7 +201,7 @@ public final class y40 {
                 }
                 float f5 = f4 / 6.0f;
                 if (f5 > 0.52f) {
-                    f3 = sw6.B(f5, 0.4f, f2, f3);
+                    f3 = rw6.B(f5, 0.4f, f2, f3);
                 }
             }
             while (true) {

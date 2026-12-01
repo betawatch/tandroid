@@ -1,50 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class u0a {
-    public static ArrayList d;
-    public final String a;
-    public final String b;
-    public final String c;
+public final class u0a implements View.OnClickListener {
+    public final /* synthetic */ zx0 a;
 
-    public u0a(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    public u0a(zx0 zx0Var) {
+        this.a = zx0Var;
     }
 
-    public static u0a a() {
-        ArrayList b = b();
-        return b.isEmpty() ? new u0a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=") : (u0a) b.get(Utilities.j(vja.m0, b.size() - 1, 0));
-    }
-
-    public static ArrayList b() {
-        if (d == null) {
-            d = new ArrayList();
-            int i = 1;
-            while (true) {
-                String c = c(ve6.N0("SearchEngine" + i + "Name"));
-                if (c == null) {
-                    break;
-                }
-                String c2 = c(ve6.N0("SearchEngine" + i + "SearchURL"));
-                String c3 = c(ve6.N0("SearchEngine" + i + "AutocompleteURL"));
-                c(ve6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
-                d.add(new u0a(c, c2, c3));
-                i++;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        v0a v0aVar = (v0a) this.a.d;
+        for (int i = 0; i < v0aVar.e.size(); i++) {
+            z77 z77Var = (z77) v0aVar.e.get(i);
+            boolean z = v0aVar.I;
+            int i2 = dgc.t0;
+            if (z) {
+                ud4.H(k5.a(i2).a).g(z77Var.F0());
+            } else {
+                ud4.H(k5.a(i2).a).Z(z77Var.F0(), z77Var, 0, 0);
+                sr3.q(v0aVar.d).y();
             }
         }
-        return d;
-    }
-
-    public static String c(String str) {
-        if (str.startsWith("LOC_ERR") || "reserved".equals(str)) {
-            return null;
-        }
-        return str;
+        v0aVar.d(true);
     }
 }

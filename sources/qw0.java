@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qw0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -30,17 +30,17 @@ public final /* synthetic */ class qw0 implements RequestDelegate {
                 break;
             case 1:
                 String str = LaunchActivity.C1;
-                gl.d3(new e46(tLObject, i, (byte) 1));
+                gl.d3(new d46(tLObject, i, (byte) 1));
                 break;
             case 2:
                 String str2 = LaunchActivity.C1;
-                gl.d3(new e46(tLObject, i, b2));
+                gl.d3(new d46(tLObject, i, b2));
                 break;
             case 3:
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 break;
             case 4:
-                gl.d3(new e46(i, tLObject));
+                gl.d3(new d46(i, tLObject));
                 break;
             case 5:
                 VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);

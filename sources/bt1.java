@@ -6,9 +6,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class bt1 extends dra {
+public final class bt1 extends era {
     public final /* synthetic */ byte N0;
     public final Object O0;
 
@@ -19,14 +19,14 @@ public final class bt1 extends dra {
         this.O0 = atomicReference;
     }
 
-    @Override // dra
+    @Override // era
     public final boolean k(CharSequence charSequence) {
-        dra draVar;
+        era eraVar;
         switch (this.N0) {
             case 1:
                 AtomicReference atomicReference = (AtomicReference) this.O0;
-                if (atomicReference != null && (draVar = (dra) atomicReference.get()) != null) {
-                    draVar.k(charSequence);
+                if (atomicReference != null && (eraVar = (era) atomicReference.get()) != null) {
+                    eraVar.k(charSequence);
                 }
                 return l(charSequence, false);
             default:
@@ -34,12 +34,12 @@ public final class bt1 extends dra {
         }
     }
 
-    @Override // dra, android.view.View
+    @Override // era, android.view.View
     public final void onAttachedToWindow() {
         switch (this.N0) {
             case 2:
                 super.onAttachedToWindow();
-                ((o88) this.O0).s.a();
+                ((p88) this.O0).s.a();
                 break;
             default:
                 super.onAttachedToWindow();
@@ -47,12 +47,12 @@ public final class bt1 extends dra {
         }
     }
 
-    @Override // dra, android.view.View
+    @Override // era, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.N0) {
             case 2:
                 super.onDetachedFromWindow();
-                ((o88) this.O0).s.b();
+                ((p88) this.O0).s.b();
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -60,14 +60,14 @@ public final class bt1 extends dra {
         }
     }
 
-    @Override // dra, android.view.View
+    @Override // era, android.view.View
     public final void onDraw(Canvas canvas) {
         switch (this.N0) {
             case 3:
                 int rightDrawableX = getRightDrawableX();
                 super.onDraw(canvas);
                 if (rightDrawableX != getRightDrawableX()) {
-                    ((ProfileActivity) this.O0).J3();
+                    ((ProfileActivity) this.O0).K3();
                     break;
                 }
                 break;
@@ -77,7 +77,7 @@ public final class bt1 extends dra {
         }
     }
 
-    @Override // dra, android.view.View
+    @Override // era, android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         switch (this.N0) {
             case 3:
@@ -109,13 +109,13 @@ public final class bt1 extends dra {
         }
     }
 
-    @Override // dra
+    @Override // era
     public final void setTextColor(int i) {
         switch (this.N0) {
             case 3:
                 ProfileActivity profileActivity = (ProfileActivity) this.O0;
                 profileActivity.J5 = i;
-                super.setTextColor(yn2.f(profileActivity.G5, i, ctb.v0(ctb.G6, profileActivity.A0)));
+                super.setTextColor(yn2.f(profileActivity.G5, i, etb.v0(etb.G6, profileActivity.A0)));
                 break;
             default:
                 super.setTextColor(i);
@@ -125,7 +125,7 @@ public final class bt1 extends dra {
 
     @Override // android.view.View
     public final void setTranslationY(float f) {
-        dra draVar;
+        era eraVar;
         byte b = this.N0;
         Object obj = this.O0;
         switch (b) {
@@ -144,8 +144,8 @@ public final class bt1 extends dra {
                 break;
             case 1:
                 AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (draVar = (dra) atomicReference.get()) != null) {
-                    draVar.setTranslationY(f);
+                if (atomicReference != null && (eraVar = (era) atomicReference.get()) != null) {
+                    eraVar.setTranslationY(f);
                 }
                 super.setTranslationY(f);
                 break;

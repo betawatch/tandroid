@@ -1,153 +1,104 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class aj5 {
-    public final List a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final float l;
-    public final int m;
-    public final String n;
-    public final d4d o;
+    public static final String[] a = {"UPPER", "LOWER", "DIGIT", "MIXED", "PUNCT"};
+    public static final int[][] b = {new int[]{0, 327708, 327710, 327709, 656318}, new int[]{590318, 0, 327710, 327709, 656318}, new int[]{262158, 590300, 0, 590301, 932798}, new int[]{327709, 327708, 656318, 0, 327710}, new int[]{327711, 656380, 656382, 656381, 0}};
+    public static final int[][] c;
+    public static final int[][] d;
 
-    public aj5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, d4d d4dVar) {
-        this.a = list;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = i10;
-        this.l = f;
-        this.m = i11;
-        this.n = str;
-        this.o = d4dVar;
+    static {
+        int[][] iArr;
+        int[][] iArr2;
+        int[][] iArr3;
+        Class cls = Integer.TYPE;
+        int[][] iArr4 = (int[][]) Array.newInstance((Class<?>) cls, 5, 256);
+        c = iArr4;
+        iArr4[0][32] = 1;
+        int i = 65;
+        while (true) {
+            iArr = c;
+            if (i > 90) {
+                break;
+            }
+            iArr[0][i] = i - 63;
+            i++;
+        }
+        iArr[1][32] = 1;
+        int i2 = 97;
+        while (true) {
+            iArr2 = c;
+            if (i2 > 122) {
+                break;
+            }
+            iArr2[1][i2] = i2 - 95;
+            i2++;
+        }
+        iArr2[2][32] = 1;
+        int i3 = 48;
+        while (true) {
+            iArr3 = c;
+            if (i3 > 57) {
+                break;
+            }
+            iArr3[2][i3] = i3 - 46;
+            i3++;
+        }
+        int[] iArr5 = iArr3[2];
+        iArr5[44] = 12;
+        iArr5[46] = 13;
+        int[] iArr6 = {0, 32, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 27, 28, 29, 30, 31, 64, 92, 94, 95, 96, or7.H1, or7.J1, or7.K1};
+        for (int i4 = 0; i4 < 28; i4++) {
+            c[3][iArr6[i4]] = i4;
+        }
+        int[] iArr7 = {0, 13, 0, 0, 0, 0, 33, 39, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 58, 59, 60, 61, 62, 63, 91, 93, or7.G1, or7.I1};
+        for (int i5 = 0; i5 < 31; i5++) {
+            int i6 = iArr7[i5];
+            if (i6 > 0) {
+                c[4][i6] = i5;
+            }
+        }
+        int[][] iArr8 = (int[][]) Array.newInstance((Class<?>) cls, 6, 6);
+        d = iArr8;
+        for (int[] iArr9 : iArr8) {
+            Arrays.fill(iArr9, -1);
+        }
+        int[][] iArr10 = d;
+        iArr10[0][4] = 0;
+        int[] iArr11 = iArr10[1];
+        iArr11[4] = 0;
+        iArr11[0] = 28;
+        iArr10[3][4] = 0;
+        int[] iArr12 = iArr10[2];
+        iArr12[4] = 0;
+        iArr12[0] = 15;
     }
 
-    public static aj5 a(m28 m28Var, boolean z, d4d d4dVar) {
-        boolean z2;
-        q30 h;
-        int i;
-        int i2 = 4;
-        try {
-            if (z) {
-                m28Var.O(4);
-            } else {
-                m28Var.O(21);
-            }
-            int A = m28Var.A() & 3;
-            int A2 = m28Var.A();
-            int i3 = m28Var.b;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
+    public static LinkedList a(LinkedList linkedList) {
+        LinkedList linkedList2 = new LinkedList();
+        Iterator it = linkedList.iterator();
+        while (it.hasNext()) {
+            g5b g5bVar = (g5b) it.next();
+            Iterator it2 = linkedList2.iterator();
             while (true) {
-                z2 = true;
-                if (i5 >= A2) {
+                if (!it2.hasNext()) {
+                    linkedList2.addFirst(g5bVar);
                     break;
                 }
-                m28Var.O(1);
-                int H = m28Var.H();
-                for (int i7 = 0; i7 < H; i7++) {
-                    int H2 = m28Var.H();
-                    i6 += H2 + 4;
-                    m28Var.O(H2);
-                }
-                i5++;
-            }
-            m28Var.N(i3);
-            byte[] bArr = new byte[i6];
-            d4d d4dVar2 = d4dVar;
-            int i8 = -1;
-            int i9 = -1;
-            int i10 = -1;
-            int i11 = -1;
-            int i12 = -1;
-            int i13 = -1;
-            int i14 = -1;
-            int i15 = -1;
-            int i16 = -1;
-            int i17 = -1;
-            float f = 1.0f;
-            String str = null;
-            int i18 = 0;
-            int i19 = 0;
-            while (i18 < A2) {
-                int A3 = m28Var.A() & 63;
-                int H3 = m28Var.H();
-                int i20 = i4;
-                d4d d4dVar3 = d4dVar2;
-                while (i20 < H3) {
-                    boolean z3 = z2;
-                    int H4 = m28Var.H();
-                    int i21 = A;
-                    System.arraycopy(kld.a, i4, bArr, i19, i2);
-                    int i22 = i19 + 4;
-                    System.arraycopy(m28Var.a, m28Var.b, bArr, i22, H4);
-                    if (A3 == 32 && i20 == 0) {
-                        d4dVar3 = kld.j(i22, i22 + H4, bArr);
-                    } else {
-                        if (A3 == 33 && i20 == 0) {
-                            pn7 i23 = kld.i(bArr, i22, i22 + H4, d4dVar3);
-                            i8 = i23.a + 1;
-                            i9 = i23.g;
-                            int i24 = i23.h;
-                            i11 = i23.c + 8;
-                            i12 = i23.d + 8;
-                            int i25 = i23.k;
-                            i10 = i24;
-                            int i26 = i23.l;
-                            int i27 = i23.m;
-                            float f2 = i23.i;
-                            int i28 = i23.j;
-                            mn7 mn7Var = i23.b;
-                            if (mn7Var != null) {
-                                i = i28;
-                                str = ul2.a(mn7Var.a, mn7Var.c, mn7Var.d, mn7Var.f, mn7Var.b, mn7Var.e);
-                            } else {
-                                i = i28;
-                            }
-                            i17 = i;
-                            f = f2;
-                            i15 = i27;
-                            i14 = i26;
-                            i13 = i25;
-                        } else if (A3 == 39 && i20 == 0 && (h = kld.h(i22, i22 + H4, bArr)) != null && d4dVar3 != null) {
-                            i4 = 0;
-                            i16 = h.a == ((ln7) ((pr5) d4dVar3.b).get(0)).b ? 4 : 5;
-                        }
-                        i4 = 0;
+                g5b g5bVar2 = (g5b) it2.next();
+                if (!g5bVar2.c(g5bVar)) {
+                    if (g5bVar.c(g5bVar2)) {
+                        it2.remove();
                     }
-                    i19 = i22 + H4;
-                    m28Var.O(H4);
-                    i20++;
-                    z2 = z3;
-                    A = i21;
-                    i2 = 4;
                 }
-                i18++;
-                d4dVar2 = d4dVar3;
-                i2 = 4;
             }
-            return new aj5(i6 == 0 ? Collections.EMPTY_LIST : Collections.singletonList(bArr), A + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str, d4dVar2);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            throw p28.a("Error parsing".concat(z ? "L-HEVC config" : "HEVC config"), e);
         }
+        return linkedList2;
     }
 }

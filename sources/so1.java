@@ -3,9 +3,9 @@
 import android.text.style.URLSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class so1 implements thc {
+public final /* synthetic */ class so1 implements whc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -16,7 +16,7 @@ public final /* synthetic */ class so1 implements thc {
         this.c = obj2;
     }
 
-    @Override // thc
+    @Override // whc
     public final Object a(Object obj) {
         byte b = this.a;
         Object obj2 = this.c;
@@ -25,10 +25,10 @@ public final /* synthetic */ class so1 implements thc {
             case 0:
                 ov1 ov1Var = (ov1) obj3;
                 View view = (View) obj2;
-                ov1Var.l6((URLSpan) obj, false, ov1Var.v5, view instanceof yc2 ? (yc2) view : null);
+                ov1Var.m6((URLSpan) obj, false, ov1Var.v5, view instanceof yc2 ? (yc2) view : null);
                 return Boolean.TRUE;
             default:
-                return rl8.d((View) obj, (String) obj3, (String) obj2, null, null);
+                return sl8.d((View) obj, (String) obj3, (String) obj2, null, null);
         }
     }
 }

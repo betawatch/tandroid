@@ -14,10 +14,10 @@ import android.view.WindowManager;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class wb5 extends Dialog {
-    public final vn4 a;
+    public final un4 a;
     public final sb b;
     public Bitmap c;
     public Paint d;
@@ -32,10 +32,10 @@ public final class wb5 extends Dialog {
         this.f = new Matrix();
         this.b = sbVar;
         sbVar.setVisibility(4);
-        gl.k2(new a65(this, sbVar, (byte) 6), 14.0f);
-        vn4 vn4Var = new vn4(this, launchActivity, sbVar);
-        this.a = vn4Var;
-        vn4Var.setOnClickListener(new ri3(this, (byte) 27));
+        gl.k2(new z55(this, sbVar, (byte) 6), 14.0f);
+        un4 un4Var = new un4(this, launchActivity, sbVar);
+        this.a = un4Var;
+        un4Var.setOnClickListener(new ri3(this, (byte) 27));
     }
 
     public final void a(float f, vb5 vb5Var) {
@@ -46,8 +46,8 @@ public final class wb5 extends Dialog {
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
         this.n = ofFloat;
-        ofFloat.addUpdateListener(new dh4((Object) this, (byte) 9));
-        this.n.addListener(new nm4(this, f, vb5Var, (byte) 1));
+        ofFloat.addUpdateListener(new ch4((Object) this, (byte) 9));
+        this.n.addListener(new mm4(this, f, vb5Var, (byte) 1));
         this.n.setDuration(420L);
         this.n.setInterpolator(q53.h);
         this.n.start();
@@ -69,7 +69,7 @@ public final class wb5 extends Dialog {
             attributes.flags |= 16;
             getWindow().setAttributes(attributes);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -82,7 +82,7 @@ public final class wb5 extends Dialog {
         WindowManager.LayoutParams attributes = window.getAttributes();
         attributes.width = -1;
         attributes.height = -1;
-        attributes.gravity = nr7.D1;
+        attributes.gravity = or7.D1;
         attributes.dimAmount = 0.0f;
         int i = attributes.flags & (-3);
         attributes.softInputMode = 48;

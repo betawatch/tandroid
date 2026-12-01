@@ -1,57 +1,19 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wrd extends opd {
-    public static final wrd e = new wrd(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class wrd implements hv7 {
+    public static final wrd a = new wrd();
 
-    public wrd(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        qaf.a(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // opd, xod
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // xod
-    public final int i() {
-        return this.d;
-    }
-
-    @Override // xod
-    public final int j() {
-        return 0;
-    }
-
-    @Override // xod
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // xod
-    public final Object[] m() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

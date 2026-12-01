@@ -6,13 +6,13 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class be7 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ int b;
     public final /* synthetic */ boolean c;
-    public final /* synthetic */ jr7 d;
+    public final /* synthetic */ kr7 d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
@@ -29,10 +29,10 @@ public final /* synthetic */ class be7 implements RequestDelegate {
         byte b = this.a;
         Object obj = this.f;
         Object obj2 = this.e;
-        jr7 jr7Var = this.d;
+        kr7 kr7Var = this.d;
         switch (b) {
             case 0:
-                fg7 fg7Var = (fg7) jr7Var;
+                fg7 fg7Var = (fg7) kr7Var;
                 TLRPC.Chat chat = (TLRPC.Chat) obj2;
                 TLRPC.User user = (TLRPC.User) obj;
                 fg7Var.getClass();
@@ -45,24 +45,24 @@ public final /* synthetic */ class be7 implements RequestDelegate {
                 }
                 break;
             case 1:
-                gl.d3(new g55((e) jr7Var, obj2, this.b, obj, this.c, tLObject, (byte) 1));
+                gl.d3(new f55((e) kr7Var, obj2, this.b, obj, this.c, tLObject, (byte) 1));
                 break;
             default:
-                gl.d3(new g55((e) jr7Var, obj2, this.b, (Object) tLObject, this.c, (TLObject) obj, (byte) 2));
+                gl.d3(new f55((e) kr7Var, obj2, this.b, (Object) tLObject, this.c, (TLObject) obj, (byte) 2));
                 break;
         }
     }
 
-    public /* synthetic */ be7(gq7 gq7Var, dq7 dq7Var, int i, String str, boolean z) {
-        this.d = gq7Var;
-        this.e = dq7Var;
+    public /* synthetic */ be7(hq7 hq7Var, eq7 eq7Var, int i, String str, boolean z) {
+        this.d = hq7Var;
+        this.e = eq7Var;
         this.b = i;
         this.f = str;
         this.c = z;
     }
 
-    public /* synthetic */ be7(td8 td8Var, String str, int i, boolean z, TLRPC.User user) {
-        this.d = td8Var;
+    public /* synthetic */ be7(ud8 ud8Var, String str, int i, boolean z, TLRPC.User user) {
+        this.d = ud8Var;
         this.e = str;
         this.b = i;
         this.c = z;

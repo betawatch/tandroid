@@ -1,45 +1,61 @@
 // default package
 
 import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
+import android.widget.Toast;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hga implements qhc, rhc, uv7 {
-    public final /* synthetic */ qga a;
+public final /* synthetic */ class hga implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rga b;
 
-    public /* synthetic */ hga(qga qgaVar) {
-        this.a = qgaVar;
+    public /* synthetic */ hga(rga rgaVar, byte b) {
+        this.a = b;
+        this.b = rgaVar;
     }
 
-    @Override // rhc
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.i0(fdcVar, view));
-    }
-
-    @Override // qhc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.h0((fdc) obj);
-    }
-
-    @Override // uv7
-    public final e8d q0(View view, e8d e8dVar) {
-        lt5 I0 = gl.I0(e8dVar, false);
-        int i = I0.d;
-        qga qgaVar = this.a;
-        qgaVar.d0 = i;
-        int i2 = I0.b;
-        if (qgaVar.Q != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = qgaVar.Q.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                qgaVar.Q.setLayoutParams(layoutParams);
-            }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        rga rgaVar = this.b;
+        switch (b) {
+            case 0:
+                y01.u(rgaVar.getParentActivity(), rgaVar.getMessagesController().l4.x2.f);
+                rgaVar.getMessagesController().v4(0L, "PREMIUM_GRACE");
+                break;
+            case 1:
+                rgaVar.getClass();
+                rgaVar.presentFragment(new u8(3));
+                break;
+            case 2:
+                rgaVar.getMessagesController().v4(0L, "VALIDATE_PHONE_NUMBER");
+                break;
+            case 3:
+                rgaVar.getClass();
+                rgaVar.presentFragment(new ucc(8, null));
+                break;
+            case 4:
+                rgaVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
+                break;
+            case 5:
+                rgaVar.d0();
+                break;
+            default:
+                int i = rgaVar.R + 1;
+                rgaVar.R = i;
+                if (i >= 2) {
+                    rgaVar.presentFragment(new qa3());
+                    break;
+                } else {
+                    boolean z = r11.a;
+                    try {
+                        Toast.makeText(rgaVar.getParentActivity(), ue6.M0(2131751582, null), 0).show();
+                        break;
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                        return;
+                    }
+                }
         }
-        pg0.i(qgaVar.c, i2, i, gl.M(12.0f), qgaVar.e0);
-        return e8d.b;
     }
 }

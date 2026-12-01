@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class nq1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final class nq1 extends AnimatorListenerAdapter {
                 break;
             case 1:
                 ov1Var.Z9 = gl.M(30.0f);
-                ov1Var.M7();
+                ov1Var.N7();
                 break;
             case 2:
                 if (ov1Var.fragmentView != null && (jr1Var = ov1Var.A0) != null) {
@@ -59,7 +59,7 @@ public final class nq1 extends AnimatorListenerAdapter {
             case 6:
                 if (animator.equals(ov1Var.w3)) {
                     ov1Var.x3 = 1.0f;
-                    ov1Var.Rc();
+                    ov1Var.Sc();
                     ov1Var.w3 = null;
                     break;
                 }
@@ -67,7 +67,7 @@ public final class nq1 extends AnimatorListenerAdapter {
             case 7:
                 if (animator.equals(ov1Var.w3)) {
                     ov1Var.x3 = 0.0f;
-                    ov1Var.Rc();
+                    ov1Var.Sc();
                     ov1Var.w3 = null;
                     break;
                 }
@@ -79,11 +79,11 @@ public final class nq1 extends AnimatorListenerAdapter {
                 ov1Var.db = 1.0f;
                 ov1Var.a0.setVisibility(4);
                 ov1Var.d1.setVisibility(4);
-                ov1Var.M7();
+                ov1Var.N7();
                 break;
             default:
                 ov1Var.db = 0.0f;
-                ov1Var.M7();
+                ov1Var.N7();
                 break;
         }
     }

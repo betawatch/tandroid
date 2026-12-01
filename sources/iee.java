@@ -1,26 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum iee {
-    b(Void.class),
-    c(Integer.class),
-    d(Long.class),
-    e(Float.class),
-    f(Double.class),
-    h(Boolean.class),
-    n(String.class),
-    r(i5e.class),
-    s(Integer.class),
-    w(Object.class);
-
-    public final Class a;
+public final class iee implements hv7 {
+    public static final iee a = new iee();
 
     static {
-        i5e i5eVar = i5e.c;
+        psb.z(psb.q(rsd.class, new lqd(1)));
     }
 
-    iee(Class cls) {
-        this.a = cls;
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

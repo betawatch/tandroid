@@ -10,9 +10,9 @@ import android.view.View;
 import java.util.HashSet;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class bl3 extends om implements vsb {
+public class bl3 extends om implements xsb {
     public FragmentContextView E;
     public boolean F;
     public boolean G;
@@ -75,11 +75,11 @@ public class bl3 extends om implements vsb {
                 View view4 = ((nm) i5.a).a;
                 float min = Math.min(1.0f, i5.c.a) * i5.c();
                 if (min > 0.0f && view3 != view4) {
-                    int alpha = ctb.j0.getAlpha();
-                    ctb.j0.setAlpha((int) (alpha * min));
+                    int alpha = etb.j0.getAlpha();
+                    etb.j0.setAlpha((int) (alpha * min));
                     float f = 1.0f - min;
-                    canvas2.drawLine(getPaddingLeft() + (gl.M(16.0f) * f), paddingTop2, getWidth() - ((gl.M(16.0f) * f) + getPaddingRight()), paddingTop2, ctb.j0);
-                    ctb.j0.setAlpha(alpha);
+                    canvas2.drawLine(getPaddingLeft() + (gl.M(16.0f) * f), paddingTop2, getWidth() - ((gl.M(16.0f) * f) + getPaddingRight()), paddingTop2, etb.j0);
+                    etb.j0.setAlpha(alpha);
                 }
                 i4++;
                 canvas2 = canvas;
@@ -159,7 +159,7 @@ public class bl3 extends om implements vsb {
         this.y = i;
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         ul0 ul0Var = this.s;
         if (ul0Var != null) {
@@ -177,7 +177,7 @@ public class bl3 extends om implements vsb {
         return fragmentContextView != null && fragmentContextView.getCapsuleBlobDrawable() == drawable;
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

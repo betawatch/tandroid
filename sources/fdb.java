@@ -1,38 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fdb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ldb b;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-    public /* synthetic */ fdb(ldb ldbVar, byte b) {
-        this.a = b;
-        this.b = ldbVar;
-    }
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class fdb {
+    public final wa8 a;
+    public final lm b;
+    public final TextPaint c;
+    public final StaticLayout d;
+    public final float e;
+    public final float f;
+    public float g;
+    public boolean h;
+    public int i;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ldb ldbVar = this.b;
-        switch (b) {
-            case 0:
-                ldbVar.b();
-                break;
-            case 1:
-                gl.d3(new fdb(ldbVar, (byte) 0));
-                break;
-            case 2:
-                ldbVar.dismiss();
-                break;
-            default:
-                km9 km9Var = ldbVar.I;
-                if (km9Var != null) {
-                    km9Var.a(null);
-                    ldbVar.I = null;
-                }
-                ldbVar.dismiss();
-                break;
-        }
+    public fdb(ya8 ya8Var, wa8 wa8Var) {
+        this.a = wa8Var;
+        this.b = new lm(ya8Var, 0L, 360L, q53.h);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(gl.M(14.0f));
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(gl.M(3.0f), 0.0f, gl.M(1.0f), 805306368);
+        StaticLayout staticLayout = new StaticLayout(ue6.M0(2131744124, null), textPaint, gl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.d = staticLayout;
+        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        this.f = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
     }
 }

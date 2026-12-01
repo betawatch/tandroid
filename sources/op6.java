@@ -1,7 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public interface op6 {
-    pp6 a(dp dpVar);
+    void a(int i, m53 m53Var, long j, int i2);
+
+    void b(int i, int i2, int i3, long j);
+
+    void c(int i);
+
+    void d();
+
+    void e(int i, long j);
+
+    int f();
+
+    void flush();
+
+    int g(MediaCodec.BufferInfo bufferInfo);
+
+    ByteBuffer getInputBuffer(int i);
+
+    ByteBuffer getOutputBuffer(int i);
+
+    MediaFormat getOutputFormat();
+
+    void h(nwb nwbVar);
+
+    void i(int i);
+
+    boolean j(eo3 eo3Var);
+
+    void k(Surface surface);
+
+    void l(ArrayList arrayList);
+
+    void m(fq6 fq6Var, Handler handler);
+
+    void n(ArrayList arrayList);
+
+    void release();
+
+    void setParameters(Bundle bundle);
 }

@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hg1 extends bc9 {
+public final class hg1 extends cc9 {
     public final Context c;
     public int d;
     public int e;
@@ -47,85 +47,85 @@ public final class hg1 extends bc9 {
         this.h = size;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         return this.d;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final long c(int i) {
         if (i < this.f || i >= this.h) {
             return i == this.e ? 2L : 5L;
         }
         ArrayList arrayList = this.n.q0;
-        return ((a87) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
+        return ((z77) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int d(int i) {
         if (i < this.f || i >= this.h) {
             return 4;
         }
-        return ((a87) this.n.q0.get((r0.size() - (i - this.f)) - 1)).U;
+        return ((z77) this.n.q0.get((r0.size() - (i - this.f)) - 1)).U;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final void f() {
         D(true);
         try {
             super.f();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final void g(int i) {
         D(false);
         try {
             super.g(i);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final void j(int i, int i2) {
         D(false);
         try {
             super.j(i, i2);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final void l(int i, int i2) {
         D(false);
         try {
             super.l(i, i2);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final void p(int i, int i2) {
         D(false);
         try {
             super.p(i, i2);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final void q(int i, int i2) {
         D(false);
         try {
             super.q(i, i2);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -135,11 +135,11 @@ public final class hg1 extends bc9 {
      */
     /* JADX WARN: Removed duplicated region for block: B:34:0x00c8  */
     /* JADX WARN: Removed duplicated region for block: B:59:0x0136  */
-    @Override // bc9
+    @Override // cc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         yc2 yc2Var;
         boolean z;
         boolean z2;
@@ -152,7 +152,7 @@ public final class hg1 extends bc9 {
         long j4;
         int i4;
         int i5;
-        View view = yc9Var.a;
+        View view = zc9Var.a;
         kg1 kg1Var = this.n;
         ArrayList arrayList = kg1Var.q0;
         if (i == this.e) {
@@ -162,11 +162,11 @@ public final class hg1 extends bc9 {
         if (i < this.f || i >= this.h) {
             return;
         }
-        a87 a87Var = (a87) arrayList.get((arrayList.size() - (i - this.f)) - 1);
+        z77 z77Var = (z77) arrayList.get((arrayList.size() - (i - this.f)) - 1);
         if (!(view instanceof yc2)) {
             if (view instanceof rl1) {
                 rl1 rl1Var = (rl1) view;
-                rl1Var.setMessageObject(a87Var);
+                rl1Var.setMessageObject(z77Var);
                 rl1Var.setAlpha(1.0f);
                 return;
             }
@@ -177,22 +177,22 @@ public final class hg1 extends bc9 {
         int i6 = i + 1;
         int d = d(i6);
         int d2 = d(i - 1);
-        if (!(a87Var.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && d == yc9Var.f) {
-            a87 a87Var2 = (a87) arrayList.get((arrayList.size() - (i6 - this.f)) - 1);
-            z = a87Var2.O3() == a87Var.O3() && a87Var2.Z0() == a87Var.Z0() && Math.abs(a87Var2.k.date - a87Var.k.date) <= 300;
+        if (!(z77Var.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && d == zc9Var.f) {
+            z77 z77Var2 = (z77) arrayList.get((arrayList.size() - (i6 - this.f)) - 1);
+            z = z77Var2.O3() == z77Var.O3() && z77Var2.Z0() == z77Var.Z0() && Math.abs(z77Var2.k.date - z77Var.k.date) <= 300;
             if (z) {
-                TLRPC.TL_forumTopic tL_forumTopic = a87Var.j1;
+                TLRPC.TL_forumTopic tL_forumTopic = z77Var.j1;
                 if (tL_forumTopic == null) {
                     i5 = ((e) kg1Var).currentAccount;
-                    j3 = a87.b2(i5, a87Var.k, true, false);
+                    j3 = z77.b2(i5, z77Var.k, true, false);
                 } else {
                     j3 = tL_forumTopic.id;
                 }
-                TLRPC.TL_forumTopic tL_forumTopic2 = a87Var2.j1;
+                TLRPC.TL_forumTopic tL_forumTopic2 = z77Var2.j1;
                 if (tL_forumTopic2 == null) {
                     i4 = ((e) kg1Var).currentAccount;
                     yc2Var = yc2Var2;
-                    j4 = a87.b2(i4, a87Var2.k, true, false);
+                    j4 = z77.b2(i4, z77Var2.k, true, false);
                 } else {
                     yc2Var = yc2Var2;
                     j4 = tL_forumTopic2.id;
@@ -200,23 +200,23 @@ public final class hg1 extends bc9 {
             } else {
                 yc2Var = yc2Var2;
             }
-            if (d2 != yc9Var.f) {
-                a87 a87Var3 = (a87) arrayList.get(arrayList.size() - (i - this.f));
-                boolean z4 = !(a87Var3.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && a87Var3.O3() == a87Var.O3() && a87Var3.Z0() == a87Var.Z0() && Math.abs(a87Var3.k.date - a87Var.k.date) <= 300;
+            if (d2 != zc9Var.f) {
+                z77 z77Var3 = (z77) arrayList.get(arrayList.size() - (i - this.f));
+                boolean z4 = !(z77Var3.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && z77Var3.O3() == z77Var.O3() && z77Var3.Z0() == z77Var.Z0() && Math.abs(z77Var3.k.date - z77Var.k.date) <= 300;
                 if (z4) {
-                    TLRPC.TL_forumTopic tL_forumTopic3 = a87Var.j1;
+                    TLRPC.TL_forumTopic tL_forumTopic3 = z77Var.j1;
                     if (tL_forumTopic3 == null) {
                         i3 = ((e) kg1Var).currentAccount;
                         z3 = true;
-                        j = a87.b2(i3, a87Var.k, true, false);
+                        j = z77.b2(i3, z77Var.k, true, false);
                     } else {
                         z3 = true;
                         j = tL_forumTopic3.id;
                     }
-                    TLRPC.TL_forumTopic tL_forumTopic4 = a87Var3.j1;
+                    TLRPC.TL_forumTopic tL_forumTopic4 = z77Var3.j1;
                     if (tL_forumTopic4 == null) {
                         i2 = ((e) kg1Var).currentAccount;
-                        j2 = a87.b2(i2, a87Var3.k, z3, false);
+                        j2 = z77.b2(i2, z77Var3.k, z3, false);
                     } else {
                         j2 = tL_forumTopic4.id;
                     }
@@ -229,16 +229,16 @@ public final class hg1 extends bc9 {
                 z2 = false;
             }
             yc2 yc2Var3 = yc2Var;
-            yc2Var3.z3(a87Var, null, z, z2, false, false);
+            yc2Var3.z3(z77Var, null, z, z2, false, false);
             yc2Var3.setHighlighted(false);
             yc2Var3.v3(kg1Var.x0);
         }
         yc2Var = yc2Var2;
         z = false;
-        if (d2 != yc9Var.f) {
+        if (d2 != zc9Var.f) {
         }
         yc2 yc2Var32 = yc2Var;
-        yc2Var32.z3(a87Var, null, z, z2, false, false);
+        yc2Var32.z3(z77Var, null, z, z2, false, false);
         yc2Var32.setHighlighted(false);
         yc2Var32.v3(kg1Var.x0);
     }
@@ -247,9 +247,9 @@ public final class hg1 extends bc9 {
     /* JADX WARN: Type inference failed for: r5v10, types: [android.view.View] */
     /* JADX WARN: Type inference failed for: r5v2, types: [gd2] */
     /* JADX WARN: Type inference failed for: r5v4, types: [rl1] */
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        ysb ysbVar;
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        atb atbVar;
         ViewGroup viewGroup2;
         int i2;
         ViewGroup viewGroup3;
@@ -276,22 +276,22 @@ public final class hg1 extends bc9 {
         } else if (i == 2) {
             viewGroup2 = new eg2(context, null);
         } else if (i == 10) {
-            ysbVar = ((e) kg1Var).resourceProvider;
-            ?? gd2Var = new gd2(context, ysbVar);
-            gd2Var.setDelegate(new red(this));
+            atbVar = ((e) kg1Var).resourceProvider;
+            ?? gd2Var = new gd2(context, atbVar);
+            gd2Var.setDelegate(new sed(this));
             viewGroup2 = gd2Var;
         } else {
             viewGroup2 = new dc2(context, null);
         }
-        return sw6.h(viewGroup2, viewGroup2, -1, -2);
+        return rw6.h(viewGroup2, viewGroup2, -1, -2);
     }
 
-    @Override // bc9
-    public final void y(yc9 yc9Var) {
-        View view = yc9Var.a;
+    @Override // cc9
+    public final void y(zc9 zc9Var) {
+        View view = zc9Var.a;
         byte b = 0;
         if ((view instanceof yc2) || (view instanceof rl1)) {
-            view.getViewTreeObserver().addOnPreDrawListener(new gg1(this, view, yc9Var, b));
+            view.getViewTreeObserver().addOnPreDrawListener(new gg1(this, view, zc9Var, b));
         }
         if (view instanceof yc2) {
             yc2 yc2Var = (yc2) view;

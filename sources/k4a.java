@@ -1,63 +1,64 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k4a implements Runnable {
+public final /* synthetic */ class k4a implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ h6a b;
+    public final /* synthetic */ i6a b;
 
-    public /* synthetic */ k4a(h6a h6aVar, byte b) {
+    public /* synthetic */ k4a(i6a i6aVar, byte b) {
         this.a = b;
-        this.b = h6aVar;
+        this.b = i6aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        h6a h6aVar = this.b;
+        i6a i6aVar = this.b;
         switch (b) {
             case 0:
-                h6aVar.getClass();
-                HashSet hashSet = sl5.a;
-                wx2 wx2Var = iq5.z().p;
-                if (((CountDownLatch) wx2Var.c) == null) {
-                    wx2Var.c = new CountDownLatch(1);
-                }
-                sl5.b = true;
-                sl5.e = false;
-                sl5.g = false;
-                gl.e3(new k4a(h6aVar, (byte) 2), 0L);
+                i6aVar.getClass();
+                i6aVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 1:
-                ArrayList arrayList = h6aVar.C1;
-                if (arrayList != null) {
-                    arrayList.clear();
+                c5a c5aVar = i6aVar.b0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i6aVar.setTranslationY((1.0f - floatValue) * gl.M(8.0f));
+                View view = i6aVar.n0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
                 }
-                ArrayList arrayList2 = h6aVar.D1;
-                if (arrayList2 != null) {
-                    arrayList2.clear();
+                u72 u72Var = i6aVar.o0;
+                if (u72Var != null) {
+                    u72Var.setAlpha(floatValue * floatValue);
                 }
-                ArrayList arrayList3 = h6aVar.F1;
-                if (arrayList3 != null) {
-                    arrayList3.clear();
-                }
-                h6aVar.r0.E(true);
+                c5aVar.setAlpha(floatValue);
+                c5aVar.invalidate();
+                i6aVar.invalidate();
                 break;
             case 2:
-                h6aVar.W1.start();
-                break;
-            case 3:
-                h6aVar.B(true, true, true);
+                i6aVar.l();
                 break;
             default:
-                nr7 e = nr7.e();
-                k4a k4aVar = h6aVar.T1;
-                e.e.remove(k4aVar);
-                nr7.e().d(k4aVar);
+                View view2 = i6aVar.u0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int v = etb.v(etb.v0(etb.G8, i6aVar.a1), yn2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = i6aVar.n0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                }
+                u72 u72Var2 = i6aVar.o0;
+                if (u72Var2 != null) {
+                    u72Var2.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                    break;
+                }
                 break;
         }
     }

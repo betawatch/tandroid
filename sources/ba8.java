@@ -1,49 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class ba8 implements x89 {
-    public final /* synthetic */ xa8 a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class ba8 extends wdb {
+    public final /* synthetic */ ohb I;
+    public final /* synthetic */ ya8 J;
 
-    public ba8(xa8 xa8Var) {
-        this.a = xa8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ba8(ya8 ya8Var, Context context, da8 da8Var, d73 d73Var, ohb ohbVar) {
+        super(context, da8Var, d73Var);
+        this.J = ya8Var;
+        this.I = ohbVar;
     }
 
-    @Override // x89
-    public final void j(View view, m99 m99Var, boolean z, boolean z2) {
-        zg7 zg7Var = new zg7(this, m99Var, view, (byte) 28);
-        if (z) {
-            zg7Var.run();
-        } else {
-            this.a.d0(zg7Var);
+    @Override // wdb
+    public final void b(boolean z) {
+        ta8 ta8Var = this.J.G1;
+        if (ta8Var != null) {
+            ohb ohbVar = ((fhb) ta8Var).d;
+            ohbVar.i1 = z;
+            ohbVar.U();
         }
     }
 
-    @Override // x89
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // x89
-    public final boolean l() {
-        ((ehb) this.a.G1).b(false);
-        return false;
-    }
-
-    @Override // x89
-    public final boolean t() {
-        return false;
-    }
-
-    @Override // x89
-    public final void r() {
-    }
-
-    @Override // x89
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    @Override // wdb
+    public final Bitmap getPlayingBitmap() {
+        return this.J.getPlayingBitmap();
     }
 }

@@ -1,46 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class rfd {
-    public static volatile UserManager a;
-    public static volatile boolean b;
+public final class rfd implements IInterface {
+    public final IBinder a;
 
-    static {
-        b = !(Build.VERSION.SDK_INT >= 24);
+    public rfd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT < 24) {
-            return false;
+    public final void a(yxd yxdVar, ux4 ux4Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(yxdVar);
+            obtain.writeInt(1);
+            laf.a(ux4Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
         }
-        boolean z = b;
-        if (!z) {
-            UserManager userManager = a;
-            if (userManager == null) {
-                synchronized (rfd.class) {
-                    userManager = a;
-                    if (userManager == null) {
-                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                        a = userManager2;
-                        if (userManager2 == null) {
-                            b = true;
-                            z = true;
-                        } else {
-                            userManager = userManager2;
-                        }
-                    }
-                }
-            }
-            z = userManager.isUserUnlocked();
-            b = z;
-            if (z) {
-                a = null;
-            }
-        }
-        return !z;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

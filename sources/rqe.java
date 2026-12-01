@@ -1,19 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class rqe implements gv7 {
-    public static final rqe a = new rqe();
-
-    static {
-        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)), 5)));
+public abstract class rqe {
+    public static void a(String str, boolean z) {
+        if (!z) {
+            throw q28.a(str, null);
+        }
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int b(int i) {
+        if (i == 20) {
+            return 63750;
         }
-        throw null;
+        if (i == 30) {
+            return 2250000;
+        }
+        switch (i) {
+            case 5:
+                return 80000;
+            case 6:
+                return 768000;
+            case 7:
+                return 192000;
+            case 8:
+                return 2250000;
+            case 9:
+                return 40000;
+            case 10:
+                return 100000;
+            case 11:
+                return cd1.AUDIO_CONTENT_SAMPLING_RATE;
+            case 12:
+                return 7000;
+            default:
+                switch (i) {
+                    case 14:
+                        return 3062500;
+                    case 15:
+                        return 8000;
+                    case 16:
+                        return 256000;
+                    case 17:
+                        return 336000;
+                    case 18:
+                        return 768000;
+                    default:
+                        return -2147483647;
+                }
+        }
     }
 }

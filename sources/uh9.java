@@ -4,18 +4,18 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class uh9 extends a8 {
     public final int W;
     public long a0;
     public sh9 b0;
 
-    public uh9(int i, ysb ysbVar, Context context) {
-        super(0, ysbVar, context, false, false);
+    public uh9(int i, atb atbVar, Context context) {
+        super(0, atbVar, context, false, false);
         this.W = i;
         setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        c(ctb.E8, ctb.F8);
+        c(etb.E8, etb.F8);
         setIconColor(-1);
         this.c.setTranslationX(gl.M(2.0f));
         this.c.setScaleX(1.2f);

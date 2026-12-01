@@ -7,29 +7,29 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class bi1 extends FrameLayout implements vsb {
-    public final ysb a;
-    public final stb b;
-    public final b86 c;
+public final class bi1 extends FrameLayout implements xsb {
+    public final atb a;
+    public final utb b;
+    public final a86 c;
     public final int d;
     public int e;
 
-    public bi1(int i, ysb ysbVar, Activity activity) {
+    public bi1(int i, atb atbVar, Activity activity) {
         super(activity);
         this.d = i;
-        this.a = ysbVar;
-        stb stbVar = new stb(activity, ysbVar, (byte) 1);
-        this.b = stbVar;
-        stbVar.setPadding(gl.M(6.0f), gl.M(5.0f), gl.M(6.0f), 0);
-        stbVar.setClipToPadding(false);
-        stbVar.setAdapter(new zh1(this, activity, ysbVar, i));
-        b86 b86Var = new b86();
-        this.c = b86Var;
-        b86Var.i1(0);
-        stbVar.setLayoutManager(b86Var);
-        addView(stbVar, uxe.c(-1.0f, -1));
+        this.a = atbVar;
+        utb utbVar = new utb(activity, atbVar, (byte) 1);
+        this.b = utbVar;
+        utbVar.setPadding(gl.M(6.0f), gl.M(5.0f), gl.M(6.0f), 0);
+        utbVar.setClipToPadding(false);
+        utbVar.setAdapter(new zh1(this, activity, atbVar, i));
+        a86 a86Var = new a86();
+        this.c = a86Var;
+        a86Var.i1(0);
+        utbVar.setLayoutManager(a86Var);
+        addView(utbVar, vxe.c(-1.0f, -1));
     }
 
     public final void a(int i, boolean z) {
@@ -71,12 +71,12 @@ public final class bi1 extends FrameLayout implements vsb {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         gl.e0(this.b, new y0(this, fg7.s1(this.d).F3, (byte) 15));
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

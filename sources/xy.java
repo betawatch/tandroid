@@ -8,7 +8,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xy implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -31,11 +31,11 @@ public final /* synthetic */ class xy implements View.OnClickListener {
                 fz fzVar = (fz) obj;
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    if (!ogc.C(j)) {
+                    if (!rgc.C(j)) {
                         Bundle bundle = new Bundle();
                         if (j > 0) {
                             bundle.putLong("user_id", j);
-                            if (j == bgc.h(fzVar.a).e()) {
+                            if (j == dgc.h(fzVar.a).e()) {
                                 bundle.putBoolean("my_profile", true);
                             }
                         } else {
@@ -65,33 +65,33 @@ public final /* synthetic */ class xy implements View.OnClickListener {
                 yk3Var.finishPreviewFragment();
                 break;
             case 2:
-                n05 n05Var = (n05) obj;
+                m05 m05Var = (m05) obj;
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    n05Var.dismiss();
-                    S2.presentFragment(ProfileActivity.P2(j));
+                    m05Var.dismiss();
+                    S2.presentFragment(ProfileActivity.Q2(j));
                     break;
                 }
                 break;
             case 3:
-                mz5 mz5Var = (mz5) obj;
-                mz5Var.dismiss();
+                lz5 lz5Var = (lz5) obj;
+                lz5Var.dismiss();
                 TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
-                tL_messages_importChatInvite.hash = mz5Var.i1;
-                ConnectionsManager.getInstance(mz5Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new xx4((Object) mz5Var, this.b, (Object) tL_messages_importChatInvite, (byte) 1), 2);
+                tL_messages_importChatInvite.hash = lz5Var.i1;
+                ConnectionsManager.getInstance(lz5Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new wx4((Object) lz5Var, this.b, (Object) tL_messages_importChatInvite, (byte) 1), 2);
                 break;
             case 4:
-                xa8 xa8Var = (xa8) obj;
+                ya8 ya8Var = (ya8) obj;
                 Bundle bundle2 = new Bundle();
                 if (j >= 0) {
                     bundle2.putLong("user_id", j);
                 } else {
                     bundle2.putLong("chat_id", -j);
                 }
-                xa8Var.z0.L(new ProfileActivity(bundle2, null));
+                ya8Var.z0.L(new ProfileActivity(bundle2, null));
                 break;
             default:
-                ((ha9) obj).f.a(Long.valueOf(j));
+                ((ia9) obj).f.a(Long.valueOf(j));
                 break;
         }
     }

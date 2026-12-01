@@ -10,7 +10,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class ek7 {
     public final AtomicInteger b = new AtomicInteger(0);
@@ -18,13 +18,13 @@ public abstract class ek7 {
     public final wj4 a = new wj4((byte) 13);
 
     public final Task a(final Executor executor, final Callable callable, final CancellationToken cancellationToken) {
-        w1f.k(this.b.get() > 0);
+        x1f.k(this.b.get() > 0);
         if (cancellationToken.isCancellationRequested()) {
             return Tasks.forCanceled();
         }
         final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        this.a.L(new Runnable() { // from class: ddf
+        this.a.L(new Runnable() { // from class: edf
             @Override // java.lang.Runnable
             public final void run() {
                 Callable callable2 = callable;
@@ -65,7 +65,7 @@ public abstract class ek7 {
                     }
                 }
             }
-        }, new Executor() { // from class: laf
+        }, new Executor() { // from class: maf
             @Override // java.util.concurrent.Executor
             public final void execute(Runnable runnable) {
                 try {
@@ -88,9 +88,9 @@ public abstract class ek7 {
     public abstract void c();
 
     public final void d(Executor executor) {
-        w1f.k(this.b.get() > 0);
+        x1f.k(this.b.get() > 0);
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        this.a.L(new dwd(this, taskCompletionSource, (byte) 19), executor);
+        this.a.L(new ewd(this, taskCompletionSource, (byte) 19), executor);
         taskCompletionSource.getTask();
     }
 }

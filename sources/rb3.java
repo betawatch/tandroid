@@ -9,22 +9,22 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class rb3 implements y7c {
-    public static final ce9 p = pr5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
-    public static final ce9 q = pr5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
-    public static final ce9 r = pr5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
-    public static final ce9 s = pr5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
-    public static final ce9 t = pr5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
-    public static final ce9 u = pr5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
+public final class rb3 implements a8c {
+    public static final de9 p = or5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
+    public static final de9 q = or5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
+    public static final de9 r = or5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
+    public static final de9 s = or5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
+    public static final de9 t = or5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
+    public static final de9 u = or5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
     public static rb3 v;
     public final Context a;
-    public final tr5 b;
-    public final red c;
-    public final xlb d;
+    public final sr5 b;
+    public final sed c;
+    public final ylb d;
     public final boolean e;
-    public final gsa f;
+    public final hsa f;
     public int g;
     public long h;
     public long i;
@@ -37,12 +37,12 @@ public final class rb3 implements y7c {
 
     public rb3(Context context, HashMap hashMap) {
         boolean z;
-        xlb xlbVar = xlb.a;
+        ylb ylbVar = ylb.a;
         this.a = context == null ? null : context.getApplicationContext();
-        this.b = tr5.b(hashMap);
-        this.c = new red((byte) 9);
-        this.f = new gsa();
-        this.d = xlbVar;
+        this.b = sr5.b(hashMap);
+        this.c = new sed((byte) 9);
+        this.f = new hsa();
+        this.d = ylbVar;
         this.e = true;
         if (context == null) {
             this.n = 0;
@@ -69,7 +69,7 @@ public final class rb3 implements y7c {
             z = g.d;
         }
         if (z) {
-            vo7Var2.b.execute(new gg7(vo7Var2, (byte) 6));
+            vo7Var2.b.execute(new ja7(vo7Var2, (byte) 8));
         }
     }
 
@@ -97,9 +97,9 @@ public final class rb3 implements y7c {
 
     public final void a(Handler handler, kb3 kb3Var) {
         kb3Var.getClass();
-        red redVar = this.c;
-        redVar.getClass();
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) redVar.a;
+        sed sedVar = this.c;
+        sedVar.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) sedVar.a;
         Iterator it = copyOnWriteArrayList.iterator();
         while (it.hasNext()) {
             te0 te0Var = (te0) it.next();
@@ -118,11 +118,11 @@ public final class rb3 implements y7c {
     public final long c(int i) {
         long longValue;
         Integer valueOf = Integer.valueOf(i);
-        tr5 tr5Var = this.b;
-        Long l = (Long) tr5Var.get(valueOf);
+        sr5 sr5Var = this.b;
+        Long l = (Long) sr5Var.get(valueOf);
         int i2 = 0;
         if (l == null) {
-            l = (Long) tr5Var.get(0);
+            l = (Long) sr5Var.get(0);
         } else if (l.longValue() == -9223372036854775807L) {
             String str = this.o;
             if (str == null) {
@@ -802,7 +802,7 @@ public final class rb3 implements y7c {
                 z2 = true;
                 if (!z2) {
                     try {
-                        x1f.p(this.g > 0);
+                        y1f.p(this.g > 0);
                         try {
                             this.d.getClass();
                             long elapsedRealtime = SystemClock.elapsedRealtime();

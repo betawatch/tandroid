@@ -5,16 +5,16 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ct1 extends ne0 {
-    public final lua H;
+    public final mua H;
     private Path I;
     public final float[] J;
 
     public ct1(Activity activity) {
         super(activity);
-        this.H = new lua();
+        this.H = new mua();
         this.I = new Path();
         this.J = new float[8];
     }
@@ -44,10 +44,10 @@ public final class ct1 extends ne0 {
             this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
             canvas.clipPath(this.I);
             int o = yn2.o(-1, 82);
-            lua luaVar = this.H;
-            luaVar.i(o);
-            luaVar.setBounds(0, 0, getWidth(), getHeight());
-            luaVar.draw(canvas);
+            mua muaVar = this.H;
+            muaVar.i(o);
+            muaVar.setBounds(0, 0, getWidth(), getHeight());
+            muaVar.draw(canvas);
             canvas.restore();
             invalidate();
         }

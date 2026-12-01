@@ -1,48 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class m6c extends edc {
-    public static final /* synthetic */ int b = 0;
+public final class m6c {
+    public static final m6c a;
+    public static final m6c b;
+    public static final m6c c;
+    public static final /* synthetic */ m6c[] d;
 
     static {
-        edc.h(new m6c());
+        m6c m6cVar = new m6c("TOP", 0);
+        a = m6cVar;
+        m6c m6cVar2 = new m6c("LEFT", 1);
+        b = m6cVar2;
+        m6c m6cVar3 = new m6c("BOTTOM", 2);
+        c = m6cVar3;
+        d = new m6c[]{m6cVar, m6cVar2, m6cVar3};
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        n6c n6cVar = (n6c) view;
-        boolean z2 = false;
-        if (fdcVar.s) {
-            n6cVar.e();
-        } else {
-            Object obj = fdcVar.H;
-            if (obj == null) {
-                if (fdcVar.C == -2) {
-                    n6cVar.b(fdcVar.r, fdcVar.e);
-                } else {
-                    n6cVar.c((fdcVar.z & 1) != 0, fdcVar.r, fdcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (fdcVar.J) {
-                    n6cVar.a(fdcVar.y, (TLRPC.TL_forumTopic) obj, fdcVar.e);
-                } else {
-                    n6cVar.f((TLRPC.TL_forumTopic) obj, fdcVar.e);
-                }
-            }
-        }
-        if (tecVar != null && tecVar.k3 && n6cVar.F) {
-            z2 = true;
-        }
-        n6cVar.setReorder(z2);
+    public static m6c valueOf(String str) {
+        return (m6c) Enum.valueOf(m6c.class, str);
     }
 
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new n6c(i, ysbVar, context);
+    public static m6c[] values() {
+        return (m6c[]) d.clone();
     }
 }

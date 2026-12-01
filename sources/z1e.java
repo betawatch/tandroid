@@ -1,25 +1,21 @@
 // default package
 
-import android.net.Uri;
-import java.util.Iterator;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class z1e {
-    public static Uri a(Uri uri) {
-        if (!uri.isHierarchical() || uri.getQueryParameter("CMCD") == null) {
-            return uri;
-        }
-        Uri.Builder buildUpon = uri.buildUpon();
-        buildUpon.clearQuery();
-        for (String str : uri.getQueryParameterNames()) {
-            if (!str.equals("CMCD")) {
-                Iterator<String> it = uri.getQueryParameters(str).iterator();
-                while (it.hasNext()) {
-                    buildUpon.appendQueryParameter(str, it.next());
-                }
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                iqe.a(th, th2);
             }
         }
-        return buildUpon.build();
     }
 }

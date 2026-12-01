@@ -1,16 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class y1a extends fd3 {
-    public final /* synthetic */ fk3 F;
+import android.text.TextUtils;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public y1a(fk3 fk3Var) {
-        this.F = fk3Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class y1a extends pc9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yk3 b;
+    public final /* synthetic */ fk3 c;
+
+    public /* synthetic */ y1a(fk3 fk3Var, yk3 yk3Var, byte b) {
+        this.a = b;
+        this.c = fk3Var;
+        this.b = yk3Var;
     }
 
-    @Override // fd3
-    public final void P(yc9 yc9Var) {
-        this.F.invalidate();
+    @Override // pc9
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        yk3 yk3Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            case 1:
+                if (i == 1) {
+                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            case 2:
+                if (i == 1) {
+                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // pc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        hk3 hk3Var;
+        int i3;
+        ub9 ub9Var;
+        byte b = this.a;
+        fk3 fk3Var = this.c;
+        switch (b) {
+            case 0:
+                fk3Var.r0.W();
+                fk3Var.T();
+                break;
+            case 1:
+                fk3Var.y0.X();
+                fk3Var.T();
+                break;
+            case 2:
+                c2a c2aVar = fk3Var.e0;
+                a86 a86Var = fk3Var.f0;
+                int K0 = a86Var.K0();
+                int M0 = a86Var.M0();
+                int abs = Math.abs(a86Var.M0() - K0) + 1;
+                int b2 = recyclerView.getAdapter().b();
+                if (abs > 0 && (((c2aVar.V.a() != 0 && !c2aVar.Y) || !c2aVar.X) && (M0 == b2 - 1 || ((hk3Var = c2aVar.V) != null && hk3Var.a() != 0 && (i3 = c2aVar.Z) >= 0 && K0 <= i3 && M0 >= i3)))) {
+                    c2aVar.P();
+                }
+                fk3Var.T();
+                break;
+            default:
+                e2a e2aVar = fk3Var.m0;
+                if (e2aVar.b0 && !e2aVar.Z && !TextUtils.isEmpty(e2aVar.e0) && (ub9Var = e2aVar.d) != null) {
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < ub9Var.getChildCount()) {
+                            if (!(ub9Var.getChildAt(i4) instanceof rm4)) {
+                                i4++;
+                            } else if (e2aVar.b0 && !e2aVar.Z && !TextUtils.isEmpty(e2aVar.e0)) {
+                                e2aVar.W(true);
+                            }
+                        }
+                    }
+                }
+                fk3Var.T();
+                break;
+        }
     }
 }

@@ -1,39 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rh6 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class rh6 implements ed {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yk6 b;
+    public final /* synthetic */ xk6 b;
 
-    public /* synthetic */ rh6(yk6 yk6Var, byte b) {
+    public /* synthetic */ rh6(xk6 xk6Var, byte b) {
         this.a = b;
-        this.b = yk6Var;
+        this.b = xk6Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // ed
+    public final void r(hd hdVar, int i) {
         byte b = this.a;
-        yk6 yk6Var = this.b;
+        xk6 xk6Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yk6Var.c.setAlpha(floatValue);
-                yk6Var.c.setTranslationY((1.0f - floatValue) * gl.M(230.0f));
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yk6Var.c.setAlpha(floatValue2);
-                yk6Var.c.setTranslationY((1.0f - floatValue2) * gl.M(230.0f));
+                xk6Var.b[xk6Var.a].e();
+                xk6Var.y1(true, true);
                 break;
             default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                yk6Var.W.setScaleX(f);
-                yk6Var.W.setScaleY(f);
-                yk6Var.W.setAlpha(floatValue3);
+                xk6Var.m0 = true;
+                if (xk6Var.a != 0) {
+                    xk6Var.J1(0, true, null, true);
+                    break;
+                }
                 break;
         }
     }

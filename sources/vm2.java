@@ -12,7 +12,7 @@ import java.util.Set;
 
 /* loaded from: classes.dex */
 public abstract class vm2 extends bn2 {
-    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, tt4 tt4Var) {
+    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, st4 st4Var) {
         iterable.getClass();
         sb.append(charSequence2);
         int i = 0;
@@ -21,12 +21,12 @@ public abstract class vm2 extends bn2 {
             if (i > 1) {
                 sb.append(charSequence);
             }
-            hib.a(sb, obj, tt4Var);
+            iib.a(sb, obj, st4Var);
         }
         sb.append(charSequence3);
     }
 
-    public static String f(Iterable iterable, String str, String str2, String str3, tt4 tt4Var, int i) {
+    public static String f(Iterable iterable, String str, String str2, String str3, st4 st4Var, int i) {
         if ((i & 1) != 0) {
             str = ", ";
         }
@@ -34,11 +34,11 @@ public abstract class vm2 extends bn2 {
         String str5 = (i & 2) != 0 ? "" : str2;
         String str6 = (i & 4) != 0 ? "" : str3;
         if ((i & 32) != 0) {
-            tt4Var = null;
+            st4Var = null;
         }
         iterable.getClass();
         StringBuilder sb = new StringBuilder();
-        e(iterable, sb, str4, str5, str6, "...", tt4Var);
+        e(iterable, sb, str4, str5, str6, "...", st4Var);
         return sb.toString();
     }
 
@@ -46,12 +46,12 @@ public abstract class vm2 extends bn2 {
         Object next;
         iterable.getClass();
         if (i < 0) {
-            vka.i(of4.o(i, "Requested element count ", " is less than zero."));
+            wka.h(nf4.o(i, "Requested element count ", " is less than zero."));
             return null;
         }
-        g44 g44Var = g44.a;
+        f44 f44Var = f44.a;
         if (i == 0) {
-            return g44Var;
+            return f44Var;
         }
         if (iterable instanceof Collection) {
             if (i >= ((Collection) iterable).size()) {
@@ -85,7 +85,7 @@ public abstract class vm2 extends bn2 {
             }
         }
         int size = arrayList.size();
-        return size != 0 ? size != 1 ? arrayList : wm2.a(arrayList.get(0)) : g44Var;
+        return size != 0 ? size != 1 ? arrayList : wm2.a(arrayList.get(0)) : f44Var;
     }
 
     public static byte[] h(ArrayList arrayList) {
@@ -128,7 +128,7 @@ public abstract class vm2 extends bn2 {
         ArrayList arrayList;
         iterable.getClass();
         boolean z = iterable instanceof Collection;
-        g44 g44Var = g44.a;
+        f44 f44Var = f44.a;
         if (!z) {
             if (z) {
                 arrayList = new ArrayList((Collection) iterable);
@@ -137,12 +137,12 @@ public abstract class vm2 extends bn2 {
                 i(iterable, arrayList);
             }
             int size = arrayList.size();
-            return size != 0 ? size != 1 ? arrayList : wm2.a(arrayList.get(0)) : g44Var;
+            return size != 0 ? size != 1 ? arrayList : wm2.a(arrayList.get(0)) : f44Var;
         }
         Collection collection = (Collection) iterable;
         int size2 = collection.size();
         if (size2 == 0) {
-            return g44Var;
+            return f44Var;
         }
         if (size2 != 1) {
             return new ArrayList(collection);
@@ -169,7 +169,7 @@ public abstract class vm2 extends bn2 {
             int size = collection.size();
             if (size != 0) {
                 if (size != 1) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(bo6.b(collection.size()));
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(ao6.b(collection.size()));
                     i(iterable, linkedHashSet);
                     return linkedHashSet;
                 }
@@ -190,6 +190,6 @@ public abstract class vm2 extends bn2 {
                 return singleton2;
             }
         }
-        return j44.a;
+        return i44.a;
     }
 }

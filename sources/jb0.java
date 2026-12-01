@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jb0 implements ed, kn2 {
     public final /* synthetic */ byte a;
@@ -21,7 +21,7 @@ public final /* synthetic */ class jb0 implements ed, kn2 {
                 tb0 a = tb0Var.a();
                 yb0Var.Z = a;
                 yb0Var.a.b(a, true);
-                yb0Var.r0();
+                yb0Var.s0();
             }
             yb0Var.Z.c = i;
         } else if (i2 == 1) {
@@ -31,7 +31,7 @@ public final /* synthetic */ class jb0 implements ed, kn2 {
                 tb0 a2 = tb0Var2.a();
                 yb0Var.Z = a2;
                 yb0Var.a.b(a2, true);
-                yb0Var.r0();
+                yb0Var.s0();
             }
             yb0Var.Z.d = i;
         } else if (i2 == 2) {
@@ -41,7 +41,7 @@ public final /* synthetic */ class jb0 implements ed, kn2 {
                 tb0 a3 = tb0Var3.a();
                 yb0Var.Z = a3;
                 yb0Var.a.b(a3, true);
-                yb0Var.r0();
+                yb0Var.s0();
             }
             yb0Var.Z.e = i;
         } else if (i2 == 3) {
@@ -51,11 +51,11 @@ public final /* synthetic */ class jb0 implements ed, kn2 {
                 tb0 a4 = tb0Var4.a();
                 yb0Var.Z = a4;
                 yb0Var.a.b(a4, true);
-                yb0Var.r0();
+                yb0Var.s0();
             }
             yb0Var.Z.f = i;
         }
-        nr7.e().k(nr7.u4, new Object[0]);
+        or7.e().k(or7.u4, new Object[0]);
         yb0Var.a.invalidate();
     }
 
@@ -79,10 +79,10 @@ public final /* synthetic */ class jb0 implements ed, kn2 {
     }
 
     @Override // kn2
-    public final void a(boolean z) {
+    public final void b() {
     }
 
     @Override // kn2
-    public final void b() {
+    public final void a(boolean z) {
     }
 }

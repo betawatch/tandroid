@@ -15,27 +15,27 @@ import org.telegram.ui.Components.ClippingImageView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class v implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ ClippingImageView[] a;
     public final /* synthetic */ ViewGroup.LayoutParams b;
     public final /* synthetic */ float c;
-    public final /* synthetic */ rh8 d;
+    public final /* synthetic */ sh8 d;
     public final /* synthetic */ float e;
-    public final /* synthetic */ qh8 f;
+    public final /* synthetic */ rh8 f;
     public final /* synthetic */ List h;
     public final /* synthetic */ Integer n;
     public final /* synthetic */ PhotoViewer r;
 
-    public v(PhotoViewer photoViewer, ClippingImageView[] clippingImageViewArr, ViewGroup.LayoutParams layoutParams, float f, rh8 rh8Var, float f2, qh8 qh8Var, List list, Integer num) {
+    public v(PhotoViewer photoViewer, ClippingImageView[] clippingImageViewArr, ViewGroup.LayoutParams layoutParams, float f, sh8 sh8Var, float f2, rh8 rh8Var, List list, Integer num) {
         this.r = photoViewer;
         this.a = clippingImageViewArr;
         this.b = layoutParams;
         this.c = f;
-        this.d = rh8Var;
+        this.d = sh8Var;
         this.e = f2;
-        this.f = qh8Var;
+        this.f = rh8Var;
         this.h = list;
         this.n = num;
     }
@@ -92,23 +92,23 @@ public final class v implements ViewTreeObserver.OnPreDrawListener {
             f = min2;
             f2 = c2;
         }
-        rh8 rh8Var = this.d;
-        int abs = (int) Math.abs(this.c - rh8Var.a.L0);
-        float f8 = rh8Var.a.M0;
+        sh8 sh8Var = this.d;
+        int abs = (int) Math.abs(this.c - sh8Var.a.L0);
+        float f8 = sh8Var.a.M0;
         float f9 = this.e;
         int abs2 = (int) Math.abs(f9 - f8);
-        if (rh8Var.a.S0) {
+        if (sh8Var.a.S0) {
             abs = 0;
         }
         int[] iArr = new int[2];
         int i2 = 2;
-        rh8Var.d.getLocationInWindow(iArr);
-        float f10 = rh8Var.c + f9;
-        int i3 = (int) ((iArr[1] - f10) + rh8Var.j);
+        sh8Var.d.getLocationInWindow(iArr);
+        float f10 = sh8Var.c + f9;
+        int i3 = (int) ((iArr[1] - f10) + sh8Var.j);
         if (i3 < 0) {
             i3 = 0;
         }
-        int height = (int) (((f10 + layoutParams.height) - (rh8Var.d.getHeight() + r10)) + rh8Var.i);
+        int height = (int) (((f10 + layoutParams.height) - (sh8Var.d.getHeight() + r10)) + sh8Var.i);
         if (height < 0) {
             height = 0;
         }
@@ -120,7 +120,7 @@ public final class v implements ViewTreeObserver.OnPreDrawListener {
         fArr[0][3] = photoViewer.i0.getTranslationY();
         float[] fArr2 = fArr[0];
         float f11 = abs;
-        float f12 = rh8Var.k;
+        float f12 = sh8Var.k;
         fArr2[4] = f11 * f12;
         fArr2[5] = max * f12;
         char c3 = 6;
@@ -134,7 +134,7 @@ public final class v implements ViewTreeObserver.OnPreDrawListener {
             c3 = c4;
         }
         float[] fArr3 = fArr[0];
-        float f13 = rh8Var.k;
+        float f13 = sh8Var.k;
         fArr3[11] = abs2 * f13;
         fArr3[12] = f11 * f13;
         float[] fArr4 = fArr[1];
@@ -158,13 +158,13 @@ public final class v implements ViewTreeObserver.OnPreDrawListener {
         backgroundDrawable.setAlpha(0);
         photoViewer.f0.setAlpha(0.0f);
         photoViewer.k0.setAlpha(0.0f);
-        it7 it7Var = new it7(this, clippingImageViewArr, this.h, this.n, this.f, (byte) 7);
-        photoViewer.o4 = it7Var;
+        jt7 jt7Var = new jt7(this, clippingImageViewArr, this.h, this.n, this.f, (byte) 7);
+        photoViewer.o4 = jt7Var;
         if (photoViewer.m2) {
-            it7Var.run();
+            jt7Var.run();
             photoViewer.o4 = null;
             photoViewer.f0.setAlpha(1.0f);
-            backgroundDrawable.setAlpha(nr7.d4);
+            backgroundDrawable.setAlpha(or7.d4);
             for (ClippingImageView clippingImageView4 : clippingImageViewArr) {
                 clippingImageView4.setAnimationProgress(1.0f);
             }
@@ -182,7 +182,7 @@ public final class v implements ViewTreeObserver.OnPreDrawListener {
                 fArr5[1] = 1.0f;
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(clippingImageViewArr[i5], rn.f, fArr5);
                 if (i5 == 0) {
-                    ofFloat.addUpdateListener(new vs7(this, b2));
+                    ofFloat.addUpdateListener(new ws7(this, b2));
                 }
                 arrayList.add(ofFloat);
                 i5++;
@@ -191,29 +191,29 @@ public final class v implements ViewTreeObserver.OnPreDrawListener {
             if (clippingImageViewArr.length > 1) {
                 arrayList.add(ObjectAnimator.ofFloat(photoViewer.i0, (Property<ClippingImageView, Float>) View.ALPHA, 0.0f, 1.0f));
             }
-            arrayList.add(ObjectAnimator.ofInt(backgroundDrawable, rn.d, 0, nr7.d4));
-            mh8 mh8Var = photoViewer.f0;
+            arrayList.add(ObjectAnimator.ofInt(backgroundDrawable, rn.d, 0, or7.d4));
+            nh8 nh8Var = photoViewer.f0;
             Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(mh8Var, (Property<mh8, Float>) property, 0.0f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(nh8Var, (Property<nh8, Float>) property, 0.0f, 1.0f));
             arrayList.add(ObjectAnimator.ofFloat(photoViewer.k0, (Property<View, Float>) property, 0.0f, 1.0f));
             if (photoViewer.d2 == 1) {
-                arrayList.add(ObjectAnimator.ofFloat(photoViewer.D1, (Property<tc8, Float>) property, 0.0f, 1.0f));
+                arrayList.add(ObjectAnimator.ofFloat(photoViewer.D1, (Property<uc8, Float>) property, 0.0f, 1.0f));
             }
             animatorSet.playTogether(arrayList);
             animatorSet.setDuration(200L);
-            animatorSet.addListener(new ta8(this, b));
+            animatorSet.addListener(new ua8(this, b));
             photoViewer.f0.setLayerType(2, null);
             photoViewer.H1(false);
             photoViewer.n4 = System.currentTimeMillis();
-            gl.d3(new l68(this, animatorSet, (byte) 15));
+            gl.d3(new n68(this, animatorSet, (byte) 16));
         }
-        backgroundDrawable.d = new l68(this, rh8Var, (byte) 16);
+        backgroundDrawable.d = new n68(this, sh8Var, (byte) 17);
         ov1 ov1Var = photoViewer.k4;
         if (ov1Var == null || ov1Var.getFragmentView() == null) {
             return true;
         }
         ov1 ov1Var2 = photoViewer.k4;
-        ov1Var2.h6();
+        ov1Var2.i6();
         UndoView undoView = ov1Var2.N3;
         if (undoView != null) {
             z = true;

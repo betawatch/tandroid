@@ -12,19 +12,19 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mm0 implements shc {
+public final /* synthetic */ class mm0 implements vhc {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ mm0(ki1 ki1Var) {
         this.a = (byte) 3;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
-        a87 messageObject;
-        a87 messageObject2;
+        z77 messageObject;
+        z77 messageObject2;
         switch (this.a) {
             case 0:
                 View view = (View) obj;
@@ -38,7 +38,7 @@ public final /* synthetic */ class mm0 implements shc {
             case 2:
                 break;
             case 3:
-                ki1.e1((View) obj);
+                ki1.f1((View) obj);
                 break;
             case 4:
                 View view2 = (View) obj;
@@ -57,8 +57,8 @@ public final /* synthetic */ class mm0 implements shc {
                 break;
             case 6:
                 View view4 = (View) obj;
-                if (view4 instanceof m59) {
-                    ((m59) view4).c.invalidate();
+                if (view4 instanceof o59) {
+                    ((o59) view4).c.invalidate();
                     break;
                 }
                 break;
@@ -89,10 +89,10 @@ public final /* synthetic */ class mm0 implements shc {
                 ((View) obj).invalidate();
                 break;
             case 13:
-                ((k85) obj).a();
+                ((j85) obj).a();
                 break;
             case 14:
-                ((k85) obj).b();
+                ((j85) obj).b();
                 break;
             case 15:
                 ((Boolean) obj).getClass();
@@ -108,13 +108,13 @@ public final /* synthetic */ class mm0 implements shc {
                 break;
             case 18:
                 View view8 = (View) obj;
-                if (view8 instanceof k47) {
-                    k47 k47Var = (k47) view8;
-                    k47Var.b.invalidate();
-                    k47Var.c.invalidate();
+                if (view8 instanceof j47) {
+                    j47 j47Var = (j47) view8;
+                    j47Var.b.invalidate();
+                    j47Var.c.invalidate();
                     break;
-                } else if (view8 instanceof m59) {
-                    ((m59) view8).c.invalidate();
+                } else if (view8 instanceof o59) {
+                    ((o59) view8).c.invalidate();
                     break;
                 } else {
                     view8.invalidate();
@@ -125,11 +125,11 @@ public final /* synthetic */ class mm0 implements shc {
                 if (l != null && l.longValue() != Long.MAX_VALUE) {
                     e S = LaunchActivity.S();
                     if (S != null) {
-                        S.presentFragment(ProfileActivity.P2(l.longValue()));
+                        S.presentFragment(ProfileActivity.Q2(l.longValue()));
                         break;
                     }
                 } else {
-                    gl.d3(new xj6((byte) 7));
+                    gl.d3(new wj6((byte) 7));
                     break;
                 }
                 break;
@@ -149,15 +149,15 @@ public final /* synthetic */ class mm0 implements shc {
                 break;
             case 23:
                 View view9 = (View) obj;
-                if (view9 instanceof m59) {
-                    ((m59) view9).d.a(false, true);
+                if (view9 instanceof o59) {
+                    ((o59) view9).d.a(false, true);
                     break;
                 }
                 break;
             case 24:
                 HashSet hashSet = (HashSet) obj;
-                String str = ve6.D0().B.f;
-                hashSet.addAll(zi9.b0());
+                String str = ue6.D0().B.f;
+                hashSet.addAll(zi9.c0());
                 SharedPreferences.Editor edit = fg7.e1().edit();
                 if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
                     edit.remove("translate_button_restricted_languages");
@@ -174,7 +174,7 @@ public final /* synthetic */ class mm0 implements shc {
                 }
                 break;
             case 25:
-                nr7.e().k(((Boolean) obj).booleanValue() ? 99 : 100, 4);
+                or7.e().k(((Boolean) obj).booleanValue() ? 99 : 100, 4);
                 break;
             case 26:
                 View view10 = (View) obj;
@@ -185,15 +185,15 @@ public final /* synthetic */ class mm0 implements shc {
                 break;
             case 28:
                 View view11 = (View) obj;
-                if (view11 instanceof x7b) {
-                    ((x7b) view11).a(true);
+                if (view11 instanceof y7b) {
+                    ((y7b) view11).a(true);
                     break;
                 }
                 break;
             default:
                 View view12 = (View) obj;
-                if (view12 instanceof x7b) {
-                    ((x7b) view12).c(true);
+                if (view12 instanceof y7b) {
+                    ((y7b) view12).c(true);
                     break;
                 }
                 break;

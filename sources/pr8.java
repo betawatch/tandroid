@@ -1,36 +1,123 @@
 // default package
 
 import java.util.Arrays;
+import java.util.HashMap;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class pr8 extends xo5 {
-    public final String b;
-    public final byte[] c;
+public final class pr8 {
+    public static final HashMap b;
+    public final int[] a;
 
-    public pr8(String str, byte[] bArr) {
-        super("PRIV");
-        this.b = str;
-        this.c = bArr;
+    static {
+        HashMap hashMap = new HashMap();
+        a(hashMap, 1, "keyword");
+        a(hashMap, 2, "operator", "entity");
+        a(hashMap, 3, "constant", "boolean");
+        a(hashMap, 4, "string", "string-literal", "char", "template-string");
+        a(hashMap, 5, "number");
+        a(hashMap, 6, "comment", "block-comment", "comment-multiline", "prolog", "doctype", "cdata");
+        a(hashMap, 7, "function", "function-definition", "function-variable", "function-name");
+        a(hashMap, 8, "builtin", TeXSymbolParser.TYPE_ATTR);
+        a(hashMap, 9, "class-name");
+        a(hashMap, 10, "property");
+        a(hashMap, 11, "attr-name");
+        a(hashMap, 12, "attr-value");
+        a(hashMap, 13, "selector");
+        a(hashMap, 14, "tag");
+        a(hashMap, 15, "symbol");
+        a(hashMap, 16, "regex");
+        a(hashMap, 17, "url");
+        a(hashMap, 18, "atrule");
+        a(hashMap, 19, "inserted");
+        a(hashMap, 20, "deleted");
+        a(hashMap, 21, "punctuation");
+        a(hashMap, 256, "bold");
+        a(hashMap, 512, "italic");
+        a(hashMap, or7.f4, "important");
+        b = hashMap;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public pr8(String[] strArr) {
+        this.a = new int[strArr.length];
+        for (int i = 0; i < strArr.length; i++) {
+            int i2 = 0;
+            for (String str : strArr[i].split("\\s+")) {
+                Integer num = (Integer) b.get(str);
+                if (num != null) {
+                    i2 = ((i2 & or7.d4) == 0 ? i2 | (num.intValue() & or7.d4) : i2) | (num.intValue() & (-256));
+                }
+            }
+            this.a[i] = i2;
         }
-        if (obj == null || pr8.class != obj.getClass()) {
-            return false;
+    }
+
+    public static void a(HashMap hashMap, int i, String... strArr) {
+        for (String str : strArr) {
+            hashMap.put(str, Integer.valueOf(i));
         }
-        pr8 pr8Var = (pr8) obj;
-        return this.b.equals(pr8Var.b) && Arrays.equals(this.c, pr8Var.c);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.c) + et2.j(527, 31, this.b);
-    }
-
-    @Override // xo5
-    public final String toString() {
-        return this.a + ": owner=" + this.b;
+    public final int[] b(l56 l56Var) {
+        int[] iArr = (int[]) l56Var.b;
+        int length = iArr.length / 5;
+        boolean z = false;
+        if (length == 0) {
+            return new int[0];
+        }
+        int[] iArr2 = new int[length];
+        int[] iArr3 = new int[length];
+        int[] iArr4 = new int[length];
+        dd ddVar = new dd((byte) 13, z);
+        ddVar.c = new int[48];
+        int i = -1;
+        int i2 = 0;
+        int i3 = 0;
+        while (i2 < length) {
+            int i4 = i2 * 5;
+            int i5 = iArr[i4];
+            int i6 = iArr[i4 + 1];
+            while (true) {
+                if (i >= 0) {
+                    int i7 = iArr3[i];
+                    if (i7 > i5) {
+                        ddVar.X(i3, i5, iArr4[i]);
+                        break;
+                    }
+                    ddVar.X(i3, i7, iArr4[i]);
+                    i3 = iArr3[i];
+                    i--;
+                } else {
+                    break;
+                }
+            }
+            int i8 = iArr[i4 + 4];
+            int i9 = i8 < 0 ? 0 : iArr2[i8];
+            int i10 = iArr[i4 + 2];
+            int[] iArr5 = this.a;
+            int i11 = iArr5[i10];
+            int i12 = iArr5[iArr[i4 + 3]];
+            int i13 = i12 & or7.d4;
+            if (i13 == 0) {
+                i13 = i11 & or7.d4;
+            }
+            if (i13 == 0) {
+                i13 = i9 & or7.d4;
+            }
+            int i14 = i13 | ((i9 | i11 | i12) & (-256));
+            iArr2[i2] = i14;
+            i++;
+            iArr3[i] = i6;
+            iArr4[i] = i14;
+            i2++;
+            i3 = i5;
+        }
+        while (i >= 0) {
+            ddVar.X(i3, iArr3[i], iArr4[i]);
+            i3 = iArr3[i];
+            i--;
+        }
+        return Arrays.copyOf((int[]) ddVar.c, ddVar.b);
     }
 }

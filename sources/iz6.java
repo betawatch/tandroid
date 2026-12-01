@@ -1,42 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class iz6 {
-    public abstract void e(nz6 nz6Var);
+public final class iz6 {
+    public final oz6 a;
+    public final hz6 b;
+    public gz6 c = gz6.c;
+    public int d;
+    public long e;
 
-    public void h(pz6 pz6Var, nz6 nz6Var, int i) {
-        g(nz6Var);
-    }
-
-    public void j(pz6 pz6Var, nz6 nz6Var, int i) {
-        i();
-    }
-
-    public void a() {
-    }
-
-    public void b() {
-    }
-
-    public void c() {
-    }
-
-    public void i() {
-    }
-
-    public void d(nz6 nz6Var) {
-    }
-
-    public void f(nz6 nz6Var) {
-    }
-
-    public void g(nz6 nz6Var) {
-    }
-
-    public void k(nz6 nz6Var) {
-    }
-
-    public void l(rz6 rz6Var) {
+    public iz6(oz6 oz6Var, hz6 hz6Var) {
+        this.a = oz6Var;
+        this.b = hz6Var;
     }
 }

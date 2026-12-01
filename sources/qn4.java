@@ -1,30 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class qn4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xn4 b;
+public final class qn4 implements xt3 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ s43 b;
 
-    public /* synthetic */ qn4(xn4 xn4Var, byte b) {
-        this.a = b;
-        this.b = xn4Var;
+    public qn4(s43 s43Var, ArrayList arrayList) {
+        this.b = s43Var;
+        this.a = arrayList;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xn4 xn4Var = this.b;
-        switch (b) {
-            case 0:
-                xn4Var.a.c(false, true);
-                break;
-            default:
-                xn4Var.y = null;
-                break;
+    @Override // xt3
+    public final void a(uua uuaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = uuaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(uuaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
     }
 }

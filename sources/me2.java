@@ -4,7 +4,7 @@ import android.os.Bundle;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class me2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -30,7 +30,7 @@ public final /* synthetic */ class me2 implements Runnable {
                 Bundle l = et2.l("scrollToTopOnResume", true);
                 l.putLong("chat_id", te2Var.x.id);
                 if (!te2Var.getMessagesController().C(l, te2Var, null, null)) {
-                    te2Var.p0(false);
+                    te2Var.q0(false);
                     break;
                 } else {
                     ov1 ov1Var = new ov1(l);
@@ -45,7 +45,7 @@ public final /* synthetic */ class me2 implements Runnable {
                             String str = user.first_name;
                             o21 o21Var = new o21(ov1Var.getParentActivity(), ov1Var.Da);
                             o21Var.h(R.raw.ic_admin, "Shield");
-                            mm9.q("UserAddedAsAdminHint", null, 2131743415, new Object[]{str}, o21Var.b);
+                            nm9.q("UserAddedAsAdminHint", null, 2131743413, new Object[]{str}, o21Var.b);
                             h31.g(ov1Var, o21Var, 1500).j();
                             break;
                         }
@@ -53,7 +53,7 @@ public final /* synthetic */ class me2 implements Runnable {
                 }
                 break;
             case 1:
-                te2Var.n0(false);
+                te2Var.o0(false);
                 break;
             default:
                 if (te2Var.r) {

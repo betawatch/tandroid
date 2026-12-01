@@ -1,20 +1,61 @@
 // default package
 
-import org.telegram.tgnet.RequestTimeDelegate;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b4d implements RequestTimeDelegate {
-    public final /* synthetic */ d4d a;
-    public final /* synthetic */ c4d b;
+public final /* synthetic */ class b4d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e4d b;
+    public final /* synthetic */ d4d c;
 
-    public /* synthetic */ b4d(d4d d4dVar, c4d c4dVar) {
-        this.a = d4dVar;
-        this.b = c4dVar;
+    public /* synthetic */ b4d(e4d e4dVar, d4d d4dVar, byte b) {
+        this.a = b;
+        this.b = e4dVar;
+        this.c = d4dVar;
     }
 
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(long j) {
-        gl.d3(new kab(this.a, this.b, j, (byte) 15));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        d4d d4dVar = this.c;
+        e4d e4dVar = this.b;
+        switch (b) {
+            case 0:
+                if (((d4d) e4dVar.c) == d4dVar) {
+                    e4dVar.d = null;
+                    e4dVar.p(d4dVar);
+                    break;
+                }
+                break;
+            case 1:
+                if (((d4d) e4dVar.c) == d4dVar) {
+                    b4d b4dVar = (b4d) e4dVar.d;
+                    if (b4dVar != null) {
+                        gl.r(b4dVar);
+                        e4dVar.d = null;
+                    }
+                    int i = d4dVar.d;
+                    if (i != 0) {
+                        b4d b4dVar2 = new b4d(e4dVar, d4dVar, (byte) 2);
+                        e4dVar.e = b4dVar2;
+                        gl.e3(b4dVar2, 20000L);
+                        ku2 ku2Var = d4dVar.a;
+                        ((ConnectionsManager) ku2Var.b).checkWebProxyInternal(d4dVar.b, i, new c4d(e4dVar, d4dVar));
+                        break;
+                    } else {
+                        e4dVar.p(d4dVar);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (((d4d) e4dVar.c) == d4dVar) {
+                    e4dVar.e = null;
+                    e4dVar.p(d4dVar);
+                    break;
+                }
+                break;
+        }
     }
 }

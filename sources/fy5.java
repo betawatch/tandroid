@@ -1,13 +1,24 @@
 // default package
 
-import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class fy5 {
-    public final JsReplyProxyBoundaryInterface a;
+public enum fy5 {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(z51.class, z51.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    public fy5(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
-        this.a = jsReplyProxyBoundaryInterface;
+    public final Class a;
+
+    fy5(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

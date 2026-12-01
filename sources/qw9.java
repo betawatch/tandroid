@@ -1,85 +1,21 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class qw9 {
-    public static final Pattern c = Pattern.compile("[0-9]+");
-    public int a;
-    public ArrayList b;
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-    public final String a(String str, String str2, String str3, boolean z) {
-        int length = str.length();
-        int i = this.a;
-        if (length < i) {
-            return null;
-        }
-        int i2 = 0;
-        Matcher matcher = c.matcher(str.substring(0, i));
-        int parseInt = matcher.find() ? Integer.parseInt(matcher.group(0)) : 0;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            pb8 pb8Var = (pb8) obj;
-            if (parseInt >= pb8Var.a && parseInt <= pb8Var.b && str.length() <= pb8Var.c) {
-                if (z) {
-                    int i4 = pb8Var.d;
-                    if (((i4 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i4 & 1) != 0) || (str2 != null && (i4 & 2) != 0))) {
-                        return pb8Var.a(str, str2, str3);
-                    }
-                } else if (str3 == null) {
-                    if (str2 == null) {
-                        return pb8Var.a(str, str2, str3);
-                    }
-                    if (str2 != null && (pb8Var.d & 2) != 0) {
-                        return pb8Var.a(str, str2, str3);
-                    }
-                } else {
-                    if ((pb8Var.d & 1) != 0) {
-                        return pb8Var.a(str, str2, str3);
-                    }
-                    if (str2 != null) {
-                        return pb8Var.a(str, str2, str3);
-                    }
-                    continue;
-                }
-            }
-        }
-        if (z) {
-            return null;
-        }
-        if (str2 != null) {
-            ArrayList arrayList2 = this.b;
-            int size2 = arrayList2.size();
-            while (i2 < size2) {
-                Object obj2 = arrayList2.get(i2);
-                i2++;
-                pb8 pb8Var2 = (pb8) obj2;
-                if (parseInt >= pb8Var2.a && parseInt <= pb8Var2.b && str.length() <= pb8Var2.c && (str3 == null || (pb8Var2.d & 1) != 0)) {
-                    return pb8Var2.a(str, str2, str3);
-                }
-            }
-            return null;
-        }
-        if (str3 == null) {
-            return null;
-        }
-        ArrayList arrayList3 = this.b;
-        int size3 = arrayList3.size();
-        while (i2 < size3) {
-            Object obj3 = arrayList3.get(i2);
-            i2++;
-            pb8 pb8Var3 = (pb8) obj3;
-            if (parseInt >= pb8Var3.a && parseInt <= pb8Var3.b && str.length() <= pb8Var3.c && (str2 == null || (pb8Var3.d & 2) != 0)) {
-                return pb8Var3.a(str, str2, str3);
-            }
-        }
-        return null;
+    static {
+        String str = mhc.a;
+        c = "0";
+        d = "1";
+    }
+
+    public qw9(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

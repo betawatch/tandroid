@@ -9,9 +9,9 @@ import android.view.Menu;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class g12 extends uv3 {
+public final class g12 extends tv3 {
     public boolean d0;
     public int e0;
     public int f0;
@@ -19,12 +19,12 @@ public final class g12 extends uv3 {
     public final /* synthetic */ j22 h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g12(j22 j22Var, Context context, s12 s12Var, ysb ysbVar) {
-        super(context, s12Var, null, 1, true, ysbVar);
+    public g12(j22 j22Var, Context context, s12 s12Var, atb atbVar) {
+        super(context, s12Var, null, 1, true, atbVar);
         this.h0 = j22Var;
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void c() {
         this.h0.M1.invalidate();
     }
@@ -32,7 +32,7 @@ public final class g12 extends uv3 {
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         if (this.d0) {
-            gv3 editText = this.h0.N1.getEditText();
+            fv3 editText = this.h0.N1.getEditText();
             editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
             ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
             ofFloat.addUpdateListener(new kk(this, editText, (byte) 8));
@@ -49,15 +49,15 @@ public final class g12 extends uv3 {
         super.dispatchDraw(canvas);
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void f() {
         super/*jy*/.dismiss();
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void g() {
         super.g();
-        x34 emojiView = getEmojiView();
+        w34 emojiView = getEmojiView();
         if (emojiView != null) {
             emojiView.x0 = false;
             emojiView.x2 = false;
@@ -66,11 +66,11 @@ public final class g12 extends uv3 {
         }
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void j(ActionMode actionMode, Menu menu) {
         e eVar = this.h0.k1;
         if (eVar instanceof ov1) {
-            ov1.D6(menu, ((ov1) eVar).h, true, true, true, true);
+            ov1.E6(menu, ((ov1) eVar).h, true, true, true, true);
         }
     }
 
@@ -94,12 +94,12 @@ public final class g12 extends uv3 {
         this.h0.l1();
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void r() {
         this.h0.i1();
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void t(int i, int i2) {
         j22 j22Var = this.h0;
         d12 d12Var = j22Var.M1;
@@ -125,7 +125,7 @@ public final class g12 extends uv3 {
         j22Var.l1();
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void x() {
         this.h0.q3 = true;
     }

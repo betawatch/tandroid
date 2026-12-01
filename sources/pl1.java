@@ -7,7 +7,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class pl1 {
     public float a;
@@ -30,10 +30,10 @@ public final class pl1 {
         StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
         this.d = staticLayout;
         rl1 rl1Var = this.i;
-        a87 a87Var = rl1Var.Q0;
+        z77 z77Var = rl1Var.Q0;
         ArrayList arrayList = this.f;
-        if (a87Var == null || !a87Var.N0) {
-            lua.b(rl1Var, staticLayout, -1, i, null, arrayList);
+        if (z77Var == null || !z77Var.N0) {
+            mua.b(rl1Var, staticLayout, -1, i, null, arrayList);
         } else {
             arrayList.clear();
         }

@@ -1,26 +1,76 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class h1e extends c4 {
-    public static final Parcelable.Creator<h1e> CREATOR = new zzd((byte) 3);
-    public final int a;
-    public final ajd b;
+public final class h1e {
+    public static final h1e b = new h1e(0);
+    public static final h1e c = new h1e(1);
+    public static final h1e d = new h1e(2);
+    public static final h1e e = new h1e(3);
+    public static final h1e f = new h1e(4);
+    public static final h1e g = new h1e(5);
+    public static final h1e h = new h1e(6);
+    public static final h1e i = new h1e(7);
+    public final /* synthetic */ byte a;
 
-    public h1e(int i, ajd ajdVar) {
-        this.a = i;
-        this.b = ajdVar;
+    public /* synthetic */ h1e(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        x3f.k(parcel, 3, this.b, i);
-        x3f.s(parcel, r);
+    public final boolean a(int i2) {
+        switch (this.a) {
+            case 0:
+                switch (i2) {
+                }
+            case 1:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 14:
+                    case 15:
+                        break;
+                    default:
+                        switch (i2) {
+                        }
+                }
+                break;
+            case 2:
+                if (psb.d(i2) != 0) {
+                    break;
+                }
+                break;
+            case 3:
+                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : nue.e : nue.d : nue.c : nue.b) != null) {
+                    break;
+                }
+                break;
+            case 4:
+                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
+                    break;
+                }
+            case 5:
+                switch (i2) {
+                }
+            case 6:
+                switch (i2) {
+                }
+            default:
+                if (i2 == 0 || i2 == 1) {
+                    break;
+                }
+        }
+        return true;
     }
 }

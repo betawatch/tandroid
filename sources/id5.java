@@ -1,28 +1,52 @@
 // default package
 
-import java.util.ArrayList;
-import org.webrtc.RendererCommon;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class id5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ ld5 a;
+public final class id5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kd5 b;
 
-    public id5(ld5 ld5Var) {
-        this.a = ld5Var;
+    public /* synthetic */ id5(kd5 kd5Var, byte b) {
+        this.a = b;
+        this.b = kd5Var;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        ArrayList arrayList = this.a.m0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            gl.r((Runnable) arrayList.get(i));
-            ((Runnable) arrayList.get(i)).run();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        kd5 kd5Var = this.b;
+        switch (b) {
+            case 0:
+                kd5Var.F = false;
+                kd5Var.invalidate();
+                break;
+            case 1:
+                jd5 jd5Var = kd5Var.b0;
+                float f = kd5Var.W ? 0.0f : 1.0f;
+                kd5Var.a0 = f;
+                jd5Var.setAlpha(f);
+                jd5Var.setVisibility(kd5Var.W ? 8 : 0);
+                kd5Var.a.invalidate();
+                break;
+            case 2:
+                super.onAnimationEnd(animator);
+                kd5Var.H0 = null;
+                gd5 gd5Var = kd5Var.a;
+                gd5Var.setRotationY(0.0f);
+                if (!kd5Var.I0) {
+                    gd5Var.d.a();
+                    break;
+                }
+                break;
+            case 3:
+                kd5Var.F = false;
+                break;
+            default:
+                kd5Var.F = false;
+                break;
         }
-        arrayList.clear();
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

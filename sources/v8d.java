@@ -1,32 +1,49 @@
 // default package
 
-import android.content.Intent;
-import android.os.Binder;
-import android.os.Process;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class v8d extends Binder {
-    public final yl6 a;
+public final class v8d {
+    public static final v8d a;
+    public static final v8d b;
+    public static final v8d c;
+    public static final v8d d;
+    public static final v8d e;
+    public static final v8d f;
+    public static final v8d h;
+    public static final v8d n;
+    public static final v8d r;
+    public static final /* synthetic */ v8d[] s;
 
-    public v8d(yl6 yl6Var) {
-        this.a = yl6Var;
+    static {
+        v8d v8dVar = new v8d("INT", 0);
+        a = v8dVar;
+        v8d v8dVar2 = new v8d("LONG", 1);
+        b = v8dVar2;
+        v8d v8dVar3 = new v8d("FLOAT", 2);
+        c = v8dVar3;
+        v8d v8dVar4 = new v8d("DOUBLE", 3);
+        d = v8dVar4;
+        v8d v8dVar5 = new v8d("BOOLEAN", 4);
+        e = v8dVar5;
+        v8d v8dVar6 = new v8d("STRING", 5);
+        f = v8dVar6;
+        z51 z51Var = z51.c;
+        v8d v8dVar7 = new v8d("BYTE_STRING", 6);
+        h = v8dVar7;
+        v8d v8dVar8 = new v8d("ENUM", 7);
+        n = v8dVar8;
+        v8d v8dVar9 = new v8d("MESSAGE", 8);
+        r = v8dVar9;
+        s = new v8d[]{v8dVar, v8dVar2, v8dVar3, v8dVar4, v8dVar5, v8dVar6, v8dVar7, v8dVar8, v8dVar9};
     }
 
-    public final void a(w8d w8dVar) {
-        if (Binder.getCallingUid() != Process.myUid()) {
-            throw new SecurityException("Binding only allowed within app");
-        }
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
-        }
-        Intent intent = w8dVar.a;
-        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        firebaseMessagingService.a.execute(new kw2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
-        taskCompletionSource.getTask().addOnCompleteListener(new hc((byte) 1), new yxb(w8dVar, (byte) 26));
+    public static v8d valueOf(String str) {
+        return (v8d) Enum.valueOf(v8d.class, str);
+    }
+
+    public static v8d[] values() {
+        return (v8d[]) s.clone();
     }
 }

@@ -1,25 +1,41 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class se9 extends ey2 {
-    public jn7 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ te9 c;
-    public int d;
+public final class se9 {
+    public final HashMap a = new HashMap();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public se9(te9 te9Var, ey2 ey2Var) {
-        super(ey2Var);
-        this.c = te9Var;
+    public se9(Set set) {
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            re9 re9Var = (re9) it.next();
+            HashMap hashMap = this.a;
+            re9Var.getClass();
+            hashMap.put(t63.class, re9Var.a);
+        }
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(this);
+    public final void a(Runnable runnable) {
+        Runnable runnable2 = (Runnable) this.a.remove(runnable);
+        if (runnable2 != null) {
+            gl.r(runnable2);
+        }
+    }
+
+    public final void b() {
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            gl.r((Runnable) ((Map.Entry) it.next()).getValue());
+        }
+        hashMap.clear();
+    }
+
+    public se9() {
     }
 }

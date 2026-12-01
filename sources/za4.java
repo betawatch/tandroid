@@ -1,112 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_feed;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class za4 extends edc {
-    public static final /* synthetic */ int b = 0;
+public final class za4 {
+    public final ArrayList a;
+    public final HashSet b;
+    public final vl7 c;
 
-    static {
-        edc.h(new za4());
-    }
-
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        Drawable drawable;
-        cb4 cb4Var = (cb4) view;
-        ab4 ab4Var = (ab4) fdcVar.H;
-        int i = cb4.e;
-        ArrayList arrayList = cb4Var.d;
-        int i2 = 0;
-        if (arrayList != null) {
-            ArrayList arrayList2 = ab4Var.a;
-            if (arrayList.equals(arrayList2)) {
-                while (i2 < arrayList2.size()) {
-                    int i3 = i2 + 1;
-                    bb4 bb4Var = (bb4) cb4Var.getChildAt(i3);
-                    int i4 = ((TL_feed.InterestCategory) arrayList2.get(i2)).id;
-                    bb4Var.a(ab4Var.b.contains(Integer.valueOf(i4)), true);
-                    bb4Var.setOnClickListener(new w0(ab4Var, i4, (byte) 7));
-                    i2 = i3;
-                }
-                return;
-            }
-        }
-        cb4Var.d = new ArrayList(ab4Var.a);
-        while (cb4Var.getChildCount() > 1) {
-            cb4Var.removeViewAt(cb4Var.getChildCount() - 1);
-        }
-        ArrayList arrayList3 = ab4Var.a;
-        int size = arrayList3.size();
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = arrayList3.get(i5);
-            i5++;
-            TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
-            bb4 bb4Var2 = new bb4(cb4Var, cb4Var.getContext());
-            bb4Var2.setTextSize(13.0f);
-            bb4Var2.setTypeface(gl.o());
-            bb4Var2.setIncludeFontPadding(false);
-            bb4Var2.setGravity(17);
-            bb4Var2.setText(interestCategory.title);
-            bb4Var2.setPadding(gl.M(8.0f), 0, gl.M(11.0f), 0);
-            if (interestCategory.emoji_document_id != 0) {
-                tl tlVar = new tl(gl.M(19.0f), bb4Var2);
-                bb4Var2.a = tlVar;
-                tlVar.y = Integer.valueOf(cb4Var.c);
-                bb4Var2.a.j(interestCategory.emoji_document_id, false);
-                drawable = bb4Var2.a;
-            } else {
-                String str = interestCategory.emoji;
-                if (str != null) {
-                    drawable = zw3.g(str);
-                    if (drawable == null) {
-                        drawable = zw3.g(interestCategory.emoji.replace("️", ""));
-                    }
-                    if (drawable == null) {
-                        bb4Var2.setText(interestCategory.emoji + " " + interestCategory.title);
-                    }
-                } else {
-                    drawable = null;
-                }
-            }
-            if (drawable != null) {
-                drawable.setBounds(0, 0, gl.M(19.0f), gl.M(19.0f));
-                bb4Var2.setCompoundDrawablesRelative(drawable, null, null, null);
-                bb4Var2.setCompoundDrawablePadding(gl.M(5.0f));
-            }
-            bb4Var2.a(ab4Var.b.contains(Integer.valueOf(interestCategory.id)), false);
-            f4f.a(bb4Var2);
-            bb4Var2.setContentDescription(interestCategory.title);
-            bb4Var2.setOnClickListener(new pf3(ab4Var, interestCategory, (byte) 11));
-            cb4Var.addView(bb4Var2);
-        }
-    }
-
-    @Override // edc
-    public final boolean c(fdc fdcVar, fdc fdcVar2) {
-        ab4 ab4Var = (ab4) fdcVar.H;
-        ab4 ab4Var2 = (ab4) fdcVar2.H;
-        return ab4Var.a.equals(ab4Var2.a) && ab4Var.b.equals(ab4Var2.b);
-    }
-
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new cb4(i, ysbVar, context);
-    }
-
-    @Override // edc
-    public final boolean e(fdc fdcVar, fdc fdcVar2) {
-        return true;
-    }
-
-    @Override // edc
-    public final boolean f() {
-        return false;
+    public za4(ArrayList arrayList, HashSet hashSet, vl7 vl7Var) {
+        this.a = new ArrayList(arrayList);
+        this.b = new HashSet(hashSet);
+        this.c = vl7Var;
     }
 }

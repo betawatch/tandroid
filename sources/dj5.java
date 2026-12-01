@@ -1,20 +1,20 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class dj5 extends z4b {
-    public final /* synthetic */ shc[] n0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dj5(Context context, d73 d73Var, shc[] shcVarArr) {
-        super(context, d73Var);
-        this.n0 = shcVarArr;
+public abstract class dj5 {
+    public static int[] a() {
+        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, or7.C4, 10, -2013375, -1482439, -7666429, 500, 900, or7.d3, 7, -1214690, -1214690, -6606592, or7.Y3, 600, or7.f2, 4, -1926647, -1926647, -6668800, 100, or7.W4, or7.u1, 3, -12539616, -12539616, -15244800, 50, or7.E1, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
     }
 
-    @Override // z4b
-    public final void e(int i) {
-        this.n0[0].a(Integer.valueOf(i));
+    public static int b(int i, int i2, int i3) {
+        int[] iArr = fg7.s1(i).U3;
+        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
+            int i5 = i4 * 7;
+            if (i2 >= iArr[i5]) {
+                return iArr[i5 + 1 + i3];
+            }
+        }
+        return 0;
     }
 }

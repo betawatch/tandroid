@@ -3,7 +3,7 @@
 import android.text.Editable;
 import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class pj9 implements TextWatcher {
     public final /* synthetic */ qj9 a;
@@ -17,10 +17,10 @@ public final class pj9 implements TextWatcher {
         qj9 qj9Var = this.a;
         if (qj9Var.Z1 != null) {
             qj9Var.Z1 = null;
-            qj9Var.W1.i(ve6.M0(2131754044, null), true, true);
-            oec oecVar = qj9Var.Q1;
-            if (oecVar != null) {
-                oecVar.O(true);
+            qj9Var.W1.i(ue6.M0(2131754044, null), true, true);
+            qec qecVar = qj9Var.Q1;
+            if (qecVar != null) {
+                qecVar.O(true);
             }
         }
         qj9Var.T0();

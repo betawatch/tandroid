@@ -1,118 +1,103 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.util.Log;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class q94 {
-    public static q94 e;
-    public boolean a = false;
-    public boolean b = true;
-    public boolean c = false;
-    public Object d;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class q94 extends i33 {
+    public final ni2 b;
+    public final vld c;
+    public final Object d;
+    public boolean e;
 
-    public q94(Context context) {
-        this.d = context;
+    public q94(vld vldVar) {
+        super((byte) 2);
+        this.b = new ni2((byte) 3);
+        this.d = new Object();
+        this.e = true;
+        this.c = vldVar;
     }
 
-    public static q94 c() {
-        q94 q94Var = e;
-        if (q94Var != null) {
-            return q94Var;
-        }
-        q94 q94Var2 = new q94();
-        e = q94Var2;
-        return q94Var2;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final r94 a() {
-        boolean z;
-        b9e b9eVar = new b9e();
-        boolean z2 = this.c;
-        b9eVar.a = z2 ? 1 : 0;
-        boolean z3 = this.a;
-        b9eVar.b = z3 ? 1 : 0;
-        boolean z4 = false;
-        b9eVar.c = 0;
-        b9eVar.d = false;
-        b9eVar.e = this.b;
-        b9eVar.f = -1.0f;
-        if (z2 == 2 || z3 != 2) {
-            z = true;
-        } else {
-            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
-            z = false;
-        }
-        if (b9eVar.b == 2 && b9eVar.c == 1) {
-            Log.e("FaceDetector", "Classification is not supported with contour.");
-        } else {
-            z4 = z;
-        }
-        if (z4) {
-            return new r94(new uld((Context) this.d, b9eVar));
-        }
-        ue6.j("Invalid build options");
-        return null;
-    }
-
-    public final o3d b(String str) {
-        d();
-        o3d o3dVar = (o3d) ((HashMap) this.d).get(str);
-        if (o3dVar == null) {
-            return null;
-        }
-        o3dVar.a = Math.max(o3dVar.a, System.currentTimeMillis());
-        e();
-        return o3dVar;
-    }
-
+    @Override // i33
     public final void d() {
-        if (this.a || this.b) {
-            return;
+        super.d();
+        synchronized (this.d) {
+            if (this.e) {
+                this.c.l();
+                this.e = false;
+            }
         }
-        this.b = true;
-        if (((HashMap) this.d) == null) {
-            this.d = new HashMap();
-        }
-        Utilities.e.c(new l3d(this, (byte) 1));
     }
 
-    public final void e() {
-        byte b = 0;
-        gl.r(new l3d(this, b));
-        if (this.c) {
-            return;
+    public final void finalize() {
+        try {
+            synchronized (this.d) {
+                if (this.e) {
+                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
+                    d();
+                }
+            }
+        } finally {
+            super.finalize();
         }
-        l3d l3dVar = new l3d(this, b);
-        boolean z = r11.a;
-        gl.e3(l3dVar, 1000L);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void f(int i) {
-        if (i == 0 || i == 1 || i == 2) {
-            this.a = i;
-            return;
+    public final SparseArray h(un3 un3Var) {
+        ByteBuffer w;
+        o94[] n;
+        Bitmap bitmap = (Bitmap) un3Var.d;
+        if (bitmap != null) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i = width * height;
+            w = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
+            int i2 = i;
+            for (int i3 = 0; i3 < i; i3++) {
+                int i4 = i3 % width;
+                int i5 = i3 / width;
+                int pixel = bitmap.getPixel(i4, i5);
+                float red = Color.red(pixel);
+                float green = Color.green(pixel);
+                float blue = Color.blue(pixel);
+                w.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
+                if (i5 % 2 == 0 && i4 % 2 == 0) {
+                    float i6 = et2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
+                    float i7 = et2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
+                    int i8 = i2 + 1;
+                    w.put(i2, (byte) i6);
+                    i2 += 2;
+                    w.put(i8, (byte) i7);
+                }
+            }
+        } else {
+            w = un3Var.w();
         }
-        StringBuilder sb = new StringBuilder(34);
-        sb.append("Invalid landmark type: ");
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void g(int i) {
-        if (i == 0 || i == 1 || i == 2) {
-            this.c = i;
-            return;
+        synchronized (this.d) {
+            if (!this.e) {
+                throw new IllegalStateException("Cannot use detector after release()");
+            }
+            vld vldVar = this.c;
+            x1f.h(w);
+            n = vldVar.n(w, dnf.b(un3Var));
         }
-        StringBuilder sb = new StringBuilder(25);
-        sb.append("Invalid mode: ");
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
+        HashSet hashSet = new HashSet();
+        SparseArray sparseArray = new SparseArray(n.length);
+        int i9 = 0;
+        for (o94 o94Var : n) {
+            int i10 = o94Var.a;
+            i9 = Math.max(i9, i10);
+            if (hashSet.contains(Integer.valueOf(i10))) {
+                i10 = i9 + 1;
+                i9 = i10;
+            }
+            hashSet.add(Integer.valueOf(i10));
+            sparseArray.append(this.b.U(i10), o94Var);
+        }
+        return sparseArray;
     }
 }

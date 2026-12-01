@@ -1,27 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class gfa {
-    public final String a;
+    public static final gfa a;
+    public static final gfa b;
+    public static final /* synthetic */ gfa[] c;
 
-    public gfa(String str) {
-        str.getClass();
-        this.a = str;
+    static {
+        gfa gfaVar = new gfa("CRASHLYTICS", 0);
+        a = gfaVar;
+        gfa gfaVar2 = new gfa("PERFORMANCE", 1);
+        b = gfaVar2;
+        c = new gfa[]{gfaVar, gfaVar2, new gfa("MATT_SAYS_HI", 2)};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return (obj instanceof gfa) && vu5.a(this.a, ((gfa) obj).a);
+    public static gfa valueOf(String str) {
+        return (gfa) Enum.valueOf(gfa.class, str);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
+    public static gfa[] values() {
+        return (gfa[]) c.clone();
     }
 }

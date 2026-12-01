@@ -1,26 +1,49 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class qf6 implements InputFilter {
-    public final /* synthetic */ byte a;
+public final class qf6 extends bg6 {
+    public boolean e0;
+    public final /* synthetic */ ag6 f0;
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                if (charSequence != null) {
-                    String charSequence2 = charSequence.toString();
-                    if (charSequence2.contains("\n")) {
-                        return charSequence2.replaceAll("\n", "");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qf6(ag6 ag6Var, Context context, int i, long j, atb atbVar, boolean z, boolean z2) {
+        super(context, i, j, false, atbVar, false, z, z2);
+        this.f0 = ag6Var;
+        this.e0 = true;
+    }
+
+    @Override // bg6
+    public final void J() {
+        this.f0.B0(null);
+    }
+
+    @Override // bg6
+    public final void N(ArrayList arrayList) {
+        int i;
+        ag6 ag6Var = this.f0;
+        z77 z77Var = ag6Var.J0;
+        if (z77Var != null && z77Var.C3()) {
+            if (arrayList != null) {
+                i = 0;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    vf6 vf6Var = (vf6) arrayList.get(i2);
+                    if (vf6Var != null && !rgc.D(vf6Var.c)) {
+                        i++;
                     }
                 }
-                return null;
-            default:
-                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+            } else {
+                i = 0;
+            }
+            if (this.e0 && i == 1) {
+                ag6Var.q0 = ((vf6) arrayList.get(0)).a;
+            }
+            this.e0 = false;
+            ag6Var.W.setVisibility(i != 1 ? 8 : 0);
         }
+        super.N(arrayList);
     }
 }

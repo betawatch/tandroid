@@ -1,28 +1,50 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class i4c extends u4c {
-    public final /* synthetic */ w4c p3;
+public final class i4c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ y4c c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i4c(w4c w4cVar, Context context) {
-        super(w4cVar, context);
-        this.p3 = w4cVar;
+    public /* synthetic */ i4c(y4c y4cVar, boolean z, byte b) {
+        this.a = b;
+        this.c = y4cVar;
+        this.b = z;
     }
 
-    @Override // tb9
-    public final boolean W0() {
-        ArrayList arrayList = this.p3.b;
-        return (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((o4c) arrayList.get(0)).c == null || ((o4c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
-    }
-
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.p3.y0();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        y4c y4cVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                y4cVar.W0(z ? 1.0f : 0.0f);
+                if (!z) {
+                    Activity parentActivity = y4cVar.getParentActivity();
+                    i = ((e) y4cVar).classGuid;
+                    gl.h3(parentActivity, i);
+                    y4cVar.s0.setVisibility(8);
+                    y4cVar.U0(true);
+                    break;
+                } else {
+                    y4cVar.r0.setVisibility(8);
+                    break;
+                }
+            default:
+                if (!z) {
+                    y4cVar.p0.setVisibility(8);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,54 +1,87 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class xr5 extends ir5 {
-    public dv7 a;
-    public boolean b;
+public final class xr5 extends as5 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ yr5 e;
 
-    @Override // ir5
-    public final ir5 a(Object obj) {
-        c(1, obj);
-        return this;
+    public /* synthetic */ xr5(yr5 yr5Var, byte b) {
+        this.d = b;
+        this.e = yr5Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x001f, code lost:
-    
-        r3 = -1;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i, Object obj) {
-        int i2;
-        Objects.requireNonNull(this.a);
-        if (i == 0) {
-            return;
-        }
-        if (this.b) {
-            dv7 dv7Var = this.a;
-            dv7 dv7Var2 = new dv7();
-            dv7Var2.d(dv7Var.c);
-            if (dv7Var.c != 0) {
-                i2 = 0;
-                while (i2 != -1) {
-                    x1f.j(i2, dv7Var.c);
-                    Object obj2 = dv7Var.a[i2];
-                    x1f.j(i2, dv7Var.c);
-                    dv7Var2.e(dv7Var.b[i2], obj2);
-                    i2++;
-                    if (i2 >= dv7Var.c) {
+    @Override // ir5, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.d;
+        yr5 yr5Var = this.e;
+        switch (b) {
+            case 0:
+                if (obj instanceof dv7) {
+                    dv7 dv7Var = (dv7) obj;
+                    if (dv7Var.a() > 0) {
+                        if (((je9) yr5Var).e.b(dv7Var.a) == dv7Var.a()) {
+                            return true;
+                        }
                     }
                 }
-                this.a = dv7Var2;
-            }
-            i2 = -1;
+                return false;
+            default:
+                return ((je9) yr5Var).contains(obj);
         }
-        this.b = false;
-        obj.getClass();
-        dv7 dv7Var3 = this.a;
-        dv7Var3.e(dv7Var3.b(obj) + i, obj);
+    }
+
+    @Override // as5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        switch (this.d) {
+            case 0:
+                return this.e.hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    @Override // ir5
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
+    }
+
+    @Override // ir5
+    public final boolean m() {
+        switch (this.d) {
+            case 0:
+                return false;
+            default:
+                return true;
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final afc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override // as5
+    public final or5 r() {
+        return new ms5(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.d;
+        yr5 yr5Var = this.e;
+        switch (b) {
+            case 0:
+                je9 je9Var = (je9) yr5Var;
+                xr5 xr5Var = je9Var.h;
+                if (xr5Var == null) {
+                    xr5Var = new xr5(je9Var, (byte) 1);
+                    je9Var.h = xr5Var;
+                }
+                return xr5Var.size();
+            default:
+                return ((je9) yr5Var).e.c;
+        }
     }
 }

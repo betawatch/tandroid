@@ -7,29 +7,29 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class nna extends sb9 {
+public final class nna extends tb9 {
     public final Context c;
     public final int d;
-    public final ysb e;
+    public final atb e;
     public final lna f;
     public final ArrayList h = new ArrayList(10);
     public final ArrayList n = new ArrayList();
     public jla r;
-    public final /* synthetic */ eoa s;
+    public final /* synthetic */ foa s;
 
-    public nna(eoa eoaVar, Context context, int i, ysb ysbVar) {
-        this.s = eoaVar;
+    public nna(foa foaVar, Context context, int i, atb atbVar) {
+        this.s = foaVar;
         this.c = context;
         this.d = i;
-        this.e = ysbVar;
-        this.f = new lna(this, i, ysbVar);
+        this.e = atbVar;
+        this.f = new lna(this, i, atbVar);
         E();
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
         return false;
     }
 
@@ -39,12 +39,12 @@ public final class nna extends sb9 {
         ArrayList c = this.s.w1[8].c();
         int i = 0;
         for (int i2 = 0; i2 < c.size(); i2++) {
-            a87 a87Var = (a87) c.get(i2);
-            if (a87Var.X != i) {
-                int i3 = a87Var.k.date;
+            z77 z77Var = (z77) c.get(i2);
+            if (z77Var.X != i) {
+                int i3 = z77Var.k.date;
                 TLRPC.TL_message tL_message = new TLRPC.TL_message();
                 long j = i3;
-                tL_message.message = ve6.u(j, false);
+                tL_message.message = ue6.u(j, false);
                 tL_message.id = 0;
                 Calendar calendar = Calendar.getInstance();
                 calendar.setTimeInMillis(j * 1000);
@@ -53,65 +53,65 @@ public final class nna extends sb9 {
                 calendar.set(13, 0);
                 calendar.set(14, 0);
                 tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
-                a87 a87Var2 = new a87(this.d, tL_message, false, false);
-                a87Var2.D = 10;
-                a87Var2.U = 1;
-                a87Var2.l0 = true;
-                arrayList.add(a87Var2);
-                i = a87Var.X;
+                z77 z77Var2 = new z77(this.d, tL_message, false, false);
+                z77Var2.D = 10;
+                z77Var2.U = 1;
+                z77Var2.l0 = true;
+                arrayList.add(z77Var2);
+                i = z77Var.X;
             }
-            arrayList.add(a87Var);
+            arrayList.add(z77Var);
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         return this.n.size();
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int d(int i) {
         if (i < 0) {
             return 0;
         }
         ArrayList arrayList = this.n;
         if (i < arrayList.size()) {
-            return ((a87) arrayList.get(i)).U;
+            return ((z77) arrayList.get(i)).U;
         }
         return 0;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final void f() {
         E();
         super.f();
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
         if (i >= 0) {
             ArrayList arrayList = this.n;
             if (i < arrayList.size()) {
-                a87 a87Var = (a87) arrayList.get(i);
-                int i2 = yc9Var.f;
-                View view = yc9Var.a;
+                z77 z77Var = (z77) arrayList.get(i);
+                int i2 = zc9Var.f;
+                View view = zc9Var.a;
                 if (i2 == 0) {
-                    ((yc2) view).z3(a87Var, null, false, false, false, false);
+                    ((yc2) view).z3(z77Var, null, false, false, false, false);
                 } else {
-                    ((rl1) view).setMessageObject(a87Var);
+                    ((rl1) view).setMessageObject(z77Var);
                 }
             }
         }
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
         if (i != 0) {
-            return new db9(new rl1(this.e, this.c, false));
+            return new eb9(new rl1(this.e, this.c, false));
         }
-        ysb ysbVar = this.e;
-        mna mnaVar = new mna(this.c, this.d, false, null, ysbVar);
+        atb atbVar = this.e;
+        mna mnaVar = new mna(this.c, this.d, false, null, atbVar);
         mnaVar.setDelegate(this.f);
-        return new db9(mnaVar);
+        return new eb9(mnaVar);
     }
 }

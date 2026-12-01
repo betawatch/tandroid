@@ -2,7 +2,7 @@
 
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r42 implements Runnable {
     public final /* synthetic */ byte a;
@@ -45,12 +45,12 @@ public final /* synthetic */ class r42 implements Runnable {
                 if (!c52Var.W) {
                     float f = c52Var.y0;
                     if (f < 1.0f && c52Var.x0 == null) {
-                        tua tuaVar = new tua(new wm4(f));
-                        c52Var.x0 = tuaVar;
-                        uua uuaVar = new uua(1.0f);
-                        uuaVar.a(0.55f);
-                        uuaVar.b(65.0f);
-                        tuaVar.m = uuaVar;
+                        uua uuaVar = new uua(new vm4(f));
+                        c52Var.x0 = uuaVar;
+                        vua vuaVar = new vua(1.0f);
+                        vuaVar.a(0.55f);
+                        vuaVar.b(65.0f);
+                        uuaVar.m = vuaVar;
                         c52Var.x0.f(0.001f);
                         c52Var.x0.b(new s10(c52Var, (byte) 3));
                         c52Var.x0.a(new tw0(c52Var, (byte) 5));

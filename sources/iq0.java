@@ -10,7 +10,7 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class iq0 extends Drawable {
     public final long a;
@@ -54,7 +54,7 @@ public final class iq0 extends Drawable {
             canvas.translate(-gl.O(8.166f), gl.O(5.0f));
             float f = (d * 0.5f) + 0.5f;
             canvas.scale(f, f);
-            int p1 = ctb.p1(0.4f, -1);
+            int p1 = etb.p1(0.4f, -1);
             Paint paint = this.c;
             paint.setColor(p1);
             canvas.drawPath(this.d, paint);
@@ -62,13 +62,13 @@ public final class iq0 extends Drawable {
             float f2 = 0.5f + currentTimeMillis;
             canvas.save();
             canvas.clipRect(-gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), currentTimeMillis), gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), f2));
-            paint.setColor(ctb.p1(1.0f, -1));
+            paint.setColor(etb.p1(1.0f, -1));
             canvas.drawPath(this.d, paint);
             canvas.restore();
             if (f2 > 1.0f) {
                 canvas.save();
                 canvas.clipRect(-gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), 0.0f), gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), f2 - 1.0f));
-                paint.setColor(ctb.p1(1.0f, -1));
+                paint.setColor(etb.p1(1.0f, -1));
                 canvas.drawPath(this.d, paint);
                 canvas.restore();
             }

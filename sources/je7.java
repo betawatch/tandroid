@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class je7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final /* synthetic */ class je7 implements Runnable {
         switch (b) {
             case 0:
                 if (r11.a) {
-                    ae4.b("checkLastDialogMessage for " + dialog.id + " has not message");
+                    zd4.b("checkLastDialogMessage for " + dialog.id + " has not message");
                 }
                 if (fg7Var.getMediaDataController().T(dialog.id, 0L) == null) {
                     TLRPC.Dialog dialog2 = (TLRPC.Dialog) fg7Var.R.f(dialog.id);
@@ -40,10 +40,10 @@ public final /* synthetic */ class je7 implements Runnable {
                         }
                     } else {
                         if (r11.a) {
-                            ae4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
+                            zd4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
                         }
                         vi7 messagesStorage = fg7Var.getMessagesStorage();
-                        messagesStorage.a.c(new gt6((Object) messagesStorage, dialog.id, (Object) new je7(fg7Var, dialog, (byte) 2), (byte) 19));
+                        messagesStorage.a.c(new ft6((Object) messagesStorage, dialog.id, (Object) new je7(fg7Var, dialog, (byte) 2), (byte) 19));
                         break;
                     }
                 }

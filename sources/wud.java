@@ -1,9 +1,16 @@
 // default package
 
-import java.util.List;
-import java.util.RandomAccess;
-
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface wud extends List, RandomAccess {
-    wud f(int i);
+public abstract class wud {
+    public static final ga4 a;
+    public static final ga4[] b;
+
+    static {
+        ga4 ga4Var = new ga4("wallet", 1L);
+        ga4 ga4Var2 = new ga4("wallet_biometric_auth_keys", 1L);
+        ga4 ga4Var3 = new ga4("wallet_payment_dynamic_update", 2L);
+        a = ga4Var3;
+        b = new ga4[]{ga4Var, ga4Var2, ga4Var3, new ga4("wallet_1p_initialize_buyflow", 1L), new ga4("wallet_warm_up_ui_process", 1L), new ga4("wallet_get_setup_wizard_intent", 4L), new ga4("wallet_get_payment_card_recognition_intent", 1L)};
+    }
 }

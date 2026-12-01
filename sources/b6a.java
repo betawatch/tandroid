@@ -1,59 +1,52 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class b6a extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ a6a b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ a6a e;
-    public final /* synthetic */ d6a f;
+public final /* synthetic */ class b6a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e6a b;
+    public final /* synthetic */ Integer c;
 
-    public b6a(d6a d6aVar, boolean z, a6a a6aVar, boolean[] zArr, boolean z2, a6a a6aVar2) {
-        this.f = d6aVar;
-        this.a = z;
-        this.b = a6aVar;
-        this.c = zArr;
-        this.d = z2;
-        this.e = a6aVar2;
+    public /* synthetic */ b6a(e6a e6aVar, Integer num, byte b) {
+        this.a = b;
+        this.b = e6aVar;
+        this.c = num;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        a6a a6aVar;
-        d6a d6aVar = this.f;
-        g56 g56Var = d6aVar.s;
-        boolean z = this.a;
-        float f = z ? 1.0f : 0.0f;
-        d6aVar.J = f;
-        gl.X1(d6aVar.c, d6aVar.d, f, d6aVar.e);
-        g56Var.invalidate();
-        if (!z) {
-            d6aVar.w.setAlpha(d6aVar.J);
-        }
-        if (d6aVar.J < 0.5f && !z && (a6aVar = this.b) != null) {
-            boolean[] zArr = this.c;
-            if (!zArr[0]) {
-                zArr[0] = true;
-                a6aVar.run();
-            }
-        }
-        if (!z) {
-            if (this.d) {
-                d6aVar.a.b = false;
-                d6aVar.Q.i0.invalidate();
-            }
-            nr7.e().k(nr7.k1, 4);
-        }
-        d6aVar.L = null;
-        g56Var.invalidate();
-        a6a a6aVar2 = this.e;
-        if (a6aVar2 != null) {
-            a6aVar2.run();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e6a e6aVar = this.b;
+        switch (b) {
+            case 0:
+                e6aVar.d(this.c);
+                break;
+            default:
+                Integer num = this.c;
+                if (num != null) {
+                    try {
+                        e6aVar.Q.performHapticFeedback(0, 1);
+                    } catch (Exception unused) {
+                    }
+                    x4a x4aVar = (x4a) e6aVar;
+                    i6a i6aVar = x4aVar.T.e;
+                    List list = i6a.b2;
+                    i6aVar.k();
+                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                    View view = x4aVar.R;
+                    long j = ((r5a) view).e.documentId;
+                    tL_emojiStatus.document_id = j;
+                    i6aVar.o(view, Long.valueOf(j), ((r5a) x4aVar.R).e.document, x4aVar.S, num);
+                    if (x4aVar.S == null) {
+                        nv6.d0(i6aVar.W).F1(tL_emojiStatus);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

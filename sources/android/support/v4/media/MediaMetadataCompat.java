@@ -9,7 +9,7 @@ import android.os.Parcelable;
 import android.text.TextUtils;
 import android.util.Log;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class MediaMetadataCompat implements Parcelable {
     public static final Parcelable.Creator<MediaMetadataCompat> CREATOR;
@@ -62,7 +62,7 @@ public final class MediaMetadataCompat implements Parcelable {
     }
 
     public MediaMetadataCompat(Parcel parcel) {
-        this.a = parcel.readBundle(v07.class.getClassLoader());
+        this.a = parcel.readBundle(u07.class.getClassLoader());
     }
 
     public final MediaDescriptionCompat a() {
@@ -169,6 +169,6 @@ public final class MediaMetadataCompat implements Parcelable {
     public MediaMetadataCompat(Bundle bundle) {
         Bundle bundle2 = new Bundle(bundle);
         this.a = bundle2;
-        v07.E(bundle2);
+        u07.E(bundle2);
     }
 }

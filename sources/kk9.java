@@ -1,123 +1,52 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class kk9 extends FrameLayout implements vsb, drb {
-    public final ysb a;
-    public final hv8 b;
-    public final AnimatedArrowDrawable c;
-    public final wk9 d;
-    public final Paint e;
-    public xk0 f;
-    public qm9 h;
-    public boolean n;
+public final class kk9 extends gdc {
+    public static final /* synthetic */ int b = 0;
 
-    public kk9(Context context, ysb ysbVar) {
-        super(context);
-        this.e = new Paint();
-        this.a = ysbVar;
-        setClipToPadding(false);
-        setWillNotDraw(false);
-        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(ctb.v0(ctb.ul, ysbVar));
-        this.c = animatedArrowDrawable;
-        animatedArrowDrawable.setCallback(new in(this, (byte) 9));
-        hv8 hv8Var = new hv8((byte) 1, context, this);
-        this.b = hv8Var;
-        hv8Var.setOnClickListener(new gs8(this, (byte) 9));
-        addView(hv8Var, uxe.e(53, -1, 51));
-        wk9 wk9Var = new wk9(context, ysbVar);
-        this.d = wk9Var;
-        wk9Var.setAllowNewlines(false);
-        wk9Var.setTextSize(1, vja.S0);
-        wk9Var.setHint(ve6.M0(2131754003, null));
-        wk9Var.setPadding(0, gl.M(14.0f), 0, gl.M(12.66f));
-        wk9Var.setListener(new hk9(this));
-        wk9Var.setDelegate(new fg9(this, (byte) 2));
-        addView(wk9Var, uxe.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    static {
+        gdc.h(new kk9());
     }
 
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.ul));
-        hashSet.add(Integer.valueOf(ctb.wl));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        qm9 qm9Var = this.h;
-        erb textSelectionHelper = qm9Var != null ? qm9Var.a.getTextSelectionHelper() : null;
-        if (textSelectionHelper != null) {
-            if (this.d.getLayout() != null) {
-                canvas.save();
-                canvas.translate(r1.getPaddingLeft() + r1.getLeft(), r1.getPaddingTop() + r1.getTop());
-                textSelectionHelper.Y(canvas, this, 0);
-                canvas.restore();
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        lk9 lk9Var = (lk9) view;
+        xk0 xk0Var = (xk0) hdcVar.H;
+        rm9 rm9Var = (rm9) hdcVar.I;
+        xk9 xk9Var = lk9Var.d;
+        boolean z2 = lk9Var.f != xk0Var;
+        lk9Var.f = xk0Var;
+        lk9Var.h = rm9Var;
+        TL_iv.PageBlock pageBlock = xk0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockDetails) {
+            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+            lk9Var.c.a(pageblockdetails.open ? 0.0f : 1.0f);
+            SpannableStringBuilder r = gr9.r(pageblockdetails.title, null, true);
+            if (!xk0Var.s) {
+                xk0Var.s = true;
+                xk0Var.r = r.length() == 0 || (gr9.q(0, r.length(), r) & 1) != 0;
+            }
+            xk9Var.setAutoBold(xk0Var.r);
+            if (z2 || !String.valueOf(xk9Var.getText()).equals(gr9.l(pageblockdetails.title))) {
+                xk9Var.setTextSilently(r);
+                xk9Var.f();
             }
         }
-        super.dispatchDraw(canvas);
     }
 
-    public wk9 getEditText() {
-        return this.d;
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new lk9(context, atbVar);
     }
 
-    public xk0 getRow() {
-        return this.f;
-    }
-
-    @Override // drb
-    public final void k(ArrayList arrayList) {
-        wk9 wk9Var = this.d;
-        Layout layout = wk9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new ik9(this, layout, wk9Var.getPaddingLeft() + wk9Var.getLeft(), wk9Var.getPaddingTop() + wk9Var.getTop()));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        xk0 xk0Var = this.f;
-        if (xk0Var != null) {
-            TL_iv.PageBlock pageBlock = xk0Var.b;
-            if ((pageBlock instanceof TL_iv.pageBlockDetails) && ((TL_iv.pageBlockDetails) pageBlock).open) {
-                return;
-            }
-        }
-        canvas.drawRect(0.0f, r0 - 1, getMeasuredWidth(), getMeasuredHeight(), this.e);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setLocked(boolean z) {
-        this.d.setLocked(z);
-    }
-
-    @Override // vsb
-    public final void updateColors() {
-        this.d.updateColors();
-        int i = ctb.ul;
-        ysb ysbVar = this.a;
-        int v0 = ctb.v0(i, ysbVar);
-        AnimatedArrowDrawable animatedArrowDrawable = this.c;
-        animatedArrowDrawable.a.setColor(v0);
-        animatedArrowDrawable.invalidateSelf();
-        this.e.setColor(ctb.v0(ctb.wl, ysbVar));
+    @Override // gdc
+    public final boolean f() {
+        return false;
     }
 }

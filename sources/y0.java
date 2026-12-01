@@ -35,9 +35,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y0 implements shc {
+public final /* synthetic */ class y0 implements vhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -54,13 +54,13 @@ public final /* synthetic */ class y0 implements shc {
     /* JADX WARN: Removed duplicated region for block: B:222:0x0581  */
     /* JADX WARN: Removed duplicated region for block: B:233:0x056e  */
     /* JADX WARN: Removed duplicated region for block: B:234:0x050f  */
-    @Override // shc
+    @Override // vhc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(Object obj) {
         TLRPC.Document document;
-        h3d h3dVar;
+        i3d i3dVar;
         String str;
         String str2;
         File file;
@@ -110,7 +110,7 @@ public final /* synthetic */ class y0 implements shc {
                     }
                     document = null;
                     if (document != null) {
-                        z0Var.h.k(jq5.b(document), "24_24", jq5.c(vd4.x(document.thumbs, 24, false, null, false), document), "24_24", zw3.g(str5), null);
+                        z0Var.h.k(iq5.b(document), "24_24", iq5.c(ud4.x(document.thumbs, 24, false, null, false), document), "24_24", yw3.g(str5), null);
                         break;
                     }
                 }
@@ -141,7 +141,7 @@ public final /* synthetic */ class y0 implements shc {
                             str4 = oVar.v0[0].getWebView().getUrl();
                         }
                         String r = cw0.r(str4);
-                        oVar.Y(new ija(oVar.M, null, r, false, r, false, gl.B(oVar.i0.getBackgroundColor()) < 0.721f ? new d73() : null));
+                        oVar.Y(new jja(oVar.M, null, r, false, r, false, gl.B(oVar.i0.getBackgroundColor()) < 0.721f ? new d73() : null));
                         break;
                     } else if (num.intValue() == 6) {
                         boolean e2 = oVar.v0[0].e();
@@ -174,7 +174,7 @@ public final /* synthetic */ class y0 implements shc {
                             lg0Var2.a = true;
                             e S2 = LaunchActivity.S();
                             if (S2 != null) {
-                                S2.showAsSheet(new oj5(rwVar != null ? new ws(oVar, b5) : null, new ts(oVar, b5)), lg0Var2);
+                                S2.showAsSheet(new nj5(rwVar != null ? new ws(oVar, b5) : null, new ts(oVar, b5)), lg0Var2);
                                 break;
                             }
                         } else if (num.intValue() == 9) {
@@ -190,48 +190,48 @@ public final /* synthetic */ class y0 implements shc {
                                     if (S3 != null) {
                                         lg0 lg0Var3 = new lg0();
                                         lg0Var3.a = true;
-                                        S3.showAsSheet(new a3d(new ts(oVar, b5)), lg0Var3);
+                                        S3.showAsSheet(new b3d(new ts(oVar, b5)), lg0Var3);
                                         break;
                                     }
                                 } else {
-                                    yx0 i6 = yo8.i(oVar.M, false, 1, null);
+                                    yx0 i6 = zo8.i(oVar.M, false, 1, null);
                                     i6.t0 = false;
                                     LinearLayout linearLayout = new LinearLayout(oVar.M);
                                     linearLayout.setPadding(0, 0, 0, gl.M(4.0f));
                                     linearLayout.setOrientation(1);
-                                    mi5 mi5Var = new mi5(oVar.M, (ysb) null);
-                                    mi5Var.setText(ve6.M0(2131750561, null));
-                                    linearLayout.addView(mi5Var, uxe.t(-2, -2, 51, 3, 1, 3, 0));
-                                    linearLayout.addView(new ax(oVar, oVar.M), uxe.t(-1, -2, 51, 3, 0, 3, 0));
-                                    mi5 mi5Var2 = new mi5(oVar.M, (ysb) null);
-                                    mi5Var2.setText(ve6.M0(2131750556, null));
-                                    linearLayout.addView(mi5Var2, uxe.t(-2, -2, 51, 3, 4, 3, 2));
+                                    li5 li5Var = new li5(oVar.M, (atb) null);
+                                    li5Var.setText(ue6.M0(2131750561, null));
+                                    linearLayout.addView(li5Var, vxe.t(-2, -2, 51, 3, 1, 3, 0));
+                                    linearLayout.addView(new ax(oVar, oVar.M), vxe.t(-1, -2, 51, 3, 0, 3, 0));
+                                    li5 li5Var2 = new li5(oVar.M, (atb) null);
+                                    li5Var2.setText(ue6.M0(2131750556, null));
+                                    linearLayout.addView(li5Var2, vxe.t(-2, -2, 51, 3, 4, 3, 2));
                                     int i7 = 0;
                                     while (i7 < b4) {
                                         Activity activity2 = oVar.M;
                                         yc ycVar = new yc((Context) activity2, (byte) (z ? 1 : 0));
                                         byte b7 = b2;
-                                        int i8 = ctb.i6;
-                                        rf0 f0 = ctb.f0(ctb.w0(null, i8, false), b4, -1);
-                                        wtb M2 = aub.M(i8);
+                                        int i8 = etb.i6;
+                                        rf0 f0 = etb.f0(etb.w0(null, i8, false), b4, -1);
+                                        ytb M2 = cub.M(i8);
                                         ycVar.setBackground(f0);
-                                        aub.j(ycVar, f0, null, M2, null);
+                                        cub.j(ycVar, f0, null, M2, null);
                                         RadioButton radioButton = new RadioButton(activity2);
                                         ycVar.b = radioButton;
                                         radioButton.setSize(gl.M(20.0f));
-                                        aub.O(radioButton, ctb.D5, ctb.E5, null);
-                                        boolean z5 = ve6.a0;
-                                        ycVar.addView(radioButton, uxe.d(22, 22.0f, (z5 ? 5 : 3) | 48, z5 ? 0 : 22, 13.0f, z5 ? 22 : 0, 0.0f));
+                                        cub.O(radioButton, etb.D5, etb.E5, null);
+                                        boolean z5 = ue6.a0;
+                                        ycVar.addView(radioButton, vxe.d(22, 22.0f, (z5 ? 5 : 3) | 48, z5 ? 0 : 22, 13.0f, z5 ? 22 : 0, 0.0f));
                                         TextView textView = new TextView(activity2);
-                                        aub.X(textView, ctb.G6, null);
-                                        yo8.w(textView, 1, 16.0f, 1, 1);
+                                        cub.X(textView, etb.G6, null);
+                                        zo8.w(textView, 1, 16.0f, 1, 1);
                                         textView.setSingleLine(true);
-                                        textView.setGravity((ve6.a0 ? 5 : 3) | 16);
-                                        boolean z6 = ve6.a0;
-                                        ycVar.addView(textView, uxe.d(-1, -1.0f, (z6 ? 5 : 3) | 48, z6 ? 17 : 62, 0.0f, z6 ? 62 : 17, 0.0f));
+                                        textView.setGravity((ue6.a0 ? 5 : 3) | 16);
+                                        boolean z6 = ue6.a0;
+                                        ycVar.addView(textView, vxe.d(-1, -1.0f, (z6 ? 5 : 3) | 48, z6 ? 17 : 62, 0.0f, z6 ? 62 : 17, 0.0f));
                                         ycVarArr[i7] = ycVar;
                                         if (i7 == 0) {
-                                            String M0 = ve6.M0(2131751557, null);
+                                            String M0 = ue6.M0(2131751557, null);
                                             Typeface typeface = Typeface.DEFAULT;
                                             textView.setText(M0);
                                             textView.setTypeface(typeface);
@@ -247,7 +247,7 @@ public final /* synthetic */ class y0 implements shc {
                                         ((RadioButton) ycVarArr[i7].b).a(i7 == oVar.a, false);
                                         ycVarArr[i7].setTag(Integer.valueOf(i7));
                                         ycVarArr[i7].setOnClickListener(new us(oVar, b6));
-                                        linearLayout.addView(ycVarArr[i7], uxe.o(-1, 50));
+                                        linearLayout.addView(ycVarArr[i7], vxe.o(-1, 50));
                                         i7++;
                                         b2 = b7;
                                         b4 = 2;
@@ -258,8 +258,8 @@ public final /* synthetic */ class y0 implements shc {
                                     break;
                                 }
                             } else if (num.intValue() != 5) {
-                                if (num.intValue() == 10 && (h3dVar = oVar.v0[0].F) != null && h3dVar.b() != null) {
-                                    oVar.e(h3dVar.b(), null, 1);
+                                if (num.intValue() == 10 && (i3dVar = oVar.v0[0].F) != null && i3dVar.b() != null) {
+                                    oVar.e(i3dVar.b(), null, 1);
                                     break;
                                 }
                             } else if (oVar.v0[0].e() && oVar.v0[0].getWebView() != null) {
@@ -292,8 +292,8 @@ public final /* synthetic */ class y0 implements shc {
                             Activity activity3 = oVar.M;
                             if (activity3 != null && !activity3.isFinishing()) {
                                 if (file != null) {
-                                    String E = vd4.E(file);
-                                    Pattern pattern = io6.a;
+                                    String E = ud4.E(file);
+                                    Pattern pattern = ho6.a;
                                     gl.t2(file, null, ("diff".equalsIgnoreCase(E) || "patch".equalsIgnoreCase(E)) ? "text/x-diff" : "text/markdown", oVar.M, null, true);
                                     break;
                                 } else if (str != null) {
@@ -339,7 +339,7 @@ public final /* synthetic */ class y0 implements shc {
                         if ((uRLSpanArr.length <= 0 || length != 0 || i9 <= 0) && (uri == null || uri.getScheme() == null)) {
                             eb.b(activity4, str7);
                             yv0 webView = mVar2.getWebView();
-                            String str8 = u0a.a().b;
+                            String str8 = w0a.a().b;
                             webView.loadUrl(str8 != null ? str8 + URLEncoder.encode(str7) : null);
                             break;
                         } else {
@@ -353,7 +353,7 @@ public final /* synthetic */ class y0 implements shc {
                 }
                 break;
             case 3:
-                gl.d3(new hv6((zh0) obj3, (String) obj, (Runnable) obj2, b2));
+                gl.d3(new gv6((zh0) obj3, (String) obj, (Runnable) obj2, b2));
                 break;
             case 4:
                 er0 er0Var = (er0) obj3;
@@ -378,7 +378,7 @@ public final /* synthetic */ class y0 implements shc {
                 break;
             case 5:
                 er0 er0Var2 = (er0) obj3;
-                is8 is8Var = (is8) obj2;
+                yr8 yr8Var = (yr8) obj2;
                 int[] iArr2 = (int[]) obj;
                 boolean z8 = false;
                 while (i3 < iArr2.length) {
@@ -394,8 +394,8 @@ public final /* synthetic */ class y0 implements shc {
                 while (it2.hasNext()) {
                     ((Runnable) it2.next()).run();
                 }
-                if (is8Var != null) {
-                    is8Var.run();
+                if (yr8Var != null) {
+                    yr8Var.run();
                     break;
                 }
                 break;
@@ -430,9 +430,9 @@ public final /* synthetic */ class y0 implements shc {
                             } else {
                                 int i10 = jy0Var.p;
                                 if (i10 < 0) {
-                                    i10 = ctb.d6;
+                                    i10 = etb.d6;
                                 }
-                                i = ctb.v0(i10, ix0Var.G);
+                                i = etb.v0(i10, ix0Var.G);
                             }
                             ix0Var.y(i, jy0Var.n, false);
                             ix0Var.D(jy0Var.s, false);
@@ -510,8 +510,8 @@ public final /* synthetic */ class y0 implements shc {
                                             ex0Var.d.a(i11, true);
                                         }
                                         ix0Var.C(jy0Var.z, false, jy0Var.A);
-                                        x4d x4dVar = jy0Var.a;
-                                        ix0Var.I = x4dVar == null ? x4dVar.a : bgc.t0;
+                                        z4d z4dVar = jy0Var.a;
+                                        ix0Var.I = z4dVar == null ? z4dVar.a : dgc.t0;
                                         yv0Var = jy0Var.b;
                                         if (yv0Var == null) {
                                             yv0Var.onResume();
@@ -521,12 +521,12 @@ public final /* synthetic */ class y0 implements shc {
                                             ax0Var.e("setState(" + z12 + ", " + str9 + ")");
                                             ax0Var.O = z12;
                                             ax0Var.b = str9;
-                                            if (ctb.I.o() != jy0Var.D) {
+                                            if (etb.I.o() != jy0Var.D) {
                                                 ax0Var.w();
                                             }
                                         } else {
-                                            x4dVar.q = null;
-                                            x4dVar.r = 0L;
+                                            z4dVar.q = null;
+                                            z4dVar.r = 0L;
                                         }
                                         ix0Var.x(eVar, jy0Var.a);
                                         ix0Var.d0 = jy0Var.v;
@@ -534,7 +534,7 @@ public final /* synthetic */ class y0 implements shc {
                                             ix0Var.X0 = true;
                                             ix0Var.j();
                                             bw bwVar = ix0Var.Z0;
-                                            String r2 = ix0Var.o() ? ix0Var.x0.e : ogc.r(fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J)));
+                                            String r2 = ix0Var.o() ? ix0Var.x0.e : rgc.r(fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J)));
                                             String str10 = jy0Var.H;
                                             ix0Var.Y0 = str10;
                                             bwVar.a(r2, str10);
@@ -557,8 +557,8 @@ public final /* synthetic */ class y0 implements shc {
                             if (jpVar != null) {
                             }
                             ix0Var.C(jy0Var.z, false, jy0Var.A);
-                            x4d x4dVar2 = jy0Var.a;
-                            ix0Var.I = x4dVar2 == null ? x4dVar2.a : bgc.t0;
+                            z4d z4dVar2 = jy0Var.a;
+                            ix0Var.I = z4dVar2 == null ? z4dVar2.a : dgc.t0;
                             yv0Var = jy0Var.b;
                             if (yv0Var == null) {
                             }
@@ -612,7 +612,7 @@ public final /* synthetic */ class y0 implements shc {
                 break;
             case 13:
                 kh1 kh1Var = (kh1) obj3;
-                shc shcVar = (shc) obj2;
+                vhc vhcVar = (vhc) obj2;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 boolean startsWith = tL_error.text.startsWith("FLOOD_WAIT");
                 String str11 = tL_error.text;
@@ -622,7 +622,7 @@ public final /* synthetic */ class y0 implements shc {
                     kh1Var.b = true;
                 }
                 kh1Var.a = false;
-                shcVar.a(kh1Var);
+                vhcVar.a(kh1Var);
                 break;
             case 14:
                 ki1 ki1Var = (ki1) obj3;
@@ -637,7 +637,7 @@ public final /* synthetic */ class y0 implements shc {
                         chat.level = i12;
                     }
                 }
-                ki1Var.d1(true);
+                ki1Var.e1(true);
                 o51 o51Var = ki1Var.Q;
                 if (o51Var != null) {
                     o51Var.setLoading(false);
@@ -650,7 +650,7 @@ public final /* synthetic */ class y0 implements shc {
                 View view2 = (View) obj;
                 if (view2 instanceof ai1) {
                     ai1 ai1Var = (ai1) view2;
-                    ai1Var.setBackgroundColor(ctb.v0(ctb.d6, bi1Var.a));
+                    ai1Var.setBackgroundColor(etb.v0(etb.d6, bi1Var.a));
                     bi1Var.b.getClass();
                     int S4 = RecyclerView.S(view2);
                     if (wf7Var != null) {
@@ -664,16 +664,16 @@ public final /* synthetic */ class y0 implements shc {
                 }
                 break;
             case 16:
-                p76 p76Var = (p76) obj2;
-                p76Var.m1((kh1) obj);
-                ((wj1) obj3).m0.showDialog(p76Var);
+                o76 o76Var = (o76) obj2;
+                o76Var.m1((kh1) obj);
+                ((wj1) obj3).m0.showDialog(o76Var);
                 break;
             case 17:
                 ov1 ov1Var2 = (ov1) obj3;
                 ov1Var2.getClass();
                 TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages = new TLRPC.TL_messages_sendQuickReplyMessages();
                 tL_messages_sendQuickReplyMessages.peer = ov1Var2.getMessagesController().j1(ov1Var2.l6);
-                tL_messages_sendQuickReplyMessages.shortcut_id = ((q59) obj2).a;
+                tL_messages_sendQuickReplyMessages.shortcut_id = ((s59) obj2).a;
                 ov1Var2.getConnectionsManager().sendRequest(tL_messages_sendQuickReplyMessages, null);
                 as1 as1Var2 = ov1Var2.a0;
                 if (as1Var2 != null) {
@@ -684,14 +684,14 @@ public final /* synthetic */ class y0 implements shc {
             case 18:
                 ov1 ov1Var3 = (ov1) obj3;
                 ov1Var3.getClass();
-                lca b8 = lca.b((String) obj2, ov1Var3.l6, ov1Var3.F5, ov1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
-                b8.K = ov1Var3.W6();
+                mca b8 = mca.b((String) obj2, ov1Var3.l6, ov1Var3.F5, ov1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
+                b8.K = ov1Var3.X6();
                 b8.Q = ((Long) obj).longValue();
-                b8.R = ov1Var3.i7();
+                b8.R = ov1Var3.j7();
                 b8.T = ov1Var3.y5;
                 ov1Var3.getSendMessagesHelper().q0(b8);
                 ov1Var3.a0.setFieldText("");
-                ov1Var3.C7(false);
+                ov1Var3.D7(false);
                 break;
             case 19:
                 ov1 ov1Var4 = (ov1) obj3;
@@ -701,11 +701,11 @@ public final /* synthetic */ class y0 implements shc {
                     ij.I(ov1Var4.getParentActivity(), ov1Var4.l6, new he((Object) ov1Var4, (Object) botInlineResult, (Object) l, (byte) 12), ov1Var4.Da);
                     break;
                 } else {
-                    ov1Var4.yb(botInlineResult, true, 0, l.longValue());
+                    ov1Var4.zb(botInlineResult, true, 0, l.longValue());
                     break;
                 }
             case 20:
-                ((ov1) obj3).O9((xg5[]) obj2, (ix5) obj);
+                ((ov1) obj3).P9((wg5[]) obj2, (hx5) obj);
                 break;
             case 21:
                 ov1 ov1Var5 = (ov1) obj3;
@@ -718,20 +718,20 @@ public final /* synthetic */ class y0 implements shc {
                 hdVarArr[0] = null;
                 if (tL_statsPollStats != null) {
                     if (tL_statsPollStats.votes_graph instanceof TL_stats.TL_statsGraphError) {
-                        et2.u(null, 2131746876, p31.b0(ov1Var5), R.raw.timer_toast, 24);
+                        et2.u(null, 2131746874, p31.b0(ov1Var5), R.raw.timer_toast, 24);
                         break;
                     } else {
-                        new cn8(ov1Var5.getParentActivity(), ov1Var5.Da, tL_statsPollStats).show();
+                        new dn8(ov1Var5.getParentActivity(), ov1Var5.Da, tL_statsPollStats).show();
                         break;
                     }
                 }
                 break;
             case 22:
                 ov1 ov1Var6 = (ov1) obj3;
-                a87 a87Var = (a87) obj2;
+                z77 z77Var = (z77) obj2;
                 TLRPC.SuggestedPost c = ((la7) obj).c();
-                if (a87Var != null && a87Var.k != null) {
-                    ov1Var6.getMessagesController().e(a87Var, c);
+                if (z77Var != null && z77Var.k != null) {
+                    ov1Var6.getMessagesController().e(z77Var, c);
                     break;
                 }
                 break;
@@ -740,23 +740,23 @@ public final /* synthetic */ class y0 implements shc {
                 ((xj1) obj2).run();
                 break;
             case 24:
-                q59 q59Var = (q59) obj2;
+                s59 s59Var = (s59) obj2;
                 String str12 = (String) obj;
                 ov1 ov1Var7 = ((cr1) obj3).b;
-                if (q59Var != null) {
+                if (s59Var != null) {
                     i2 = ((e) ov1Var7).currentAccount;
-                    r59.f(i2).k(q59Var.a, str12);
+                    t59.f(i2).k(s59Var.a, str12);
                 }
                 ov1Var7.f4 = str12;
                 ov1Var7.p1.setTitle(str12);
                 break;
             case 25:
-                a87 a87Var2 = (a87) obj2;
+                z77 z77Var2 = (z77) obj2;
                 Long l2 = (Long) obj;
                 ov1 ov1Var8 = ((yu1) obj3).a;
-                if (ov1Var8.q5()) {
-                    lca b9 = lca.b(a87Var2.C0(), ov1Var8.l6, ov1Var8.F5, ov1Var8.m4, null, false, null, null, null, true, 0, 0, null, false);
-                    b9.K = ov1Var8.W6();
+                if (ov1Var8.r5()) {
+                    mca b9 = mca.b(z77Var2.C0(), ov1Var8.l6, ov1Var8.F5, ov1Var8.m4, null, false, null, null, null, true, 0, 0, null, false);
+                    b9.K = ov1Var8.X6();
                     b9.W = l2.longValue();
                     ov1Var8.getSendMessagesHelper().q0(b9);
                     break;
@@ -792,11 +792,11 @@ public final /* synthetic */ class y0 implements shc {
                 ov1 ov1Var10 = yu1Var.a;
                 if (booleanValue) {
                     ov1Var10.getMessagesController().S4(true);
-                    p31.b0(ov1Var10).P(R.raw.chats_infotip, gl.E2(gl.O2(ve6.M0(2131745294, null), -1, 2, new hu1(yu1Var, b3), null), true)).k(true);
+                    p31.b0(ov1Var10).P(R.raw.chats_infotip, gl.E2(gl.O2(ue6.M0(2131745292, null), -1, 2, new hu1(yu1Var, b3), null), true)).k(true);
                     y0Var.a(Boolean.TRUE);
                     break;
                 } else {
-                    p31.b0(ov1Var10).I(R.raw.error, ve6.M0(2131754296, null), ve6.M0(2131754297, null)).j();
+                    p31.b0(ov1Var10).I(R.raw.error, ue6.M0(2131754296, null), ue6.M0(2131754297, null)).j();
                     break;
                 }
             case 28:
@@ -806,7 +806,7 @@ public final /* synthetic */ class y0 implements shc {
             default:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
                 int i13 = ChatActivityEnterView.X7;
-                ((shc) obj2).a((CharSequence) obj);
+                ((vhc) obj2).a((CharSequence) obj);
                 iy1 iy1Var = chatActivityEnterView.F0;
                 Editable text = iy1Var != null ? iy1Var.getText() : null;
                 chatActivityEnterView.P6 = text != null ? text.toString() : null;

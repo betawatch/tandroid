@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class xk4 {
     public final String a;
@@ -17,8 +17,8 @@ public final class xk4 {
     public final String h;
 
     public xk4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
-        int i = fib.a;
-        w1f.j("ApplicationId must be set.", !(str == null || str.trim().isEmpty()));
+        int i = gib.a;
+        x1f.j("ApplicationId must be set.", !(str == null || str.trim().isEmpty()));
         this.b = str;
         this.a = str2;
         this.c = str3;
@@ -51,14 +51,14 @@ public final class xk4 {
     }
 
     public final String toString() {
-        ap4 ap4Var = new ap4(this);
-        ap4Var.a(this.b, "applicationId");
-        ap4Var.a(this.a, "apiKey");
-        ap4Var.a(this.c, "databaseUrl");
-        ap4Var.a(this.e, "gcmSenderId");
-        ap4Var.a(this.f, "storageBucket");
-        ap4Var.a(this.g, "recaptchaSiteKey");
-        ap4Var.a(this.h, "projectId");
-        return ap4Var.toString();
+        zo4 zo4Var = new zo4(this);
+        zo4Var.a(this.b, "applicationId");
+        zo4Var.a(this.a, "apiKey");
+        zo4Var.a(this.c, "databaseUrl");
+        zo4Var.a(this.e, "gcmSenderId");
+        zo4Var.a(this.f, "storageBucket");
+        zo4Var.a(this.g, "recaptchaSiteKey");
+        zo4Var.a(this.h, "projectId");
+        return zo4Var.toString();
     }
 }

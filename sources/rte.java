@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class rte implements gv7 {
+public final class rte implements hv7 {
     public static final rte a = new rte();
+    public static final pc4 b = new pc4("appId", m00.n(psb.r(vud.class, new ntd(1))));
+    public static final pc4 c = new pc4("appVersion", m00.n(psb.r(vud.class, new ntd(2))));
+    public static final pc4 d = new pc4("firebaseProjectId", m00.n(psb.r(vud.class, new ntd(3))));
+    public static final pc4 e = new pc4("mlSdkVersion", m00.n(psb.r(vud.class, new ntd(4))));
+    public static final pc4 f = new pc4("tfliteSchemaVersion", m00.n(psb.r(vud.class, new ntd(5))));
+    public static final pc4 g = new pc4("gcmSenderId", m00.n(psb.r(vud.class, new ntd(6))));
+    public static final pc4 h = new pc4("apiKey", m00.n(psb.r(vud.class, new ntd(7))));
+    public static final pc4 i = new pc4("languages", m00.n(psb.r(vud.class, new ntd(8))));
+    public static final pc4 j = new pc4("mlSdkInstanceId", m00.n(psb.r(vud.class, new ntd(9))));
+    public static final pc4 k = new pc4("isClearcutClient", m00.n(psb.r(vud.class, new ntd(10))));
+    public static final pc4 l = new pc4("isStandaloneMlkit", m00.n(psb.r(vud.class, new ntd(11))));
+    public static final pc4 m = new pc4("isJsonLogging", m00.n(psb.r(vud.class, new ntd(12))));
+    public static final pc4 n = new pc4("buildLevel", m00.n(psb.r(vud.class, new ntd(13))));
+    public static final pc4 o = new pc4("optionalModuleVersion", m00.n(psb.r(vud.class, new ntd(14))));
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // t44
+    public final void a(Object obj, Object obj2) {
+        mbf mbfVar = (mbf) obj;
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.a(b, mbfVar.a);
+        iv7Var.a(c, mbfVar.b);
+        iv7Var.a(d, null);
+        iv7Var.a(e, mbfVar.c);
+        iv7Var.a(f, mbfVar.d);
+        iv7Var.a(g, null);
+        iv7Var.a(h, null);
+        iv7Var.a(i, mbfVar.e);
+        iv7Var.a(j, mbfVar.f);
+        iv7Var.a(k, mbfVar.g);
+        iv7Var.a(l, mbfVar.h);
+        iv7Var.a(m, mbfVar.i);
+        iv7Var.a(n, mbfVar.j);
+        iv7Var.a(o, mbfVar.k);
     }
 }

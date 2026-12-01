@@ -1,26 +1,98 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import org.telegram.messenger.a;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public abstract class txe {
-    public static boolean a(j56 j56Var) {
-        Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(j56Var.a(context));
-        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && j56Var == j56.h);
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class txe implements Cloneable {
+    public final xxe a;
+    public xxe b;
+    public boolean c = false;
+
+    public txe(xxe xxeVar) {
+        this.a = xxeVar;
+        this.b = (xxe) xxeVar.d(4);
     }
 
-    public static void b(j56 j56Var) {
-        Context context = a.b;
-        PackageManager packageManager = context.getPackageManager();
-        j56[] values = j56.values();
-        int length = values.length;
-        for (int i = 0; i < length; i++) {
-            j56 j56Var2 = values[i];
-            packageManager.setComponentEnabledSetting(j56Var2.a(context), j56Var2 == j56Var ? 1 : 2, 1);
+    public static void b(xxe xxeVar, xxe xxeVar2) {
+        o6f o6fVar = o6f.c;
+        o6fVar.getClass();
+        o6fVar.a(xxeVar.getClass()).d(xxeVar, xxeVar2);
+    }
+
+    public final void a(xxe xxeVar) {
+        if (this.c) {
+            d();
+            this.c = false;
         }
+        b(this.b, xxeVar);
+    }
+
+    public final void c(byte[] bArr, int i, bve bveVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        try {
+            o6f o6fVar = o6f.c;
+            xxe xxeVar = this.b;
+            o6fVar.getClass();
+            g7f a = o6fVar.a(xxeVar.getClass());
+            xxe xxeVar2 = this.b;
+            eld eldVar = new eld();
+            bveVar.getClass();
+            a.c(xxeVar2, bArr, 0, i, eldVar);
+        } catch (pze e) {
+            throw e;
+        } catch (IOException e2) {
+            nic.g("Reading from byte array should not throw IOException.", e2);
+        } catch (IndexOutOfBoundsException unused) {
+            throw pze.a();
+        }
+    }
+
+    public final /* synthetic */ Object clone() {
+        txe txeVar = (txe) this.a.d(5);
+        txeVar.a(e());
+        return txeVar;
+    }
+
+    public final void d() {
+        xxe xxeVar = (xxe) this.b.d(4);
+        b(xxeVar, this.b);
+        this.b = xxeVar;
+    }
+
+    public final xxe e() {
+        boolean z = this.c;
+        xxe xxeVar = this.b;
+        if (z) {
+            return xxeVar;
+        }
+        o6f o6fVar = o6f.c;
+        o6fVar.getClass();
+        o6fVar.a(xxeVar.getClass()).b(xxeVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final xxe f() {
+        xxe e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
+            } else {
+                o6f o6fVar = o6f.c;
+                o6fVar.getClass();
+                z = o6fVar.a(e.getClass()).a(e);
+                e.d(2);
+            }
+        }
+        if (z) {
+            return e;
+        }
+        throw new cr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

@@ -1,348 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class mz3 extends FrameLayout {
-    public final /* synthetic */ uz3 E;
-    public final Paint a;
-    private Path b;
-    public Boolean c;
-    public boolean d;
-    public final SparseArray e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final lm s;
-    public ImageReceiver w;
-    public boolean x;
-    public final lm y;
+public final class mz3 extends View {
+    public kq5[] a;
+    public ml b;
+    public gm c;
+    public ValueAnimator d;
+    public float e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mz3(uz3 uz3Var, Context context) {
-        super(context);
-        this.E = uz3Var;
-        this.a = new Paint();
-        this.b = new Path();
-        this.c = null;
-        this.e = new SparseArray();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        q53 q53Var = q53.h;
-        this.s = new lm(this, 0L, 350L, q53Var);
-        this.y = new lm(this, 0L, 320L, q53Var);
+    public TLRPC.Document getDocument() {
+        gm gmVar = this.c;
+        if (gmVar == null) {
+            return null;
+        }
+        TLRPC.Document document = gmVar.document;
+        if (document != null) {
+            return document;
+        }
+        return vl.e(dgc.t0, gmVar.getDocumentId());
     }
 
-    public final void a() {
-        gm[] gmVarArr;
-        uz3 uz3Var = this.E;
-        gw gwVar = uz3Var.m1;
-        if (gwVar == null) {
-            gmVarArr = new gm[0];
-        } else {
-            gm[] gmVarArr2 = new gm[gwVar.getChildCount()];
-            for (int i = 0; i < gwVar.getChildCount(); i++) {
-                View childAt = gwVar.getChildAt(i);
-                if (childAt instanceof nz3) {
-                    gmVarArr2[i] = ((nz3) childAt).c;
-                }
-            }
-            gmVarArr = gmVarArr2;
-        }
-        uz3Var.h1 = gm.update(3, this, gmVarArr, (LongSparseArray<vl>) uz3Var.h1);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(gl.M(2.0f), gl.M(2.0f), gl.M(2.0f), gl.M(2.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        SparseArray sparseArray;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        lz3 lz3Var;
-        float f3;
-        float f4;
-        gm gmVar;
-        PorterDuffColorFilter porterDuffColorFilter;
-        Canvas canvas2 = canvas;
-        uz3 uz3Var = this.E;
-        fj2 fj2Var = uz3Var.v1;
-        gw gwVar = uz3Var.m1;
-        if (this.d) {
-            int v0 = ctb.v0(ctb.h5, uz3Var.H0);
-            Paint paint = this.a;
-            paint.setColor(v0);
-            ctb.m(paint);
-            this.b.reset();
-            float y0 = uz3Var.y0();
-            float d = this.s.d(y0 <= ((float) uz3Var.b.getPaddingTop()));
-            float f5 = 0.0f;
-            float S1 = gl.S1(y0, 0.0f, d);
-            if (this.w != null) {
-                float M = gl.M(140.0f);
-                float M2 = gl.M(20.0f);
-                if (S1 < M + M2) {
-                    this.x = false;
-                }
-                f = 20.0f;
-                f2 = 2.0f;
-                this.w.setAlpha(this.y.d(this.x));
-                float alpha = this.w.getAlpha();
-                ImageReceiver imageReceiver = this.w;
-                if (alpha > 0.0f) {
-                    float alpha2 = ((imageReceiver.getAlpha() * 0.4f) + 0.6f) * M;
-                    float f6 = (S1 - M2) - (M / 2.0f);
-                    float f7 = alpha2 / 2.0f;
-                    this.w.i0((getWidth() / 2.0f) - f7, f6 - f7, alpha2, alpha2);
-                    this.w.h(canvas2, null);
-                } else {
-                    imageReceiver.K();
-                    this.w = null;
-                }
-            } else {
-                f = 20.0f;
-                f2 = 2.0f;
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.d) != null) {
+                valueAnimator.removeAllListeners();
+                this.d.cancel();
             }
-            float f8 = 1.0f;
-            float M3 = gl.M((1.0f - d) * 14.0f);
-            RectF rectF = gl.P;
-            rectF.set(getPaddingLeft(), S1, getWidth() - getPaddingRight(), getBottom() + M3);
-            this.b.addRoundRect(rectF, M3, M3, Path.Direction.CW);
-            canvas2.drawPath(this.b, paint);
-            boolean z = d > 0.5f;
-            Boolean bool = this.c;
-            if (bool == null || z != bool.booleanValue()) {
-                this.c = Boolean.valueOf(z);
-                uz3Var.E0(z);
+            if (z) {
+                return;
             }
-            ctb.s0.setColor(ctb.v0(ctb.zj, uz3Var.H0));
-            ctb.s0.setAlpha((int) (aze.a(S1 / gl.M(f), 0.0f, 1.0f) * ctb.s0.getAlpha()));
-            int M4 = gl.M(36.0f);
-            float M5 = S1 + gl.M(10.0f);
-            rectF.set((getMeasuredWidth() - M4) / 2, M5, (getMeasuredWidth() + M4) / 2, gl.M(4.0f) + M5);
-            canvas2.drawRoundRect(rectF, gl.M(f2), gl.M(f2), ctb.s0);
-            uz3Var.o1.setVisibility((gwVar.canScrollVertically(1) || uz3Var.r1.getVisibility() == 0) ? 0 : 4);
-            if (gwVar != null) {
-                canvas2.save();
-                canvas2.translate(gwVar.getLeft(), gwVar.getY() + 0.0f);
-                canvas2.clipRect(0, 0, gwVar.getWidth(), gwVar.getHeight());
-                float f9 = 255.0f;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, gwVar.getWidth(), gwVar.getHeight(), (int) (gwVar.getAlpha() * 255.0f), 31);
-                int i = 0;
-                while (true) {
-                    sparseArray = this.e;
-                    int size = sparseArray.size();
-                    arrayList = this.n;
-                    if (i >= size) {
-                        break;
-                    }
-                    ArrayList arrayList3 = (ArrayList) sparseArray.valueAt(i);
-                    arrayList3.clear();
-                    arrayList.add(arrayList3);
-                    i++;
-                }
-                sparseArray.clear();
-                int i2 = 0;
-                while (i2 < gwVar.getChildCount()) {
-                    View childAt = gwVar.getChildAt(i2);
-                    if (childAt instanceof nz3) {
-                        nz3 nz3Var = (nz3) childAt;
-                        if (nz3Var.isPressed()) {
-                            float f10 = nz3Var.e;
-                            if (f10 != f8) {
-                                nz3Var.e = Utilities.i(f10 + 0.16f, f8, f5);
-                                nz3Var.invalidate();
-                            }
-                        }
-                        if (uz3Var.h1 == null || (gmVar = nz3Var.c) == null) {
-                            f3 = f8;
-                        } else {
-                            f3 = f8;
-                            vl vlVar = (vl) uz3Var.h1.get(gmVar.getDocumentId());
-                            if (vlVar != null) {
-                                int v02 = ctb.v0(ctb.G6, uz3Var.H0);
-                                if (v02 != uz3Var.K1 || (porterDuffColorFilter = uz3Var.J1) == null) {
-                                    uz3Var.K1 = v02;
-                                    f4 = f9;
-                                    porterDuffColorFilter = new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN);
-                                    uz3Var.J1 = porterDuffColorFilter;
-                                } else {
-                                    f4 = f9;
-                                }
-                                vlVar.setColorFilter(porterDuffColorFilter);
-                                ArrayList arrayList4 = (ArrayList) sparseArray.get(childAt.getTop());
-                                if (arrayList4 == null) {
-                                    arrayList4 = !arrayList.isEmpty() ? (ArrayList) of4.m(1, arrayList) : new ArrayList();
-                                    sparseArray.put(childAt.getTop(), arrayList4);
-                                }
-                                arrayList4.add(nz3Var);
-                            }
-                        }
-                        f4 = f9;
-                    } else {
-                        f3 = f8;
-                        f4 = f9;
-                        canvas2.save();
-                        canvas2.translate(childAt.getLeft(), childAt.getTop());
-                        childAt.draw(canvas2);
-                        canvas2.restore();
-                    }
-                    i2++;
-                    f8 = f3;
-                    f9 = f4;
-                    f5 = 0.0f;
-                }
-                float f11 = f8;
-                float f12 = f9;
-                ArrayList arrayList5 = this.h;
-                arrayList5.clear();
-                ArrayList arrayList6 = this.f;
-                arrayList5.addAll(arrayList6);
-                arrayList6.clear();
-                long currentTimeMillis = System.currentTimeMillis();
-                int i3 = 0;
-                while (true) {
-                    int size2 = sparseArray.size();
-                    arrayList2 = this.r;
-                    if (i3 >= size2) {
-                        break;
-                    }
-                    ArrayList arrayList7 = (ArrayList) sparseArray.valueAt(i3);
-                    View view = (View) arrayList7.get(0);
-                    gwVar.getClass();
-                    int S = RecyclerView.S(view);
-                    SparseArray sparseArray2 = sparseArray;
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= arrayList5.size()) {
-                            lz3Var = null;
-                            break;
-                        } else {
-                            if (((lz3) arrayList5.get(i4)).N == S) {
-                                lz3Var = (lz3) arrayList5.get(i4);
-                                arrayList5.remove(i4);
-                                break;
-                            }
-                            i4++;
-                        }
-                    }
-                    if (lz3Var == null) {
-                        if (arrayList2.isEmpty()) {
-                            lz3Var = new lz3(this);
-                            lz3Var.l(7);
-                        } else {
-                            lz3Var = (lz3) of4.m(1, arrayList2);
-                        }
-                        lz3Var.N = S;
-                        lz3Var.e();
-                    }
-                    arrayList6.add(lz3Var);
-                    lz3Var.O = arrayList7;
-                    canvas2.save();
-                    canvas2.translate(0.0f, view.getY() + view.getPaddingTop());
-                    lz3 lz3Var2 = lz3Var;
-                    Canvas canvas3 = canvas2;
-                    lz3Var2.a(canvas3, currentTimeMillis, getMeasuredWidth(), view.getMeasuredHeight() - view.getPaddingBottom(), 1.0f);
-                    canvas2 = canvas3;
-                    canvas2.restore();
-                    i3++;
-                    sparseArray = sparseArray2;
-                }
-                for (int i5 = 0; i5 < arrayList5.size(); i5++) {
-                    if (arrayList2.size() < 3) {
-                        arrayList2.add((lz3) arrayList5.get(i5));
-                        ((lz3) arrayList5.get(i5)).O = null;
-                        ((lz3) arrayList5.get(i5)).k();
-                    } else {
-                        ((lz3) arrayList5.get(i5)).f();
-                    }
-                }
-                arrayList5.clear();
-                canvas2.restore();
-                canvas2.restore();
-                if (gwVar.getAlpha() < f11) {
-                    int width = getWidth() / 2;
-                    int height = (getHeight() + ((int) M5)) / 2;
-                    int M6 = gl.M(16.0f);
-                    fj2Var.setAlpha((int) ((f11 - gwVar.getAlpha()) * f12));
-                    fj2Var.setBounds(width - M6, height - M6, width + M6, height + M6);
-                    fj2Var.draw(canvas2);
-                    invalidate();
-                }
+            float f = this.e;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.d = ofFloat;
+                ofFloat.addUpdateListener(new ts1(this, (byte) 23));
+                this.d.addListener(new rh2(this, (byte) 18));
+                m00.o(5.0f, this.d);
+                this.d.setDuration(350L);
+                this.d.start();
             }
-            super.dispatchDraw(canvas);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            uz3 uz3Var = this.E;
-            if (y < uz3Var.y0() - gl.M(6.0f)) {
-                uz3Var.dismiss();
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d = true;
-        ImageReceiver imageReceiver = this.w;
-        if (imageReceiver != null) {
-            imageReceiver.I();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        ArrayList arrayList;
-        super.onDetachedFromWindow();
-        int i = 0;
-        this.d = false;
-        int i2 = 0;
-        while (true) {
-            arrayList = this.f;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            ((lz3) arrayList.get(i2)).f();
-            i2++;
-        }
-        while (true) {
-            ArrayList arrayList2 = this.r;
-            if (i >= arrayList2.size()) {
-                break;
-            }
-            ((lz3) arrayList2.get(i)).f();
-            i++;
-        }
-        arrayList.clear();
-        gm.release(this, (LongSparseArray<vl>) this.E.h1);
-        ImageReceiver imageReceiver = this.w;
-        if (imageReceiver != null) {
-            imageReceiver.K();
         }
     }
 }

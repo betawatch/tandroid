@@ -1,57 +1,84 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
 import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ria implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final Rect b;
-    public final /* synthetic */ ija c;
+public final class ria implements kr7 {
+    public final /* synthetic */ TLRPC.Dialog a;
+    public final /* synthetic */ AtomicReference b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ jja d;
 
-    public ria(ija ijaVar, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = ijaVar;
-                this.b = new Rect();
-                break;
-            default:
-                this.c = ijaVar;
-                this.b = new Rect();
-                break;
-        }
+    public ria(jja jjaVar, TLRPC.Dialog dialog, AtomicReference atomicReference, View view) {
+        this.d = jjaVar;
+        this.a = dialog;
+        this.b = atomicReference;
+        this.c = view;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        m8 m8Var;
-        m8 m8Var2;
-        byte b = this.a;
-        ija ijaVar = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                if (motionEvent.getActionMasked() == 0 && (m8Var = ijaVar.A2) != null && m8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        ijaVar.A2.d(true);
-                        break;
-                    }
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        jja jjaVar = this.d;
+        ub9 ub9Var = jjaVar.v1;
+        hja hjaVar = jjaVar.C1;
+        a aVar = jjaVar.q2;
+        long longValue = ((Long) objArr[0]).longValue();
+        TLRPC.Dialog dialog = this.a;
+        if (longValue == (-dialog.id)) {
+            ArrayList arrayList = hjaVar.f;
+            AtomicReference atomicReference = this.b;
+            boolean z = (arrayList == null && fg7.s1(jjaVar.a).h4.l(-dialog.id) != null) || atomicReference.get() == null;
+            hjaVar.f = fg7.s1(jjaVar.a).h4.l(-dialog.id);
+            hjaVar.d = rgc.w(fg7.s1(jjaVar.a).X1(Long.valueOf(dialog.id)));
+            hjaVar.e = rgc.x(fg7.s1(jjaVar.a).X1(Long.valueOf(dialog.id)));
+            if (z) {
+                hjaVar.f();
+            }
+            if (hjaVar.f != null) {
+                or7.f(jjaVar.a).n(this, or7.t5);
+            }
+            if (z) {
+                ub9Var.setVisibility(0);
+                ub9Var.setAlpha(0.0f);
+                aVar.setVisibility(0);
+                aVar.setAlpha(0.0f);
+                if (rgc.w(fg7.s1(jjaVar.a).X1(Long.valueOf(dialog.id)))) {
+                    aVar.setTitle(bh3.t(fg7.s1(jjaVar.a).X1(Long.valueOf(dialog.id))));
+                    aVar.setSubtitle(ue6.M0(2131745387, null));
+                } else if (ae2.o0(jjaVar.a, dialog.id)) {
+                    int i3 = jjaVar.a;
+                    aVar.setTitle(qq4.j(i3, fg7.s1(i3).M0(Long.valueOf(-dialog.id)), false));
+                    aVar.setSubtitle(ue6.M0(2131745387, null));
+                } else {
+                    aVar.setTitle(fg7.s1(jjaVar.a).M0(Long.valueOf(-dialog.id)).title);
+                    aVar.setSubtitle(ue6.M0(2131745367, null));
                 }
-                break;
-            default:
-                if (motionEvent.getActionMasked() == 0 && (m8Var2 = ijaVar.A2) != null && m8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        ijaVar.A2.d(true);
-                        break;
-                    }
+                jjaVar.D2 = jjaVar.C2;
+                uua uuaVar = jjaVar.s2;
+                if (uuaVar != null) {
+                    uuaVar.d();
                 }
-                break;
+                int[] iArr = new int[2];
+                uua uuaVar2 = new uua(new vm4(0.0f));
+                vua vuaVar = new vua(1000.0f);
+                ov1 ov1Var = jjaVar.W1;
+                vuaVar.b((ov1Var == null || !ov1Var.b) ? 800.0f : 10.0f);
+                vuaVar.a(1.0f);
+                uuaVar2.m = vuaVar;
+                jjaVar.s2 = uuaVar2;
+                uuaVar2.b(new bia(this, this.c, iArr, (byte) 1));
+                jjaVar.s2.a(new tw0(this, (byte) 12));
+                jjaVar.s2.h();
+                if (atomicReference.get() != null) {
+                    gl.r((Runnable) atomicReference.get());
+                    atomicReference.set(null);
+                }
+            }
         }
-        return false;
     }
 }

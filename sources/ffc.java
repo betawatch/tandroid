@@ -1,126 +1,122 @@
 // default package
 
-import java.lang.reflect.Field;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class ffc {
-    public final Unsafe a;
+public final class ffc extends hfc {
+    public final /* synthetic */ byte b;
 
-    public double A(Object obj, long j) {
-        return this.a.getDouble(obj, j);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ffc(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public byte B(long j, Object obj) {
-        return this.a.getByte(obj, j);
-    }
-
-    public boolean a(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public double b(long j, Object obj) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public float c(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public void d(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public void e(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
-    }
-
-    public void f(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    public void g(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    public boolean h() {
-        Unsafe unsafe = this.a;
-        if (unsafe == null) {
-            return false;
+    @Override // hfc
+    public final boolean a(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (ifc.g) {
+                    break;
+                } else if (((byte) ((ifc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & or7.d4)) != 0) {
+                }
+                break;
+            default:
+                if (ifc.g) {
+                    break;
+                } else if (((byte) ((ifc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & or7.d4)) != 0) {
+                }
+                break;
         }
-        try {
-            Class<?> cls = unsafe.getClass();
-            cls.getMethod("objectFieldOffset", Field.class);
-            cls.getMethod("arrayBaseOffset", Class.class);
-            cls.getMethod("arrayIndexScale", Class.class);
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getInt", Object.class, cls2);
-            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
-            cls.getMethod("getLong", Object.class, cls2);
-            cls.getMethod("putLong", Object.class, cls2, cls2);
-            cls.getMethod("getObject", Object.class, cls2);
-            cls.getMethod("putObject", Object.class, cls2, Object.class);
-            return true;
-        } catch (Throwable th) {
-            gfc.i(th);
-            return false;
+        return ifc.e(j, obj);
+    }
+
+    @Override // hfc
+    public final double b(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Double.longBitsToDouble(this.a.getLong(obj, j));
+    }
+
+    @Override // hfc
+    public final float c(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Float.intBitsToFloat(this.a.getInt(obj, j));
+    }
+
+    @Override // hfc
+    public final void d(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!ifc.g) {
+                    ifc.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    ifc.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!ifc.g) {
+                    ifc.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    ifc.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
         }
     }
 
-    public abstract boolean i();
-
-    public byte j(long j, Object obj) {
-        return this.a.getByte(obj, j);
+    @Override // hfc
+    public final void e(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!ifc.g) {
+                    ifc.l(j, obj, b);
+                    break;
+                } else {
+                    ifc.k(j, obj, b);
+                    break;
+                }
+            default:
+                if (!ifc.g) {
+                    ifc.l(j, obj, b);
+                    break;
+                } else {
+                    ifc.k(j, obj, b);
+                    break;
+                }
+        }
     }
 
-    public abstract double k(Object obj, long j);
-
-    public void l(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
+    @Override // hfc
+    public final void f(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+        }
     }
 
-    public void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
+    @Override // hfc
+    public final void g(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+        }
     }
 
-    public void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    public void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public abstract float p(Object obj, long j);
-
-    public boolean q(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public float r(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public abstract void s(Object obj, long j, boolean z);
-
-    public double t(long j, Object obj) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public abstract void u(Object obj, long j, byte b);
-
-    public abstract void v(Object obj, long j, double d);
-
-    public abstract void w(Object obj, long j, float f);
-
-    public abstract boolean x(Object obj, long j);
-
-    public boolean y(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public float z(long j, Object obj) {
-        return this.a.getFloat(obj, j);
+    @Override // hfc
+    public final boolean i() {
+        byte b = this.b;
+        return false;
     }
 }

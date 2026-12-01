@@ -1,39 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class cb5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ld5 b;
-    public final /* synthetic */ jc5 c;
+public final class cb5 extends a {
+    public final /* synthetic */ ji2 I1;
+    public final /* synthetic */ jc5 J1;
 
-    public /* synthetic */ cb5(jc5 jc5Var, ld5 ld5Var, byte b) {
-        this.a = b;
-        this.c = jc5Var;
-        this.b = ld5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cb5(jc5 jc5Var, LaunchActivity launchActivity, ji2 ji2Var) {
+        super(launchActivity, null);
+        this.J1 = jc5Var;
+        this.I1 = ji2Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        jc5 jc5Var = this.c;
-        ld5 ld5Var = this.b;
-        switch (b) {
-            case 0:
-                if (ld5Var.getParent() != null) {
-                    jc5Var.b.removeView(ld5Var);
-                    break;
-                }
-                break;
-            default:
-                if (ld5Var.getParent() != null) {
-                    jc5Var.b.removeView(ld5Var);
-                    break;
-                }
-                break;
+    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+            canvas.save();
+            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - gl.M(1.0f));
+            int alpha = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+            ji2 ji2Var = this.I1;
+            ji2Var.f = alpha;
+            ji2Var.draw(canvas);
+            canvas.restore();
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.J1.b.invalidate();
         }
     }
 }

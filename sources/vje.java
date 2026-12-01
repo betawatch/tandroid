@@ -1,32 +1,26 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class vje {
-    public static final void a(qy2 qy2Var, Throwable th) {
-        Throwable runtimeException;
-        Iterator it = uy2.a.iterator();
-        while (it.hasNext()) {
-            try {
-                ((dk) it.next()).c(th);
-            } catch (Throwable th2) {
-                if (th == th2) {
-                    runtimeException = th;
-                } else {
-                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                    hqe.a(runtimeException, th);
-                }
-                Thread currentThread = Thread.currentThread();
-                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
-            }
-        }
-        try {
-            hqe.a(th, new fg3(qy2Var));
-        } catch (Throwable unused) {
-        }
-        Thread currentThread2 = Thread.currentThread();
-        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
+public final class vje extends c4 {
+    public static final Parcelable.Creator<vje> CREATOR = new a9e((byte) 14);
+    public final int a;
+    public final zod b;
+
+    public vje(int i, zod zodVar) {
+        this.a = i;
+        this.b = zodVar;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        y3f.k(parcel, 3, this.b, i);
+        y3f.s(parcel, r);
     }
 }

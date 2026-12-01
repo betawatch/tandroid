@@ -1,57 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class xx5 extends y1 {
-    public final wx5 a = new wx5();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
+import java.util.regex.Pattern;
 
-    public xx5(int i) {
-        this.c = i;
-    }
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class xx5 extends vs5 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
 
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
-
-    @Override // y1
-    public final void d() {
-        this.a.g = this.b.toString();
-    }
-
-    @Override // y1
-    public final sk0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final tl2 h(uq3 uq3Var) {
-        int i;
-        int i2 = uq3Var.e;
-        String str = uq3Var.a;
-        int length = str.length();
-        if (uq3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 >= length) {
-                    i = length - i2;
-                    break;
-                }
-                if ('$' != str.charAt(i3)) {
-                    i = i3 - i2;
-                    break;
-                }
-                i3++;
-            }
-            int i4 = this.c;
-            if (i == i4 && b1f.b(' ', str, i2 + i4, length) == length) {
-                return new tl2(-1, -1, true);
-            }
+    @Override // vs5
+    public final em6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
-        return tl2.a(uq3Var.b);
+        yx5 yx5Var = new yx5();
+        yx5Var.g = et2.m(2, 2, a);
+        return yx5Var;
+    }
+
+    @Override // vs5
+    public final char c() {
+        return '$';
     }
 }

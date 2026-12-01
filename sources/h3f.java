@@ -1,111 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.util.Log;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum h3f implements iud {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    c(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(nr7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(nr7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(nr7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(nr7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(nr7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.A1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.e3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.f3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.j3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(407),
-    d(9999);
-
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    h3f(int i) {
-        this.a = i;
-    }
-
-    @Override // iud
-    public final int zza() {
-        return this.a;
+public abstract class h3f {
+    public static void a(int i, int i2, Intent intent, Executor executor, l33 l33Var, CancellationSignal cancellationSignal) {
+        px4 px4Var;
+        String string;
+        Bundle bundle;
+        boolean z = v33.c;
+        if (i != z) {
+            Log.w("GetCredentialController", "Returned request code " + (z ? 1 : 0) + " which  does not match what was given " + i);
+            return;
+        }
+        q33 q33Var = v33.a;
+        if (i2 != -1) {
+            mx4 lx4Var = new lx4(qle.a(i2), (byte) 2);
+            if (i2 == 0) {
+                lx4Var = new jx4("activity is cancelled by the user.");
+            }
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (j43.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new f43(l33Var, lx4Var, (byte) 2));
+            return;
+        }
+        if (intent == null) {
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (j43.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new o23(l33Var, (byte) 10));
+            return;
+        }
+        int i3 = Build.VERSION.SDK_INT;
+        mx4 mx4Var = null;
+        if (i3 >= 34) {
+            px4Var = u4.d(intent);
+        } else {
+            Bundle bundleExtra = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE");
+            px4Var = (bundleExtra == null || (string = bundleExtra.getString("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_TYPE")) == null || (bundle = bundleExtra.getBundle("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_DATA")) == null) ? null : new px4(lle.a(string, bundle));
+        }
+        if (px4Var != null) {
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (j43.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new b49(l33Var, px4Var, (byte) 23));
+            return;
+        }
+        if (i3 >= 34) {
+            mx4Var = u4.c(intent);
+        } else {
+            int i4 = mx4.a;
+            Bundle bundleExtra2 = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION");
+            if (bundleExtra2 != null) {
+                String string2 = bundleExtra2.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_TYPE");
+                if (string2 == null) {
+                    te6.i("Bundle was missing exception type.");
+                    return;
+                }
+                mx4Var = fje.b(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
+            }
+        }
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (j43.a(cancellationSignal)) {
+            return;
+        }
+        executor.execute(new f43(l33Var, mx4Var, (byte) 1));
     }
 }

@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class x8f implements gv7 {
-    public static final x8f a = new x8f();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class x8f {
+    public static int a(int i) {
+        if (i == 1) {
+            return 0;
         }
-        throw null;
+        if (i == 2) {
+            return 1;
+        }
+        if (i == 4) {
+            return 2;
+        }
+        if (i == 8) {
+            return 3;
+        }
+        if (i == 16) {
+            return 4;
+        }
+        if (i == 32) {
+            return 5;
+        }
+        if (i == 64) {
+            return 6;
+        }
+        if (i == 128) {
+            return 7;
+        }
+        if (i == 256) {
+            return 8;
+        }
+        if (i == 512) {
+            return 9;
+        }
+        te6.i(nm9.j(i, "type needs to be >= FIRST and <= LAST, type="));
+        return 0;
     }
 }

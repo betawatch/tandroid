@@ -33,19 +33,19 @@ import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p implements lhc {
+public final /* synthetic */ class p implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ p(pq7 pq7Var, String str, zg7 zg7Var, Activity activity) {
+    public /* synthetic */ p(qq7 qq7Var, String str, ah7 ah7Var, Activity activity) {
         this.a = (byte) 22;
-        this.b = pq7Var;
+        this.b = qq7Var;
         this.c = str;
-        this.d = zg7Var;
+        this.d = ah7Var;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -54,7 +54,7 @@ public final /* synthetic */ class p implements lhc {
     /* JADX WARN: Removed duplicated region for block: B:391:0x0bb0  */
     /* JADX WARN: Removed duplicated region for block: B:64:0x024c  */
     /* JADX WARN: Removed duplicated region for block: B:66:0x0255  */
-    @Override // lhc
+    @Override // ohc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -63,7 +63,7 @@ public final /* synthetic */ class p implements lhc {
         e S;
         l51 l51Var;
         long j;
-        q55 q55Var;
+        p55 p55Var;
         byte[] bArr;
         l51 l51Var2;
         String str2;
@@ -91,7 +91,7 @@ public final /* synthetic */ class p implements lhc {
                 break;
             case 1:
                 f0 f0Var = (f0) this.b;
-                ysb ysbVar = (ysb) this.c;
+                atb atbVar = (atb) this.c;
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) this.d;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 f0Var.W1.setLoading(false);
@@ -99,10 +99,10 @@ public final /* synthetic */ class p implements lhc {
                     boolean equalsIgnoreCase = "TONES_SAVED_TOO_MANY".equalsIgnoreCase(tL_error.text);
                     FrameLayout frameLayout = f0Var.V1;
                     if (equalsIgnoreCase) {
-                        b1.m1(new p31(frameLayout, ysbVar), f0Var.a);
+                        b1.m1(new p31(frameLayout, atbVar), f0Var.a);
                         break;
                     } else {
-                        yo8.u(frameLayout, ysbVar, tL_error, false);
+                        zo8.u(frameLayout, atbVar, tL_error, false);
                         break;
                     }
                 } else {
@@ -115,7 +115,7 @@ public final /* synthetic */ class p implements lhc {
                                 f0Var.dismiss();
                                 S = LaunchActivity.S();
                                 if (S == null) {
-                                    p31.b0(S).p(aiComposeTone.emoji_id, ve6.M0(2131754955, null), ve6.a0(null, null, 2131754956, aiComposeTone.title)).j();
+                                    p31.b0(S).p(aiComposeTone.emoji_id, ue6.M0(2131754955, null), ue6.a0(null, null, 2131754956, aiComposeTone.title)).j();
                                     break;
                                 }
                             }
@@ -144,13 +144,13 @@ public final /* synthetic */ class p implements lhc {
                 break;
             case 3:
                 qz qzVar = (qz) this.b;
-                lj5[] lj5VarArr = (lj5[]) this.c;
+                kj5[] kj5VarArr = (kj5[]) this.c;
                 FrameLayout frameLayout2 = (FrameLayout) this.d;
                 View view = (View) obj;
                 CharSequence charSequence = (CharSequence) obj2;
-                lj5 lj5Var = lj5VarArr[0];
-                if (lj5Var != null) {
-                    lj5Var.f(true);
+                kj5 kj5Var = kj5VarArr[0];
+                if (kj5Var != null) {
+                    kj5Var.f(true);
                 }
                 SpannableStringBuilder S2 = gl.S2(charSequence);
                 float x = ((View) ((View) view.getParent()).getParent()).getX() + ((View) view.getParent()).getX() + view.getX();
@@ -167,19 +167,19 @@ public final /* synthetic */ class p implements lhc {
                         }
                     }
                 }
-                lj5 lj5Var2 = new lj5(qzVar.getContext(), 3);
-                lj5VarArr[0] = lj5Var2;
-                lj5Var2.q(true);
-                lj5Var2.n(11.0f, 8.0f, 11.0f, 7.0f);
-                lj5Var2.r(10.0f);
-                lj5Var2.u(S2);
-                lj5Var2.r0 = new tg(lj5Var2, r2 ? (byte) 1 : (byte) 0);
-                lj5Var2.setTranslationY((-gl.M(100.0f)) + y);
-                lj5Var2.h = gl.M(300.0f);
-                lj5Var2.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
-                lj5Var2.p(0.0f, x - gl.M(4.0f));
-                frameLayout2.addView(lj5Var2, uxe.e(-1, 100, 55));
-                lj5Var2.w();
+                kj5 kj5Var2 = new kj5(qzVar.getContext(), 3);
+                kj5VarArr[0] = kj5Var2;
+                kj5Var2.q(true);
+                kj5Var2.n(11.0f, 8.0f, 11.0f, 7.0f);
+                kj5Var2.r(10.0f);
+                kj5Var2.u(S2);
+                kj5Var2.r0 = new tg(kj5Var2, r2 ? (byte) 1 : (byte) 0);
+                kj5Var2.setTranslationY((-gl.M(100.0f)) + y);
+                kj5Var2.h = gl.M(300.0f);
+                kj5Var2.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
+                kj5Var2.p(0.0f, x - gl.M(4.0f));
+                frameLayout2.addView(kj5Var2, vxe.e(-1, 100, 55));
+                kj5Var2.w();
                 break;
             case 4:
                 cw0 cw0Var = (cw0) this.b;
@@ -226,7 +226,7 @@ public final /* synthetic */ class p implements lhc {
                 do1Var.a(bool, webPage);
                 break;
             case 7:
-                ((ConnectionsManager) this.b).lambda$sendRequestTypedAndProcessUpdates$5((Executor) this.c, (lhc) this.d, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                ((ConnectionsManager) this.b).lambda$sendRequestTypedAndProcessUpdates$5((Executor) this.c, (ohc) this.d, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 8:
                 final yk3 yk3Var = (yk3) this.b;
@@ -237,8 +237,8 @@ public final /* synthetic */ class p implements lhc {
                 wu0 wu0Var = new wu0((Object) yk3Var, (Object) l, (Object) ui1Var, (Object) eVar, (byte) 7);
                 et etVar = new et(yk3Var, hdVar2, l, (byte) 14);
                 final Object[] objArr6 = objArr == true ? 1 : 0;
-                shc shcVar = new shc() { // from class: oi3
-                    @Override // shc
+                vhc vhcVar = new vhc() { // from class: oi3
+                    @Override // vhc
                     public final void a(Object obj3) {
                         byte b2 = objArr6;
                         Long l2 = l;
@@ -266,15 +266,15 @@ public final /* synthetic */ class p implements lhc {
                                     runnable2.run();
                                     break;
                                 } else {
-                                    yk3Var3.getMessagesController().d5(l2.longValue(), bgc.h(yk3Var3.getAccountInstance().a).f(), te2.o0(yk3Var3.getMessagesController().M0(l2).admin_rights, yk3Var3.H.user_admin_rights), null, true, yk3Var3, false, true, null, runnable2, new sd(runnable2, (byte) 9));
+                                    yk3Var3.getMessagesController().d5(l2.longValue(), dgc.h(yk3Var3.getAccountInstance().a).f(), te2.p0(yk3Var3.getMessagesController().M0(l2).admin_rights, yk3Var3.H.user_admin_rights), null, true, yk3Var3, false, true, null, runnable2, new sd(runnable2, (byte) 9));
                                     break;
                                 }
                         }
                     }
                 };
                 final byte b2 = r2 ? (byte) 1 : (byte) 0;
-                Utilities.u(0, wu0Var, etVar, shcVar, new shc() { // from class: oi3
-                    @Override // shc
+                Utilities.u(0, wu0Var, etVar, vhcVar, new vhc() { // from class: oi3
+                    @Override // vhc
                     public final void a(Object obj3) {
                         byte b22 = b2;
                         Long l2 = l;
@@ -302,7 +302,7 @@ public final /* synthetic */ class p implements lhc {
                                     runnable2.run();
                                     break;
                                 } else {
-                                    yk3Var3.getMessagesController().d5(l2.longValue(), bgc.h(yk3Var3.getAccountInstance().a).f(), te2.o0(yk3Var3.getMessagesController().M0(l2).admin_rights, yk3Var3.H.user_admin_rights), null, true, yk3Var3, false, true, null, runnable2, new sd(runnable2, (byte) 9));
+                                    yk3Var3.getMessagesController().d5(l2.longValue(), dgc.h(yk3Var3.getAccountInstance().a).f(), te2.p0(yk3Var3.getMessagesController().M0(l2).admin_rights, yk3Var3.H.user_admin_rights), null, true, yk3Var3, false, true, null, runnable2, new sd(runnable2, (byte) 9));
                                     break;
                                 }
                         }
@@ -310,30 +310,30 @@ public final /* synthetic */ class p implements lhc {
                 }, new tu0(yk3Var, hdVar2, l, ui1Var, eVar, (byte) 5));
                 break;
             case 9:
-                dy4 dy4Var = (dy4) this.b;
-                shc shcVar2 = (shc) this.c;
-                ay4 ay4Var = (ay4) this.d;
+                cy4 cy4Var = (cy4) this.b;
+                vhc vhcVar2 = (vhc) this.c;
+                zx4 zx4Var = (zx4) this.d;
                 TL_payments.TL_StarGiftAuctionAcquiredGifts tL_StarGiftAuctionAcquiredGifts = (TL_payments.TL_StarGiftAuctionAcquiredGifts) obj;
                 if (tL_StarGiftAuctionAcquiredGifts == null) {
-                    shcVar2.a(null);
+                    vhcVar2.a(null);
                     break;
                 } else {
-                    dy4Var.getMessagesController().j4(tL_StarGiftAuctionAcquiredGifts.users, false);
-                    dy4Var.getMessagesController().c4(tL_StarGiftAuctionAcquiredGifts.chats, false);
+                    cy4Var.getMessagesController().j4(tL_StarGiftAuctionAcquiredGifts.users, false);
+                    cy4Var.getMessagesController().c4(tL_StarGiftAuctionAcquiredGifts.chats, false);
                     ArrayList<TL_stars.TL_StarGiftAuctionAcquiredGift> arrayList3 = tL_StarGiftAuctionAcquiredGifts.gifts;
-                    ay4Var.g = arrayList3;
-                    shcVar2.a(arrayList3);
+                    zx4Var.g = arrayList3;
+                    vhcVar2.a(arrayList3);
                     break;
                 }
             case 10:
-                dy4 dy4Var2 = (dy4) this.b;
-                ay4 ay4Var2 = (ay4) this.c;
+                cy4 cy4Var2 = (cy4) this.b;
+                zx4 zx4Var2 = (zx4) this.c;
                 vy vyVar = (vy) this.d;
                 TLRPC.payments_PaymentResult payments_paymentresult = (TLRPC.payments_PaymentResult) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                ay4Var2.f = false;
+                zx4Var2.f = false;
                 if (payments_paymentresult instanceof TLRPC.TL_payments_paymentResult) {
-                    Utilities.d.c(new yf2(dy4Var2, (TLRPC.TL_payments_paymentResult) payments_paymentresult, (byte) 4));
+                    Utilities.d.c(new yf2(cy4Var2, (TLRPC.TL_payments_paymentResult) payments_paymentresult, (byte) 4));
                     vyVar.a(Boolean.TRUE, null);
                     break;
                 } else {
@@ -347,25 +347,25 @@ public final /* synthetic */ class p implements lhc {
                     }
                 }
             case 11:
-                dz4 dz4Var = (dz4) this.b;
+                cz4 cz4Var = (cz4) this.b;
                 x01 x01Var3 = (x01) this.c;
                 hd hdVar3 = (hd) this.d;
                 TLRPC.Updates updates = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (updates != null && tL_error3 == null) {
-                    fg7.s1(dz4Var.a).Y3(updates, false);
+                    fg7.s1(cz4Var.a).Y3(updates, false);
                 }
-                gl.d3(new wd7((Object) dz4Var, (Object) x01Var3, (Object) hdVar3, (Object) updates, (Object) tL_error3, (byte) 29));
+                gl.d3(new wd7((Object) cz4Var, (Object) x01Var3, (Object) hdVar3, (Object) updates, (Object) tL_error3, (byte) 29));
                 break;
             case 12:
                 c cVar = (c) this.b;
                 String str5 = (String) this.c;
-                lhc lhcVar = (lhc) this.d;
+                ohc ohcVar = (ohc) this.d;
                 TL_wallet.userAddresses useraddresses = (TL_wallet.userAddresses) obj;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
                 int i3 = cVar.a;
                 if (useraddresses == null || useraddresses.addresses.size() <= 0) {
-                    cVar.o0(new et(cVar, lhcVar, str5, (byte) 18), str5);
+                    cVar.o0(new et(cVar, ohcVar, str5, (byte) 18), str5);
                     break;
                 } else {
                     fg7.s1(i3).j4(useraddresses.users, false);
@@ -376,18 +376,18 @@ public final /* synthetic */ class p implements lhc {
                         cVar.O.put(Long.valueOf(j3), walletuseraddress);
                     }
                     cVar.P.put(walletuseraddress.address, walletuseraddress);
-                    lhcVar.a(walletuseraddress, tL_error4 != null ? tL_error4.text : null);
+                    ohcVar.a(walletuseraddress, tL_error4 != null ? tL_error4.text : null);
                     break;
                 }
                 break;
             case 13:
                 c cVar2 = (c) this.b;
-                lhc lhcVar2 = (lhc) this.c;
+                ohc ohcVar2 = (ohc) this.c;
                 TLRPC.User user = (TLRPC.User) this.d;
                 TL_wallet.userAddresses useraddresses2 = (TL_wallet.userAddresses) obj;
                 TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
                 if (useraddresses2 == null || useraddresses2.addresses.size() <= 0) {
-                    lhcVar2.a(null, tL_error5 == null ? null : tL_error5.text);
+                    ohcVar2.a(null, tL_error5 == null ? null : tL_error5.text);
                     break;
                 } else {
                     fg7.s1(cVar2.a).j4(useraddresses2.users, false);
@@ -398,51 +398,51 @@ public final /* synthetic */ class p implements lhc {
                         if (j4 == j5) {
                             cVar2.O.put(Long.valueOf(j5), walletuseraddress2);
                             cVar2.P.put(walletuseraddress2.address, walletuseraddress2);
-                            lhcVar2.a(walletuseraddress2, null);
+                            ohcVar2.a(walletuseraddress2, null);
                             break;
                         }
                     }
-                    lhcVar2.a(null, tL_error5 == null ? null : tL_error5.text);
+                    ohcVar2.a(null, tL_error5 == null ? null : tL_error5.text);
                     break;
                 }
                 break;
             case 14:
                 c cVar3 = (c) this.b;
-                shc shcVar3 = (shc) this.c;
+                vhc vhcVar3 = (vhc) this.c;
                 TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) this.d;
-                s55 s55Var = (s55) obj;
+                r55 r55Var = (r55) obj;
                 String str6 = (String) obj2;
                 if (str6 == null) {
-                    if (s55Var != null) {
-                        j65 j65Var = cVar3.c;
-                        if (j65Var == null) {
-                            shcVar3.a("STORAGE_NULL");
+                    if (r55Var != null) {
+                        i65 i65Var = cVar3.c;
+                        if (i65Var == null) {
+                            vhcVar3.a("STORAGE_NULL");
                             break;
-                        } else if (TextUtils.equals(j65Var.c, tL_walletState.address)) {
-                            cVar3.c.q(bgc.h(cVar3.a).e(), tL_walletState.public_key, s55Var, new gy1((Object) s55Var.b(), (Object) shcVar3, (byte) 25));
+                        } else if (TextUtils.equals(i65Var.c, tL_walletState.address)) {
+                            cVar3.c.q(dgc.h(cVar3.a).e(), tL_walletState.public_key, r55Var, new gy1((Object) r55Var.b(), (Object) vhcVar3, (byte) 25));
                             break;
                         } else {
-                            shcVar3.a("STORAGE_CHANGED");
+                            vhcVar3.a("STORAGE_CHANGED");
                             break;
                         }
                     } else {
                         str6 = "LOCAL_STORAGE_ERROR";
                     }
                 }
-                shcVar3.a(str6);
+                vhcVar3.a(str6);
                 break;
             case 15:
                 c cVar4 = (c) this.b;
-                lq7 lq7Var = (lq7) this.c;
+                mq7 mq7Var = (mq7) this.c;
                 String str7 = (String) this.d;
                 TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
                 if (wallettransactions != null && !wallettransactions.transactions.isEmpty()) {
                     TL_wallet.walletTransaction wallettransaction = wallettransactions.transactions.get(0);
                     cVar4.N.put(str7, wallettransaction);
-                    lq7Var.a(wallettransaction);
+                    mq7Var.a(wallettransaction);
                     break;
                 } else {
-                    lq7Var.a(null);
+                    mq7Var.a(null);
                     break;
                 }
                 break;
@@ -450,9 +450,9 @@ public final /* synthetic */ class p implements lhc {
                 zu0 zu0Var = (zu0) this.b;
                 String str8 = (String) this.c;
                 String str9 = (String) this.d;
-                s55 s55Var2 = (s55) obj;
+                r55 r55Var2 = (r55) obj;
                 String str10 = (String) obj2;
-                if (s55Var2 == null) {
+                if (r55Var2 == null) {
                     c.m("decrypting transaction comment, failed to get secret phrase");
                     if (str10 == null) {
                         str10 = "NULL_ERROR";
@@ -461,7 +461,7 @@ public final /* synthetic */ class p implements lhc {
                     break;
                 } else {
                     try {
-                        zu0Var.a(WalletEngine2.decryptComment(s55Var2, str8, str9), null);
+                        zu0Var.a(WalletEngine2.decryptComment(r55Var2, str8, str9), null);
                         break;
                     } catch (Exception e) {
                         c.n("failed to decrypt comment", e);
@@ -491,38 +491,38 @@ public final /* synthetic */ class p implements lhc {
                 }
             case 18:
                 c cVar6 = (c) this.b;
-                oyc oycVar = (oyc) this.c;
-                p55 p55Var = (p55) this.d;
-                s55 s55Var3 = (s55) obj;
+                pyc pycVar = (pyc) this.c;
+                o55 o55Var = (o55) this.d;
+                r55 r55Var3 = (r55) obj;
                 String str12 = (String) obj2;
                 int i4 = cVar6.a;
-                if (s55Var3 == null) {
+                if (r55Var3 == null) {
                     c.m("disable backup: no current phrase ".concat(str12 == null ? "NULL_ERROR" : str12));
                     if (str12 == null) {
                         str12 = "NULL_ERROR";
                     }
-                    oycVar.a(str12);
+                    pycVar.a(str12);
                     break;
                 } else {
                     c.S("disable backup: ready!");
                     if (cVar6.b == null) {
                         c.m("disable backup: no engine");
-                        oycVar.a("NULL_ENGINE");
+                        pycVar.a("NULL_ENGINE");
                         break;
                     } else {
                         String y2 = cVar6.y();
                         byte[] E = cVar6.E();
                         if (TextUtils.isEmpty(y2)) {
                             c.m("disable backup: empty address");
-                            oycVar.a("NULL_ADDRESS");
+                            pycVar.a("NULL_ADDRESS");
                             break;
                         } else if (E == null || E.length <= 0) {
                             c.m("disable backup: no public key");
-                            oycVar.a("NULL_PUBLIC_KEY");
+                            pycVar.a("NULL_PUBLIC_KEY");
                             break;
                         } else {
                             try {
-                                s55 b3 = p55Var.b.b();
+                                r55 b3 = o55Var.b.b();
                                 b H = cVar6.H();
                                 TL_wallet.walletTransaction wallettransaction2 = new TL_wallet.walletTransaction();
                                 wallettransaction2.key_change = true;
@@ -536,7 +536,7 @@ public final /* synthetic */ class p implements lhc {
                                 wallettransactionpeeraddress.address = y2;
                                 wallettransaction2.peer = wallettransactionpeeraddress;
                                 po1 po1Var = new po1(cVar6, b3, wallettransaction2, H, (byte) 23);
-                                TL_wallet.sendTransfer sendtransfer = p55Var.a;
+                                TL_wallet.sendTransfer sendtransfer = o55Var.a;
                                 wallettransaction2.gasless = sendtransfer.data_gasless != null;
                                 wallettransaction2.random_id = sendtransfer.random_id;
                                 wallettransaction2.gaslessMessageBodyHash = sendtransfer.gaslessMessageBodyHash;
@@ -545,12 +545,12 @@ public final /* synthetic */ class p implements lhc {
                                 H.l();
                                 H.j();
                                 cVar6.d0();
-                                oycVar.a(null);
+                                pycVar.a(null);
                                 c.S("disable backup: prepared sendTransfer, sending");
-                                ConnectionsManager.getInstance(i4).sendRequestTyped(p55Var.a, new hc(objArr3 == true ? 1 : 0), new dn1(cVar6, po1Var, p55Var, b3, wallettransaction2, (byte) 3));
+                                ConnectionsManager.getInstance(i4).sendRequestTyped(o55Var.a, new hc(objArr3 == true ? 1 : 0), new dn1(cVar6, po1Var, o55Var, b3, wallettransaction2, (byte) 3));
                                 break;
                             } catch (IllegalStateException unused) {
-                                oycVar.a("CANCELLED");
+                                pycVar.a("CANCELLED");
                                 return;
                             }
                         }
@@ -558,100 +558,100 @@ public final /* synthetic */ class p implements lhc {
                 }
                 break;
             case 19:
-                gl.d3(new iz4(this.b, obj, this.c, this.d, obj2, (byte) 1));
+                gl.d3(new hz4(this.b, obj, this.c, this.d, obj2, (byte) 1));
                 break;
             case 20:
-                y75 y75Var = (y75) this.b;
-                v75 v75Var = (v75) this.c;
-                a65 a65Var = (a65) this.d;
+                x75 x75Var = (x75) this.b;
+                u75 u75Var = (u75) this.c;
+                z55 z55Var = (z55) this.d;
                 TLRPC.Bool bool3 = (TLRPC.Bool) obj;
                 TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
-                y75Var.getClass();
-                Arrays.fill(v75Var.b, (byte) 0);
-                a65Var.a((tL_error6 == null && (bool3 instanceof TLRPC.TL_boolTrue)) ? null : y75.z(tL_error6, "submitConnectResult"));
-                if (y75Var.e < 0) {
-                    y75Var.e = y75Var.f.sendRequestTyped(new TL_wallet.tonConnectGetSessions(), new hc(objArr4 == true ? 1 : 0), new fw4(y75Var, b));
+                x75Var.getClass();
+                Arrays.fill(u75Var.b, (byte) 0);
+                z55Var.a((tL_error6 == null && (bool3 instanceof TLRPC.TL_boolTrue)) ? null : x75.z(tL_error6, "submitConnectResult"));
+                if (x75Var.e < 0) {
+                    x75Var.e = x75Var.f.sendRequestTyped(new TL_wallet.tonConnectGetSessions(), new hc(objArr4 == true ? 1 : 0), new ew4(x75Var, b));
                     break;
                 }
                 break;
             case 21:
-                y75 y75Var2 = (y75) this.b;
-                u75 u75Var = (u75) this.c;
+                x75 x75Var2 = (x75) this.b;
+                t75 t75Var = (t75) this.c;
                 l82 l82Var = (l82) this.d;
                 TL_wallet.walletTransaction wallettransaction3 = (TL_wallet.walletTransaction) obj;
                 Object obj3 = (String) obj2;
-                y75Var2.getClass();
-                u75Var.p = (u75Var.n || y75Var2.i(u75Var) || !y75Var2.A(u75Var) || wallettransaction3 == null || !wallettransaction3.traceSucceeded || wallettransaction3.traceIncomplete) ? false : true;
+                x75Var2.getClass();
+                t75Var.p = (t75Var.n || x75Var2.i(t75Var) || !x75Var2.A(t75Var) || wallettransaction3 == null || !wallettransaction3.traceSucceeded || wallettransaction3.traceIncomplete) ? false : true;
                 l82Var.a(wallettransaction3, obj3);
                 break;
             case 22:
-                pq7 pq7Var = (pq7) this.b;
+                qq7 qq7Var = (qq7) this.b;
                 String str13 = (String) this.c;
-                zg7 zg7Var = (zg7) this.d;
+                ah7 ah7Var = (ah7) this.d;
                 Boolean bool4 = (Boolean) obj2;
                 if (((Boolean) obj).booleanValue()) {
                     if (bool4.booleanValue()) {
-                        pq7Var.a().m(str13, false);
+                        qq7Var.a().m(str13, false);
                     }
-                    zg7Var.run();
+                    ah7Var.run();
                     y01.p(str13);
                     break;
                 }
                 break;
             case 23:
                 boolean[] zArr2 = (boolean[]) this.b;
-                zg7 zg7Var2 = (zg7) this.c;
-                wu7 wu7Var = (wu7) this.d;
+                ah7 ah7Var2 = (ah7) this.c;
+                xu7 xu7Var = (xu7) this.d;
                 TL_wallet.walletTransaction wallettransaction4 = (TL_wallet.walletTransaction) obj;
                 if (!zArr2[0]) {
                     zArr2[0] = true;
-                    gl.r(zg7Var2);
+                    gl.r(ah7Var2);
                     if (wallettransaction4 != null) {
                         long j6 = wallettransaction4.fee;
                         if (j6 > 0) {
                             j = j6;
-                            wu7Var.a(Long.valueOf(j));
+                            xu7Var.a(Long.valueOf(j));
                             break;
                         }
                     }
                     j = 0;
-                    wu7Var.a(Long.valueOf(j));
+                    xu7Var.a(Long.valueOf(j));
                 }
                 break;
             case 24:
-                twa twaVar = (twa) this.b;
-                lhc lhcVar3 = (lhc) this.c;
+                uwa uwaVar = (uwa) this.b;
+                ohc ohcVar3 = (ohc) this.c;
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.d;
                 TL_stars.StarGiftOnchainSalePayload starGiftOnchainSalePayload = (TL_stars.StarGiftOnchainSalePayload) obj;
                 TLRPC.TL_error tL_error7 = (TLRPC.TL_error) obj2;
-                if (twaVar != null) {
-                    twaVar.a(Boolean.FALSE);
+                if (uwaVar != null) {
+                    uwaVar.a(Boolean.FALSE);
                 }
                 if (starGiftOnchainSalePayload instanceof TL_stars.TL_payments_starGiftOnchainSalePayload) {
                     TL_stars.TL_payments_starGiftOnchainSalePayload tL_payments_starGiftOnchainSalePayload = (TL_stars.TL_payments_starGiftOnchainSalePayload) starGiftOnchainSalePayload;
                     if (!TextUtils.isEmpty(tL_payments_starGiftOnchainSalePayload.nft_address)) {
                         long j7 = tL_payments_starGiftOnchainSalePayload.amount;
                         if (j7 > 0 && (bArr = tL_payments_starGiftOnchainSalePayload.payload) != null && bArr.length > 0 && !tL_payments_starGiftOnchainSalePayload.gasless_available) {
-                            q55Var = new q55(tL_payments_starGiftOnchainSalePayload.nft_address, j7, bArr, null, 3);
-                            if (q55Var != null) {
+                            p55Var = new p55(tL_payments_starGiftOnchainSalePayload.nft_address, j7, bArr, null, 3);
+                            if (p55Var != null) {
                                 if (tL_error7 == null) {
                                     tL_error7 = new TLRPC.TL_error();
                                     tL_error7.text = "WALLET_UNSUPPORTED_SEND_MODE";
                                 }
-                                lhcVar3.a(null, tL_error7);
+                                ohcVar3.a(null, tL_error7);
                                 break;
                             } else {
-                                q55Var.h = new TL_wallet.walletOnchainGiftActionBuy();
-                                q55Var.i = tL_starGiftUnique;
-                                q55Var.j = true;
-                                lhcVar3.a(q55Var, null);
+                                p55Var.h = new TL_wallet.walletOnchainGiftActionBuy();
+                                p55Var.i = tL_starGiftUnique;
+                                p55Var.j = true;
+                                ohcVar3.a(p55Var, null);
                                 break;
                             }
                         }
                     }
                 }
-                q55Var = null;
-                if (q55Var != null) {
+                p55Var = null;
+                if (p55Var != null) {
                 }
                 break;
             case 25:
@@ -673,7 +673,7 @@ public final /* synthetic */ class p implements lhc {
                     if (S3 != null) {
                         PasskeysActivity passkeysActivity = new PasskeysActivity(passkeys.passkeys);
                         S3.presentFragment(passkeysActivity);
-                        gl.e3(new cp7(passkeysActivity, passkey, (byte) 22), 150L);
+                        gl.e3(new cp7(passkeysActivity, passkey, (byte) 23), 150L);
                         break;
                     }
                 } else if (tL_error8 != null) {
@@ -696,14 +696,14 @@ public final /* synthetic */ class p implements lhc {
                 }
                 break;
             case 27:
-                wza wzaVar = (wza) this.b;
-                lj5[] lj5VarArr2 = (lj5[]) this.c;
+                xza xzaVar = (xza) this.b;
+                kj5[] kj5VarArr2 = (kj5[]) this.c;
                 FrameLayout frameLayout3 = (FrameLayout) this.d;
                 View view2 = (View) obj;
                 CharSequence charSequence2 = (CharSequence) obj2;
-                lj5 lj5Var3 = lj5VarArr2[0];
-                if (lj5Var3 != null) {
-                    lj5Var3.f(true);
+                kj5 kj5Var3 = kj5VarArr2[0];
+                if (kj5Var3 != null) {
+                    kj5Var3.f(true);
                 }
                 SpannableStringBuilder S22 = gl.S2(charSequence2);
                 float x2 = ((View) ((View) view2.getParent()).getParent()).getX() + ((View) view2.getParent()).getX() + view2.getX();
@@ -720,22 +720,22 @@ public final /* synthetic */ class p implements lhc {
                         }
                     }
                 }
-                lj5 lj5Var4 = new lj5(wzaVar.getContext(), 3);
-                lj5VarArr2[0] = lj5Var4;
-                lj5Var4.q(true);
-                lj5Var4.n(11.0f, 8.0f, 11.0f, 7.0f);
-                lj5Var4.r(10.0f);
-                lj5Var4.u(S22);
-                lj5Var4.r0 = new tg(lj5Var4, (byte) 9);
-                lj5Var4.setTranslationY((-gl.M(100.0f)) + y3);
-                lj5Var4.h = gl.M(300.0f);
-                lj5Var4.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
-                lj5Var4.p(0.0f, x2 - gl.M(4.0f));
-                frameLayout3.addView(lj5Var4, uxe.e(-1, 100, 55));
-                lj5Var4.w();
+                kj5 kj5Var4 = new kj5(xzaVar.getContext(), 3);
+                kj5VarArr2[0] = kj5Var4;
+                kj5Var4.q(true);
+                kj5Var4.n(11.0f, 8.0f, 11.0f, 7.0f);
+                kj5Var4.r(10.0f);
+                kj5Var4.u(S22);
+                kj5Var4.r0 = new tg(kj5Var4, (byte) 9);
+                kj5Var4.setTranslationY((-gl.M(100.0f)) + y3);
+                kj5Var4.h = gl.M(300.0f);
+                kj5Var4.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
+                kj5Var4.p(0.0f, x2 - gl.M(4.0f));
+                frameLayout3.addView(kj5Var4, vxe.e(-1, 100, 55));
+                kj5Var4.w();
                 break;
             case 28:
-                ruc rucVar = (ruc) this.b;
+                tuc tucVar = (tuc) this.b;
                 c cVar7 = (c) this.c;
                 ConnectionsManager connectionsManager = (ConnectionsManager) this.d;
                 Vector vector = (Vector) obj;
@@ -744,14 +744,14 @@ public final /* synthetic */ class p implements lhc {
                     if (tL_error9 == null || (str2 = tL_error9.text) == null) {
                         str2 = "NULL_ERROR";
                     }
-                    rucVar.a(str2);
+                    tucVar.a(str2);
                     if (tL_error9 != null && (str3 = tL_error9.text) != null) {
                         str = str3;
                     }
                     p31.c0(str);
                     break;
                 } else if (vector.objects.size() <= 0) {
-                    rucVar.a("NO_PROVIDERS");
+                    tucVar.a("NO_PROVIDERS");
                     p31.c0("NO_PROVIDERS");
                     break;
                 } else {
@@ -765,7 +765,7 @@ public final /* synthetic */ class p implements lhc {
                         if (onrampproviderinfo2.supports_base_currencies && (onrampproviderinfo2.crypto_currencies.contains("GRAM") || onrampproviderinfo2.crypto_currencies.contains("gram"))) {
                             onrampproviderinfo = onrampproviderinfo2;
                             if (onrampproviderinfo != null) {
-                                rucVar.a("NO_SUITABLE_PROVIDER");
+                                tucVar.a("NO_SUITABLE_PROVIDER");
                                 p31.c0("NO_SUITABLE_PROVIDER");
                                 break;
                             } else {
@@ -774,7 +774,7 @@ public final /* synthetic */ class p implements lhc {
                                 createonrampsession.crypto_currency = "gram";
                                 createonrampsession.base_currency = cVar7.h.g();
                                 createonrampsession.provider = onrampproviderinfo.id;
-                                connectionsManager.sendRequestTyped(createonrampsession, new hc(objArr5 == true ? 1 : 0), new g9b(rucVar, (byte) 12));
+                                connectionsManager.sendRequestTyped(createonrampsession, new hc(objArr5 == true ? 1 : 0), new h9b(tucVar, (byte) 12));
                                 break;
                             }
                         }
@@ -784,69 +784,69 @@ public final /* synthetic */ class p implements lhc {
                 }
                 break;
             default:
-                ryc rycVar = (ryc) this.b;
+                syc sycVar = (syc) this.b;
                 hd hdVar4 = (hd) this.c;
                 c cVar8 = (c) this.d;
                 Long l2 = (Long) obj;
                 String str15 = (String) obj2;
                 hdVar4.dismiss();
                 if (l2 == null) {
-                    p31 b0 = p31.b0(rycVar);
+                    p31 b0 = p31.b0(sycVar);
                     if (str15 == null) {
                         str15 = "NULL_ERROR";
                     }
                     b0.f0(str15, false);
                     break;
                 } else {
-                    Activity parentActivity = rycVar.getParentActivity();
+                    Activity parentActivity = sycVar.getParentActivity();
                     if (parentActivity != null) {
-                        vh2 vh2Var = new vh2(1, rycVar.getResourceProvider(), parentActivity);
-                        int i6 = ctb.i6;
-                        rf0 f0 = ctb.f0(rycVar.getThemedColor(i6), 7, gl.M(12.0f));
-                        wtb M = aub.M(i6);
-                        ysb resourceProvider = rycVar.getResourceProvider();
+                        vh2 vh2Var = new vh2(1, sycVar.getResourceProvider(), parentActivity);
+                        int i6 = etb.i6;
+                        rf0 f0 = etb.f0(sycVar.getThemedColor(i6), 7, gl.M(12.0f));
+                        ytb M = cub.M(i6);
+                        atb resourceProvider = sycVar.getResourceProvider();
                         vh2Var.setBackground(f0);
-                        aub.j(vh2Var, f0, null, M, resourceProvider);
-                        vh2Var.e(ve6.M0(2131742519, null), "", false, false, false);
+                        cub.j(vh2Var, f0, null, M, resourceProvider);
+                        vh2Var.e(ue6.M0(2131742517, null), "", false, false, false);
                         vh2Var.setMultiline(true);
                         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) vh2Var.getCheckBoxView().getLayoutParams();
                         layoutParams.topMargin = 0;
-                        layoutParams.gravity = (ve6.a0 ? 5 : 3) | 16;
+                        layoutParams.gravity = (ue6.a0 ? 5 : 3) | 16;
                         vh2Var.getCheckBoxView().setLayoutParams(layoutParams);
-                        vh2Var.setPadding(ve6.a0 ? gl.M(4.0f) : 0, gl.M(12.0f), ve6.a0 ? 0 : gl.M(4.0f), gl.M(12.0f));
+                        vh2Var.setPadding(ue6.a0 ? gl.M(4.0f) : 0, gl.M(12.0f), ue6.a0 ? 0 : gl.M(4.0f), gl.M(12.0f));
                         TextView textView = new TextView(parentActivity);
                         textView.setTextSize(1, 14.0f);
-                        aub.X(textView, ctb.j5, rycVar.getResourceProvider());
+                        cub.X(textView, etb.j5, sycVar.getResourceProvider());
                         textView.setGravity(17);
                         int M2 = gl.M(10.0f);
-                        int i7 = ctb.a7;
-                        ShapeDrawable b02 = ctb.b0(M2, rycVar.getThemedColor(i7));
-                        wtb M3 = aub.M(i7);
-                        ysb resourceProvider2 = rycVar.getResourceProvider();
+                        int i7 = etb.a7;
+                        ShapeDrawable b02 = etb.b0(M2, sycVar.getThemedColor(i7));
+                        ytb M3 = cub.M(i7);
+                        atb resourceProvider2 = sycVar.getResourceProvider();
                         textView.setBackground(b02);
-                        aub.j(textView, b02, M3, null, resourceProvider2);
+                        cub.j(textView, b02, M3, null, resourceProvider2);
                         textView.setPadding(gl.M(16.0f), gl.M(12.0f), gl.M(16.0f), gl.M(12.0f));
-                        textView.setText(l2.longValue() > 0 ? ve6.V(null, null, 2131742517, c.r(l2.longValue(), false), cVar8.q(l2.longValue(), true)) : ve6.M0(2131742518, null));
+                        textView.setText(l2.longValue() > 0 ? ue6.V(null, null, 2131742515, c.r(l2.longValue(), false), cVar8.q(l2.longValue(), true)) : ue6.M0(2131742516, null));
                         textView.setVisibility(8);
-                        vh2Var.setOnClickListener(new gnb(vh2Var, textView, (byte) 20));
-                        LinearLayout l3 = of4.l(parentActivity, 1);
-                        l3.addView(vh2Var, uxe.t(-1, -2, 83, 8, 0, 8, 0));
-                        l3.addView(textView, uxe.k(16.0f, 8.0f, 16.0f, 16.0f, -1, -2));
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rycVar.getResourceProvider(), parentActivity);
-                        alertDialog$Builder.a.S = ve6.M0(2131742774, null);
-                        String M0 = ve6.M0(2131742775, null);
+                        vh2Var.setOnClickListener(new hnb(vh2Var, textView, (byte) 20));
+                        LinearLayout l3 = nf4.l(parentActivity, 1);
+                        l3.addView(vh2Var, vxe.t(-1, -2, 83, 8, 0, 8, 0));
+                        l3.addView(textView, vxe.k(16.0f, 8.0f, 16.0f, 16.0f, -1, -2));
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, sycVar.getResourceProvider(), parentActivity);
+                        alertDialog$Builder.a.S = ue6.M0(2131742772, null);
+                        String M0 = ue6.M0(2131742773, null);
                         hd hdVar5 = alertDialog$Builder.a;
                         hdVar5.U = M0;
                         hdVar5.H = (byte) 6;
                         alertDialog$Builder.n(l3);
                         alertDialog$Builder.a.a = gl.M(312.0f);
-                        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-                        alertDialog$Builder.j(ve6.M0(2131742779, null), new nt((Object) rycVar, (Object) vh2Var, (Object) cVar8, (Object) l2, (byte) 27));
+                        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131742777, null), new nt((Object) sycVar, (Object) vh2Var, (Object) cVar8, (Object) l2, (byte) 27));
                         hd hdVar6 = alertDialog$Builder.a;
-                        rycVar.showDialog(hdVar6);
+                        sycVar.showDialog(hdVar6);
                         TextView textView2 = (TextView) hdVar6.c(-1);
                         if (textView2 != null) {
-                            aub.X(textView2, ctb.q7, hdVar6.j1);
+                            cub.X(textView2, etb.q7, hdVar6.j1);
                             break;
                         }
                     }

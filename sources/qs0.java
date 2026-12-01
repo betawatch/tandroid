@@ -2,35 +2,35 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class qs0 implements jr7 {
+public final class qs0 implements kr7 {
     public final /* synthetic */ long a;
-    public final /* synthetic */ jr7[] b;
+    public final /* synthetic */ kr7[] b;
     public final /* synthetic */ int c;
     public final /* synthetic */ ns0 d;
 
-    public qs0(long j, jr7[] jr7VarArr, int i, ns0 ns0Var) {
+    public qs0(long j, kr7[] kr7VarArr, int i, ns0 ns0Var) {
         this.a = j;
-        this.b = jr7VarArr;
+        this.b = kr7VarArr;
         this.c = i;
         this.d = ns0Var;
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        gl6 gl6Var;
-        int i3 = nr7.w0;
-        if (i != i3 || (gl6Var = (gl6) objArr[0]) == null) {
+        fl6 fl6Var;
+        int i3 = or7.w0;
+        if (i != i3 || (fl6Var = (fl6) objArr[0]) == null) {
             return;
         }
         long j = this.a;
-        if (gl6Var.d(j)) {
-            TLRPC.WebPage webPage = (TLRPC.WebPage) gl6Var.f(j);
-            jr7[] jr7VarArr = this.b;
-            if (jr7VarArr[0] != null) {
-                nr7.f(this.c).n(jr7VarArr[0], i3);
-                jr7VarArr[0] = null;
+        if (fl6Var.d(j)) {
+            TLRPC.WebPage webPage = (TLRPC.WebPage) fl6Var.f(j);
+            kr7[] kr7VarArr = this.b;
+            if (kr7VarArr[0] != null) {
+                or7.f(this.c).n(kr7VarArr[0], i3);
+                kr7VarArr[0] = null;
             }
             if (!(webPage instanceof TLRPC.TL_webPage)) {
                 webPage = null;

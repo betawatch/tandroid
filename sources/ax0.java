@@ -4,15 +4,15 @@ import android.content.Context;
 import android.graphics.Paint;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ax0 extends cw0 {
     public final /* synthetic */ byte U0;
     public final /* synthetic */ Object V0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ax0(Object obj, Context context, ysb ysbVar, int i, byte b) {
-        super(i, ysbVar, context, true);
+    public /* synthetic */ ax0(Object obj, Context context, atb atbVar, int i, byte b) {
+        super(i, atbVar, context, true);
         this.U0 = b;
         this.V0 = obj;
     }
@@ -25,7 +25,7 @@ public final class ax0 extends cw0 {
                 Paint paint = ix0Var.R;
                 if (z) {
                     ix0Var.j();
-                    ix0Var.Z0.a(ix0Var.o() ? ix0Var.x0.e : ogc.r(fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J))), str);
+                    ix0Var.Z0.a(ix0Var.o() ? ix0Var.x0.e : rgc.r(fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J))), str);
                     ix0Var.Z0.b(gl.B(paint.getColor()) <= 0.721f, false);
                     ix0Var.Z0.setBackgroundColor(paint.getColor());
                     ix0Var.Y0 = str;

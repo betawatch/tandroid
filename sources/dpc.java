@@ -3,91 +3,40 @@
 import android.view.View;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dpc implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ spc b;
+    public final /* synthetic */ vpc b;
+    public final /* synthetic */ VoIPService c;
 
-    public /* synthetic */ dpc(spc spcVar, byte b) {
+    public /* synthetic */ dpc(vpc vpcVar, VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = spcVar;
+        this.b = vpcVar;
+        this.c = voIPService;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        VoIPService sharedInstance;
         byte b = this.a;
-        int i = 1;
-        spc spcVar = this.b;
+        VoIPService voIPService = this.c;
+        vpc vpcVar = this.b;
         switch (b) {
             case 0:
-                if (VoIPService.getSharedInstance() != null) {
-                    gl.r(spcVar.S0);
-                    spcVar.R0 = false;
-                    VoIPService.getSharedInstance().hangUp();
-                    break;
-                }
-                break;
-            case 1:
-                if (spcVar.n0 && spcVar.m0 && System.currentTimeMillis() - spcVar.K0 > 500) {
-                    gl.r(spcVar.S0);
-                    spcVar.R0 = false;
-                    spcVar.K0 = System.currentTimeMillis();
-                    spcVar.a0.setRelativePosition(spcVar.Z);
-                    spcVar.b0 = true;
-                    spcVar.H0 = true;
-                    spcVar.q0 = spcVar.p0;
-                    spcVar.y();
-                    break;
-                }
-                break;
-            case 2:
-                if (spcVar.H0 && System.currentTimeMillis() - spcVar.K0 > 500) {
-                    gl.r(spcVar.S0);
-                    spcVar.R0 = false;
-                    spcVar.K0 = System.currentTimeMillis();
-                    spcVar.Z.setRelativePosition(spcVar.a0);
-                    spcVar.b0 = false;
-                    spcVar.H0 = false;
-                    spcVar.q0 = spcVar.p0;
-                    spcVar.y();
-                    break;
-                }
-                break;
-            case 3:
-                if (System.currentTimeMillis() - spcVar.K0 >= 500) {
-                    spcVar.K0 = System.currentTimeMillis();
-                    boolean z = spcVar.C0;
-                    if (!z && spcVar.B0) {
-                        spcVar.c(!z);
-                        break;
-                    }
-                }
-                break;
-            case 4:
-                if (System.currentTimeMillis() - spcVar.K0 >= 500) {
-                    spcVar.K0 = System.currentTimeMillis();
-                    if (spcVar.B0) {
-                        spcVar.c(!spcVar.C0);
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                if (spcVar.L.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
-                    spcVar.s();
-                    if (sharedInstance.isBluetoothOn()) {
-                        i = 2;
-                    } else if (sharedInstance.isSpeakerphoneOn()) {
-                        i = 0;
-                    }
-                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(spcVar.b, false, Integer.valueOf(i));
+                gl.d3(new fpc(vpcVar, (byte) 8));
+                int i = vpcVar.M;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
                     break;
                 }
                 break;
             default:
-                spcVar.g();
+                gl.d3(new fpc(vpcVar, (byte) 10));
+                int i2 = vpcVar.M;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    break;
+                }
                 break;
         }
     }

@@ -1,49 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class kqd implements qsd {
-    public final short a;
+public final class kqd extends zmd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public kqd(int i) {
-        this.a = i;
+    public kqd(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return qsd.class;
+    @Override // java.util.List
+    public final Object get(int i) {
+        aff.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof qsd)) {
-            return false;
-        }
-        qsd qsdVar = (qsd) obj;
-        return this.a == qsdVar.zza() && jsd.a.equals(qsdVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (jsd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + jsd.a + ')';
-    }
-
-    @Override // qsd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // qsd
-    public final jsd zzb() {
-        return jsd.a;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

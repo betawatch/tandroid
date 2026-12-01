@@ -1,38 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hka implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ eoa b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ foa b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ TLObject f;
 
-    public /* synthetic */ hka(eoa eoaVar, int i, byte b) {
+    public /* synthetic */ hka(foa foaVar, TLRPC.TL_error tL_error, int i, int i2, TLObject tLObject, byte b) {
         this.a = b;
-        this.b = eoaVar;
-        this.c = i;
+        this.b = foaVar;
+        this.c = tL_error;
+        this.d = i;
+        this.e = i2;
+        this.f = tLObject;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        eoa eoaVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                eoaVar.U0(i, eoaVar.m1, eoaVar.y1);
-                break;
-            case 1:
-                eoaVar.n1(i, false);
-                break;
-            case 2:
-                eoaVar.o1(i);
-                break;
-            case 3:
-                eoaVar.V0(i, eoaVar.m1, eoaVar.y1);
+                foa foaVar = this.b;
+                or7.f(foaVar.y1.getCurrentAccount()).d(new hka(foaVar, this.c, this.d, this.e, this.f, (byte) 1));
                 break;
             default:
-                eoaVar.o1(i);
+                foa foaVar2 = this.b;
+                una[] unaVarArr = foaVar2.w1;
+                if (this.c == null) {
+                    int i = this.e;
+                    una unaVar = unaVarArr[i];
+                    if (this.d == unaVar.p) {
+                        TLRPC.TL_messages_searchResultsPositions tL_messages_searchResultsPositions = (TLRPC.TL_messages_searchResultsPositions) this.f;
+                        unaVar.e.clear();
+                        int size = tL_messages_searchResultsPositions.positions.size();
+                        int i2 = 0;
+                        for (int i3 = 0; i3 < size; i3++) {
+                            TLRPC.TL_searchResultPosition tL_searchResultPosition = tL_messages_searchResultsPositions.positions.get(i3);
+                            int i4 = tL_searchResultPosition.date;
+                            if (i4 != 0) {
+                                ena enaVar = new ena();
+                                enaVar.c = i4;
+                                enaVar.d = tL_searchResultPosition.msg_id;
+                                enaVar.b = tL_searchResultPosition.offset;
+                                enaVar.a = ue6.e0(i4, true);
+                                unaVarArr[i].e.add(enaVar);
+                            }
+                        }
+                        Collections.sort(unaVarArr[i].e, new zp7((byte) 29));
+                        una unaVar2 = unaVarArr[i];
+                        unaVar2.f[0] = tL_messages_searchResultsPositions.count;
+                        unaVar2.h = true;
+                        if (!unaVar2.e.isEmpty()) {
+                            while (true) {
+                                zma[] zmaVarArr = foaVar2.n0;
+                                if (i2 < zmaVarArr.length) {
+                                    zma zmaVar = zmaVarArr[i2];
+                                    if (zmaVar.F == i) {
+                                        zmaVar.b = true;
+                                        foaVar2.D1(zmaVar, true);
+                                    }
+                                    i2++;
+                                }
+                            }
+                        }
+                        foaVar2.K.f();
+                        break;
+                    }
+                }
                 break;
         }
     }

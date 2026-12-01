@@ -10,7 +10,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.r;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class cn extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -76,11 +76,11 @@ public final class cn extends AnimatorListenerAdapter {
                     }
                     gl.d3(new gs0(this, (byte) 6));
                 }
-                nr7.e().k(100, 512);
+                or7.e().k(100, 512);
                 break;
             case 3:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                vra vraVar = chatActivityEnterView.b2;
+                wra wraVar = chatActivityEnterView.b2;
                 chatActivityEnterView.p4 = false;
                 chatActivityEnterView.q4 = null;
                 bz1 bz1Var = chatActivityEnterView.V0;
@@ -90,13 +90,13 @@ public final class cn extends AnimatorListenerAdapter {
                     }
                     chatActivityEnterView.V0.setLayerType(0, null);
                 }
-                if (vraVar != null) {
-                    vraVar.requestLayout();
-                    vraVar.setForeground(null);
-                    vraVar.setWillNotDraw(false);
+                if (wraVar != null) {
+                    wraVar.requestLayout();
+                    wraVar.setForeground(null);
+                    wraVar.setWillNotDraw(false);
                 }
                 if (chatActivityEnterView.o3 && chatActivityEnterView.U0()) {
-                    chatActivityEnterView.i2(0, chatActivityEnterView.U2, true, true);
+                    chatActivityEnterView.j2(0, chatActivityEnterView.U2, true, true);
                 }
                 bw1 bw1Var = chatActivityEnterView.s0;
                 if (bw1Var != null) {
@@ -114,7 +114,7 @@ public final class cn extends AnimatorListenerAdapter {
                     StringBuilder sb = new StringBuilder("RoundVideo camera flip visual animation completed: elapsedMs=");
                     cameraFlipElapsedMs = rVar.getCameraFlipElapsedMs();
                     sb.append(cameraFlipElapsedMs);
-                    ae4.b(sb.toString());
+                    zd4.b(sb.toString());
                     rVar.q();
                     break;
                 }
@@ -123,36 +123,36 @@ public final class cn extends AnimatorListenerAdapter {
                 ((LaunchActivity) obj).D0(i);
                 break;
             case 6:
-                xs8 xs8Var = (xs8) obj;
-                xs8Var.y = -1;
-                xs8Var.w = i;
-                xs8Var.s = 0.0f;
-                xs8Var.V = null;
-                xs8Var.e();
+                ys8 ys8Var = (ys8) obj;
+                ys8Var.y = -1;
+                ys8Var.w = i;
+                ys8Var.s = 0.0f;
+                ys8Var.V = null;
+                ys8Var.e();
                 break;
             case 7:
-                rx8 rx8Var = (rx8) obj;
-                rx8Var.I = null;
-                rx8Var.Q.e1.delete(i);
+                sx8 sx8Var = (sx8) obj;
+                sx8Var.I = null;
+                sx8Var.Q.e1.delete(i);
                 break;
             case 8:
-                xa9 xa9Var = (xa9) ((m42) obj).d;
-                xa9Var.b.remove(i);
-                xa9Var.d = true;
-                xa9Var.a.invalidate();
+                ya9 ya9Var = (ya9) ((m42) obj).d;
+                ya9Var.b.remove(i);
+                ya9Var.d = true;
+                ya9Var.a.invalidate();
                 break;
             case 9:
-                eo9 eo9Var = (eo9) obj;
-                eo9Var.a0 = i;
-                eo9Var.b0 = 0.0f;
-                eo9Var.requestLayout();
-                eo9Var.invalidate();
+                fo9 fo9Var = (fo9) obj;
+                fo9Var.a0 = i;
+                fo9Var.b0 = 0.0f;
+                fo9Var.requestLayout();
+                fo9Var.invalidate();
                 break;
             case 10:
-                mp9 mp9Var = (mp9) obj;
-                mp9Var.d0 = i;
-                mp9Var.e0 = 0.0f;
-                View view = mp9Var.Y;
+                op9 op9Var = (op9) obj;
+                op9Var.d0 = i;
+                op9Var.e0 = 0.0f;
+                View view = op9Var.Y;
                 if (view != null) {
                     view.invalidate();
                     break;

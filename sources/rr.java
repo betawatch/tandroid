@@ -2,7 +2,7 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class rr {
     public final String a;
@@ -26,22 +26,22 @@ public final class rr {
             return false;
         }
         rr rrVar = (rr) obj;
-        if (!vu5.a(this.a, rrVar.a)) {
+        if (!uu5.a(this.a, rrVar.a)) {
             return false;
         }
         String str = Build.MODEL;
-        if (!vu5.a(str, str)) {
+        if (!uu5.a(str, str)) {
             return false;
         }
         String str2 = Build.VERSION.RELEASE;
-        return vu5.a(str2, str2) && this.b.equals(rrVar.b);
+        return uu5.a(str2, str2) && this.b.equals(rrVar.b);
     }
 
     public final int hashCode() {
-        return this.b.hashCode() + ((hh6.b.hashCode() + et2.j((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE)) * 31);
+        return this.b.hashCode() + ((gh6.b.hashCode() + et2.j((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE)) * 31);
     }
 
     public final String toString() {
-        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + hh6.b + ", androidAppInfo=" + this.b + ')';
+        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + gh6.b + ", androidAppInfo=" + this.b + ')';
     }
 }

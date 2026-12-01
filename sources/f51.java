@@ -9,21 +9,21 @@ import java.util.ArrayList;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f51 implements chc, ed, ez2, kbb, fb6, rf7, t27, ru2, OnSuccessListener, pua {
+public final /* synthetic */ class f51 implements fhc, ed, ez2, lbb, fb6, rf7, s27, ru2, OnSuccessListener, qua {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ f51(bk8 bk8Var, int i) {
+    public /* synthetic */ f51(dk8 dk8Var, int i) {
         this.a = (byte) 5;
-        this.c = bk8Var;
+        this.c = dk8Var;
         this.b = i;
     }
 
-    @Override // chc
+    @Override // fhc
     public final void a(int i, ArrayList arrayList) {
         byte b = this.a;
         int i2 = 0;
@@ -54,21 +54,21 @@ public final /* synthetic */ class f51 implements chc, ed, ez2, kbb, fb6, rf7, t
                 g51Var.e.run();
                 break;
             default:
-                mh4 mh4Var = (mh4) obj;
-                LongSparseIntArray longSparseIntArray = mh4Var.I;
-                mh4Var.E = i;
+                lh4 lh4Var = (lh4) obj;
+                LongSparseIntArray longSparseIntArray = lh4Var.I;
+                lh4Var.E = i;
                 if (z) {
-                    mh4Var.t0(mh4Var.G, arrayList, true);
-                    mh4Var.G = arrayList;
-                    for (int i3 = 0; i3 < mh4Var.G.size(); i3++) {
-                        mh4Var.H.remove(mh4Var.G.get(i3));
+                    lh4Var.u0(lh4Var.G, arrayList, true);
+                    lh4Var.G = arrayList;
+                    for (int i3 = 0; i3 < lh4Var.G.size(); i3++) {
+                        lh4Var.H.remove(lh4Var.G.get(i3));
                     }
                     ArrayList arrayList4 = new ArrayList();
                     int size = longSparseIntArray.size();
                     for (int i4 = 0; i4 < size; i4++) {
                         long keyAt = longSparseIntArray.keyAt(i4);
                         Long valueOf = Long.valueOf(keyAt);
-                        if (!bh3.B(keyAt) && !mh4Var.G.contains(valueOf)) {
+                        if (!bh3.B(keyAt) && !lh4Var.G.contains(valueOf)) {
                             arrayList4.add(valueOf);
                         }
                     }
@@ -77,79 +77,79 @@ public final /* synthetic */ class f51 implements chc, ed, ez2, kbb, fb6, rf7, t
                         longSparseIntArray.delete(((Long) arrayList4.get(i5)).longValue());
                     }
                 } else {
-                    mh4Var.t0(mh4Var.H, arrayList, false);
-                    mh4Var.H = arrayList;
-                    for (int i6 = 0; i6 < mh4Var.H.size(); i6++) {
-                        Long l = (Long) mh4Var.H.get(i6);
-                        mh4Var.G.remove(l);
+                    lh4Var.u0(lh4Var.H, arrayList, false);
+                    lh4Var.H = arrayList;
+                    for (int i6 = 0; i6 < lh4Var.H.size(); i6++) {
+                        Long l = (Long) lh4Var.H.get(i6);
+                        lh4Var.G.remove(l);
                         longSparseIntArray.delete(l.longValue());
                     }
                 }
-                mh4Var.l0();
-                mh4Var.k0(false);
-                mh4Var.B0();
+                lh4Var.m0();
+                lh4Var.l0(false);
+                lh4Var.C0();
                 break;
         }
     }
 
     @Override // ru2
     public final void accept(Object obj) {
-        ((cl8) obj).i0((a00) this.c, this.b);
+        ((el8) obj).i0((a00) this.c, this.b);
     }
 
     @Override // rf7
     public final boolean b(TLRPC.TL_error tL_error) {
-        mz5 mz5Var = (mz5) this.c;
+        lz5 lz5Var = (lz5) this.c;
         byte b = 0;
         if (tL_error != null && "INVITE_REQUEST_SENT".equals(tL_error.text)) {
-            mz5Var.setOnDismissListener(new iz5(mz5Var, this.b, b));
+            lz5Var.setOnDismissListener(new hz5(lz5Var, this.b, b));
         }
-        mz5Var.dismiss();
+        lz5Var.dismiss();
         return false;
     }
 
-    @Override // pua
-    public final void e(lua luaVar, float f, float f2) {
-        rua ruaVar = (rua) this.c;
-        if (ruaVar.d || ruaVar.e || ruaVar.f || !this.b) {
+    @Override // qua
+    public final void d(mua muaVar, float f, float f2) {
+        sua suaVar = (sua) this.c;
+        if (suaVar.d || suaVar.e || suaVar.f || !this.b) {
             return;
         }
-        ruaVar.c(f, f2);
+        suaVar.c(f, f2);
     }
 
     @Override // fb6
     public final void invoke(Object obj) {
-        ((pk8) obj).D(((bk8) this.c).a, this.b ? 1 : 0);
+        ((rk8) obj).D(((dk8) this.c).a, this.b ? 1 : 0);
     }
 
-    @Override // kbb
+    @Override // lbb
     public final void j(boolean z) {
         uh3 uh3Var = (uh3) this.c;
         if (this.b || !z) {
             return;
         }
         boolean z2 = uh3Var.b == 1;
-        dbb dbbVar = uh3Var.s;
+        ebb ebbVar = uh3Var.s;
         if (z2) {
-            if (!dbbVar.z) {
+            if (!ebbVar.z) {
                 return;
             }
-        } else if (!dbbVar.p) {
+        } else if (!ebbVar.p) {
             return;
         }
-        dbbVar.S(z2);
+        ebbVar.S(z2);
     }
 
     @Override // ez2
-    public final void m(long j) {
+    public final void k(long j) {
         gn gnVar = ((ed2) this.c).a.z3;
         if (gnVar != null) {
-            gnVar.t(ve6.M((int) j, this.b), true, true);
+            gnVar.t(ue6.M((int) j, this.b), true, true);
         }
     }
 
-    @Override // t27
-    public final Object n(c17 c17Var, b07 b07Var, int i) {
+    @Override // s27
+    public final Object m(b17 b17Var, a07 a07Var, int i) {
         long k;
         int i2;
         byte b = this.a;
@@ -160,49 +160,49 @@ public final /* synthetic */ class f51 implements chc, ed, ez2, kbb, fb6, rf7, t
         switch (b) {
             case 9:
                 try {
-                    ce9 u = pr5.u(jw6.a(b07Var.c, (Bundle) obj));
+                    de9 u = or5.u(iw6.a(a07Var.c, (Bundle) obj));
                     if (z) {
                         k = -9223372036854775807L;
                         i2 = -1;
                     } else {
-                        c17Var.t();
-                        int l0 = c17Var.t.l0();
-                        c17Var.t();
-                        k = c17Var.t.k();
+                        b17Var.t();
+                        int l0 = b17Var.t.l0();
+                        b17Var.t();
+                        k = b17Var.t.k();
                         i2 = l0;
                     }
-                    return c17Var.o(b07Var, u, i2, k);
+                    return b17Var.o(a07Var, u, i2, k);
                 } catch (RuntimeException e) {
-                    ald.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-                    return ete.b(e);
+                    bld.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
+                    return fte.b(e);
                 }
             default:
                 try {
-                    pr5 a = r31.a((IBinder) obj);
-                    mr5 p = pr5.p();
+                    or5 a = r31.a((IBinder) obj);
+                    lr5 p = or5.p();
                     for (int i4 = 0; i4 < a.size(); i4++) {
                         Bundle bundle = (Bundle) a.get(i4);
                         bundle.getClass();
-                        p.c(jw6.a(b07Var.c, bundle));
+                        p.c(iw6.a(a07Var.c, bundle));
                     }
-                    ce9 f = p.f();
+                    de9 f = p.f();
                     if (!z) {
-                        c17Var.t();
-                        i3 = c17Var.t.l0();
-                        c17Var.t();
-                        j = c17Var.t.k();
+                        b17Var.t();
+                        i3 = b17Var.t.l0();
+                        b17Var.t();
+                        j = b17Var.t.k();
                     }
-                    return c17Var.o(b07Var, f, i3, j);
+                    return b17Var.o(a07Var, f, i3, j);
                 } catch (RuntimeException e2) {
-                    ald.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e2);
-                    return ete.b(e2);
+                    bld.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e2);
+                    return fte.b(e2);
                 }
         }
     }
 
     @Override // com.google.android.gms.tasks.OnSuccessListener
     public final void onSuccess(Object obj) {
-        SharedPreferences.Editor edit = q2f.a((Context) this.c).edit();
+        SharedPreferences.Editor edit = r2f.a((Context) this.c).edit();
         edit.putBoolean("proxy_retention", this.b);
         edit.apply();
     }
@@ -214,7 +214,7 @@ public final /* synthetic */ class f51 implements chc, ed, ez2, kbb, fb6, rf7, t
         Object obj = this.c;
         switch (b) {
             case 1:
-                ((l71) obj).q0(z);
+                ((l71) obj).r0(z);
                 break;
             case 2:
                 ov1 ov1Var = (ov1) obj;
@@ -230,14 +230,14 @@ public final /* synthetic */ class f51 implements chc, ed, ez2, kbb, fb6, rf7, t
                 }
                 break;
             case 7:
-                jc5 jc5Var = ((lb5) obj).b;
+                jc5 jc5Var = ((kb5) obj).b;
                 jc5Var.P2.C(0, null);
                 jc5Var.X0().j(z ? 101 : 40, 0L, null);
                 break;
             default:
-                xv9 xv9Var = (xv9) obj;
-                xv9Var.c.C(0, null);
-                xv9Var.J.j(z ? 101 : 40, 0L, null);
+                yv9 yv9Var = (yv9) obj;
+                yv9Var.c.C(0, null);
+                yv9Var.J.j(z ? 101 : 40, 0L, null);
                 break;
         }
     }

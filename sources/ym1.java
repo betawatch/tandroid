@@ -4,26 +4,26 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ym1 implements e89 {
+public final /* synthetic */ class ym1 implements f89 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ov1 b;
     public final /* synthetic */ boolean c;
-    public final /* synthetic */ a87 d;
+    public final /* synthetic */ z77 d;
 
-    public /* synthetic */ ym1(ov1 ov1Var, boolean z, a87 a87Var, byte b) {
+    public /* synthetic */ ym1(ov1 ov1Var, boolean z, z77 z77Var, byte b) {
         this.a = b;
         this.b = ov1Var;
         this.c = z;
-        this.d = a87Var;
+        this.d = z77Var;
     }
 
-    @Override // e89
+    @Override // f89
     public final void h(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
         byte b = this.a;
         byte b2 = 0;
-        a87 a87Var = this.d;
+        z77 z77Var = this.d;
         boolean z = this.c;
         switch (b) {
             case 0:
@@ -31,7 +31,7 @@ public final /* synthetic */ class ym1 implements e89 {
                 ov1Var.getClass();
                 if (messagePeerReaction != null && messagePeerReaction.reaction != null && j != ov1Var.getUserConfig().e() && z) {
                     final ArrayList arrayList = new ArrayList(1);
-                    arrayList.add(a87Var);
+                    arrayList.add(z77Var);
                     TLObject b22 = ov1Var.getMessagesController().b2(j);
                     final ArrayList arrayList2 = new ArrayList(1);
                     arrayList2.add(b22);
@@ -40,8 +40,8 @@ public final /* synthetic */ class ym1 implements e89 {
                     tL_channels_getParticipant.channel = fg7.i1(ov1Var.e);
                     tL_channels_getParticipant.participant = fg7.k1(b22);
                     final byte b3 = 0;
-                    ov1Var.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant, new hc(b2), new lhc() { // from class: vo1
-                        @Override // lhc
+                    ov1Var.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant, new hc(b2), new ohc() { // from class: vo1
+                        @Override // ohc
                         public final void a(Object obj, Object obj2) {
                             switch (b3) {
                                 case 0:
@@ -71,7 +71,7 @@ public final /* synthetic */ class ym1 implements e89 {
                             }
                         }
                     });
-                    ov1Var.L5(true);
+                    ov1Var.M5(true);
                     break;
                 }
                 break;
@@ -80,7 +80,7 @@ public final /* synthetic */ class ym1 implements e89 {
                     final ov1 ov1Var2 = this.b;
                     if (j != ov1Var2.getUserConfig().e() && z) {
                         final ArrayList arrayList3 = new ArrayList(1);
-                        arrayList3.add(a87Var);
+                        arrayList3.add(z77Var);
                         TLObject b23 = ov1Var2.getMessagesController().b2(j);
                         final ArrayList arrayList4 = new ArrayList(1);
                         arrayList4.add(b23);
@@ -89,8 +89,8 @@ public final /* synthetic */ class ym1 implements e89 {
                         tL_channels_getParticipant2.channel = fg7.i1(ov1Var2.e);
                         tL_channels_getParticipant2.participant = fg7.k1(b23);
                         final byte b4 = 1;
-                        ov1Var2.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant2, new hc(b2), new lhc() { // from class: vo1
-                            @Override // lhc
+                        ov1Var2.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant2, new hc(b2), new ohc() { // from class: vo1
+                            @Override // ohc
                             public final void a(Object obj, Object obj2) {
                                 switch (b4) {
                                     case 0:
@@ -120,7 +120,7 @@ public final /* synthetic */ class ym1 implements e89 {
                                 }
                             }
                         });
-                        ov1Var2.L5(true);
+                        ov1Var2.M5(true);
                         break;
                     }
                 }

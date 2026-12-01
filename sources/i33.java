@@ -4,7 +4,7 @@ import android.os.Bundle;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class i33 {
     public Object a;
@@ -71,7 +71,7 @@ public abstract class i33 {
         this.a = bundle;
     }
 
-    public i33(i4d i4dVar, String str, qi5 qi5Var) {
-        this.a = i4dVar;
+    public i33(k4d k4dVar, String str, pi5 pi5Var) {
+        this.a = k4dVar;
     }
 }

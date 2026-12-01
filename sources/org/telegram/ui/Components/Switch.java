@@ -19,9 +19,9 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class Switch extends View implements vsb {
+public class Switch extends View implements xsb {
     public int E;
     public int F;
     public Drawable G;
@@ -40,7 +40,7 @@ public class Switch extends View implements vsb {
     public float T;
     public Paint U;
     public Paint V;
-    public final ysb W;
+    public final atb W;
     public final qm0 a;
     public int a0;
     public final RectF b;
@@ -56,17 +56,17 @@ public class Switch extends View implements vsb {
     public int x;
     public int y;
 
-    public Switch(Context context, ysb ysbVar) {
+    public Switch(Context context, atb atbVar) {
         super(context);
         this.a = new qm0(0, new ng0(this, (byte) 3), q53.h, 380L, true);
         this.w = 1.0f;
-        this.x = ctb.r7;
-        this.y = ctb.V6;
-        int i = ctb.d6;
+        this.x = etb.r7;
+        this.y = etb.V6;
+        int i = etb.d6;
         this.E = i;
         this.F = i;
         this.K = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.W = ysbVar;
+        this.W = atbVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
@@ -84,7 +84,7 @@ public class Switch extends View implements vsb {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new olb(this, (byte) 0));
+                this.d.addListener(new plb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -101,7 +101,7 @@ public class Switch extends View implements vsb {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", i == 0 ? 1.0f : 0.0f);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new olb(this, (byte) 1));
+                this.e.addListener(new plb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -180,7 +180,7 @@ public class Switch extends View implements vsb {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onDraw(Canvas canvas) {
-        ysb ysbVar;
+        atb atbVar;
         Paint paint;
         Paint paint2;
         float f;
@@ -208,7 +208,7 @@ public class Switch extends View implements vsb {
             int i5 = 0;
             int i6 = 0;
             while (true) {
-                ysbVar = this.W;
+                atbVar = this.W;
                 paint = this.r;
                 float f7 = 1.0f;
                 paint2 = this.n;
@@ -241,8 +241,8 @@ public class Switch extends View implements vsb {
                         if (i7 != 2) {
                             f7 = this.c;
                         }
-                        int a = a(ctb.v0(this.x, ysbVar));
-                        int a2 = a(ctb.v0(this.y, ysbVar));
+                        int a = a(etb.v0(this.x, atbVar));
+                        int a2 = a(etb.v0(this.y, atbVar));
                         if (i6 == 0 && (drawable = this.G) != null) {
                             if (this.H != (this.h ? a2 : a)) {
                                 int i8 = this.h ? a2 : a;
@@ -256,7 +256,7 @@ public class Switch extends View implements vsb {
                         int green2 = Color.green(a2);
                         int blue = Color.blue(a);
                         int blue2 = Color.blue(a2);
-                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & nr7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & nr7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & nr7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & nr7.d4);
+                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & or7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & or7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & or7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & or7.d4);
                         paint5.setColor(alpha);
                         paint.setColor(alpha);
                         float O = gl.O(f8) + measuredHeight;
@@ -303,8 +303,8 @@ public class Switch extends View implements vsb {
                             f3 = this.c;
                         }
                     }
-                    int v0 = ctb.v0(this.E, ysbVar);
-                    int a3 = a(ctb.v0(this.F, ysbVar));
+                    int v0 = etb.v0(this.E, atbVar);
+                    int a3 = a(etb.v0(this.F, atbVar));
                     int red3 = Color.red(v0);
                     int red4 = Color.red(a3);
                     int green3 = Color.green(v0);
@@ -312,7 +312,7 @@ public class Switch extends View implements vsb {
                     int blue3 = Color.blue(v0);
                     int blue4 = Color.blue(a3);
                     float f9 = f3;
-                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(v0))) & nr7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & nr7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & nr7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & nr7.d4));
+                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(v0))) & or7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & or7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & or7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & or7.d4));
                     float f10 = M2;
                     float f11 = measuredHeight2;
                     canvas4.drawCircle(f10, f11, gl.M(8.0f), paint6);
@@ -432,8 +432,8 @@ public class Switch extends View implements vsb {
         byte b = this.L;
         if (!z2) {
             if (b != 1) {
-                i = ctb.S6;
-                this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(ctb.v0(i, this.W))}));
+                i = etb.S6;
+                this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(etb.v0(i, this.W))}));
                 z2 = this.h;
                 this.L = z2 ? (byte) 2 : (byte) 1;
             }
@@ -444,8 +444,8 @@ public class Switch extends View implements vsb {
             invalidate();
         }
         if (b != 2) {
-            i = ctb.T6;
-            this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(ctb.v0(i, this.W))}));
+            i = etb.T6;
+            this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(etb.v0(i, this.W))}));
             z2 = this.h;
             this.L = z2 ? (byte) 2 : (byte) 1;
         }
@@ -461,7 +461,7 @@ public class Switch extends View implements vsb {
             Drawable mutate = getResources().getDrawable(i).mutate();
             this.G = mutate;
             if (mutate != null) {
-                int v0 = ctb.v0(this.h ? this.y : this.x, this.W);
+                int v0 = etb.v0(this.h ? this.y : this.x, this.W);
                 this.H = v0;
                 mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
             }
@@ -520,7 +520,7 @@ public class Switch extends View implements vsb {
         invalidate();
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         this.L = (byte) 0;
     }
@@ -538,10 +538,10 @@ public class Switch extends View implements vsb {
         return i;
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(plb plbVar) {
+    public void setOnCheckedChangeListener(qlb qlbVar) {
     }
 }

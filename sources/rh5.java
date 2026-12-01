@@ -1,52 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rh5 extends eoa {
-    public final /* synthetic */ uh5 x2;
+public final class rh5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ th5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rh5(uh5 uh5Var, Context context, wna wnaVar, uh5 uh5Var2, qh5 qh5Var, ysb ysbVar) {
-        super(context, 0L, wnaVar, 0, null, null, null, 8, 0, uh5Var2, qh5Var, 0, ysbVar, null);
-        this.x2 = uh5Var;
+    public /* synthetic */ rh5(th5 th5Var, byte b) {
+        this.a = b;
+        this.b = th5Var;
     }
 
-    @Override // eoa
-    public final int getInitialTab() {
-        return 8;
-    }
-
-    @Override // eoa
-    public final String getStoriesHashtag() {
-        return this.x2.b;
-    }
-
-    @Override // eoa
-    public final String getStoriesHashtagUsername() {
-        return this.x2.c;
-    }
-
-    @Override // eoa
-    public final boolean q0() {
-        return true;
-    }
-
-    @Override // eoa
-    public final void J0(SparseArray sparseArray) {
-    }
-
-    @Override // eoa
-    public final void R0(boolean z) {
-    }
-
-    @Override // eoa
-    public final void T0(float f) {
-    }
-
-    @Override // eoa
-    public final void l1(boolean z) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        vv1 vv1Var;
+        eu euVar;
+        byte b = this.a;
+        th5 th5Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                th5Var.x = floatValue;
+                th5Var.e.setTranslationY(floatValue * gl.M(48.0f));
+                th5Var.e.setPadding(0, 0, 0, (int) (th5Var.x * gl.M(48.0f)));
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                th5Var.F = floatValue2;
+                th5Var.n.setScaleX(gl.S1(0.95f, 1.0f, floatValue2));
+                th5Var.n.setScaleY(gl.S1(0.95f, 1.0f, th5Var.F));
+                wr1 wr1Var = th5Var.f;
+                if (wr1Var != null && (vv1Var = wr1Var.a) != null && (euVar = vv1Var.a4) != null) {
+                    euVar.setScaleX(gl.S1(1.0f, 0.95f, th5Var.F));
+                    th5Var.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, th5Var.F));
+                }
+                th5Var.h.setAlpha(th5Var.F);
+                break;
+        }
     }
 }

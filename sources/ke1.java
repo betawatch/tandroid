@@ -7,7 +7,7 @@ import java.util.List;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ke1 extends re1 {
     public final byte i;
@@ -26,12 +26,12 @@ public final class ke1 extends re1 {
     public static final int[] z = {11, 1, 3, 12, 14, 5, 7, 9};
     public static final int[] A = {0, 4, 8, 12, 16, 20, 24, 28};
     public static final int[] B = {-1, -16711936, -16776961, -16711681, -65536, -256, -65281};
-    public static final int[] C = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, nr7.B3, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, nr7.I3, 93, nr7.L3, nr7.R3, nr7.Y3, 97, 98, 99, 100, 101, nr7.m1, nr7.n1, nr7.o1, nr7.p1, nr7.q1, nr7.r1, nr7.s1, nr7.t1, nr7.u1, nr7.v1, nr7.w1, nr7.x1, nr7.y1, nr7.z1, nr7.A1, nr7.B1, nr7.C1, nr7.D1, nr7.E1, 121, nr7.F1, nr7.G3, nr7.V3, nr7.m3, nr7.P3, 9632};
-    public static final int[] D = {nr7.D2, nr7.F2, nr7.S2, nr7.U2, 8482, nr7.r2, nr7.s2, 9834, nr7.A3, 32, nr7.H3, nr7.C3, nr7.J3, nr7.M3, nr7.S3, nr7.Z3};
-    public static final int[] E = {nr7.W2, nr7.e3, nr7.n3, nr7.u3, nr7.w3, nr7.a4, 8216, nr7.q2, 42, 39, 8212, nr7.y2, 8480, 8226, 8220, 8221, nr7.V2, nr7.X2, nr7.c3, nr7.d3, nr7.f3, 203, nr7.K3, nr7.j3, nr7.k3, nr7.N3, nr7.o3, nr7.t3, nr7.X3, nr7.v3, nr7.A2, nr7.Q2};
-    public static final int[] F = {nr7.Y2, nr7.D3, nr7.i3, nr7.h3, TLRPC.LAYER, 210, nr7.Q3, nr7.p3, nr7.T3, nr7.G1, nr7.I1, 92, 94, 95, nr7.H1, nr7.J1, nr7.Z2, nr7.E3, nr7.q3, nr7.U3, nr7.z3, nr7.u2, nr7.t2, 9474, nr7.a3, 229, nr7.s3, nr7.W3, 9484, 9488, 9492, 9496};
+    public static final int[] C = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, or7.B3, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, or7.I3, 93, or7.L3, or7.R3, or7.Y3, 97, 98, 99, 100, 101, or7.m1, or7.n1, or7.o1, or7.p1, or7.q1, or7.r1, or7.s1, or7.t1, or7.u1, or7.v1, or7.w1, or7.x1, or7.y1, or7.z1, or7.A1, or7.B1, or7.C1, or7.D1, or7.E1, 121, or7.F1, or7.G3, or7.V3, or7.m3, or7.P3, 9632};
+    public static final int[] D = {or7.D2, or7.F2, or7.S2, or7.U2, 8482, or7.r2, or7.s2, 9834, or7.A3, 32, or7.H3, or7.C3, or7.J3, or7.M3, or7.S3, or7.Z3};
+    public static final int[] E = {or7.W2, or7.e3, or7.n3, or7.u3, or7.w3, or7.a4, 8216, or7.q2, 42, 39, 8212, or7.y2, 8480, 8226, 8220, 8221, or7.V2, or7.X2, or7.c3, or7.d3, or7.f3, 203, or7.K3, or7.j3, or7.k3, or7.N3, or7.o3, or7.t3, or7.X3, or7.v3, or7.A2, or7.Q2};
+    public static final int[] F = {or7.Y2, or7.D3, or7.i3, or7.h3, TLRPC.LAYER, 210, or7.Q3, or7.p3, or7.T3, or7.G1, or7.I1, 92, 94, 95, or7.H1, or7.J1, or7.Z2, or7.E3, or7.q3, or7.U3, or7.z3, or7.u2, or7.t2, 9474, or7.a3, 229, or7.s3, or7.W3, 9484, 9488, 9492, 9496};
     public static final boolean[] G = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
-    public final m28 h = new m28();
+    public final n28 h = new n28();
     public final ArrayList m = new ArrayList();
     public je1 n = new je1(0, 4);
     public int w = 0;
@@ -49,7 +49,7 @@ public final class ke1 extends re1 {
             this.k = false;
             this.j = true;
         } else if (i != 4) {
-            ald.f("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
+            bld.f("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
             this.k = false;
             this.j = false;
         } else {
@@ -63,11 +63,11 @@ public final class ke1 extends re1 {
     }
 
     @Override // re1
-    public final m25 f() {
+    public final l25 f() {
         List list = this.o;
         this.p = list;
         list.getClass();
-        return new m25(list);
+        return new l25(list);
     }
 
     @Override // re1, ta3
@@ -100,11 +100,11 @@ public final class ke1 extends re1 {
         byteBuffer.getClass();
         byte[] array = byteBuffer.array();
         int limit = byteBuffer.limit();
-        m28 m28Var = this.h;
-        m28Var.L(limit, array);
+        n28 n28Var = this.h;
+        n28Var.L(limit, array);
         boolean z3 = false;
         while (true) {
-            int a = m28Var.a();
+            int a = n28Var.a();
             byte b = this.i;
             if (a < b) {
                 if (z3) {
@@ -118,12 +118,12 @@ public final class ke1 extends re1 {
                 }
                 return;
             }
-            int A2 = b == 2 ? -4 : m28Var.A();
-            int A3 = m28Var.A();
-            int A4 = m28Var.A();
+            int A2 = b == 2 ? -4 : n28Var.A();
+            int A3 = n28Var.A();
+            int A4 = n28Var.A();
             if ((A2 & 2) == 0 && (A2 & 1) == this.j) {
-                byte b3 = (byte) (A3 & nr7.K1);
-                byte b4 = (byte) (A4 & nr7.K1);
+                byte b3 = (byte) (A3 & or7.K1);
+                byte b4 = (byte) (A4 & or7.K1);
                 if (b3 != 0 || b4 != 0) {
                     boolean z4 = this.s;
                     if ((A2 & 4) == 4) {
@@ -308,9 +308,9 @@ public final class ke1 extends re1 {
 
     @Override // re1, ta3
     /* renamed from: h */
-    public final rjb c() {
-        rjb rjbVar;
-        rjb c = super.c();
+    public final sjb c() {
+        sjb sjbVar;
+        sjb c = super.c();
         if (c != null) {
             return c;
         }
@@ -319,17 +319,17 @@ public final class ke1 extends re1 {
             return null;
         }
         long j2 = this.y;
-        if (j2 == -9223372036854775807L || this.e - j2 < j || (rjbVar = (rjb) this.b.pollFirst()) == null) {
+        if (j2 == -9223372036854775807L || this.e - j2 < j || (sjbVar = (sjb) this.b.pollFirst()) == null) {
             return null;
         }
         this.o = Collections.EMPTY_LIST;
         this.y = -9223372036854775807L;
-        m25 f = f();
+        l25 f = f();
         long j3 = this.e;
-        rjbVar.timeUs = j3;
-        rjbVar.a = f;
-        rjbVar.b = j3;
-        return rjbVar;
+        sjbVar.timeUs = j3;
+        sjbVar.a = f;
+        sjbVar.b = j3;
+        return sjbVar;
     }
 
     @Override // re1

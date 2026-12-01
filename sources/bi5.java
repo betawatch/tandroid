@@ -1,35 +1,56 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class bi5 {
-    public final long a;
-    public final int b;
+    public final int c;
+    public ogc e;
+    public boolean f;
+    public int g;
+    public int h;
+    public TLRPC.Peer i;
+    public String k;
+    public int l;
+    public int m;
+    public boolean n;
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public int d = -1;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
 
-    public bi5(TLRPC.Message message) {
-        long B0 = a87.B0(message);
-        int i = message.id;
-        this.a = B0;
-        this.b = i;
+    public bi5(int i) {
+        this.c = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a() {
+        if (this.d >= 0) {
+            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
+            this.d = -1;
         }
-        if (obj != null && bi5.class == obj.getClass()) {
-            bi5 bi5Var = (bi5) obj;
-            if (this.a == bi5Var.a && this.b == bi5Var.b) {
-                return true;
-            }
+        ogc ogcVar = this.e;
+        if (ogcVar != null) {
+            ogcVar.run();
+            this.e = null;
         }
-        return false;
+        this.a.clear();
+        this.b.clear();
+        this.g = 0;
+        this.h = 0;
+        this.i = null;
+        this.j = 2147483637;
+        this.k = null;
+        this.l = 0;
+        this.m = 0;
+        this.n = false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
+    public final int b() {
+        int i = this.l >= this.a.size() - 1 ? 0 : 1;
+        return this.l > 0 ? i | 2 : i;
     }
 }

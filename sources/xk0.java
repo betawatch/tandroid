@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class xk0 {
     public static long u = 1;
@@ -13,7 +13,7 @@ public final class xk0 {
     public int d;
     public boolean e;
     public boolean f;
-    public u37 g;
+    public t37 g;
     public ArrayList h;
     public boolean i;
     public final ArrayList j;

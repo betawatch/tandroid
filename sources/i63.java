@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class i63 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -26,9 +26,9 @@ public final class i63 extends AnimatorListenerAdapter {
             default:
                 k63Var.a(false);
                 k63Var.j = 0.0f;
-                y89 y89Var = k63Var.n;
-                y89Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                y89Var.setSkipDraw(false);
+                a99 a99Var = k63Var.n;
+                a99Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                a99Var.setSkipDraw(false);
                 k63Var.c.setVisibility(8);
                 k63Var.f();
                 break;

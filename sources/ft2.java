@@ -2,8 +2,8 @@
 
 import java.util.function.IntSupplier;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
 public final class ft2 extends ys2 {
     public int d;
     public IntSupplier e;
@@ -16,16 +16,16 @@ public final class ft2 extends ys2 {
     }
 
     public final gt2 v(mt2 mt2Var) {
-        IntSupplier hv9Var;
+        IntSupplier iv9Var;
         IntSupplier intSupplier = this.e;
         if (intSupplier != null) {
-            hv9Var = intSupplier;
+            iv9Var = intSupplier;
         } else {
             int i = this.d;
             r(i >= this.f && i <= this.g, Integer.valueOf(i));
-            hv9Var = new hv9(this.d);
+            iv9Var = new iv9(this.d);
         }
-        gt2 gt2Var = new gt2(s(), hv9Var, this.f, this.g, this.h, this.a);
+        gt2 gt2Var = new gt2(s(), iv9Var, this.f, this.g, this.h, this.a);
         q(mt2Var, gt2Var);
         return gt2Var;
     }
@@ -37,7 +37,7 @@ public final class ft2 extends ys2 {
 
     public final void x(int i, int i2) {
         if (i > i2) {
-            ue6.j(m00.h(i, i2, "range ", ".."));
+            te6.i(m00.h(i, i2, "range ", ".."));
         } else {
             this.f = i;
             this.g = i2;

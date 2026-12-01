@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class as1 extends ChatActivityEnterView {
     public int Y7;
@@ -18,8 +18,8 @@ public final class as1 extends ChatActivityEnterView {
     public final /* synthetic */ ov1 b8;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public as1(ov1 ov1Var, Activity activity, vra vraVar, ov1 ov1Var2, boolean z, ysb ysbVar) {
-        super(activity, vraVar, ov1Var2, z, ysbVar);
+    public as1(ov1 ov1Var, Activity activity, wra wraVar, ov1 ov1Var2, boolean z, atb atbVar) {
+        super(activity, wraVar, ov1Var2, z, atbVar);
         this.b8 = ov1Var;
     }
 
@@ -34,14 +34,14 @@ public final class as1 extends ChatActivityEnterView {
         }
     }
 
-    public final void W2() {
+    public final void X2() {
         a aVar;
         q53 q53Var;
         q53 q53Var2;
         ov1 ov1Var = this.b8;
         aVar = ((e) ov1Var).actionBar;
         final byte b = 0;
-        if (aVar.C() || ov1Var.a8()) {
+        if (aVar.C() || ov1Var.b8()) {
             ValueAnimator valueAnimator = ov1Var.P9;
             if (valueAnimator != null) {
                 valueAnimator.cancel();
@@ -90,8 +90,8 @@ public final class as1 extends ChatActivityEnterView {
                             as1Var.setAnimatedTop((int) floatValue);
                             View view2 = as1Var.v2;
                             if (view2 == null || view2.getVisibility() != 0) {
-                                ov1Var2.M7();
-                                ov1Var2.O7();
+                                ov1Var2.N7();
+                                ov1Var2.P7();
                             } else {
                                 as1Var.v2.setTranslationY(((1.0f - as1Var.getTopViewEnterProgress()) * as1Var.v2.getLayoutParams().height) + floatValue);
                             }
@@ -116,8 +116,8 @@ public final class as1 extends ChatActivityEnterView {
             if (!ov1Var.N9) {
                 ov1Var.O9.start();
             }
-            ov1Var.M7();
-            ov1Var.O7();
+            ov1Var.N7();
+            ov1Var.P7();
             ov1Var.d0 = 0;
         } else if (this.Y7 != ov1Var.m1.getMeasuredHeight()) {
             ov1Var.d0 = 0;
@@ -145,8 +145,8 @@ public final class as1 extends ChatActivityEnterView {
                             as1Var.setAnimatedTop((int) floatValue);
                             View view2 = as1Var.v2;
                             if (view2 == null || view2.getVisibility() != 0) {
-                                ov1Var2.M7();
-                                ov1Var2.O7();
+                                ov1Var2.N7();
+                                ov1Var2.P7();
                             } else {
                                 as1Var.v2.setTranslationY(((1.0f - as1Var.getTopViewEnterProgress()) * as1Var.v2.getLayoutParams().height) + floatValue);
                             }
@@ -187,7 +187,7 @@ public final class as1 extends ChatActivityEnterView {
 
     @Override // org.telegram.ui.Components.ChatActivityEnterView
     public final void f1(float f) {
-        this.b8.B5();
+        this.b8.C5();
     }
 
     @Override // org.telegram.ui.Components.ChatActivityEnterView
@@ -244,13 +244,13 @@ public final class as1 extends ChatActivityEnterView {
     public final void setVisibility(int i) {
         super.setVisibility(i);
         ov1 ov1Var = this.b8;
-        pqf pqfVar = ov1Var.Bd;
+        qqf qqfVar = ov1Var.Bd;
         boolean z = false;
         boolean z2 = i == 0;
         if (getMeasuredWidth() > 0 && !ov1Var.rd) {
             z = true;
         }
-        pqfVar.s(1, z2, z);
+        qqfVar.s(1, z2, z);
     }
 
     @Override // org.telegram.ui.Components.ChatActivityEnterView

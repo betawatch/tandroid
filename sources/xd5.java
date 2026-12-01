@@ -1,116 +1,527 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
-import android.graphics.RadialGradient;
+import android.graphics.Paint;
 import android.graphics.Shader;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class xd5 {
-    public float c;
+public final class xd5 extends FrameLayout implements kr7, VoIPService.StateListener {
+    public float E;
+    public final int F;
+    public final w69 G;
+    public final t69 H;
+    public boolean I;
+    public final wd5[] J;
+    public boolean K;
+    public float L;
+    public float M;
+    public final OvershootInterpolator N;
+    public float O;
+    public final Paint a;
+    public final rk0 b;
+    public final rk0 c;
     public float d;
     public float e;
     public float f;
-    public RadialGradient g;
-    public final int i;
-    public int j;
-    public int k;
-    public int l;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+    public wd5 h;
+    public wd5 n;
+    public float r;
+    public boolean s;
+    public float w;
+    public final LinearGradient x;
+    public final Matrix y;
 
-    public xd5(int i) {
-        this.i = i;
+    public xd5(Context context, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new rk0(8);
+        this.c = new rk0(9);
+        this.r = 1.0f;
+        this.y = new Matrix();
+        this.E = 0.0f;
+        this.J = new wd5[4];
+        this.N = new OvershootInterpolator();
+        this.F = i;
+        for (int i2 = 0; i2 < 4; i2++) {
+            this.J[i2] = new wd5(i2);
+        }
+        this.b.b = gl.M(37.0f);
+        this.b.a = gl.M(32.0f);
+        this.c.b = gl.M(37.0f);
+        this.c.a = gl.M(32.0f);
+        this.b.b();
+        this.c.b();
+        t69 t69Var = new t69(R.raw.voice_outlined, gl.M(22.0f), gl.M(30.0f), true, null);
+        this.H = t69Var;
+        setWillNotDraw(false);
+        w69 w69Var = new w69(context);
+        this.G = w69Var;
+        w69Var.setAnimation(t69Var);
+        w69Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(w69Var);
+        this.x = new LinearGradient(0.0f, 0.0f, gl.M(350.0f), 0.0f, new int[]{-2801343, -561538, 0}, new float[]{0.0f, 0.4f, 1.0f}, Shader.TileMode.CLAMP);
     }
 
-    public final void a(float f) {
-        int i = this.i;
-        if (i == 0) {
-            int i2 = this.j;
-            int i3 = ctb.Kh;
-            if (i2 != ctb.w0(null, i3, false) || this.k != ctb.w0(null, ctb.Lh, false)) {
-                int w0 = ctb.w0(null, i3, false);
-                this.j = w0;
-                int w02 = ctb.w0(null, ctb.Lh, false);
-                this.k = w02;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w0, w02}, (float[]) null, Shader.TileMode.CLAMP);
+    private void setAmplitude(double d) {
+        float min = (float) (Math.min(8500.0d, d) / 8500.0d);
+        this.e = min;
+        this.f = (min - this.d) / 265.0f;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null || sharedInstance.groupCall == null) {
+            return;
+        }
+        int callState = sharedInstance.getCallState();
+        if (callState == 1 || callState == 2 || callState == 6 || callState == 5) {
+            setState(2);
+            return;
+        }
+        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ae2.w(14, sharedInstance.getChat())) {
+            setState(sharedInstance.isMicMute() ? 1 : 0);
+            return;
+        }
+        if (!sharedInstance.isMicMute()) {
+            sharedInstance.setMicMute(true, false, false);
+        }
+        setState(3);
+        long uptimeMillis = SystemClock.uptimeMillis();
+        MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+        if (getParent() != null) {
+            ((View) getParent()).dispatchTouchEvent(obtain);
+        }
+    }
+
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == or7.Q4) {
+            setAmplitude(((Float) objArr[0]).floatValue() * 4000.0f);
+        } else if (i == or7.v2) {
+            a();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setAmplitude(0.0d);
+        or7.e().b(this, or7.Q4);
+        or7.f(this.F).b(this, or7.v2);
+        boolean z = VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute();
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().registerStateListener(this);
+        }
+        int i = z ? 13 : 24;
+        t69 t69Var = this.H;
+        t69Var.K(i);
+        t69Var.I(t69Var.f - 1, false, true);
+        a();
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onAudioSettingsChanged() {
+        boolean z = VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute();
+        int i = z ? 13 : 24;
+        t69 t69Var = this.H;
+        if (t69Var.K(i)) {
+            if (z) {
+                t69Var.H(0);
+            } else {
+                t69Var.H(12);
             }
-        } else if (i == 1) {
-            int i4 = this.j;
-            int i5 = ctb.Mh;
-            if (i4 != ctb.w0(null, i5, false) || this.k != ctb.w0(null, ctb.Nh, false)) {
-                int w03 = ctb.w0(null, i5, false);
-                this.j = w03;
-                int w04 = ctb.w0(null, ctb.Nh, false);
-                this.k = w04;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w03, w04}, (float[]) null, Shader.TileMode.CLAMP);
+        }
+        this.G.d();
+        a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        or7.e().n(this, or7.Q4);
+        or7.f(this.F).n(this, or7.v2);
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().unregisterStateListener(this);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x01df  */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x01f6  */
+    /* JADX WARN: Removed duplicated region for block: B:68:0x0245  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x024e  */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x023c  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x01e8  */
+    /* JADX WARN: Type inference failed for: r10v1 */
+    /* JADX WARN: Type inference failed for: r10v18 */
+    /* JADX WARN: Type inference failed for: r10v2, types: [android.graphics.Shader, boolean[]] */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float f;
+        int i;
+        float f2;
+        int i2;
+        float f3;
+        super.onDraw(canvas);
+        if (getAlpha() != 0.0f) {
+            int i3 = 1;
+            float measuredWidth = getMeasuredWidth() >> 1;
+            float measuredHeight = getMeasuredHeight() >> 1;
+            boolean z = this.K;
+            float f4 = this.L;
+            if (z) {
+                if (f4 != 1.0f) {
+                    f4 += 0.10666667f;
+                    this.L = f4;
+                    if (f4 > 1.0f) {
+                        this.L = 1.0f;
+                        f4 = 1.0f;
+                    }
+                }
+            } else if (f4 != 0.0f) {
+                f4 -= 0.10666667f;
+                this.L = f4;
+                if (f4 < 0.0f) {
+                    this.L = 0.0f;
+                    f4 = 0.0f;
+                }
             }
-        } else {
-            if (i != 3) {
+            float interpolation = q53.f.getInterpolation(f4) * 0.1f;
+            float f5 = interpolation + 1.0f;
+            w69 w69Var = this.G;
+            w69Var.setScaleY(f5);
+            w69Var.setScaleX(f5);
+            float f6 = this.e;
+            float f7 = this.d;
+            if (f6 != f7) {
+                float f8 = this.f;
+                float f9 = (16.0f * f8) + f7;
+                this.d = f9;
+                if (f8 > 0.0f) {
+                    if (f9 > f6) {
+                        this.d = f6;
+                    }
+                } else if (f9 < f6) {
+                    this.d = f6;
+                }
+            }
+            ?? r10 = 0;
+            if (this.n != null) {
+                float f10 = this.r + 0.064f;
+                this.r = f10;
+                if (f10 > 1.0f) {
+                    this.r = 1.0f;
+                    this.n = null;
+                }
+            }
+            boolean z2 = this.s;
+            float f11 = this.w;
+            if (z2) {
+                if (f11 != 1.0f) {
+                    float f12 = f11 + 0.045714285f;
+                    this.w = f12;
+                    if (f12 > 1.0f) {
+                        this.w = 1.0f;
+                    }
+                    if (this.I) {
+                        invalidate();
+                    }
+                }
+            } else if (f11 != 0.0f) {
+                float f13 = f11 - 0.045714285f;
+                this.w = f13;
+                if (f13 < 0.0f) {
+                    this.w = 0.0f;
+                }
+            }
+            int i4 = this.h.i;
+            int i5 = 3;
+            int i6 = 2;
+            boolean z3 = (i4 == 3 || i4 == 2) ? false : true;
+            float f14 = this.E;
+            if (z3) {
+                if (f14 != 1.0f) {
+                    f14 += 0.045714285f;
+                    this.E = f14;
+                    if (f14 > 1.0f) {
+                        this.E = 1.0f;
+                        f14 = 1.0f;
+                    }
+                }
+            } else if (f14 != 0.0f) {
+                f14 -= 0.045714285f;
+                this.E = f14;
+                if (f14 < 0.0f) {
+                    this.E = 0.0f;
+                    f14 = 0.0f;
+                }
+            }
+            float interpolation2 = (this.N.getInterpolation(f14) * 0.35f) + 0.65f;
+            float f15 = this.d;
+            rk0 rk0Var = this.b;
+            float f16 = 1.0f;
+            rk0Var.e(f15, 0.8f);
+            float f17 = this.d;
+            float f18 = 0.0f;
+            rk0 rk0Var2 = this.c;
+            rk0Var2.e(f17, 0.8f);
+            int i7 = 0;
+            while (i7 < i5) {
+                Paint paint = this.a;
+                if (i7 == 0) {
+                    wd5 wd5Var = this.n;
+                    if (wd5Var == null) {
+                        i = i6;
+                        f2 = f16;
+                        i2 = i3;
+                    } else {
+                        if (this.w != f16) {
+                            f = f16 - this.r;
+                            wd5Var.a(this.d);
+                            wd5 wd5Var2 = this.n;
+                            if (wd5Var2.i == i6) {
+                                paint.setShader(r10);
+                                paint.setColor(etb.w0(r10, etb.Sh, false));
+                            } else {
+                                paint.setShader(wd5Var2.g);
+                            }
+                            rk0Var.b = gl.M(40.0f);
+                            rk0Var.a = gl.M(32.0f);
+                            rk0Var2.b = gl.M(38.0f);
+                            rk0Var2.a = gl.M(33.0f);
+                            float f19 = this.w;
+                            float f20 = 76.0f * f;
+                            if (i7 != i6) {
+                                paint.setAlpha((int) ((f16 - f19) * f20));
+                            } else {
+                                paint.setAlpha((int) (f19 * f20));
+                            }
+                            if (this.E != 0.0f) {
+                                f3 = 32.0f;
+                                f2 = f16;
+                                float min = Math.min((f2 - this.M) * et2.i(this.d, 0.3f, f2, interpolation), 1.3f) * interpolation2;
+                                canvas.save();
+                                canvas.scale(min, min, measuredWidth, measuredHeight);
+                                rk0Var.a(measuredWidth, measuredHeight, canvas, paint);
+                                canvas.restore();
+                                float min2 = Math.min((f2 - this.M) * et2.i(this.d, 0.26f, f2, interpolation), 1.3f) * interpolation2;
+                                canvas.save();
+                                canvas.scale(min2, min2, measuredWidth, measuredHeight);
+                                rk0Var2.a(measuredWidth, measuredHeight, canvas, paint);
+                                canvas.restore();
+                            } else {
+                                f3 = 32.0f;
+                                f2 = f16;
+                            }
+                            i = 2;
+                            if (i7 == 2) {
+                                paint.setAlpha((int) (this.w * 255.0f));
+                                i2 = 1;
+                            } else {
+                                i2 = 1;
+                                if (i7 == 1) {
+                                    paint.setAlpha((int) (f * 255.0f));
+                                } else {
+                                    paint.setAlpha(or7.d4);
+                                }
+                            }
+                            canvas.save();
+                            canvas.scale(f5, f5, measuredWidth, measuredHeight);
+                            canvas.drawCircle(measuredWidth, measuredHeight, gl.M(f3), paint);
+                            canvas.restore();
+                        }
+                        i = i6;
+                        f2 = f16;
+                        i2 = 1;
+                    }
+                } else if (i7 == i3) {
+                    wd5 wd5Var3 = this.h;
+                    if (wd5Var3 == null) {
+                        return;
+                    }
+                    if (this.w != f16) {
+                        float f21 = this.n != null ? this.r : f16;
+                        wd5Var3.a(this.d);
+                        wd5 wd5Var4 = this.h;
+                        if (wd5Var4.i == i6) {
+                            paint.setShader(r10);
+                            paint.setColor(etb.w0(r10, etb.Sh, false));
+                        } else {
+                            paint.setShader(wd5Var4.g);
+                        }
+                        f = f21;
+                        rk0Var.b = gl.M(40.0f);
+                        rk0Var.a = gl.M(32.0f);
+                        rk0Var2.b = gl.M(38.0f);
+                        rk0Var2.a = gl.M(33.0f);
+                        float f192 = this.w;
+                        float f202 = 76.0f * f;
+                        if (i7 != i6) {
+                        }
+                        if (this.E != 0.0f) {
+                        }
+                        i = 2;
+                        if (i7 == 2) {
+                        }
+                        canvas.save();
+                        canvas.scale(f5, f5, measuredWidth, measuredHeight);
+                        canvas.drawCircle(measuredWidth, measuredHeight, gl.M(f3), paint);
+                        canvas.restore();
+                    }
+                    i = i6;
+                    f2 = f16;
+                    i2 = 1;
+                } else {
+                    if (this.w != f18) {
+                        paint.setColor(-65536);
+                        Matrix matrix = this.y;
+                        matrix.reset();
+                        matrix.postTranslate((f16 - this.w) * (-gl.M(250.0f)), f18);
+                        matrix.postRotate(this.O, measuredWidth, measuredHeight);
+                        LinearGradient linearGradient = this.x;
+                        linearGradient.setLocalMatrix(matrix);
+                        paint.setShader(linearGradient);
+                        f = f16;
+                        rk0Var.b = gl.M(40.0f);
+                        rk0Var.a = gl.M(32.0f);
+                        rk0Var2.b = gl.M(38.0f);
+                        rk0Var2.a = gl.M(33.0f);
+                        float f1922 = this.w;
+                        float f2022 = 76.0f * f;
+                        if (i7 != i6) {
+                        }
+                        if (this.E != 0.0f) {
+                        }
+                        i = 2;
+                        if (i7 == 2) {
+                        }
+                        canvas.save();
+                        canvas.scale(f5, f5, measuredWidth, measuredHeight);
+                        canvas.drawCircle(measuredWidth, measuredHeight, gl.M(f3), paint);
+                        canvas.restore();
+                    }
+                    i = i6;
+                    f2 = f16;
+                    i2 = 1;
+                }
+                i7++;
+                f16 = f2;
+                i3 = i2;
+                r10 = 0;
+                i5 = 3;
+                f18 = 0.0f;
+                i6 = i;
+            }
+            if (this.I || this.E <= 0.0f) {
                 return;
             }
-            int i6 = this.j;
-            int i7 = ctb.Zh;
-            if (i6 != ctb.w0(null, i7, false) || this.k != ctb.w0(null, ctb.ai, false) || this.l != ctb.w0(null, ctb.bi, false)) {
-                int w05 = ctb.w0(null, ctb.ai, false);
-                this.k = w05;
-                int w06 = ctb.w0(null, ctb.bi, false);
-                this.l = w06;
-                int w07 = ctb.w0(null, i7, false);
-                this.j = w07;
-                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w05, w06, w07}, (float[]) null, Shader.TileMode.CLAMP);
-            }
+            invalidate();
         }
-        int M = gl.M(130.0f);
-        float f2 = this.e;
-        if (f2 == 0.0f || this.f >= f2) {
-            this.e = Utilities.b.nextInt(700) + 500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                b();
-            }
-            this.c = this.a;
-            this.d = this.b;
-            b();
-        }
-        float i8 = et2.i(0.32f, f, 16.0f, this.f);
-        this.f = i8;
-        float f3 = this.e;
-        if (i8 > f3) {
-            this.f = f3;
-            i8 = f3;
-        }
-        float interpolation = q53.g.getInterpolation(i8 / f3);
-        float f4 = M;
-        float f5 = this.c;
-        float f6 = ((((this.a - f5) * interpolation) + f5) * f4) - 200.0f;
-        float f7 = this.d;
-        float f8 = ((((this.b - f7) * interpolation) + f7) * f4) - 200.0f;
-        float f9 = (f4 / 400.0f) * (i == 3 ? 2.0f : 1.5f);
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f6, f8);
-        matrix.postScale(f9, f9, f6 + 200.0f, f8 + 200.0f);
-        this.g.setLocalMatrix(matrix);
     }
 
-    public final void b() {
-        int i = this.i;
-        if (i == 0) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = sw6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.2f);
-            this.b = sw6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.7f);
-        } else if (i == 3) {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = sw6.d(secureRandom2.nextInt(100), 0.1f, 100.0f, 0.6f);
-            this.b = (secureRandom2.nextInt(100) * 0.1f) / 100.0f;
-        } else {
-            SecureRandom secureRandom3 = Utilities.b;
-            this.a = m00.B(secureRandom3.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom3.nextInt(100) / 100.0f;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        rd5 rd5Var = rd5.f0;
+        if (rd5Var != null) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(rd5Var.y ? 2131754897 : 2131754811, null)));
         }
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onStateChanged(int i) {
+        a();
+    }
+
+    public void setPinnedProgress(float f) {
+        this.M = f;
+    }
+
+    public void setPressedState(boolean z) {
+        this.K = z;
+    }
+
+    public void setRemoveAngle(double d) {
+        this.O = (float) d;
+    }
+
+    public void setState(int i) {
+        wd5 wd5Var = this.h;
+        if (wd5Var == null || wd5Var.i != i) {
+            this.n = wd5Var;
+            wd5 wd5Var2 = this.J[i];
+            this.h = wd5Var2;
+            float f = 0.0f;
+            if (wd5Var != null) {
+                this.r = 0.0f;
+            } else {
+                this.r = 1.0f;
+                int i2 = wd5Var2.i;
+                if (i2 != 3 && i2 != 2) {
+                    f = 1.0f;
+                }
+                this.E = f;
+            }
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            String M0 = (sharedInstance == null || !ae2.W(sharedInstance.getChat())) ? ue6.M0(2131742948, null) : ue6.M0(2131743089, null);
+            if (i == 0) {
+                StringBuilder l = m00.l(M0, ", ");
+                l.append(ue6.M0(2131742875, null));
+                M0 = l.toString();
+            } else if (i == 2) {
+                StringBuilder l2 = m00.l(M0, ", ");
+                l2.append(ue6.M0(2131751766, null));
+                M0 = l2.toString();
+            } else if (i == 3) {
+                StringBuilder l3 = m00.l(M0, ", ");
+                l3.append(ue6.M0(2131742934, null));
+                M0 = l3.toString();
+            }
+            setContentDescription(M0);
+            invalidate();
+        }
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onCameraFirstFrameAvailable() {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onCameraSwitch(boolean z) {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onScreenOnChange(boolean z) {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onSignalBarsCountChanged(int i) {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onVideoAvailableChange(boolean z) {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onMediaStateUpdated(int i, int i2) {
     }
 }

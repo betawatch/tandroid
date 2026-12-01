@@ -1,17 +1,30 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class awa {
-    public final TL_stars.starGiftAttributeBackdrop a;
-    public final TL_stars.starGiftAttributePattern b;
-    public final TL_stars.starGiftAttributeModel c;
+public final class awa extends qec {
+    public final /* synthetic */ fwa Q;
 
-    public awa(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, TL_stars.starGiftAttributePattern stargiftattributepattern, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributebackdrop;
-        this.b = stargiftattributepattern;
-        this.c = stargiftattributemodel;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public awa(fwa fwaVar, ub9 ub9Var, Context context, int i, cn8 cn8Var, atb atbVar) {
+        super(ub9Var, context, i, 0, true, cn8Var, atbVar);
+        this.Q = fwaVar;
+    }
+
+    @Override // qec, cc9
+    public final void t(zc9 zc9Var, int i) {
+        super.t(zc9Var, i);
+        View view = zc9Var.a;
+        if (view instanceof dwa) {
+            dwa dwaVar = (dwa) view;
+            bwa bwaVar = dwaVar.w;
+            boolean V0 = this.Q.V0(bwaVar);
+            dwaVar.c.f(V0, false);
+            dwaVar.r.a(V0, false);
+            dwaVar.setOnClickListener(new f29(this, bwaVar, (byte) 17));
+        }
     }
 }

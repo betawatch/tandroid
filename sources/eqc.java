@@ -1,67 +1,39 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class eqc extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final noc e;
-    public final RectF f;
+public final class eqc extends fz5 {
+    public final /* synthetic */ TLRPC.User i1;
+    public final /* synthetic */ TLRPC.Chat j1;
+    public final /* synthetic */ String k1;
+    public final /* synthetic */ TLRPC.InputPeer l1;
+    public final /* synthetic */ boolean m1;
+    public final /* synthetic */ boolean n1;
+    public final /* synthetic */ Activity o1;
+    public final /* synthetic */ e p1;
+    public final /* synthetic */ k5 q1;
 
-    public eqc(Context context, noc nocVar, int i) {
-        super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = nocVar;
-        nocVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, uxe.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, uxe.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eqc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, Activity activity, e eVar, k5 k5Var) {
+        super(context, chat);
+        this.i1 = user;
+        this.j1 = chat2;
+        this.k1 = str;
+        this.l1 = inputPeer;
+        this.m1 = z;
+        this.n1 = z2;
+        this.o1 = activity;
+        this.p1 = eVar;
+        this.q1 = k5Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, width, height);
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        noc nocVar = this.e;
-        nocVar.d(x, y);
-        Paint paint = nocVar.l;
-        int alpha = (this.d ? paint : nocVar.b()).getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        (this.d ? paint : nocVar.b()).setAlpha(nr7.d4);
-        canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), this.d ? paint : nocVar.b());
-        if (!this.d) {
-            paint = nocVar.b();
-        }
-        paint.setAlpha(alpha);
-        if (nocVar.e) {
-            int alpha2 = ((Paint) nocVar.d.a).getAlpha();
-            ((Paint) nocVar.d.a).setAlpha(nr7.d4);
-            canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), (Paint) nocVar.d.a);
-            ((Paint) nocVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-        super.dispatchDraw(canvas);
+    @Override // fz5
+    public final void y0() {
+        gqc.b(this.i1, this.j1, this.k1, this.l1, true, this.m1, this.n1, false, this.o1, this.p1, this.q1, false, false, false);
     }
 }

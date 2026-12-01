@@ -5,9 +5,9 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ji2 extends c7b {
+public final class ji2 extends d7b {
     public final /* synthetic */ byte a;
     public boolean b;
     public long c;
@@ -23,7 +23,7 @@ public final class ji2 extends c7b {
         this.c = 0L;
         this.d = false;
         this.h = new RectF();
-        this.f = nr7.d4;
+        this.f = or7.d4;
         if (z) {
             Paint paint = new Paint(1);
             this.g = paint;
@@ -33,7 +33,7 @@ public final class ji2 extends c7b {
         }
     }
 
-    @Override // c7b
+    @Override // d7b
     public final void b(int i) {
         byte b = this.a;
         Paint paint = this.g;
@@ -54,7 +54,7 @@ public final class ji2 extends c7b {
         }
     }
 
-    @Override // c7b
+    @Override // d7b
     public final void c(boolean z) {
         switch (this.a) {
             case 0:
@@ -65,7 +65,7 @@ public final class ji2 extends c7b {
         }
     }
 
-    @Override // c7b
+    @Override // d7b
     public final void d() {
         switch (this.a) {
             case 0:
@@ -95,7 +95,7 @@ public final class ji2 extends c7b {
                 q53 q53Var = q53.g;
                 float interpolation2 = q53Var.getInterpolation(min < 0.3f ? 0.0f : (min - 0.3f) / 0.7f);
                 if (this.d) {
-                    M = of4.A(1.0f, interpolation, gl.M(7.0f) - gl.M(2.1f), gl.M(2.1f) * interpolation);
+                    M = nf4.A(1.0f, interpolation, gl.M(7.0f) - gl.M(2.1f), gl.M(2.1f) * interpolation);
                     O = (1.0f - q53Var.getInterpolation(this.e / 2.0f)) * gl.O(1.5f);
                 } else {
                     M = ((gl.M(7.0f) - gl.M(2.1f)) * interpolation) + ((1.0f - interpolation) * gl.M(2.1f));
@@ -105,11 +105,11 @@ public final class ji2 extends c7b {
                 float O2 = gl.O(2.0f);
                 float O3 = (gl.O(0.5f) * interpolation) - (gl.O(0.5f) * interpolation2);
                 if (paint == null) {
-                    paint = ctb.d2;
+                    paint = etb.d2;
                 }
                 Paint paint2 = (Paint) obj;
                 if (paint2 == null) {
-                    paint2 = ctb.c2;
+                    paint2 = etb.c2;
                 }
                 if (paint.getStrokeWidth() != gl.M(0.8f)) {
                     paint.setStrokeWidth(gl.M(0.8f));
@@ -142,7 +142,7 @@ public final class ji2 extends c7b {
             default:
                 RectF rectF2 = (RectF) obj;
                 if (paint == null) {
-                    paint = ctb.d2;
+                    paint = etb.d2;
                 }
                 if (paint.getStrokeWidth() != gl.M(2.0f)) {
                     paint.setStrokeWidth(gl.M(2.0f));
@@ -183,7 +183,7 @@ public final class ji2 extends c7b {
         }
     }
 
-    @Override // c7b
+    @Override // d7b
     public final void e() {
         switch (this.a) {
             case 0:

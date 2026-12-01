@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class wz1 extends u69 {
+public class wz1 extends w69 {
     public final lm E;
     public final tz1 F;
     public uz1 r;
@@ -79,30 +79,30 @@ public class wz1 extends u69 {
                 }
                 if (vz1Var3 != this.s) {
                     this.s = vz1Var3;
-                    r69 r69Var = (r69) tz1Var.get(vz1Var3);
-                    r69Var.stop();
+                    t69 t69Var = (t69) tz1Var.get(vz1Var3);
+                    t69Var.stop();
                     if (vz1Var3 == vz1.e) {
-                        r69Var.K(30);
-                        r69Var.O(false, 0.0f);
+                        t69Var.K(30);
+                        t69Var.O(false, 0.0f);
                     } else if (vz1Var3 == vz1.d) {
-                        r69Var.K(60);
-                        r69Var.O(false, 0.5f);
+                        t69Var.K(60);
+                        t69Var.O(false, 0.5f);
                     } else {
-                        r69Var.O(false, 0.0f);
+                        t69Var.O(false, 0.0f);
                     }
-                    r69Var.F(0);
-                    r69Var.u0 = new no1(this, (byte) 19);
-                    setAnimation(r69Var);
-                    gl.d3(new nl1(r69Var, (byte) 8));
+                    t69Var.F(0);
+                    t69Var.u0 = new no1(this, (byte) 19);
+                    setAnimation(t69Var);
+                    gl.d3(new nl1(t69Var, (byte) 8));
                     ordinal = uz1Var.ordinal();
                     if (ordinal != 0) {
-                        setContentDescription(ve6.M0(2131754729, null));
+                        setContentDescription(ue6.M0(2131754729, null));
                         return;
                     } else {
                         if (ordinal != 1) {
                             return;
                         }
-                        setContentDescription(ve6.M0(2131754731, null));
+                        setContentDescription(ue6.M0(2131754731, null));
                         return;
                     }
                 }
@@ -125,10 +125,10 @@ public class wz1 extends u69 {
                 i3++;
             }
         }
-        r69 r69Var2 = (r69) tz1Var.get(vz1Var);
-        r69Var2.stop();
-        r69Var2.O(false, uz1Var != uz1.a ? 0.0f : 0.5f);
-        setAnimation(r69Var2);
+        t69 t69Var2 = (t69) tz1Var.get(vz1Var);
+        t69Var2.stop();
+        t69Var2.O(false, uz1Var != uz1.a ? 0.0f : 0.5f);
+        setAnimation(t69Var2);
         ordinal = uz1Var.ordinal();
         if (ordinal != 0) {
         }
@@ -148,7 +148,7 @@ public class wz1 extends u69 {
                 canvas2 = canvas;
                 canvas2.save();
             }
-            float A = of4.A(1.0f, d, 0.6f, 0.4f);
+            float A = nf4.A(1.0f, d, 0.6f, 0.4f);
             canvas2.scale(A, A, width, height);
             super.onDraw(canvas);
             canvas2.restore();

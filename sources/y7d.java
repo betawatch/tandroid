@@ -1,60 +1,44 @@
 // default package
 
+import android.view.DisplayCutout;
 import android.view.WindowInsets;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class y7d extends x7d {
-    public lt5 o;
-    public lt5 p;
-    public lt5 q;
-
-    public y7d(e8d e8dVar, WindowInsets windowInsets) {
-        super(e8dVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
+    public y7d(f8d f8dVar, WindowInsets windowInsets) {
+        super(f8dVar, windowInsets);
     }
 
-    @Override // b8d
-    public lt5 h() {
-        lt5 lt5Var = this.p;
-        if (lt5Var != null) {
-            return lt5Var;
+    @Override // c8d
+    public f8d a() {
+        return f8d.h(null, this.c.consumeDisplayCutout());
+    }
+
+    @Override // c8d
+    public iq3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
-        lt5 c = lt5.c(this.c.getMandatorySystemGestureInsets());
-        this.p = c;
-        return c;
+        return new iq3(displayCutout);
     }
 
-    @Override // b8d
-    public lt5 j() {
-        lt5 lt5Var = this.o;
-        if (lt5Var != null) {
-            return lt5Var;
+    @Override // w7d, c8d
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        lt5 c = lt5.c(this.c.getSystemGestureInsets());
-        this.o = c;
-        return c;
-    }
-
-    @Override // b8d
-    public lt5 l() {
-        lt5 lt5Var = this.q;
-        if (lt5Var != null) {
-            return lt5Var;
+        if (!(obj instanceof y7d)) {
+            return false;
         }
-        lt5 c = lt5.c(this.c.getTappableElementInsets());
-        this.q = c;
-        return c;
+        y7d y7dVar = (y7d) obj;
+        return Objects.equals(this.c, y7dVar.c) && Objects.equals(this.g, y7dVar.g) && w7d.B(this.h, y7dVar.h);
     }
 
-    @Override // v7d, b8d
-    public e8d m(int i, int i2, int i3, int i4) {
-        return e8d.h(null, this.c.inset(i, i2, i3, i4));
-    }
-
-    @Override // w7d, b8d
-    public void s(lt5 lt5Var) {
+    @Override // c8d
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

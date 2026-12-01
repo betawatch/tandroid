@@ -17,7 +17,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class fb implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
@@ -29,20 +29,21 @@ public final class fb implements ViewTreeObserver.OnPreDrawListener {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:151:0x0499  */
-    /* JADX WARN: Removed duplicated region for block: B:154:0x04b1  */
-    /* JADX WARN: Removed duplicated region for block: B:160:0x0515  */
-    /* JADX WARN: Removed duplicated region for block: B:161:0x0522  */
-    /* JADX WARN: Removed duplicated region for block: B:162:0x04c6  */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x0497  */
+    /* JADX WARN: Removed duplicated region for block: B:154:0x04af  */
+    /* JADX WARN: Removed duplicated region for block: B:160:0x0513  */
+    /* JADX WARN: Removed duplicated region for block: B:161:0x0520  */
+    /* JADX WARN: Removed duplicated region for block: B:162:0x04c4  */
     @Override // android.view.ViewTreeObserver.OnPreDrawListener
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean onPreDraw() {
         boolean z;
+        byte b = 28;
         Object[] objArr = 0;
         Object[] objArr2 = 0;
-        final byte b = 1;
+        final byte b2 = 1;
         switch (this.a) {
             case 0:
                 gb gbVar = (gb) this.b;
@@ -173,68 +174,68 @@ public final class fb implements ViewTreeObserver.OnPreDrawListener {
                 }
                 break;
             case 2:
-                ((nw3) this.b).a.i1.getViewTreeObserver().removeOnPreDrawListener(this);
+                ((mw3) this.b).a.i1.getViewTreeObserver().removeOnPreDrawListener(this);
                 break;
             case 3:
                 ((m81) this.b).invalidate();
                 break;
             case 4:
-                sd5 sd5Var = (sd5) this.b;
-                wd5 wd5Var = sd5Var.f;
-                l81 l81Var = sd5Var.e;
+                rd5 rd5Var = (rd5) this.b;
+                vd5 vd5Var = rd5Var.f;
+                l81 l81Var = rd5Var.e;
                 l81Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                l81Var.getLocationOnScreen(sd5Var.I);
-                float f4 = sd5Var.s.x + sd5Var.S;
-                yd5 yd5Var = sd5Var.W;
-                float measuredWidth = ((yd5Var.getMeasuredWidth() / 2.0f) + f4) - r0[0];
-                float measuredWidth2 = ((yd5Var.getMeasuredWidth() / 2.0f) + (sd5Var.s.y + sd5Var.T)) - r0[1];
+                l81Var.getLocationOnScreen(rd5Var.I);
+                float f4 = rd5Var.s.x + rd5Var.S;
+                xd5 xd5Var = rd5Var.W;
+                float measuredWidth = ((xd5Var.getMeasuredWidth() / 2.0f) + f4) - r0[0];
+                float measuredWidth2 = ((xd5Var.getMeasuredWidth() / 2.0f) + (rd5Var.s.y + rd5Var.T)) - r0[1];
                 Object[] objArr3 = measuredWidth2 - ((float) gl.M(61.0f)) > 0.0f && ((float) gl.M(61.0f)) + measuredWidth2 < ((float) l81Var.getMeasuredHeight());
-                if (gl.M(61.0f) + measuredWidth + wd5Var.getMeasuredWidth() >= l81Var.getMeasuredWidth() - gl.M(16.0f) || objArr3 != true) {
-                    if ((measuredWidth - gl.M(61.0f)) - wd5Var.getMeasuredWidth() <= gl.M(16.0f) || objArr3 != true) {
+                if (gl.M(61.0f) + measuredWidth + vd5Var.getMeasuredWidth() >= l81Var.getMeasuredWidth() - gl.M(16.0f) || objArr3 != true) {
+                    if ((measuredWidth - gl.M(61.0f)) - vd5Var.getMeasuredWidth() <= gl.M(16.0f) || objArr3 != true) {
                         if (measuredWidth2 > l81Var.getMeasuredHeight() * 0.3f) {
                             float measuredWidth3 = measuredWidth / l81Var.getMeasuredWidth();
-                            float M = gl.M(40.0f) / wd5Var.getMeasuredWidth();
-                            wd5Var.setTranslationX((int) (measuredWidth - (wd5Var.getMeasuredWidth() * Math.max(M, Math.min(measuredWidth3, 1.0f - M)))));
-                            wd5Var.setTranslationY((int) ((measuredWidth2 - wd5Var.getMeasuredHeight()) - gl.M(61.0f)));
-                            wd5Var.a(measuredWidth, measuredWidth2, 3);
+                            float M = gl.M(40.0f) / vd5Var.getMeasuredWidth();
+                            vd5Var.setTranslationX((int) (measuredWidth - (vd5Var.getMeasuredWidth() * Math.max(M, Math.min(measuredWidth3, 1.0f - M)))));
+                            vd5Var.setTranslationY((int) ((measuredWidth2 - vd5Var.getMeasuredHeight()) - gl.M(61.0f)));
+                            vd5Var.a(measuredWidth, measuredWidth2, 3);
                             break;
                         } else {
                             float measuredWidth4 = measuredWidth / l81Var.getMeasuredWidth();
-                            float M2 = gl.M(40.0f) / wd5Var.getMeasuredWidth();
-                            wd5Var.setTranslationX((int) (measuredWidth - (wd5Var.getMeasuredWidth() * Math.max(M2, Math.min(measuredWidth4, 1.0f - M2)))));
-                            wd5Var.setTranslationY((int) (gl.M(61.0f) + measuredWidth2));
-                            wd5Var.a(measuredWidth, measuredWidth2, 2);
+                            float M2 = gl.M(40.0f) / vd5Var.getMeasuredWidth();
+                            vd5Var.setTranslationX((int) (measuredWidth - (vd5Var.getMeasuredWidth() * Math.max(M2, Math.min(measuredWidth4, 1.0f - M2)))));
+                            vd5Var.setTranslationY((int) (gl.M(61.0f) + measuredWidth2));
+                            vd5Var.a(measuredWidth, measuredWidth2, 2);
                             break;
                         }
                     } else {
-                        float M3 = gl.M(40.0f) / wd5Var.getMeasuredHeight();
+                        float M3 = gl.M(40.0f) / vd5Var.getMeasuredHeight();
                         float max2 = Math.max(M3, Math.min(measuredWidth2 / l81Var.getMeasuredHeight(), 1.0f - M3));
-                        wd5Var.setTranslationX((int) ((measuredWidth - gl.M(61.0f)) - wd5Var.getMeasuredWidth()));
-                        wd5Var.setTranslationY((int) (measuredWidth2 - (wd5Var.getMeasuredHeight() * max2)));
-                        wd5Var.a(measuredWidth, measuredWidth2, 1);
+                        vd5Var.setTranslationX((int) ((measuredWidth - gl.M(61.0f)) - vd5Var.getMeasuredWidth()));
+                        vd5Var.setTranslationY((int) (measuredWidth2 - (vd5Var.getMeasuredHeight() * max2)));
+                        vd5Var.a(measuredWidth, measuredWidth2, 1);
                         break;
                     }
                 } else {
-                    wd5Var.setTranslationX(gl.M(61.0f) + measuredWidth);
+                    vd5Var.setTranslationX(gl.M(61.0f) + measuredWidth);
                     float measuredHeight = measuredWidth2 / l81Var.getMeasuredHeight();
-                    float M4 = gl.M(40.0f) / wd5Var.getMeasuredHeight();
-                    wd5Var.setTranslationY((int) (measuredWidth2 - (wd5Var.getMeasuredHeight() * Math.max(M4, Math.min(measuredHeight, 1.0f - M4)))));
-                    wd5Var.a(measuredWidth, measuredWidth2, 0);
+                    float M4 = gl.M(40.0f) / vd5Var.getMeasuredHeight();
+                    vd5Var.setTranslationY((int) (measuredWidth2 - (vd5Var.getMeasuredHeight() * Math.max(M4, Math.min(measuredHeight, 1.0f - M4)))));
+                    vd5Var.a(measuredWidth, measuredWidth2, 0);
                     break;
                 }
                 break;
             case 5:
-                View view2 = ((ap5) this.b).fragmentView;
+                View view2 = ((zo5) this.b).fragmentView;
                 if (view2 != null) {
                     view2.getViewTreeObserver().removeOnPreDrawListener(this);
                     int rotation = ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
                     if (rotation == 3 || rotation == 1) {
-                        ((ap5) this.b).f.setOrientation(0);
+                        ((zo5) this.b).f.setOrientation(0);
                     } else {
-                        ((ap5) this.b).f.setOrientation(1);
+                        ((zo5) this.b).f.setOrientation(1);
                     }
-                    View view3 = ((ap5) this.b).fragmentView;
-                    view3.setPadding(view3.getPaddingLeft(), 0, ((ap5) this.b).fragmentView.getPaddingRight(), ((ap5) this.b).fragmentView.getPaddingBottom());
+                    View view3 = ((zo5) this.b).fragmentView;
+                    view3.setPadding(view3.getPaddingLeft(), 0, ((zo5) this.b).fragmentView.getPaddingRight(), ((zo5) this.b).fragmentView.getPaddingBottom());
                     break;
                 }
                 break;
@@ -242,13 +243,13 @@ public final class fb implements ViewTreeObserver.OnPreDrawListener {
                 ((m81) this.b).invalidate();
                 break;
             case 7:
-                cq7 cq7Var = (cq7) this.b;
-                cq7Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                dq7 dq7Var = (dq7) this.b;
+                dq7Var.getViewTreeObserver().removeOnPreDrawListener(this);
                 ArrayList arrayList2 = new ArrayList();
-                for (int i5 = 0; i5 < cq7Var.getChildCount(); i5++) {
-                    arrayList2.add(cq7Var.getChildAt(i5));
+                for (int i5 = 0; i5 < dq7Var.getChildCount(); i5++) {
+                    arrayList2.add(dq7Var.getChildAt(i5));
                 }
-                Collections.sort(arrayList2, new yp7(objArr == true ? 1 : 0));
+                Collections.sort(arrayList2, new zp7(objArr == true ? 1 : 0));
                 for (int i6 = 0; i6 < arrayList2.size(); i6++) {
                     View view4 = (View) arrayList2.get(i6);
                     view4.animate().cancel();
@@ -258,18 +259,18 @@ public final class fb implements ViewTreeObserver.OnPreDrawListener {
                 }
                 break;
             case 8:
-                fc8 fc8Var = (fc8) this.b;
-                if (fc8Var.getParentActivity() != null) {
+                gc8 gc8Var = (gc8) this.b;
+                if (gc8Var.getParentActivity() != null) {
                     int rotation2 = ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
-                    fc8Var.n = (byte) 2;
+                    gc8Var.n = (byte) 2;
                     if (!gl.P1() && (rotation2 == 3 || rotation2 == 1)) {
-                        fc8Var.n = (byte) 4;
+                        gc8Var.n = (byte) 4;
                     }
-                    fc8Var.s.f();
+                    gc8Var.s.f();
                 }
-                tb9 tb9Var = ((fc8) this.b).r;
-                if (tb9Var != null) {
-                    tb9Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                ub9 ub9Var = ((gc8) this.b).r;
+                if (ub9Var != null) {
+                    ub9Var.getViewTreeObserver().removeOnPreDrawListener(this);
                     break;
                 }
                 break;
@@ -280,7 +281,7 @@ public final class fb implements ViewTreeObserver.OnPreDrawListener {
                 if (imageView != null) {
                     if (photoViewer.J3) {
                         final Object[] objArr4 = objArr2 == true ? 1 : 0;
-                        gl.e3(new Runnable(this) { // from class: ah8
+                        gl.e3(new Runnable(this) { // from class: bh8
                             public final /* synthetic */ fb b;
 
                             {
@@ -289,9 +290,9 @@ public final class fb implements ViewTreeObserver.OnPreDrawListener {
 
                             @Override // java.lang.Runnable
                             public final void run() {
-                                byte b2 = objArr4;
+                                byte b3 = objArr4;
                                 fb fbVar = this.b;
-                                switch (b2) {
+                                switch (b3) {
                                     case 0:
                                         PhotoViewer photoViewer2 = (PhotoViewer) fbVar.b;
                                         photoViewer2.x3.setVisibility(4);
@@ -323,7 +324,7 @@ public final class fb implements ViewTreeObserver.OnPreDrawListener {
                         }
                     }
                 }
-                gl.d3(new Runnable(this) { // from class: ah8
+                gl.d3(new Runnable(this) { // from class: bh8
                     public final /* synthetic */ fb b;
 
                     {
@@ -332,9 +333,9 @@ public final class fb implements ViewTreeObserver.OnPreDrawListener {
 
                     @Override // java.lang.Runnable
                     public final void run() {
-                        byte b2 = b;
+                        byte b3 = b2;
                         fb fbVar = this.b;
-                        switch (b2) {
+                        switch (b3) {
                             case 0:
                                 PhotoViewer photoViewer2 = (PhotoViewer) fbVar.b;
                                 photoViewer2.x3.setVisibility(4);
@@ -362,22 +363,22 @@ public final class fb implements ViewTreeObserver.OnPreDrawListener {
                 ProfileActivity profileActivity = (ProfileActivity) this.b;
                 if (profileActivity.fragmentView != null) {
                     RectF rectF = ProfileActivity.Z6;
-                    profileActivity.F1();
-                    profileActivity.N2(true);
+                    profileActivity.G1();
+                    profileActivity.O2(true);
                     profileActivity.fragmentView.getViewTreeObserver().removeOnPreDrawListener(this);
                     break;
                 }
                 break;
             case 11:
-                uvb uvbVar = (uvb) ((dn3) this.b).b;
-                uvbVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                uvbVar.getTransitionParams().e();
-                uvbVar.getTransitionParams().a();
-                uvbVar.getTransitionParams().h = true;
-                uvbVar.getTransitionParams().L1 = 0.0f;
+                wvb wvbVar = (wvb) ((cn3) this.b).b;
+                wvbVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                wvbVar.getTransitionParams().e();
+                wvbVar.getTransitionParams().a();
+                wvbVar.getTransitionParams().h = true;
+                wvbVar.getTransitionParams().L1 = 0.0f;
                 ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat3.addUpdateListener(new mia(this, (byte) 28));
-                ofFloat3.addListener(new qeb(this, (byte) 4));
+                ofFloat3.addUpdateListener(new nia(this, b));
+                ofFloat3.addListener(new reb(this, (byte) 4));
                 ofFloat3.start();
                 break;
             case 12:
@@ -391,29 +392,29 @@ public final class fb implements ViewTreeObserver.OnPreDrawListener {
                     } else {
                         wallpapersListActivity.O = (byte) 3;
                     }
-                    wallpapersListActivity.G0();
+                    wallpapersListActivity.H0();
                 }
-                tb9 tb9Var2 = ((WallpapersListActivity) this.b).G;
-                if (tb9Var2 != null) {
-                    tb9Var2.getViewTreeObserver().removeOnPreDrawListener(this);
+                ub9 ub9Var2 = ((WallpapersListActivity) this.b).G;
+                if (ub9Var2 != null) {
+                    ub9Var2.getViewTreeObserver().removeOnPreDrawListener(this);
                     break;
                 }
                 break;
             default:
-                z3d z3dVar = (z3d) ((xu5) this.b).b;
-                z3dVar.n.getViewTreeObserver().removeOnPreDrawListener(this);
-                ImageView imageView2 = z3dVar.e;
+                a4d a4dVar = (a4d) ((wu5) this.b).b;
+                a4dVar.n.getViewTreeObserver().removeOnPreDrawListener(this);
+                ImageView imageView2 = a4dVar.e;
                 if (imageView2 != null) {
                     imageView2.setVisibility(4);
-                    z3dVar.e.setImageDrawable(null);
-                    Bitmap bitmap2 = z3dVar.h;
+                    a4dVar.e.setImageDrawable(null);
+                    Bitmap bitmap2 = a4dVar.h;
                     if (bitmap2 != null) {
                         bitmap2.recycle();
-                        z3dVar.h = null;
+                        a4dVar.h = null;
                     }
                 }
-                gl.d3(new kpc(this, (byte) 26));
-                z3dVar.r = (byte) 0;
+                gl.d3(new lpc(this, (byte) 28));
+                a4dVar.r = (byte) 0;
                 break;
         }
         return true;

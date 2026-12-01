@@ -1,48 +1,25 @@
 // default package
 
-import android.media.MediaFormat;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class v74 implements wjc, zk8 {
-    public wjc a;
-    public v74 b;
+public final class v74 implements d37 {
+    public final Object a;
+    public final ro6 b;
+    public exb c;
 
-    public final void a() {
-        v74 v74Var = this.b;
-        if (v74Var != null) {
-            v74Var.a();
-        }
+    public v74(Object obj, ro6 ro6Var) {
+        this.a = obj;
+        this.b = ro6Var;
+        this.c = ro6Var.o;
     }
 
-    @Override // wjc
-    public final void b(long j, long j2, kq4 kq4Var, MediaFormat mediaFormat) {
-        wjc wjcVar = this.a;
-        if (wjcVar != null) {
-            wjcVar.b(j, j2, kq4Var, mediaFormat);
-        }
+    @Override // d37
+    public final Object a() {
+        return this.a;
     }
 
-    public final void c() {
-        v74 v74Var = this.b;
-        if (v74Var != null) {
-            v74Var.c();
-        }
-    }
-
-    @Override // zk8
-    public final void d(int i, Object obj) {
-        if (i == 7) {
-            this.a = (wjc) obj;
-            return;
-        }
-        if (i == 8) {
-            this.b = (v74) obj;
-        } else {
-            if (i != 10000 || obj == null) {
-                return;
-            }
-            kic.d();
-        }
+    @Override // d37
+    public final exb b() {
+        return this.c;
     }
 }

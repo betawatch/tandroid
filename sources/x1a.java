@@ -1,97 +1,26 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+import android.app.Activity;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class x1a extends oc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yk3 b;
-    public final /* synthetic */ fk3 c;
+public final class x1a extends ql3 {
+    public final /* synthetic */ fk3 l0;
 
-    public /* synthetic */ x1a(fk3 fk3Var, yk3 yk3Var, byte b) {
-        this.a = b;
-        this.c = fk3Var;
-        this.b = yk3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x1a(fk3 fk3Var, ub9 ub9Var, Activity activity, int i, int i2) {
+        super(ub9Var, activity, i, i2, false, null);
+        this.l0 = fk3Var;
     }
 
-    @Override // oc9
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        yk3 yk3Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 1:
-                if (i == 1) {
-                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 2:
-                if (i == 1) {
-                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            default:
-                if (i == 1) {
-                    gl.u1(yk3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // oc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        hk3 hk3Var;
-        int i3;
-        tb9 tb9Var;
-        byte b = this.a;
-        fk3 fk3Var = this.c;
-        switch (b) {
-            case 0:
-                fk3Var.r0.W();
-                fk3Var.T();
-                break;
-            case 1:
-                fk3Var.y0.X();
-                fk3Var.T();
-                break;
-            case 2:
-                b2a b2aVar = fk3Var.e0;
-                b86 b86Var = fk3Var.f0;
-                int K0 = b86Var.K0();
-                int M0 = b86Var.M0();
-                int abs = Math.abs(b86Var.M0() - K0) + 1;
-                int b2 = recyclerView.getAdapter().b();
-                if (abs > 0 && (((b2aVar.V.a() != 0 && !b2aVar.Y) || !b2aVar.X) && (M0 == b2 - 1 || ((hk3Var = b2aVar.V) != null && hk3Var.a() != 0 && (i3 = b2aVar.Z) >= 0 && K0 <= i3 && M0 >= i3)))) {
-                    b2aVar.P();
-                }
-                fk3Var.T();
-                break;
-            default:
-                d2a d2aVar = fk3Var.m0;
-                if (d2aVar.b0 && !d2aVar.Z && !TextUtils.isEmpty(d2aVar.e0) && (tb9Var = d2aVar.d) != null) {
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < tb9Var.getChildCount()) {
-                            if (!(tb9Var.getChildAt(i4) instanceof sm4)) {
-                                i4++;
-                            } else if (d2aVar.b0 && !d2aVar.Z && !TextUtils.isEmpty(d2aVar.e0)) {
-                                d2aVar.W(true);
-                            }
-                        }
-                    }
-                }
-                fk3Var.T();
-                break;
-        }
+    @Override // qec
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        super.O(z);
+        w1a w1aVar = this.l0.o0;
+        w1aVar.e(this.c0 || this.d0 || (arrayList = this.W) == null || !arrayList.isEmpty(), z);
+        w1aVar.d.setText(ue6.M0(2131747888, null));
+        w1aVar.e.setVisibility(8);
     }
 }

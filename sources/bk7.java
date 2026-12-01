@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public enum bk7 {
     c(new int[]{0, 0, 0}, 0),
@@ -23,8 +23,8 @@ public enum bk7 {
         this.b = i;
     }
 
-    public final int a(bjc bjcVar) {
-        byte b = bjcVar.a;
+    public final int a(ejc ejcVar) {
+        byte b = ejcVar.a;
         return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
     }
 }

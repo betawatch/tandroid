@@ -1,47 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class xoc implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ zoc c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class xoc implements Runnable {
+    public SurfaceTexture a;
+    public final boolean b;
+    public final /* synthetic */ yoc c;
 
-    public xoc(zoc zocVar, float f, float f2) {
-        this.c = zocVar;
-        this.a = f;
-        this.b = f2;
+    public xoc(yoc yocVar, boolean z) {
+        this.c = yocVar;
+        this.b = z;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        zoc zocVar = this.c;
-        if (zocVar.Q) {
-            zocVar.N = false;
-            zocVar.requestLayout();
-            return false;
+    public final synchronized void a(SurfaceTexture surfaceTexture) {
+        this.a = surfaceTexture;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
+    
+        if (r1.hasSurface() == false) goto L18;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void run() {
+        uoc uocVar;
+        if (this.a != null && (uocVar = this.c.r) != null) {
+            if (this.b) {
+                if (!(uocVar.e != EGL14.EGL_NO_SURFACE)) {
+                    SurfaceTexture surfaceTexture = this.a;
+                    if (!zo8.A(surfaceTexture)) {
+                        throw new IllegalStateException("Invalid surface: " + this.a);
+                    }
+                    boolean z = this.b;
+                    uoc uocVar2 = this.c.r;
+                    if (z) {
+                        uocVar2.b(surfaceTexture, true);
+                    } else {
+                        uocVar2.b(surfaceTexture, false);
+                    }
+                    boolean z2 = this.b;
+                    uoc uocVar3 = this.c.r;
+                    if (z2) {
+                        uocVar3.c(uocVar3.e);
+                        GLES20.glPixelStorei(3317, 1);
+                        if (this.c.r.hasSurface()) {
+                            this.c.r.makeCurrent();
+                        }
+                    } else {
+                        uocVar3.makeCurrent();
+                        GLES20.glPixelStorei(3317, 1);
+                    }
+                }
+            }
         }
-        ValueAnimator valueAnimator = zocVar.e0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(zocVar.K, 0.0f);
-        zocVar.e0 = ofFloat;
-        ofFloat.addUpdateListener(zocVar.f0);
-        zocVar.e0.setDuration(300L);
-        zocVar.e0.start();
-        float measuredWidth = this.a - ((zocVar.getMeasuredWidth() - (zocVar.getMeasuredWidth() * 0.23f)) / 2.0f);
-        float measuredHeight = this.b - ((zocVar.getMeasuredHeight() - (zocVar.getMeasuredHeight() * 0.23f)) / 2.0f);
-        zocVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        zocVar.setTranslationX(measuredWidth);
-        zocVar.setTranslationY(measuredHeight);
-        zocVar.setScaleX(0.23f);
-        zocVar.setScaleY(0.23f);
-        zocVar.animate().setListener(null).cancel();
-        zocVar.animate().setListener(new qeb(this, (byte) 20)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(q53.f).start();
-        return false;
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class dp0 extends vyd {
+public final class dp0 extends wyd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,13 +11,13 @@ public final class dp0 extends vyd {
         this.b = obj;
     }
 
-    @Override // vyd
+    @Override // wyd
     public final void a(int i, CharSequence charSequence) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ae4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                zd4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 fp0 fp0Var = (fp0) obj;
                 tf2 tf2Var = fp0Var.j;
                 if (tf2Var != null) {
@@ -27,32 +27,32 @@ public final class dp0 extends vyd {
                 }
                 break;
             default:
-                ae4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                zd4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 ((o38) obj).o(true);
                 break;
         }
     }
 
-    @Override // vyd
+    @Override // wyd
     public final void b() {
         switch (this.a) {
             case 0:
-                ae4.b("BotBiometry onAuthenticationFailed");
+                zd4.b("BotBiometry onAuthenticationFailed");
                 break;
             default:
-                ae4.b("PasscodeView onAuthenticationFailed");
+                zd4.b("PasscodeView onAuthenticationFailed");
                 ((o38) this.b).o(true);
                 break;
         }
     }
 
-    @Override // vyd
+    @Override // wyd
     public final void c(rj0 rj0Var) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ae4.b("BotBiometry onAuthenticationSucceeded");
+                zd4.b("BotBiometry onAuthenticationSucceeded");
                 fp0 fp0Var = (fp0) obj;
                 tf2 tf2Var = fp0Var.j;
                 if (tf2Var != null) {
@@ -62,7 +62,7 @@ public final class dp0 extends vyd {
                 }
                 break;
             default:
-                ae4.b("PasscodeView onAuthenticationSucceeded");
+                zd4.b("PasscodeView onAuthenticationSucceeded");
                 ((o38) obj).n(true);
                 break;
         }

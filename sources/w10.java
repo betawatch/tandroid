@@ -2,7 +2,7 @@
 
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class w10 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,8 +38,8 @@ public final class w10 implements Runnable {
                 break;
             default:
                 s20 s20Var2 = x10Var.I;
-                okc okcVar = MediaController.z().j0;
-                long U = okcVar == null ? 0L : okcVar.U();
+                rkc rkcVar = MediaController.z().j0;
+                long U = rkcVar == null ? 0L : rkcVar.U();
                 if (U != 0 && U != -9223372036854775807L) {
                     float f = s20Var2.x2;
                     long currentTimeMillis = System.currentTimeMillis();
@@ -52,18 +52,18 @@ public final class w10 implements Runnable {
                         f2 = 0.0f;
                     }
                     s20Var2.x2 = f2;
-                    a87 a87Var = MediaController.z().v0;
-                    if (a87Var != null && a87Var.I3()) {
-                        s20Var2.R0(a87Var, false);
+                    z77 z77Var = MediaController.z().v0;
+                    if (z77Var != null && z77Var.I3()) {
+                        s20Var2.R0(z77Var, false);
                     }
                     if (s20Var2.w2 == -1 && x10Var.w > 0) {
                         if (j2 > 200 || s20Var2.x2 == 0.0f) {
                             x10Var.y = currentTimeMillis;
                             if (s20Var2.x2 == 0.0f) {
                                 MediaController.z().k0(MediaController.z().v0, 0.0f);
-                                okc okcVar2 = MediaController.z().j0;
-                                if (okcVar2 != null) {
-                                    okcVar2.f0();
+                                rkc rkcVar2 = MediaController.z().j0;
+                                if (rkcVar2 != null) {
+                                    rkcVar2.f0();
                                 }
                             } else {
                                 MediaController.z().k0(MediaController.z().v0, f2);

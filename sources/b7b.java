@@ -1,71 +1,67 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class b7b {
-    public final tl a;
-    public co2 b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class b7b implements n83 {
+    public final n83 a;
+    public long b;
+    public Uri c;
+    public Map d;
 
-    public b7b(int i, View view) {
-        this.a = new tl(gl.M(i), view);
+    public b7b(n83 n83Var) {
+        n83Var.getClass();
+        this.a = n83Var;
+        this.c = Uri.EMPTY;
+        this.d = Collections.EMPTY_MAP;
     }
 
-    public final tl a(TLObject tLObject, int i, boolean z) {
-        return tLObject instanceof TLRPC.User ? b((TLRPC.User) tLObject, null, i, z) : tLObject instanceof TLRPC.Chat ? b(null, (TLRPC.Chat) tLObject, i, z) : b(null, null, i, z);
+    @Override // n83
+    public final void addTransferListener(a8c a8cVar) {
+        a8cVar.getClass();
+        this.a.addTransferListener(a8cVar);
     }
 
-    public final tl b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
-        tl tlVar = this.a;
-        if (chat != null) {
-            if (chat.verified) {
-                co2 co2Var = this.b;
-                if (co2Var == null) {
-                    co2Var = new co2(ctb.e1, ctb.i1);
-                }
-                this.b = co2Var;
-                tlVar.g(co2Var, z);
-                tlVar.k(null);
-                return tlVar;
+    @Override // n83
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // n83
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // n83
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // n83
+    public final long open(t83 t83Var) {
+        n83 n83Var = this.a;
+        this.c = t83Var.a;
+        this.d = Collections.EMPTY_MAP;
+        try {
+            return n83Var.open(t83Var);
+        } finally {
+            Uri uri = n83Var.getUri();
+            if (uri != null) {
+                this.c = uri;
             }
-            if (bh3.f(chat.emoji_status) != 0) {
-                tlVar.j(bh3.f(chat.emoji_status), z);
-                tlVar.k(Integer.valueOf(i));
-                return tlVar;
-            }
+            this.d = n83Var.getResponseHeaders();
         }
-        if (user != null) {
-            if (user.verified) {
-                co2 co2Var2 = this.b;
-                if (co2Var2 == null) {
-                    co2Var2 = new co2(ctb.e1, ctb.i1);
-                }
-                this.b = co2Var2;
-                tlVar.g(co2Var2, z);
-                tlVar.k(null);
-                return tlVar;
-            }
-            if (bh3.f(user.emoji_status) != 0) {
-                tlVar.j(bh3.f(user.emoji_status), z);
-                tlVar.k(Integer.valueOf(i));
-                return tlVar;
-            }
-            if (user.premium) {
-                tlVar.g(rp8.d().e, z);
-                tlVar.k(Integer.valueOf(i));
-                return tlVar;
-            }
-        }
-        tlVar.g(null, z);
-        tlVar.k(null);
-        return tlVar;
     }
 
-    public b7b(FrameLayout frameLayout) {
-        this(18, frameLayout);
+    @Override // f83
+    public final int read(byte[] bArr, int i, int i2) {
+        int read = this.a.read(bArr, i, i2);
+        if (read != -1) {
+            this.b += read;
+        }
+        return read;
     }
 }

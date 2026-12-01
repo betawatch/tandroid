@@ -1,21 +1,21 @@
 package org.telegram.utils.code.highlight;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class PrismaHighlighter implements AutoCloseable {
     public long a;
     public final String[] b;
-    public final or8 c;
+    public final pr8 c;
 
     public PrismaHighlighter(byte[] bArr) {
         if (bArr == null) {
-            s5d.j("grammars");
+            u5d.j("grammars");
             throw null;
         }
         long nativeCreate = nativeCreate(bArr);
         this.a = nativeCreate;
         if (nativeCreate == 0) {
-            qmb.g("Native highlighter was not created");
+            rmb.g("Native highlighter was not created");
             throw null;
         }
         try {
@@ -24,7 +24,7 @@ public final class PrismaHighlighter implements AutoCloseable {
             if (nativeGetTokenNames == null || nativeGetTokenNames.length == 0 || !"".equals(nativeGetTokenNames[0])) {
                 throw new IllegalStateException("Invalid native token name table");
             }
-            this.c = new or8(nativeGetTokenNames);
+            this.c = new pr8(nativeGetTokenNames);
         } catch (Error | RuntimeException e) {
             close();
             throw e;
@@ -37,7 +37,7 @@ public final class PrismaHighlighter implements AutoCloseable {
 
     public static void d(int[] iArr, String str, int i) {
         if (iArr == null || iArr.length % 5 != 0) {
-            qmb.g("Invalid native token array");
+            rmb.g("Invalid native token array");
             return;
         }
         int i2 = 0;
@@ -49,13 +49,13 @@ public final class PrismaHighlighter implements AutoCloseable {
             int i7 = iArr[i2 + 3];
             int i8 = iArr[i2 + 4];
             if (i4 < i3 || i5 <= i4 || i5 > str.length() || i6 < 0 || i6 >= i || i7 < 0 || i7 >= i || i8 < -1 || i8 >= i2 / 5 || b(i4, str) || b(i5, str)) {
-                qmb.g("Invalid native token range");
+                rmb.g("Invalid native token range");
                 return;
             }
             if (i8 >= 0) {
                 int i9 = i8 * 5;
                 if (i4 < iArr[i9] || i5 > iArr[i9 + 1]) {
-                    qmb.g("Native token is outside its parent");
+                    rmb.g("Native token is outside its parent");
                     return;
                 }
             }
@@ -83,7 +83,7 @@ public final class PrismaHighlighter implements AutoCloseable {
         return nativeGetLanguages(j);
     }
 
-    public final synchronized m56 c(String str, String str2) {
+    public final synchronized l56 c(String str, String str2) {
         int[] nativeHighlight;
         long j = this.a;
         if (j == 0) {
@@ -94,7 +94,7 @@ public final class PrismaHighlighter implements AutoCloseable {
         }
         nativeHighlight = nativeHighlight(j, str, str2);
         d(nativeHighlight, str, this.b.length);
-        return new m56(nativeHighlight, this.c);
+        return new l56(nativeHighlight, this.c);
     }
 
     @Override // java.lang.AutoCloseable

@@ -1,55 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class y35 extends o51 {
-    public final RectF m0;
-    public boolean n0;
-    public float o0;
-    public final te1 p0;
+public final class y35 extends rp8 {
+    public final /* synthetic */ byte r;
 
-    public y35(Context context, ysb ysbVar) {
-        super(ysbVar, context, true);
-        this.m0 = new RectF();
-        te1 te1Var = new te1();
-        this.p0 = te1Var;
-        te1Var.n = 1.2f;
-        te1Var.k = false;
-        te1Var.m = 4.0f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ y35(int i, int i2, int i3, int i4, atb atbVar, byte b) {
+        super(i, i2, i3, i4, atbVar);
+        this.r = b;
     }
 
-    @Override // o51, android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.n0;
-        float f = this.o0;
-        if (z) {
-            float f2 = f + 0.016f;
-            this.o0 = f2;
-            if (f2 > 3.0f) {
-                this.n0 = false;
-            }
-        } else {
-            float f3 = f - 0.016f;
-            this.o0 = f3;
-            if (f3 < 1.0f) {
-                this.n0 = true;
-            }
+    @Override // rp8
+    public final int c(int i) {
+        switch (this.r) {
         }
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.m0;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        rp8.d().f((-getMeasuredWidth()) * 0.1f * this.o0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), rp8.d().e());
-        int measuredWidth2 = getMeasuredWidth();
-        te1 te1Var = this.p0;
-        te1Var.f = measuredWidth2;
-        te1Var.a(gl.M(8.0f), canvas, rectF, null);
-        super.onDraw(canvas);
-        invalidate();
+        return etb.D0(i);
     }
 }

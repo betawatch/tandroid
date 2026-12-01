@@ -1,27 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class j4f {
-    public final /* synthetic */ byte a = 1;
-
-    public final int hashCode() {
-        switch (this.a) {
-            case 1:
-                return toString().hashCode();
-            default:
-                return super.hashCode();
+    public static final c4a a(Object obj) {
+        if (obj != af3.a) {
+            return (c4a) obj;
         }
+        rmb.g("Does not contain segment");
+        return null;
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                String b = ld9.a(getClass()).b();
-                b.getClass();
-                return b;
-            default:
-                return super.toString();
-        }
+    public static final boolean b(Object obj) {
+        return obj == af3.a;
     }
 }

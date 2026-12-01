@@ -1,42 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class swb implements tx9 {
-    public final tx9 a;
+public final class swb {
+    public static final rwb Companion = new rwb();
+    public final long a;
     public final long b;
+    public final long c;
 
-    public swb(tx9 tx9Var, long j) {
-        this.a = tx9Var;
-        this.b = j;
-    }
-
-    @Override // tx9
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override // tx9
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override // tx9
-    public final boolean i() {
-        return this.a.i();
-    }
-
-    @Override // tx9
-    public final int m(long j) {
-        return this.a.m(j - this.b);
-    }
-
-    @Override // tx9
-    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
-        int p = this.a.p(jl4Var, ya3Var, i);
-        if (p == -4) {
-            ya3Var.e += this.b;
+    public /* synthetic */ swb(int i, long j, long j2, long j3) {
+        if (1 != (i & 1)) {
+            r1f.a(i, 1, qwb.a.d());
+            throw null;
         }
-        return p;
+        this.a = j;
+        this.b = (i & 2) == 0 ? j * 1000 : j2;
+        if ((i & 4) == 0) {
+            this.c = j / 1000;
+        } else {
+            this.c = j3;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof swb) && this.a == ((swb) obj).a;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
+    }
+
+    public swb(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

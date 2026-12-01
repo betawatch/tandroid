@@ -37,28 +37,28 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tf2 implements lhc {
+public final /* synthetic */ class tf2 implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ tf2(c cVar, String str, shc shcVar) {
+    public /* synthetic */ tf2(c cVar, String str, vhc vhcVar) {
         this.a = (byte) 16;
         this.b = str;
-        this.c = shcVar;
+        this.c = vhcVar;
     }
 
     private final void b(Object obj, Object obj2) {
         boolean z;
-        k98 k98Var = (k98) this.b;
+        l98 l98Var = (l98) this.b;
         TL_phone.getGroupCallStars getgroupcallstars = (TL_phone.getGroupCallStars) this.c;
         TL_phone.groupCallStars groupcallstars = (TL_phone.groupCallStars) obj;
-        fc6 fc6Var = k98Var.W;
-        int i = k98Var.O;
-        k98Var.V = false;
-        TLRPC.InputGroupCall inputGroupCall = k98Var.P;
+        ec6 ec6Var = l98Var.W;
+        int i = l98Var.O;
+        l98Var.V = false;
+        TLRPC.InputGroupCall inputGroupCall = l98Var.P;
         if (inputGroupCall == null || inputGroupCall.id != getgroupcallstars.call.id) {
             return;
         }
@@ -78,28 +78,28 @@ public final /* synthetic */ class tf2 implements lhc {
             }
             z = false;
             long j = groupcallstars.total_stars;
-            boolean z2 = (j == k98Var.R && k98Var.T == z) ? false : true;
-            k98Var.R = j;
-            k98Var.U = groupcallstars.top_donors;
-            k98Var.T = z;
+            boolean z2 = (j == l98Var.R && l98Var.T == z) ? false : true;
+            l98Var.R = j;
+            l98Var.U = groupcallstars.top_donors;
+            l98Var.T = z;
             if (z2) {
-                k98Var.i();
+                l98Var.i();
             }
-            k98Var.s();
+            l98Var.s();
         }
-        if (k98Var.isAttachedToWindow()) {
-            gl.r(fc6Var);
-            gl.e3(fc6Var, 5000L);
+        if (l98Var.isAttachedToWindow()) {
+            gl.r(ec6Var);
+            gl.e3(ec6Var, 5000L);
         }
     }
 
     private final void c(Object obj, Object obj2) {
         fg7 fg7Var = (fg7) this.b;
-        lhc lhcVar = (lhc) this.c;
+        ohc ohcVar = (ohc) this.c;
         TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) obj;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
         if (messages_chats == null) {
-            lhcVar.a(null, tL_error);
+            ohcVar.a(null, tL_error);
             return;
         }
         ArrayList arrayList = new ArrayList(messages_chats.chats.size());
@@ -115,7 +115,7 @@ public final /* synthetic */ class tf2 implements lhc {
                 arrayList.add(chat2);
             }
         }
-        lhcVar.a(arrayList, null);
+        ohcVar.a(arrayList, null);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:203:0x0443  */
@@ -126,7 +126,7 @@ public final /* synthetic */ class tf2 implements lhc {
     /* JADX WARN: Removed duplicated region for block: B:478:0x09ff  */
     /* JADX WARN: Removed duplicated region for block: B:480:0x0a05  */
     /* JADX WARN: Removed duplicated region for block: B:493:0x0a30  */
-    @Override // lhc
+    @Override // ohc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -201,12 +201,12 @@ public final /* synthetic */ class tf2 implements lhc {
                 }
                 ArrayList arrayList4 = new ArrayList(arrayList.size());
                 for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                    n04 n04Var = new n04(dg2Var.currentAccount, (TLRPC.TL_chatThemeUniqueGift) arrayList.get(i4));
-                    n04Var.p(0, null);
-                    n04Var.p(1, null);
-                    n04Var.n(0, null);
-                    n04Var.n(1, null);
-                    arrayList4.add(n04Var);
+                    m04 m04Var = new m04(dg2Var.currentAccount, (TLRPC.TL_chatThemeUniqueGift) arrayList.get(i4));
+                    m04Var.p(0, null);
+                    m04Var.p(1, null);
+                    m04Var.n(0, null);
+                    m04Var.n(1, null);
+                    arrayList4.add(m04Var);
                 }
                 gl.d3(new wd7((Object) dg2Var, (Object) tl_chatThemes, (Object) arrayList4, (Object) arrayList, (Object) of2Var, (byte) 24));
                 return;
@@ -230,22 +230,22 @@ public final /* synthetic */ class tf2 implements lhc {
                 lo0Var.h2.a.setLoading(false);
                 if (lo0Var.getContext() != null) {
                     e S = LaunchActivity.S();
-                    b56 b56Var = LaunchActivity.H1.w0;
+                    a56 a56Var = LaunchActivity.H1.w0;
                     if (S != null) {
                         if (!bool2.booleanValue()) {
                             if (str2 != null) {
                                 lo0Var.dismiss();
-                                p31.b0(S).Q(R.raw.error, 36, ve6.a0(null, null, 2131743525, str2)).j();
+                                p31.b0(S).Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, str2)).j();
                                 return;
                             }
                             return;
                         }
                         lo0Var.dismiss();
-                        ov1 fa = ov1.fa(-lo0Var.S1.id);
-                        S.presentFragment(fa);
-                        S.whenFullyVisible(new j30(fa, tL_starsGiveawayOption, b));
-                        if (b56Var != null) {
-                            b56Var.c(true);
+                        ov1 ga = ov1.ga(-lo0Var.S1.id);
+                        S.presentFragment(ga);
+                        S.whenFullyVisible(new j30(ga, tL_starsGiveawayOption, b));
+                        if (a56Var != null) {
+                            a56Var.c(true);
                             return;
                         }
                         return;
@@ -254,7 +254,7 @@ public final /* synthetic */ class tf2 implements lhc {
                 }
                 return;
             case 3:
-                ((nhc) this.b).a((Boolean) obj, (rj0) obj2, (sj0) this.c);
+                ((qhc) this.b).a((Boolean) obj, (rj0) obj2, (sj0) this.c);
                 return;
             case 4:
                 rl1 rl1Var = (rl1) this.b;
@@ -270,7 +270,7 @@ public final /* synthetic */ class tf2 implements lhc {
                 }
                 return;
             case 5:
-                ((ov1) this.b).s9((a87) this.c, (Long) obj, (Runnable) obj2);
+                ((ov1) this.b).t9((z77) this.c, (Long) obj, (Runnable) obj2);
                 return;
             case 6:
                 ov1 ov1Var = (ov1) this.b;
@@ -358,19 +358,19 @@ public final /* synthetic */ class tf2 implements lhc {
                     if (layout == null || layout.getWidth() <= 0) {
                         z = false;
                     } else {
-                        boolean z2 = yn2.h(chatActivityEnterView.J0(ctb.d6)) < 0.5d;
+                        boolean z2 = yn2.h(chatActivityEnterView.J0(etb.d6)) < 0.5d;
                         float width = layout.getWidth();
                         StaticLayout build = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), iy1Var2.getPaint(), layout.getWidth()).build();
                         int scrollY = iy1Var2.getScrollY();
                         int max = Math.max(1, (iy1Var2.getHeight() - iy1Var2.getTotalPaddingTop()) - iy1Var2.getTotalPaddingBottom());
                         float max2 = Math.max(scrollY + max, Math.min(build.getHeight(), (max << 1) + scrollY));
-                        zo3 zo3Var = chatActivityEnterView.z6;
-                        float f = zo3Var.E;
-                        z = zo3Var.b(((scrollY * 0.9f) - f) - gl.M(4.0f), et2.i(max2, 0.9f, width, f) + gl.M(4.0f), chatActivityEnterView.J0(ctb.Pe) | (-16777216), z2);
+                        yo3 yo3Var = chatActivityEnterView.z6;
+                        float f = yo3Var.E;
+                        z = yo3Var.b(((scrollY * 0.9f) - f) - gl.M(4.0f), et2.i(max2, 0.9f, width, f) + gl.M(4.0f), chatActivityEnterView.J0(etb.Pe) | (-16777216), z2);
                         if (z) {
                             j = Math.max(600L, Math.min(900L, (Math.max(layout.getLineCount(), build.getLineCount()) * 60) + 540));
                             chatActivityEnterView.F1 = SystemClock.uptimeMillis() + j;
-                            chatActivityEnterView.G1 = zo3.J;
+                            chatActivityEnterView.G1 = yo3.J;
                             BaseInputConnection.removeComposingSpans(text2);
                             text2.replace(0, text2.length(), charSequence);
                             iy1Var2.setSelection(text2.length());
@@ -384,7 +384,7 @@ public final /* synthetic */ class tf2 implements lhc {
                                 bb2 G0 = chatActivityEnterView.G0();
                                 if (G0 != null) {
                                     if (chatActivityEnterView.L6 == null) {
-                                        chatActivityEnterView.L6 = new no3();
+                                        chatActivityEnterView.L6 = new mo3();
                                     }
                                     if (G0.n == null) {
                                         G0.n = new t01(chatActivityEnterView, G0, b2);
@@ -394,10 +394,10 @@ public final /* synthetic */ class tf2 implements lhc {
                                 if (G02 != null) {
                                     G02.invalidate();
                                 }
-                                zo3 zo3Var2 = chatActivityEnterView.z6;
-                                long j4 = zo3Var2.e;
-                                chatActivityEnterView.F1 = j4 == 0 ? 0L : j4 + zo3Var2.a;
-                                zo3Var2.H = new bw1(chatActivityEnterView, (byte) 23);
+                                yo3 yo3Var2 = chatActivityEnterView.z6;
+                                long j4 = yo3Var2.e;
+                                chatActivityEnterView.F1 = j4 == 0 ? 0L : j4 + yo3Var2.a;
+                                yo3Var2.H = new bw1(chatActivityEnterView, (byte) 23);
                                 iy1Var2.invalidate();
                                 gl.e3(new bw1(chatActivityEnterView, (byte) 24), 120 + j);
                             }
@@ -432,18 +432,18 @@ public final /* synthetic */ class tf2 implements lhc {
                 ((Runnable) obj2).run();
                 j22Var.p1.setStarsPrice(l.longValue());
                 if (l.longValue() > 0) {
-                    a8Var.setText(ve6.M0(2131747447, null));
-                    a8Var.setSubtext(ve6.G((int) l.longValue(), "Stars", new Object[0]));
+                    a8Var.setText(ue6.M0(2131747445, null));
+                    a8Var.setSubtext(ue6.G((int) l.longValue(), "Stars", new Object[0]));
                     j22Var.m1.t(l.longValue());
                     return;
                 } else {
-                    a8Var.setText(ve6.M0(2131747449, null));
+                    a8Var.setText(ue6.M0(2131747447, null));
                     a8Var.setSubtext(null);
                     j22Var.m1.t(0L);
                     return;
                 }
             case 10:
-                ((b82) this.b).j0((tl8) ((ol8) this.c), true);
+                ((b82) this.b).j0((ul8) ((pl8) this.c), true);
                 return;
             case 11:
                 ql3 ql3Var = (ql3) this.b;
@@ -493,9 +493,9 @@ public final /* synthetic */ class tf2 implements lhc {
                         }
                     }
                 }
-                tb9 tb9Var = ql3Var.d;
-                if (tb9Var != null) {
-                    tb9Var.z0(0);
+                ub9 ub9Var = ql3Var.d;
+                if (ub9Var != null) {
+                    ub9Var.z0(0);
                 }
                 ql3Var.O(true);
                 return;
@@ -561,7 +561,7 @@ public final /* synthetic */ class tf2 implements lhc {
                                     if (ae2.r0(chat) && (M03 == null || ae2.r0(M03))) {
                                         String lowerCase2 = chat.title.toLowerCase();
                                         String J32 = gl.J3(lowerCase2);
-                                        if (lowerCase2.startsWith(lowerCase) || mm9.s(" ", lowerCase, lowerCase2) || J32.startsWith(J3) || J32.contains(" ".concat(J3))) {
+                                        if (lowerCase2.startsWith(lowerCase) || nm9.s(" ", lowerCase, lowerCase2) || J32.startsWith(J3) || J32.contains(" ".concat(J3))) {
                                             if (!hashSet2.contains(Long.valueOf(chat.id))) {
                                                 hashSet2.add(Long.valueOf(chat.id));
                                                 arrayList10.add(chat);
@@ -606,24 +606,24 @@ public final /* synthetic */ class tf2 implements lhc {
                     return;
                 }
             case 14:
-                dy4 dy4Var = (dy4) this.b;
-                lhc lhcVar = (lhc) this.c;
+                cy4 cy4Var = (cy4) this.b;
+                ohc ohcVar = (ohc) this.c;
                 TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                LongSparseArray longSparseArray = dy4Var.e;
+                LongSparseArray longSparseArray = cy4Var.e;
                 if (tL_StarGiftAuctionState != null) {
-                    dy4Var.getMessagesController().j4(tL_StarGiftAuctionState.users, false);
-                    dy4Var.getMessagesController().c4(tL_StarGiftAuctionState.chats, false);
+                    cy4Var.getMessagesController().j4(tL_StarGiftAuctionState.users, false);
+                    cy4Var.getMessagesController().c4(tL_StarGiftAuctionState.chats, false);
                     boolean booleanValue = ((Boolean) longSparseArray.get(tL_StarGiftAuctionState.gift.id, Boolean.FALSE)).booleanValue();
                     TL_stars.StarGift starGift = tL_StarGiftAuctionState.gift;
                     if (!booleanValue) {
                         longSparseArray.put(starGift.id, Boolean.TRUE);
-                        dy4Var.j(tL_StarGiftAuctionState.gift.id, new wu0((Object) dy4Var, (Object) tL_StarGiftAuctionState, (Object) lhcVar, (Object) tL_error4, (byte) 9));
+                        cy4Var.j(tL_StarGiftAuctionState.gift.id, new wu0((Object) cy4Var, (Object) tL_StarGiftAuctionState, (Object) ohcVar, (Object) tL_error4, (byte) 9));
                         return;
                     }
-                    dy4Var.f(starGift.id, tL_StarGiftAuctionState);
+                    cy4Var.f(starGift.id, tL_StarGiftAuctionState);
                 }
-                lhcVar.a(tL_StarGiftAuctionState, tL_error4);
+                ohcVar.a(tL_StarGiftAuctionState, tL_error4);
                 return;
             case 15:
                 o51 o51Var = (o51) this.b;
@@ -649,7 +649,7 @@ public final /* synthetic */ class tf2 implements lhc {
                     if (starsAmount != null) {
                         j2 = Math.max(0L, starsAmount.amount);
                         if (j2 <= 0) {
-                            p45.g(eVar2, j2, null);
+                            o45.g(eVar2, j2, null);
                             return;
                         }
                         b0 = p31.b0(eVar2);
@@ -664,7 +664,7 @@ public final /* synthetic */ class tf2 implements lhc {
                 break;
             case 16:
                 String str4 = (String) this.b;
-                shc shcVar = (shc) this.c;
+                vhc vhcVar = (vhc) this.c;
                 TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
                 if (apiresponse != null) {
                     try {
@@ -693,20 +693,20 @@ public final /* synthetic */ class tf2 implements lhc {
                         c.n("failed to get public key of " + str4, e);
                     }
                 }
-                shcVar.a(v);
+                vhcVar.a(v);
                 return;
             case 17:
                 c cVar = (c) this.b;
-                myc mycVar = (myc) this.c;
-                s55 s55Var = (s55) obj;
+                nyc nycVar = (nyc) this.c;
+                r55 r55Var = (r55) obj;
                 String str5 = (String) obj2;
-                if (s55Var == null) {
+                if (r55Var == null) {
                     c.m("enable backup: didnt get secret phrase: ".concat(str5 == null ? "NULL_ERROR" : str5));
-                    mycVar.a(str5 != null ? str5 : "NULL_ERROR");
+                    nycVar.a(str5 != null ? str5 : "NULL_ERROR");
                     return;
                 }
-                s55 b3 = s55Var.b();
-                gy1 gy1Var = new gy1((Object) b3, (Object) mycVar, (byte) 26);
+                r55 b3 = r55Var.b();
+                gy1 gy1Var = new gy1((Object) b3, (Object) nycVar, (byte) 26);
                 c.S("enable backup: got secret phrase");
                 try {
                     ConnectionsManager.getInstance(cVar.a).sendRequestTyped(new TL_wallet.getBackupHolderDcs(), new hc((byte) 0), new zu0((Object) cVar, (Object) gy1Var, (Object) b3, (Object) WalletEngine2.secretPhraseToPublicKey(b3), (byte) 4));
@@ -718,12 +718,12 @@ public final /* synthetic */ class tf2 implements lhc {
                 }
             case 18:
                 c cVar2 = (c) this.b;
-                nyc nycVar = (nyc) this.c;
-                s55 s55Var2 = (s55) obj;
+                oyc oycVar = (oyc) this.c;
+                r55 r55Var2 = (r55) obj;
                 String str6 = (String) obj2;
-                if (s55Var2 == null) {
+                if (r55Var2 == null) {
                     c.m("prepare disable backup, cant get secret phrase: ".concat(str6 == null ? "NULL_ERROR" : str6));
-                    nycVar.a(null, str6 != null ? str6 : "NULL_ERROR");
+                    oycVar.a(null, str6 != null ? str6 : "NULL_ERROR");
                     return;
                 }
                 TL_update.TL_updateWalletGaslessInfo tL_updateWalletGaslessInfo = cVar2.f;
@@ -731,7 +731,7 @@ public final /* synthetic */ class tf2 implements lhc {
                     TextUtils.isEmpty(tL_updateWalletGaslessInfo.relayer_address);
                 }
                 c.S("prepare disable backup: preparing transfer");
-                cVar2.b.prepareRotateKey(s55Var2, null, new c55(cVar2, nycVar, (byte) 0));
+                cVar2.b.prepareRotateKey(r55Var2, null, new b55(cVar2, oycVar, (byte) 0));
                 return;
             case 19:
                 c cVar3 = (c) this.b;
@@ -749,14 +749,14 @@ public final /* synthetic */ class tf2 implements lhc {
                 gy1Var2.a(str7 != null ? str7 : "NULL_ERROR");
                 return;
             case 20:
-                i55 i55Var = (i55) this.b;
-                lhc lhcVar2 = (lhc) this.c;
+                h55 h55Var = (h55) this.b;
+                ohc ohcVar2 = (ohc) this.c;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 String str8 = (String) obj2;
-                if (i55Var.a) {
+                if (h55Var.a) {
                     return;
                 }
-                lhcVar2.a(wallettransaction, str8);
+                ohcVar2.a(wallettransaction, str8);
                 return;
             case 21:
                 String str9 = (String) this.b;
@@ -775,28 +775,28 @@ public final /* synthetic */ class tf2 implements lhc {
                             }
                         }
                     } catch (JSONException e3) {
-                        ae4.g(e3, true);
+                        zd4.g(e3, true);
                     }
                 }
                 uq0Var.a(obj3);
                 return;
             case 22:
                 TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = (TL_wallet.inputTonConnectOauthSession[]) this.b;
-                m75 m75Var = (m75) this.c;
+                l75 l75Var = (l75) this.c;
                 TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = (TL_wallet.inputTonConnectOauthSession) obj;
                 String str10 = (String) obj2;
                 if (str10 == null) {
                     inputtonconnectoauthsessionArr[0] = inputtonconnectoauthsession;
                 }
-                m75Var.a(str10);
+                l75Var.a(str10);
                 return;
             case 23:
-                ((s55) this.b).close();
-                gl.d3(new ug4(this.c, obj, obj2, (byte) 15));
+                ((r55) this.b).close();
+                gl.d3(new tg4(this.c, obj, obj2, (byte) 15));
                 return;
             case 24:
-                ((s55) this.b).close();
-                ((e75) this.c).a((u75) obj, (String) obj2);
+                ((r55) this.b).close();
+                ((d75) this.c).a((t75) obj, (String) obj2);
                 return;
             case 25:
                 jc5 jc5Var = (jc5) this.b;
@@ -848,10 +848,10 @@ public final /* synthetic */ class tf2 implements lhc {
                 TLRPC.TL_error tL_error7 = (TLRPC.TL_error) obj2;
                 i96Var.c();
                 if (tL_error7 == null) {
-                    bv7.b(i96Var.d, i96Var.b, tL_messages_requestUrlAuth, urlAuthResult, null, null, null, false, null);
+                    cv7.b(i96Var.d, i96Var.b, tL_messages_requestUrlAuth, urlAuthResult, null, null, null, false, null);
                     return;
                 } else if ("URL_EXPIRED".equalsIgnoreCase(tL_error7.text)) {
-                    i96.d().I(R.raw.error, ve6.M0(2131753113, null), ve6.M0(2131753114, null)).j();
+                    i96.d().I(R.raw.error, ue6.M0(2131753113, null), ue6.M0(2131753114, null)).j();
                     return;
                 } else {
                     i96.d().g0(tL_error7, false);
@@ -896,7 +896,7 @@ public final /* synthetic */ class tf2 implements lhc {
                     }
                 }
                 fg7Var.Y3(updates2, false);
-                gl.d3(new qd4((Object) fg7Var, (Object) rp2Var, i2, (byte) 10));
+                gl.d3(new pd4((Object) fg7Var, (Object) rp2Var, i2, (byte) 10));
                 return;
         }
     }

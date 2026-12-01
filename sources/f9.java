@@ -5,7 +5,7 @@ import android.view.View;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class f9 {
     public boolean a;
@@ -37,7 +37,7 @@ public abstract class f9 {
     public final void a() {
         m8 m8Var = (m8) this.b;
         if (m8Var != null) {
-            m8Var.dismiss();
+            m8Var.d(true);
         }
     }
 
@@ -45,9 +45,9 @@ public abstract class f9 {
 
     public abstract View c();
 
-    public abstract k57 d();
+    public abstract j57 d();
 
-    public abstract vkb e();
+    public abstract wkb e();
 
     public abstract CharSequence f();
 

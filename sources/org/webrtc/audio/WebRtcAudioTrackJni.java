@@ -5,7 +5,7 @@ import org.jni_zero.GEN_JNI;
 import org.jni_zero.JniTestInstanceHolder;
 import org.webrtc.audio.WebRtcAudioTrack;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 class WebRtcAudioTrackJni implements WebRtcAudioTrack.Natives {
     static final /* synthetic */ boolean $assertionsDisabled = false;

@@ -1,27 +1,108 @@
 // default package
 
-import android.media.VolumeProvider;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.animation.LinearInterpolator;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class otc extends VolumeProvider {
-    public final /* synthetic */ xz3 a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class otc {
+    public final tl a;
+    public ValueAnimator b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public final bsc k;
+    public final int l;
+    public int m = 0;
+    public float n = 0.0f;
+    public int o;
+    public int p;
+    public boolean q;
+    public ValueAnimator r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public otc(xz3 xz3Var, int i, int i2, int i3) {
-        super(i, i2, i3);
-        this.a = xz3Var;
+    public otc(TLRPC.User user, bsc bscVar, int i) {
+        this.k = bscVar;
+        this.l = i;
+        boolean e = mb6.e(512);
+        long o = rgc.o(user);
+        if (!e || o == 0) {
+            return;
+        }
+        tl tlVar = new tl(i, 13, bscVar, false);
+        this.a = tlVar;
+        tlVar.j(o, false);
+        tlVar.k(-16777216);
+        tlVar.w = this.m;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.b = ofFloat;
+        ofFloat.addUpdateListener(new foc(this, bscVar, (byte) 4));
+        this.e = gl.M(12.0f) + this.c;
+        this.f = gl.M(12.0f) + this.d;
+        SecureRandom secureRandom = Utilities.b;
+        this.c = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
+        this.d = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
+        this.b.setInterpolator(new LinearInterpolator());
+        this.b.addListener(new ntc(this));
+        this.b.setDuration(2000L);
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onAdjustVolume(int i) {
-        xz3 xz3Var = this.a;
-        ((q25) ((vn3) xz3Var.f).d).a.post(new o25(xz3Var, i, (byte) 1));
+    public final void a(Canvas canvas) {
+        tl tlVar = this.a;
+        if (tlVar == null) {
+            return;
+        }
+        canvas.save();
+        float f = this.n;
+        canvas.scale(f, f, this.o / 2.0f, gl.M(300.0f));
+        canvas.translate(this.i - this.p, this.j);
+        int i = this.g;
+        int i2 = this.h;
+        int i3 = this.l;
+        tlVar.setBounds(i, i2, i + i3, i3 + i2);
+        tlVar.w = this.m;
+        tlVar.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onSetVolumeTo(int i) {
-        xz3 xz3Var = this.a;
-        ((q25) ((vn3) xz3Var.f).d).a.post(new o25(xz3Var, i, (byte) 0));
+    public final void b(int i, int i2) {
+        ml mlVar;
+        tl tlVar = this.a;
+        if (tlVar != null) {
+            this.i = i;
+            this.j = i2;
+            this.k.invalidate();
+            if (this.q) {
+                return;
+            }
+            byte b = 0;
+            Drawable drawable = tlVar.f[0];
+            if (!(drawable instanceof vl) || ((mlVar = ((vl) drawable).k) != null && mlVar.C())) {
+                byte b2 = 1;
+                this.q = true;
+                this.p = this.i > this.o / 2 ? gl.M(12.0f) : -gl.M(12.0f);
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.setInterpolator(new q53(0.34d, 1.36d, 0.64d, 1.0d));
+                ofFloat.addUpdateListener(new mtc(this, b));
+                ofFloat.setDuration(350L);
+                ofFloat.setStartDelay(180L);
+                ofFloat.start();
+                ValueAnimator ofInt = ValueAnimator.ofInt(0, or7.d4, or7.d4);
+                ofInt.setInterpolator(q53.f);
+                ofInt.addUpdateListener(new mtc(this, b2));
+                ofInt.setStartDelay(180L);
+                ofInt.setDuration(350L);
+                ofInt.start();
+            }
+        }
     }
 }

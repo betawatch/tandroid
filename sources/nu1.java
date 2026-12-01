@@ -2,27 +2,27 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nu1 implements phc {
+public final /* synthetic */ class nu1 implements shc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ugb b;
+    public final /* synthetic */ vgb b;
     public final /* synthetic */ View c;
     public final /* synthetic */ yx0 d;
 
-    public /* synthetic */ nu1(yx0 yx0Var, ugb ugbVar, View view, byte b) {
+    public /* synthetic */ nu1(yx0 yx0Var, vgb vgbVar, View view, byte b) {
         this.a = b;
         this.d = yx0Var;
-        this.b = ugbVar;
+        this.b = vgbVar;
         this.c = view;
     }
 
-    @Override // phc
+    @Override // shc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        ngb ngbVar = null;
+        ogb ogbVar = null;
         View view = this.c;
-        ugb ugbVar = this.b;
+        vgb vgbVar = this.b;
         yx0 yx0Var = this.d;
         switch (b) {
             case 0:
@@ -32,32 +32,32 @@ public final /* synthetic */ class nu1 implements phc {
                 if (((Boolean) obj3).booleanValue()) {
                     gl.d3(new xj1(su1Var, l, (byte) 23));
                     su1Var.dismiss();
-                    ugbVar.Y(null);
+                    vgbVar.Y(null);
                 } else {
-                    if ((view instanceof lja) && view.isAttachedToWindow()) {
-                        ngbVar = pgb.b((lja) view);
+                    if ((view instanceof mja) && view.isAttachedToWindow()) {
+                        ogbVar = qgb.b((mja) view);
                     }
-                    ugbVar.Y(ngbVar);
+                    vgbVar.Y(ogbVar);
                 }
                 gl.d3(runnable);
                 break;
             default:
-                wza wzaVar = (wza) yx0Var;
+                xza xzaVar = (xza) yx0Var;
                 Runnable runnable2 = (Runnable) obj2;
                 Long l2 = (Long) obj4;
                 if (((Boolean) obj3).booleanValue()) {
-                    gl.d3(new bca(wzaVar, l2, (byte) 17));
-                    ugbVar.Y(null);
-                    zxa zxaVar = wzaVar.Q2;
-                    if (zxaVar != null) {
-                        zxaVar.dismiss();
-                        wzaVar.Q2 = null;
+                    gl.d3(new vba(xzaVar, l2, (byte) 18));
+                    vgbVar.Y(null);
+                    aya ayaVar = xzaVar.Q2;
+                    if (ayaVar != null) {
+                        ayaVar.dismiss();
+                        xzaVar.Q2 = null;
                     }
                 } else {
-                    if ((view instanceof lja) && view.isAttachedToWindow()) {
-                        ngbVar = pgb.b((lja) view);
+                    if ((view instanceof mja) && view.isAttachedToWindow()) {
+                        ogbVar = qgb.b((mja) view);
                     }
-                    ugbVar.Y(ngbVar);
+                    vgbVar.Y(ogbVar);
                 }
                 gl.d3(runnable2);
                 break;

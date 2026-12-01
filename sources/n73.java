@@ -12,18 +12,18 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class n73 implements q28 {
+public final class n73 implements r28 {
     public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
 
-    @Override // q28
+    @Override // r28
     public final Object y(Uri uri, r83 r83Var) {
         String readLine = new BufferedReader(new InputStreamReader(r83Var, StandardCharsets.UTF_8)).readLine();
         try {
             Matcher matcher = a.matcher(readLine);
             if (!matcher.matches()) {
-                throw p28.b("Couldn't parse timestamp: " + readLine, null);
+                throw q28.b("Couldn't parse timestamp: " + readLine, null);
             }
             String group = matcher.group(1);
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
@@ -37,7 +37,7 @@ public final class n73 implements q28 {
             }
             return Long.valueOf(time);
         } catch (ParseException e) {
-            throw p28.b(null, e);
+            throw q28.b(null, e);
         }
     }
 }

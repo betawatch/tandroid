@@ -1,99 +1,28 @@
 // default package
 
-import java.util.Hashtable;
-import java.util.StringTokenizer;
+import java.util.Random;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ba4 {
-    public static final Hashtable b;
-    public static final Object[] c;
-    public static /* synthetic */ Class d;
-    public final ClassLoader a;
+public final class ba4 extends ThreadLocal {
+    public final /* synthetic */ byte a;
 
-    static {
-        Hashtable hashtable = new Hashtable();
-        b = hashtable;
-        hashtable.put("void", Void.TYPE);
-        hashtable.put("boolean", Boolean.TYPE);
-        hashtable.put("byte", Byte.TYPE);
-        hashtable.put("char", Character.TYPE);
-        hashtable.put("short", Short.TYPE);
-        hashtable.put("int", Integer.TYPE);
-        hashtable.put("long", Long.TYPE);
-        hashtable.put("float", Float.TYPE);
-        hashtable.put("double", Double.TYPE);
-        c = new Object[0];
-    }
-
-    public ba4(Class cls, String str) {
-        this.a = cls.getClassLoader();
-    }
-
-    /* JADX WARN: Unreachable blocks removed: 3, instructions: 5 */
-    public static Class a(ClassLoader classLoader, String str) {
-        if (str.equals("*")) {
-            return null;
+    @Override // java.lang.ThreadLocal
+    public final Object initialValue() {
+        switch (this.a) {
+            case 0:
+                return new Random();
+            case 1:
+                fm5 fm5Var = new fm5();
+                fm5Var.a = new byte[TLObject.FLAG_12];
+                return fm5Var;
+            case 2:
+                return Long.valueOf(System.currentTimeMillis() - 1000);
+            case 3:
+                return Boolean.FALSE;
+            default:
+                return 0L;
         }
-        Class cls = (Class) b.get(str);
-        if (cls != null) {
-            return cls;
-        }
-        try {
-            return classLoader == null ? Class.forName(str) : Class.forName(str, false, classLoader);
-        } catch (ClassNotFoundException unused) {
-            Class<ClassNotFoundException> cls2 = d;
-            if (cls2 == null) {
-                cls2 = ClassNotFoundException.class;
-                d = cls2;
-            }
-            return cls2;
-        }
-    }
-
-    public static d4d b(mi4 mi4Var, Object obj, Object obj2) {
-        boolean z = false;
-        return new d4d(mi4Var, obj, obj2, c, z, (byte) 6);
-    }
-
-    public static d4d c(mi4 mi4Var, Object obj, Object obj2, Object obj3) {
-        return new d4d(mi4Var, obj, obj2, new Object[]{obj3}, false, (byte) 6);
-    }
-
-    public final ha d(String str, String str2, String str3, String str4, String str5) {
-        ClassLoader classLoader = this.a;
-        Class a = a(classLoader, str2);
-        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
-        int countTokens = stringTokenizer.countTokens();
-        Class[] clsArr = new Class[countTokens];
-        for (int i = 0; i < countTokens; i++) {
-            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
-        }
-        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
-        int countTokens2 = stringTokenizer2.countTokens();
-        String[] strArr = new String[countTokens2];
-        for (int i2 = 0; i2 < countTokens2; i2++) {
-            strArr[i2] = stringTokenizer2.nextToken();
-        }
-        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
-        int countTokens3 = stringTokenizer3.countTokens();
-        Class[] clsArr2 = new Class[countTokens3];
-        for (int i3 = 0; i3 < countTokens3; i3++) {
-            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
-        }
-        Class a2 = a(classLoader, str5);
-        ha haVar = new ha((byte) 2);
-        haVar.b = 1;
-        haVar.c = str;
-        haVar.e = a;
-        haVar.g = clsArr;
-        haVar.h = a2;
-        return haVar;
-    }
-
-    public final mi4 e(ha haVar) {
-        mi4 mi4Var = new mi4((byte) 9, false);
-        mi4Var.b = haVar;
-        return mi4Var;
     }
 }

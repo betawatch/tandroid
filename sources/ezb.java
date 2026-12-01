@@ -2,47 +2,45 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ezb extends c4 {
-    public static final Parcelable.Creator<ezb> CREATOR = new ujd((byte) 9);
-    public final czb a;
-    public final String b;
+public enum ezb implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
 
-    static {
-        new ezb("supported", null);
-        new ezb("not-supported", null);
+    public static final Parcelable.Creator<ezb> CREATOR = new vjd((byte) 8);
+    public final String a;
+
+    ezb(String str) {
+        this.a = str;
     }
 
-    public ezb(String str, String str2) {
-        w1f.h(str);
-        try {
-            this.a = czb.a(str);
-            this.b = str2;
-        } catch (dzb e) {
-            throw new IllegalArgumentException(e);
+    public static ezb a(String str) {
+        for (ezb ezbVar : values()) {
+            if (str.equals(ezbVar.a)) {
+                return ezbVar;
+            }
         }
+        throw new fzb(rw6.o("TokenBindingStatus ", str, " not supported"));
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ezb)) {
-            return false;
-        }
-        ezb ezbVar = (ezb) obj;
-        return uaf.a(this.a, ezbVar.a) && uaf.a(this.b, ezbVar.b);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 2, this.a.a);
-        x3f.l(parcel, 3, this.b);
-        x3f.s(parcel, r);
+        parcel.writeString(this.a);
     }
 }

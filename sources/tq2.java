@@ -10,7 +10,7 @@ import android.os.SystemClock;
 import android.view.WindowManager;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class tq2 implements SensorEventListener {
     public float E;
@@ -18,7 +18,7 @@ public final class tq2 implements SensorEventListener {
     public float G;
     public boolean H;
     public long I;
-    public final jf6 a;
+    public final if6 a;
     public SensorManager b;
     public Sensor c;
     public Sensor d;
@@ -32,8 +32,8 @@ public final class tq2 implements SensorEventListener {
     public boolean x;
     public float y;
 
-    public tq2(jf6 jf6Var) {
-        this.a = jf6Var;
+    public tq2(if6 if6Var) {
+        this.a = if6Var;
     }
 
     public final void a(Location location) {
@@ -43,7 +43,7 @@ public final class tq2 implements SensorEventListener {
         try {
             this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -91,13 +91,13 @@ public final class tq2 implements SensorEventListener {
         try {
             windowManager = (WindowManager) a.b.getSystemService("window");
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         if (windowManager != null && windowManager.getDefaultDisplay() != null) {
             i = windowManager.getDefaultDisplay().getRotation();
-            i2 = nr7.M1;
+            i2 = or7.M1;
             if (i == 1) {
-                i3 = nr7.N1;
+                i3 = or7.N1;
                 if (i != 2) {
                     if (i != 3) {
                         i3 = 2;
@@ -157,11 +157,11 @@ public final class tq2 implements SensorEventListener {
             }
             this.G = this.E;
             this.H = true;
-            this.a.b.P0(false);
+            this.a.b.Q0(false);
             return;
         }
         i = 0;
-        i2 = nr7.M1;
+        i2 = or7.M1;
         if (i == 1) {
         }
         if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {

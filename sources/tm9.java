@@ -1,80 +1,83 @@
 // default package
 
 import android.view.View;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class tm9 implements jo9 {
-    public final /* synthetic */ u37 a;
+public final class tm9 implements lo9 {
+    public final /* synthetic */ t37 a;
     public final /* synthetic */ xk0 b;
-    public final /* synthetic */ hn9 c;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ in9 d;
 
-    public tm9(hn9 hn9Var, u37 u37Var, xk0 xk0Var) {
-        this.c = hn9Var;
-        this.a = u37Var;
+    public tm9(in9 in9Var, t37 t37Var, xk0 xk0Var, String str) {
+        this.d = in9Var;
+        this.a = t37Var;
         this.b = xk0Var;
+        this.c = str;
     }
 
-    @Override // jo9
+    @Override // lo9
     public final void a() {
-        u37 u37Var = this.a;
-        u37Var.a = (byte) 3;
-        hn9 hn9Var = this.c;
-        hn9Var.h4.remove(u37Var);
-        ArrayList arrayList = hn9Var.t3;
-        int indexOf = arrayList.indexOf(this.b);
-        if (indexOf >= 0) {
-            arrayList.remove(indexOf);
-            hn9Var.g3.O(true);
-        }
-        hn9Var.p3.onContentChanged();
+        t37 t37Var = this.a;
+        t37Var.a = (byte) 3;
+        in9 in9Var = this.d;
+        in9Var.h4.remove(t37Var);
+        in9Var.t3.remove(this.b);
+        in9Var.g3.O(true);
+        in9Var.p3.onContentChanged();
     }
 
-    @Override // jo9
-    public final void f(TLRPC.Document document) {
-        u37 u37Var = this.a;
-        u37Var.h = document;
-        u37Var.i = document;
-        u37Var.a = (byte) 2;
+    @Override // lo9
+    public final void e(TLRPC.Document document) {
+        String str = this.c;
+        document.localPath = str;
+        in9 in9Var = this.d;
+        ud4.H(in9Var.n3).g0(str, document);
+        t37 t37Var = this.a;
+        t37Var.h = document;
+        t37Var.a = (byte) 2;
         TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockAudio) {
-            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
+        if (pageBlock instanceof TL_iv.pageBlockDocument) {
+            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
         }
-        hn9 hn9Var = this.c;
-        hn9Var.h4.remove(u37Var);
-        hn9Var.g3.O(false);
-        hn9Var.p3.onContentChanged();
+        in9Var.h4.remove(t37Var);
+        in9Var.g3.O(false);
+        in9Var.p3.onContentChanged();
     }
 
-    @Override // jo9
+    @Override // lo9
     public final void g(float f) {
         this.a.f = f;
         xk0 xk0Var = this.b;
-        hn9 hn9Var = this.c;
-        View I1 = hn9Var.I1(xk0Var);
-        if (I1 instanceof sj9) {
-            ((sj9) I1).o(false);
-            I1.invalidate();
+        in9 in9Var = this.d;
+        View I1 = in9Var.I1(xk0Var);
+        if (I1 instanceof rk9) {
+            rk9 rk9Var = (rk9) I1;
+            rk9Var.g(rk9Var.i());
+            rk9Var.m();
+            rk9Var.n(false);
+            rk9Var.requestLayout();
+            rk9Var.invalidate();
         }
-        hn9Var.p3.onContentChanged();
+        in9Var.p3.onContentChanged();
     }
 
-    @Override // jo9
+    @Override // lo9
     public final void c(TLRPC.Photo photo) {
     }
 
-    @Override // jo9
+    @Override // lo9
     public final void d(TLRPC.Document document) {
     }
 
-    @Override // jo9
-    public final void e(TLRPC.Document document) {
+    @Override // lo9
+    public final void f(TLRPC.Document document) {
     }
 
-    @Override // jo9
+    @Override // lo9
     public final void b(int i, int i2) {
     }
 }

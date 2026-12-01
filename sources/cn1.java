@@ -3,7 +3,7 @@
 import android.content.SharedPreferences;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cn1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,11 +23,11 @@ public final /* synthetic */ class cn1 implements Runnable {
                 zArr[0] = true;
                 break;
             case 1:
-                tn3[] tn3VarArr = DictationAsr.a;
+                sn3[] sn3VarArr = DictationAsr.a;
                 zArr[0] = true;
                 break;
             case 2:
-                tn3[] tn3VarArr2 = DictationAsr.a;
+                sn3[] sn3VarArr2 = DictationAsr.a;
                 zArr[0] = true;
                 break;
             case 3:

@@ -1,474 +1,297 @@
 // default package
 
-import j$.util.Objects;
-import java.math.RoundingMode;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public abstract class k9d {
-    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
-    public static final int[] b = {-1, 8000, cd1.AUDIO_CONTENT_SAMPLING_RATE, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
-    public static final int[] c = {64, nr7.w1, 128, nr7.V2, nr7.A3, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, TLObject.FLAG_12, 6144, 7680};
-    public static final int[] d = {8000, cd1.AUDIO_CONTENT_SAMPLING_RATE, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
-    public static final int[] e = {5, 8, 10, 12};
-    public static final int[] f = {6, 9, 12, 15};
-    public static final int[] g = {2, 4, 6, 8};
-    public static final int[] h = {9, 11, 13, 16};
-    public static final int[] i = {5, 8, 10, 12};
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class k9d extends View {
+    public int E;
+    public float F;
+    public boolean G;
+    public boolean H;
+    public float I;
+    public float J;
+    public float K;
+    public AnimatorSet L;
+    public j9d M;
+    public boolean N;
+    public final f20 O;
+    public final Drawable a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final Drawable f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0061  */
-    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int a(byte[] bArr) {
-        int i2;
-        byte b2;
-        int i3;
-        int i4;
-        byte b3;
-        boolean z = false;
-        byte b4 = bArr[0];
-        if (b4 != -2) {
-            if (b4 == -1) {
-                i4 = ((bArr[7] & 3) << 12) | ((bArr[6] & 255) << 4);
-                b3 = bArr[9];
-            } else if (b4 != 31) {
-                i2 = ((bArr[5] & 3) << 12) | ((bArr[6] & 255) << 4);
-                b2 = bArr[7];
-            } else {
-                i4 = ((bArr[6] & 3) << 12) | ((bArr[7] & 255) << 4);
-                b3 = bArr[8];
-            }
-            i3 = (i4 | ((b3 & 60) >> 2)) + 1;
-            z = true;
-            return !z ? (i3 << 4) / 14 : i3;
-        }
-        i2 = ((bArr[4] & 3) << 12) | ((bArr[7] & 255) << 4);
-        b2 = bArr[6];
-        i3 = (i2 | ((b2 & 240) >> 4)) + 1;
-        if (!z) {
-        }
+    public k9d(Context context) {
+        super(context);
+        this.N = true;
+        this.O = new f20(this);
+        this.a = context.getResources().getDrawable(R.drawable.zoom_minus);
+        this.b = context.getResources().getDrawable(R.drawable.zoom_plus);
+        this.c = context.getResources().getDrawable(R.drawable.zoom_slide);
+        this.d = context.getResources().getDrawable(R.drawable.zoom_slide_a);
+        this.e = context.getResources().getDrawable(R.drawable.zoom_round);
+        this.f = context.getResources().getDrawable(R.drawable.zoom_round_b);
     }
 
-    public static int b(int i2) {
-        if (i2 == 2147385345 || i2 == -25230976 || i2 == 536864768 || i2 == -14745368) {
-            return 1;
+    public final boolean a(float f) {
+        if (f < 0.0f || f > 1.0f) {
+            return false;
         }
-        if (i2 == 1683496997 || i2 == 622876772) {
-            return 2;
+        AnimatorSet animatorSet = this.L;
+        if (animatorSet != null) {
+            animatorSet.cancel();
         }
-        if (i2 == 1078008818 || i2 == -233094848) {
-            return 3;
-        }
-        return (i2 == 1908687592 || i2 == -398277519) ? 4 : 0;
+        this.K = f;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.L = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.O, f));
+        this.L.setDuration(180L);
+        this.L.addListener(new ixc(this, (byte) 5));
+        this.L.start();
+        return true;
     }
 
-    public static ne1 c(byte[] bArr) {
-        byte[] bArr2;
-        byte b2 = bArr[0];
-        if (b2 == Byte.MAX_VALUE || b2 == 100 || b2 == 64 || b2 == 113) {
-            return new ne1(bArr.length, bArr);
-        }
-        byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
-        byte b3 = copyOf[0];
-        if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
-            for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
-                byte b4 = copyOf[i2];
-                int i3 = i2 + 1;
-                copyOf[i2] = copyOf[i3];
-                copyOf[i3] = b4;
-            }
-        }
-        ne1 ne1Var = new ne1(copyOf.length, copyOf);
-        if (copyOf[0] == 31) {
-            ne1 ne1Var2 = new ne1(copyOf.length, copyOf);
-            while (ne1Var2.b() >= 16) {
-                ne1Var2.n(2);
-                int f2 = ne1Var2.f(14) & 16383;
-                int min = Math.min(8 - ne1Var.d, 14);
-                int i4 = ne1Var.d;
-                int i5 = (8 - i4) - min;
-                int i6 = (65280 >> i4) | ((1 << i5) - 1);
-                byte[] bArr3 = ne1Var.b;
-                int i7 = ne1Var.c;
-                byte b5 = (byte) (bArr3[i7] & i6);
-                bArr3[i7] = b5;
-                int i8 = 14 - min;
-                bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
-                int i9 = i7 + 1;
-                while (true) {
-                    bArr2 = ne1Var.b;
-                    if (i8 > 8) {
-                        bArr2[i9] = (byte) (f2 >>> (i8 - 8));
-                        i8 -= 8;
-                        i9++;
-                    }
-                }
-                int i10 = 8 - i8;
-                byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
-                bArr2[i9] = b6;
-                bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
-                ne1Var.n(14);
-                ne1Var.a();
-            }
-        }
-        ne1Var.j(copyOf.length, copyOf);
-        return ne1Var;
-    }
-
-    public static int d(int i2) {
-        int i3 = (i2 & 1) != 0 ? 1 : 0;
-        if ((i2 & 2) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 4) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 8) != 0) {
-            i3++;
-        }
-        if ((i2 & 16) != 0) {
-            i3++;
-        }
-        if ((i2 & 32) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 64) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 128) != 0) {
-            i3++;
-        }
-        if ((i2 & 256) != 0) {
-            i3++;
-        }
-        if ((i2 & 512) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 1024) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & 2048) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & TLObject.FLAG_12) != 0) {
-            i3++;
-        }
-        if ((i2 & TLObject.FLAG_13) != 0) {
-            i3 += 2;
-        }
-        if ((i2 & TLObject.FLAG_14) != 0) {
-            i3++;
-        }
-        return (i2 & 32768) != 0 ? i3 + 2 : i3;
-    }
-
-    public static boolean e(String str) {
-        return Objects.equals(str, "audio/vnd.dts") || Objects.equals(str, "audio/vnd.dts.hd");
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:133:0x0232, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0010, code lost:
     
-        if ((r0.f(12) & 256) != 0) goto L111;
+        if (r4 > 1.0f) goto L9;
      */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x0241  */
-    /* JADX WARN: Removed duplicated region for block: B:131:0x0276  */
-    /* JADX WARN: Removed duplicated region for block: B:138:0x0239  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x00a8  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static ht3 f(byte[] bArr) {
-        int i2;
-        int i3;
-        int i4;
-        boolean z;
-        int i5;
-        int i6;
-        int[] iArr;
-        int i7;
-        String str;
-        int i8;
-        long j;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int i14;
-        int i15;
-        int i16;
-        int i17;
-        ne1 c2 = c(bArr);
-        c2.n(40);
-        int f2 = c2.f(2);
-        if (c2.e()) {
-            i2 = 20;
-            i3 = 12;
-        } else {
-            i2 = 16;
-            i3 = 8;
+    public final void b(boolean z, float f) {
+        j9d j9dVar;
+        if (f == this.F) {
+            return;
         }
-        c2.n(i3);
-        int f3 = c2.f(i2) + 1;
-        boolean e2 = c2.e();
-        if (e2) {
-            i6 = c2.f(2);
-            i5 = (c2.f(3) + 1) << 9;
-            if (c2.e()) {
-                c2.n(36);
-            }
-            int f4 = c2.f(3) + 1;
-            int f5 = c2.f(3) + 1;
-            if (f4 != 1 || f5 != 1) {
-                throw p28.d("Multiple audio presentations or assets not supported");
-            }
-            int i18 = f2 + 1;
-            int f6 = c2.f(i18);
-            for (int i19 = 0; i19 < i18; i19++) {
-                if (((f6 >> i19) & 1) == 1) {
-                    c2.n(8);
-                }
-            }
-            i4 = 0;
-            z = c2.e();
-            if (z) {
-                c2.n(2);
-                int f7 = (c2.f(2) + 1) << 2;
-                int f8 = c2.f(2) + 1;
-                iArr = new int[f8];
-                for (int i20 = 0; i20 < f8; i20++) {
-                    iArr[i20] = d(c2.f(f7));
-                }
-                c2.n(i2);
-                c2.n(12);
-                if (e2) {
-                    i7 = -2147483647;
-                    str = null;
-                    i8 = -1;
-                } else {
-                    if (c2.e()) {
-                        c2.n(4);
-                    }
-                    if (c2.e()) {
-                        c2.n(24);
-                    }
-                    if (c2.e()) {
-                        c2.o(c2.f(10) + 1);
-                    }
-                    int i21 = 5;
-                    c2.n(5);
-                    i7 = d[c2.f(4)];
-                    int f9 = c2.f(8) + 1;
-                    if (c2.e()) {
-                        int e3 = f9 > 2 ? c2.e() : i4;
-                        int e4 = f9 > 6 ? c2.e() : i4;
-                        if (c2.e()) {
-                            i12 = 1;
-                            i17 = (c2.f(2) + 1) << 2;
-                            c2.n(i17);
-                        } else {
-                            i12 = 1;
-                            i17 = i4;
-                        }
-                        i11 = 6;
-                        int f10 = c2.f(3);
-                        int[] iArr2 = new int[f10];
-                        for (int i22 = i4; i22 < f10; i22++) {
-                            iArr2[i22] = c2.f(i17);
-                        }
-                        int i23 = i4;
-                        while (i23 < f10) {
-                            int d2 = d(iArr2[i23]);
-                            int i24 = i21;
-                            int f11 = c2.f(i21) + 1;
-                            int i25 = i4;
-                            while (i25 < d2) {
-                                c2.n(Integer.bitCount(c2.f(f11)) * 5);
-                                i25++;
-                                iArr2 = iArr2;
-                            }
-                            i23++;
-                            i21 = i24;
-                        }
-                        i10 = i21;
-                        i14 = e3;
-                        i13 = e4;
-                    } else {
-                        i10 = 5;
-                        i11 = 6;
-                        i12 = 1;
-                        c2.n(3);
-                        int i26 = i4;
-                        i13 = i26 == true ? 1 : 0;
-                        i14 = i26;
-                    }
-                    boolean e5 = c2.e();
-                    if (e5) {
-                        c2.n(8);
-                    }
-                    if (c2.e()) {
-                        c2.n(i10);
-                    }
-                    if (e5 && i14 != 0) {
-                        c2.n(8);
-                    }
-                    if (z && c2.e()) {
-                        iArr.getClass();
-                        c2.n(7);
-                        if (c2.f(2) < 3) {
-                            c2.n(3);
-                        } else {
-                            c2.n(8);
-                        }
-                        boolean e6 = c2.e();
-                        int length = iArr.length;
-                        int i27 = i4;
-                        while (i27 < length) {
-                            int i28 = iArr[i27];
-                            if (e6) {
-                                c2.n(i28 * 6);
-                                i16 = i11;
-                            } else {
-                                i16 = i11;
-                                c2.n(i16);
-                            }
-                            i27++;
-                            i11 = i16;
-                        }
-                        int i29 = i11;
-                        int[] iArr3 = new int[3];
-                        iArr3[i4] = f9;
-                        if (i13 != 0) {
-                            iArr3[i12] = i29;
-                            i15 = 2;
-                        } else {
-                            i15 = i12;
-                        }
-                        if (i14 != 0) {
-                            iArr3[i15] = 2;
-                            i15++;
-                        }
-                        int length2 = iArr.length;
-                        for (int i30 = i4; i30 < length2; i30++) {
-                            int i31 = iArr[i30];
-                            for (int i32 = i4; i32 < i15; i32++) {
-                                int i33 = iArr3[i32];
-                                int i34 = i4;
-                                while (i34 < i33) {
-                                    c2.n(Integer.bitCount(c2.f(i31)) * 6);
-                                    i34++;
-                                    iArr3 = iArr3;
+        float f2 = f >= 0.0f ? 1.0f : 0.0f;
+        f = f2;
+        this.F = f;
+        if (z && (j9dVar = this.M) != null) {
+            j9dVar.b(f);
+        }
+        invalidate();
+    }
+
+    public float getZoom() {
+        return this.L != null ? this.K : this.F;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int measuredWidth = getMeasuredWidth() / 2;
+        int measuredHeight = getMeasuredHeight() / 2;
+        boolean z = getMeasuredWidth() > getMeasuredHeight();
+        if (z) {
+            this.h = gl.M(41.0f);
+            this.n = measuredHeight;
+            this.r = getMeasuredWidth() - gl.M(41.0f);
+            this.s = measuredHeight;
+            this.w = gl.M(18.0f) + this.h;
+            this.x = measuredHeight;
+            this.y = this.r - gl.M(18.0f);
+            this.E = measuredHeight;
+        } else {
+            this.h = measuredWidth;
+            this.n = gl.M(41.0f);
+            this.r = measuredWidth;
+            this.s = getMeasuredHeight() - gl.M(41.0f);
+            this.w = measuredWidth;
+            this.x = gl.M(18.0f) + this.n;
+            this.y = measuredWidth;
+            this.E = this.s - gl.M(18.0f);
+        }
+        int M = this.h - gl.M(7.0f);
+        int M2 = this.n - gl.M(7.0f);
+        int M3 = gl.M(7.0f) + this.h;
+        int M4 = gl.M(7.0f) + this.n;
+        Drawable drawable = this.a;
+        drawable.setBounds(M, M2, M3, M4);
+        drawable.draw(canvas);
+        int M5 = this.r - gl.M(7.0f);
+        int M6 = this.s - gl.M(7.0f);
+        int M7 = gl.M(7.0f) + this.r;
+        int M8 = gl.M(7.0f) + this.s;
+        Drawable drawable2 = this.b;
+        drawable2.setBounds(M5, M6, M7, M8);
+        drawable2.draw(canvas);
+        int i = this.y;
+        int i2 = this.w;
+        int i3 = this.E;
+        int i4 = this.x;
+        float f = this.F;
+        int i5 = (int) (((i - i2) * f) + i2);
+        int i6 = (int) (((i3 - i4) * f) + i4);
+        Drawable drawable3 = this.c;
+        Drawable drawable4 = this.d;
+        if (z) {
+            drawable3.setBounds(i2, i4 - gl.M(3.0f), this.y, gl.M(3.0f) + this.x);
+            drawable4.setBounds(this.w, this.x - gl.M(3.0f), i5, gl.M(3.0f) + this.x);
+        } else {
+            drawable3.setBounds(i4, 0, i3, gl.M(6.0f));
+            drawable4.setBounds(this.x, 0, i6, gl.M(6.0f));
+            canvas.save();
+            canvas.rotate(90.0f);
+            canvas.translate(0.0f, (-this.w) - gl.M(3.0f));
+        }
+        drawable3.draw(canvas);
+        drawable4.draw(canvas);
+        if (!z) {
+            canvas.restore();
+        }
+        Drawable drawable5 = this.H ? this.f : this.e;
+        int intrinsicWidth = drawable5.getIntrinsicWidth() / 2;
+        drawable5.setBounds(i5 - intrinsicWidth, i6 - intrinsicWidth, i5 + intrinsicWidth, i6 + intrinsicWidth);
+        drawable5.draw(canvas);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:23:0x006a  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x01d0  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        float f;
+        j9d j9dVar;
+        if (!this.N) {
+            return false;
+        }
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        boolean z2 = getMeasuredWidth() > getMeasuredHeight();
+        int i = this.w;
+        float f2 = i;
+        float f3 = this.y - i;
+        float f4 = this.F;
+        int i2 = (int) ((f3 * f4) + f2);
+        int i3 = this.x;
+        float f5 = i3;
+        float f6 = this.E - i3;
+        int i4 = (int) ((f4 * f6) + f5);
+        if (action == 1 || action == 0) {
+            if (x < i2 - gl.M(20.0f) || x > gl.M(20.0f) + i2 || y < i4 - gl.M(25.0f) || y > gl.M(25.0f) + i4) {
+                try {
+                    if (x >= this.h - gl.M(16.0f)) {
+                        if (x <= gl.M(16.0f) + this.h && y >= this.n - gl.M(16.0f)) {
+                            if (y <= gl.M(16.0f) + this.n) {
+                                if (action == 1 && a((((float) Math.floor(getZoom() / 0.25f)) * 0.25f) - 0.25f)) {
+                                    performHapticFeedback(3);
+                                } else {
+                                    this.G = true;
                                 }
                             }
                         }
                     }
-                    int f12 = c2.f(2);
-                    String str2 = "audio/vnd.dts.hd";
-                    if (f12 != 0) {
-                        if (f12 != i12) {
-                            if (f12 != 2) {
-                                throw p28.a("Unsupported coding mode in DTS HD header: " + f12, null);
+                    if (x >= this.r - gl.M(16.0f)) {
+                        if (x <= gl.M(16.0f) + this.r && y >= this.s - gl.M(16.0f)) {
+                            if (y <= gl.M(16.0f) + this.s) {
+                                if (action == 1 && a((((float) Math.floor(getZoom() / 0.25f)) * 0.25f) + 0.25f)) {
+                                    performHapticFeedback(3);
+                                } else {
+                                    this.G = true;
+                                }
                             }
-                            str2 = "audio/vnd.dts.hd;profile=lbr";
                         }
-                        i8 = f9;
-                        str = str2;
                     }
-                }
-                int i35 = i7;
-                if (e2) {
-                    j = -9223372036854775807L;
-                } else {
-                    if (i6 == 0) {
-                        i9 = 32000;
-                    } else if (i6 == 1) {
-                        i9 = 44100;
-                    } else {
-                        if (i6 != 2) {
-                            throw p28.a("Unsupported reference clock code in DTS HD header: " + i6, null);
+                    if (z2) {
+                        if (x >= this.w && x <= this.y) {
+                            if (action == 0) {
+                                this.I = x;
+                                this.G = true;
+                            } else if (Math.abs(this.I - x) <= gl.M(10.0f)) {
+                                float f7 = (x - this.w) / (this.y - r2);
+                                this.F = f7;
+                                j9d j9dVar2 = this.M;
+                                if (j9dVar2 != null) {
+                                    j9dVar2.b(f7);
+                                }
+                                invalidate();
+                            }
                         }
-                        i9 = 48000;
+                    } else if (y >= this.x && y <= this.E) {
+                        if (action == 1) {
+                            this.J = y;
+                            this.G = true;
+                        } else if (Math.abs(this.J - y) <= gl.M(10.0f)) {
+                            float f8 = (y - this.x) / (this.E - r0);
+                            this.F = f8;
+                            j9d j9dVar3 = this.M;
+                            if (j9dVar3 != null) {
+                                j9dVar3.b(f8);
+                            }
+                            invalidate();
+                        }
                     }
-                    long j2 = i9;
-                    String str3 = jhc.a;
-                    j = jhc.b0(i5, 1000000L, j2, RoundingMode.DOWN);
+                } catch (Exception unused) {
                 }
-                return new ht3(str, i8, i35, f3, j);
+            } else if (action == 0) {
+                this.H = true;
+                this.I = x - i2;
+                this.J = y - i4;
+                invalidate();
             }
-        } else {
-            i4 = 0;
-            z = false;
-            i5 = 0;
-            i6 = -1;
+            z = true;
+            if (action == 1) {
+                this.G = false;
+                this.H = false;
+                invalidate();
+            }
+            return !z || this.G || this.H || super.onTouchEvent(motionEvent);
         }
-        iArr = null;
-        c2.n(i2);
-        c2.n(12);
-        if (e2) {
+        if (action == 2 && this.H) {
+            if (z2) {
+                f = ((x + this.I) - f2) / f3;
+                this.F = f;
+            } else {
+                f = ((y + this.J) - f5) / f6;
+                this.F = f;
+            }
+            float f9 = 0.0f;
+            if (f < 0.0f) {
+                this.F = 0.0f;
+            } else {
+                f9 = 1.0f;
+                if (f > 1.0f) {
+                    this.F = 1.0f;
+                }
+                j9dVar = this.M;
+                if (j9dVar != null) {
+                    j9dVar.b(f);
+                }
+                invalidate();
+            }
+            f = f9;
+            j9dVar = this.M;
+            if (j9dVar != null) {
+            }
+            invalidate();
         }
-        int i352 = i7;
-        if (e2) {
+        z = false;
+        if (action == 1) {
         }
-        return new ht3(str, i8, i352, f3, j);
+        if (z) {
+        }
     }
 
-    public static int g(ne1 ne1Var, int[] iArr) {
-        int i2 = 0;
-        for (int i3 = 0; i3 < 3 && ne1Var.e(); i3++) {
-            i2++;
-        }
-        int i4 = 0;
-        for (int i5 = 0; i5 < i2; i5++) {
-            i4 += 1 << iArr[i5];
-        }
-        return ne1Var.f(iArr[i2]) + i4;
-    }
-
-    public static kq4 h(m94 m94Var, int i2, kq4 kq4Var) {
-        m28 m28Var = new m28(i2);
-        if (m94Var.d(m28Var.a, 0, i2, true)) {
-            m94Var.k();
-            int i3 = m28Var.i();
-            if (b(i3) == 1) {
-                if (m28Var.a() >= 10) {
-                    byte[] bArr = new byte[10];
-                    m28Var.k(0, 10, bArr);
-                    int a2 = a(bArr);
-                    if (a2 > 0 && m28Var.c >= a2 + 4) {
-                        m28Var.N(a2);
-                        i3 = m28Var.i();
-                    }
-                }
-            }
-            if (b(i3) == 2 && m28Var.a() >= 7) {
-                int i4 = m28Var.b;
-                byte[] bArr2 = new byte[7];
-                m28Var.k(0, 7, bArr2);
-                m28Var.N(i4);
-                ne1 c2 = c(bArr2);
-                c2.n(42);
-                int f2 = c2.f(c2.e() ? 12 : 8) + 1;
-                if (f2 > 0 && m28Var.a() >= f2) {
-                    byte[] bArr3 = new byte[f2];
-                    m28Var.k(0, f2, bArr3);
-                    String str = f(bArr3).a;
-                    if (str == null) {
-                        str = "audio/vnd.dts.hd";
-                    }
-                    if (Objects.equals(kq4Var.t, str)) {
-                        return kq4Var;
-                    }
-                    jq4 a3 = kq4Var.a();
-                    a3.s = pj7.n(str);
-                    return new kq4(a3);
-                }
-            }
-        }
-        return kq4Var;
+    public void setDelegate(j9d j9dVar) {
+        this.M = j9dVar;
     }
 }

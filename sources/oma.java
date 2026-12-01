@@ -2,29 +2,29 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class oma extends boa {
-    public final /* synthetic */ eoa H;
+public final class oma extends coa {
+    public final /* synthetic */ foa H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oma(eoa eoaVar, Context context) {
-        super(eoaVar, context, 0, false);
-        this.H = eoaVar;
+    public oma(foa foaVar, Context context) {
+        super(foaVar, context, 0, false);
+        this.H = foaVar;
     }
 
-    @Override // boa, bc9
+    @Override // coa, cc9
     public final void f() {
         super.f();
-        eoa eoaVar = this.H;
-        zma P = eoaVar.P(8);
+        foa foaVar = this.H;
+        zma P = foaVar.P(8);
         if (P != null && P.n.getVisibility() == 0) {
-            eoaVar.g0.f();
+            foaVar.g0.f();
         }
         if (P != null) {
             vla vlaVar = P.w;
-            wab wabVar = this.s;
-            vlaVar.e(wabVar != null && (wabVar.k() || (eoaVar.d0() && this.s.g() > 0)), true);
+            xab xabVar = this.s;
+            vlaVar.e(xabVar != null && (xabVar.k() || (foaVar.d0() && this.s.g() > 0)), true);
         }
     }
 }

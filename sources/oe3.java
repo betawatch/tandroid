@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class oe3 extends qe3 implements Comparable {
     public final boolean E;
@@ -14,18 +14,18 @@ public final class oe3 extends qe3 implements Comparable {
     public final int x;
     public final int y;
 
-    public oe3(int i, w6c w6cVar, int i2, ne3 ne3Var, int i3, String str, String str2) {
-        super(i, w6cVar, i2);
+    public oe3(int i, y6c y6cVar, int i2, ne3 ne3Var, int i3, String str, String str2) {
+        super(i, y6cVar, i2);
         int i4;
         boolean z = false;
-        this.f = sw6.c(i3, false);
+        this.f = rw6.c(i3, false);
         int i5 = this.d.e;
         int i6 = ne3Var.C;
-        ce9 ce9Var = ne3Var.y;
+        de9 de9Var = ne3Var.y;
         int i7 = i5 & (~i6);
         this.h = (i7 & 1) != 0;
         this.n = (i7 & 2) != 0;
-        ce9 u = str2 != null ? pr5.u(str2) : ce9Var.isEmpty() ? pr5.u("") : ce9Var;
+        de9 u = str2 != null ? or5.u(str2) : de9Var.isEmpty() ? or5.u("") : de9Var;
         int i8 = 0;
         while (true) {
             if (i8 >= u.d) {
@@ -45,17 +45,17 @@ public final class oe3 extends qe3 implements Comparable {
         this.s = i4;
         int i9 = str2 != null ? 1088 : ne3Var.A;
         int i10 = this.d.f;
-        ly7 ly7Var = se3.l;
+        my7 my7Var = se3.l;
         int bitCount = (i10 == 0 || i10 != i9) ? Integer.bitCount(i10 & i9) : Integer.MAX_VALUE;
         this.w = bitCount;
-        kq4 kq4Var = this.d;
-        this.E = (kq4Var.f & 1088) != 0;
-        int f = se3.f(kq4Var, ne3Var.z);
+        jq4 jq4Var = this.d;
+        this.E = (jq4Var.f & 1088) != 0;
+        int f = se3.f(jq4Var, ne3Var.z);
         this.x = f;
         int g = se3.g(this.d, str, se3.h(str) == null);
         this.y = g;
-        boolean z2 = i4 > 0 || (ce9Var.isEmpty() && bitCount > 0) || ((ce9Var.isEmpty() && f != Integer.MAX_VALUE) || this.h || ((this.n && g > 0) || ne3Var.x));
-        if (sw6.c(i3, ne3Var.B0) && z2) {
+        boolean z2 = i4 > 0 || (de9Var.isEmpty() && bitCount > 0) || ((de9Var.isEmpty() && f != Integer.MAX_VALUE) || this.h || ((this.n && g > 0) || ne3Var.x));
+        if (rw6.c(i3, ne3Var.B0) && z2) {
             z = true;
         }
         this.e = z;

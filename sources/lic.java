@@ -1,20 +1,32 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.InputSerializedData;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class lic extends ImageReceiver {
-    public final /* synthetic */ mic K1;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lic implements whc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ InputSerializedData b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lic(mic micVar) {
-        super(null);
-        this.K1 = micVar;
+    public /* synthetic */ lic(InputSerializedData inputSerializedData, byte b) {
+        this.a = b;
+        this.b = inputSerializedData;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver, dm
-    public final void invalidate() {
-        this.K1.invalidate();
+    @Override // whc
+    public final Object a(Object obj) {
+        byte b = this.a;
+        InputSerializedData inputSerializedData = this.b;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        switch (b) {
+            case 0:
+                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+            case 1:
+                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+            case 2:
+                return inputSerializedData.readString(booleanValue);
+            default:
+                return inputSerializedData.readByteArray(booleanValue);
+        }
     }
 }

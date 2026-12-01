@@ -1,30 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qud extends yec {
-    public static final Object c = new Object();
-    public Object b;
+public abstract class qud {
+    public static final ga4 a;
+    public static final ga4[] b;
 
-    public qud(Object obj) {
-        super((byte) 10);
-        this.b = obj;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        b95.m();
-        return null;
+    static {
+        ga4 ga4Var = new ga4("register", -1, 1L, true);
+        a = ga4Var;
+        b = new ga4[]{ga4Var, new ga4("unregister", -1, 1L, true)};
     }
 }

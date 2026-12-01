@@ -1,37 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+import org.webrtc.RenderSynchronizer;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class cf9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ if9 b;
+    public final /* synthetic */ RenderSynchronizer b;
 
-    public /* synthetic */ cf9(if9 if9Var, byte b) {
+    public /* synthetic */ cf9(RenderSynchronizer renderSynchronizer, byte b) {
         this.a = b;
-        this.b = if9Var;
+        this.b = renderSynchronizer;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        if9 if9Var = this.b;
+        RenderSynchronizer renderSynchronizer = this.b;
         switch (b) {
             case 0:
-                hf9 hf9Var = if9Var.a;
-                if (hf9Var != null) {
-                    hf9Var.i();
-                    break;
-                }
-                break;
-            case 1:
-                if9Var.c.a(if9Var.r);
-                gf9 gf9Var = if9Var.d;
-                gf9Var.getClass();
-                gf9Var.postRunnable(new ff9(gf9Var, (byte) 1));
-                if9Var.d = null;
+                renderSynchronizer.lambda$registerListener$1();
                 break;
             default:
-                if9Var.c.q(if9Var.y);
+                renderSynchronizer.lambda$new$0();
                 break;
         }
     }

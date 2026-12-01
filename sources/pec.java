@@ -1,20 +1,26 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pec implements qhc, rhc {
-    public final /* synthetic */ qec a;
+public final class pec extends ColorDrawable {
+    public final int a;
+    public final atb b;
 
-    @Override // rhc
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.b0(fdcVar, view));
+    public pec(int i, atb atbVar) {
+        super(etb.v0(i, atbVar));
+        this.a = i;
+        this.b = atbVar;
     }
 
-    @Override // qhc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.a0((fdc) obj, (View) obj2);
+    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int v0 = etb.v0(this.a, this.b);
+        if (getColor() != v0) {
+            setColor(v0);
+        }
+        super.draw(canvas);
     }
 }

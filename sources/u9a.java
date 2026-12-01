@@ -1,53 +1,25 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PointF;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class u9a extends hc9 {
-    public final PointF a = new PointF();
-    public final /* synthetic */ v9a b;
+public final class u9a extends FrameLayout {
+    public final /* synthetic */ float a;
 
-    public u9a(v9a v9aVar) {
-        this.b = v9aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u9a(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // hc9
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        float f;
-        hv8 hv8Var;
-        float height = recyclerView.getHeight();
-        float width = recyclerView.getWidth();
-        v9a v9aVar = this.b;
-        q9a q9aVar = v9aVar.k2;
-        p9a p9aVar = v9aVar.Y1;
-        tb9 tb9Var = v9aVar.j1;
-        PointF pointF = this.a;
-        float f2 = 0.0f;
-        if (aoc.b(p9aVar, tb9Var, pointF)) {
-            float f3 = pointF.x;
-            height = Math.min(height, pointF.y);
-            f2 = Math.max(0.0f, pointF.y + p9aVar.getMeasuredHeight());
-            f = f3;
-            width = p9aVar.getMeasuredWidth() + f3;
-        } else {
-            f = 0.0f;
-        }
-        if (aoc.b(q9aVar, tb9Var, pointF)) {
-            height = Math.min(height, pointF.y);
-            f2 = Math.max(f2, pointF.y + q9aVar.getMeasuredHeight() + gl.M(12.0f));
-        }
-        if (height >= f2 || (hv8Var = p9aVar.M) == null) {
-            return;
-        }
-        float height2 = (f2 - height) / hv8Var.getHeight();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
         canvas.save();
-        canvas.clipRect(f, height, width, f2);
-        canvas.translate(f, height);
-        canvas.scale(height2, height2);
-        p9aVar.M.draw(canvas);
+        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
+        super.dispatchDraw(canvas);
         canvas.restore();
     }
 }

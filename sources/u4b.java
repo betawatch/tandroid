@@ -1,70 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class u4b extends AnimatorListenerAdapter {
-    public final /* synthetic */ k99 a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ oc6[] c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ RectF e;
-    public final /* synthetic */ e2b f;
-    public final /* synthetic */ c5b h;
+public final class u4b extends ov1 {
+    public final /* synthetic */ boolean Nd;
+    public final /* synthetic */ d5b Od;
 
-    public u4b(c5b c5bVar, k99 k99Var, View view, oc6[] oc6VarArr, boolean[] zArr, RectF rectF, e2b e2bVar) {
-        this.h = c5bVar;
-        this.a = k99Var;
-        this.b = view;
-        this.c = oc6VarArr;
-        this.d = zArr;
-        this.e = rectF;
-        this.f = e2bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u4b(d5b d5bVar, Bundle bundle, boolean z) {
+        super(bundle);
+        this.Od = d5bVar;
+        this.Nd = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        b56 b56Var;
-        c5b c5bVar = this.h;
-        pa4 pa4Var = c5bVar.A1;
-        pa4Var.setVisibility(4);
-        pa4Var.setPaused(true);
-        k99 k99Var = this.a;
-        if (k99Var != null) {
-            k99Var.k = true;
-        }
-        View view = this.b;
-        if (view != null) {
-            view.invalidate();
-        }
-        oc6 oc6Var = this.c[0];
-        if (oc6Var != null) {
-            oc6Var.setDrawStar(true);
-        }
-        super/*yx0*/.F();
-        boolean[] zArr = this.d;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            RectF rectF = this.e;
-            LaunchActivity.a0(rectF.centerX(), rectF.centerY(), 1.5f);
-            try {
-                c5bVar.c.performHapticFeedback(0, 1);
-            } catch (Exception unused) {
-            }
-            e2b e2bVar = this.f;
-            if (e2bVar != null) {
-                e2bVar.run();
-            }
-        }
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null || (b56Var = launchActivity.w0) == null) {
+    @Override // ov1, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.Nd) {
             return;
         }
-        b56Var.c(true);
+        this.Od.show();
     }
 }

@@ -3,9 +3,9 @@
 import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class lb2 extends qz5 {
+public final class lb2 extends pz5 {
     public final /* synthetic */ TLRPC.Chat x;
     public final /* synthetic */ mb2 y;
 
@@ -16,25 +16,25 @@ public final class lb2 extends qz5 {
         this.x = chat2;
     }
 
-    @Override // qz5
-    public final boolean a(boolean z, oz5 oz5Var) {
+    @Override // pz5
+    public final boolean a(boolean z, nz5 nz5Var) {
         pb2 pb2Var = this.y.d;
         if (pb2Var.Q) {
             return false;
         }
         pb2Var.Q = true;
-        e(new kb2(this, oz5Var, (byte) 2), new kg(this, this.x, z, (Runnable) oz5Var, (byte) 11));
+        e(new kb2(this, nz5Var, (byte) 2), new kg(this, this.x, z, (Runnable) nz5Var, (byte) 11));
         return true;
     }
 
-    @Override // qz5
-    public final boolean b(boolean z, pz5 pz5Var) {
+    @Override // pz5
+    public final boolean b(boolean z, oz5 oz5Var) {
         pb2 pb2Var = this.y.d;
         if (pb2Var.P) {
             return false;
         }
         pb2Var.P = true;
-        e(new kb2(this, pz5Var, (byte) 2), new kg(this, this.x, z, (Runnable) pz5Var, (byte) 10));
+        e(new kb2(this, oz5Var, (byte) 2), new kg(this, this.x, z, (Runnable) oz5Var, (byte) 10));
         return true;
     }
 

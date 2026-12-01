@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d91 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -50,14 +50,14 @@ public final /* synthetic */ class d91 implements ValueAnimator.AnimatorUpdateLi
             default:
                 ImageView imageView = (ImageView) view;
                 boolean[] zArr = (boolean[]) obj2;
-                ysb ysbVar = (ysb) obj;
+                atb atbVar = (atb) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
                 imageView.setScaleX(abs2);
                 imageView.setScaleY(abs2);
                 if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
                     atomicBoolean.set(true);
-                    aub.s(imageView, zArr[0] ? ctb.Fi : ctb.z6, ysbVar, PorterDuff.Mode.SRC_IN);
+                    cub.s(imageView, zArr[0] ? etb.Fi : etb.z6, atbVar, PorterDuff.Mode.SRC_IN);
                     imageView.setImageResource(zArr[0] ? R.drawable.wallet_comment_locked : R.drawable.wallet_comment_unlocked);
                     break;
                 }

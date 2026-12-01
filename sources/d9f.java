@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class d9f implements gv7 {
-    public static final d9f a = new d9f();
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class d9f {
+    public static boolean a() {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) a.b.getSystemService("appops");
+            Class cls = Integer.TYPE;
+            return ((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke(appOpsManager, 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0;
+        } catch (Exception e) {
+            zd4.g(e, true);
+            return true;
+        }
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static boolean b() {
+        return !TextUtils.isEmpty(gl.k1("ro.miui.ui.version.name"));
     }
 }

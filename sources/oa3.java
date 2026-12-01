@@ -2,7 +2,7 @@
 
 import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oa3 implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -19,19 +19,19 @@ public final /* synthetic */ class oa3 implements DialogInterface.OnClickListene
             case 0:
                 int i2 = 2 - i;
                 if (i2 != this.b) {
-                    vja.v(i2);
+                    wja.v(i2);
                     break;
                 } else {
-                    vja.v(-1);
+                    wja.v(-1);
                     break;
                 }
             default:
                 int i3 = 2 - i;
                 if (i3 != this.b) {
-                    vja.v(i3);
+                    wja.v(i3);
                     break;
                 } else {
-                    vja.v(-1);
+                    wja.v(-1);
                     break;
                 }
         }

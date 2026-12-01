@@ -1,156 +1,131 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ScrollView;
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public class us4 extends ScrollView {
-    public final int a;
-    public final gl6 b;
-    public final ArrayList c;
-    public final ts4 d;
-    public int e;
-    public rs4 f;
-    public boolean h;
-    public int n;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class us4 implements Parcelable {
+    public static final Parcelable.Creator<us4> CREATOR = new s31((byte) 20);
+    public final int E;
+    public final boolean F;
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final int e;
+    public final int f;
+    public final String h;
+    public final boolean n;
+    public final boolean r;
+    public final boolean s;
+    public final boolean w;
+    public final int x;
+    public final String y;
 
-    public us4(Context context, int i) {
-        super(context);
-        this.b = new gl6();
-        this.c = new ArrayList();
-        this.a = i;
-        ts4 ts4Var = new ts4(this, context);
-        this.d = ts4Var;
-        setVerticalScrollBarEnabled(false);
-        addView(ts4Var, uxe.c(-2.0f, -1));
+    public us4(Parcel parcel) {
+        this.a = parcel.readString();
+        this.b = parcel.readString();
+        this.c = parcel.readInt() != 0;
+        this.d = parcel.readInt() != 0;
+        this.e = parcel.readInt();
+        this.f = parcel.readInt();
+        this.h = parcel.readString();
+        this.n = parcel.readInt() != 0;
+        this.r = parcel.readInt() != 0;
+        this.s = parcel.readInt() != 0;
+        this.w = parcel.readInt() != 0;
+        this.x = parcel.readInt();
+        this.y = parcel.readString();
+        this.E = parcel.readInt();
+        this.F = parcel.readInt() != 0;
     }
 
-    public void a(ag5 ag5Var) {
-        ts4 ts4Var = this.d;
-        ArrayList arrayList = ts4Var.c;
-        us4 us4Var = ts4Var.r;
-        us4Var.c.add(ag5Var);
-        if (!ag5Var.d) {
-            us4Var.b.k(ag5Var.getUid(), ag5Var);
-        }
-        AnimatorSet animatorSet = ts4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            ts4Var.a.setupEndValues();
-            ts4Var.a.cancel();
-        }
-        ts4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        ts4Var.a = animatorSet2;
-        animatorSet2.addListener(new ss4(ts4Var, (byte) 1));
-        ts4Var.a.setDuration(150L);
-        ts4Var.d = ag5Var;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(ts4Var.d, (Property<ag5, Float>) View.SCALE_X, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(ts4Var.d, (Property<ag5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(ts4Var.d, (Property<ag5, Float>) View.ALPHA, 0.0f, 1.0f));
-        ts4Var.addView(ag5Var);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public void b() {
-        ts4 ts4Var = this.d;
-        ArrayList arrayList = ts4Var.c;
-        us4 us4Var = ts4Var.r;
-        us4Var.h = true;
-        ArrayList arrayList2 = us4Var.c;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        arrayList2.clear();
-        ArrayList arrayList4 = ts4Var.e;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList3);
-        for (int i = 0; i < arrayList3.size(); i++) {
-            ((ag5) arrayList3.get(i)).setOnClickListener(null);
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(128);
+        sb.append("FragmentState{");
+        sb.append(this.a);
+        sb.append(" (");
+        sb.append(this.b);
+        sb.append(")}:");
+        if (this.c) {
+            sb.append(" fromLayout");
         }
-        AnimatorSet animatorSet = ts4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            ts4Var.a.setupEndValues();
-            ts4Var.a.cancel();
+        if (this.d) {
+            sb.append(" dynamicContainer");
         }
-        ts4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        ts4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5(ts4Var, arrayList3, (byte) 23));
-        arrayList.clear();
-        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-            ag5 ag5Var = (ag5) arrayList3.get(i2);
-            arrayList.add(ObjectAnimator.ofFloat(ag5Var, (Property<ag5, Float>) View.SCALE_X, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(ag5Var, (Property<ag5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(ag5Var, (Property<ag5, Float>) View.ALPHA, 1.0f, 0.0f));
+        int i = this.f;
+        if (i != 0) {
+            sb.append(" id=0x");
+            sb.append(Integer.toHexString(i));
         }
-        ts4Var.requestLayout();
+        String str = this.h;
+        if (str != null && !str.isEmpty()) {
+            sb.append(" tag=");
+            sb.append(str);
+        }
+        if (this.n) {
+            sb.append(" retainInstance");
+        }
+        if (this.r) {
+            sb.append(" removing");
+        }
+        if (this.s) {
+            sb.append(" detached");
+        }
+        if (this.w) {
+            sb.append(" hidden");
+        }
+        String str2 = this.y;
+        if (str2 != null) {
+            zo8.z(" targetWho=", str2, " targetRequestCode=", sb);
+            sb.append(this.E);
+        }
+        if (this.F) {
+            sb.append(" userVisibleHint");
+        }
+        return sb.toString();
     }
 
-    public void c(ag5 ag5Var) {
-        ts4 ts4Var = this.d;
-        ArrayList arrayList = ts4Var.e;
-        ArrayList arrayList2 = ts4Var.c;
-        us4 us4Var = ts4Var.r;
-        us4Var.h = true;
-        if (!ag5Var.d) {
-            us4Var.b.l(ag5Var.getUid());
-        }
-        us4Var.c.remove(ag5Var);
-        ag5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = ts4Var.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            ts4Var.a.cancel();
-        }
-        ts4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        ts4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5(ts4Var, ag5Var, (byte) 22));
-        ts4Var.a.setDuration(150L);
-        arrayList.clear();
-        arrayList.add(ag5Var);
-        arrayList2.clear();
-        arrayList2.add(ObjectAnimator.ofFloat(ag5Var, (Property<ag5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(ag5Var, (Property<ag5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(ag5Var, (Property<ag5, Float>) View.ALPHA, 1.0f, 0.0f));
-        ts4Var.requestLayout();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeString(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
+        parcel.writeInt(this.d ? 1 : 0);
+        parcel.writeInt(this.e);
+        parcel.writeInt(this.f);
+        parcel.writeString(this.h);
+        parcel.writeInt(this.n ? 1 : 0);
+        parcel.writeInt(this.r ? 1 : 0);
+        parcel.writeInt(this.s ? 1 : 0);
+        parcel.writeInt(this.w ? 1 : 0);
+        parcel.writeInt(this.x);
+        parcel.writeString(this.y);
+        parcel.writeInt(this.E);
+        parcel.writeInt(this.F ? 1 : 0);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        float f = this.e;
-        float y = motionEvent.getY();
-        if (action != 0 || y <= f) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    public ViewGroup getSpansContainer() {
-        return this.d;
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.h) {
-            this.h = false;
-            return false;
-        }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = mm9.v(20.0f, this.n, rect.top);
-        rect.bottom = mm9.v(50.0f, this.n, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    public void setDelegate(rs4 rs4Var) {
-        this.f = rs4Var;
+    public us4(fr4 fr4Var) {
+        this.a = fr4Var.getClass().getName();
+        this.b = fr4Var.e;
+        this.c = fr4Var.E;
+        this.d = fr4Var.G;
+        this.e = fr4Var.O;
+        this.f = fr4Var.P;
+        this.h = fr4Var.Q;
+        this.n = fr4Var.T;
+        this.r = fr4Var.x;
+        this.s = fr4Var.S;
+        this.w = fr4Var.R;
+        this.x = fr4Var.d0.ordinal();
+        this.y = fr4Var.n;
+        this.E = fr4Var.r;
+        this.F = fr4Var.Y;
     }
 }

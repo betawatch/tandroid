@@ -1,49 +1,65 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class kkc implements n83 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
+public final class kkc extends o3 {
+    public static final /* synthetic */ li4 h;
+    public static final /* synthetic */ li4 n;
+    public static final /* synthetic */ li4 r;
+    public int e;
+    public int[] f;
 
-    public kkc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
+    static {
+        aa4 aa4Var = new aa4(kkc.class, "VideoMediaHeaderBox.java");
+        h = aa4Var.e(aa4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
+        n = aa4Var.e(aa4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
+        r = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
+        aa4Var.e(aa4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
+        aa4Var.e(aa4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
     }
 
-    @Override // n83
-    public final void addTransferListener(y7c y7cVar) {
-        this.a.addTransferListener(y7cVar);
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = xve.f(byteBuffer);
+        this.f = new int[3];
+        for (int i = 0; i < 3; i++) {
+            this.f[i] = xve.f(byteBuffer);
+        }
     }
 
-    @Override // n83
-    public final void close() {
-        this.a.close();
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        zve.d(this.e, byteBuffer);
+        for (int i : this.f) {
+            zve.d(i, byteBuffer);
+        }
     }
 
-    @Override // n83
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
+    @Override // z1
+    public final long getContentSize() {
+        return 12L;
     }
 
-    @Override // n83
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // n83
-    public final long open(t83 t83Var) {
-        s83 a = t83Var.a();
-        a.e = t83Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override // f83
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    public final String toString() {
+        e4d b = aa4.b(r, this, this);
+        ug9.a().getClass();
+        ug9.b(b);
+        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
+        pp1.r(aa4.b(h, this, this));
+        sb.append(this.e);
+        sb.append(";opcolor0=");
+        li4 li4Var = n;
+        pp1.r(aa4.b(li4Var, this, this));
+        sb.append(this.f[0]);
+        sb.append(";opcolor1=");
+        pp1.r(aa4.b(li4Var, this, this));
+        sb.append(this.f[1]);
+        sb.append(";opcolor2=");
+        pp1.r(aa4.b(li4Var, this, this));
+        return nm9.k(sb, this.f[2], "]");
     }
 }

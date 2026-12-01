@@ -1,36 +1,15 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public abstract class zoe {
-    public static float[] a;
-
-    public static int a(int i, boolean z) {
-        float[] fArr = a;
-        if (fArr == null) {
-            fArr = new float[3];
-            a = fArr;
+    public static Exception a(i1 i1Var, String str, Exception exc) {
+        if (exc instanceof w23) {
+            return new w23(i1Var, str);
         }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = a;
-        fArr2[2] = Utilities.i(fArr2[2] + (z ? -0.05f : 0.07f), 0.85f, 0.15f);
-        float[] fArr3 = a;
-        float f = fArr3[1];
-        if (f > 0.1f && f <= 0.95f) {
-            if (f <= 0.5f) {
-                fArr3[1] = Utilities.i(f + 0.2f, 1.0f, 0.0f);
-            } else if (f > 0.8f) {
-                fArr3[1] = Utilities.i(f - 0.4f, 1.0f, 0.0f);
-            }
+        if (exc instanceof sx4) {
+            return new sx4(i1Var, str);
         }
-        return Color.HSVToColor(a);
-    }
-
-    public static int[] b(Bitmap bitmap, boolean z) {
-        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
+        throw new lt4();
     }
 }

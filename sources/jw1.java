@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jw1 implements Runnable {
     public final /* synthetic */ byte a = 2;
@@ -70,19 +70,19 @@ public final /* synthetic */ class jw1 implements Runnable {
                 }
                 boolean z2 = this.c;
                 long j = this.b;
-                if (tL_starGiftUnique == null || px7.n(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(oj.b).b != j)) {
+                if (tL_starGiftUnique == null || qx7.n(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(oj.b).b != j)) {
                     int i3 = this.e + 1;
-                    if (i3 < px7.b.length) {
+                    if (i3 < qx7.b.length) {
                         gl.e3(new iw1(i2, i3, j, str, z2), r0[i3]);
                         break;
                     }
                 }
                 if (tL_starGiftUnique != null) {
                     c.D(i2).B().i(tL_starGiftUnique);
-                    i2b.v(i2, false).b0(tL_starGiftUnique);
+                    j2b.v(i2, false).b0(tL_starGiftUnique);
                     ArrayList arrayList = ii9.c0;
                     if (!TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                        boolean n = px7.n(tL_starGiftUnique);
+                        boolean n = qx7.n(tL_starGiftUnique);
                         ArrayList arrayList2 = new ArrayList(arrayList);
                         int size = arrayList2.size();
                         int i4 = 0;
@@ -103,12 +103,12 @@ public final /* synthetic */ class jw1 implements Runnable {
                                                 TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList3.get(i5);
                                                 if (!tL_starGiftUnique.slug.equals(tL_starGiftUnique2.slug)) {
                                                     i5++;
-                                                } else if (px7.n(tL_starGiftUnique2)) {
+                                                } else if (qx7.n(tL_starGiftUnique2)) {
                                                     if (n) {
                                                         arrayList3.set(i5, tL_starGiftUnique);
-                                                        shc shcVar = zh9Var.d;
-                                                        if (shcVar != null) {
-                                                            shcVar.a(Boolean.FALSE);
+                                                        vhc vhcVar = zh9Var.d;
+                                                        if (vhcVar != null) {
+                                                            vhcVar.a(Boolean.FALSE);
                                                         }
                                                     } else {
                                                         zh9Var.q(tL_starGiftUnique2);

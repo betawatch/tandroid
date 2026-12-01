@@ -1,31 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class c15 implements fnc {
-    public int a;
-    public final /* synthetic */ m14 b;
-    public final /* synthetic */ k15 c;
+import android.view.View;
 
-    public c15(k15 k15Var, m14 m14Var) {
-        this.c = k15Var;
-        this.b = m14Var;
-        this.a = m14Var.getScrollX();
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class c15 implements mc9 {
+    public final /* synthetic */ j15 a;
+
+    public c15(j15 j15Var) {
+        this.a = j15Var;
     }
 
-    @Override // fnc
-    public final void b(float f, int i, int i2) {
-        int scrollX = this.b.getScrollX();
-        this.c.h(scrollX - this.a, 0);
-        this.a = scrollX;
+    @Override // mc9
+    public final void b(View view) {
+        this.a.i++;
     }
 
-    @Override // fnc
-    public final void c(int i) {
-        this.c.g++;
-    }
-
-    @Override // fnc
-    public final void a(int i) {
+    @Override // mc9
+    public final void c() {
+        this.a.i++;
     }
 }

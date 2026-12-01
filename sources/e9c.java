@@ -1,151 +1,128 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
+import android.animation.TimeInterpolator;
+import android.content.Context;
 import android.text.SpannableStringBuilder;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class e9c extends zy0 {
-    public ImageView O1;
-    public FrameLayout P1;
-    public o51 Q1;
-    public CharSequence R1;
-    public boolean S1;
-    public CharSequence T1;
-    public bv3 U1;
-    public String V1;
-    public String W1;
-    public int X1;
-    public String[] Y1;
-    public String[] Z1;
-    public oec a2;
-    public boolean b2;
-    public int c2;
-    public int d2;
-    public int e2;
-
-    @Override // zy0
-    public final sb9 B0(tb9 tb9Var) {
-        oec oecVar = new oec(tb9Var, getContext(), this.a, 0, true, new x8c(this, (byte) 0), this.H0);
-        this.a2 = oecVar;
-        oecVar.r = false;
-        return oecVar;
+public final class e9c extends gdc {
+    static {
+        gdc.h(new e9c());
     }
 
-    @Override // zy0
-    public final CharSequence E0() {
-        return "Translate";
+    public static hdc i(int i, CharSequence charSequence, boolean z, View.OnClickListener onClickListener, s96 s96Var, View.OnClickListener onClickListener2) {
+        hdc L = hdc.L(e9c.class);
+        L.d = i;
+        L.m = charSequence;
+        L.f = z;
+        L.u = false;
+        L.E = onClickListener;
+        L.H = s96Var;
+        L.F = onClickListener2;
+        return L;
     }
 
-    @Override // zy0
-    public final void G0(float f) {
-        ImageView imageView = this.O1;
-        float f2 = 1.0f - f;
-        imageView.setAlpha(f2);
-        imageView.setScaleX(gl.S1(0.6f, 1.0f, f2));
-        imageView.setScaleY(gl.S1(0.6f, 1.0f, f2));
-    }
-
-    public final void T0(ix5 ix5Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
-        int i = ctb.E8;
-        int i2 = ctb.F8;
-        a8 a8Var = new a8(1, this.H0, getContext(), false, false);
-        a8Var.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        a8Var.setText(str);
-        a8Var.setChecked(z);
-        a8Var.d(ctb.v0(i, this.H0), ctb.v0(i2, this.H0));
-        a8Var.setSelectorColor(ctb.p1(0.12f, ctb.v0(i, this.H0)));
-        a8Var.setOnClickListener(new q(ix5Var, z, runnable, (byte) 1));
-        linearLayout.addView(a8Var, uxe.o(-1, -2));
-    }
-
-    public final void U0() {
-        if (this.c2 >= 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.c2, true);
-            this.c2 = -1;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        int i;
+        ImageView imageView;
+        f9c f9cVar = (f9c) view;
+        CharSequence charSequence = hdcVar.m;
+        boolean z2 = hdcVar.f;
+        View.OnClickListener onClickListener = hdcVar.E;
+        Object obj = hdcVar.H;
+        s96 s96Var = obj != null ? (s96) obj : null;
+        boolean z3 = hdcVar.u;
+        View.OnClickListener onClickListener2 = hdcVar.F;
+        ImageView imageView2 = f9cVar.n;
+        TextView textView = f9cVar.d;
+        c9c c9cVar = f9cVar.c;
+        d9c d9cVar = f9cVar.f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence == null ? "" : gm.cloneSpans(charSequence));
+        int i2 = 0;
+        de6[] de6VarArr = (de6[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), de6.class);
+        if (de6VarArr != null) {
+            while (i2 < de6VarArr.length) {
+                int spanStart = spannableStringBuilder.getSpanStart(de6VarArr[i2]);
+                int spanEnd = spannableStringBuilder.getSpanEnd(de6VarArr[i2]);
+                boolean z4 = z3;
+                spannableStringBuilder.removeSpan(de6VarArr[i2]);
+                int i3 = i2;
+                de6 de6Var = de6VarArr[i3];
+                View.OnClickListener onClickListener3 = onClickListener2;
+                de6 de6Var2 = new de6(d9cVar, de6Var.a, de6Var.d, null);
+                de6 de6Var3 = de6VarArr[i3];
+                de6Var2.f = de6Var3.f;
+                de6Var2.h = de6Var3.h;
+                de6Var2.n = de6Var3.n;
+                if (!de6Var3.n || yn2.h(etb.v0(etb.G6, f9cVar.a)) <= 0.5d) {
+                    imageView = imageView2;
+                } else {
+                    float max = Math.max(0.05f, de6VarArr[i3].h);
+                    imageView = imageView2;
+                    de6Var2.a(etb.p1(Math.min(1.0f, 0.07f / max), -1), etb.p1(Math.min(1.0f, 0.115f / max), -1));
+                }
+                spannableStringBuilder.setSpan(de6Var2, spanStart, spanEnd, 33);
+                i2 = i3 + 1;
+                z3 = z4;
+                onClickListener2 = onClickListener3;
+                imageView2 = imageView;
+            }
         }
-    }
-
-    public final void V0() {
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        byte b = 1;
-        byte b2 = 0;
-        CharSequence[] charSequenceArr = {this.R1};
-        tL_textWithEntities.entities = ov6.d0(this.a).Y(charSequenceArr, true, true);
-        CharSequence charSequence = charSequenceArr[0];
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        if (this.U1 != null) {
-            this.Q1.setLoading(true);
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ve6.M0(2131748525, null));
-        spannableStringBuilder.setSpan(new ee6(null, gl.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
-        this.T1 = spannableStringBuilder;
-        this.S1 = true;
-        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
-        tL_messages_translateText.to_lang = this.W1;
-        tL_messages_translateText.flags |= 2;
-        tL_messages_translateText.text.add(tL_textWithEntities);
-        int i = this.X1;
-        if (i != 1) {
-            tL_messages_translateText.flags |= 4;
-            tL_messages_translateText.tone = this.Y1[i];
-        }
-        this.c2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_translateText, new hc(b2), new x8c(this, b));
-        this.a2.O(true);
-    }
-
-    @Override // zy0, yx0
-    public final void b0() {
-        super.b0();
-        ValueAnimator valueAnimator = this.N0;
-        FrameLayout frameLayout = this.P1;
-        if (valueAnimator != null) {
-            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
+        View.OnClickListener onClickListener4 = onClickListener2;
+        boolean z5 = z3;
+        ImageView imageView3 = imageView2;
+        if (!f9cVar.h || z2) {
+            i = 0;
+            c9cVar.setVisibility(z2 ? 0 : 8);
+            d9cVar.setVisibility(!z2 ? 0 : 8);
         } else {
-            frameLayout.setTranslationY(0.0f);
+            i = 0;
+            c9cVar.setVisibility(0);
+            d9cVar.setVisibility(0);
+            ViewPropertyAnimator withEndAction = c9cVar.animate().alpha(0.0f).withEndAction(new hxb(f9cVar, (byte) 9));
+            TimeInterpolator timeInterpolator = q53.h;
+            withEndAction.setInterpolator(timeInterpolator).setDuration(320L).start();
+            d9cVar.animate().alpha(1.0f).setInterpolator(timeInterpolator).setDuration(320L).start();
         }
+        f9cVar.h = z2;
+        textView.setVisibility(z2 ? i : 8);
+        textView.setOnClickListener(onClickListener);
+        f9cVar.setClipChildren(z2);
+        c9cVar.setText(spannableStringBuilder);
+        d9cVar.setText(spannableStringBuilder);
+        d9cVar.setTextIsSelectable((z5 || !(de6VarArr == null || de6VarArr.length == 0)) ? i : 1);
+        d9cVar.setOnLinkPressListener(s96Var);
+        imageView3.setVisibility(onClickListener4 != null ? i : 8);
+        imageView3.setOnClickListener(onClickListener4);
+        f9cVar.b = z;
+        f9cVar.setWillNotDraw(!z);
     }
 
-    @Override // yx0
-    public final void l0() {
-        FrameLayout frameLayout = this.P1;
-        try {
-            super.l0();
-            int v0 = ctb.v0(ctb.a7, this.H0);
-            if (v0 != this.e2) {
-                this.e2 = v0;
-                o0(v0);
-            }
-            if (frameLayout == null || !(frameLayout.getBackground() instanceof GradientDrawable) || v0 == this.d2) {
-                return;
-            }
-            this.d2 = v0;
-            ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{ctb.p1(0.0f, v0), v0, v0});
-        } catch (Exception e) {
-            ae4.g(e, true);
-        }
+    @Override // gdc
+    public final boolean c(hdc hdcVar, hdc hdcVar2) {
+        return TextUtils.equals(hdcVar.m, hdcVar2.m) && hdcVar.f == hdcVar2.f;
     }
 
-    @Override // yx0, android.app.Dialog
-    public final void show() {
-        o51 o51Var = this.Q1;
-        super.show();
-        vy0 vy0Var = this.k1;
-        if (vy0Var != null) {
-            vy0Var.setTitle("Translate");
-        }
-        this.a2.O(false);
-        V0();
-        if (this.U1 != null) {
-            o51Var.setText("Use This Translation");
-            o51Var.setOnClickListener(new w8c(this, (byte) 3));
-        }
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new f9c(context, atbVar);
+    }
+
+    @Override // gdc
+    public final boolean e(hdc hdcVar, hdc hdcVar2) {
+        return hdcVar.d == hdcVar2.d;
+    }
+
+    @Override // gdc
+    public final boolean f() {
+        return false;
     }
 }

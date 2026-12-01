@@ -2,10 +2,22 @@
 
 import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface tz6 {
-    void a(MediaRouter.RouteInfo routeInfo, int i);
+public final class tz6 extends MediaRouter.VolumeCallback {
+    public final sz6 a;
 
-    void b(MediaRouter.RouteInfo routeInfo, int i);
+    public tz6(sz6 sz6Var) {
+        this.a = sz6Var;
+    }
+
+    @Override // android.media.MediaRouter.VolumeCallback
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
+    }
+
+    @Override // android.media.MediaRouter.VolumeCallback
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
+    }
 }

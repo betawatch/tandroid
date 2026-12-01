@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class df7 extends n71 {
     public final /* synthetic */ fg7 e;
@@ -12,8 +12,8 @@ public final class df7 extends n71 {
     }
 
     @Override // n71
-    public final void e(int i, Object obj, lhc lhcVar) {
-        this.e.getMessagesStorage().a.c(new bf7(i, (f) lhcVar, (byte) 0));
+    public final void e(int i, Object obj, ohc ohcVar) {
+        this.e.getMessagesStorage().a.c(new bf7(i, (f) ohcVar, (byte) 0));
     }
 
     @Override // n71

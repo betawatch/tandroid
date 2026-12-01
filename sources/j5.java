@@ -5,7 +5,7 @@ import android.util.Log;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class j5 {
     public String a;
@@ -45,19 +45,19 @@ public final class j5 {
         this.b = null;
     }
 
-    public final b59 a() {
+    public final d59 a() {
         if ("first_party".equals(this.b)) {
-            ue6.j("Serialized doc id must be provided for first party products.");
+            te6.i("Serialized doc id must be provided for first party products.");
             return null;
         }
         if (this.a == null) {
-            ue6.j("Product id must be provided.");
+            te6.i("Product id must be provided.");
             return null;
         }
         if (this.b != null) {
-            return new b59(this);
+            return new d59(this);
         }
-        ue6.j("Product type must be provided.");
+        te6.i("Product type must be provided.");
         return null;
     }
 

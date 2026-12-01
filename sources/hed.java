@@ -1,61 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hed extends t25 {
-    public final ged F;
+public final class hed implements vn {
+    public static final hed c;
+    public final boolean a;
+    public final String b;
 
-    public hed(Context context, Looper looper, ef4 ef4Var, ged gedVar, a35 a35Var, b35 b35Var) {
-        super(68, ef4Var, a35Var, b35Var, context, looper);
-        gedVar = gedVar == null ? ged.c : gedVar;
-        pob pobVar = new pob((byte) 9, false);
-        pobVar.b = Boolean.FALSE;
-        ged gedVar2 = ged.c;
-        gedVar.getClass();
-        pobVar.b = Boolean.valueOf(gedVar.a);
-        pobVar.c = gedVar.b;
-        pobVar.c = bed.a();
-        this.F = new ged(pobVar);
+    static {
+        qob qobVar = new qob((byte) 9, false);
+        qobVar.b = Boolean.FALSE;
+        c = new hed(qobVar);
     }
 
-    @Override // sg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public hed(qob qobVar) {
+        this.a = ((Boolean) qobVar.b).booleanValue();
+        this.b = (String) qobVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        return queryLocalInterface instanceof jed ? (jed) queryLocalInterface : new jed(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+        if (!(obj instanceof hed)) {
+            return false;
+        }
+        hed hedVar = (hed) obj;
+        return s0f.a(null, null) && this.a == hedVar.a && s0f.a(this.b, hedVar.b);
     }
 
-    @Override // sg0
-    public final Bundle h() {
-        ged gedVar = this.F;
-        gedVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", gedVar.a);
-        bundle.putString("log_session_id", gedVar.b);
-        return bundle;
-    }
-
-    @Override // sg0
-    public final int i() {
-        return 12800000;
-    }
-
-    @Override // sg0
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
-    }
-
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

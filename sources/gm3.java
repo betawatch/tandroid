@@ -8,9 +8,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class gm3 extends LinearLayout implements jr7 {
+public abstract class gm3 extends LinearLayout implements kr7 {
     public final int a;
     public final ne0 b;
     public final TextView c;
@@ -19,16 +19,16 @@ public abstract class gm3 extends LinearLayout implements jr7 {
 
     public gm3(Context context) {
         super(context);
-        this.a = bgc.t0;
+        this.a = dgc.t0;
         final byte b = 1;
         setOrientation(1);
-        aub.h(ctb.a7, null, this);
+        cub.h(etb.a7, null, this);
         fm3 fm3Var = new fm3(context);
         fm3Var.a = new Path();
         Paint paint = new Paint(1);
         fm3Var.b = paint;
         final byte b2 = 0;
-        paint.setColor(ctb.w0(null, ctb.d6, false));
+        paint.setColor(etb.w0(null, etb.d6, false));
         paint.setShadowLayer(gl.M(1.33f), 0.0f, gl.M(0.33f), 503316480);
         fm3Var.setWillNotDraw(false);
         fm3Var.setOrientation(1);
@@ -52,26 +52,26 @@ public abstract class gm3 extends LinearLayout implements jr7 {
             }
         });
         a();
-        fm3Var.addView(ne0Var, uxe.r(nr7.N1, nr7.N1, 49));
+        fm3Var.addView(ne0Var, vxe.r(or7.N1, or7.N1, 49));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setGravity(17);
         textView.setTextSize(1, 18.0f);
-        aub.X(textView, ctb.G6, null);
+        cub.X(textView, etb.G6, null);
         textView.setTypeface(gl.o());
-        fm3Var.addView(textView, uxe.t(-1, -2, 49, 0, 6, 0, 0));
+        fm3Var.addView(textView, vxe.t(-1, -2, 49, 0, 6, 0, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setGravity(17);
         textView2.setTextSize(1, 14.0f);
-        aub.X(textView2, ctb.y6, null);
-        fm3Var.addView(textView2, uxe.t(-1, -2, 49, 0, 7, 0, 0));
+        cub.X(textView2, etb.y6, null);
+        fm3Var.addView(textView2, vxe.t(-1, -2, 49, 0, 7, 0, 0));
         TextView textView3 = new TextView(context);
         this.e = textView3;
         textView3.setGravity(17);
-        textView3.setBackground(usb.f(ctb.Fi, 8.0f));
+        textView3.setBackground(wsb.f(etb.Fi, 8.0f));
         textView3.setTextSize(1, 14.0f);
-        aub.X(textView3, ctb.Ji, null);
+        cub.X(textView3, etb.Ji, null);
         textView3.setTypeface(gl.o());
         textView3.setPadding(gl.M(14.0f), gl.M(14.0f), gl.M(14.0f), gl.M(14.0f));
         textView3.setOnClickListener(new View.OnClickListener() { // from class: em3
@@ -89,37 +89,37 @@ public abstract class gm3 extends LinearLayout implements jr7 {
                 }
             }
         });
-        fm3Var.addView(textView3, uxe.t(-1, -2, 49, 0, 18, 0, 0));
-        addView(fm3Var, uxe.o(-1, -2));
+        fm3Var.addView(textView3, vxe.t(-1, -2, 49, 0, 18, 0, 0));
+        addView(fm3Var, vxe.o(-1, -2));
         set(null);
     }
 
     public final void a() {
         int i = this.a;
-        TLRPC.TL_messages_stickerSet q0 = ov6.d0(i).q0("tg_placeholders_android");
+        TLRPC.TL_messages_stickerSet q0 = nv6.d0(i).q0("tg_placeholders_android");
         if (q0 == null) {
-            q0 = ov6.d0(i).o0("tg_placeholders_android");
+            q0 = nv6.d0(i).o0("tg_placeholders_android");
         }
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
         TLRPC.Document document = (tL_messages_stickerSet == null || 1 >= tL_messages_stickerSet.documents.size()) ? null : tL_messages_stickerSet.documents.get(1);
         ne0 ne0Var = this.b;
         if (document == null) {
-            ov6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
+            nv6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
             ne0Var.getImageReceiver().f();
             return;
         }
-        ilb d = sq3.d(document.thumbs, ctb.a7, 0.2f, false);
+        jlb d = rq3.d(document.thumbs, etb.a7, 0.2f, false);
         if (d != null) {
             d.e = 512;
             d.f = 512;
         }
-        this.b.o(jq5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+        this.b.o(iq5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
         ne0Var.getImageReceiver().M(2);
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.y0 && "tg_placeholders_android".equals((String) objArr[0]) && getVisibility() == 0) {
+        if (i == or7.y0 && "tg_placeholders_android".equals((String) objArr[0]) && getVisibility() == 0) {
             a();
         }
     }
@@ -127,13 +127,13 @@ public abstract class gm3 extends LinearLayout implements jr7 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        nr7.f(this.a).b(this, nr7.y0);
+        or7.f(this.a).b(this, or7.y0);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        nr7.f(this.a).n(this, nr7.y0);
+        or7.f(this.a).n(this, or7.y0);
     }
 
     public void set(TLRPC.RequestPeerType requestPeerType) {
@@ -142,21 +142,21 @@ public abstract class gm3 extends LinearLayout implements jr7 {
         TextView textView2 = this.d;
         TextView textView3 = this.e;
         if (z) {
-            textView.setText(ve6.M0(2131747867, null));
-            textView2.setText(ve6.M0(2131747866, null));
+            textView.setText(ue6.M0(2131747865, null));
+            textView2.setText(ue6.M0(2131747864, null));
             textView3.setVisibility(0);
-            textView3.setText(ve6.M0(2131751709, null));
+            textView3.setText(ue6.M0(2131751709, null));
             return;
         }
         if (!(requestPeerType instanceof TLRPC.TL_requestPeerTypeChat)) {
-            textView.setText(ve6.M0(2131747863, null));
-            textView2.setText(ve6.M0(2131747862, null));
+            textView.setText(ue6.M0(2131747861, null));
+            textView2.setText(ue6.M0(2131747860, null));
             textView3.setVisibility(8);
         } else {
-            textView.setText(ve6.M0(2131747865, null));
-            textView2.setText(ve6.M0(2131747864, null));
+            textView.setText(ue6.M0(2131747863, null));
+            textView2.setText(ue6.M0(2131747862, null));
             textView3.setVisibility(0);
-            textView3.setText(ve6.M0(2131751703, null));
+            textView3.setText(ue6.M0(2131751703, null));
         }
     }
 }

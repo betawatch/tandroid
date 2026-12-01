@@ -1,33 +1,17 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hod extends lkd {
-    public final /* synthetic */ mod h;
+public abstract class hod {
+    public static final ga4 a;
+    public static final ga4[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hod(mod modVar) {
-        super((byte) 0);
-        this.h = modVar;
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        mod modVar = this.h;
-        zcf.a(i, modVar.r ? 1 : 0);
-        Object[] objArr = modVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    static {
+        ga4 ga4Var = new ga4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        ga4 ga4Var2 = new ga4("fpnv_get_consent_screen_intent", -1, 1L, true);
+        ga4 ga4Var3 = new ga4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        ga4 ga4Var4 = new ga4("fpnv_get_verification_support_info", -1, 1L, true);
+        a = ga4Var4;
+        b = new ga4[]{ga4Var, ga4Var2, ga4Var3, ga4Var4, new ga4("fpnv_test_sessions", -1, 1L, true), new ga4("fpnv_verify_phone_number", -1, 1L, true)};
     }
 }

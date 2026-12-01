@@ -1,30 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a47 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j47 b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ a47(j47 j47Var, byte b) {
-        this.a = b;
-        this.b = j47Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a47 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ a47(i47 i47Var, boolean z, z37 z37Var, String str, boolean z2) {
+        this.d = i47Var;
+        this.b = z;
+        this.e = z37Var;
+        this.f = str;
+        this.c = z2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        j47 j47Var = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                j47Var.e();
-                break;
-            case 1:
-                j47.k(j47Var.q, true, true);
+                i47 i47Var = (i47) obj3;
+                i47Var.getClass();
+                gl.d3(new hu6(i47Var, this.b, (z37) obj2, (String) obj, tL_error, tLObject, this.c));
                 break;
             default:
-                j47Var.e();
+                xza xzaVar = (xza) obj3;
+                xzaVar.getClass();
+                gl.d3(new hu6(xzaVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
                 break;
         }
+    }
+
+    public /* synthetic */ a47(xza xzaVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
+        this.d = xzaVar;
+        this.b = z;
+        this.e = document;
+        this.c = z2;
+        this.f = savestargift;
     }
 }

@@ -3,7 +3,7 @@
 import android.graphics.Paint;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class ip0 {
     public final RectF a = new RectF();
@@ -37,7 +37,7 @@ public final class ip0 {
         this.k = new Paint(1);
         gn gnVar = new gn(true, false, true);
         this.l = gnVar;
-        rf0 Y = ctb.Y(0, 9, 9);
+        rf0 Y = etb.Y(0, 9, 9);
         this.n = Y;
         fj2 fj2Var = new fj2(-1);
         this.o = fj2Var;

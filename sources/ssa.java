@@ -1,38 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.util.DisplayMetrics;
-import android.view.View;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class ssa implements ej7 {
+    public final float a;
+    public final short b;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class ssa extends c86 {
-    public final /* synthetic */ yvc r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ssa(yvc yvcVar, Context context) {
-        super(context);
-        this.r = yvcVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ssa(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
-    @Override // c86, uc9
-    public final void g(View view, tc9 tc9Var) {
-        va vaVar = this.r.a;
-        if (vaVar != null) {
-            jc9 layoutManager = vaVar.getLayoutManager();
-            layoutManager.getClass();
-            int[] iArr = {0, jc9.y(view) - layoutManager.E()};
-            int i = iArr[0];
-            int i2 = iArr[1];
-            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
-            if (m > 0) {
-                tc9Var.b(i, i2, m, this.j);
-            }
+    @Override // ej7
+    public final jq4 a() {
+        return null;
+    }
+
+    @Override // ej7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || ssa.class != obj.getClass()) {
+            return false;
+        }
+        ssa ssaVar = (ssa) obj;
+        return this.a == ssaVar.a && this.b == ssaVar.b;
     }
 
-    @Override // c86
-    public final float l(DisplayMetrics displayMetrics) {
-        return 100.0f / displayMetrics.densityDpi;
+    public final int hashCode() {
+        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
+    }
+
+    public final String toString() {
+        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+    }
+
+    @Override // ej7
+    public final void b(ow6 ow6Var) {
     }
 }

@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zzdz {
     private static zzeh zza;
@@ -24,7 +24,7 @@ public final class zzdz {
     }
 
     public static final Task zzc(Application application, String str, long j) {
-        return zzbv.zza(j0e.a(zza(application).zza().zza(), new zzdx(application, str, j, null)));
+        return zzbv.zza(k0e.a(zza(application).zza().zza(), new zzdx(application, str, j, null)));
     }
 
     public static final Object zzd(Application application, String str, dy2 dy2Var) {
@@ -32,6 +32,6 @@ public final class zzdz {
     }
 
     public static final Task zze(Application application, String str) {
-        return zzbv.zza(j0e.a(zza(application).zza().zza(), new zzdy(application, str, null)));
+        return zzbv.zza(k0e.a(zza(application).zza().zza(), new zzdy(application, str, null)));
     }
 }

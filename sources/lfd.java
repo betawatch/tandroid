@@ -1,37 +1,40 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class lfd extends c4 {
-    public static final Parcelable.Creator<lfd> CREATOR = new ujd(16);
-    public final String a;
+public final /* synthetic */ class lfd implements wr2, OnSuccessListener, OnFailureListener {
+    public final /* synthetic */ byte a;
 
-    public lfd(String str) {
-        this.a = str;
+    public /* synthetic */ lfd(wd1 wd1Var) {
+        this.a = (byte) 3;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // wr2
+    public final Object X(dn2 dn2Var) {
+        switch (this.a) {
+            case 0:
+                return new dk7((byte) 0);
+            default:
+                return new se9(dn2Var.H(re9.class));
         }
-        if (obj instanceof lfd) {
-            return ee1.d(this.a, ((lfd) obj).a);
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 2, this.a);
-        x3f.s(parcel, r);
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        t9f.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    }
+
+    public /* synthetic */ lfd(byte b) {
+        this.a = b;
     }
 }

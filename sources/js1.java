@@ -4,10 +4,10 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class js1 extends ri8 {
-    @Override // ri8
+public final class js1 extends si8 {
+    @Override // si8
     public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
         if (f > 0.0f) {
             ViewGroup viewGroup = this.e;

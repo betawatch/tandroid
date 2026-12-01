@@ -2,22 +2,22 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class g73 {
-    public final kq4 a;
-    public final pr5 b;
-    public final h4a c;
+    public final jq4 a;
+    public final or5 b;
+    public final i4a c;
     public final String d;
     public final ArrayList e;
     public final ArrayList f;
     public final ArrayList g;
     public final ArrayList h;
 
-    public g73(kq4 kq4Var, ArrayList arrayList, h4a h4aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = kq4Var;
-        this.b = pr5.q(arrayList);
-        this.c = h4aVar;
+    public g73(jq4 jq4Var, ArrayList arrayList, i4a i4aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = jq4Var;
+        this.b = or5.q(arrayList);
+        this.c = i4aVar;
         this.d = str;
         this.e = arrayList2;
         this.f = arrayList3;

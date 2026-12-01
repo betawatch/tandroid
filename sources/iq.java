@@ -8,7 +8,7 @@ import com.google.android.gms.vision.clearcut.DynamiteClearcutLogger;
 import com.google.android.gms.vision.clearcut.VisionClearcutLogger;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class iq implements Runnable {
     public final /* synthetic */ byte a;
@@ -16,9 +16,9 @@ public final class iq implements Runnable {
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public iq(ov6 ov6Var, ArrayList arrayList, int i) {
+    public iq(nv6 nv6Var, ArrayList arrayList, int i) {
         this.a = (byte) 3;
-        this.d = ov6Var;
+        this.d = nv6Var;
         this.c = arrayList;
         this.b = i;
     }
@@ -34,7 +34,7 @@ public final class iq implements Runnable {
             case 1:
                 mr2 mr2Var = (mr2) this.d;
                 int i2 = this.b;
-                Object obj = ((yl6) this.c).b;
+                Object obj = ((xl6) this.c).b;
                 String str = (String) mr2Var.a.get(Integer.valueOf(i2));
                 if (str != null) {
                     v9 v9Var = (v9) mr2Var.e.get(str);
@@ -61,32 +61,32 @@ public final class iq implements Runnable {
                     ((qf2) arrayList.get(i)).a.m(this.b);
                     i++;
                 }
-                gl.d3(new tq6((Object) this, (Object) arrayList, (byte) 10));
+                gl.d3(new sq6((Object) this, (Object) arrayList, (byte) 10));
                 return;
             case 4:
                 ArrayList arrayList2 = (ArrayList) this.c;
                 while (i < arrayList2.size()) {
-                    if (!((String) this.d).equals(((a87) arrayList2.get(i)).S0())) {
+                    if (!((String) this.d).equals(((z77) arrayList2.get(i)).S0())) {
                         arrayList2.remove(i);
                         i--;
                     }
                     i++;
                 }
                 if (arrayList2.size() > 0) {
-                    vd4.H(this.b).m(arrayList2);
+                    ud4.H(this.b).m(arrayList2);
                     return;
                 }
                 return;
             case 5:
                 visionClearcutLogger = ((DynamiteClearcutLogger) this.d).zzc;
-                visionClearcutLogger.zza(this.b, (gce) this.c);
+                visionClearcutLogger.zza(this.b, (hce) this.c);
                 return;
             default:
-                and andVar = (and) this.c;
-                hz6 hz6Var = (hz6) this.d;
+                bnd bndVar = (bnd) this.c;
+                gz6 gz6Var = (gz6) this.d;
                 int i3 = this.b;
-                synchronized (andVar.d) {
-                    andVar.U(hz6Var, i3);
+                synchronized (bndVar.d) {
+                    bndVar.U(gz6Var, i3);
                 }
                 return;
         }

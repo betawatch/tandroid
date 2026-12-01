@@ -4,36 +4,52 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class fnf extends c4 {
-    public static final Parcelable.Creator<fnf> CREATOR = new kaf((byte) 25);
-    public final ArrayList a;
+    public static final Parcelable.Creator<fnf> CREATOR = new laf((byte) 24);
+    public final boolean a;
+    public final ArrayList b;
 
-    public fnf(ArrayList arrayList) {
-        w1f.h(arrayList);
-        this.a = arrayList;
+    public fnf(ArrayList arrayList, boolean z) {
+        this.a = z;
+        this.b = arrayList;
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof fnf)) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || fnf.class != obj.getClass()) {
             return false;
         }
-        ArrayList arrayList = ((fnf) obj).a;
-        ArrayList arrayList2 = this.a;
-        return arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+        fnf fnfVar = (fnf) obj;
+        if (this.a != fnfVar.a) {
+            return false;
+        }
+        Object obj2 = fnfVar.b;
+        ArrayList arrayList = this.b;
+        if (arrayList != obj2) {
+            return arrayList != null && arrayList.equals(obj2);
+        }
+        return true;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    }
+
+    public final String toString() {
+        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.p(parcel, 1, this.a);
-        x3f.s(parcel, r);
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        y3f.n(parcel, 2, this.b);
+        y3f.s(parcel, r);
     }
 }

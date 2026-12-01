@@ -3,9 +3,9 @@
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jd2 implements shc {
+public final /* synthetic */ class jd2 implements vhc {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ int b;
     public final /* synthetic */ long c;
@@ -14,16 +14,16 @@ public final /* synthetic */ class jd2 implements shc {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object g;
 
-    public /* synthetic */ jd2(ix5 ix5Var, int i, long j, long j2, ov1 ov1Var, ysb ysbVar) {
-        this.e = ix5Var;
+    public /* synthetic */ jd2(hx5 hx5Var, int i, long j, long j2, ov1 ov1Var, atb atbVar) {
+        this.e = hx5Var;
         this.b = i;
         this.c = j;
         this.d = j2;
         this.f = ov1Var;
-        this.g = ysbVar;
+        this.g = atbVar;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         byte b = this.a;
         int i = this.b;
@@ -33,24 +33,24 @@ public final /* synthetic */ class jd2 implements shc {
         switch (b) {
             case 0:
                 ov1 ov1Var = (ov1) obj3;
-                ysb ysbVar = (ysb) obj2;
+                atb atbVar = (atb) obj2;
                 Integer num = (Integer) obj;
-                ((ix5) obj4).v();
+                ((hx5) obj4).v();
                 int intValue = num.intValue();
                 long j = this.c;
                 long j2 = this.d;
                 if (intValue != 0) {
-                    ot7.n(i).H(j, num.intValue(), j2);
+                    pt7.n(i).H(j, num.intValue(), j2);
                     if (p31.a(ov1Var)) {
-                        p31.z(ov1Var, 5, num.intValue(), ysbVar).j();
+                        p31.z(ov1Var, 5, num.intValue(), atbVar).j();
                         break;
                     }
                 } else {
                     if (fg7.s1(i).p2(j, j2, null)) {
-                        ot7.n(i).G(j, j2, false);
+                        pt7.n(i).G(j, j2, false);
                     }
                     if (p31.a(ov1Var)) {
-                        p31.z(ov1Var, 4, num.intValue(), ysbVar).j();
+                        p31.z(ov1Var, 4, num.intValue(), atbVar).j();
                         break;
                     }
                 }
@@ -58,20 +58,20 @@ public final /* synthetic */ class jd2 implements shc {
             default:
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
                 String str = (String) obj3;
-                vwa vwaVar = (vwa) obj2;
+                wwa wwaVar = (wwa) obj2;
                 if (!((Boolean) obj).booleanValue()) {
-                    px7.v(tL_starGiftUnique, ve6.a0(null, null, 2131749573, str));
+                    qx7.v(tL_starGiftUnique, ue6.a0(null, null, 2131749573, str));
                     break;
                 } else {
-                    vwaVar.run();
-                    i2b.v(i, false).O(tL_starGiftUnique.slug);
+                    wwaVar.run();
+                    j2b.v(i, false).O(tL_starGiftUnique.slug);
                     long j3 = this.c;
                     if (j3 == 0) {
-                        i2b.v(i, false).M(this.d);
+                        j2b.v(i, false).M(this.d);
                         c D = c.D(i);
                         String str2 = tL_starGiftUnique.gift_address;
-                        q45 q45Var = D.B;
-                        gl.r(q45Var);
+                        p45 p45Var = D.B;
+                        gl.r(p45Var);
                         D.y = str2;
                         D.z = null;
                         D.A = 0;
@@ -82,23 +82,23 @@ public final /* synthetic */ class jd2 implements shc {
                         long[] jArr = c.U;
                         if (i2 < 7) {
                             D.A = i2 + 1;
-                            gl.e3(q45Var, jArr[i2]);
+                            gl.e3(p45Var, jArr[i2]);
                         }
-                        px7.v(tL_starGiftUnique, ve6.a0(null, null, 2131749617, str));
+                        qx7.v(tL_starGiftUnique, ue6.a0(null, null, 2131749617, str));
                         break;
                     } else {
-                        i2b.v(i, false).M(j3);
-                        px7.v(tL_starGiftUnique, ve6.a0(null, null, 2131749616, str, bh3.r(i, j3)));
+                        j2b.v(i, false).M(j3);
+                        qx7.v(tL_starGiftUnique, ue6.a0(null, null, 2131749616, str, bh3.r(i, j3)));
                         break;
                     }
                 }
         }
     }
 
-    public /* synthetic */ jd2(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, vwa vwaVar, int i, long j, long j2) {
+    public /* synthetic */ jd2(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, wwa wwaVar, int i, long j, long j2) {
         this.e = tL_starGiftUnique;
         this.f = str;
-        this.g = vwaVar;
+        this.g = wwaVar;
         this.b = i;
         this.c = j;
         this.d = j2;

@@ -1,18 +1,16 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public abstract class v4f {
-    public static ArrayList a(bub bubVar, int... iArr) {
-        ArrayList arrayList = new ArrayList(iArr.length);
-        for (int i : iArr) {
-            arrayList.add(new cub((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, bubVar, i));
-        }
-        return arrayList;
+    public final gj7 a(ij7 ij7Var) {
+        ByteBuffer byteBuffer = ij7Var.c;
+        byteBuffer.getClass();
+        y1f.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
+        return b(ij7Var, byteBuffer);
     }
+
+    public abstract gj7 b(ij7 ij7Var, ByteBuffer byteBuffer);
 }

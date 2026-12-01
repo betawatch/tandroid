@@ -2,20 +2,26 @@
 
 import android.net.Uri;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ik5 {
     public final Uri a;
-    public final kq4 b;
+    public final jq4 b;
     public final String c;
     public final String d;
     public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
 
-    public ik5(Uri uri, kq4 kq4Var, String str, String str2, String str3) {
+    public ik5(Uri uri, jq4 jq4Var, String str, String str2, String str3, String str4, String str5, String str6) {
         this.a = uri;
-        this.b = kq4Var;
+        this.b = jq4Var;
         this.c = str;
         this.d = str2;
         this.e = str3;
+        this.f = str4;
+        this.g = str5;
+        this.h = str6;
     }
 }

@@ -8,9 +8,9 @@ import android.graphics.Shader;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dm1 implements lhc {
+public final /* synthetic */ class dm1 implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ov1 b;
 
@@ -19,15 +19,15 @@ public final /* synthetic */ class dm1 implements lhc {
         this.b = ov1Var;
     }
 
-    @Override // lhc
+    @Override // ohc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                d25 d25Var = ov1Var.R8;
-                d25Var.a((Bitmap) obj2);
-                fl0.d(d25Var, ov1Var.fragmentView);
+                c25 c25Var = ov1Var.R8;
+                c25Var.a((Bitmap) obj2);
+                fl0.d(c25Var, ov1Var.fragmentView);
                 ov1Var.S8.d();
                 break;
             case 1:
@@ -40,9 +40,9 @@ public final /* synthetic */ class dm1 implements lhc {
                 ov1Var.U8 = bitmapShader;
                 paint.setShader(bitmapShader);
                 ov1Var.W8 = new Matrix();
-                d25 d25Var2 = ov1Var.R8;
-                d25Var2.a((Bitmap) obj2);
-                fl0.d(d25Var2, ov1Var.fragmentView);
+                c25 c25Var2 = ov1Var.R8;
+                c25Var2.a((Bitmap) obj2);
+                fl0.d(c25Var2, ov1Var.fragmentView);
                 ov1Var.S8.d();
                 break;
             case 2:
@@ -55,20 +55,20 @@ public final /* synthetic */ class dm1 implements lhc {
                 }
                 p31 b0 = z ? p31.b0(ov1Var) : p31.Y();
                 if (bool.booleanValue()) {
-                    b0.I(R.raw.contact_check, ve6.M0(2131747842, null), ve6.M0(2131747843, null)).j();
+                    b0.I(R.raw.contact_check, ue6.M0(2131747840, null), ue6.M0(2131747841, null)).j();
                 } else {
                     b0.Z(tL_error).j();
                 }
                 if (z) {
-                    ov1Var.xd(true);
+                    ov1Var.yd(true);
                     break;
                 }
                 break;
             case 3:
-                ov1Var.y8((Integer) obj, (Boolean) obj2);
+                ov1Var.z8((Integer) obj, (Boolean) obj2);
                 break;
             default:
-                ov1Var.z8((Long) obj, (Boolean) obj2);
+                ov1Var.A8((Long) obj, (Boolean) obj2);
                 break;
         }
     }

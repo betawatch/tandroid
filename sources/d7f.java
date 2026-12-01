@@ -1,47 +1,123 @@
 // default package
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class d7f {
-    public static long a;
-    public static Method b;
+public final class d7f extends xoe implements RandomAccess {
+    public static final d7f d;
+    public Object[] b;
+    public int c;
 
-    public static void a(String str) {
-        if (str.length() > 127) {
-            str = str.substring(0, nr7.K1);
-        }
-        Trace.beginSection(str);
+    static {
+        d7f d7fVar = new d7f(0, new Object[0]);
+        d = d7fVar;
+        d7fVar.a = false;
     }
 
-    public static boolean b() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return p6c.a();
+    public d7f(int i, Object[] objArr) {
+        this.b = objArr;
+        this.c = i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i < 0 || i > (i2 = this.c)) {
+            dt3.g(j(i));
+            return;
         }
-        try {
-            Method method = b;
-            if (method == null) {
-                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
-                b = method;
-            }
-            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
-        } catch (Exception e) {
-            if (!(e instanceof InvocationTargetException)) {
-                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
-                return false;
-            }
-            Throwable cause = e.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            qmb.h(cause);
-            return false;
+        Object[] objArr = this.b;
+        if (i2 < objArr.length) {
+            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+        } else {
+            Object[] objArr2 = new Object[rw6.z(i2, 3, 2, 1)];
+            System.arraycopy(objArr, 0, objArr2, 0, i);
+            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+            this.b = objArr2;
         }
+        this.b[i] = obj;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i < 0 || i >= this.c) {
+            dt3.g(j(i));
+        }
+    }
+
+    public final String j(int i) {
+        int i2 = this.c;
+        StringBuilder sb = new StringBuilder(35);
+        sb.append("Index:");
+        sb.append(i);
+        sb.append(", Size:");
+        sb.append(i2);
+        return sb.toString();
+    }
+
+    @Override // xoe, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // uze
+    public final /* synthetic */ uze zza(int i) {
+        if (i >= this.c) {
+            return new d7f(this.c, Arrays.copyOf(this.b, i));
+        }
+        af8.d();
+        return null;
+    }
+
+    @Override // xoe, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

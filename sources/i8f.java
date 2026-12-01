@@ -1,11 +1,24 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public abstract class i8f {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(gl.M(f), gl.M(f2), gl.M(f3), gl.M(f4));
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class i8f {
+    public final nc4 a;
+    public final AtomicLong b;
+
+    public i8f(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new nc4(context, nc4.o, new opb("mlkit:vision"), v25.c);
+                break;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new nc4(context, nc4.o, new opb("mlkit:natural_language"), v25.c);
+                break;
+        }
     }
 }

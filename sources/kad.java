@@ -1,32 +1,24 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.Log;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class kad extends c4 {
-    public static final Parcelable.Creator<kad> CREATOR = new q07((byte) 22);
-    public final int a;
-    public final String b;
-    public final int c;
-
-    public kad(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        x3f.l(parcel, 2, this.b);
-        x3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        x3f.s(parcel, r);
+public final class kad {
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
+                }
+                sb.append(str);
+            }
+            sb.append("] ");
+        }
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
     }
 }

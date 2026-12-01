@@ -1,47 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class klc {
-    public static final klc d = new klc(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+public interface klc {
+    public static final kpf C = new kpf(28);
 
-    static {
-        String str = jhc.a;
-        e = "0";
-        f = "1";
-        g = "3";
-    }
+    void a(nlc nlcVar);
 
-    public klc(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
-    }
+    void onFirstFrameRendered();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof klc) {
-            klc klcVar = (klc) obj;
-            if (this.a == klcVar.a && this.b == klcVar.b && this.c == klcVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void q();
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((nr7.t3 + this.a) * 31) + this.b) * 31);
-    }
-
-    public klc(int i, int i2) {
-        this(1.0f, i, i2);
-    }
+    void t();
 }

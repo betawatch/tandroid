@@ -3,7 +3,7 @@
 import android.database.DataSetObserver;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class a63 extends DataSetObserver {
     public final /* synthetic */ byte a;
@@ -20,9 +20,9 @@ public final class a63 extends DataSetObserver {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ikb ikbVar = (ikb) obj;
-                ikbVar.a = true;
-                ikbVar.notifyDataSetChanged();
+                jkb jkbVar = (jkb) obj;
+                jkbVar.a = true;
+                jkbVar.notifyDataSetChanged();
                 break;
             case 1:
                 wa6 wa6Var = (wa6) obj;
@@ -32,26 +32,26 @@ public final class a63 extends DataSetObserver {
                 }
                 break;
             case 2:
-                qw8 qw8Var = (qw8) obj;
-                ProfileActivity profileActivity = qw8Var.n;
+                rw8 rw8Var = (rw8) obj;
+                ProfileActivity profileActivity = rw8Var.n;
                 int realCount = profileActivity.o0.getRealCount();
                 if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
                     profileActivity.B0 = (byte) 1;
                 }
-                qw8Var.a(false);
-                qw8Var.b(1.0f);
+                rw8Var.a(false);
+                rw8Var.b(1.0f);
                 if (profileActivity.r0 != null) {
                     if (!profileActivity.T0.y()) {
-                        qw8Var.c();
+                        rw8Var.c();
                         break;
                     } else {
-                        gl.e3(new dl8(qw8Var, (byte) 13), 500L);
+                        gl.e3(new bj8(rw8Var, (byte) 15), 500L);
                         break;
                     }
                 }
                 break;
             default:
-                ((hnc) obj).f();
+                ((lnc) obj).f();
                 break;
         }
     }
@@ -62,9 +62,9 @@ public final class a63 extends DataSetObserver {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ikb ikbVar = (ikb) obj;
-                ikbVar.a = false;
-                ikbVar.notifyDataSetInvalidated();
+                jkb jkbVar = (jkb) obj;
+                jkbVar.a = false;
+                jkbVar.notifyDataSetInvalidated();
                 break;
             case 1:
                 ((wa6) obj).dismiss();
@@ -74,7 +74,7 @@ public final class a63 extends DataSetObserver {
                 super.onInvalidated();
                 break;
             case 3:
-                ((hnc) obj).f();
+                ((lnc) obj).f();
                 break;
         }
     }

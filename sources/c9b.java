@@ -1,31 +1,28 @@
 // default package
 
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class c9b extends cbc {
-    public final /* synthetic */ StickersActivity b;
+public final /* synthetic */ class c9b implements thc, uhc {
+    public final /* synthetic */ StickersActivity a;
 
-    public c9b(StickersActivity stickersActivity) {
-        this.b = stickersActivity;
+    @Override // uhc
+    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (hdcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.r0((r8b) view);
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 
-    @Override // cbc
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        ov6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 2, this.b, false, false);
-    }
-
-    @Override // cbc
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        ov6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 0, this.b, false, false);
+    @Override // thc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.l0((hdc) obj, (View) obj2);
     }
 }

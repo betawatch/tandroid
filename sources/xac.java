@@ -1,33 +1,44 @@
 // default package
 
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class xac extends xo {
-    public final /* synthetic */ fbc c;
+public final class xac extends x0a {
+    public final /* synthetic */ ibc f;
 
-    public xac(fbc fbcVar) {
-        this.c = fbcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xac(ibc ibcVar, Context context, atb atbVar) {
+        super(context, 14.0f, atbVar);
+        this.f = ibcVar;
     }
 
-    @Override // xo
-    public final int i(int i) {
-        fbc fbcVar = this.c;
-        bc9 adapter = fbcVar.n.getAdapter();
-        ebc ebcVar = fbcVar.s;
-        if (adapter == ebcVar) {
-            if ((ebcVar.d.get(i) instanceof Integer) || i >= ebcVar.x) {
-                return ebcVar.w;
-            }
-            return 1;
+    @Override // x0a
+    public final void a(String str) {
+        bab babVar = this.f.w;
+        aab aabVar = babVar.T;
+        int i = babVar.c;
+        if (babVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(babVar.O, true);
+            babVar.O = 0;
         }
-        aab aabVar = fbcVar.w;
-        SparseArray sparseArray = aabVar.s;
-        if (i == aabVar.E || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
-            return aabVar.e.a();
+        if (babVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(babVar.P, true);
+            babVar.P = 0;
         }
-        return 1;
+        if (TextUtils.isEmpty(str)) {
+            babVar.S = null;
+            babVar.G.clear();
+            babVar.J.clear();
+            babVar.F.clear();
+            babVar.e.b(false);
+            babVar.f();
+        } else {
+            babVar.S = str.toLowerCase();
+        }
+        gl.r(aabVar);
+        gl.e3(aabVar, 300L);
     }
 }

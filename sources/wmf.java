@@ -1,63 +1,36 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wmf extends hcf implements ScheduledFuture, bb6, Future {
-    public final cmf c;
-    public final ScheduledFuture d;
+public final class wmf {
+    public final Boolean a;
+    public final Boolean b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    public wmf(cmf cmfVar, ScheduledFuture scheduledFuture) {
-        this.c = cmfVar;
-        this.d = scheduledFuture;
+    public /* synthetic */ wmf(dn2 dn2Var) {
+        this.a = (Boolean) dn2Var.b;
+        this.b = (Boolean) dn2Var.c;
+        this.c = (Boolean) dn2Var.d;
+        this.d = (Boolean) dn2Var.e;
+        this.e = (Boolean) dn2Var.f;
     }
 
-    @Override // bb6
-    public final void b(Runnable runnable, Executor executor) {
-        this.c.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.c.cancel(z);
-        if (cancel) {
-            this.d.cancel(z);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return cancel;
+        if (!(obj instanceof wmf)) {
+            return false;
+        }
+        wmf wmfVar = (wmf) obj;
+        return s0f.a(this.a, wmfVar.a) && s0f.a(this.b, wmfVar.b) && s0f.a(this.c, wmfVar.c) && s0f.a(this.d, wmfVar.d) && s0f.a(this.e, wmfVar.e);
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
-        return this.d.compareTo(delayed);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.c.get();
-    }
-
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.d.getDelay(timeUnit);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.c.a instanceof ulf;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.c.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.c.get(j, timeUnit);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
     }
 }

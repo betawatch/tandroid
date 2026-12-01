@@ -3,108 +3,27 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class lv8 implements qe2 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ TLRPC.ChatParticipant b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ ProfileActivity e;
+public final class lv8 extends te2 {
+    public final /* synthetic */ boolean[] d1;
+    public final /* synthetic */ TLRPC.User e1;
+    public final /* synthetic */ ProfileActivity f1;
 
-    public lv8(ProfileActivity profileActivity, int i, TLRPC.ChatParticipant chatParticipant, boolean z, boolean[] zArr) {
-        this.e = profileActivity;
-        this.a = i;
-        this.b = chatParticipant;
-        this.c = z;
-        this.d = zArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lv8(ProfileActivity profileActivity, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, TLRPC.User user) {
+        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
+        this.f1 = profileActivity;
+        this.d1 = zArr;
+        this.e1 = user;
     }
 
-    @Override // qe2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.e;
-        profileActivity.M.m(-profileActivity.f1, user, profileActivity.F2.megagroup ? 10 : 9);
-    }
-
-    @Override // qe2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.ChatFull chatFull;
-        boolean z;
-        TLRPC.ChannelParticipant tL_channelParticipant;
-        int i2 = 0;
-        TLRPC.ChatParticipant chatParticipant = this.b;
-        ProfileActivity profileActivity = this.e;
-        int i3 = this.a;
-        if (i3 == 0) {
-            if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
-                if (i == 1) {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
-                    tL_channelParticipant.flags |= 4;
-                } else {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipant();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
-                }
-                tL_channelParticipant.inviter_id = profileActivity.getUserConfig().e();
-                tL_chatChannelParticipant.channelParticipant.peer = new TLRPC.TL_peerUser();
-                TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-                channelParticipant.peer.user_id = chatParticipant.user_id;
-                channelParticipant.date = chatParticipant.date;
-                channelParticipant.banned_rights = tL_chatBannedRights;
-                channelParticipant.admin_rights = tL_chatAdminRights;
-                channelParticipant.rank = str;
-            } else if (chatParticipant != null) {
-                TLRPC.ChatParticipant tL_chatParticipantAdmin = i == 1 ? new TLRPC.TL_chatParticipantAdmin() : new TLRPC.TL_chatParticipant();
-                tL_chatParticipantAdmin.user_id = chatParticipant.user_id;
-                tL_chatParticipantAdmin.date = chatParticipant.date;
-                tL_chatParticipantAdmin.inviter_id = chatParticipant.inviter_id;
-                int indexOf = profileActivity.v2.participants.participants.indexOf(chatParticipant);
-                if (indexOf >= 0) {
-                    profileActivity.v2.participants.participants.set(indexOf, tL_chatParticipantAdmin);
-                }
-            }
-            if (i != 1 || this.c) {
-                return;
-            }
-            this.d[0] = true;
-            return;
-        }
-        if (i3 == 1 && i == 0 && profileActivity.F2.megagroup && (chatFull = profileActivity.v2) != null && chatFull.participants != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 >= profileActivity.v2.participants.participants.size()) {
-                    z = false;
-                    break;
-                } else {
-                    if (a87.B1(((TLRPC.TL_chatChannelParticipant) profileActivity.v2.participants.participants.get(i4)).channelParticipant.peer) == chatParticipant.user_id) {
-                        TLRPC.ChatFull chatFull2 = profileActivity.v2;
-                        chatFull2.participants_count--;
-                        chatFull2.participants.participants.remove(i4);
-                        z = true;
-                        break;
-                    }
-                    i4++;
-                }
-            }
-            TLRPC.ChatFull chatFull3 = profileActivity.v2;
-            if (chatFull3 != null && chatFull3.participants != null) {
-                while (true) {
-                    if (i2 >= profileActivity.v2.participants.participants.size()) {
-                        break;
-                    }
-                    if (profileActivity.v2.participants.participants.get(i2).user_id == chatParticipant.user_id) {
-                        profileActivity.v2.participants.participants.remove(i2);
-                        z = true;
-                        break;
-                    }
-                    i2++;
-                }
-            }
-            if (z) {
-                profileActivity.b4(true);
-                profileActivity.e4();
-                profileActivity.d.f();
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.d1[0]) {
+            ProfileActivity profileActivity = this.f1;
+            if (p31.a(profileActivity)) {
+                p31.C(this.e1.first_name, profileActivity).j();
             }
         }
     }

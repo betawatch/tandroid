@@ -1,91 +1,103 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.content.SharedPreferences;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ooa extends alb implements ju4 {
-    public /* synthetic */ roa a;
-    public /* synthetic */ dn7 b;
+public final class ooa {
+    public final c93 a;
+    public final poa b;
+    public final Context c;
+    public final String d;
+    public final wlb e;
+    public final LinkedHashSet f;
 
-    @Override // ju4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        ooa ooaVar = new ooa(3, (dy2) obj3);
-        ooaVar.a = (roa) obj;
-        ooaVar.b = (dn7) obj2;
-        return ooaVar.invokeSuspend(jec.a);
+    public ooa(Context context, String str, Set set, c93 c93Var, poa poaVar) {
+        set.getClass();
+        po8 po8Var = new po8((byte) 1, context, str);
+        this.a = c93Var;
+        this.b = poaVar;
+        this.c = context;
+        this.d = str;
+        this.e = new wlb(po8Var);
+        this.f = set == roa.a ? null : new LinkedHashSet(set);
     }
 
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        l3f.b(obj);
-        roa roaVar = this.a;
-        dn7 dn7Var = this.b;
-        Set keySet = dn7Var.a().keySet();
-        ArrayList arrayList = new ArrayList(xm2.c(keySet, 10));
-        Iterator it = keySet.iterator();
-        while (it.hasNext()) {
-            arrayList.add(((po8) it.next()).a);
-        }
-        Map<String, ?> all = roaVar.a.getAll();
-        all.getClass();
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        Iterator<Map.Entry<String, ?>> it2 = all.entrySet().iterator();
-        while (true) {
-            if (!it2.hasNext()) {
-                break;
-            }
-            Map.Entry<String, ?> next = it2.next();
-            String key = next.getKey();
-            LinkedHashSet linkedHashSet = roaVar.b;
-            if (linkedHashSet != null ? linkedHashSet.contains(key) : true) {
-                linkedHashMap.put(next.getKey(), next.getValue());
-            }
-        }
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap(bo6.b(linkedHashMap.size()));
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
-            Object key2 = entry.getKey();
-            Object value = entry.getValue();
-            if (value instanceof Set) {
-                value = vm2.m((Iterable) value);
-            }
-            linkedHashMap2.put(key2, value);
-        }
-        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
-            if (!arrayList.contains((String) entry2.getKey())) {
-                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
-            }
-        }
-        dn7 dn7Var2 = new dn7(new LinkedHashMap(dn7Var.a()), false);
-        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
-            String str = (String) entry3.getKey();
-            Object value2 = entry3.getValue();
-            if (value2 instanceof Boolean) {
-                str.getClass();
-                dn7Var2.d(new po8(str), value2);
-            } else if (value2 instanceof Float) {
-                str.getClass();
-                dn7Var2.d(new po8(str), value2);
-            } else if (value2 instanceof Integer) {
-                str.getClass();
-                dn7Var2.d(new po8(str), value2);
-            } else if (value2 instanceof Long) {
-                str.getClass();
-                dn7Var2.d(new po8(str), value2);
-            } else if (value2 instanceof String) {
-                str.getClass();
-                dn7Var2.d(new po8(str), value2);
-            } else if (value2 instanceof Set) {
-                str.getClass();
-                dn7Var2.d(new po8(str), (Set) value2);
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0063, code lost:
+    
+        if (r4.isEmpty() == false) goto L35;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0048  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x004b  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a(Object obj, ey2 ey2Var) {
+        noa noaVar;
+        Object obj2;
+        int i;
+        if (ey2Var instanceof noa) {
+            noaVar = (noa) ey2Var;
+            int i2 = noaVar.d;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                noaVar.d = i2 - TLObject.FLAG_31;
+                obj2 = noaVar.b;
+                i = noaVar.d;
+                boolean z = true;
+                if (i != 0) {
+                    m3f.b(obj2);
+                    noaVar.a = this;
+                    noaVar.d = 1;
+                    obj2 = this.a.invoke(obj, noaVar);
+                    zy2 zy2Var = zy2.a;
+                    if (obj2 == zy2Var) {
+                        return zy2Var;
+                    }
+                } else {
+                    if (i != 1) {
+                        rmb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    this = noaVar.a;
+                    m3f.b(obj2);
+                }
+                if (((Boolean) obj2).booleanValue()) {
+                    return Boolean.FALSE;
+                }
+                LinkedHashSet linkedHashSet = this.f;
+                wlb wlbVar = this.e;
+                if (linkedHashSet != null) {
+                    SharedPreferences sharedPreferences = (SharedPreferences) wlbVar.getValue();
+                    if (!linkedHashSet.isEmpty()) {
+                        Iterator it = linkedHashSet.iterator();
+                        while (it.hasNext()) {
+                            if (sharedPreferences.contains((String) it.next())) {
+                                break;
+                            }
+                        }
+                    }
+                    z = false;
+                    return Boolean.valueOf(z);
+                }
+                Map<String, ?> all = ((SharedPreferences) wlbVar.getValue()).getAll();
+                all.getClass();
             }
         }
-        return new dn7(new LinkedHashMap(dn7Var2.a()), true);
+        noaVar = new noa(this, ey2Var);
+        obj2 = noaVar.b;
+        i = noaVar.d;
+        boolean z2 = true;
+        if (i != 0) {
+        }
+        if (((Boolean) obj2).booleanValue()) {
+        }
     }
 }

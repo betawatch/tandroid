@@ -2,24 +2,24 @@
 
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class cb3 {
     public final String a;
-    public final kq4 b;
-    public final kq4 c;
+    public final jq4 b;
+    public final jq4 c;
     public final byte d;
     public final int e;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public cb3(String str, kq4 kq4Var, kq4 kq4Var2, int i, int i2) {
-        x1f.f(i == 0 || i2 == 0);
-        x1f.f(!TextUtils.isEmpty(str));
+    public cb3(String str, jq4 jq4Var, jq4 jq4Var2, int i, int i2) {
+        y1f.f(i == 0 || i2 == 0);
+        y1f.f(!TextUtils.isEmpty(str));
         this.a = str;
-        kq4Var.getClass();
-        this.b = kq4Var;
-        kq4Var2.getClass();
-        this.c = kq4Var2;
+        jq4Var.getClass();
+        this.b = jq4Var;
+        jq4Var2.getClass();
+        this.c = jq4Var2;
         this.d = i;
         this.e = i2;
     }

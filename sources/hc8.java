@@ -1,45 +1,19 @@
 // default package
 
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hc8 extends FrameLayout {
-    public ImageView a;
-    public ImageView b;
-    public TextView c;
-    public int d;
+public final class hc8 extends View {
+    public int a;
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.d, TLObject.FLAG_30), yo8.E(2.0f, this.d, TLObject.FLAG_30));
+        super.onMeasure(zo8.E(2.0f, this.a, TLObject.FLAG_30), zo8.E(2.0f, this.a, TLObject.FLAG_30));
     }
 
     public void setItemSize(int i) {
-        this.d = i;
-    }
-
-    public void setType(int i) {
-        TextView textView = this.c;
-        ImageView imageView = this.b;
-        ImageView imageView2 = this.a;
-        if (i == 0) {
-            imageView2.setImageResource(R.drawable.permissions_camera1);
-            imageView.setImageResource(R.drawable.permissions_camera2);
-            textView.setText(ve6.M0(2131752566, null));
-            imageView2.setLayoutParams(uxe.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            imageView.setLayoutParams(uxe.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            return;
-        }
-        imageView2.setImageResource(R.drawable.permissions_gallery1);
-        imageView.setImageResource(R.drawable.permissions_gallery2);
-        textView.setText(ve6.M0(2131750429, null));
-        imageView2.setLayoutParams(uxe.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-        imageView.setLayoutParams(uxe.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
+        this.a = i;
     }
 }

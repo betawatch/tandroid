@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zu2 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -37,10 +37,10 @@ public final /* synthetic */ class zu2 implements Runnable {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                ((fv2) obj5).f0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                ((fv2) obj5).g0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
                 break;
             default:
-                ov6 ov6Var = (ov6) obj5;
+                nv6 nv6Var = (nv6) obj5;
                 boolean[] zArr = (boolean[]) obj4;
                 ArrayList arrayList = (ArrayList) obj3;
                 Context context = (Context) obj2;
@@ -48,7 +48,7 @@ public final /* synthetic */ class zu2 implements Runnable {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     for (int i = 0; i < arrayList.size(); i++) {
-                        ov6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
+                        nv6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
                     }
                     break;
                 }
@@ -57,8 +57,8 @@ public final /* synthetic */ class zu2 implements Runnable {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ zu2(ov6 ov6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = ov6Var;
+    public /* synthetic */ zu2(nv6 nv6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
+        this.c = nv6Var;
         this.d = zArr;
         this.e = arrayList;
         this.f = context;

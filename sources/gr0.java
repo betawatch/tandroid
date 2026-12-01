@@ -5,7 +5,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gr0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,8 +28,8 @@ public final /* synthetic */ class gr0 implements Runnable {
                 j22Var.hide();
                 break;
             case 1:
-                uv3 uv3Var = j22Var.h1 ? j22Var.Y1 : j22Var.N1;
-                j22Var.Z0(uv3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(uv3Var.getText().toString().trim()));
+                tv3 tv3Var = j22Var.h1 ? j22Var.Y1 : j22Var.N1;
+                j22Var.Z0(tv3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(tv3Var.getText().toString().trim()));
                 break;
             case 2:
                 j22Var.s1(false);

@@ -1,43 +1,84 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class g69 extends MetricAffectingSpan implements LineHeightSpan {
-    public h69 a;
+public final class g69 extends Drawable {
+    public final View a;
+    public final Paint b;
+    private final Path c;
+    public int d;
+    public boolean e;
+    public final lm f;
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        h69 h69Var = this.a;
-        if (h69Var.b) {
-            int i5 = h69Var.f ? 7 : 2;
-            if (i <= h69Var.c) {
-                fontMetricsInt.ascent -= gl.M((h69Var.n ? 2 : 0) + i5);
-                fontMetricsInt.top -= gl.M((this.a.n ? 2 : 0) + i5);
-            }
-            if (i2 >= this.a.d) {
-                float f = i5;
-                fontMetricsInt.descent = gl.M(f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = gl.M(f) + fontMetricsInt.bottom;
-            }
-        }
+    public g69(View view) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Path path = new Path();
+        this.c = path;
+        this.d = or7.d4;
+        this.a = view;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(gl.M(1.0f));
+        this.f = new lm(view, 0L, 350L, q53.h);
+        float O = gl.O(4.66f);
+        float O2 = gl.O(2.16f);
+        path.rewind();
+        path.moveTo(O / 2.0f, 0.0f);
+        float f = (-O) / 2.0f;
+        path.lineTo(f, 0.0f);
+        float f2 = f + O2;
+        path.lineTo(f2, -O2);
+        path.moveTo(f, 0.0f);
+        path.lineTo(f2, O2);
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        if (textPaint == null) {
-            return;
-        }
-        textPaint.setTextSize(gl.M(this.a.a ? 16.0f : vja.S0 - 2));
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        float d = this.f.d(this.e);
+        float O = gl.O(2.51f);
+        canvas.save();
+        canvas.translate(centerX, centerY);
+        canvas.save();
+        canvas.translate(O, O);
+        canvas.rotate(45.0f);
+        canvas.scale(gl.S1(-1.0f, 1.0f, d), 1.0f);
+        Path path = this.c;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.restore();
+        canvas.save();
+        float f = -O;
+        canvas.translate(f, f);
+        canvas.rotate(225.0f);
+        canvas.scale(gl.S1(-1.0f, 1.0f, d), 1.0f);
+        canvas.drawPath(this.c, paint);
+        canvas.restore();
+        canvas.restore();
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(gl.M(this.a.a ? 16.0f : vja.S0 - 2));
-        textPaint.setTextScaleX(this.a.a ? 1.1f : 1.0f);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+        this.b.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

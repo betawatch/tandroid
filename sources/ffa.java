@@ -1,27 +1,48 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ffa {
-    public static final ffa a;
-    public static final ffa b;
-    public static final /* synthetic */ ffa[] c;
+public final class ffa extends c4 {
+    public static final Parcelable.Creator<ffa> CREATOR = new a0e((byte) 4);
+    public final nw6 a;
+    public String b;
+    public final JSONObject c;
 
-    static {
-        ffa ffaVar = new ffa("CRASHLYTICS", 0);
-        a = ffaVar;
-        ffa ffaVar2 = new ffa("PERFORMANCE", 1);
-        b = ffaVar2;
-        c = new ffa[]{ffaVar, ffaVar2, new ffa("MATT_SAYS_HI", 2)};
+    public ffa(nw6 nw6Var, JSONObject jSONObject) {
+        this.a = nw6Var;
+        this.c = jSONObject;
     }
 
-    public static ffa valueOf(String str) {
-        return (ffa) Enum.valueOf(ffa.class, str);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ffa)) {
+            return false;
+        }
+        ffa ffaVar = (ffa) obj;
+        if (b06.a(this.c, ffaVar.c)) {
+            return s0f.a(this.a, ffaVar.a);
+        }
+        return false;
     }
 
-    public static ffa[] values() {
-        return (ffa[]) c.clone();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.c;
+        this.b = jSONObject == null ? null : jSONObject.toString();
+        int r = y3f.r(parcel, 20293);
+        y3f.k(parcel, 2, this.a, i);
+        y3f.l(parcel, 3, this.b);
+        y3f.s(parcel, r);
     }
 }

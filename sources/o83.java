@@ -15,7 +15,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.webrtc.EglBase;
 import org.webrtc.EglThread;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class o83 implements Callable {
     public final /* synthetic */ byte a;
@@ -80,7 +80,7 @@ public final /* synthetic */ class o83 implements Callable {
             default:
                 Context context = (Context) this.b;
                 Intent intent = (Intent) this.c;
-                rda t = rda.t();
+                sda t = sda.t();
                 if (Log.isLoggable("FirebaseMessaging", 3)) {
                     Log.d("FirebaseMessaging", "Starting service");
                 }
@@ -116,7 +116,7 @@ public final /* synthetic */ class o83 implements Callable {
                 }
                 try {
                     if (t.v(context)) {
-                        startService = znd.d(context, intent2);
+                        startService = aod.d(context, intent2);
                     } else {
                         startService = context.startService(intent2);
                         Log.d("FirebaseMessaging", "Missing wake lock permission, service start may be delayed");

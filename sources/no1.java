@@ -15,7 +15,7 @@ import org.telegram.ui.Components.l;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class no1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,10 +40,10 @@ public final /* synthetic */ class no1 implements Runnable {
         int i2;
         int i3;
         boolean z;
-        lc4 lc4Var;
-        a87 a87Var;
-        bc4 bc4Var;
-        bc4 bc4Var2;
+        kc4 kc4Var;
+        z77 z77Var;
+        ac4 ac4Var;
+        ac4 ac4Var2;
         ov1 ov1Var;
         yc ycVar;
         byte b = this.a;
@@ -69,15 +69,15 @@ public final /* synthetic */ class no1 implements Runnable {
             case 4:
                 sq1 sq1Var = (sq1) obj;
                 i = ((e) ((ov1) sq1Var.d)).currentAccount;
-                nr7.f(i).j(sq1Var.b);
+                or7.f(i).j(sq1Var.b);
                 break;
             case 5:
                 tq1 tq1Var = (tq1) obj;
                 i2 = ((e) ((ov1) tq1Var.e)).currentAccount;
-                nr7.f(i2).j(tq1Var.c);
+                or7.f(i2).j(tq1Var.c);
                 break;
             case 6:
-                ((jr1) obj).G3.F4();
+                ((jr1) obj).G3.G4();
                 break;
             case 7:
                 ((mr1) obj).T.D0.J(false);
@@ -86,11 +86,11 @@ public final /* synthetic */ class no1 implements Runnable {
                 Bundle bundle = new Bundle();
                 xt1 xt1Var = ((rt1) obj).c.a;
                 i3 = ((e) xt1Var.R).currentAccount;
-                bundle.putLong("user_id", bgc.h(i3).n);
+                bundle.putLong("user_id", dgc.h(i3).n);
                 xt1Var.R.presentFragment(new ProfileActivity(bundle, null));
                 break;
             case 9:
-                ((zt1) obj).b.C7(true);
+                ((zt1) obj).b.D7(true);
                 break;
             case 10:
                 ((rq1) obj).c(false);
@@ -120,15 +120,15 @@ public final /* synthetic */ class no1 implements Runnable {
             case 15:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) ((ly1) obj).c;
                 int i5 = ChatActivityEnterView.X7;
-                chatActivityEnterView.e2(true);
+                chatActivityEnterView.f2(true);
                 break;
             case 16:
                 ChatActivityEnterView chatActivityEnterView2 = ((my1) obj).f;
                 int i6 = ChatActivityEnterView.X7;
-                chatActivityEnterView2.f2();
+                chatActivityEnterView2.g2();
                 break;
             case 17:
-                gl.C2((atc) obj);
+                gl.C2((ctc) obj);
                 break;
             case 18:
                 ChatActivityEnterView chatActivityEnterView3 = ((l) obj).W0;
@@ -152,28 +152,28 @@ public final /* synthetic */ class no1 implements Runnable {
             case 20:
                 g02 g02Var = (g02) obj;
                 g02Var.I = false;
-                boolean e = cc4.e(g02Var.r);
-                if (e && (((ycVar = (ov1Var = g02Var.r).Z3) == null || ycVar.getVisibility() != 0 || ov1Var.Z3.getAlpha() < 0.5f) && cc4.d(g02Var.F))) {
+                boolean e = bc4.e(g02Var.r);
+                if (e && (((ycVar = (ov1Var = g02Var.r).Z3) == null || ycVar.getVisibility() != 0 || ov1Var.Z3.getAlpha() < 0.5f) && bc4.d(g02Var.F))) {
                     ov1 ov1Var4 = g02Var.r;
                     if (!ov1Var4.wb || !ov1Var4.xb) {
                         z = true;
                         MediaController z3 = MediaController.z();
-                        lc4Var = g02Var.h;
-                        if (lc4Var.b == null) {
+                        kc4Var = g02Var.h;
+                        if (kc4Var.b == null) {
                             g02Var.s = null;
                         }
-                        a87Var = g02Var.s;
-                        if (a87Var != null ? !(!PhotoViewer.C0() || !PhotoViewer.r0().V0()) : !(!z3.H(a87Var) || z3.G())) {
+                        z77Var = g02Var.s;
+                        if (z77Var != null ? !(!PhotoViewer.C0() || !PhotoViewer.r0().V0()) : !(!z3.H(z77Var) || z3.G())) {
                             z2 = true;
                         }
-                        lc4Var.c(e, e, z2, cc4.l(g02Var.r));
+                        kc4Var.c(e, e, z2, bc4.l(g02Var.r));
                         g02Var.e();
-                        bc4Var = g02Var.G;
-                        if (bc4Var != null) {
-                            bc4Var.a.b(z);
+                        ac4Var = g02Var.G;
+                        if (ac4Var != null) {
+                            ac4Var.a.b(z);
                             g02Var.G.a.c();
                         }
-                        if (!g02Var.x || g02Var.e.size() > 0 || g02Var.h.b != null || ((bc4Var2 = g02Var.G) != null && !bc4Var2.a.c.isEmpty())) {
+                        if (!g02Var.x || g02Var.e.size() > 0 || g02Var.h.b != null || ((ac4Var2 = g02Var.G) != null && !ac4Var2.a.c.isEmpty())) {
                             g02Var.h(z ? 100L : 400L);
                             break;
                         }
@@ -181,24 +181,24 @@ public final /* synthetic */ class no1 implements Runnable {
                 }
                 z = false;
                 MediaController z32 = MediaController.z();
-                lc4Var = g02Var.h;
-                if (lc4Var.b == null) {
+                kc4Var = g02Var.h;
+                if (kc4Var.b == null) {
                 }
-                a87Var = g02Var.s;
-                if (a87Var != null) {
-                    lc4Var.c(e, e, z2, cc4.l(g02Var.r));
+                z77Var = g02Var.s;
+                if (z77Var != null) {
+                    kc4Var.c(e, e, z2, bc4.l(g02Var.r));
                     g02Var.e();
-                    bc4Var = g02Var.G;
-                    if (bc4Var != null) {
+                    ac4Var = g02Var.G;
+                    if (ac4Var != null) {
                     }
                     if (!g02Var.x) {
                     }
                     g02Var.h(z ? 100L : 400L);
                 } else {
-                    lc4Var.c(e, e, z2, cc4.l(g02Var.r));
+                    kc4Var.c(e, e, z2, bc4.l(g02Var.r));
                     g02Var.e();
-                    bc4Var = g02Var.G;
-                    if (bc4Var != null) {
+                    ac4Var = g02Var.G;
+                    if (ac4Var != null) {
                     }
                     if (!g02Var.x) {
                     }
@@ -224,7 +224,7 @@ public final /* synthetic */ class no1 implements Runnable {
                     p42Var.n0();
                     break;
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return;
                 }
             case 24:
@@ -249,7 +249,7 @@ public final /* synthetic */ class no1 implements Runnable {
                     if (x12Var == c72Var && chatAttachAlertPhotoLayout3 != null) {
                         a8 a8Var = chatAttachAlertPhotoLayout3.r1;
                         a8Var.setIcon(R.drawable.ic_ab_back);
-                        a8Var.setText(ve6.M0(2131753741, null));
+                        a8Var.setText(ue6.M0(2131753741, null));
                         a8Var.setRightIcon(0);
                         break;
                     }
@@ -263,7 +263,7 @@ public final /* synthetic */ class no1 implements Runnable {
             case 28:
                 ha2 ha2Var = ((ea2) obj).a;
                 ha2Var.e.setImageDrawable(ha2Var.r);
-                ha2Var.c0.o(R.drawable.msg_addphoto, ve6.M0(2131752169, "ChatSetPhotoOrVideo"), true);
+                ha2Var.c0.o(R.drawable.msg_addphoto, ue6.M0(2131752169, "ChatSetPhotoOrVideo"), true);
                 TLRPC.User user = ha2Var.D0;
                 if (user != null) {
                     user.photo = null;
@@ -271,7 +271,7 @@ public final /* synthetic */ class no1 implements Runnable {
                 }
                 ha2Var.P0 = true;
                 if (ha2Var.S0 == null) {
-                    ha2Var.S0 = new r69(R.raw.camera_outline, gl.M(50.0f), gl.M(50.0f), false, null);
+                    ha2Var.S0 = new t69(R.raw.camera_outline, gl.M(50.0f), gl.M(50.0f), false, null);
                 }
                 ha2Var.c0.e.setTranslationX(-gl.M(8.0f));
                 ha2Var.c0.e.setAnimation(ha2Var.S0);

@@ -16,12 +16,12 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class h92 extends Drawable {
     public final boolean a;
     public View b;
-    public int c = nr7.d4;
+    public int c = or7.d4;
     public final float d;
     public final ml e;
     public final tk7 f;
@@ -50,7 +50,7 @@ public final class h92 extends Drawable {
             TLRPC.WallPaperSettings wallPaperSettings3 = wallPaper.settings;
             tk7Var.n(true, wallPaperSettings3.background_color, wallPaperSettings3.second_background_color, wallPaperSettings3.third_background_color, wallPaperSettings3.fourth_background_color);
             if (wallPaper.document != null) {
-                n04.o(bgc.t0, wallPaper.id, new gy1((Object) this, (Object) wallPaper, (byte) 7), wallPaper);
+                m04.o(dgc.t0, wallPaper.id, new gy1((Object) this, (Object) wallPaper, (byte) 7), wallPaper);
                 return;
             }
             return;
@@ -64,7 +64,7 @@ public final class h92 extends Drawable {
             StringBuilder sb = new StringBuilder();
             sb.append((int) (min / gl.p));
             sb.append("_");
-            k = mm9.k(sb, (int) (max / gl.p), "_wallpaper");
+            k = nm9.k(sb, (int) (max / gl.p), "_wallpaper");
         }
         StringBuilder sb2 = new StringBuilder(k + wallPaper.id);
         sb2.append(e(wallPaper.settings));
@@ -72,12 +72,12 @@ public final class h92 extends Drawable {
         Drawable b = b(wallPaper);
         String str = wallPaper.uploadingImage;
         if (str != null) {
-            mlVar.d0(jq5.g(str), sb3, b, null, wallPaper, 1);
+            mlVar.d0(iq5.g(str), sb3, b, null, wallPaper, 1);
             return;
         }
         TLRPC.Document document = wallPaper.document;
         if (document != null) {
-            mlVar.d0(jq5.b(document), sb3, b, null, wallPaper, 1);
+            mlVar.d0(iq5.b(document), sb3, b, null, wallPaper, 1);
         } else {
             mlVar.g0(b);
         }
@@ -107,7 +107,7 @@ public final class h92 extends Drawable {
             a = null;
             while (r2 < wallPaper.document.thumbs.size()) {
                 if (wallPaper.document.thumbs.get(r2) instanceof TLRPC.TL_photoStrippedSize) {
-                    a = new BitmapDrawable(iq5.B("b", wallPaper.document.thumbs.get(r2).bytes));
+                    a = new BitmapDrawable(hq5.B("b", wallPaper.document.thumbs.get(r2).bytes));
                 }
                 r2++;
             }
@@ -116,18 +116,18 @@ public final class h92 extends Drawable {
             if (wallPaperSettings == null || wallPaperSettings.intensity < 0) {
                 a = a(new ColorDrawable(-16777216));
             } else if (wallPaperSettings.second_background_color == 0) {
-                a = a(new ColorDrawable(yn2.o(wallPaper.settings.background_color, nr7.d4)));
+                a = a(new ColorDrawable(yn2.o(wallPaper.settings.background_color, or7.d4)));
             } else {
                 int i = wallPaperSettings.third_background_color;
                 int i2 = wallPaperSettings.background_color;
                 if (i == 0) {
-                    a = a(new GradientDrawable(ie0.c(wallPaper.settings.rotation), new int[]{yn2.o(i2, nr7.d4), yn2.o(wallPaper.settings.second_background_color, nr7.d4)}));
+                    a = a(new GradientDrawable(ie0.c(wallPaper.settings.rotation), new int[]{yn2.o(i2, or7.d4), yn2.o(wallPaper.settings.second_background_color, or7.d4)}));
                 } else {
-                    int o = yn2.o(i2, nr7.d4);
-                    int o2 = yn2.o(wallPaper.settings.second_background_color, nr7.d4);
-                    int o3 = yn2.o(wallPaper.settings.third_background_color, nr7.d4);
+                    int o = yn2.o(i2, or7.d4);
+                    int o2 = yn2.o(wallPaper.settings.second_background_color, or7.d4);
+                    int o3 = yn2.o(wallPaper.settings.third_background_color, or7.d4);
                     int i3 = wallPaper.settings.fourth_background_color;
-                    int o4 = i3 != 0 ? yn2.o(i3, nr7.d4) : 0;
+                    int o4 = i3 != 0 ? yn2.o(i3, or7.d4) : 0;
                     tk7 tk7Var = new tk7();
                     tk7Var.n(true, o, o2, o3, o4);
                     a = new BitmapDrawable(tk7Var.k);

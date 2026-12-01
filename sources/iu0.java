@@ -7,9 +7,9 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class iu0 implements jr7, kg0, py0 {
+public abstract class iu0 implements kr7, kg0, py0 {
     public static void l(int i, long j) {
         TL_bots.BotInfo botInfo;
         TLRPC.UserFull Y1 = fg7.s1(i).Y1(j);
@@ -23,7 +23,7 @@ public abstract class iu0 implements jr7, kg0, py0 {
             int i2 = 0;
             while (true) {
                 if (i2 >= size) {
-                    str = ve6.M0(2131753083, null);
+                    str = ue6.M0(2131753083, null);
                     break;
                 }
                 TLRPC.BotCommand botCommand = arrayList.get(i2);
@@ -42,7 +42,7 @@ public abstract class iu0 implements jr7, kg0, py0 {
             return;
         }
         if (!(S instanceof ov1) || ((ov1) S).a() != j) {
-            S.presentFragment(ov1.fa(j));
+            S.presentFragment(ov1.ga(j));
         }
         gl.e3(new lm0(i, j, (byte) 1), 150L);
     }

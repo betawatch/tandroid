@@ -1,20 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum lzb extends v1c {
+public enum lzb extends x1c {
     public lzb() {
-        super("RawtextEndTagOpen", 14);
+        super("RCDATAEndTagName", 12);
     }
 
-    @Override // v1c
-    public final void c(fzb fzbVar, wk1 wk1Var) {
+    public static void e(hzb hzbVar, wk1 wk1Var) {
+        hzbVar.h("</".concat(hzbVar.h.toString()));
+        wk1Var.q();
+        hzbVar.c = x1c.c;
+    }
+
+    @Override // x1c
+    public final void c(hzb hzbVar, wk1 wk1Var) {
         if (wk1Var.o()) {
-            fzbVar.d(false);
-            fzbVar.c = v1c.F;
+            String e = wk1Var.e();
+            hzbVar.i.y(e);
+            hzbVar.h.append(e);
+            return;
+        }
+        char d = wk1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            if (hzbVar.n()) {
+                hzbVar.c = x1c.X;
+                return;
+            } else {
+                e(hzbVar, wk1Var);
+                return;
+            }
+        }
+        if (d == '/') {
+            if (hzbVar.n()) {
+                hzbVar.c = x1c.f0;
+                return;
+            } else {
+                e(hzbVar, wk1Var);
+                return;
+            }
+        }
+        if (d != '>') {
+            e(hzbVar, wk1Var);
+        } else if (!hzbVar.n()) {
+            e(hzbVar, wk1Var);
         } else {
-            fzbVar.h("</");
-            fzbVar.c = v1c.e;
+            hzbVar.k();
+            hzbVar.c = x1c.a;
         }
     }
 }

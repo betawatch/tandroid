@@ -1,63 +1,46 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.Objects;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class msa implements ej7 {
-    public final ArrayList a;
+public final class msa {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public msa(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((lsa) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((lsa) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((lsa) arrayList.get(i)).b;
-                    i++;
-                }
-            }
-        }
-        x1f.f(!z);
-    }
-
-    @Override // ej7
-    public final kq4 a() {
-        return null;
-    }
-
-    @Override // ej7
-    public final byte[] c() {
-        return null;
+    public msa(long j, int i, long j2) {
+        y1f.f(j < j2);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || msa.class != obj.getClass()) {
-            return false;
+        if (obj != null && msa.class == obj.getClass()) {
+            msa msaVar = (msa) obj;
+            if (this.a == msaVar.a && this.b == msaVar.b && this.c == msaVar.c) {
+                return true;
+            }
         }
-        return this.a.equals(((msa) obj).a);
+        return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
     }
 
     public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override // ej7
-    public final void b(pw6 pw6Var) {
+        String str = mhc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = zo8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

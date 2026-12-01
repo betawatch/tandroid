@@ -1,123 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class kpd extends x25 {
-    public static final ph6 H = new ph6("CastClient", null);
-    public static final yn I = new yn("Cast.API_CXLESS", new su5(13), gid.a);
-    public mkd A;
-    public final CastDevice B;
-    public final HashMap C;
-    public final HashMap D;
-    public final bsf E;
-    public final List F;
-    public byte G;
-    public final dpd l;
-    public ud9 m;
-    public boolean n;
-    public boolean o;
-    public TaskCompletionSource p;
-    public TaskCompletionSource q;
-    public final AtomicLong r;
-    public final Object s;
-    public final Object t;
-    public vr u;
-    public String v;
-    public double w;
-    public boolean x;
-    public int y;
-    public int z;
+public final class kpd extends ppd {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ ppd e;
 
-    public kpd(Context context, ud1 ud1Var) {
-        super(context, I, ud1Var, w25.c);
-        this.l = new dpd(this);
-        this.s = new Object();
-        this.t = new Object();
-        this.F = DesugarCollections.synchronizedList(new ArrayList());
-        this.E = ud1Var.b;
-        this.B = ud1Var.a;
-        this.C = new HashMap();
-        this.D = new HashMap();
-        this.r = new AtomicLong(0L);
-        this.G = (byte) 1;
-        j();
+    public kpd(ppd ppdVar, int i, int i2) {
+        this.e = ppdVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static void f(kpd kpdVar, long j, int i) {
-        TaskCompletionSource taskCompletionSource;
-        synchronized (kpdVar.C) {
-            HashMap hashMap = kpdVar.C;
-            Long valueOf = Long.valueOf(j);
-            taskCompletionSource = (TaskCompletionSource) hashMap.get(valueOf);
-            kpdVar.C.remove(valueOf);
-        }
-        if (taskCompletionSource != null) {
-            if (i == 0) {
-                taskCompletionSource.setResult(null);
-            } else {
-                taskCompletionSource.setException(qwd.a(new Status(i, null, null, null)));
-            }
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        raf.a(i, this.d);
+        return this.e.get(i + this.c);
     }
 
-    public static void g(kpd kpdVar, int i) {
-        synchronized (kpdVar.t) {
-            TaskCompletionSource taskCompletionSource = kpdVar.q;
-            if (taskCompletionSource == null) {
-                return;
-            }
-            if (i == 0) {
-                taskCompletionSource.setResult(new Status(0, null, null, null));
-            } else {
-                taskCompletionSource.setException(qwd.a(new Status(i, null, null, null)));
-            }
-            kpdVar.q = null;
-        }
+    @Override // yod
+    public final int i() {
+        return this.e.j() + this.c + this.d;
     }
 
-    public static Handler k(kpd kpdVar) {
-        ud9 ud9Var = kpdVar.m;
-        if (ud9Var != null) {
-            return ud9Var;
-        }
-        ud9 ud9Var2 = new ud9(kpdVar.g, (byte) 3);
-        kpdVar.m = ud9Var2;
-        return ud9Var2;
+    @Override // yod
+    public final int j() {
+        return this.e.j() + this.c;
     }
 
-    public final void h() {
-        H.b("removing all MessageReceivedCallbacks", new Object[0]);
-        synchronized (this.D) {
-            this.D.clear();
-        }
+    @Override // yod
+    public final boolean l() {
+        return true;
     }
 
-    public final void i(int i) {
-        synchronized (this.s) {
-            TaskCompletionSource taskCompletionSource = this.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setException(qwd.a(new Status(i, null, null, null)));
-            }
-            this.p = null;
-        }
+    @Override // yod
+    public final Object[] m() {
+        return this.e.m();
     }
 
-    public final void j() {
-        CastDevice castDevice = this.B;
-        if (castDevice.c(2048) || !castDevice.c(4) || castDevice.c(1)) {
-            return;
-        }
-        "Chromecast Audio".equals(castDevice.e);
+    @Override // ppd, java.util.List
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final ppd subList(int i, int i2) {
+        raf.c(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

@@ -1,31 +1,63 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.List;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class opf extends c4 {
-    public static final Parcelable.Creator<opf> CREATOR = new eqf((byte) 4);
+public final class opf extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
 
-    public final boolean equals(Object obj) {
-        return obj instanceof opf;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public opf(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (char) 0);
+        this.e = m3Var;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.FALSE});
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        if (isEmpty) {
+            m3Var.k();
+        }
     }
 
-    public final String toString() {
-        return "DevicePublicKeyExtension{devicePublicKey=false}";
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(0);
-        x3f.s(parcel, r);
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public opf(m3 m3Var) {
+        super(m3Var, (char) 0);
+        this.e = m3Var;
     }
 }

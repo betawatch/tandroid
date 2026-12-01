@@ -1,37 +1,43 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class t87 implements hb9 {
-    public final /* synthetic */ w87 a;
+public final class t87 extends yc2 {
+    public final /* synthetic */ ir Md;
 
-    public t87(w87 w87Var) {
-        this.a = w87Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t87(ir irVar, Context context, int i, u07 u07Var, atb atbVar) {
+        super(context, i, false, u07Var, atbVar);
+        this.Md = irVar;
     }
 
-    @Override // hb9
-    public final void c(int i, View view) {
-        w87 w87Var = this.a;
-        if (w87Var.a != 1 || w87Var.r.f.size() <= 1) {
-            return;
-        }
-        int e1 = ((a87) w87Var.r.f.get(i)).e1();
-        boolean z = w87Var.r.g.get(e1, false);
-        boolean z2 = !z;
-        if (w87Var.r.g.size() == 1 && z) {
-            return;
-        }
-        c87 c87Var = w87Var.r;
-        if (z) {
-            c87Var.g.delete(e1);
-        } else {
-            c87Var.g.put(e1, z2);
-        }
-        if (view instanceof yc2) {
-            ((yc2) view).o3(z2, z2, true);
-        }
-        w87Var.l(true);
+    @Override // yc2, tf0, android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        ((v87) this.Md.d).f.invalidate();
+    }
+
+    @Override // yc2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        v87 v87Var = (v87) this.Md.d;
+        int i5 = v87.e0;
+        v87Var.h(this);
+    }
+
+    @Override // yc2
+    public final void z3(z77 z77Var, u77 u77Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        super.z3(z77Var, u77Var, z, z2, z3, z4);
+        v87 v87Var = (v87) this.Md.d;
+        int i = v87.e0;
+        v87Var.h(this);
+    }
+
+    @Override // yc2, android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        ((v87) this.Md.d).f.invalidate();
     }
 }

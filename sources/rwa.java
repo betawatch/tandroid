@@ -1,99 +1,75 @@
 // default package
 
+import android.content.Context;
 import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rwa implements Runnable {
+public final /* synthetic */ class rwa implements vhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wza b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ xza b;
+    public final /* synthetic */ xx7[] c;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique d;
 
-    public /* synthetic */ rwa(wza wzaVar, String str, byte b) {
+    public /* synthetic */ rwa(xza xzaVar, xx7[] xx7VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = wzaVar;
-        this.c = str;
+        this.b = xzaVar;
+        this.c = xx7VarArr;
+        this.d = tL_starGiftUnique;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // vhc
+    public final void a(Object obj) {
+        byte b = this.a;
+        xx7[] xx7VarArr = this.c;
+        xza xzaVar = this.b;
+        Long l = (Long) obj;
+        switch (b) {
             case 0:
-                wza wzaVar = this.b;
-                String str = this.c;
-                y01.w(wzaVar.getContext(), fg7.s1(wzaVar.a).l4.P1.f + str, false);
-                break;
-            case 1:
-                wza wzaVar2 = this.b;
-                String str2 = this.c;
-                y01.w(wzaVar2.getContext(), fg7.s1(wzaVar2.a).l4.P1.f + str2, false);
-                break;
-            case 2:
-                wza wzaVar3 = this.b;
-                String str3 = this.c;
-                y01.w(wzaVar3.getContext(), fg7.s1(wzaVar3.a).l4.P1.f + str3, false);
-                break;
-            case 3:
-                wza wzaVar4 = this.b;
-                String str4 = this.c;
-                y01.w(wzaVar4.getContext(), fg7.s1(wzaVar4.a).l4.P1.f + str4, false);
-                break;
-            case 4:
-                wza wzaVar5 = this.b;
-                String str5 = this.c;
-                long j = wzaVar5.O1;
-                wzaVar5.b2.setLoading(false);
-                if (!TextUtils.isEmpty(str5)) {
-                    wzaVar5.dismiss();
-                    e Q = LaunchActivity.Q();
-                    if (Q != null) {
-                        if (Q instanceof ov1) {
-                            ov1 ov1Var = (ov1) Q;
-                            if (ov1Var.a() == j) {
-                                p31.b0(ov1Var).I(R.raw.gift, ve6.M0(2131744745, null), gl.T2(ve6.a0(null, null, 2131744743, bh3.s(j)))).k(true);
-                                break;
-                            }
-                        }
-                        nr7 f = nr7.f(wzaVar5.a);
-                        Long valueOf = Long.valueOf(j);
-                        Boolean bool = Boolean.FALSE;
-                        f.k(6, valueOf, bool);
-                        nr7.f(wzaVar5.a).k(5, Long.valueOf(j), bool);
-                        ov1 fa = ov1.fa(j);
-                        fa.whenFullyVisible(new bca(wzaVar5, fa, (byte) 21));
-                        Q.presentFragment(fa);
-                        break;
-                    }
-                } else {
-                    wzaVar5.u2(0, true, null);
+                xx7VarArr[0].dismiss();
+                Context context = xzaVar.getContext();
+                int i = xzaVar.a;
+                long longValue = l.longValue();
+                atb atbVar = xzaVar.H0;
+                o51 o51Var = xzaVar.b2;
+                Objects.requireNonNull(o51Var);
+                vl7 vl7Var = new vl7(o51Var, (byte) 7);
+                p31 j = xzaVar.j();
+                iwa iwaVar = new iwa(xzaVar, (byte) 11);
+                HashMap hashMap = qx7.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
+                    updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
+                    updatestargiftonchainprice.amount = longValue;
+                    String i2 = qx7.i(tL_starGiftUnique);
+                    qx7.q(context, i, updatestargiftonchainprice, tL_starGiftUnique.onchain_sale ? Boolean.valueOf(tL_starGiftUnique.fixed_sale) : null, atbVar, vl7Var, j, new ex7(longValue, tL_starGiftUnique, context, i, atbVar, i2, iwaVar));
                     break;
                 }
                 break;
-            case 5:
-                wza wzaVar6 = this.b;
-                gl.g(this.c);
-                h31 k = wzaVar6.j().k(false);
-                k.u = true;
-                k.j();
-                break;
-            case 6:
-                wza wzaVar7 = this.b;
-                String str6 = this.c;
-                wzaVar7.dismiss();
-                y01.u(wzaVar7.getContext(), "https://" + fg7.s1(wzaVar7.a).N2 + "/" + str6);
-                break;
-            case 7:
-                wza wzaVar8 = this.b;
-                String str7 = this.c;
-                y01.w(wzaVar8.getContext(), fg7.s1(wzaVar8.a).l4.P1.f + str7, false);
-                break;
             default:
-                wza wzaVar9 = this.b;
-                String str8 = this.c;
-                y01.w(wzaVar9.getContext(), fg7.s1(wzaVar9.a).l4.P1.f + str8, false);
+                xx7VarArr[0].dismiss();
+                Context context2 = xzaVar.getContext();
+                int i3 = xzaVar.a;
+                long longValue2 = l.longValue();
+                atb atbVar2 = xzaVar.H0;
+                o51 o51Var2 = xzaVar.b2;
+                Objects.requireNonNull(o51Var2);
+                vl7 vl7Var2 = new vl7(o51Var2, (byte) 7);
+                p31 j2 = xzaVar.j();
+                iwa iwaVar2 = new iwa(xzaVar, (byte) 9);
+                HashMap hashMap2 = qx7.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
+                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
+                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
+                    updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
+                    updatestargiftonchainprice2.amount = longValue2;
+                    qx7.q(context2, i3, updatestargiftonchainprice2, Boolean.TRUE, atbVar2, vl7Var2, j2, new ex7(tL_starGiftUnique2, longValue2, context2, i3, atbVar2, qx7.i(tL_starGiftUnique2), iwaVar2));
+                    break;
+                }
                 break;
         }
     }

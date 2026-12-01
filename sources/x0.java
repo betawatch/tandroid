@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class x0 extends LinearLayout {
     public final /* synthetic */ byte a = 0;
@@ -18,14 +18,14 @@ public final class x0 extends LinearLayout {
     public final RectF c;
     public final RectF d;
     public final Paint e;
-    public final /* synthetic */ ysb f;
+    public final /* synthetic */ atb f;
     public final /* synthetic */ FrameLayout h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x0(a1 a1Var, Context context, ysb ysbVar) {
+    public x0(a1 a1Var, Context context, atb atbVar) {
         super(context);
         this.h = a1Var;
-        this.f = ysbVar;
+        this.f = atbVar;
         this.b = new RectF();
         this.c = new RectF();
         this.d = new RectF();
@@ -40,7 +40,7 @@ public final class x0 extends LinearLayout {
         float f2;
         float f3;
         byte b = this.a;
-        ysb ysbVar = this.f;
+        atb atbVar = this.f;
         FrameLayout frameLayout = this.h;
         RectF rectF = this.b;
         RectF rectF2 = this.c;
@@ -84,7 +84,7 @@ public final class x0 extends LinearLayout {
                     rectF2.set(childAt2.getLeft(), childAt2.getTop(), childAt2.getRight(), childAt2.getBottom());
                 }
                 gl.W1(f5, rectF, rectF2, rectF3);
-                paint.setColor(ctb.p1(e * 0.1f, ctb.v0(ctb.Fi, ysbVar)));
+                paint.setColor(etb.p1(e * 0.1f, etb.v0(etb.Fi, atbVar)));
                 if (e > f) {
                     canvas.drawRoundRect(rectF3, gl.M(a1Var.e), gl.M(a1Var.e), paint);
                 }
@@ -103,11 +103,11 @@ public final class x0 extends LinearLayout {
                 super.dispatchDraw(canvas);
                 break;
             default:
-                xvc xvcVar = (xvc) frameLayout;
-                float e3 = xvcVar.f.e(false, xvcVar.d);
+                yvc yvcVar = (yvc) frameLayout;
+                float e3 = yvcVar.f.e(false, yvcVar.d);
                 double d2 = e3;
                 int floor2 = (int) Math.floor(d2);
-                TextView[] textViewArr = xvcVar.c;
+                TextView[] textViewArr = yvcVar.c;
                 int j = Utilities.j(floor2, textViewArr.length, 0);
                 int j2 = Utilities.j((int) Math.ceil(d2), textViewArr.length, 0);
                 if (j >= 0 && j < textViewArr.length) {
@@ -119,7 +119,7 @@ public final class x0 extends LinearLayout {
                     rectF2.set(textView2.getX(), textView2.getY(), textView2.getX() + textView2.getWidth(), textView2.getY() + textView2.getHeight());
                 }
                 gl.W1(e3 - j, rectF, rectF2, rectF3);
-                paint.setColor(ctb.p1(0.1f, ctb.v0(ctb.Fi, ysbVar)));
+                paint.setColor(etb.p1(0.1f, etb.v0(etb.Fi, atbVar)));
                 canvas.drawRoundRect(rectF3, gl.M(14.0f), gl.M(14.0f), paint);
                 super.dispatchDraw(canvas);
                 break;
@@ -181,10 +181,10 @@ public final class x0 extends LinearLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x0(xvc xvcVar, Context context, ysb ysbVar) {
+    public x0(yvc yvcVar, Context context, atb atbVar) {
         super(context);
-        this.h = xvcVar;
-        this.f = ysbVar;
+        this.h = yvcVar;
+        this.f = atbVar;
         this.b = new RectF();
         this.c = new RectF();
         this.d = new RectF();

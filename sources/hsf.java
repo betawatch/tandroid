@@ -1,43 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hsf extends qhd {
-    public final transient Object[] e;
+public final class hsf extends rpf {
+    public final /* synthetic */ ofd h;
 
-    public hsf(Object[] objArr) {
-        super((byte) 5);
-        this.e = objArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hsf(ofd ofdVar) {
+        super((byte) 3);
+        this.h = ofdVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // qhd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
-            }
-        }
-        obj2 = null;
-        if (obj2 != null) {
-        }
+    @Override // java.util.List
+    public final /* synthetic */ Object get(int i) {
+        ofd ofdVar = this.h;
+        odf.a(i, ofdVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = ofdVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // java.util.Map
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return 1;
+        return this.h.r ? 1 : 0;
     }
 }

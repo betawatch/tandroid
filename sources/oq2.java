@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class oq2 extends AbstractMap implements Serializable {
     public static final Object w = new Object();
@@ -42,7 +42,7 @@ public final class oq2 extends AbstractMap implements Serializable {
 
     public static oq2 c(int i) {
         oq2 oq2Var = new oq2();
-        x1f.e("Expected size must be >= 0", i >= 0);
+        y1f.e("Expected size must be >= 0", i >= 0);
         oq2Var.f = Math.min(Math.max(i, 1), 1073741823);
         return oq2Var;
     }
@@ -201,7 +201,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                     return d.containsValue(obj);
                 }
                 for (int i = 0; i < this.h; i++) {
-                    if (p0f.a(obj, l(i))) {
+                    if (q0f.a(obj, l(i))) {
                         return true;
                     }
                 }
@@ -214,7 +214,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                 for (int i2 = 0; i2 < this.h; i2++) {
                     Object[] objArr = this.e;
                     objArr.getClass();
-                    if (ybf.a(obj, objArr[i2])) {
+                    if (zbf.a(obj, objArr[i2])) {
                         return true;
                     }
                 }
@@ -227,7 +227,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                 for (int i3 = 0; i3 < this.h; i3++) {
                     Object[] objArr2 = this.e;
                     objArr2.getClass();
-                    if (oef.a(obj, objArr2[i3])) {
+                    if (pef.a(obj, objArr2[i3])) {
                         return true;
                     }
                 }
@@ -260,21 +260,21 @@ public final class oq2 extends AbstractMap implements Serializable {
                 this.r = lq2Var2;
                 return lq2Var2;
             case 1:
-                xgd xgdVar = (xgd) this.r;
-                if (xgdVar != null) {
-                    return xgdVar;
+                ygd ygdVar = (ygd) this.r;
+                if (ygdVar != null) {
+                    return ygdVar;
                 }
-                xgd xgdVar2 = new xgd(this, b);
-                this.r = xgdVar2;
-                return xgdVar2;
+                ygd ygdVar2 = new ygd(this, b);
+                this.r = ygdVar2;
+                return ygdVar2;
             default:
-                fjd fjdVar = (fjd) this.r;
-                if (fjdVar != null) {
-                    return fjdVar;
+                gjd gjdVar = (gjd) this.r;
+                if (gjdVar != null) {
+                    return gjdVar;
                 }
-                fjd fjdVar2 = new fjd(this, b);
-                this.r = fjdVar2;
-                return fjdVar2;
+                gjd gjdVar2 = new gjd(this, b);
+                this.r = gjdVar2;
+                return gjdVar2;
         }
     }
 
@@ -282,11 +282,11 @@ public final class oq2 extends AbstractMap implements Serializable {
         if (i()) {
             return -1;
         }
-        int b = aue.b(obj);
+        int b = bue.b(obj);
         int e = e();
         Object obj2 = this.b;
         Objects.requireNonNull(obj2);
-        int d = a4e.d(b & e, obj2);
+        int d = b4e.d(b & e, obj2);
         if (d == 0) {
             return -1;
         }
@@ -297,7 +297,7 @@ public final class oq2 extends AbstractMap implements Serializable {
             int[] iArr = this.c;
             Objects.requireNonNull(iArr);
             int i4 = iArr[i3];
-            if ((i4 & i) == i2 && p0f.a(obj, g(i3))) {
+            if ((i4 & i) == i2 && q0f.a(obj, g(i3))) {
                 return i3;
             }
             d = i4 & e;
@@ -375,10 +375,10 @@ public final class oq2 extends AbstractMap implements Serializable {
         objArr2[i3] = null;
         iArr[i] = iArr[i3];
         iArr[i3] = 0;
-        int b = aue.b(obj2) & i2;
-        int d = a4e.d(b, obj);
+        int b = bue.b(obj2) & i2;
+        int d = b4e.d(b, obj);
         if (d == size) {
-            a4e.e(b, i + 1, obj);
+            b4e.e(b, i + 1, obj);
             return;
         }
         while (true) {
@@ -386,7 +386,7 @@ public final class oq2 extends AbstractMap implements Serializable {
             int i5 = iArr[i4];
             int i6 = i5 & i2;
             if (i6 == size) {
-                iArr[i4] = a4e.b(i5, i + 1, i2);
+                iArr[i4] = b4e.b(i5, i + 1, i2);
                 return;
             }
             d = i6;
@@ -425,7 +425,7 @@ public final class oq2 extends AbstractMap implements Serializable {
             Objects.requireNonNull(iArr);
             Object[] objArr = this.d;
             Objects.requireNonNull(objArr);
-            int c = a4e.c(obj, null, e, obj2, iArr, objArr, null);
+            int c = b4e.c(obj, null, e, obj2, iArr, objArr, null);
             if (c != -1) {
                 Object l = l(c);
                 h(c, e);
@@ -438,30 +438,30 @@ public final class oq2 extends AbstractMap implements Serializable {
     }
 
     public final int k(int i, int i2, int i3, int i4) {
-        Object a = a4e.a(i2);
+        Object a = b4e.a(i2);
         int i5 = i2 - 1;
         if (i4 != 0) {
-            a4e.e(i3 & i5, i4 + 1, a);
+            b4e.e(i3 & i5, i4 + 1, a);
         }
         Object obj = this.b;
         Objects.requireNonNull(obj);
         int[] iArr = this.c;
         Objects.requireNonNull(iArr);
         for (int i6 = 0; i6 <= i; i6++) {
-            int d = a4e.d(i6, obj);
+            int d = b4e.d(i6, obj);
             while (d != 0) {
                 int i7 = d - 1;
                 int i8 = iArr[i7];
                 int i9 = ((~i) & i8) | i6;
                 int i10 = i9 & i5;
-                int d2 = a4e.d(i10, a);
-                a4e.e(i10, d, a);
-                iArr[i7] = a4e.b(i9, d2, i5);
+                int d2 = b4e.d(i10, a);
+                b4e.e(i10, d, a);
+                iArr[i7] = b4e.b(i9, d2, i5);
                 d = i8 & i;
             }
         }
         this.b = a;
-        this.f = a4e.b(this.f, 32 - Integer.numberOfLeadingZeros(i5), 31);
+        this.f = b4e.b(this.f, 32 - Integer.numberOfLeadingZeros(i5), 31);
         return i5;
     }
 
@@ -478,21 +478,21 @@ public final class oq2 extends AbstractMap implements Serializable {
                 this.n = lq2Var2;
                 return lq2Var2;
             case 1:
-                xgd xgdVar = (xgd) this.n;
-                if (xgdVar != null) {
-                    return xgdVar;
+                ygd ygdVar = (ygd) this.n;
+                if (ygdVar != null) {
+                    return ygdVar;
                 }
-                xgd xgdVar2 = new xgd(this, b);
-                this.n = xgdVar2;
-                return xgdVar2;
+                ygd ygdVar2 = new ygd(this, b);
+                this.n = ygdVar2;
+                return ygdVar2;
             default:
-                fjd fjdVar = (fjd) this.n;
-                if (fjdVar != null) {
-                    return fjdVar;
+                gjd gjdVar = (gjd) this.n;
+                if (gjdVar != null) {
+                    return gjdVar;
                 }
-                fjd fjdVar2 = new fjd(this, b);
-                this.n = fjdVar2;
-                return fjdVar2;
+                gjd gjdVar2 = new gjd(this, b);
+                this.n = gjdVar2;
+                return gjdVar2;
         }
     }
 
@@ -543,10 +543,10 @@ public final class oq2 extends AbstractMap implements Serializable {
         objArr2[i3] = null;
         iArr[i] = iArr[i3];
         iArr[i3] = 0;
-        int a = z9f.a(obj2) & i2;
-        int b = x9f.b(a, obj);
+        int a = aaf.a(obj2) & i2;
+        int b = y9f.b(a, obj);
         if (b == size) {
-            x9f.d(a, i4, obj);
+            y9f.d(a, i4, obj);
             return;
         }
         while (true) {
@@ -599,7 +599,7 @@ public final class oq2 extends AbstractMap implements Serializable {
         switch (this.a) {
             case 0:
                 if (i()) {
-                    x1f.o("Arrays already allocated", i());
+                    y1f.o("Arrays already allocated", i());
                     int i12 = this.f;
                     i2 = 2;
                     int max = Math.max(i12 + 1, 2);
@@ -612,8 +612,8 @@ public final class oq2 extends AbstractMap implements Serializable {
                         i4 = TLObject.FLAG_30;
                     }
                     int max2 = Math.max(i, i4);
-                    this.b = a4e.a(max2);
-                    this.f = a4e.b(this.f, 32 - Integer.numberOfLeadingZeros(max2 - 1), 31);
+                    this.b = b4e.a(max2);
+                    this.f = b4e.b(this.f, 32 - Integer.numberOfLeadingZeros(max2 - 1), 31);
                     this.c = new int[i12];
                     this.d = new Object[i12];
                     this.e = new Object[i12];
@@ -633,19 +633,19 @@ public final class oq2 extends AbstractMap implements Serializable {
                 Objects.requireNonNull(objArr2);
                 int i13 = this.h;
                 int i14 = i13 + 1;
-                int b = aue.b(obj);
+                int b = bue.b(obj);
                 int e = e();
                 int i15 = b & e;
                 Object obj4 = this.b;
                 Objects.requireNonNull(obj4);
-                int d2 = a4e.d(i15, obj4);
+                int d2 = b4e.d(i15, obj4);
                 if (d2 == 0) {
                     if (i14 > e) {
                         e = k(e, (e + 1) * (e < 32 ? i : i2), b, i13);
                     } else {
                         Object obj5 = this.b;
                         Objects.requireNonNull(obj5);
-                        a4e.e(i15, i14, obj5);
+                        b4e.e(i15, i14, obj5);
                     }
                     obj3 = null;
                 } else {
@@ -655,7 +655,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                     while (true) {
                         int i19 = d2 - 1;
                         int i20 = iArr[i19];
-                        if ((i20 & i16) == i17 && p0f.a(obj, objArr[i19])) {
+                        if ((i20 & i16) == i17 && q0f.a(obj, objArr[i19])) {
                             Object obj6 = objArr2[i19];
                             objArr2[i19] = obj2;
                             return obj6;
@@ -687,7 +687,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                             if (i14 > e) {
                                 e = k(e, (e + 1) * (e < 32 ? 4 : 2), b, i13);
                             } else {
-                                iArr[i19] = a4e.b(i20, i14, e);
+                                iArr[i19] = b4e.b(i20, i14, e);
                             }
                         }
                     }
@@ -706,7 +706,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                     Objects.requireNonNull(objArr4);
                     this.e = Arrays.copyOf(objArr4, min);
                 }
-                int b2 = a4e.b(b, 0, e);
+                int b2 = b4e.b(b, 0, e);
                 int[] iArr4 = this.c;
                 Objects.requireNonNull(iArr4);
                 iArr4[i13] = b2;
@@ -722,7 +722,7 @@ public final class oq2 extends AbstractMap implements Serializable {
             case 1:
                 if (p()) {
                     if (!p()) {
-                        qmb.g("Arrays already allocated");
+                        rmb.g("Arrays already allocated");
                         return null;
                     }
                     int i22 = this.f;
@@ -736,7 +736,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                         i6 = TLObject.FLAG_30;
                     }
                     int max4 = Math.max(i7, i6);
-                    this.b = x9f.c(max4);
+                    this.b = y9f.c(max4);
                     this.f = (this.f & (-32)) | ((32 - Integer.numberOfLeadingZeros(max4 - 1)) & 31);
                     this.c = new int[i22];
                     this.d = new Object[i22];
@@ -754,12 +754,12 @@ public final class oq2 extends AbstractMap implements Serializable {
                 objArr8.getClass();
                 int i23 = this.h;
                 int i24 = i23 + 1;
-                int a = z9f.a(obj);
+                int a = aaf.a(obj);
                 int q = q();
                 int i25 = a & q;
                 Object obj7 = this.b;
                 obj7.getClass();
-                int b3 = x9f.b(i25, obj7);
+                int b3 = y9f.b(i25, obj7);
                 if (b3 != 0) {
                     int i26 = ~q;
                     int i27 = a & i26;
@@ -769,7 +769,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                         int i30 = iArr5[i29];
                         int i31 = i30 & i26;
                         int i32 = i28;
-                        if (i31 == i27 && ybf.a(obj, objArr7[i29])) {
+                        if (i31 == i27 && zbf.a(obj, objArr7[i29])) {
                             Object obj8 = objArr8[i29];
                             objArr8[i29] = obj2;
                             return obj8;
@@ -813,7 +813,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                 } else {
                     Object obj10 = this.b;
                     obj10.getClass();
-                    x9f.d(i25, i24, obj10);
+                    y9f.d(i25, i24, obj10);
                 }
                 int[] iArr6 = this.c;
                 iArr6.getClass();
@@ -847,7 +847,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                     i8 = -1;
                 } else {
                     if (!t()) {
-                        qmb.g("Arrays already allocated");
+                        rmb.g("Arrays already allocated");
                         return null;
                     }
                     int i36 = this.f;
@@ -855,7 +855,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                     i8 = -1;
                     int highestOneBit3 = Integer.highestOneBit(max5);
                     int max6 = Math.max(4, (max5 <= ((int) ((double) highestOneBit3)) || (highestOneBit3 = highestOneBit3 << 1) > 0) ? highestOneBit3 : TLObject.FLAG_30);
-                    this.b = aaf.c(max6);
+                    this.b = baf.c(max6);
                     this.f = (this.f & (-32)) | ((32 - Integer.numberOfLeadingZeros(max6 - 1)) & 31);
                     this.c = new int[i36];
                     this.d = new Object[i36];
@@ -873,19 +873,19 @@ public final class oq2 extends AbstractMap implements Serializable {
                 objArr16.getClass();
                 int i37 = this.h;
                 int i38 = i37 + 1;
-                int a2 = baf.a(obj);
+                int a2 = caf.a(obj);
                 int w2 = w();
                 int i39 = a2 & w2;
                 Object obj11 = this.b;
                 obj11.getClass();
-                int b4 = aaf.b(i39, obj11);
+                int b4 = baf.b(i39, obj11);
                 if (b4 == 0) {
                     if (i38 > w2) {
                         w2 = y(w2, (w2 + 1) * (w2 < 32 ? 4 : 2), a2, i37);
                     } else {
                         Object obj12 = this.b;
                         obj12.getClass();
-                        aaf.d(i39, i38, obj12);
+                        baf.d(i39, i38, obj12);
                     }
                     i9 = 1;
                 } else {
@@ -898,7 +898,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                         int i44 = iArr9[i43];
                         int i45 = i11;
                         int i46 = i44 & i40;
-                        if (i46 == i41 && oef.a(obj, objArr15[i43])) {
+                        if (i46 == i41 && pef.a(obj, objArr15[i43])) {
                             Object obj13 = objArr16[i43];
                             objArr16[i43] = obj2;
                             return obj13;
@@ -1003,10 +1003,10 @@ public final class oq2 extends AbstractMap implements Serializable {
         objArr2[i3] = null;
         iArr[i] = iArr[i3];
         iArr[i3] = 0;
-        int a = baf.a(obj2) & i2;
-        int b = aaf.b(a, obj);
+        int a = caf.a(obj2) & i2;
+        int b = baf.b(a, obj);
         if (b == size) {
-            aaf.d(a, i + 1, obj);
+            baf.d(a, i + 1, obj);
             return;
         }
         while (true) {
@@ -1061,11 +1061,11 @@ public final class oq2 extends AbstractMap implements Serializable {
         if (p()) {
             return -1;
         }
-        int a = z9f.a(obj);
+        int a = aaf.a(obj);
         int q = q();
         Object obj2 = this.b;
         obj2.getClass();
-        int b = x9f.b(a & q, obj2);
+        int b = y9f.b(a & q, obj2);
         if (b != 0) {
             int i = ~q;
             int i2 = a & i;
@@ -1077,7 +1077,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                 if ((i4 & i) == i2) {
                     Object[] objArr = this.d;
                     objArr.getClass();
-                    if (ybf.a(obj, objArr[i3])) {
+                    if (zbf.a(obj, objArr[i3])) {
                         return i3;
                     }
                 }
@@ -1121,23 +1121,23 @@ public final class oq2 extends AbstractMap implements Serializable {
 
     public final int u(int i, int i2, int i3, int i4) {
         int i5 = i2 - 1;
-        Object c = x9f.c(i2);
+        Object c = y9f.c(i2);
         if (i4 != 0) {
-            x9f.d(i3 & i5, i4 + 1, c);
+            y9f.d(i3 & i5, i4 + 1, c);
         }
         Object obj = this.b;
         obj.getClass();
         int[] iArr = this.c;
         iArr.getClass();
         for (int i6 = 0; i6 <= i; i6++) {
-            int b = x9f.b(i6, obj);
+            int b = y9f.b(i6, obj);
             while (b != 0) {
                 int i7 = b - 1;
                 int i8 = iArr[i7];
                 int i9 = ((~i) & i8) | i6;
                 int i10 = i9 & i5;
-                int b2 = x9f.b(i10, c);
-                x9f.d(i10, b, c);
+                int b2 = y9f.b(i10, c);
+                y9f.d(i10, b, c);
                 iArr[i7] = (i9 & (~i5)) | (b2 & i5);
                 b = i8 & i;
             }
@@ -1156,7 +1156,7 @@ public final class oq2 extends AbstractMap implements Serializable {
             iArr.getClass();
             Object[] objArr = this.d;
             objArr.getClass();
-            int a = x9f.a(obj, null, q, obj2, iArr, objArr, null);
+            int a = y9f.a(obj, null, q, obj2, iArr, objArr, null);
             if (a != -1) {
                 Object[] objArr2 = this.e;
                 objArr2.getClass();
@@ -1208,11 +1208,11 @@ public final class oq2 extends AbstractMap implements Serializable {
         if (t()) {
             return -1;
         }
-        int a = baf.a(obj);
+        int a = caf.a(obj);
         int w2 = w();
         Object obj2 = this.b;
         obj2.getClass();
-        int b = aaf.b(a & w2, obj2);
+        int b = baf.b(a & w2, obj2);
         if (b != 0) {
             int i = ~w2;
             int i2 = a & i;
@@ -1224,7 +1224,7 @@ public final class oq2 extends AbstractMap implements Serializable {
                 if ((i4 & i) == i2) {
                     Object[] objArr = this.d;
                     objArr.getClass();
-                    if (oef.a(obj, objArr[i3])) {
+                    if (pef.a(obj, objArr[i3])) {
                         return i3;
                     }
                 }
@@ -1235,24 +1235,24 @@ public final class oq2 extends AbstractMap implements Serializable {
     }
 
     public final int y(int i, int i2, int i3, int i4) {
-        Object c = aaf.c(i2);
+        Object c = baf.c(i2);
         int i5 = i2 - 1;
         if (i4 != 0) {
-            aaf.d(i3 & i5, i4 + 1, c);
+            baf.d(i3 & i5, i4 + 1, c);
         }
         Object obj = this.b;
         obj.getClass();
         int[] iArr = this.c;
         iArr.getClass();
         for (int i6 = 0; i6 <= i; i6++) {
-            int b = aaf.b(i6, obj);
+            int b = baf.b(i6, obj);
             while (b != 0) {
                 int i7 = b - 1;
                 int i8 = iArr[i7];
                 int i9 = ((~i) & i8) | i6;
                 int i10 = i9 & i5;
-                int b2 = aaf.b(i10, c);
-                aaf.d(i10, b, c);
+                int b2 = baf.b(i10, c);
+                baf.d(i10, b, c);
                 iArr[i7] = (i9 & (~i5)) | (b2 & i5);
                 b = i8 & i;
             }
@@ -1271,7 +1271,7 @@ public final class oq2 extends AbstractMap implements Serializable {
             iArr.getClass();
             Object[] objArr = this.d;
             objArr.getClass();
-            int a = aaf.a(obj, null, w2, obj2, iArr, objArr, null);
+            int a = baf.a(obj, null, w2, obj2, iArr, objArr, null);
             if (a != -1) {
                 Object[] objArr2 = this.e;
                 objArr2.getClass();

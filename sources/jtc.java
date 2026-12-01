@@ -1,46 +1,17 @@
 // default package
 
-import java.util.Random;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class jtc {
+    public static final String b;
+    public final String a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class jtc extends rk0 {
-    public final void g(float f, float f2) {
-        if (!mb6.e(this.r)) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            float f3 = i;
-            float f4 = this.n;
-            if (f3 >= f4) {
-                return;
-            }
-            float[] fArr = this.i;
-            float f5 = fArr[i];
-            float[] fArr2 = this.j;
-            float f6 = fArr2[i];
-            float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
-            fArr[i] = f7;
-            if (f7 >= 1.0f) {
-                fArr[i] = 0.0f;
-                float[] fArr3 = this.g;
-                this.e[i] = fArr3[i];
-                float[] fArr4 = this.h;
-                this.f[i] = fArr4[i];
-                if (f2 < 1.0f) {
-                    float f8 = 360.0f / f4;
-                    float f9 = this.b;
-                    float f10 = this.a;
-                    Random random = this.m;
-                    fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
-                    fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
-                    fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
-                } else {
-                    c(fArr3, fArr4, i);
-                }
-            }
-            i++;
-        }
+    static {
+        String str = mhc.a;
+        b = "0";
+    }
+
+    public jtc(String str) {
+        this.a = str;
     }
 }

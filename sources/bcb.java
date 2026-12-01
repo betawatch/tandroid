@@ -1,13 +1,43 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class bcb extends CharacterStyle {
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.66f));
+public final /* synthetic */ class bcb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ icb b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+
+    public /* synthetic */ bcb(icb icbVar, float f, float f2, byte b) {
+        this.a = b;
+        this.b = icbVar;
+        this.c = f;
+        this.d = f2;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        icb icbVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                icbVar.setScrollY((int) gl.S1(f2, 0.0f, floatValue));
+                hcb hcbVar = icbVar.b0;
+                hcbVar.x = gl.S1(f, 0.0f, floatValue);
+                hcbVar.invalidate();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                icbVar.setScrollY((int) gl.S1(f2, Math.min((icbVar.getMeasuredHeight() - icbVar.u0) - gl.M(64.0f), icbVar.r0.getBottom() - icbVar.getMeasuredHeight()), floatValue2));
+                hcb hcbVar2 = icbVar.b0;
+                hcbVar2.x = gl.S1(f, 1.0f, floatValue2);
+                hcbVar2.invalidate();
+                break;
+        }
     }
 }

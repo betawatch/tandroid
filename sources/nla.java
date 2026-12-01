@@ -4,19 +4,19 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class nla extends hc9 {
+public final class nla extends ic9 {
     public final /* synthetic */ gla a;
-    public final /* synthetic */ eoa b;
+    public final /* synthetic */ foa b;
 
-    public nla(eoa eoaVar, gla glaVar) {
-        this.b = eoaVar;
+    public nla(foa foaVar, gla glaVar) {
+        this.b = foaVar;
         this.a = glaVar;
     }
 
-    @Override // hc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, vc9 vc9Var) {
+    @Override // ic9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, wc9 wc9Var) {
         gla glaVar = this.a;
         if (glaVar.h.getAdapter() == this.b.R) {
             int S = RecyclerView.S(view);
@@ -32,21 +32,21 @@ public final class nla extends hc9 {
             rect.right = glaVar.x.C1(S) ? 0 : gl.M(2.0f);
             return;
         }
-        if (!(view instanceof ioa)) {
+        if (!(view instanceof joa)) {
             rect.left = 0;
             rect.top = 0;
             rect.bottom = 0;
             rect.right = 0;
             return;
         }
-        ioa ioaVar = (ioa) view;
+        joa joaVar = (joa) view;
         glaVar.h.getClass();
-        int S2 = RecyclerView.S(ioaVar);
+        int S2 = RecyclerView.S(joaVar);
         int i = glaVar.x.J;
-        ioaVar.b0 = S2 < i;
+        joaVar.b0 = S2 < i;
         int i2 = S2 % i;
-        ioaVar.W = i2 == 0;
-        ioaVar.a0 = i2 == i - 1;
+        joaVar.W = i2 == 0;
+        joaVar.a0 = i2 == i - 1;
         rect.left = 0;
         rect.top = 0;
         rect.bottom = 0;

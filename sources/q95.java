@@ -1,20 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class q95 extends fd3 {
-    public final /* synthetic */ jc5 F;
+public final class q95 extends pc9 {
+    public final /* synthetic */ jc5 a;
 
     public q95(jc5 jc5Var) {
-        this.F = jc5Var;
+        this.a = jc5Var;
     }
 
-    @Override // fd3
-    public final void P(yc9 yc9Var) {
-        jc5 jc5Var = this.F;
-        jc5Var.F1.invalidate();
-        jc5Var.P3.invalidate();
-        jc5Var.b.invalidate();
-        jc5Var.A1();
+    @Override // pc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.b.invalidate();
     }
 }

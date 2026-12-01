@@ -3,27 +3,27 @@
 import java.io.EOFException;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class kb implements l94 {
+public final class kb implements k94 {
     public final int a;
-    public final m28 d;
+    public final n28 d;
     public final ne1 e;
-    public n94 f;
+    public m94 f;
     public long g;
     public boolean j;
     public boolean k;
     public boolean l;
     public final lb b = new lb(0, null, "audio/mp4a-latm", true);
-    public final m28 c = new m28(2048);
+    public final n28 c = new n28(2048);
     public int i = -1;
     public long h = -1;
 
     public kb(int i) {
         this.a = i;
-        m28 m28Var = new m28(10);
-        this.d = m28Var;
-        byte[] bArr = m28Var.a;
+        n28 n28Var = new n28(10);
+        this.d = n28Var;
+        byte[] bArr = n28Var.a;
         this.e = new ne1(bArr.length, bArr);
     }
 
@@ -34,11 +34,11 @@ public final class kb implements l94 {
     /* JADX WARN: Removed duplicated region for block: B:44:0x00c7  */
     /* JADX WARN: Removed duplicated region for block: B:77:0x00a8  */
     /* JADX WARN: Removed duplicated region for block: B:79:0x00af  */
-    @Override // l94
+    @Override // k94
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int b(m94 m94Var, h21 h21Var) {
+    public final int b(l94 l94Var, h21 h21Var) {
         long j;
         int i;
         int i2;
@@ -49,16 +49,16 @@ public final class kb implements l94 {
         lb lbVar;
         boolean z3;
         this.f.getClass();
-        long j4 = ((ic3) m94Var).c;
+        long j4 = ((ic3) l94Var).c;
         int i3 = this.a;
         int i4 = i3 & 2;
         int i5 = 0;
         if (i4 != 0 || ((i3 & 1) != 0 && j4 != -1)) {
             ne1 ne1Var = this.e;
-            m28 m28Var = this.d;
+            n28 n28Var = this.d;
             if (!this.j) {
                 this.i = -1;
-                ic3 ic3Var = (ic3) m94Var;
+                ic3 ic3Var = (ic3) l94Var;
                 ic3Var.f = 0;
                 j = 0;
                 if (ic3Var.d == 0) {
@@ -68,13 +68,13 @@ public final class kb implements l94 {
                 while (true) {
                     try {
                         try {
-                            ic3 ic3Var2 = (ic3) m94Var;
-                            if (!ic3Var2.d(m28Var.a, i5, 2, true)) {
+                            ic3 ic3Var2 = (ic3) l94Var;
+                            if (!ic3Var2.d(n28Var.a, i5, 2, true)) {
                                 break;
                             }
-                            m28Var.N(i5);
-                            if (((m28Var.H() & 65526) == 65520 ? 1 : i5) != 0) {
-                                if (!ic3Var2.d(m28Var.a, i5, 4, true)) {
+                            n28Var.N(i5);
+                            if (((n28Var.H() & 65526) == 65520 ? 1 : i5) != 0) {
+                                if (!ic3Var2.d(n28Var.a, i5, 4, true)) {
                                     break;
                                 }
                                 ne1Var.l(14);
@@ -97,15 +97,15 @@ public final class kb implements l94 {
                                     j2 = j;
                                     try {
                                         this.j = true;
-                                        throw p28.a("Malformed ADTS stream", null);
+                                        throw q28.a("Malformed ADTS stream", null);
                                     } catch (EOFException unused2) {
                                         j = j2;
                                         ic3Var.f = 0;
                                         if (i <= 0) {
                                         }
                                         this.j = true;
-                                        m28 m28Var2 = this.c;
-                                        int read = ((ic3) m94Var).read(m28Var2.a, 0, 2048);
+                                        n28 n28Var2 = this.c;
+                                        int read = ((ic3) l94Var).read(n28Var2.a, 0, 2048);
                                         if (read == i2) {
                                         }
                                         z2 = this.l;
@@ -136,8 +136,8 @@ public final class kb implements l94 {
                     this.i = -1;
                 }
                 this.j = true;
-                m28 m28Var22 = this.c;
-                int read2 = ((ic3) m94Var).read(m28Var22.a, 0, 2048);
+                n28 n28Var22 = this.c;
+                int read2 = ((ic3) l94Var).read(n28Var22.a, 0, 2048);
                 z = read2 == i2;
                 z2 = this.l;
                 lb lbVar22 = this.b;
@@ -147,23 +147,23 @@ public final class kb implements l94 {
                         if (z4) {
                             long j5 = lbVar22.s;
                             if (j5 != -9223372036854775807L) {
-                                n94 n94Var = this.f;
+                                m94 m94Var = this.f;
                                 boolean z5 = i4 != 0;
                                 int i6 = this.i;
                                 lbVar = lbVar22;
-                                n94Var.f0(new mu2(j4, this.h, (int) (((i6 << 3) * 1000000) / j5), i6, z5, true));
+                                m94Var.f0(new mu2(j4, this.h, (int) (((i6 << 3) * 1000000) / j5), i6, z5, true));
                                 z3 = true;
                                 this.l = true;
                                 if (z) {
                                     return -1;
                                 }
-                                m28Var22.N(0);
-                                m28Var22.M(read2);
+                                n28Var22.N(0);
+                                n28Var22.M(read2);
                                 if (!this.k) {
                                     lbVar.u = this.g;
                                     this.k = z3;
                                 }
-                                lbVar.b(m28Var22);
+                                lbVar.b(n28Var22);
                                 return 0;
                             }
                         }
@@ -182,8 +182,8 @@ public final class kb implements l94 {
             }
         }
         i2 = -1;
-        m28 m28Var222 = this.c;
-        int read22 = ((ic3) m94Var).read(m28Var222.a, 0, 2048);
+        n28 n28Var222 = this.c;
+        int read22 = ((ic3) l94Var).read(n28Var222.a, 0, 2048);
         if (read22 == i2) {
         }
         z2 = this.l;
@@ -199,8 +199,8 @@ public final class kb implements l94 {
         if (i <= 0) {
         }
         this.j = true;
-        m28 m28Var2222 = this.c;
-        int read222 = ((ic3) m94Var).read(m28Var2222.a, 0, 2048);
+        n28 n28Var2222 = this.c;
+        int read222 = ((ic3) l94Var).read(n28Var2222.a, 0, 2048);
         if (read222 == i2) {
         }
         z2 = this.l;
@@ -217,8 +217,8 @@ public final class kb implements l94 {
         if (i <= 0) {
         }
         this.j = true;
-        m28 m28Var22222 = this.c;
-        int read2222 = ((ic3) m94Var).read(m28Var22222.a, 0, 2048);
+        n28 n28Var22222 = this.c;
+        int read2222 = ((ic3) l94Var).read(n28Var22222.a, 0, 2048);
         if (read2222 == i2) {
         }
         z2 = this.l;
@@ -231,23 +231,23 @@ public final class kb implements l94 {
         }
     }
 
-    @Override // l94
-    public final boolean c(m94 m94Var) {
-        ic3 ic3Var = (ic3) m94Var;
+    @Override // k94
+    public final boolean c(l94 l94Var) {
+        ic3 ic3Var = (ic3) l94Var;
         int g = g(ic3Var);
         int i = g;
         int i2 = 0;
         int i3 = 0;
         do {
-            m28 m28Var = this.d;
-            ic3Var.d(m28Var.a, 0, 2, false);
-            m28Var.N(0);
-            if ((m28Var.H() & 65526) == 65520) {
+            n28 n28Var = this.d;
+            ic3Var.d(n28Var.a, 0, 2, false);
+            n28Var.N(0);
+            if ((n28Var.H() & 65526) == 65520) {
                 i2++;
                 if (i2 >= 4 && i3 > 188) {
                     return true;
                 }
-                ic3Var.d(m28Var.a, 0, 4, false);
+                ic3Var.d(n28Var.a, 0, 4, false);
                 ne1 ne1Var = this.e;
                 ne1Var.l(14);
                 int f = ne1Var.f(13);
@@ -270,37 +270,37 @@ public final class kb implements l94 {
         return false;
     }
 
-    @Override // l94
+    @Override // k94
     public final void d(long j, long j2) {
         this.k = false;
         this.b.d();
         this.g = j2;
     }
 
-    @Override // l94
+    @Override // k94
     public final List e() {
-        nr5 nr5Var = pr5.b;
-        return ce9.e;
+        mr5 mr5Var = or5.b;
+        return de9.e;
     }
 
-    @Override // l94
-    public final void f(n94 n94Var) {
-        this.f = n94Var;
-        this.b.h(n94Var, new nbc(0, 1));
-        n94Var.B();
+    @Override // k94
+    public final void f(m94 m94Var) {
+        this.f = m94Var;
+        this.b.h(m94Var, new qbc(0, 1));
+        m94Var.B();
     }
 
     public final int g(ic3 ic3Var) {
         int i = 0;
         while (true) {
-            m28 m28Var = this.d;
-            ic3Var.d(m28Var.a, 0, 10, false);
-            m28Var.N(0);
-            if (m28Var.D() != 4801587) {
+            n28 n28Var = this.d;
+            ic3Var.d(n28Var.a, 0, 10, false);
+            n28Var.N(0);
+            if (n28Var.D() != 4801587) {
                 break;
             }
-            m28Var.O(3);
-            int z = m28Var.z();
+            n28Var.O(3);
+            int z = n28Var.z();
             i += z + 10;
             ic3Var.a(z, false);
         }
@@ -312,12 +312,12 @@ public final class kb implements l94 {
         return i;
     }
 
-    @Override // l94
-    public final l94 a() {
+    @Override // k94
+    public final k94 a() {
         return this;
     }
 
-    @Override // l94
+    @Override // k94
     public final void release() {
     }
 }

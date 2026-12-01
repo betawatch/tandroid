@@ -16,7 +16,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pl implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -40,28 +40,28 @@ public final /* synthetic */ class pl implements RequestDelegate {
         switch (this.a) {
             case 0:
                 rl rlVar = (rl) this.b;
-                nr7.f(rlVar.e).d(new ql(rlVar, (ArrayList) this.c, tLObject, null == true ? 1 : 0));
+                or7.f(rlVar.e).d(new ql(rlVar, (ArrayList) this.c, tLObject, null == true ? 1 : 0));
                 break;
             case 1:
-                gl.d3(new hv6(this.b, this.c, (Object) tLObject, (byte) 10));
+                gl.d3(new gv6(this.b, this.c, (Object) tLObject, (byte) 10));
                 break;
             case 2:
-                gl.d3(new hv6(tLObject, (fg7) this.b, (m7a) this.c));
+                gl.d3(new gv6(tLObject, (fg7) this.b, (n7a) this.c));
                 break;
             case 3:
                 fg7 fg7Var = (fg7) this.b;
-                a65 a65Var = (a65) this.c;
+                z55 z55Var = (z55) this.c;
                 if (tLObject instanceof TLRPC.TL_contacts_found) {
                     TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject;
                     fg7Var.j4(tL_contacts_found.users, false);
                     ArrayList arrayList = new ArrayList();
                     for (int i = 0; i < tL_contacts_found.users.size(); i++) {
                         TLRPC.User user = tL_contacts_found.users.get(i);
-                        if (!user.self && !ogc.z(user) && !ogc.C(user.id)) {
+                        if (!user.self && !rgc.z(user) && !rgc.C(user.id)) {
                             arrayList.add(user);
                         }
                     }
-                    gl.d3(new j30(a65Var, arrayList, b));
+                    gl.d3(new j30(z55Var, arrayList, b));
                     break;
                 }
                 break;
@@ -69,13 +69,13 @@ public final /* synthetic */ class pl implements RequestDelegate {
                 gl.d3(new yc7(tLObject, (ArrayList) this.c, (String) this.b, tL_error, (byte) 12));
                 break;
             case 5:
-                gl.d3(new hv6((byte) 26, this.b, this.c, tLObject));
+                gl.d3(new gv6((byte) 26, this.b, this.c, tLObject));
                 break;
             case 6:
                 gl.d3(new yc7((lt0) this.b, tLObject, (String) this.c, tL_error, (byte) 13));
                 break;
             case 7:
-                gl.d3(new hv6((byte) 27, this.b, this.c, tLObject));
+                gl.d3(new gv6((byte) 27, this.b, this.c, tLObject));
                 break;
             case 8:
                 gl.d3(new fv0((d51) this.b, tLObject, (TL_account.TL_businessChatLink) this.c, b2));
@@ -90,7 +90,7 @@ public final /* synthetic */ class pl implements RequestDelegate {
                 gl.d3(new fv0(bh1Var, tLObject, hdVar, b4));
                 break;
             case 11:
-                gl.d3(new fv0((ii1) this.b, tLObject, (btb) this.c, (byte) 19));
+                gl.d3(new fv0((ii1) this.b, tLObject, (dtb) this.c, (byte) 19));
                 break;
             case 12:
                 gl.d3(new fv0((wj1) this.b, tLObject, (Activity) this.c, (byte) 22));
@@ -125,7 +125,7 @@ public final /* synthetic */ class pl implements RequestDelegate {
                 }
                 break;
             case 17:
-                gl.d3(new co1((rt1) this.b, tLObject, (a87) this.c, (byte) 5));
+                gl.d3(new co1((rt1) this.b, tLObject, (z77) this.c, (byte) 5));
                 break;
             case 18:
                 gl.d3(new sy1((j22) this.b, (y12) this.c, b2));
@@ -153,17 +153,17 @@ public final /* synthetic */ class pl implements RequestDelegate {
                 gl.d3(new po1(te2Var, tL_error, tLObject, twoStepVerificationActivity, false, (byte) 9));
                 break;
             case 23:
-                gl.d3(new co1((pf2) this.b, tLObject, (btb) this.c, (byte) 21));
+                gl.d3(new co1((pf2) this.b, tLObject, (dtb) this.c, (byte) 21));
                 break;
             case 24:
-                gl.d3(new kb2((gh2) this.b, (zh7) this.c, (byte) 16));
+                gl.d3(new kb2((gh2) this.b, (xh7) this.c, (byte) 16));
                 break;
             case 25:
-                ConnectionsManager.lambda$sendRequestTyped$3((Executor) this.b, (lhc) this.c, tLObject, tL_error);
+                ConnectionsManager.lambda$sendRequestTyped$3((Executor) this.b, (ohc) this.c, tLObject, tL_error);
                 break;
             case 26:
                 pw2 pw2Var = (pw2) this.b;
-                fs8 fs8Var = (fs8) this.c;
+                hs8 hs8Var = (hs8) this.c;
                 if (tL_error == null) {
                     pw2Var.a0.clear();
                     pw2Var.Z.clear();
@@ -174,10 +174,10 @@ public final /* synthetic */ class pl implements RequestDelegate {
                     pw2Var.b = false;
                     pw2Var.r = false;
                     pw2Var.w = "";
-                    gl.d3(new kb2(pw2Var, fs8Var, b3));
+                    gl.d3(new kb2(pw2Var, hs8Var, b3));
                     break;
                 } else {
-                    gl.d3(fs8Var);
+                    gl.d3(hs8Var);
                     break;
                 }
             case 27:
@@ -232,7 +232,7 @@ public final /* synthetic */ class pl implements RequestDelegate {
                 }
                 break;
             default:
-                gl.d3(new kw2((dx3) this.b, tLObject, (a87) this.c, b4));
+                gl.d3(new kw2((dx3) this.b, tLObject, (z77) this.c, b4));
                 break;
         }
     }

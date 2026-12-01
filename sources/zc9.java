@@ -1,128 +1,215 @@
 // default package
 
-import android.os.Bundle;
 import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLObject;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class zc9 extends r4 {
-    public final /* synthetic */ byte d = 0;
-    public final Object e;
+public abstract class zc9 {
+    public static final List u = Collections.EMPTY_LIST;
+    public final View a;
+    public WeakReference b;
+    public int l;
+    public RecyclerView t;
+    public int c = -1;
+    public int d = -1;
+    public long e = -1;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public zc9 j = null;
+    public zc9 k = null;
+    public ArrayList m = null;
+    public List n = null;
+    public int o = 0;
+    public qi2 p = null;
+    public boolean q = false;
+    public int r = 0;
+    public int s = -1;
 
-    public zc9(ad9 ad9Var) {
-        this.e = ad9Var;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0022, code lost:
-    
-        if (r1.b() <= 1) goto L10;
-     */
-    @Override // r4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        boolean z;
-        cz7 cz7Var;
-        switch (this.d) {
-            case 1:
-                hnc hncVar = (hnc) this.e;
-                super.b(view, accessibilityEvent);
-                accessibilityEvent.setClassName(hnc.class.getName());
-                cz7 cz7Var2 = hncVar.e;
-                if (cz7Var2 != null) {
-                    z = true;
-                    break;
-                }
-                z = false;
-                accessibilityEvent.setScrollable(z);
-                if (accessibilityEvent.getEventType() == 4096 && (cz7Var = hncVar.e) != null) {
-                    accessibilityEvent.setItemCount(cz7Var.b());
-                    accessibilityEvent.setFromIndex(hncVar.f);
-                    accessibilityEvent.setToIndex(hncVar.f);
-                    break;
-                }
-                break;
-            default:
-                super.b(view, accessibilityEvent);
-                break;
+    public zc9(View view) {
+        if (view != null) {
+            this.a = view;
+        } else {
+            te6.i("itemView may not be null");
+            throw null;
         }
     }
 
-    @Override // r4
-    public final void c(View view, v4 v4Var) {
-        byte b = this.d;
-        Object obj = this.e;
-        View.AccessibilityDelegate accessibilityDelegate = this.a;
-        switch (b) {
-            case 0:
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-                ad9 ad9Var = (ad9) obj;
-                boolean e = ad9Var.e();
-                RecyclerView recyclerView = ad9Var.d;
-                if (!e && recyclerView.getLayoutManager() != null) {
-                    recyclerView.getLayoutManager().T(view, v4Var);
-                    break;
-                }
-                break;
-            default:
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                v4Var.i(hnc.class.getName());
-                hnc hncVar = (hnc) obj;
-                cz7 cz7Var = hncVar.e;
-                accessibilityNodeInfo.setScrollable(cz7Var != null && cz7Var.b() > 1);
-                if (hncVar.canScrollHorizontally(1)) {
-                    v4Var.a(TLObject.FLAG_12);
-                }
-                if (hncVar.canScrollHorizontally(-1)) {
-                    v4Var.a(TLObject.FLAG_13);
-                    break;
-                }
-                break;
+    public final void a(int i) {
+        this.l |= i;
+    }
+
+    public final int b() {
+        RecyclerView recyclerView = this.t;
+        if (recyclerView == null) {
+            return -1;
+        }
+        return recyclerView.O(this);
+    }
+
+    public final int c() {
+        int i = this.g;
+        return i == -1 ? this.c : i;
+    }
+
+    public final List d() {
+        ArrayList arrayList;
+        return ((this.l & 1024) != 0 || (arrayList = this.m) == null || arrayList.size() == 0) ? u : this.n;
+    }
+
+    public final boolean e(int i) {
+        return (this.l & i) != 0;
+    }
+
+    public final boolean f() {
+        View view = this.a;
+        return (view.getParent() == null || view.getParent() == this.t) ? false : true;
+    }
+
+    public final boolean g() {
+        return (this.l & 1) != 0;
+    }
+
+    public final boolean h() {
+        return (this.l & 4) != 0;
+    }
+
+    public final boolean i() {
+        if ((this.l & 16) != 0) {
+            return false;
+        }
+        WeakHashMap weakHashMap = pmc.a;
+        return !this.a.hasTransientState();
+    }
+
+    public final boolean j() {
+        return (this.l & 8) != 0;
+    }
+
+    public final boolean k() {
+        return this.p != null;
+    }
+
+    public final boolean l() {
+        return (this.l & 256) != 0;
+    }
+
+    public final boolean m() {
+        return (this.l & 2) != 0;
+    }
+
+    public final void n(int i, boolean z) {
+        if (this.d == -1) {
+            this.d = this.c;
+        }
+        int i2 = this.g;
+        if (i2 == -1) {
+            i2 = this.c;
+            this.g = i2;
+        }
+        if (z) {
+            this.g = i2 + i;
+        }
+        this.c += i;
+        View view = this.a;
+        if (view.getLayoutParams() != null) {
+            ((lc9) view.getLayoutParams()).c = true;
         }
     }
 
-    @Override // r4
-    public final boolean d(View view, int i, Bundle bundle) {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                ad9 ad9Var = (ad9) obj;
-                if (!super.d(view, i, bundle)) {
-                    boolean e = ad9Var.e();
-                    RecyclerView recyclerView = ad9Var.d;
-                    if (!e && recyclerView.getLayoutManager() != null) {
-                        qi2 qi2Var = recyclerView.getLayoutManager().b.b;
-                    }
-                    break;
-                }
-                break;
-            default:
-                hnc hncVar = (hnc) obj;
-                if (!super.d(view, i, bundle)) {
-                    if (i == 4096) {
-                        if (hncVar.canScrollHorizontally(1)) {
-                            hncVar.setCurrentItem(hncVar.f + 1);
-                            break;
-                        }
-                    } else if (i == 8192 && hncVar.canScrollHorizontally(-1)) {
-                        hncVar.setCurrentItem(hncVar.f - 1);
-                        break;
-                    }
-                    break;
-                }
-                break;
+    public final void o() {
+        this.l = 0;
+        int i = this.c;
+        if (i != -1) {
+            this.h = i;
         }
-        return false;
+        this.c = -1;
+        this.d = -1;
+        this.e = -1L;
+        this.g = -1;
+        this.o = 0;
+        this.j = null;
+        this.k = null;
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            arrayList.clear();
+        }
+        this.l &= -1025;
+        this.r = 0;
+        this.s = -1;
+        RecyclerView.n(this);
     }
 
-    public zc9(hnc hncVar) {
-        this.e = hncVar;
+    public final void p(int i, int i2) {
+        this.l = (this.l & (~i2)) | (i & i2);
+    }
+
+    public final void q(boolean z) {
+        int i = this.o;
+        int i2 = z ? i - 1 : i + 1;
+        this.o = i2;
+        if (i2 < 0) {
+            this.o = 0;
+            boolean z2 = r11.a;
+            rmb.f(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
+        } else if (z) {
+            if (i2 == 0) {
+                this.l &= -17;
+            }
+        } else if (i2 == 1) {
+            this.l |= 16;
+        }
+    }
+
+    public final boolean r() {
+        return (this.l & 128) != 0;
+    }
+
+    public final boolean s() {
+        return (this.l & 32) != 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ViewHolder{" + Integer.toHexString(hashCode()) + " position=" + this.c + " id=" + this.e + ", oldPos=" + this.d + ", pLpos:" + this.g);
+        if (k()) {
+            sb.append(" scrap ");
+            sb.append(this.q ? "[changeScrap]" : "[attachedScrap]");
+        }
+        if (h()) {
+            sb.append(" invalid");
+        }
+        if (!g()) {
+            sb.append(" unbound");
+        }
+        if ((this.l & 2) != 0) {
+            sb.append(" update");
+        }
+        if (j()) {
+            sb.append(" removed");
+        }
+        if (r()) {
+            sb.append(" ignored");
+        }
+        if (l()) {
+            sb.append(" tmpDetached");
+        }
+        if (!i()) {
+            sb.append(" not recyclable(" + this.o + ")");
+        }
+        if ((this.l & 512) != 0 || h()) {
+            sb.append(" undefined adapter position");
+        }
+        if (this.a.getParent() == null) {
+            sb.append(" no parent");
+        }
+        sb.append("}");
+        return sb.toString();
     }
 }

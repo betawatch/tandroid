@@ -2,7 +2,7 @@
 
 import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class bd0 {
     public int a;
@@ -10,9 +10,9 @@ public class bd0 {
     public int c;
 
     public bd0(String str, String str2) {
-        int l = ct9.l(35633, str);
+        int l = dt9.l(35633, str);
         this.b = l;
-        int l2 = ct9.l(35632, str2);
+        int l2 = dt9.l(35632, str2);
         this.c = l2;
         int glCreateProgram = GLES20.glCreateProgram();
         GLES20.glAttachShader(glCreateProgram, l);
@@ -25,7 +25,7 @@ public class bd0 {
         if (iArr[0] == 0) {
             String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
             GLES20.glDeleteProgram(glCreateProgram);
-            qmb.g(m00.i("Unable to link program: ", glGetProgramInfoLog));
+            rmb.g(m00.i("Unable to link program: ", glGetProgramInfoLog));
             throw null;
         }
         this.a = glCreateProgram;
@@ -35,26 +35,26 @@ public class bd0 {
     }
 
     public static bd0 a(int i, byte[] bArr) {
-        yg5 yg5Var = new yg5();
-        yg5Var.a = bArr;
-        yg5Var.b = Math.min(i, bArr.length);
-        if (yg5Var.b() != -1590787827) {
+        xg5 xg5Var = new xg5();
+        xg5Var.a = bArr;
+        xg5Var.b = Math.min(i, bArr.length);
+        if (xg5Var.b() != -1590787827) {
             return null;
         }
-        yg5Var.c();
-        yg5Var.b();
-        int b = yg5Var.b();
-        if (yg5Var.d || b <= 0) {
+        xg5Var.c();
+        xg5Var.b();
+        int b = xg5Var.b();
+        if (xg5Var.d || b <= 0) {
             return null;
         }
-        int b2 = yg5Var.b();
-        yg5Var.c();
-        int b3 = yg5Var.b();
-        yg5Var.b();
-        if (yg5Var.d || b2 < 0) {
+        int b2 = xg5Var.b();
+        xg5Var.c();
+        int b3 = xg5Var.b();
+        xg5Var.b();
+        if (xg5Var.d || b2 < 0) {
             return null;
         }
-        long j = yg5Var.c + b2;
+        long j = xg5Var.c + b2;
         if (j > i) {
             return null;
         }

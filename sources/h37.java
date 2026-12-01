@@ -2,36 +2,30 @@
 
 import android.util.Pair;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class h37 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j37 b;
+    public final /* synthetic */ i37 b;
     public final /* synthetic */ Pair c;
-    public final /* synthetic */ pd6 d;
-    public final /* synthetic */ nw6 e;
 
-    public /* synthetic */ h37(j37 j37Var, Pair pair, pd6 pd6Var, nw6 nw6Var, byte b) {
+    public /* synthetic */ h37(i37 i37Var, Pair pair, byte b) {
         this.a = b;
-        this.b = j37Var;
+        this.b = i37Var;
         this.c = pair;
-        this.d = pd6Var;
-        this.e = nw6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        nw6 nw6Var = this.e;
-        pd6 pd6Var = this.d;
         Pair pair = this.c;
-        j37 j37Var = this.b;
+        i37 i37Var = this.b;
         switch (b) {
             case 0:
-                j37Var.b.i.s(((Integer) pair.first).intValue(), (z27) pair.second, pd6Var, nw6Var);
+                i37Var.b.i.I(((Integer) pair.first).intValue(), (y27) pair.second);
                 break;
             default:
-                j37Var.b.i.u(((Integer) pair.first).intValue(), (z27) pair.second, pd6Var, nw6Var);
+                i37Var.b.i.y(((Integer) pair.first).intValue(), (y27) pair.second);
                 break;
         }
     }

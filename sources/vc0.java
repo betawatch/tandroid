@@ -13,7 +13,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class vc0 extends Drawable {
     public final View a;
@@ -22,9 +22,9 @@ public final class vc0 extends Drawable {
     public final int e;
     public final int f;
     public final float g;
-    public final fa6 c = new fa6(new m25(this), q53.h, 380);
+    public final fa6 c = new fa6(new l25(this), q53.h, 380);
     public final ArrayList h = new ArrayList();
-    public int i = nr7.d4;
+    public int i = or7.d4;
 
     public vc0(int i, View view, int i2, int i3, float f) {
         this.b = i;
@@ -94,7 +94,7 @@ public final class vc0 extends Drawable {
             float f8 = f2 + f6;
             canvas.save();
             canvas.scale(c, c, f7, f8);
-            canvas.drawCircle(f7, f8, f6 + this.g, ctb.Gm);
+            canvas.drawCircle(f7, f8, f6 + this.g, etb.Gm);
             uc0 uc0Var = (uc0) obj;
             uc0Var.a.i0(f5, f2, width, width);
             uc0Var.a.setAlpha((this.i / 255.0f) * i.c());

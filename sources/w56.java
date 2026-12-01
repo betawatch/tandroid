@@ -1,32 +1,27 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class w56 {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final rea c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class w56 extends FrameLayout {
-    public TextView a;
-
-    public void setCellHeight(int i) {
-        setLayoutParams(new ViewGroup.LayoutParams(gl.M(54.0f), i));
+    static {
+        String str = mhc.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
     }
 
-    public void setLetter(String str) {
-        this.a.setText(str.toUpperCase());
-    }
-
-    public void setLetterProgress(float f) {
-        TextView textView = this.a;
-        textView.setAlpha(f);
-        float f2 = (0.4f * f) + 0.6f;
-        textView.setScaleX(f2);
-        textView.setScaleY(f2);
-        textView.setTranslationX((1.0f - f) * (-gl.M(10.0f)));
-    }
-
-    public void setLetterTextSize(float f) {
-        this.a.setTextSize(1, f);
+    public w56(int i, long j, rea reaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = reaVar;
     }
 }

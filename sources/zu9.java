@@ -1,34 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
+import j$.util.Objects;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class zu9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ ev9 b;
 
-    public /* synthetic */ zu9(int[] iArr, Runnable runnable, byte b) {
+    public /* synthetic */ zu9(ev9 ev9Var, byte b) {
         this.a = b;
-        this.b = iArr;
-        this.c = runnable;
+        this.b = ev9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 1;
-        Runnable runnable = this.c;
-        int[] iArr = this.b;
+        ev9 ev9Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new zu9(iArr, runnable, b2));
+                ev9Var.Q = null;
+                ev9Var.J();
                 break;
             default:
-                int i = iArr[0] - 1;
-                iArr[0] = i;
-                if (i == 0 && runnable != null) {
-                    runnable.run();
-                    break;
+                boolean z = ev9Var.w;
+                if (!z) {
+                    mw9 mw9Var = ev9Var.O;
+                    if (mw9Var == null) {
+                        ev9Var.P = false;
+                        if (!z && mw9Var == null) {
+                            byte b2 = 3;
+                            if (!ev9Var.G) {
+                                ev9Var.G = true;
+                                gl.d3(new ad6(ev9Var, b2));
+                            }
+                            mw9 mw9Var2 = new mw9(ev9Var.e, ev9Var.f, ev9Var.k(), new cv9(ev9Var));
+                            ev9Var.O = mw9Var2;
+                            lw9 lw9Var = ev9Var.U;
+                            dv9 dv9Var = lw9Var != null ? new dv9(ev9Var, lw9Var) : null;
+                            ev9Var.V = dv9Var;
+                            mw9Var2.l(dv9Var, null);
+                            mw9 mw9Var3 = ev9Var.O;
+                            float f = ev9Var.H;
+                            mw9Var3.getClass();
+                            mw9Var3.b.post(new gt(mw9Var3, f, (byte) 5));
+                            ev9Var.O.k(a.o());
+                            mw9 mw9Var4 = ev9Var.O;
+                            mw9Var4.getClass();
+                            mw9Var4.b.post(new bv9(mw9Var4, b2));
+                            break;
+                        }
+                    } else if (ev9Var.P) {
+                        ev9Var.P = false;
+                        j01 j01Var = mw9Var.e;
+                        Objects.requireNonNull(j01Var);
+                        mw9Var.b.post(new sz0(j01Var, (byte) 7));
+                        break;
+                    }
                 }
                 break;
         }

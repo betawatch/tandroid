@@ -1,81 +1,39 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class v6a implements jr7 {
-    public final int a;
-    public final TLRPC.Chat b;
-    public TLRPC.ChannelParticipantsFilter c;
-    public boolean f;
-    public boolean h;
-    public boolean r;
-    public boolean s;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public int n = -1;
+public final class v6a extends View {
+    public final Paint a;
+    public int b;
+    public LinearGradient c;
+    public final /* synthetic */ x6a d;
 
-    public v6a(int i, long j, TLRPC.ChannelParticipantsFilter channelParticipantsFilter) {
-        this.a = i;
-        this.b = fg7.s1(i).M0(Long.valueOf(j));
-        TLRPC.ChatFull N0 = fg7.s1(i).N0(j);
-        this.c = channelParticipantsFilter;
-        if (N0 == null) {
-            if (!this.s) {
-                this.s = true;
-                nr7.f(i).b(this, nr7.T);
-            }
-            fg7.s1(i).e3(0, j, false);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v6a(x6a x6aVar, Context context) {
+        super(context);
+        this.d = x6aVar;
+        this.a = new Paint(1);
+        this.b = etb.v0(etb.h5, x6aVar.H0);
+        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(68.0f), new int[]{etb.p1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
     }
 
-    public final void a() {
-        if (this.s) {
-            this.s = false;
-            int i = this.a;
-            nr7.f(i).n(this, nr7.T);
-            if (this.n >= 0) {
-                ConnectionsManager.getInstance(i).cancelRequest(this.n, true);
-                this.n = -1;
-            }
-            this.f = false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int v0 = etb.v0(etb.h5, this.d.H0);
+        if (v0 != this.b) {
+            this.b = v0;
+            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(68.0f), new int[]{etb.p1(0.0f, v0), v0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
         }
-    }
-
-    public final void b() {
-        if (this.f || this.h) {
-            return;
-        }
-        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = this.c;
-        if ((channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) && TextUtils.isEmpty(channelParticipantsFilter.q)) {
-            return;
-        }
-        this.f = true;
-        TLRPC.Chat chat = this.b;
-        if (ae2.T(chat)) {
-            TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-            tL_channels_getParticipants.channel = fg7.i1(chat);
-            tL_channels_getParticipants.filter = this.c;
-            tL_channels_getParticipants.limit = 30;
-            byte b = 0;
-            tL_channels_getParticipants.offset = this.r ? 0 : this.d.size();
-            ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_channels_getParticipants, new hc(b), new bn8(this, (byte) 18));
-        }
-    }
-
-    @Override // jr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.T) {
-            long j = ((TLRPC.ChatFull) objArr[0]).id;
-            TLRPC.Chat chat = this.b;
-            if (j == chat.id && !ae2.T(chat) && this.f) {
-                this.f = false;
-                b();
-            }
-        }
+        LinearGradient linearGradient = this.c;
+        Paint paint = this.a;
+        paint.setShader(linearGradient);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

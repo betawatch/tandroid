@@ -1,32 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s86 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z86 b;
+import android.content.Context;
+import android.graphics.Canvas;
 
-    public /* synthetic */ s86(z86 z86Var, byte b) {
-        this.a = b;
-        this.b = z86Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class s86 extends u1 {
+    public final /* synthetic */ byte b = 1;
+
+    public /* synthetic */ s86(Context context) {
+        super(context, (byte) 9);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z86 z86Var = this.b;
-        switch (b) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.b) {
             case 0:
-                y01.u(z86Var.getParentActivity(), ve6.M0(2131745875, null));
-                break;
-            case 1:
-                z86Var.r.d.requestFocus();
-                gl.F3(z86Var.r.d);
+                super.dispatchDraw(canvas);
                 break;
             default:
-                z86Var.r.d.clearFocus();
-                gl.u1(z86Var.r.d);
+                super.dispatchDraw(canvas);
+                invalidate();
                 break;
         }
+    }
+
+    public s86(y86 y86Var, Context context) {
+        super(context, (byte) 9);
     }
 }

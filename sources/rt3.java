@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class rt3 {
     public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
+    public final int b;
 
-    public rt3(int i, boolean z, byte[] bArr, byte[] bArr2) {
+    public rt3(int i, int i2) {
         this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
+        this.b = i2;
     }
 }

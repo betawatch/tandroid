@@ -1,48 +1,93 @@
 // default package
 
+import android.content.Context;
+import android.content.Intent;
 import android.net.Uri;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class fu7 {
-    public boolean a;
-    public boolean b;
-    public int c;
-    public int d;
-    public TLRPC.Document e;
-    public String f;
-    public String g;
+public final class fu7 extends d6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ iu7 b;
 
-    public final Uri a(int i) {
-        if (!TextUtils.isEmpty(this.g)) {
-            return Uri.fromFile(new File(this.g));
-        }
-        TLRPC.Document document = this.e;
-        if (document == null) {
-            return null;
-        }
-        String str = document.file_name_fixed;
-        String B = vd4.B(document);
-        if (B == null) {
-            return null;
-        }
-        String lowerCase = B.toLowerCase();
-        if (!str.endsWith(lowerCase)) {
-            str = sw6.o(str, ".", lowerCase);
-        }
-        File file = new File(gl.E0(), str);
-        if (!file.exists()) {
-            try {
-                vd4.H(i);
-                gl.E(vd4.J(this.e), file);
-            } catch (IOException e) {
-                e.printStackTrace();
+    public fu7(iu7 iu7Var, Context context) {
+        this.b = iu7Var;
+        this.a = context;
+    }
+
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        lqa lqaVar;
+        iu7 iu7Var = this.b;
+        atb atbVar = iu7Var.f;
+        SparseArray sparseArray = iu7Var.J;
+        if (i == -1) {
+            lqaVar = ((e) iu7Var).simpleActionBar;
+            if (lqaVar.N()) {
+                iu7Var.d0();
+                return;
+            } else {
+                iu7Var.finishFragment();
+                return;
             }
         }
-        return Uri.fromFile(file);
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, iu7Var.getParentActivity());
+            String G = ue6.G(sparseArray.size(), "DeleteTones", new Object[0]);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = G;
+            hdVar.U = gl.T2(ue6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
+            alertDialog$Builder.g(ue6.M0(2131752562, null), new bt7((byte) 2));
+            alertDialog$Builder.j(ue6.M0(2131751555, null), new gp6(this, (byte) 22));
+            TextView textView = (TextView) alertDialog$Builder.o().c(-1);
+            if (textView != null) {
+                cub.X(textView, etb.q7, atbVar);
+                return;
+            }
+            return;
+        }
+        if (i == 2) {
+            int size = sparseArray.size();
+            Context context = this.a;
+            if (size == 1) {
+                Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
+                intent.setAction("android.intent.action.SEND");
+                gu7 gu7Var = (gu7) sparseArray.valueAt(0);
+                i3 = ((e) iu7Var).currentAccount;
+                Uri a = gu7Var.a(i3);
+                if (a != null) {
+                    intent.putExtra("android.intent.extra.STREAM", a);
+                    context.startActivity(intent);
+                }
+            } else {
+                Intent intent2 = new Intent(context, (Class<?>) LaunchActivity.class);
+                intent2.setAction("android.intent.action.SEND_MULTIPLE");
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
+                    gu7 gu7Var2 = (gu7) sparseArray.valueAt(i4);
+                    i2 = ((e) iu7Var).currentAccount;
+                    Uri a2 = gu7Var2.a(i2);
+                    if (a2 != null) {
+                        arrayList.add(a2);
+                    }
+                }
+                if (!arrayList.isEmpty()) {
+                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
+                    context.startActivity(intent2);
+                }
+            }
+            iu7Var.d0();
+            iu7Var.i0();
+            iu7Var.e.f();
+        }
     }
 }

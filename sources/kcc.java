@@ -1,75 +1,82 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kcc implements RequestDelegate {
+public final /* synthetic */ class kcc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ scc b;
+    public final /* synthetic */ ucc b;
 
-    public /* synthetic */ kcc(scc sccVar, byte b) {
+    public /* synthetic */ kcc(ucc uccVar, byte b) {
         this.a = b;
-        this.b = sccVar;
+        this.b = uccVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final byte b2 = 0;
-        final byte b3 = 1;
-        final scc sccVar = this.b;
+        int i = 0;
+        ucc uccVar = this.b;
         switch (b) {
             case 0:
-                gl.d3(new Runnable() { // from class: mcc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        scc sccVar2 = sccVar;
-                        switch (b4) {
-                            case 0:
-                                sccVar2.o0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                sccVar2.p0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
                 break;
             case 1:
-                gl.d3(new ncc(sccVar, tL_error, b2));
-                break;
-            case 2:
-                gl.d3(new ncc(sccVar, tL_error, b3));
-                break;
-            case 3:
-                gl.d3(new ncc(sccVar, tL_error, (byte) 2));
-                break;
-            default:
-                sccVar.getClass();
-                gl.d3(new Runnable() { // from class: mcc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        scc sccVar2 = sccVar;
-                        switch (b4) {
-                            case 0:
-                                sccVar2.o0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                sccVar2.p0(tLObject2, tL_error2);
-                                break;
-                        }
+                EditTextBoldCursor editTextBoldCursor = uccVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() == 0) {
+                        uccVar.K0(true);
+                        return;
                     }
-                });
-                break;
+                    uccVar.g0[2].K(49);
+                    uccVar.g0[2].O(false, 0.0f);
+                    uccVar.a.d();
+                    return;
+                }
+                return;
+            case 2:
+                EditTextBoldCursor editTextBoldCursor2 = uccVar.n;
+                if (editTextBoldCursor2 == null || editTextBoldCursor2.getVisibility() != 0) {
+                    return;
+                }
+                uccVar.n.requestFocus();
+                gl.F3(uccVar.n);
+                return;
+            case 3:
+                ii6 ii6Var = uccVar.x;
+                if (ii6Var == null || ii6Var.getVisibility() != 0) {
+                    return;
+                }
+                uccVar.x.f[0].requestFocus();
+                return;
+            case 4:
+                if (uccVar.h0 != null) {
+                    uccVar.K0(false);
+                    return;
+                }
+                return;
+            case 5:
+                uccVar.v0();
+                return;
+            case 6:
+                gl.e3(new kcc(uccVar, (byte) 7), 150L);
+                return;
+            default:
+                rl2[] rl2VarArr = uccVar.x.f;
+                int length = rl2VarArr.length;
+                while (i < length) {
+                    rl2VarArr[i].A(0.0f);
+                    i++;
+                }
+                return;
+        }
+        while (true) {
+            rl2[] rl2VarArr2 = uccVar.x.f;
+            if (i >= rl2VarArr2.length) {
+                return;
+            }
+            rl2VarArr2[i].A(0.0f);
+            i++;
         }
     }
 }

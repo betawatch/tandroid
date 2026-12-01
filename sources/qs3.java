@@ -1,14 +1,23 @@
 // default package
 
-import java.io.IOException;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qs3 extends IOException {
-    public final int a;
+public interface qs3 {
+    UUID a();
 
-    public qs3(int i, Throwable th) {
-        super(th);
-        this.a = i;
-    }
+    boolean b();
+
+    void c(ts3 ts3Var);
+
+    void d(ts3 ts3Var);
+
+    int e();
+
+    boolean f(String str);
+
+    ps3 g();
+
+    mt4 h();
 }

@@ -8,7 +8,7 @@ import android.view.View;
 import android.webkit.PermissionRequest;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ov0 implements su2 {
     public final /* synthetic */ byte a;
@@ -65,18 +65,18 @@ public final /* synthetic */ class ov0 implements su2 {
                 Path path = (Path) obj3;
                 float[] fArr = (float[]) obj2;
                 Canvas canvas = (Canvas) obj;
-                fq8 fq8Var = ((iq8) obj4).e;
-                View pressedChildView = fq8Var.getPressedChildView();
-                int b3 = pressedChildView == null ? -1 : fq8Var.U(pressedChildView).b();
+                gq8 gq8Var = ((jq8) obj4).e;
+                View pressedChildView = gq8Var.getPressedChildView();
+                int b3 = pressedChildView == null ? -1 : gq8Var.U(pressedChildView).b();
                 path.rewind();
-                Rect selectorRect = fq8Var.getSelectorRect();
+                Rect selectorRect = gq8Var.getSelectorRect();
                 RectF rectF = gl.P;
                 rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
                 Arrays.fill(fArr, 0.0f);
                 if (b3 == 0) {
                     Arrays.fill(fArr, 0, 4, gl.M(12.0f));
                 }
-                if (b3 == fq8Var.getAdapter().b() - 1) {
+                if (b3 == gq8Var.getAdapter().b() - 1) {
                     Arrays.fill(fArr, 4, 8, gl.M(12.0f));
                 }
                 path.addRoundRect(rectF, fArr, Path.Direction.CW);

@@ -2,38 +2,32 @@
 
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
-import org.webrtc.RTCStatsCollectorCallback;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class u88 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
+public final /* synthetic */ class u88 implements NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ RTCStatsCollectorCallback c;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ u88(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
+    public /* synthetic */ u88(PeerConnection peerConnection, boolean z, byte b) {
         this.a = b;
         this.b = peerConnection;
-        this.c = rTCStatsCollectorCallback;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
-                break;
-            default:
-                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
-                break;
-        }
+        this.c = z;
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
     public final void run() {
-        this.b.lambda$getStats$33(this.c);
+        byte b = this.a;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$setAudioRecording$11(z);
+                break;
+            default:
+                peerConnection.lambda$setAudioPlayout$10(z);
+                break;
+        }
     }
 }

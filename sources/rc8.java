@@ -1,30 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rc8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tc8 b;
+public final class rc8 extends qn {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ uc8 c;
 
-    public /* synthetic */ rc8(tc8 tc8Var, byte b) {
-        this.a = b;
-        this.b = tc8Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        tc8 tc8Var = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rc8(uc8 uc8Var, byte b) {
+        super("thumbAnimationProgress", (byte) 0);
+        this.b = b;
         switch (b) {
-            case 0:
-                tc8Var.s = null;
+            case 1:
+                this.c = uc8Var;
+                super("thumbImageVisibleProgress", (byte) 0);
                 break;
             default:
-                tc8Var.w = null;
+                this.c = uc8Var;
                 break;
+        }
+    }
+
+    @Override // qn
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        uc8 uc8Var = this.c;
+        switch (b) {
+            case 0:
+                uc8Var.r = f;
+                ((uc8) obj).invalidate();
+                break;
+            default:
+                uc8Var.n = f;
+                ((uc8) obj).invalidate();
+                break;
+        }
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        byte b = this.b;
+        uc8 uc8Var = this.c;
+        switch (b) {
+            case 0:
+                return Float.valueOf(uc8Var.r);
+            default:
+                return Float.valueOf(uc8Var.n);
         }
     }
 }

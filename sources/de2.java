@@ -18,9 +18,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class de2 implements jr7 {
+public final class de2 implements kr7 {
     public int E;
     public int F;
     public final ImageReceiver G;
@@ -60,9 +60,9 @@ public final class de2 implements jr7 {
     public final int h0;
     public final long i0;
     public final long j0;
-    public final ysb k0;
+    public final atb k0;
     public vl l0;
-    public qq4 m0;
+    public pq4 m0;
     public final Paint n;
     public int n0;
     public int o0;
@@ -72,7 +72,7 @@ public final class de2 implements jr7 {
     public StaticLayout x;
     public int y;
 
-    public de2(int i, View view, long j, int i2, int i3, long j2, ysb ysbVar) {
+    public de2(int i, View view, long j, int i2, int i3, long j2, atb atbVar) {
         Paint paint = new Paint(1);
         this.e = paint;
         TextPaint textPaint = new TextPaint(1);
@@ -94,7 +94,7 @@ public final class de2 implements jr7 {
         this.h0 = i3;
         this.i0 = j2;
         this.Y = fg7.s1(i).v2(j);
-        this.k0 = ysbVar;
+        this.k0 = atbVar;
         this.G = new ImageReceiver(view);
         paint.setStrokeWidth(gl.O(2.8f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -114,7 +114,7 @@ public final class de2 implements jr7 {
         ArrayList W0;
         TLRPC.Dialog c;
         TLRPC.Dialog c2;
-        fg7 s1 = fg7.s1(k5.a(bgc.t0).a);
+        fg7 s1 = fg7.s1(k5.a(dgc.t0).a);
         SparseArray sparseArray = s1.w;
         if (iArr != null) {
             iArr[0] = 0;
@@ -218,7 +218,7 @@ public final class de2 implements jr7 {
         TLRPC.TL_forumTopic tL_forumTopic;
         int v02;
         Canvas canvas2 = canvas;
-        ysb ysbVar = this.k0;
+        atb atbVar = this.k0;
         if (this.b0 != jr1Var) {
             this.b0 = jr1Var;
             vl vlVar2 = this.l0;
@@ -234,13 +234,13 @@ public final class de2 implements jr7 {
             return;
         }
         float f17 = f < 0.2f ? 5.0f * f * f2 : f2;
-        ctb.q(0.0f, jr1Var.getMeasuredHeight() - M, this.c, jr1Var.getMeasuredHeight());
+        etb.q(0.0f, jr1Var.getMeasuredHeight() - M, this.c, jr1Var.getMeasuredHeight());
         try {
-            if (this.m0 != null && (tL_forumTopic = this.I) != null && tL_forumTopic.id == 1 && (v02 = ctb.v0(ctb.rd, ysbVar)) != this.n0) {
+            if (this.m0 != null && (tL_forumTopic = this.I) != null && tL_forumTopic.id == 1 && (v02 = etb.v0(etb.rd, atbVar)) != this.n0) {
                 this.n0 = v02;
                 this.m0.a(v02);
             }
-            if (this.l0 == null || (v0 = ctb.v0(ctb.Zc, ysbVar)) == this.o0) {
+            if (this.l0 == null || (v0 = etb.v0(etb.Zc, atbVar)) == this.o0) {
                 f3 = 0.2f;
             } else {
                 this.o0 = v0;
@@ -249,18 +249,18 @@ public final class de2 implements jr7 {
                     this.l0.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
                 } catch (Exception e) {
                     e = e;
-                    ae4.g(e, true);
-                    int v03 = ctb.v0(!ctb.g1(ysbVar) ? ctb.Ia : ctb.Zc, ysbVar);
+                    zd4.g(e, true);
+                    int v03 = etb.v0(!etb.g1(atbVar) ? etb.Ia : etb.Zc, atbVar);
                     textPaint = this.f;
                     textPaint.setColor(v03);
                     paint = this.e;
                     paint.setColor(v03);
-                    this.h.setColor(ctb.v0(ctb.Me, ysbVar));
+                    this.h.setColor(etb.v0(etb.Me, atbVar));
                     alpha = d("paintChatActionBackground").getAlpha();
-                    alpha2 = ctb.h2.getAlpha();
+                    alpha2 = etb.h2.getAlpha();
                     int alpha3 = textPaint.getAlpha();
                     int alpha4 = paint.getAlpha();
-                    ctb.h2.setAlpha((int) (alpha2 * f17));
+                    etb.h2.setAlpha((int) (alpha2 * f17));
                     int i7 = (int) (alpha * f17);
                     d("paintChatActionBackground").setAlpha(i7);
                     i = (int) (alpha3 * f17);
@@ -297,7 +297,7 @@ public final class de2 implements jr7 {
                     f8 = 1.0f;
                     if (this.X) {
                     }
-                    float A2 = of4.A(1.0f, f, gl.M(8.0f), f9 + gl.M(24.0f)) - (gl.M(36.0f) * this.L);
+                    float A2 = nf4.A(1.0f, f, gl.M(8.0f), f9 + gl.M(24.0f)) - (gl.M(36.0f) * this.L);
                     canvas2.save();
                     rectF4.inset(gl.M(1.0f), gl.M(1.0f));
                     canvas2.clipRect(rectF4);
@@ -331,7 +331,7 @@ public final class de2 implements jr7 {
                         rectF5.set(f23, M5, this.c - f23, this.s.getHeight() + M5);
                         rectF5.inset(-gl.M(8.0f), -gl.M(4.0f));
                         canvas2.drawRoundRect(rectF5, gl.M(15.0f), gl.M(15.0f), d("paintChatActionBackground"));
-                        if (ysbVar == null ? ysbVar.h() : ctb.b1()) {
+                        if (atbVar == null ? atbVar.h() : etb.b1()) {
                         }
                         canvas2.save();
                         canvas2.translate((this.c - this.y) / 2.0f, M5);
@@ -351,7 +351,7 @@ public final class de2 implements jr7 {
                         float f25 = f10;
                         imageReceiver.i0(f4 - f24, i8, f25, f25);
                         if (this.Y) {
-                            ((v56) ((co2) imageReceiver.t()).b).i = f;
+                            ((u56) ((co2) imageReceiver.t()).b).i = f;
                         }
                         if (this.L > 0.0f) {
                         }
@@ -359,7 +359,7 @@ public final class de2 implements jr7 {
                         imageReceiver.setAlpha(1.0f);
                     }
                     d("paintChatActionBackground").setAlpha(i5);
-                    ctb.h2.setAlpha(i3);
+                    etb.h2.setAlpha(i3);
                     textPaint3.setAlpha(alpha3);
                     paint2.setAlpha(alpha4);
                 }
@@ -368,17 +368,17 @@ public final class de2 implements jr7 {
             e = e2;
             f3 = 0.2f;
         }
-        int v032 = ctb.v0(!ctb.g1(ysbVar) ? ctb.Ia : ctb.Zc, ysbVar);
+        int v032 = etb.v0(!etb.g1(atbVar) ? etb.Ia : etb.Zc, atbVar);
         textPaint = this.f;
         textPaint.setColor(v032);
         paint = this.e;
         paint.setColor(v032);
-        this.h.setColor(ctb.v0(ctb.Me, ysbVar));
+        this.h.setColor(etb.v0(etb.Me, atbVar));
         alpha = d("paintChatActionBackground").getAlpha();
-        alpha2 = ctb.h2.getAlpha();
+        alpha2 = etb.h2.getAlpha();
         int alpha32 = textPaint.getAlpha();
         int alpha42 = paint.getAlpha();
-        ctb.h2.setAlpha((int) (alpha2 * f17));
+        etb.h2.setAlpha((int) (alpha2 * f17));
         int i72 = (int) (alpha * f17);
         d("paintChatActionBackground").setAlpha(i72);
         i = (int) (alpha32 * f17);
@@ -449,12 +449,12 @@ public final class de2 implements jr7 {
                 float f26 = this.d;
                 canvas2.drawRoundRect(rectF42, f26, f26, d("paintChatActionBackground"));
                 d("paintChatActionBackground").setAlpha(alpha5);
-                if (ysbVar != null ? ysbVar.h() : ctb.b1()) {
-                    int alpha6 = ctb.h2.getAlpha();
-                    ctb.h2.setAlpha((int) (alpha6 * f8));
+                if (atbVar != null ? atbVar.h() : etb.b1()) {
+                    int alpha6 = etb.h2.getAlpha();
+                    etb.h2.setAlpha((int) (alpha6 * f8));
                     float f27 = this.d;
-                    canvas2.drawRoundRect(rectF42, f27, f27, ctb.h2);
-                    ctb.h2.setAlpha(alpha6);
+                    canvas2.drawRoundRect(rectF42, f27, f27, etb.h2);
+                    etb.h2.setAlpha(alpha6);
                 }
             } else {
                 this.r.reset();
@@ -489,11 +489,11 @@ public final class de2 implements jr7 {
                 this.r.rLineTo(0.0f, -(height - f30));
                 this.r.close();
                 canvas2.drawPath(this.r, d("paintChatActionBackground"));
-                if (ysbVar != null ? ysbVar.h() : ctb.b1()) {
-                    canvas2.drawPath(this.r, ctb.h2);
+                if (atbVar != null ? atbVar.h() : etb.b1()) {
+                    canvas2.drawPath(this.r, etb.h2);
                 }
             }
-            float A22 = of4.A(1.0f, f, gl.M(8.0f), f9 + gl.M(24.0f)) - (gl.M(36.0f) * this.L);
+            float A22 = nf4.A(1.0f, f, gl.M(8.0f), f9 + gl.M(24.0f)) - (gl.M(36.0f) * this.L);
             canvas2.save();
             rectF42.inset(gl.M(1.0f), gl.M(1.0f));
             canvas2.clipRect(rectF42);
@@ -585,8 +585,8 @@ public final class de2 implements jr7 {
             rectF52.set(f232, M52, this.c - f232, this.s.getHeight() + M52);
             rectF52.inset(-gl.M(8.0f), -gl.M(4.0f));
             canvas2.drawRoundRect(rectF52, gl.M(15.0f), gl.M(15.0f), d("paintChatActionBackground"));
-            if (ysbVar == null ? ysbVar.h() : ctb.b1()) {
-                canvas2.drawRoundRect(rectF52, gl.M(15.0f), gl.M(15.0f), ctb.h2);
+            if (atbVar == null ? atbVar.h() : etb.b1()) {
+                canvas2.drawRoundRect(rectF52, gl.M(15.0f), gl.M(15.0f), etb.h2);
             }
             canvas2.save();
             canvas2.translate((this.c - this.y) / 2.0f, M52);
@@ -605,15 +605,15 @@ public final class de2 implements jr7 {
             imageReceiver.q0((int) f242);
             float f252 = f10;
             imageReceiver.i0(f4 - f242, i82, f252, f252);
-            if (this.Y && imageReceiver.t() != null && (imageReceiver.t() instanceof co2) && (((co2) imageReceiver.t()).b instanceof v56)) {
-                ((v56) ((co2) imageReceiver.t()).b).i = f;
+            if (this.Y && imageReceiver.t() != null && (imageReceiver.t() instanceof co2) && (((co2) imageReceiver.t()).b instanceof u56)) {
+                ((u56) ((co2) imageReceiver.t()).b).i = f;
             }
             if (this.L > 0.0f || !this.c0) {
                 imageReceiver.h(canvas2, null);
             } else {
                 float f43 = imageReceiver.L0;
                 float f44 = imageReceiver.M0;
-                canvas2.saveLayerAlpha(f43, f44, imageReceiver.N0 + f43, imageReceiver.O0 + f44, nr7.d4, 31);
+                canvas2.saveLayerAlpha(f43, f44, imageReceiver.N0 + f43, imageReceiver.O0 + f44, or7.d4, 31);
                 imageReceiver.h(canvas2, null);
                 float f45 = this.L;
                 hz2 hz2Var3 = hz2Var;
@@ -644,7 +644,7 @@ public final class de2 implements jr7 {
                             f16 = 14.0f;
                         } else {
                             f16 = 14.0f;
-                            A = of4.A(1.0f, f48, i12, i11 * f48);
+                            A = nf4.A(1.0f, f48, i12, i11 * f48);
                         }
                         hz2Var3.e(A);
                         float f49 = hz2Var3.B;
@@ -674,13 +674,13 @@ public final class de2 implements jr7 {
             imageReceiver.setAlpha(1.0f);
         }
         d("paintChatActionBackground").setAlpha(i5);
-        ctb.h2.setAlpha(i3);
+        etb.h2.setAlpha(i3);
         textPaint3.setAlpha(alpha32);
         paint2.setAlpha(alpha42);
     }
 
     public final void b(Canvas canvas, int i, int i2) {
-        int v0 = ctb.v0(ctb.Ol, this.k0);
+        int v0 = etb.v0(etb.Ol, this.k0);
         TextPaint textPaint = this.h;
         textPaint.setColor(v0);
         Paint d = d("paintChatComposeBackground");
@@ -714,12 +714,12 @@ public final class de2 implements jr7 {
     }
 
     public final Paint d(String str) {
-        ysb ysbVar = this.k0;
-        Paint e = ysbVar != null ? ysbVar.e(str) : null;
-        return e != null ? e : ctb.T0(str);
+        atb atbVar = this.k0;
+        Paint e = atbVar != null ? atbVar.e(str) : null;
+        return e != null ? e : etb.T0(str);
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.Dialog dialog;
         if (this.a0 == 0 || (dialog = (TLRPC.Dialog) fg7.s1(this.f0).R.f(this.a0)) == null) {
@@ -991,9 +991,9 @@ public final class de2 implements jr7 {
         if (M0 == null) {
             this.H = fg7.s1(i).M0(Long.valueOf(c.id));
         }
-        bc0 bc0Var = new bc0((ysb) null);
+        bc0 bc0Var = new bc0((atb) null);
         bc0Var.p(this.H);
-        this.G.d0(jq5.a(1, this.H), "50_50", bc0Var, null, bgc.h(0).f(), 0);
+        this.G.d0(iq5.a(1, this.H), "50_50", bc0Var, null, dgc.h(0).f(), 0);
         fg7.s1(i).r0(c.id, 0, null);
         int i2 = c.unread_count;
         this.d0.c(i2, false);
@@ -1012,9 +1012,9 @@ public final class de2 implements jr7 {
         this.b = iArr[2];
         this.S = false;
         this.H = chat;
-        bc0 bc0Var = new bc0((ysb) null);
+        bc0 bc0Var = new bc0((atb) null);
         bc0Var.p(this.H);
-        this.G.d0(jq5.a(1, this.H), "50_50", bc0Var, null, bgc.h(0).f(), 0);
+        this.G.d0(iq5.a(1, this.H), "50_50", bc0Var, null, dgc.h(0).f(), 0);
         int i = this.f0;
         fg7.s1(i).r0(-chat.id, 0, null);
         TLRPC.Dialog S0 = fg7.s1(i).S0(-chat.id);
@@ -1061,7 +1061,7 @@ public final class de2 implements jr7 {
         this.S = false;
         this.I = tL_forumTopic;
         int i3 = tL_forumTopic.id;
-        ysb ysbVar = this.k0;
+        atb atbVar = this.k0;
         if (i3 == 1) {
             jr1 jr1Var3 = this.b0;
             if (jr1Var3 != null && (vlVar2 = this.l0) != null) {
@@ -1069,10 +1069,10 @@ public final class de2 implements jr7 {
             }
             this.l0 = null;
             Context context = this.U.getContext();
-            int i4 = ctb.rd;
-            qq4 d = rq4.d(context, 1.0f, ctb.v0(i4, ysbVar), true);
+            int i4 = etb.rd;
+            pq4 d = qq4.d(context, 1.0f, etb.v0(i4, atbVar), true);
             this.m0 = d != null ? d : null;
-            this.n0 = ctb.v0(i4, ysbVar);
+            this.n0 = etb.v0(i4, atbVar);
             imageReceiver.g0(d);
         } else if (tL_forumTopic.icon_emoji_id != 0) {
             vl vlVar3 = this.l0;
@@ -1083,7 +1083,7 @@ public final class de2 implements jr7 {
                 }
                 vl vlVar5 = new vl(22, i, tL_forumTopic.icon_emoji_id);
                 this.l0 = vlVar5;
-                int v0 = ctb.v0(ctb.Zc, ysbVar);
+                int v0 = etb.v0(etb.Zc, atbVar);
                 this.o0 = v0;
                 vlVar5.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
             }
@@ -1098,7 +1098,7 @@ public final class de2 implements jr7 {
                 vlVar.o(jr1Var4);
             }
             this.l0 = null;
-            imageReceiver.g0(rq4.f(tL_forumTopic));
+            imageReceiver.g0(qq4.f(tL_forumTopic));
         }
         int i5 = tL_forumTopic.unread_count;
         this.d0.c(i5, false);

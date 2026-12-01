@@ -1,290 +1,276 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.view.View;
-import android.view.ViewGroup;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Collections;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rg5 extends sb9 {
-    public final Context c;
-    public final l0a d;
-    public pg5 e;
-    public int f;
-    public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public final /* synthetic */ sg5 x;
+public final class rg5 extends dhc {
+    public final qg5 J1;
+    public int K1;
+    public final TLRPC.Chat L1;
+    public final TLRPC.ChatFull M1;
+    public final ArrayList N1;
+    public final ArrayList O1;
+    public boolean P1;
+    public final fl6 Q1;
+    public final fl6 R1;
+    public boolean S1;
+    public boolean T1;
+    public final fl6 U1;
+    public final HashSet V1;
+    public n95 W1;
+    public boolean X1;
+    public int Y1;
+    public int Z1;
+    public int a2;
+    public int b2;
+    public int c2;
+    public int d2;
+    public int e2;
+    public int f2;
+    public int g2;
+    public int h2;
 
-    public rg5(sg5 sg5Var, Context context) {
-        this.x = sg5Var;
-        this.c = context;
-        l0a l0aVar = new l0a(true);
-        this.d = l0aVar;
-        l0aVar.a = new qg5(this);
-    }
-
-    @Override // bc9
-    public final void A(yc9 yc9Var) {
-        View view = yc9Var.a;
-        if (view instanceof sm6) {
-            ((sm6) view).a();
+    public rg5(Context context, int i, TLRPC.Chat chat, TLRPC.ChatFull chatFull, fl6 fl6Var, HashSet hashSet) {
+        super(i, null, context);
+        this.N1 = new ArrayList();
+        this.O1 = new ArrayList();
+        this.Q1 = new fl6();
+        this.R1 = new fl6();
+        this.o0 = (byte) 75;
+        this.L1 = chat;
+        this.M1 = chatFull;
+        this.U1 = fl6Var;
+        this.V1 = hashSet;
+        this.j1.setOnItemClickListener(new aj4(this, (byte) 5));
+        qg5 qg5Var = new qg5(this, context);
+        this.J1 = qg5Var;
+        this.k1 = qg5Var;
+        c1a c1aVar = this.j1;
+        ng5 ng5Var = new ng5(this, context);
+        this.l1 = ng5Var;
+        c1aVar.setAdapter(ng5Var);
+        if (!this.S1) {
+            this.P1 = false;
+            I0();
         }
+        J0();
+        C0(0.0f);
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
-        View view = yc9Var.a;
-        return !((view instanceof sm6) && this.x.V1.contains(Long.valueOf(((sm6) view).getUserId()))) && yc9Var.f == 0;
-    }
-
-    @Override // bc9
-    public final int b() {
-        return this.f;
-    }
-
-    @Override // bc9
-    public final int d(int i) {
-        if (i == 0) {
-            return 2;
+    @Override // dhc
+    public final void B0(String str) {
+        qg5 qg5Var = this.J1;
+        m0a m0aVar = qg5Var.d;
+        rg5 rg5Var = qg5Var.x;
+        og5 og5Var = qg5Var.e;
+        if (og5Var != null) {
+            gl.r(og5Var);
+            qg5Var.e = null;
         }
-        if (i == this.r) {
-            return 3;
-        }
-        return (i == this.w || i == this.s) ? 1 : 0;
-    }
-
-    @Override // bc9
-    public final void f() {
-        this.f = 1;
-        l0a l0aVar = this.d;
-        int size = l0aVar.g.size();
-        if (size != 0) {
-            int i = this.f;
-            this.s = i;
-            this.f = size + 1 + i;
-        } else {
-            this.s = -1;
-        }
-        int size2 = l0aVar.e.size();
-        if (size2 != 0) {
-            int i2 = this.f;
-            this.w = i2;
-            this.f = size2 + 1 + i2;
-        } else {
-            this.w = -1;
-        }
-        int i3 = this.f;
-        this.f = i3 + 1;
-        this.r = i3;
-        super.f();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x006b  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x00aa  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00b9 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0107  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x006e  */
-    @Override // bc9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(yc9 yc9Var, int i) {
-        TLObject tLObject;
-        boolean z;
-        TLRPC.User X1;
-        int size;
-        String str;
-        boolean z2;
-        int size2;
-        l0a l0aVar = this.d;
-        ArrayList arrayList = l0aVar.e;
-        ArrayList arrayList2 = l0aVar.g;
-        int i2 = yc9Var.f;
-        View view = yc9Var.a;
-        SpannableStringBuilder spannableStringBuilder = null;
-        if (i2 != 0) {
-            if (i2 == 1) {
-                n85 n85Var = (n85) view;
-                if (i == this.s) {
-                    n85Var.setText(ve6.M0(2131752341, null));
-                    return;
-                } else {
-                    if (i == this.w) {
-                        n85Var.setText(ve6.M0(2131749298, null));
-                        return;
-                    }
-                    return;
-                }
-            }
+        m0aVar.f(null, null);
+        TLRPC.Chat chat = rg5Var.L1;
+        c1a c1aVar = rg5Var.j1;
+        m0aVar.g(null, true, false, true, false, chat.id, false, 2, -1);
+        if (TextUtils.isEmpty(str)) {
+            qg5Var.n = -1;
             return;
         }
-        int i3 = this.s;
-        if (i3 >= 0 && i > i3) {
-            if (i < arrayList2.size() + i3 + 1) {
-                tLObject = (TLObject) arrayList2.get((i - this.s) - 1);
-                z = tLObject instanceof TLRPC.User;
-                sg5 sg5Var = this.x;
-                if (z) {
-                    X1 = (TLRPC.User) tLObject;
-                } else if (tLObject instanceof TLRPC.ChannelParticipant) {
-                    X1 = fg7.s1(sg5Var.a).X1(Long.valueOf(a87.B1(((TLRPC.ChannelParticipant) tLObject).peer)));
-                } else if (!(tLObject instanceof TLRPC.ChatParticipant)) {
-                    return;
-                } else {
-                    X1 = fg7.s1(sg5Var.a).X1(Long.valueOf(((TLRPC.ChatParticipant) tLObject).user_id));
-                }
-                String p = ogc.p(X1);
-                size = arrayList2.size();
-                if (size != 0) {
-                    int i4 = size + 1;
-                    if (i4 > i) {
-                        str = l0aVar.n;
-                        z2 = true;
-                        if (!z2 || p == null || (size2 = arrayList.size()) == 0 || size2 + 1 <= i) {
-                            p = null;
-                        } else {
-                            String str2 = l0aVar.c;
-                            if (str2.startsWith("@")) {
-                                str2 = str2.substring(1);
-                            }
-                            try {
-                                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                                spannableStringBuilder2.append((CharSequence) "@");
-                                spannableStringBuilder2.append((CharSequence) p);
-                                int z1 = gl.z1(p, str2);
-                                if (z1 != -1) {
-                                    int length = str2.length();
-                                    if (z1 == 0) {
-                                        length++;
-                                    } else {
-                                        z1++;
-                                    }
-                                    spannableStringBuilder2.setSpan(new ForegroundColorSpan(ctb.w0(null, ctb.gh, false)), z1, length + z1, 33);
-                                }
-                                p = spannableStringBuilder2;
-                            } catch (Exception e) {
-                                ae4.g(e, true);
-                            }
-                        }
-                        if (str != null) {
-                            String r = ogc.r(X1);
-                            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(r);
-                            int z12 = gl.z1(r, str);
-                            if (z12 != -1) {
-                                spannableStringBuilder3.setSpan(new ForegroundColorSpan(ctb.w0(null, ctb.gh, false)), z12, str.length() + z12, 33);
-                            }
-                            spannableStringBuilder = spannableStringBuilder3;
-                        }
-                        sm6 sm6Var = (sm6) view;
-                        sm6Var.setTag(Integer.valueOf(i));
-                        sm6Var.setCustomImageVisible(sg5Var.V1.contains(Long.valueOf(X1.id)));
-                        sm6Var.c(X1, spannableStringBuilder, p, false);
-                    }
-                    i -= i4;
-                }
-                str = null;
-                z2 = false;
-                if (z2) {
-                }
-                p = null;
-                if (str != null) {
-                }
-                sm6 sm6Var2 = (sm6) view;
-                sm6Var2.setTag(Integer.valueOf(i));
-                sm6Var2.setCustomImageVisible(sg5Var.V1.contains(Long.valueOf(X1.id)));
-                sm6Var2.c(X1, spannableStringBuilder, p, false);
-            }
+        rg5Var.p1.e(true, true);
+        c1aVar.X1 = false;
+        c1aVar.Y1 = false;
+        qg5Var.f();
+        c1aVar.X1 = true;
+        c1aVar.Y1 = false;
+        qg5Var.h = true;
+        int i = qg5Var.n + 1;
+        qg5Var.n = i;
+        og5 og5Var2 = new og5(qg5Var, str, i, (byte) 0);
+        qg5Var.e = og5Var2;
+        gl.e3(og5Var2, 300L);
+        cc9 adapter = c1aVar.getAdapter();
+        tb9 tb9Var = rg5Var.k1;
+        if (adapter != tb9Var) {
+            c1aVar.setAdapter(tb9Var);
         }
-        int i5 = this.w;
-        if (i5 >= 0 && i > i5) {
-            if (i < arrayList.size() + i5 + 1) {
-                tLObject = (TLObject) arrayList.get((i - this.w) - 1);
-                z = tLObject instanceof TLRPC.User;
-                sg5 sg5Var2 = this.x;
-                if (z) {
-                }
-                String p2 = ogc.p(X1);
-                size = arrayList2.size();
-                if (size != 0) {
-                }
-                str = null;
-                z2 = false;
-                if (z2) {
-                }
-                p2 = null;
-                if (str != null) {
-                }
-                sm6 sm6Var22 = (sm6) view;
-                sm6Var22.setTag(Integer.valueOf(i));
-                sm6Var22.setCustomImageVisible(sg5Var2.V1.contains(Long.valueOf(X1.id)));
-                sm6Var22.c(X1, spannableStringBuilder, p2, false);
-            }
-        }
-        tLObject = null;
-        z = tLObject instanceof TLRPC.User;
-        sg5 sg5Var22 = this.x;
-        if (z) {
-        }
-        String p22 = ogc.p(X1);
-        size = arrayList2.size();
-        if (size != 0) {
-        }
-        str = null;
-        z2 = false;
-        if (z2) {
-        }
-        p22 = null;
-        if (str != null) {
-        }
-        sm6 sm6Var222 = (sm6) view;
-        sm6Var222.setTag(Integer.valueOf(i));
-        sm6Var222.setCustomImageVisible(sg5Var22.V1.contains(Long.valueOf(X1.id)));
-        sm6Var222.c(X1, spannableStringBuilder, p22, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v4, types: [android.view.View, n85] */
-    /* JADX WARN: Type inference failed for: r8v6, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r8v7, types: [android.view.View] */
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        sm6 sm6Var;
-        if (i != 0) {
-            Context context = this.c;
-            if (i == 1) {
-                ?? n85Var = new n85(context, null);
-                aub.h(ctb.ah, null, n85Var);
-                n85Var.setTextColor(ctb.Hh);
-                sm6Var = n85Var;
-            } else if (i != 2) {
-                sm6Var = new View(context);
-            } else {
-                ?? view = new View(context);
-                view.setLayoutParams(new kc9(-1, gl.M(56.0f)));
-                sm6Var = view;
+    @Override // dhc
+    public final void F0() {
+        this.y1 = etb.Gh;
+        this.z1 = etb.Vg;
+        this.A1 = etb.Wg;
+        this.B1 = etb.kh;
+        this.C1 = etb.eh;
+        this.D1 = etb.fh;
+        this.E1 = etb.ch;
+        this.F1 = etb.ih;
+        this.G1 = etb.dh;
+    }
+
+    public final void H0() {
+        if (this.X1) {
+            ArrayList arrayList = pw2.r(this.a).f0;
+            ArrayList arrayList2 = this.O1;
+            arrayList2.addAll(arrayList);
+            long j = dgc.h(this.a).n;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                TLObject tLObject = (TLObject) arrayList2.get(i);
+                if (tLObject instanceof TLRPC.TL_contact) {
+                    long j2 = ((TLRPC.TL_contact) tLObject).user_id;
+                    if (j2 == j || this.U1.h(j2) >= 0 || this.V1.contains(Long.valueOf(j2))) {
+                        arrayList2.remove(i);
+                        i--;
+                        size--;
+                    }
+                }
+                i++;
             }
-        } else {
-            sm6 sm6Var2 = new sm6(this.c, 2, 2, false, null);
-            sm6Var2.setCustomRightImage(R.drawable.msg_invited);
-            sm6Var2.setNameColor(ctb.w0(null, ctb.eh, false));
-            int w0 = ctb.w0(null, ctb.ch, false);
-            int w02 = ctb.w0(null, ctb.gh, false);
-            sm6Var2.P = true;
-            sm6Var2.I = w0;
-            sm6Var2.J = w02;
-            sm6Var2.setDividerColor(ctb.kh);
-            sm6Var = sm6Var2;
+            Collections.sort(arrayList2, new qv2(fg7.s1(this.a), ConnectionsManager.getInstance(this.a).getCurrentTime(), (byte) 2));
         }
-        return new db9(sm6Var);
+    }
+
+    public final void I0() {
+        fl6 fl6Var;
+        TLRPC.Chat chat = this.L1;
+        boolean T = ae2.T(chat);
+        TLRPC.ChatFull chatFull = this.M1;
+        if (T) {
+            this.S1 = true;
+            a8b a8bVar = this.p1;
+            if (a8bVar != null) {
+                a8bVar.e(true, false);
+            }
+            tb9 tb9Var = this.l1;
+            if (tb9Var != null) {
+                tb9Var.f();
+            }
+            TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+            tL_channels_getParticipants.channel = fg7.i1(chat);
+            if (chatFull != null && chatFull.participants_count <= 200) {
+                tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsRecent();
+            } else if (this.P1) {
+                tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsRecent();
+            } else {
+                this.K1 = 2;
+                tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsContacts();
+                this.P1 = true;
+                I0();
+            }
+            tL_channels_getParticipants.filter.q = "";
+            tL_channels_getParticipants.offset = 0;
+            tL_channels_getParticipants.limit = or7.d3;
+            ConnectionsManager.getInstance(this.a).sendRequest(tL_channels_getParticipants, new vx3(this, tL_channels_getParticipants, (byte) 11));
+            return;
+        }
+        this.S1 = false;
+        ArrayList arrayList = this.N1;
+        arrayList.clear();
+        this.O1.clear();
+        fl6 fl6Var2 = this.Q1;
+        fl6Var2.b();
+        this.R1.b();
+        if (chatFull != null) {
+            long j = dgc.h(this.a).n;
+            int size = chatFull.participants.participants.size();
+            for (int i = 0; i < size; i++) {
+                TLRPC.ChatParticipant chatParticipant = chatFull.participants.participants.get(i);
+                long j2 = chatParticipant.user_id;
+                if (j2 != j && ((fl6Var = this.U1) == null || fl6Var.h(j2) < 0)) {
+                    TLRPC.User X1 = fg7.s1(this.a).X1(Long.valueOf(chatParticipant.user_id));
+                    if (!rgc.z(X1) && !X1.bot) {
+                        arrayList.add(chatParticipant);
+                        fl6Var2.k(chatParticipant.user_id, chatParticipant);
+                    }
+                }
+            }
+            if (arrayList.isEmpty()) {
+                this.X1 = true;
+                H0();
+            }
+        }
+        J0();
+        tb9 tb9Var2 = this.l1;
+        if (tb9Var2 != null) {
+            tb9Var2.f();
+        }
+    }
+
+    public final void J0() {
+        this.Y1 = -1;
+        this.a2 = -1;
+        this.b2 = -1;
+        this.c2 = -1;
+        this.d2 = -1;
+        this.e2 = -1;
+        this.f2 = -1;
+        this.Z1 = -1;
+        boolean z = true;
+        this.h2 = 1;
+        TLRPC.Chat chat = this.L1;
+        if (ae2.t0(chat) || ae2.y(3, chat)) {
+            int i = this.h2;
+            this.h2 = i + 1;
+            this.Y1 = i;
+        }
+        if (!this.S1 || this.T1) {
+            ArrayList arrayList = this.O1;
+            if (arrayList.isEmpty()) {
+                z = false;
+            } else {
+                int i2 = this.h2;
+                int i3 = i2 + 1;
+                this.h2 = i3;
+                this.c2 = i2;
+                this.d2 = i3;
+                int size = arrayList.size() + i3;
+                this.h2 = size;
+                this.e2 = size;
+            }
+            ArrayList arrayList2 = this.N1;
+            if (!arrayList2.isEmpty()) {
+                if (z) {
+                    int i4 = this.h2;
+                    this.h2 = i4 + 1;
+                    this.f2 = i4;
+                }
+                int i5 = this.h2;
+                this.a2 = i5;
+                int size2 = arrayList2.size() + i5;
+                this.h2 = size2;
+                this.b2 = size2;
+            }
+        }
+        if (this.S1) {
+            int i6 = this.h2;
+            this.h2 = i6 + 1;
+            this.g2 = i6;
+        }
+        int i7 = this.h2;
+        this.h2 = i7 + 1;
+        this.Z1 = i7;
+    }
+
+    @Override // dhc
+    public final void z0(MotionEvent motionEvent, l7 l7Var) {
+        jc5 jc5Var = this.W1.a;
+        if (jc5Var.m2) {
+            return;
+        }
+        if (motionEvent.getX() <= l7Var.getLeft() || motionEvent.getX() >= l7Var.getRight() || motionEvent.getY() <= l7Var.getTop() || motionEvent.getY() >= l7Var.getBottom()) {
+            jc5Var.f1(jc5Var.u3, null, l7Var, false);
+        } else {
+            jc5Var.f1(jc5Var.u3, null, l7Var, true);
+        }
     }
 }

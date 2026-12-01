@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class p64 {
-    public final m64[] a;
-    public final long[] b;
-    public final String c;
-    public final String d;
+public enum p64 implements ru7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1);
 
-    public p64(String str, String str2, long[] jArr, m64[] m64VarArr) {
-        this.c = str;
-        this.d = str2;
-        this.b = jArr;
-        this.a = m64VarArr;
+    public final boolean a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    p64(int i) {
+        this.a = i;
     }
 
-    public final String a() {
-        return this.c + "/" + this.d;
+    @Override // ru7
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

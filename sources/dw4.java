@@ -1,13 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class dw4 {
-    public lv4 a;
-    public final sr6 b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class dw4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gw4 b;
 
-    public dw4(lv4 lv4Var, sr6 sr6Var) {
-        this.a = lv4Var;
-        this.b = sr6Var;
+    public /* synthetic */ dw4(gw4 gw4Var, byte b) {
+        this.a = b;
+        this.b = gw4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gw4 gw4Var = this.b;
+        switch (b) {
+            case 0:
+                gw4Var.dismiss();
+                break;
+            default:
+                gw4Var.z0();
+                break;
+        }
     }
 }

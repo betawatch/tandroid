@@ -8,50 +8,50 @@ import org.json.JSONObject;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class bl4 implements l33 {
     public final /* synthetic */ CancellationToken a;
     public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ d96 c;
+    public final /* synthetic */ c96 c;
     public final /* synthetic */ int d;
     public final /* synthetic */ Runnable[] e;
 
-    public bl4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, d96 d96Var, int i, Runnable[] runnableArr) {
+    public bl4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, c96 c96Var, int i, Runnable[] runnableArr) {
         this.a = cancellationToken;
         this.b = taskCompletionSource;
-        this.c = d96Var;
+        this.c = c96Var;
         this.d = i;
         this.e = runnableArr;
     }
 
     @Override // l33
     public final void a(Object obj) {
-        nx4 nx4Var = (nx4) obj;
+        mx4 mx4Var = (mx4) obj;
         if (this.a.isCancellationRequested()) {
             return;
         }
-        boolean z = nx4Var instanceof sq7;
+        boolean z = mx4Var instanceof tq7;
         TaskCompletionSource taskCompletionSource = this.b;
         if (z) {
             taskCompletionSource.trySetException(new Exception("EMPTY"));
-        } else if ((nx4Var instanceof kx4) || (nx4Var instanceof ox4)) {
+        } else if ((mx4Var instanceof jx4) || (mx4Var instanceof nx4)) {
             taskCompletionSource.trySetException(new CancellationException());
         } else {
-            taskCompletionSource.trySetException(nx4Var);
+            taskCompletionSource.trySetException(mx4Var);
         }
     }
 
     @Override // l33
     public final void onResult(Object obj) {
-        qx4 qx4Var = (qx4) obj;
+        px4 px4Var = (px4) obj;
         TaskCompletionSource taskCompletionSource = this.b;
         CancellationToken cancellationToken = this.a;
         if (cancellationToken.isCancellationRequested()) {
             return;
         }
         try {
-            String string = new JSONObject(((Bundle) qx4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
+            String string = new JSONObject(((Bundle) px4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
             this.c.run();
             TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
             tL_auth_finishFirebasePnvLogin.google_token = string;

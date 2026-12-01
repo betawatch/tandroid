@@ -2,7 +2,7 @@
 
 import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fm1 implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
@@ -19,10 +19,10 @@ public final /* synthetic */ class fm1 implements DialogInterface.OnShowListener
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
-                ov1Var.nc(false);
+                ov1Var.oc(false);
                 break;
             default:
-                ov1Var.nc(false);
+                ov1Var.oc(false);
                 break;
         }
     }

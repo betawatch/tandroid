@@ -3,7 +3,7 @@
 import android.util.Property;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ey1 extends Property {
     public final /* synthetic */ byte a;
@@ -22,11 +22,11 @@ public final class ey1 extends Property {
             case 1:
                 return Float.valueOf(((yc2) obj).xd);
             case 2:
-                return Float.valueOf(((wh8) obj).a);
+                return Float.valueOf(((xh8) obj).a);
             case 3:
-                return Float.valueOf(((y89) obj).w);
+                return Float.valueOf(((a99) obj).w);
             default:
-                return Float.valueOf(((wvb) obj).h);
+                return Float.valueOf(((yvb) obj).h);
         }
     }
 
@@ -40,15 +40,15 @@ public final class ey1 extends Property {
                 ((yc2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
                 break;
             case 2:
-                ((wh8) obj).b(((Float) obj2).floatValue());
+                ((xh8) obj).b(((Float) obj2).floatValue());
                 break;
             case 3:
-                ((y89) obj).setTransitionProgress(((Float) obj2).floatValue());
+                ((a99) obj).setTransitionProgress(((Float) obj2).floatValue());
                 break;
             default:
-                wvb wvbVar = (wvb) obj;
-                wvbVar.h = ((Float) obj2).floatValue();
-                wvbVar.invalidate();
+                yvb yvbVar = (yvb) obj;
+                yvbVar.h = ((Float) obj2).floatValue();
+                yvbVar.invalidate();
                 break;
         }
     }

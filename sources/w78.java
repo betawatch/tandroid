@@ -1,93 +1,42 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class w78 extends FrameLayout {
-    public long a;
-    public TL_stars.starGiftAttributeBackdrop b;
-    public TL_stars.starGiftAttributePattern c;
-    public final FrameLayout d;
-    public final e05 e;
-    public final ne0 f;
-    public final i05 h;
-    public TLRPC.Document n;
+public final class w78 extends gdc {
+    public static final /* synthetic */ int b = 0;
 
-    public w78(ysb ysbVar, Context context, boolean z) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        e05 e05Var = new e05(frameLayout, ysbVar, false);
-        this.e = e05Var;
-        frameLayout.setBackground(e05Var);
-        addView(frameLayout, uxe.e(-1, -1, nr7.D1));
-        f4f.b(frameLayout, 0.025f, 1.25f);
-        ne0 ne0Var = new ne0(context);
-        this.f = ne0Var;
-        frameLayout.addView(ne0Var, uxe.d(80, 80.0f, 17, 0.0f, 12.0f, 0.0f, 12.0f));
-        if (!z) {
-            this.h = null;
-            return;
-        }
-        i05 i05Var = new i05(context);
-        this.h = i05Var;
-        addView(i05Var, uxe.d(-2, -2.0f, 53, 0.0f, 2.0f, 1.0f, 0.0f));
+    static {
+        gdc.h(new w78());
     }
 
-    public final void a(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        int i2;
-        int i3;
-        this.a = tL_starGiftUnique.id;
-        if (i % 3 == 1) {
-            i3 = gl.M(4.0f);
-            i2 = gl.M(4.0f);
-        } else {
-            i2 = 0;
-            i3 = 0;
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        x78 x78Var = (x78) view;
+        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) hdcVar.H;
+        h05 h05Var = x78Var.h;
+        d05 d05Var = x78Var.e;
+        x78Var.a = savedStarGift.gift.id;
+        x78Var.setPadding(0, 0, 0, 0);
+        x78Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
+        x78Var.b = (TL_stars.starGiftAttributeBackdrop) j2b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        x78Var.c = (TL_stars.starGiftAttributePattern) j2b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
+        d05Var.d(x78Var.b);
+        d05Var.e(x78Var.c);
+        if (h05Var != null) {
+            h05Var.setBackdrop(x78Var.b);
+            String concat = "#".concat(ue6.E(savedStarGift.gift.num, ','));
+            h05Var.b = concat;
+            h05Var.a.h(9, concat, false);
         }
-        setPadding(i3, 0, i2, 0);
-        c(tL_starGiftUnique.getDocument(), tL_starGiftUnique);
-        this.b = (TL_stars.starGiftAttributeBackdrop) i2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        this.c = (TL_stars.starGiftAttributePattern) i2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.b;
-        e05 e05Var = this.e;
-        e05Var.d(stargiftattributebackdrop);
-        e05Var.e(this.c);
+        x78Var.b(hdcVar.e, false);
     }
 
-    public final void b(boolean z, boolean z2) {
-        this.e.f(z, z2);
-        float f = z ? 0.9f : 1.0f;
-        ne0 ne0Var = this.f;
-        if (z2) {
-            ne0Var.animate().scaleX(f).scaleY(f).start();
-            return;
-        }
-        ne0Var.animate().cancel();
-        ne0Var.setScaleX(f);
-        ne0Var.setScaleY(f);
-    }
-
-    public final void c(TLRPC.Document document, TL_stars.StarGift starGift) {
-        ne0 ne0Var = this.f;
-        if (document == null) {
-            ne0Var.b();
-            this.n = null;
-        } else {
-            if (this.n == document) {
-                return;
-            }
-            this.n = document;
-            TLRPC.PhotoSize x = vd4.x(document.thumbs, gl.M(100.0f), false, null, false);
-            ne0Var.k(jq5.b(document), "100_100", jq5.c(x, document), "100_100", sq3.f(document, ctb.a7, 0.3f, null), starGift);
-        }
-    }
-
-    public long getGiftId() {
-        return this.a;
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new x78(atbVar, context, true);
     }
 }

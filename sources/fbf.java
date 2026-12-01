@@ -1,14 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class fbf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                s5d.j(mm9.j(i2, "at index "));
-                return;
-            }
+public final class fbf implements xaf {
+    public final ArrayList a;
+
+    public fbf(Context context, taf tafVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        tafVar.getClass();
+        arrayList.add(new ccf(context, tafVar));
+    }
+
+    @Override // xaf
+    public final void a(qob qobVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((xaf) obj).a(qobVar);
         }
     }
 }

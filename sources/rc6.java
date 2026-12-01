@@ -1,29 +1,70 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class rc6 extends edc {
-    public static final /* synthetic */ int b = 0;
+public final class rc6 extends FrameLayout {
+    public final oc6 a;
+    public final ne0 b;
+    public final bc0 c;
+    public final ImageView d;
+    public final pc6 e;
+    public tc6 f;
 
-    static {
-        edc.h(new rc6());
+    public rc6(Context context) {
+        super(context);
+        g4f.a(this);
+        oc6 oc6Var = new oc6(this, context);
+        this.a = oc6Var;
+        oc6Var.setOrientation(0);
+        addView(oc6Var, vxe.d(-2, -2.0f, or7.D1, 0.0f, 0.0f, 6.0f, 0.0f));
+        this.c = new bc0((atb) null);
+        ne0 ne0Var = new ne0(context);
+        this.b = ne0Var;
+        ne0Var.setRoundRadius(gl.M(11.0f));
+        oc6Var.addView(ne0Var, vxe.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setVisibility(8);
+        oc6Var.addView(imageView, vxe.t(18, 18, 19, 0, 0, 3, 0));
+        pc6 pc6Var = new pc6(context);
+        this.e = pc6Var;
+        pc6Var.setLines(1);
+        pc6Var.setSingleLine();
+        pc6Var.setTextColor(-1);
+        pc6Var.setTextSize(1, 14.0f);
+        pc6Var.setTypeface(gl.o());
+        oc6Var.addView(pc6Var, vxe.t(-2, -2, 16, 0, 0, 7, 0));
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        ((sc6) view).set((uc6) fdcVar.H);
-    }
-
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new sc6(context);
-    }
-
-    @Override // edc
-    public final boolean e(fdc fdcVar, fdc fdcVar2) {
-        return fdcVar.H == fdcVar2.H;
+    public void set(tc6 tc6Var) {
+        this.f = tc6Var;
+        long j = tc6Var.b;
+        int i = dgc.t0;
+        ne0 ne0Var = this.b;
+        bc0 bc0Var = this.c;
+        if (j >= 0) {
+            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(tc6Var.b));
+            bc0Var.q(X1);
+            ne0Var.g(X1, bc0Var);
+        } else {
+            TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-tc6Var.b));
+            bc0Var.p(M0);
+            ne0Var.g(M0, bc0Var);
+        }
+        int i2 = tc6Var.e;
+        ImageView imageView = this.d;
+        if (i2 > 0) {
+            imageView.setImageDrawable(new se1(getContext(), tc6Var.e));
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
+        }
+        this.e.setText(bh3.k(dgc.t0, tc6Var.b));
+        this.a.invalidate();
     }
 }

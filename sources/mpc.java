@@ -1,23 +1,22 @@
 // default package
 
-import android.content.Context;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class mpc extends xs8 {
-    public final /* synthetic */ spc W;
+public final class mpc implements RendererCommon.RendererEvents {
+    public final /* synthetic */ vpc a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mpc(spc spcVar, Context context, float f, float f2) {
-        super(context, f, f2);
-        this.W = spcVar;
+    public mpc(vpc vpcVar) {
+        this.a = vpcVar;
     }
 
-    @Override // xs8
-    public final int[] getFloatingViewLocation() {
-        int[] iArr = new int[2];
-        spc spcVar = this.W;
-        spcVar.Z.getLocationOnScreen(iArr);
-        return new int[]{iArr[0], iArr[1], spcVar.Z.getMeasuredWidth()};
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        gl.d3(new lpc(this, (byte) 0));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

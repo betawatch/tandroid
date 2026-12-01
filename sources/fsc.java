@@ -1,36 +1,103 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fsc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ksc b;
-    public final /* synthetic */ int c;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ fsc(ksc kscVar, int i, byte b) {
-        this.a = b;
-        this.b = kscVar;
-        this.c = i;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class fsc extends kj5 {
+    public final /* synthetic */ byte X0 = 1;
+    public final Object Y0;
+    public final Object Z0;
+
+    public fsc(Activity activity) {
+        super(activity, 3);
+        this.Y0 = new t69[2];
+        this.Z0 = new int[2];
+        q(true);
+        this.L = Layout.Alignment.ALIGN_NORMAL;
+        this.d = 3200L;
+        this.U = true;
+        this.e = true;
+        n(8.0f, 6.0f, 10.0f, 6.0f);
+        this.v0 = 0.0f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i = 0;
+        while (i < 2) {
+            ((t69[]) this.Y0)[i] = new t69(i == 0 ? R.raw.ticks_single : R.raw.ticks_double, gl.M(24.0f), gl.M(24.0f));
+            ((t69[]) this.Y0)[i].setCallback(this);
+            if (i > 0) {
+                spannableStringBuilder.append((CharSequence) "\n");
+            }
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) "x");
+            spannableStringBuilder.setSpan(new wh2(((t69[]) this.Y0)[i]), length, spannableStringBuilder.length(), 33);
+            spannableStringBuilder.append((CharSequence) ue6.M0(i == 0 ? 2131749044 : 2131749045, null));
+            i++;
+        }
+        u(spannableStringBuilder);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ksc kscVar = this.b;
-        switch (b) {
+    @Override // kj5
+    public final void c(Canvas canvas, float f) {
+        switch (this.X0) {
             case 0:
-                gl.d3(new fsc(kscVar, i, (byte) 2));
-                break;
-            case 1:
-                gl.d3(new fsc(kscVar, i, (byte) 3));
-                break;
-            case 2:
-                kscVar.c(i);
+                Paint paint = (Paint) this.Y0;
+                roc rocVar = (roc) this.Z0;
+                paint.setShader(rocVar.b().getShader());
+                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.G.getAlpha(), rocVar.b().getAlpha()) * f), 31);
+                canvas.drawPath(this.F0, paint);
+                if (rocVar.e) {
+                    paint.setShader(((Paint) rocVar.d.a).getShader());
+                    canvas.drawPath(this.F0, paint);
+                }
+                canvas.restore();
                 break;
             default:
-                kscVar.a(i);
+                super.c(canvas, f);
                 break;
+        }
+    }
+
+    @Override // kj5, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.X0) {
+            case 0:
+                ((roc) this.Z0).d(getX(), getY());
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // kj5, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.X0) {
+            case 1:
+                t69[] t69VarArr = (t69[]) this.Y0;
+                return (t69VarArr != null && (drawable == t69VarArr[0] || drawable == t69VarArr[1])) || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    public fsc(Activity activity, int i, roc rocVar, boolean z) {
+        super(activity, i);
+        Paint paint = new Paint(1);
+        this.Y0 = paint;
+        this.Z0 = rocVar;
+        rocVar.a(this);
+        paint.setPathEffect(new CornerPathEffect(this.w));
+        if (z) {
+            j(true);
         }
     }
 }

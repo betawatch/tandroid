@@ -1,66 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class qyc extends LinearLayout implements vsb {
-    public final ysb a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
+public final class qyc extends gdc {
+    public static final /* synthetic */ int b = 0;
 
-    public qyc(Context context, ysb ysbVar) {
-        super(context);
-        setOrientation(0);
-        this.a = ysbVar;
-        setPadding(gl.M(20.0f), 0, gl.M(13.0f), 0);
-        LinearLayout i = mm9.i(context, 1);
-        i.setPadding(0, gl.M(10.0f), 0, gl.M(10.0f));
-        addView(i, uxe.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(gl.o1("fonts/rmono.ttf"));
-        TextView m = yo8.m(i, textView, uxe.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        i.addView(m, uxe.t(-1, -2, 55, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.attach_arrow_right);
-        addView(imageView, uxe.t(21, 21, 21, 9, 0, 0, 0));
-        updateColors();
+    static {
+        gdc.h(new qyc());
     }
 
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.z6));
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        ryc rycVar = (ryc) view;
+        String charSequence = hdcVar.m.toString();
+        long j = hdcVar.C;
+        int i = hdcVar.A;
+        boolean z2 = hdcVar.r;
+        TextView textView = rycVar.c;
+        TextView textView2 = rycVar.b;
+        textView2.setText(myc.a0(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131748525, null));
+            spannableStringBuilder.setSpan(new de6(gl.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
+        } else {
+            spannableStringBuilder.append((CharSequence) c.w(j, false));
+        }
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(ue6.V(null, null, 2131742671, spannableStringBuilder, ue6.Q(i)));
+        }
+        textView.setText(spannableStringBuilder);
+        textView2.setAlpha(z2 ? 0.5f : 1.0f);
+        textView.setAlpha(z2 ? 0.5f : 1.0f);
+        rycVar.d.setAlpha(z2 ? 0.5f : 1.0f);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // vsb
-    public final void updateColors() {
-        int i = ctb.G6;
-        ysb ysbVar = this.a;
-        this.b.setTextColor(ctb.v0(i, ysbVar));
-        int i2 = ctb.z6;
-        this.c.setTextColor(ctb.v0(i2, ysbVar));
-        this.d.setColorFilter(new PorterDuffColorFilter(ctb.v0(i2, ysbVar), PorterDuff.Mode.SRC_IN));
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new ryc(context, atbVar);
     }
 }

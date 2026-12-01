@@ -1,33 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class a6d {
-    public final ArrayList a = new ArrayList();
+public final class a6d implements j85 {
+    public final /* synthetic */ b6d a;
+    public final /* synthetic */ k6d b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ byte[] d;
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
-                break;
-            }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else {
-                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                    return false;
-                }
-                this.a.remove(i3);
-            }
-        }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
-        }
-        return true;
+    public a6d(b6d b6dVar, k6d k6dVar, long j, byte[] bArr) {
+        this.a = b6dVar;
+        this.b = k6dVar;
+        this.c = j;
+        this.d = bArr;
+    }
+
+    @Override // j85
+    public final void a() {
+        this.b.b(5, null, this.c);
+    }
+
+    @Override // j85
+    public final void b() {
+        this.b.b(3, null, this.c);
     }
 }

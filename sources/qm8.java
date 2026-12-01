@@ -1,51 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qm8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zm8 b;
+public final class qm8 extends bm8 {
+    public final gn d;
+    public final y69 e;
+    public final qm0 f;
+    public float h;
 
-    public /* synthetic */ qm8(zm8 zm8Var, boolean z) {
-        this.a = (byte) 0;
-        this.b = zm8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zm8 zm8Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new qm8(zm8Var, (byte) 3));
-                yc2 yc2Var = zm8Var.M;
-                if (yc2Var != null) {
-                    yc2Var.setVisibility(0);
-                    yc2 yc2Var2 = zm8Var.M;
-                    yc2Var2.d6 = null;
-                    yc2Var2.invalidate();
-                }
-                hu1 hu1Var = zm8Var.f0;
-                if (hu1Var != null) {
-                    gl.d3(hu1Var);
-                    zm8Var.f0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                zm8Var.b(false);
-                break;
-            case 2:
-                zm8Var.b(false);
-                break;
-            default:
-                zm8Var.c();
-                break;
+    public qm8(View view, atb atbVar) {
+        super(atbVar);
+        y69 y69Var = new y69(view);
+        this.e = y69Var;
+        y69Var.d(null, true, false);
+        y69Var.t = 650.0f;
+        y69Var.e(false, 0.69f);
+        y69Var.p.setStrokeWidth(gl.M(1.5f));
+        this.f = new qm0(260L, view, q53.h);
+        gn gnVar = new gn(true, false, false);
+        this.d = gnVar;
+        gnVar.x(gl.o());
+        gnVar.w(gl.M(13.0f));
+        gnVar.b = 17;
+        int v0 = etb.v0(etb.i6, atbVar);
+        if (this.b != v0) {
+            etb.F1(this.a, v0, false);
+            this.b = v0;
         }
     }
 
-    public /* synthetic */ qm8(zm8 zm8Var, byte b) {
-        this.a = b;
-        this.b = zm8Var;
+    @Override // bm8
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        this.d.C = i;
+    }
+
+    public final float b() {
+        return this.f.e;
+    }
+
+    public final void c(int i) {
+        this.d.u(i);
+        this.e.o = i;
+    }
+
+    public final void d(float f) {
+        if (this.h != f) {
+            this.h = f;
+            Rect bounds = getBounds();
+            int i = (int) this.h;
+            this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float f = this.f.e;
+        if (f < 1.0f) {
+            is3.b(canvas, this.d, 1.0f - f);
+        }
+        if (f > 0.0f) {
+            float exactCenterX = getBounds().exactCenterX();
+            float exactCenterY = getBounds().exactCenterY();
+            canvas.save();
+            canvas.scale(f, f, exactCenterX, exactCenterY);
+            this.e.a(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // bm8, android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        Rect bounds = getBounds();
+        int i = (int) this.h;
+        this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
+        int M = gl.M(11.0f);
+        int centerX = rect.centerX();
+        int centerY = rect.centerY();
+        this.e.f(centerX - M, centerY - M, centerX + M, centerY + M);
     }
 }

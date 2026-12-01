@@ -2,169 +2,136 @@
 
 import android.content.Context;
 import android.graphics.PointF;
-import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class c86 extends uc9 {
-    public static final boolean q;
-    public PointF k;
-    public final DisplayMetrics l;
-    public float n;
-    public final LinearInterpolator i = new LinearInterpolator();
-    public final DecelerateInterpolator j = new DecelerateInterpolator();
-    public boolean m = false;
-    public int o = 0;
-    public int p = 0;
+public class c86 extends vc9 {
+    public final LinearInterpolator i;
+    public final DecelerateInterpolator j;
+    public final float k;
+    public int l;
+    public int m;
+    public final byte n;
+    public final float o;
+    public int p;
 
-    static {
-        boolean z = r11.a;
-        q = true;
+    /* JADX WARN: Multi-variable type inference failed */
+    public c86(Context context, int i) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = 1.0f;
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+        this.n = i;
     }
 
-    public c86(Context context) {
-        this.l = context.getResources().getDisplayMetrics();
+    @Override // vc9
+    public final PointF a(int i) {
+        kc9 kc9Var = this.c;
+        if (kc9Var instanceof a86) {
+            return ((a86) kc9Var).D0(i);
+        }
+        return null;
     }
 
-    @Override // uc9
-    public final void d(int i, int i2, tc9 tc9Var) {
-        PointF pointF;
+    @Override // vc9
+    public final void d(int i, int i2, uc9 uc9Var) {
         if (this.b.y.r() == 0) {
             h();
             return;
         }
-        if (q && (pointF = this.k) != null && (pointF.x * i < 0.0f || pointF.y * i2 < 0.0f)) {
-            qmb.g("Scroll happened in the opposite direction of the target. Some calculations are wrong");
-            return;
-        }
-        int i3 = this.o;
+        int i3 = this.l;
         int i4 = i3 - i;
         if (i3 * i4 <= 0) {
             i4 = 0;
         }
-        this.o = i4;
-        int i5 = this.p;
+        this.l = i4;
+        int i5 = this.m;
         int i6 = i5 - i2;
         int i7 = i5 * i6 > 0 ? i6 : 0;
-        this.p = i7;
+        this.m = i7;
         if (i4 == 0 && i7 == 0) {
-            q(tc9Var);
-        }
-    }
-
-    @Override // uc9
-    public final void f() {
-        this.p = 0;
-        this.o = 0;
-        this.k = null;
-    }
-
-    @Override // uc9
-    public void g(View view, tc9 tc9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            tc9Var.b(-j, -k, m, this.j);
-        }
-    }
-
-    public int i(int i, int i2, int i3, int i4, int i5) {
-        if (i5 == -1) {
-            return i3 - i;
-        }
-        if (i5 != 0) {
-            if (i5 == 1) {
-                return i4 - i2;
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                uc9Var.d = this.a;
+                h();
+            } else {
+                vc9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                uc9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
             }
-            ue6.j("snap preference should be one of the constants defined in SmoothScroller, starting with SNAP_");
-            return 0;
         }
-        int i6 = i3 - i;
-        if (i6 > 0) {
-            return i6;
-        }
-        int i7 = i4 - i2;
-        if (i7 < 0) {
-            return i7;
-        }
-        return 0;
     }
 
-    public final int j(int i, View view) {
-        jc9 jc9Var = this.c;
-        if (jc9Var == null || !jc9Var.d()) {
-            return 0;
-        }
-        kc9 kc9Var = (kc9) view.getLayoutParams();
-        return i(jc9.w(view) - ((ViewGroup.MarginLayoutParams) kc9Var).leftMargin, jc9.x(view) + ((ViewGroup.MarginLayoutParams) kc9Var).rightMargin, jc9Var.C(), jc9Var.m - jc9Var.D(), i);
+    @Override // vc9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
     }
 
-    public int k(int i, View view) {
-        jc9 jc9Var = this.c;
-        if (jc9Var == null || !jc9Var.e()) {
-            return 0;
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
+    
+        if (r0 >= 0) goto L18;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
+    @Override // vc9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, uc9 uc9Var) {
+        int i;
+        int ceil;
+        kc9 kc9Var = this.c;
+        if (kc9Var != null && kc9Var.e()) {
+            lc9 lc9Var = (lc9) view.getLayoutParams();
+            int y = kc9.y(view) - ((ViewGroup.MarginLayoutParams) lc9Var).topMargin;
+            int v = kc9.v(view) + ((ViewGroup.MarginLayoutParams) lc9Var).bottomMargin;
+            int B = (kc9Var.n - kc9Var.B()) - kc9Var.E();
+            int i2 = v - y;
+            byte b = this.n;
+            int E = b == 2 ? kc9Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (kc9Var.E() + this.p) - gl.M(88.0f);
+            int i3 = i2 + E;
+            i = E - y;
+            if (i <= 0) {
+                i = i3 - v;
+            }
+            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+            if (ceil <= 0) {
+                uc9Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
+                return;
+            } else {
+                i();
+                return;
+            }
         }
-        kc9 kc9Var = (kc9) view.getLayoutParams();
-        return i(jc9.y(view) - ((ViewGroup.MarginLayoutParams) kc9Var).topMargin, jc9.v(view) + ((ViewGroup.MarginLayoutParams) kc9Var).bottomMargin, jc9Var.E(), jc9Var.n - jc9Var.B(), i);
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (ceil <= 0) {
+        }
     }
 
-    public float l(DisplayMetrics displayMetrics) {
-        return 25.0f / displayMetrics.densityDpi;
+    @Override // vc9
+    public void e() {
     }
 
-    public int m(int i) {
-        return (int) Math.ceil(n(i) / 0.3356d);
+    public void i() {
     }
 
-    public int n(int i) {
-        float abs = Math.abs(i);
-        if (!this.m) {
-            this.n = l(this.l);
-            this.m = true;
-        }
-        return (int) Math.ceil(abs * this.n);
-    }
-
-    public final int o() {
-        PointF pointF = this.k;
-        if (pointF == null) {
-            return 0;
-        }
-        float f = pointF.x;
-        if (f != 0.0f) {
-            return f > 0.0f ? 1 : -1;
-        }
-        return 0;
-    }
-
-    public int p() {
-        PointF pointF = this.k;
-        if (pointF == null) {
-            return 0;
-        }
-        float f = pointF.y;
-        if (f != 0.0f) {
-            return f > 0.0f ? 1 : -1;
-        }
-        return 0;
-    }
-
-    public void q(tc9 tc9Var) {
-        PointF a = a(this.a);
-        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-            tc9Var.d = this.a;
-            h();
-            return;
-        }
-        uc9.b(a);
-        this.k = a;
-        this.o = (int) (a.x * 10000.0f);
-        this.p = (int) (a.y * 10000.0f);
-        tc9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.i);
+    /* JADX WARN: Multi-variable type inference failed */
+    public c86(Context context, int i, float f) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = f;
+        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
+        this.n = i;
     }
 }

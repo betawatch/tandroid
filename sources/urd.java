@@ -1,19 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class urd implements gv7 {
-    public static final urd a = new urd();
+public final class urd extends hsd {
+    public final transient hsd r;
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+    public urd(hsd hsdVar) {
+        super((byte) 4);
+        this.r = hsdVar;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // hsd, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        hsd hsdVar = this.r;
+        yaf.a(i, hsdVar.size());
+        return hsdVar.get((hsdVar.size() - 1) - i);
+    }
+
+    @Override // hsd, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
         }
-        throw null;
+        return -1;
+    }
+
+    @Override // hsd, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // hsd
+    public final hsd y() {
+        return this.r;
+    }
+
+    @Override // hsd, java.util.List
+    /* renamed from: z */
+    public final hsd subList(int i, int i2) {
+        hsd hsdVar = this.r;
+        yaf.b(i, i2, hsdVar.size());
+        return hsdVar.subList(hsdVar.size() - i2, hsdVar.size() - i).y();
     }
 }

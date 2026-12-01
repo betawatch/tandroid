@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class yd2 {
     public static int R;
@@ -42,7 +42,7 @@ public final class yd2 {
     public boolean x;
     public int y;
     public zd2 z;
-    public gl6 d = new gl6();
+    public fl6 d = new fl6();
     public final ArrayList e = new ArrayList();
     public final ArrayList f = new ArrayList();
     public final ArrayList g = new ArrayList();
@@ -62,7 +62,7 @@ public final class yd2 {
     public final ArrayList H = new ArrayList();
     public final HashSet K = new HashSet();
     public final HashSet L = new HashSet();
-    public final gl6 P = new gl6();
+    public final fl6 P = new fl6();
     public final wd2 Q = new wd2(this);
 
     public static boolean E(TLRPC.GroupCallParticipant groupCallParticipant, boolean z, yd2 yd2Var) {
@@ -75,7 +75,7 @@ public final class yd2 {
             return sharedInstance.getVideoState(z) == 2;
         }
         zd2 zd2Var2 = yd2Var.A;
-        if ((zd2Var2 != null && zd2Var2.a == groupCallParticipant) || (((zd2Var = yd2Var.z) != null && zd2Var.a == groupCallParticipant) || yd2Var.d.f(a87.B1(groupCallParticipant.peer)) != null)) {
+        if ((zd2Var2 != null && zd2Var2.a == groupCallParticipant) || (((zd2Var = yd2Var.z) != null && zd2Var.a == groupCallParticipant) || yd2Var.d.f(z77.B1(groupCallParticipant.peer)) != null)) {
             if (z) {
                 return groupCallParticipant.presentation != null;
             }
@@ -207,12 +207,12 @@ public final class yd2 {
                             return -1;
                         }
                         if (i10 == 0) {
-                            long B1 = a87.B1(groupCallParticipant2.peer);
+                            long B1 = z77.B1(groupCallParticipant2.peer);
                             long j = i3;
                             if (B1 == j) {
                                 return -1;
                             }
-                            if (a87.B1(groupCallParticipant3.peer) != j) {
+                            if (z77.B1(groupCallParticipant3.peer) != j) {
                                 if (w) {
                                     long j2 = groupCallParticipant2.raise_hand_rating;
                                     long j3 = groupCallParticipant3.raise_hand_rating;
@@ -256,7 +256,7 @@ public final class yd2 {
                     o(groupCallParticipant3, false);
                     c = c3;
                     z = z2;
-                    this.d.l(a87.B1(groupCallParticipant3.peer));
+                    this.d.l(z77.B1(groupCallParticipant3.peer));
                     i2 = 5000;
                     arrayList.remove(5000);
                 }
@@ -386,12 +386,12 @@ public final class yd2 {
             togglegroupcallrecord.video_portrait = i == 1;
         }
         ConnectionsManager.getInstance(this.C.a).sendRequest(togglegroupcallrecord, new td2(this, b));
-        nr7.f(this.C.a).k(nr7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
+        or7.f(this.C.a).k(or7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
     }
 
     public final void D() {
         B();
-        nr7.f(this.C.a).k(nr7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE, 0L);
+        or7.f(this.C.a).k(or7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE, 0L);
     }
 
     public final void a(long j) {
@@ -405,7 +405,7 @@ public final class yd2 {
             this.j.add(Long.valueOf(j));
             this.o.remove(Long.valueOf(j));
             B();
-            nr7.f(this.C.a).k(nr7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
+            or7.f(this.C.a).k(or7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
         }
     }
 
@@ -439,7 +439,7 @@ public final class yd2 {
             this.e.add(tL_groupCallParticipant);
             B();
             if (z) {
-                nr7.f(this.C.a).k(nr7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
+                or7.f(this.C.a).k(or7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
             }
         }
     }
@@ -480,7 +480,7 @@ public final class yd2 {
         this.M = null;
         if (this.I != 0 && System.currentTimeMillis() - this.I >= 1500) {
             if (r11.a) {
-                ae4.b("QUEUE GROUP CALL UPDATES WAIT TIMEOUT - CHECK QUEUE");
+                zd4.b("QUEUE GROUP CALL UPDATES WAIT TIMEOUT - CHECK QUEUE");
             }
             s();
         }
@@ -553,7 +553,7 @@ public final class yd2 {
 
     public final long i() {
         TLRPC.Peer peer = this.J;
-        return peer != null ? a87.B1(peer) : bgc.h(this.C.a).e();
+        return peer != null ? z77.B1(peer) : dgc.h(this.C.a).e();
     }
 
     public final boolean k() {
@@ -632,15 +632,15 @@ public final class yd2 {
         TLRPC.GroupCallParticipant groupCallParticipant3 = (TLRPC.GroupCallParticipant) this.d.f(i());
         boolean isEmpty = TextUtils.isEmpty(str);
         ArrayList arrayList2 = this.e;
-        gl6 gl6Var = null;
+        fl6 fl6Var = null;
         if (isEmpty) {
             int m = this.d.m();
-            gl6 gl6Var2 = this.d;
+            fl6 fl6Var2 = this.d;
             if (m != 0) {
-                this.d = new gl6();
-                gl6Var = gl6Var2;
+                this.d = new fl6();
+                fl6Var = fl6Var2;
             } else {
-                gl6Var2.b();
+                fl6Var2.b();
             }
             arrayList2.clear();
             this.p.clear();
@@ -662,7 +662,7 @@ public final class yd2 {
         }
         long elapsedRealtime = SystemClock.elapsedRealtime();
         boolean z3 = false;
-        nr7.f(this.C.a).k(nr7.A2, Long.valueOf(elapsedRealtime));
+        or7.f(this.C.a).k(or7.A2, Long.valueOf(elapsedRealtime));
         int size = arrayList.size();
         int i3 = 0;
         boolean z4 = false;
@@ -682,7 +682,7 @@ public final class yd2 {
                 groupCallParticipant = groupCallParticipant3;
                 z4 = z4;
             }
-            TLRPC.GroupCallParticipant groupCallParticipant4 = (TLRPC.GroupCallParticipant) this.d.f(a87.B1(groupCallParticipant.peer));
+            TLRPC.GroupCallParticipant groupCallParticipant4 = (TLRPC.GroupCallParticipant) this.d.f(z77.B1(groupCallParticipant.peer));
             if (groupCallParticipant4 != null) {
                 arrayList2.remove(groupCallParticipant4);
                 o(groupCallParticipant4, z3);
@@ -696,7 +696,7 @@ public final class yd2 {
                 if (elapsedRealtime != groupCallParticipant.lastVisibleDate) {
                     groupCallParticipant.active_date = max2;
                 }
-            } else if (gl6Var != null && (groupCallParticipant2 = (TLRPC.GroupCallParticipant) gl6Var.f(a87.B1(groupCallParticipant.peer))) != null) {
+            } else if (fl6Var != null && (groupCallParticipant2 = (TLRPC.GroupCallParticipant) fl6Var.f(z77.B1(groupCallParticipant.peer))) != null) {
                 if (groupCallParticipant2.self) {
                     max = groupCallParticipant2.active_date;
                     groupCallParticipant.lastTypingDate = max;
@@ -710,7 +710,7 @@ public final class yd2 {
                 } else {
                     groupCallParticipant.active_date = groupCallParticipant2.active_date;
                 }
-                this.d.k(a87.B1(groupCallParticipant.peer), groupCallParticipant);
+                this.d.k(z77.B1(groupCallParticipant.peer), groupCallParticipant);
                 arrayList2.add(groupCallParticipant);
                 o(groupCallParticipant, true);
                 i3++;
@@ -718,7 +718,7 @@ public final class yd2 {
                 z4 = z4;
             }
             z2 = z3;
-            this.d.k(a87.B1(groupCallParticipant.peer), groupCallParticipant);
+            this.d.k(z77.B1(groupCallParticipant.peer), groupCallParticipant);
             arrayList2.add(groupCallParticipant);
             o(groupCallParticipant, true);
             i3++;
@@ -730,14 +730,14 @@ public final class yd2 {
             this.b.participants_count = this.d.m();
         }
         B();
-        nr7 f = nr7.f(this.C.a);
+        or7 f = or7.f(this.C.a);
         Long valueOf = Long.valueOf(this.c);
         Long valueOf2 = Long.valueOf(this.b.id);
         Object[] objArr = new Object[3];
         objArr[z5 ? 1 : 0] = valueOf;
         objArr[1] = valueOf2;
         objArr[2] = Boolean.FALSE;
-        f.k(nr7.v2, objArr);
+        f.k(or7.v2, objArr);
         x();
     }
 
@@ -799,10 +799,10 @@ public final class yd2 {
             this.s = null;
             l(true);
         }
-        eyb.a(this.b, groupCall);
+        gyb.a(this.b, groupCall);
         this.b = groupCall;
         this.w = this.b.record_start_date != 0;
-        nr7.f(this.C.a).k(nr7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
+        or7.f(this.C.a).k(or7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
     }
 
     public final void q(TL_update.TL_updateGroupCallParticipants tL_updateGroupCallParticipants, boolean z) {
@@ -845,7 +845,7 @@ public final class yd2 {
                     }
                     if (i4 < i2) {
                         if (r11.a) {
-                            ae4.b("ignore processParticipantsUpdate because of version");
+                            zd4.b("ignore processParticipantsUpdate because of version");
                             return;
                         }
                         return;
@@ -859,7 +859,7 @@ public final class yd2 {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         ArrayList arrayList = this.e;
         int i6 = !arrayList.isEmpty() ? ((TLRPC.GroupCallParticipant) m00.g(1, arrayList)).date : 0;
-        nr7.f(this.C.a).k(nr7.A2, Long.valueOf(elapsedRealtime));
+        or7.f(this.C.a).k(or7.A2, Long.valueOf(elapsedRealtime));
         int size2 = tL_updateGroupCallParticipants.participants.size();
         long j3 = 0;
         int i7 = 0;
@@ -872,9 +872,9 @@ public final class yd2 {
             long j4 = j2;
             TLRPC.GroupCallParticipant groupCallParticipant = tL_updateGroupCallParticipants.participants.get(i7);
             boolean z8 = z2;
-            long B1 = a87.B1(groupCallParticipant.peer);
+            long B1 = z77.B1(groupCallParticipant.peer);
             if (r11.a) {
-                StringBuilder o = yo8.o(B1, "process participant ", " left = ");
+                StringBuilder o = zo8.o(B1, "process participant ", " left = ");
                 o.append(groupCallParticipant.left);
                 o.append(" versioned ");
                 o.append(groupCallParticipant.versioned);
@@ -889,11 +889,11 @@ public final class yd2 {
             boolean z9 = groupCallParticipant.left;
             int i8 = size2;
             long j5 = i5;
-            gl6 gl6Var = this.P;
+            fl6 fl6Var = this.P;
             if (z9) {
                 if (groupCallParticipant2 == null && tL_updateGroupCallParticipants.version == this.b.version) {
                     if (r11.a) {
-                        ae4.b("unknowd participant left, reload call");
+                        zd4.b("unknowd participant left, reload call");
                     }
                     z3 = z8;
                 }
@@ -902,18 +902,18 @@ public final class yd2 {
                     o(groupCallParticipant2, false);
                     arrayList.remove(groupCallParticipant2);
                     this.g.remove(groupCallParticipant2);
-                    if (gl6Var.g(B1, null) != null) {
+                    if (fl6Var.g(B1, null) != null) {
                         k5 k5Var = this.C;
                         if (B1 > j4) {
                             j = elapsedRealtime;
                             TLRPC.User X1 = fg7.s1(k5Var.a).X1(Long.valueOf(B1));
-                            et2.w(yo8.o(B1, "left remove from speaking ", " "), X1 == null ? null : X1.first_name, "GroupCall");
+                            et2.w(zo8.o(B1, "left remove from speaking ", " "), X1 == null ? null : X1.first_name, "GroupCall");
                         } else {
                             j = elapsedRealtime;
                             TLRPC.Chat M0 = fg7.s1(k5Var.a).M0(Long.valueOf(-B1));
-                            et2.w(yo8.o(B1, "left remove from speaking ", " "), M0 == null ? null : M0.title, "GroupCall");
+                            et2.w(zo8.o(B1, "left remove from speaking ", " "), M0 == null ? null : M0.title, "GroupCall");
                         }
-                        gl6Var.l(B1);
+                        fl6Var.l(B1);
                         z6 = z8;
                     } else {
                         j = elapsedRealtime;
@@ -924,7 +924,7 @@ public final class yd2 {
                         if (i9 >= arrayList2.size()) {
                             break;
                         }
-                        if (a87.B1(((zd2) arrayList2.get(i9)).a.peer) == a87.B1(groupCallParticipant2.peer)) {
+                        if (z77.B1(((zd2) arrayList2.get(i9)).a.peer) == z77.B1(groupCallParticipant2.peer)) {
                             arrayList2.remove(i9);
                             i9--;
                         }
@@ -950,18 +950,18 @@ public final class yd2 {
                 }
                 if (groupCallParticipant2 != null) {
                     if (r11.a) {
-                        ae4.b("new participant, update old");
+                        zd4.b("new participant, update old");
                     }
                     groupCallParticipant2.muted = groupCallParticipant.muted;
-                    if (groupCallParticipant.muted && gl6Var.g(B1, null) != null) {
-                        gl6Var.l(B1);
+                    if (groupCallParticipant.muted && fl6Var.g(B1, null) != null) {
+                        fl6Var.l(B1);
                         k5 k5Var2 = this.C;
                         if (B1 > j4) {
                             TLRPC.User X12 = fg7.s1(k5Var2.a).X1(Long.valueOf(B1));
-                            et2.w(yo8.o(B1, "muted remove from speaking ", " "), X12 == null ? null : X12.first_name, "GroupCall");
+                            et2.w(zo8.o(B1, "muted remove from speaking ", " "), X12 == null ? null : X12.first_name, "GroupCall");
                         } else {
                             TLRPC.Chat M02 = fg7.s1(k5Var2.a).M0(Long.valueOf(-B1));
-                            et2.w(yo8.o(B1, "muted remove from speaking ", " "), M02 == null ? null : M02.title, "GroupCall");
+                            et2.w(zo8.o(B1, "muted remove from speaking ", " "), M02 == null ? null : M02.title, "GroupCall");
                         }
                         z6 = z8;
                     }
@@ -1014,11 +1014,11 @@ public final class yd2 {
                         groupCall2.participants_count++;
                         if (tL_updateGroupCallParticipants.version == groupCall2.version) {
                             if (r11.a) {
-                                ae4.b("new participant, just joined, reload call");
+                                zd4.b("new participant, just joined, reload call");
                             }
                             z3 = true;
                         } else if (r11.a) {
-                            ae4.b("new participant, just joined");
+                            zd4.b("new participant, just joined");
                         }
                     }
                     if (groupCallParticipant.raise_hand_rating != j4) {
@@ -1072,15 +1072,15 @@ public final class yd2 {
             if (z5) {
                 B();
             }
-            nr7.f(this.C.a).k(nr7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.valueOf(z7), Long.valueOf(j3));
+            or7.f(this.C.a).k(or7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.valueOf(z7), Long.valueOf(j3));
         }
         if (z6) {
-            nr7.f(this.C.a).k(nr7.x2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
+            or7.f(this.C.a).k(or7.x2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
         }
     }
 
     public final void r(int i, ArrayList arrayList) {
-        nr7.f(this.C.a).k(nr7.A2, Long.valueOf(SystemClock.elapsedRealtime()));
+        or7.f(this.C.a).k(or7.A2, Long.valueOf(SystemClock.elapsedRealtime()));
         int size = arrayList.size();
         ArrayList arrayList2 = null;
         boolean z = false;
@@ -1105,7 +1105,7 @@ public final class yd2 {
         }
         if (z) {
             B();
-            nr7.f(this.C.a).k(nr7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
+            or7.f(this.C.a).k(or7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
         }
     }
 
@@ -1129,7 +1129,7 @@ public final class yd2 {
                     if (c == 1) {
                         if (this.I != 0 && (z || Math.abs(System.currentTimeMillis() - this.I) <= 1500)) {
                             if (r11.a) {
-                                ae4.b("HOLE IN GROUP CALL UPDATES QUEUE - will wait more time");
+                                zd4.b("HOLE IN GROUP CALL UPDATES QUEUE - will wait more time");
                             }
                             if (z) {
                                 this.I = System.currentTimeMillis();
@@ -1138,7 +1138,7 @@ public final class yd2 {
                             return;
                         }
                         if (r11.a) {
-                            ae4.b("HOLE IN GROUP CALL UPDATES QUEUE - reload participants");
+                            zd4.b("HOLE IN GROUP CALL UPDATES QUEUE - reload participants");
                         }
                         this.I = 0L;
                         arrayList.clear();
@@ -1151,7 +1151,7 @@ public final class yd2 {
             }
             arrayList.clear();
             if (r11.a) {
-                ae4.b("GROUP CALL UPDATES QUEUE PROCEED - OK");
+                zd4.b("GROUP CALL UPDATES QUEUE PROCEED - OK");
             }
         }
         this.I = 0L;
@@ -1168,7 +1168,7 @@ public final class yd2 {
         this.n.remove(Long.valueOf(j));
         this.j.remove(Long.valueOf(j));
         B();
-        nr7.f(this.C.a).k(nr7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
+        or7.f(this.C.a).k(or7.v2, Long.valueOf(this.c), Long.valueOf(this.b.id), Boolean.FALSE);
     }
 
     public final void v(k5 k5Var, long j, TL_phone.groupCall groupcall) {
@@ -1176,14 +1176,14 @@ public final class yd2 {
         this.C = k5Var;
         TLRPC.GroupCall groupCall = this.b;
         TLRPC.GroupCall groupCall2 = groupcall.call;
-        eyb.a(groupCall, groupCall2);
+        gyb.a(groupCall, groupCall2);
         this.b = groupCall2;
         int i = groupCall2.record_start_date;
         this.w = i != 0;
         int size = groupcall.participants.size();
         for (int i2 = 0; i2 < size; i2++) {
             TLRPC.GroupCallParticipant groupCallParticipant = groupcall.participants.get(i2);
-            this.d.k(a87.B1(groupCallParticipant.peer), groupCallParticipant);
+            this.d.k(z77.B1(groupCallParticipant.peer), groupCallParticipant);
             this.e.add(groupCallParticipant);
             o(groupCallParticipant, true);
         }
@@ -1199,7 +1199,7 @@ public final class yd2 {
     public final void w(k5 k5Var, TLRPC.GroupCall groupCall) {
         this.c = 0L;
         this.C = k5Var;
-        eyb.a(this.b, groupCall);
+        gyb.a(this.b, groupCall);
         this.b = groupCall;
         this.w = groupCall.record_start_date != 0;
         B();
@@ -1226,7 +1226,7 @@ public final class yd2 {
         if (inputPeer instanceof TLRPC.TL_inputPeerSelf) {
             TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
             this.J = tL_peerUser;
-            tL_peerUser.user_id = bgc.h(this.C.a).e();
+            tL_peerUser.user_id = dgc.h(this.C.a).e();
         } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
             TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
             this.J = tL_peerUser2;

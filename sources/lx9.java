@@ -1,7 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class lx9 {
-    public static final yn a = new yn("SafetyNet.API", new su5((byte) 21), new wn());
+public final class lx9 implements j56, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(lx9.class, Object.class, "b");
+    public volatile qt4 a;
+    public volatile Object b;
+
+    @Override // j56
+    public final Object getValue() {
+        Object obj = this.b;
+        pi5 pi5Var = pi5.d;
+        if (obj != pi5Var) {
+            return obj;
+        }
+        qt4 qt4Var = this.a;
+        if (qt4Var != null) {
+            Object invoke = qt4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, pi5Var, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != pi5Var) {
+                }
+            }
+            this.a = null;
+            return invoke;
+        }
+        return this.b;
+    }
+
+    public final String toString() {
+        return this.b != pi5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+    }
 }

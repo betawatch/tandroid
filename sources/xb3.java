@@ -11,7 +11,7 @@ import android.util.Pair;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class xb3 extends Handler {
     public final /* synthetic */ byte a = 1;
@@ -19,13 +19,13 @@ public final class xb3 extends Handler {
     public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xb3(cy6 cy6Var, Looper looper) {
+    public xb3(by6 by6Var, Looper looper) {
         super(looper);
-        this.c = cy6Var;
+        this.c = by6Var;
         this.b = false;
     }
 
-    public final boolean a(Message message, tv6 tv6Var) {
+    public final boolean a(Message message, sv6 sv6Var) {
         long min;
         yb3 yb3Var = (yb3) message.obj;
         if (yb3Var.b) {
@@ -33,17 +33,17 @@ public final class xb3 extends Handler {
             yb3Var.e = i;
             ((zb3) this.c).i.getClass();
             if (i <= 3) {
-                od6 od6Var = new od6(yb3Var.a, tv6Var.a, SystemClock.elapsedRealtime());
-                od6Var.d = tv6Var.b;
-                od6Var.e = tv6Var.c;
-                od6Var.f = SystemClock.elapsedRealtime() - yb3Var.c;
-                od6Var.g = tv6Var.d;
-                pd6 pd6Var = new pd6(od6Var);
-                qcf qcfVar = ((zb3) this.c).i;
+                nd6 nd6Var = new nd6(yb3Var.a, sv6Var.a, SystemClock.elapsedRealtime());
+                nd6Var.d = sv6Var.b;
+                nd6Var.e = sv6Var.c;
+                nd6Var.f = SystemClock.elapsedRealtime() - yb3Var.c;
+                nd6Var.g = sv6Var.d;
+                od6 od6Var = new od6(nd6Var);
+                rcf rcfVar = ((zb3) this.c).i;
                 int i2 = yb3Var.e;
-                qcfVar.getClass();
-                for (Throwable zl2Var = tv6Var.getCause() instanceof IOException ? (IOException) tv6Var.getCause() : new zl2(tv6Var.getCause()); zl2Var != null; zl2Var = zl2Var.getCause()) {
-                    if ((zl2Var instanceof p28) || (zl2Var instanceof FileNotFoundException) || (zl2Var instanceof ll5) || (zl2Var instanceof wd6) || ((zl2Var instanceof q83) && ((q83) zl2Var).a == 2008)) {
+                rcfVar.getClass();
+                for (Throwable zl2Var = sv6Var.getCause() instanceof IOException ? (IOException) sv6Var.getCause() : new zl2(sv6Var.getCause()); zl2Var != null; zl2Var = zl2Var.getCause()) {
+                    if ((zl2Var instanceof q28) || (zl2Var instanceof FileNotFoundException) || (zl2Var instanceof kl5) || (zl2Var instanceof vd6) || ((zl2Var instanceof q83) && ((q83) zl2Var).a == 2008)) {
                         min = -9223372036854775807L;
                         break;
                     }
@@ -51,9 +51,9 @@ public final class xb3 extends Handler {
                 min = Math.min((i2 - 1) * 1000, 5000);
                 if (min != -9223372036854775807L) {
                     synchronized (((zb3) this.c).o) {
-                        mi4 mi4Var = ((zb3) this.c).y;
-                        if (mi4Var != null) {
-                            ((mr5) mi4Var.b).c(pd6Var);
+                        li4 li4Var = ((zb3) this.c).y;
+                        if (li4Var != null) {
+                            ((lr5) li4Var.b).c(od6Var);
                         }
                     }
                     synchronized (this) {
@@ -77,46 +77,46 @@ public final class xb3 extends Handler {
     @Override // android.os.Handler
     public final void handleMessage(Message message) {
         Object obj;
-        pd6 pd6Var;
+        od6 od6Var;
         switch (this.a) {
             case 0:
                 yb3 yb3Var = (yb3) message.obj;
                 try {
                     int i = message.what;
                     if (i == 1) {
-                        obj = ((zb3) this.c).k.q((j74) yb3Var.d);
+                        obj = ((zb3) this.c).k.q((i74) yb3Var.d);
                     } else {
                         if (i != 2) {
                             throw new RuntimeException();
                         }
                         zb3 zb3Var = (zb3) this.c;
-                        sv6 p = zb3Var.k.p(zb3Var.l, (i74) yb3Var.d);
+                        rv6 p = zb3Var.k.p(zb3Var.l, (h74) yb3Var.d);
                         synchronized (((zb3) this.c).o) {
                             try {
-                                mi4 mi4Var = ((zb3) this.c).y;
-                                if (mi4Var != null && (pd6Var = p.b) != null) {
-                                    od6 a = pd6Var.a();
+                                li4 li4Var = ((zb3) this.c).y;
+                                if (li4Var != null && (od6Var = p.b) != null) {
+                                    nd6 a = od6Var.a();
                                     a.a = yb3Var.a;
                                     a.f = SystemClock.elapsedRealtime() - yb3Var.c;
-                                    ((mr5) mi4Var.b).c(new pd6(a));
+                                    ((lr5) li4Var.b).c(new od6(a));
                                 }
                             } finally {
                             }
                         }
                     }
-                } catch (tv6 e) {
+                } catch (sv6 e) {
                     boolean a2 = a(message, e);
                     obj = e;
                     if (a2) {
                         return;
                     }
                 } catch (Exception e2) {
-                    ald.g("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
+                    bld.g("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
                     obj = e2;
                 }
-                qcf qcfVar = ((zb3) this.c).i;
+                rcf rcfVar = ((zb3) this.c).i;
                 long j = yb3Var.a;
-                qcfVar.getClass();
+                rcfVar.getClass();
                 synchronized (this) {
                     if (!this.b) {
                         ((zb3) this.c).n.obtainMessage(message.what, Pair.create(yb3Var.d, obj)).sendToTarget();
@@ -124,17 +124,17 @@ public final class xb3 extends Handler {
                 }
                 return;
             default:
-                cy6 cy6Var = (cy6) this.c;
+                by6 by6Var = (by6) this.c;
                 if (this.b) {
                     switch (message.what) {
                         case 1:
-                            v07.E(message.getData());
+                            u07.E(message.getData());
                             return;
                         case 2:
-                            cy6Var.b((PlaybackStateCompat) message.obj);
+                            by6Var.b((PlaybackStateCompat) message.obj);
                             return;
                         case 3:
-                            cy6Var.a((MediaMetadataCompat) message.obj);
+                            by6Var.a((MediaMetadataCompat) message.obj);
                             return;
                         case 4:
                             return;
@@ -143,10 +143,10 @@ public final class xb3 extends Handler {
                         case 6:
                             return;
                         case 7:
-                            v07.E((Bundle) message.obj);
+                            u07.E((Bundle) message.obj);
                             return;
                         case 8:
-                            cy6Var.d();
+                            by6Var.d();
                             return;
                         case 9:
                             ((Integer) message.obj).getClass();

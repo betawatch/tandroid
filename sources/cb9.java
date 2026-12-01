@@ -1,44 +1,31 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class cb9 implements View.OnTouchListener {
-    public float a;
-    public float b;
-    public boolean c;
+public abstract class cb9 extends tb9 {
+    public boolean E(ub9 ub9Var) {
+        return true;
+    }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        ViewParent parent = view.getParent();
-        if (parent != null) {
-            if (motionEvent.getAction() == 0) {
-                this.a = motionEvent.getX();
-                this.b = motionEvent.getY();
-                this.c = true;
-                parent.requestDisallowInterceptTouchEvent(true);
-            }
-            if (motionEvent.getAction() == 2) {
-                float x = this.a - motionEvent.getX();
-                float y = this.b - motionEvent.getY();
-                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-                if (this.c) {
-                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
-                        this.c = false;
-                        parent.requestDisallowInterceptTouchEvent(false);
-                        return false;
-                    }
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.c = false;
-                parent.requestDisallowInterceptTouchEvent(false);
-                return false;
-            }
-        }
-        return false;
+    public String F(int i) {
+        return null;
+    }
+
+    public void G(ub9 ub9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    public float H(ub9 ub9Var) {
+        return ub9Var.computeVerticalScrollOffset() / ((e() * ub9Var.getChildAt(0).getMeasuredHeight()) - ub9Var.getMeasuredHeight());
+    }
+
+    public void I() {
+    }
+
+    public void K() {
+    }
+
+    public void J(ub9 ub9Var) {
     }
 }

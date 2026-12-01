@@ -9,9 +9,9 @@ import androidx.credentials.playservices.controllers.identityauth.HiddenActivity
 import androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r33 implements tt4 {
+public final /* synthetic */ class r33 implements st4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -22,10 +22,10 @@ public final /* synthetic */ class r33 implements tt4 {
         this.c = obj2;
     }
 
-    @Override // tt4
+    @Override // st4
     public final Object invoke(Object obj) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         Object obj2 = this.c;
         Object obj3 = this.b;
         switch (b) {
@@ -48,7 +48,7 @@ public final /* synthetic */ class r33 implements tt4 {
                         }
                     }
                 }
-                return jecVar;
+                return lecVar;
             case 1:
                 CancellationSignal cancellationSignal2 = (CancellationSignal) obj3;
                 a43 a43Var = (a43) obj2;
@@ -67,31 +67,31 @@ public final /* synthetic */ class r33 implements tt4 {
                         if (!j43.a(cancellationSignal2)) {
                             Executor executor = a43Var.g;
                             if (executor == null) {
-                                vu5.e("executor");
+                                uu5.e("executor");
                                 throw null;
                             }
                             executor.execute(new y33(a43Var, (byte) 0));
                         }
                     }
                 }
-                return jecVar;
+                return lecVar;
             case 2:
                 g43 g43Var = (g43) obj2;
                 Context context3 = g43Var.e;
-                ya8 ya8Var = (ya8) obj;
+                za8 za8Var = (za8) obj;
                 CredentialProviderPlayServicesImpl.Companion.getClass();
                 if (!j43.a((CancellationSignal) obj3)) {
                     Intent intent3 = new Intent(context3, (Class<?>) IdentityCredentialApiHiddenActivity.class);
                     intent3.setFlags(65536);
                     intent3.putExtra("RESULT_RECEIVER", v33.c(g43Var.i));
-                    intent3.putExtra("EXTRA_FLOW_PENDING_INTENT", ya8Var.a);
+                    intent3.putExtra("EXTRA_FLOW_PENDING_INTENT", za8Var.a);
                     intent3.putExtra("EXTRA_ERROR_NAME", "GET_UNKNOWN");
                     context3.startActivity(intent3);
                 }
-                return jecVar;
+                return lecVar;
             default:
-                ((lh5) obj3).c.removeCallbacks((dwd) obj2);
-                return jecVar;
+                ((kh5) obj3).c.removeCallbacks((ewd) obj2);
+                return lecVar;
         }
     }
 }

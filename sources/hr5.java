@@ -1,52 +1,24 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class hr5 extends ir5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
-
-    public hr5(int i) {
-        e2e.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
-    }
-
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
-    }
-
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof jr5) {
-                this.b = ((jr5) collection).i(this.b, this.a);
-                return;
-            }
+public abstract class hr5 {
+    public static int b(int i, int i2) {
+        if (i2 < 0) {
+            te6.i("cannot store more than MAX_VALUE elements");
+            return 0;
         }
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            a(it.next());
+        if (i2 <= i) {
+            return i;
         }
+        int i3 = i + (i >> 1) + 1;
+        if (i3 < i2) {
+            i3 = Integer.highestOneBit(i2 - 1) << 1;
+        }
+        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
     }
 
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = ir5.b(objArr.length, this.b + i);
-        if (b > objArr.length || this.c) {
-            this.a = Arrays.copyOf(this.a, b);
-            this.c = false;
-        }
-    }
+    public abstract hr5 a(Object obj);
 }

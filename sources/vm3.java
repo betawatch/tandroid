@@ -1,24 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public enum vm3 {
-    d(2131745475, 2131745474, "All"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF30(2131745466, 2131745465, "Private"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(2131745468, 2131745467, "Groups"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF60(2131745473, 2131745472, "Channels");
-
-    public final byte a;
-    public final int b;
-    public final int c;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    vm3(int i, int i2, String str) {
-        this.a = r2;
-        this.b = i;
-        this.c = i2;
-    }
+public interface vm3 {
+    void a(fl6 fl6Var, ArrayList arrayList);
 }

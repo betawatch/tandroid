@@ -1,36 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.view.ViewGroup;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class lz7 extends bc9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ nz7 d;
+public final class lz7 extends View {
+    public final Paint a;
+    public float b;
 
-    public lz7(nz7 nz7Var, Context context) {
-        this.d = nz7Var;
-        this.c = context;
+    public lz7(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(gl.M(2.0f));
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
-        mz7 mz7Var = (mz7) yc9Var.a;
-        ViewGroup.LayoutParams layoutParams = mz7Var.getLayoutParams();
-        nz7 nz7Var = this.d;
-        layoutParams.height = ((nz7Var.getHeight() - nz7Var.getPaddingTop()) - nz7Var.getPaddingBottom()) / 2;
-        jb8 jb8Var = nz7Var.i3;
-        if (jb8Var != null) {
-            mz7Var.a = jb8Var.b(i);
-            mz7Var.invalidate();
-            mz7Var.b = nz7Var.h3 == i ? 1.0f : 0.0f;
-            mz7Var.invalidate();
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + gl.M(gl.S1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + gl.M(gl.S1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(-5.33f, -7.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + gl.M(gl.S1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + gl.M(gl.S1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(-5.33f, 0.0f, this.b)), paint);
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        return new db9(new mz7(this.d, this.c));
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

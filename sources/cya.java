@@ -2,34 +2,55 @@
 
 import android.content.Context;
 import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class cya extends TextView {
-    public final /* synthetic */ float a;
+public final class cya extends ClickableSpan {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ atb d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ String h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cya(Context context, float f) {
-        super(context);
-        this.a = f;
+    public cya(boolean[] zArr, int i, Context context, atb atbVar, long j, String str, String str2) {
+        this.a = zArr;
+        this.b = i;
+        this.c = context;
+        this.d = atbVar;
+        this.e = j;
+        this.f = str;
+        this.h = str2;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (View.MeasureSpec.getMode(i) != 0) {
-            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-            TextPaint textPaint = new TextPaint(getPaint());
-            float f = this.a;
-            textPaint.setTextSize(f);
-            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
-                f = (float) Math.floor((f * r3) / r1);
-            }
-            if (getTextSize() != f) {
-                setTextSize(0, f);
-            }
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
-        super.onMeasure(i, i2);
+        zArr[0] = true;
+        int i = this.b;
+        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
+        long j = this.e;
+        String str = this.f;
+        if (j != 0) {
+            fVar.a(Long.valueOf(j), str);
+            return;
+        }
+        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
+        getuniquestargift.slug = this.h.concat("-1");
+        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new gxa(fVar, str, (byte) 1));
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
+        textPaint.setUnderlineText(false);
     }
 }

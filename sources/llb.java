@@ -1,27 +1,19 @@
 // default package
 
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class llb implements ku7, mu7 {
-    public final /* synthetic */ nlb a;
+public final class llb {
+    public int a;
+    public float b;
+    public float c;
 
-    @Override // ku7
-    public final String c(int i) {
-        return this.a.n[i];
+    public llb(float f, float f2, int i) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // mu7
-    public final void e(ou7 ou7Var, int i) {
-        nlb nlbVar = this.a;
-        nlbVar.b();
-        vja.n1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", vja.n1).apply();
-        nlbVar.invalidate();
-        try {
-            ou7Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
+    public final Object clone() {
+        return new llb(this.b, this.c, this.a);
     }
 }

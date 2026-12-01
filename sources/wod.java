@@ -1,43 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wod extends qhd {
-    public final transient Object[] e;
+public abstract class wod {
+    public static final ga4 a;
+    public static final ga4 b;
+    public static final ga4 c;
+    public static final ga4 d;
+    public static final ga4[] e;
 
-    public wod(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // qhd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
-            }
-        }
-        obj2 = null;
-        if (obj2 != null) {
-        }
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
+    static {
+        ga4 ga4Var = new ga4("client_side_logging", 1L);
+        ga4 ga4Var2 = new ga4("cxless_client_minimal", 1L);
+        a = ga4Var2;
+        ga4 ga4Var3 = new ga4("cxless_caf_control", 1L);
+        ga4 ga4Var4 = new ga4("module_flag_control", 1L);
+        b = ga4Var4;
+        ga4 ga4Var5 = new ga4("discovery_hint_supply", 1L);
+        ga4 ga4Var6 = new ga4("relay_casting_set_active_account", 1L);
+        ga4 ga4Var7 = new ga4("analytics_proto_enum_translation", 1L);
+        c = ga4Var7;
+        ga4 ga4Var8 = new ga4("integer_to_integer_map", 1L);
+        d = ga4Var8;
+        e = new ga4[]{ga4Var, ga4Var2, ga4Var3, ga4Var4, ga4Var5, ga4Var6, ga4Var7, ga4Var8, new ga4("relay_casting_set_remote_casting_mode", 1L), new ga4("get_relay_access_token", 1L), new ga4("get_cast_settings", 1L), new ga4("set_bundle_setting", 1L), new ga4("get_client_updated_info", 1L)};
     }
 }

@@ -2,33 +2,30 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ppf extends c4 {
-    public static final Parcelable.Creator<ppf> CREATOR = new eqf((byte) 5);
-    public final boolean a;
-
-    public ppf(boolean z) {
-        this.a = z;
-    }
+    public static final Parcelable.Creator<ppf> CREATOR = new fqf((byte) 4);
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return (obj instanceof ppf) && this.a == ((ppf) obj).a;
+        return obj instanceof ppf;
     }
 
     public final int hashCode() {
-        return this.a ? 1 : 0;
+        return Arrays.hashCode(new Object[]{Boolean.FALSE});
+    }
+
+    public final String toString() {
+        return "DevicePublicKeyExtension{devicePublicKey=false}";
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        x3f.s(parcel, r);
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
+        parcel.writeInt(0);
+        y3f.s(parcel, r);
     }
 }

@@ -9,9 +9,9 @@ import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class o96 extends dra {
+public abstract class o96 extends era {
     public final q96 N0;
     public final Paint O0;
     public u96 P0;
@@ -26,7 +26,7 @@ public abstract class o96 extends dra {
         return yn2.o(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
     }
 
-    @Override // dra, android.view.View
+    @Override // era, android.view.View
     public void onDraw(Canvas canvas) {
         if (isClickable()) {
             RectF rectF = gl.P;
@@ -42,7 +42,7 @@ public abstract class o96 extends dra {
         }
     }
 
-    @Override // dra, android.view.View
+    @Override // era, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         if (!isClickable()) {
             return super.onTouchEvent(motionEvent);
@@ -57,7 +57,7 @@ public abstract class o96 extends dra {
                 j96 b = this.P0.b();
                 b.e(null, 0, 0.0f, 0.0f);
                 b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                gl.e3(new d96(this, u96Var, (byte) 2), ViewConfiguration.getLongPressTimeout());
+                gl.e3(new c96(this, u96Var, (byte) 2), ViewConfiguration.getLongPressTimeout());
                 return true;
             }
             if (motionEvent.getAction() == 1) {

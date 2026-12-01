@@ -1,238 +1,391 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
 import android.os.SystemClock;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.messenger.voip.VideoCapturerDevice;
+import java.util.ArrayList;
+import java.util.Arrays;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.webrtc.RendererCommon;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ce5 extends ViewGroup {
-    public static final /* synthetic */ int W = 0;
-    public final long E;
-    public boolean F;
-    public long G;
-    public boolean H;
-    public float I;
-    public long J;
-    public float K;
-    public float L;
-    public boolean M;
-    public final float[] N;
-    public final float[] O;
-    public final float[] P;
-    public float Q;
-    public float R;
-    public int S;
-    public int T;
-    public final ba1 U;
-    public final /* synthetic */ de5 V;
-    public final String a;
-    public zd2 b;
-    public final nrc c;
-    public final z91 d;
-    public final TextView e;
-    public final Paint f;
-    public final RectF h;
-    public TLRPC.GroupCallParticipant n;
-    public boolean r;
-    public volatile long s;
-    public volatile int w;
-    public volatile int x;
-    public long y;
+public final class ce5 implements yi8 {
+    public static ce5 e;
+    public cj8 a;
+    public zd5 b;
+    public float c;
+    public String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ce5(de5 de5Var, Context context, String str, zd2 zd2Var) {
-        super(context);
-        Context context2;
-        this.V = de5Var;
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new RectF();
-        this.E = SystemClock.elapsedRealtime();
-        this.F = false;
-        this.K = 0.0f;
-        this.L = 0.0f;
-        this.N = new float[4];
-        this.O = new float[4];
-        this.P = new float[4];
-        this.U = new ba1(this, (byte) 1);
-        this.a = str;
-        this.b = zd2Var;
-        setBackgroundColor(-14999773);
-        setOutlineProvider(new xi((byte) 4));
-        setClipToOutline(true);
-        if (zd2Var != null) {
-            context2 = context;
-            nrc nrcVar = new nrc(context2, false, false, false, false);
-            this.c = nrcVar;
-            RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
-            mrc mrcVar = nrcVar.d;
-            mrcVar.setScalingType(scalingType);
-            mrcVar.setEnableHardwareScaler(true);
-            nrcVar.b0 = (byte) 1;
-            mrcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), new be5(this));
-            View view = nrcVar.h;
-            if (view != null) {
-                view.setVisibility(8);
+    public static ArrayList a(long j, yd2 yd2Var) {
+        ea5 ea5Var;
+        ArrayList arrayList = yd2Var.f;
+        ArrayList arrayList2 = new ArrayList();
+        jc5 jc5Var = jc5.o5;
+        zd2 zd2Var = null;
+        if (jc5Var != null && (ea5Var = jc5Var.P3) != null && ea5Var.b) {
+            zd2Var = ea5Var.e;
+        }
+        if (zd2Var != null && c(yd2Var, zd2Var, j)) {
+            arrayList2.add(zd2Var);
+        }
+        for (int i = 0; i < arrayList.size(); i++) {
+            zd2 zd2Var2 = (zd2) arrayList.get(i);
+            if (zd2Var2 != zd2Var && c(yd2Var, zd2Var2, j)) {
+                arrayList2.add(zd2Var2);
             }
-            addView(nrcVar);
-        } else {
-            context2 = context;
-            this.c = null;
         }
-        z91 z91Var = new z91(context2);
-        this.d = z91Var;
-        addView(z91Var);
-        TextView textView = new TextView(context2);
-        this.e = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 13.0f);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(1);
-        textView.setShadowLayer(gl.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
-        addView(textView);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(2.0f));
-        paint.setColor(ctb.w0(null, ctb.hh, false));
-        setWillNotDraw(false);
-        b();
+        return arrayList2;
     }
 
-    public final void a() {
+    public static boolean c(yd2 yd2Var, zd2 zd2Var, long j) {
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        if (zd2Var == yd2Var.z || (groupCallParticipant = zd2Var.a) == null || groupCallParticipant.self) {
+            return false;
+        }
+        long B1 = z77.B1(groupCallParticipant.peer);
+        if (B1 == j || yd2Var.d.f(B1) == null) {
+            return false;
+        }
+        boolean z = zd2Var.b;
+        TLRPC.GroupCallParticipant groupCallParticipant2 = zd2Var.a;
+        if ((z ? groupCallParticipant2.presentation : groupCallParticipant2.video) != null) {
+            return (z ? groupCallParticipant2.presentationEndpoint : groupCallParticipant2.videoEndpoint) != null;
+        }
+        return false;
+    }
+
+    /* JADX WARN: Type inference failed for: r4v0 */
+    /* JADX WARN: Type inference failed for: r4v1, types: [boolean, byte] */
+    /* JADX WARN: Type inference failed for: r4v2 */
+    public static void e() {
+        cj8 cj8Var;
+        ce5 ce5Var = e;
+        if (ce5Var == null || (cj8Var = ce5Var.a) == null || !cj8Var.f()) {
+            return;
+        }
+        rd5 rd5Var = rd5.f0;
+        cj8 cj8Var2 = e.a;
+        boolean z = false;
+        ?? r4 = rd5Var != null ? 1 : 0;
+        if (rd5Var != null && rd5Var.r) {
+            z = true;
+        }
+        byte b = cj8Var2.c;
+        if (b != 3) {
+            cj8Var2.g = r4;
+            cj8Var2.h = z;
+            if (b == 2) {
+                cj8Var2.d = r4;
+            } else {
+                cj8Var2.c = r4;
+            }
+            cj8Var2.b.d();
+        }
+    }
+
+    public static void f() {
+        dw9.m();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
-        TLRPC.GroupCallParticipant groupCallParticipant = this.n;
-        if (groupCallParticipant != null && sharedInstance != null) {
-            sharedInstance.removeExtraRemoteSink(groupCallParticipant, this.r, this.U);
+        if (sharedInstance == null || sharedInstance.groupCall == null || sharedInstance.isHangingUp()) {
+            ce5 ce5Var = e;
+            if (ce5Var != null) {
+                e = null;
+                cj8 cj8Var = ce5Var.a;
+                if (cj8Var != null) {
+                    ce5Var.a = null;
+                    cj8Var.h();
+                    return;
+                }
+                return;
+            }
+            return;
         }
-        this.n = null;
-        nrc nrcVar = this.c;
-        if (nrcVar != null) {
-            nrcVar.d.e();
+        ce5 ce5Var2 = e;
+        if (ce5Var2 == null) {
+            ce5Var2 = new ce5();
+            ce5Var2.c = 1.0f;
+            e = ce5Var2;
+        }
+        cj8 cj8Var2 = ce5Var2.a;
+        if (cj8Var2 == null || !cj8Var2.f()) {
+            e.a = ld3.b().h(e);
+            e();
+        }
+        ce5 ce5Var3 = e;
+        if (ce5Var3.b == null) {
+            VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+            VoIPService sharedInstance3 = VoIPService.getSharedInstance();
+            yd2 yd2Var = sharedInstance3 != null ? sharedInstance3.groupCall : null;
+            if (sharedInstance2 != null && yd2Var != null) {
+                ArrayList a = a(sharedInstance2.getSelfId(), yd2Var);
+                int max = Math.max(1, a.size());
+                float[] fArr = new float[max];
+                float[] fArr2 = new float[max];
+                Arrays.fill(fArr2, 1.0f);
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < a.size(); i++) {
+                    zd2 zd2Var = (zd2) a.get(i);
+                    float f = zd2Var.c;
+                    if (f <= 0.0f) {
+                        f = 0.0f;
+                    }
+                    fArr[i] = f;
+                    boolean z = zd2Var.b;
+                    fArr2[i] = z ? 2.0f : 1.0f;
+                    TLRPC.GroupCallParticipant groupCallParticipant = zd2Var.a;
+                    sb.append(z ? groupCallParticipant.presentationEndpoint : groupCallParticipant.videoEndpoint);
+                    sb.append(':');
+                    sb.append(Math.round(fArr[i] * 100.0f));
+                    sb.append(';');
+                }
+                String sb2 = sb.toString();
+                if (!sb2.equals(ce5Var3.d)) {
+                    ce5Var3.d = sb2;
+                    ce5Var3.c = a0f.a(fArr, fArr2, 0.45f, 2.35f, null, 0.0f).a;
+                }
+            }
+        }
+        e.a.e();
+    }
+
+    @Override // yi8
+    public final boolean B() {
+        return true;
+    }
+
+    @Override // yi8
+    public final boolean B0() {
+        return true;
+    }
+
+    @Override // yi8
+    public final boolean C(boolean z, float f, x3a x3aVar) {
+        return false;
+    }
+
+    @Override // yi8
+    public final boolean D() {
+        return false;
+    }
+
+    @Override // yi8
+    public final void D0(int i) {
+        y91.b(i, true);
+        gl.e3(new on3((byte) 16), 300L);
+    }
+
+    @Override // yi8
+    public final void E(Rect rect) {
+        rect.setEmpty();
+    }
+
+    @Override // yi8
+    public final View F(LaunchActivity launchActivity) {
+        return new zd5(this, launchActivity);
+    }
+
+    @Override // yi8
+    public final void G(View view) {
+        ((zd5) view).h();
+        if (this.b == view) {
+            this.b = null;
         }
     }
 
+    @Override // yi8
+    public final View L() {
+        return null;
+    }
+
+    @Override // yi8
+    public final boolean M() {
+        return jc5.o5 != null && jc5.p5;
+    }
+
+    @Override // yi8
+    public final int O() {
+        return 0;
+    }
+
+    @Override // yi8
+    public final int R() {
+        zd5 zd5Var = this.b;
+        return Math.round((zd5Var != null ? zd5Var.n : this.c) * 1000.0f);
+    }
+
+    @Override // yi8
+    public final boolean T() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+        yd2 yd2Var = sharedInstance2 != null ? sharedInstance2.groupCall : null;
+        if (sharedInstance == null || yd2Var == null || sharedInstance.isHangingUp() || yd2Var.k()) {
+            return false;
+        }
+        TLRPC.GroupCall groupCall = yd2Var.b;
+        return groupCall == null || !groupCall.rtmp_stream;
+    }
+
+    @Override // yi8
+    public final boolean U() {
+        return false;
+    }
+
+    @Override // yi8
+    public final tk8 Y() {
+        return null;
+    }
+
+    @Override // yi8
+    public final boolean b0() {
+        return true;
+    }
+
+    @Override // yi8
+    public final void d0() {
+        this.a = null;
+        jc5 jc5Var = jc5.o5;
+        if (jc5Var != null && jc5Var.getWindow() != null) {
+            jc5Var.getWindow().getDecorView().setVisibility(0);
+        }
+        gl.d3(new on3((byte) 16));
+    }
+
+    @Override // yi8
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // yi8
+    public final void g0(View view) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        boolean z = false;
+        if (sharedInstance != null && sharedInstance.getVideoState(false) != 0) {
+            z = true;
+        }
+        y91.a = z;
+        this.b = (zd5) view;
+        jc5 jc5Var = jc5.o5;
+        if (jc5Var != null) {
+            jc5Var.h1();
+            if (jc5Var.getWindow() != null) {
+                jc5Var.getWindow().getDecorView().setVisibility(4);
+            }
+        }
+        zd5 zd5Var = this.b;
+        if (!zd5Var.w) {
+            zd5Var.w = true;
+            zd5Var.x = SystemClock.elapsedRealtime();
+            VoIPService.getSharedInstance();
+            zd5Var.H = y91.c();
+            zd5Var.f.a();
+            zd5Var.i(true);
+            gl.e3(zd5Var.J, 250L);
+        }
+        rd5.k(view.getContext());
+    }
+
+    @Override // yi8
+    public final long getDuration() {
+        return 0L;
+    }
+
+    @Override // yi8
+    public final long k() {
+        return 0L;
+    }
+
+    @Override // yi8
+    public final void l(View view) {
+        y91.a = false;
+        ((zd5) view).h();
+        zd5 zd5Var = this.b;
+        if (zd5Var == view) {
+            this.c = zd5Var.n;
+            this.b = null;
+        }
+        jc5 jc5Var = jc5.o5;
+        if (jc5Var != null) {
+            if (jc5Var.getWindow() != null) {
+                jc5Var.getWindow().getDecorView().setVisibility(0);
+            }
+            jc5Var.i1();
+        }
+        rd5.k(view.getContext());
+    }
+
+    @Override // yi8
+    public final int n0() {
+        return 1000;
+    }
+
+    @Override // yi8
+    public final float o0() {
+        return 0.0f;
+    }
+
+    @Override // yi8
+    public final int p() {
+        return 10;
+    }
+
+    @Override // yi8
+    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        surfaceTexture.release();
+    }
+
+    @Override // yi8
+    public final void t0(int i, ArrayList arrayList) {
+        y91.a(i, arrayList, true);
+    }
+
+    @Override // yi8
+    public final boolean u() {
+        return false;
+    }
+
+    @Override // yi8
+    public final boolean y0() {
+        return true;
+    }
+
+    @Override // yi8
+    public final void Q() {
+    }
+
+    @Override // yi8
     public final void b() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        zd2 zd2Var = this.b;
-        if (zd2Var == null || this.c == null || this.n != null || sharedInstance == null || !sharedInstance.addExtraRemoteSink(zd2Var.a, zd2Var.b, this.U)) {
-            return;
-        }
-        zd2 zd2Var2 = this.b;
-        this.n = zd2Var2.a;
-        this.r = zd2Var2.b;
     }
 
-    public final void c(boolean z) {
-        zd2 zd2Var;
-        int i;
-        int i2;
-        int i3 = this.w;
-        int i4 = this.x;
-        if (i3 > 0 && i4 > 0) {
-            this.K = i3 / i4;
-            return;
-        }
-        nrc nrcVar = this.c;
-        if (nrcVar != null) {
-            mrc mrcVar = nrcVar.d;
-            if (mrcVar.c.P && (i = mrcVar.e) > 0 && (i2 = mrcVar.f) > 0) {
-                this.K = i / i2;
-                return;
-            }
-        }
-        if (!z || this.K > 0.0f || (zd2Var = this.b) == null) {
-            return;
-        }
-        float f = zd2Var.c;
-        if (f > 0.0f) {
-            this.K = f;
-        }
+    @Override // yi8
+    public final void j() {
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j = this.J;
-        long min = j == 0 ? 16L : Math.min(48L, uptimeMillis - j);
-        this.J = uptimeMillis;
-        float f = (this.H && this.F) ? 1.0f : 0.0f;
-        float f2 = this.I;
-        float min2 = (Math.min(1.0f, min / 150.0f) * (f - f2)) + f2;
-        this.I = min2;
-        if (min2 > 0.01f) {
-            Paint paint = this.f;
-            float strokeWidth = paint.getStrokeWidth() / 2.0f;
-            RectF rectF = this.h;
-            rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
-            paint.setAlpha((int) (this.I * 255.0f));
-            canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint);
-        }
-        if (Math.abs(f - this.I) > 0.01f) {
-            invalidate();
-        } else {
-            this.I = f;
-            this.J = 0L;
-        }
+    @Override // yi8
+    public final void m0() {
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        this.d.layout(0, 0, i5, i6);
-        nrc nrcVar = this.c;
-        if (nrcVar != null) {
-            int measuredWidth = nrcVar.getMeasuredWidth();
-            int measuredHeight = nrcVar.getMeasuredHeight();
-            int i7 = (i5 - measuredWidth) / 2;
-            int i8 = (i6 - measuredHeight) / 2;
-            nrcVar.layout(i7, i8, i7 + measuredWidth, i8 + measuredHeight);
-            float max = Math.max(i5 / measuredWidth, i6 / measuredHeight);
-            nrcVar.setScaleX(max);
-            nrcVar.setScaleY(max);
-        }
-        int i9 = i5 >= gl.M(72.0f) && i6 >= gl.M(48.0f) ? 0 : 8;
-        TextView textView = this.e;
-        textView.setVisibility(i9);
-        int M = (i6 - gl.M(6.0f)) - textView.getMeasuredHeight();
-        textView.layout(gl.M(6.0f), M, textView.getMeasuredWidth() + gl.M(6.0f), textView.getMeasuredHeight() + M);
-        invalidateOutline();
+    @Override // yi8
+    public final void K(View view) {
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        this.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        this.e.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - gl.M(12.0f)), TLObject.FLAG_30), 0);
-        nrc nrcVar = this.c;
-        if (nrcVar != null) {
-            int i3 = this.S;
-            if (i3 > 0) {
-                size = i3;
-            }
-            int i4 = this.T;
-            if (i4 > 0) {
-                size2 = i4;
-            }
-            if (nrcVar.getMeasuredWidth() == size && nrcVar.getMeasuredHeight() == size2 && !nrcVar.isLayoutRequested()) {
-                return;
-            }
-            nrcVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        }
+    @Override // yi8
+    public final void N(dj8 dj8Var) {
+    }
+
+    @Override // yi8
+    public final void S(float f) {
+    }
+
+    @Override // yi8
+    public final void d(long j) {
+    }
+
+    @Override // yi8
+    public final void w0(Canvas canvas, int i, int i2) {
     }
 }

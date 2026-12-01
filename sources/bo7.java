@@ -9,7 +9,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class bo7 {
     public static volatile boolean a = false;
@@ -33,7 +33,7 @@ public abstract class bo7 {
                         str = "x86";
                     } else if (!str3.equalsIgnoreCase("mips")) {
                         if (r11.a) {
-                            ae4.d("Unsupported arch: ".concat(str3));
+                            zd4.d("Unsupported arch: ".concat(str3));
                         }
                     }
                 }
@@ -41,22 +41,22 @@ public abstract class bo7 {
             }
             str2 = str;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         String property = System.getProperty("os.arch");
         return (property == null || !property.contains("686")) ? str2 : "x86";
     }
 
-    public static void b(int i, m28 m28Var) {
-        m28Var.K(7);
-        byte[] bArr = m28Var.a;
+    public static void b(int i, n28 n28Var) {
+        n28Var.K(7);
+        byte[] bArr = n28Var.a;
         bArr[0] = -84;
         bArr[1] = 64;
         bArr[2] = -1;
         bArr[3] = -1;
-        bArr[4] = (byte) ((i >> 16) & nr7.d4);
-        bArr[5] = (byte) ((i >> 8) & nr7.d4);
-        bArr[6] = (byte) (i & nr7.d4);
+        bArr[4] = (byte) ((i >> 16) & or7.d4);
+        bArr[5] = (byte) ((i >> 8) & or7.d4);
+        bArr[6] = (byte) (i & or7.d4);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:31:0x007d A[Catch: all -> 0x0098, TryCatch #1 {all -> 0x0098, blocks: (B:11:0x0010, B:13:0x001b, B:27:0x0023, B:36:0x0054, B:38:0x0058, B:39:0x005d, B:29:0x0079, B:31:0x007d, B:32:0x0090, B:43:0x0069), top: B:10:0x0010, outer: #2, inners: #0, #3 }] */
@@ -75,10 +75,10 @@ public abstract class bo7 {
                     System.loadLibrary("tmessages.49");
                     a = true;
                     if (r11.a) {
-                        ae4.b("loaded normal lib");
+                        zd4.b("loaded normal lib");
                     }
                 } catch (Error e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     StringBuilder sb2 = b;
                     sb2.append("128: ");
                     sb2.append(e);
@@ -90,7 +90,7 @@ public abstract class bo7 {
                     if (file2.exists()) {
                         try {
                             if (r11.a) {
-                                ae4.b("Load local lib");
+                                zd4.b("Load local lib");
                             }
                             System.load(file2.getAbsolutePath());
                             a = true;
@@ -99,10 +99,10 @@ public abstract class bo7 {
                             StringBuilder sb3 = b;
                             sb3.append(e2);
                             sb3.append("\n");
-                            ae4.g(e2, true);
+                            zd4.g(e2, true);
                             file2.delete();
                             if (r11.a) {
-                                ae4.d("Library not found, arch = ".concat(a2));
+                                zd4.d("Library not found, arch = ".concat(a2));
                                 sb.append("Library not found, arch = ".concat(a2));
                                 sb.append("\n");
                             }
@@ -121,7 +121,7 @@ public abstract class bo7 {
                         System.loadLibrary("tmessages.49");
                         a = true;
                     } catch (Error e3) {
-                        ae4.g(e3, true);
+                        zd4.g(e3, true);
                         StringBuilder sb4 = b;
                         sb4.append("184: ");
                         sb4.append(e3);
@@ -158,7 +158,7 @@ public abstract class bo7 {
                 file3.delete();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         InputStream inputStream = null;
         try {
@@ -188,34 +188,34 @@ public abstract class bo7 {
                         System.load(file2.getAbsolutePath());
                         a = true;
                     } catch (Error e2) {
-                        ae4.g(e2, true);
+                        zd4.g(e2, true);
                     }
                     try {
                         inputStream2.close();
                     } catch (Exception e3) {
-                        ae4.g(e3, true);
+                        zd4.g(e3, true);
                     }
                     try {
                         zipFile.close();
                     } catch (Exception e4) {
-                        ae4.g(e4, true);
+                        zd4.g(e4, true);
                     }
                     return true;
                 } catch (Exception e5) {
                     e = e5;
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     if (0 != 0) {
                         try {
                             inputStream.close();
                         } catch (Exception e6) {
-                            ae4.g(e6, true);
+                            zd4.g(e6, true);
                         }
                     }
                     if (zipFile != null) {
                         try {
                             zipFile.close();
                         } catch (Exception e7) {
-                            ae4.g(e7, true);
+                            zd4.g(e7, true);
                         }
                     }
                     return false;
@@ -226,7 +226,7 @@ public abstract class bo7 {
                     try {
                         inputStream.close();
                     } catch (Exception e8) {
-                        ae4.g(e8, true);
+                        zd4.g(e8, true);
                     }
                 }
                 if (r3 != 0) {
@@ -236,7 +236,7 @@ public abstract class bo7 {
                     r3.close();
                     throw th;
                 } catch (Exception e9) {
-                    ae4.g(e9, true);
+                    zd4.g(e9, true);
                     throw th;
                 }
             }
@@ -377,7 +377,7 @@ public abstract class bo7 {
     public static void h(ne1 ne1Var) {
         int f = ne1Var.f(6);
         if (f < 2 || f > 42) {
-            throw p28.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
+            throw q28.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
         }
         ne1Var.n(f << 3);
     }

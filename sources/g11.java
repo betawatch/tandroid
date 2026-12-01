@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class g11 extends h11 {
     public static final List c = Arrays.asList(new g11(2), new g11(3), new g11(4), new g11(1), new g11(0));
@@ -19,7 +19,7 @@ public final class g11 extends h11 {
         if (i >= 0 && i <= list.size()) {
             return (g11) list.get(i);
         }
-        b95.j("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        a95.i("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
         return null;
     }
 
@@ -73,15 +73,15 @@ public final class g11 extends h11 {
     public final String m() {
         switch (this.b) {
             case 0:
-                return ve6.M0(2131747395, null);
+                return ue6.M0(2131747393, null);
             case 1:
-                return ve6.M0(2131747393, null);
+                return ue6.M0(2131747391, null);
             case 2:
-                return ve6.M0(2131747392, null);
+                return ue6.M0(2131747390, null);
             case 3:
-                return ve6.M0(2131747381, null);
+                return ue6.M0(2131747379, null);
             default:
-                return ve6.M0(2131747380, null);
+                return ue6.M0(2131747378, null);
         }
     }
 

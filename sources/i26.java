@@ -1,20 +1,11 @@
 // default package
 
-import java.util.Arrays;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class i26 {
-    public static final i26 a = new i26();
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            return (obj instanceof i26) && r0f.a(null, null) && r0f.a(null, null);
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, null});
-    }
+public interface i26 extends Closeable, j66, gy7 {
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @mw7(a66.ON_DESTROY)
+    void close();
 }

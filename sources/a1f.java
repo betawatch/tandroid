@@ -1,163 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
-import java.io.IOException;
 import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
+import java.nio.ByteOrder;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public abstract class a1f {
-    public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        String b;
-        do {
-            b = b(bufferedInputStream, arrayList);
-            if (b == null) {
-                et3.d("Unexpected EOF in header");
-                return null;
-            }
-        } while (b.startsWith("#"));
-        return b;
+    public static ArrayList a(byte[] bArr) {
+        ArrayList arrayList = new ArrayList(3);
+        arrayList.add(bArr);
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
+        return arrayList;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0082, code lost:
-    
-        return r0.toString();
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String b(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        StringBuilder sb = new StringBuilder();
-        while (true) {
-            bufferedInputStream.mark(1);
-            int read = bufferedInputStream.read();
-            if (read == -1) {
-                if (sb.length() == 0) {
-                    return null;
-                }
-                return sb.toString();
+    public static long b(byte b, byte b2) {
+        int i;
+        int i2 = b & 255;
+        int i3 = b & 3;
+        if (i3 != 0) {
+            i = 2;
+            if (i3 != 1 && i3 != 2) {
+                i = b2 & 63;
             }
-            if (Character.isWhitespace(read)) {
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else if (read == 35) {
-                StringBuilder sb2 = new StringBuilder();
-                while (true) {
-                    int read2 = bufferedInputStream.read();
-                    if (read2 == -1 || read2 == 10) {
-                        break;
-                    }
-                    if (read2 != 13) {
-                        sb2.append((char) read2);
-                    }
-                }
-                arrayList.add(sb2.toString());
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else {
-                sb.append((char) read);
-                while (true) {
-                    bufferedInputStream.mark(1);
-                    int read3 = bufferedInputStream.read();
-                    if (read3 == -1 || Character.isWhitespace(read3)) {
-                        break;
-                    }
-                    if (read3 == 35) {
-                        bufferedInputStream.reset();
-                        return sb.toString();
-                    }
-                    sb.append((char) read3);
-                }
-            }
+        } else {
+            i = 1;
         }
-    }
-
-    public static int c(String str, String str2) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            if (parseInt > 0) {
-                return parseInt;
-            }
-            throw new IOException("Invalid " + str2 + ": " + parseInt);
-        } catch (NumberFormatException e) {
-            throw new IOException(of4.r("Invalid ", str2, ": ", str), e);
-        }
-    }
-
-    public static Bitmap d(GZIPInputStream gZIPInputStream, ArrayList arrayList) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
-        String b = b(bufferedInputStream, arrayList);
-        if (!"P5".equals(b)) {
-            et3.d(m00.i("Not a binary PGM (P5), got: ", b));
-            return null;
-        }
-        int c = c(a(bufferedInputStream, arrayList), "width");
-        int c2 = c(a(bufferedInputStream, arrayList), "height");
-        int c3 = c(a(bufferedInputStream, arrayList), "maxval");
-        if (c3 != 255) {
-            et3.d(mm9.j(c3, "Only 8-bit PGM supported (maxval=255), got: "));
-            return null;
-        }
-        Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
-        int rowBytes = createBitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * c2];
-        ByteBuffer wrap = ByteBuffer.wrap(bArr);
-        byte[] bArr2 = new byte[c];
-        int i = 0;
-        for (int i2 = 0; i2 < c2; i2++) {
-            int i3 = 0;
-            while (i3 < c) {
-                int read = bufferedInputStream.read(bArr2, i3, c - i3);
-                if (read < 0) {
-                    et3.d("Unexpected EOF");
-                    return null;
-                }
-                i3 += read;
-            }
-            System.arraycopy(bArr2, 0, bArr, i, c);
-            i += rowBytes;
-        }
-        createBitmap.copyPixelsFromBuffer(wrap);
-        return createBitmap;
-    }
-
-    public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
-        if (bitmap.getConfig() != Bitmap.Config.ALPHA_8) {
-            ue6.j("Only Bitmap.Config.ALPHA_8 is supported");
-            return;
-        }
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        gZIPOutputStream.write("P5\n".getBytes(StandardCharsets.US_ASCII));
-        if (list != null && !list.isEmpty()) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                String str = (String) it.next();
-                gZIPOutputStream.write(sw6.o("#", str == null ? "" : str.replace('\r', ' ').replace('\n', ' '), "\n").getBytes(StandardCharsets.US_ASCII));
-            }
-        }
-        Charset charset = StandardCharsets.US_ASCII;
-        gZIPOutputStream.write((width + " " + height + "\n").getBytes(charset));
-        gZIPOutputStream.write("255\n".getBytes(charset));
-        int rowBytes = bitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * height];
-        bitmap.copyPixelsToBuffer(ByteBuffer.wrap(bArr));
-        int i = 0;
-        int i2 = 0;
-        while (i < height) {
-            gZIPOutputStream.write(bArr, i2, width);
-            i++;
-            i2 += rowBytes;
-        }
+        int i4 = i2 >> 3;
+        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
     }
 }

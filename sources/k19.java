@@ -1,102 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.io.ByteArrayOutputStream;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class k19 implements cic {
+public final class k19 implements u44 {
     public final /* synthetic */ byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public qc4 d;
-    public final hv7 e;
+    public final HashMap b;
+    public final HashMap c;
 
-    public /* synthetic */ k19(hv7 hv7Var, byte b) {
+    public k19(byte b) {
         this.a = b;
-        this.e = hv7Var;
-    }
-
-    @Override // cic
-    public final cic b(String str) {
-        byte b = this.a;
-        hv7 hv7Var = this.e;
         switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new x44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((i19) hv7Var).i(this.d, str, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new x44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((jid) hv7Var).c(this.d, str, this.c);
-                return this;
             case 2:
-                if (this.b) {
-                    throw new x44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((zid) hv7Var).c(this.d, str, this.c);
-                return this;
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
             case 3:
-                if (this.b) {
-                    throw new x44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((zsd) hv7Var).c(this.d, str, this.c);
-                return this;
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
             default:
-                if (this.b) {
-                    throw new x44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((dvd) hv7Var).c(this.d, str, this.c);
-                return this;
+                this.b = new HashMap();
+                this.c = new HashMap();
+                break;
         }
     }
 
-    @Override // cic
-    public final cic c(boolean z) {
+    @Override // u44
+    public final /* bridge */ /* synthetic */ u44 a(Class cls, hv7 hv7Var) {
         byte b = this.a;
-        hv7 hv7Var = this.e;
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
         switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new x44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((i19) hv7Var).c(this.d, z ? 1 : 0, this.c);
-                return this;
             case 1:
-                if (this.b) {
-                    throw new x44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((jid) hv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
+                hashMap2.put(cls, hv7Var);
+                hashMap.remove(cls);
+                break;
             case 2:
-                if (this.b) {
-                    throw new x44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((zid) hv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new x44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((zsd) hv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
+                hashMap2.put(cls, hv7Var);
+                hashMap.remove(cls);
+                break;
             default:
-                if (this.b) {
-                    throw new x44("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((dvd) hv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
+                hashMap2.put(cls, hv7Var);
+                hashMap.remove(cls);
+                break;
         }
+        return this;
+    }
+
+    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        j19 j19Var = new j19(byteArrayOutputStream, hashMap2, hashMap);
+        if (obj == null) {
+            return;
+        }
+        hv7 hv7Var = (hv7) hashMap2.get(obj.getClass());
+        if (hv7Var != null) {
+            hv7Var.a(obj, j19Var);
+            return;
+        }
+        throw new w44("No encoder for " + obj.getClass());
+    }
+
+    public k19(HashMap hashMap, HashMap hashMap2) {
+        this.a = (byte) 0;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 }

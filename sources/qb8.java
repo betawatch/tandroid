@@ -1,18 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qb8 implements ko7, gj {
-    public final /* synthetic */ ac8 a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class qb8 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public String e;
 
-    public /* synthetic */ qb8(ac8 ac8Var) {
-        this.a = ac8Var;
-    }
-
-    @Override // gj
-    public final void y(int i, int i2, boolean z) {
-        ac8 ac8Var = this.a;
-        ac8Var.A1.b(ac8Var.D1, z, i, 0L);
-        ac8Var.dismiss();
+    public final String a(String str, String str2, String str3) {
+        StringBuilder sb = new StringBuilder(20);
+        boolean z = false;
+        int i = 0;
+        boolean z2 = false;
+        boolean z3 = false;
+        for (int i2 = 0; i2 < this.e.length(); i2++) {
+            char charAt = this.e.charAt(i2);
+            if (charAt != '#') {
+                if (charAt != '(') {
+                    if (charAt == 'c') {
+                        if (str2 != null) {
+                            sb.append(str2);
+                        }
+                        z = true;
+                    } else if (charAt == 'n') {
+                        if (str3 != null) {
+                            sb.append(str3);
+                        }
+                        z2 = true;
+                    }
+                } else if (i < str.length()) {
+                    z3 = true;
+                }
+                if (charAt == ' ' && i2 > 0) {
+                    int i3 = i2 - 1;
+                    if (this.e.charAt(i3) == 'n') {
+                        if (str3 == null) {
+                        }
+                    }
+                    if (this.e.charAt(i3) == 'c' && str2 == null) {
+                    }
+                }
+                if (i < str.length() || (z3 && charAt == ')')) {
+                    sb.append(this.e.substring(i2, i2 + 1));
+                    if (charAt == ')') {
+                        z3 = false;
+                    }
+                }
+            } else if (i < str.length()) {
+                int i4 = i + 1;
+                sb.append(str.substring(i, i4));
+                i = i4;
+            } else if (z3) {
+                sb.append(" ");
+            }
+        }
+        if (str2 != null && !z) {
+            sb.insert(0, str2.concat(" "));
+        } else if (str3 != null && !z2) {
+            sb.insert(0, str3);
+        }
+        return sb.toString();
     }
 }

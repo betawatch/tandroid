@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzbn extends alb implements hu4 {
+final class zzbn extends blb implements gu4 {
     Object zza;
     Object zzb;
     int zzc;
@@ -22,9 +22,9 @@ final class zzbn extends alb implements hu4 {
         return zzbnVar;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbn) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzbn) create((zzhk) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:28:0x0049, code lost:
@@ -44,11 +44,11 @@ final class zzbn extends alb implements hu4 {
         zzbp zzbpVar;
         zzhk zzhkVar2;
         int i = this.zzc;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         zy2 zy2Var = zy2.a;
         try {
             if (i == 0) {
-                l3f.b(obj);
+                m3f.b(obj);
                 zzhkVar = (zzhk) this.zze;
                 zzboVar = this.zzd;
                 hn7Var = zzboVar.zzf;
@@ -62,31 +62,31 @@ final class zzbn extends alb implements hu4 {
             } else {
                 if (i != 1) {
                     if (i != 2) {
-                        l3f.b(obj);
-                        return jecVar;
+                        m3f.b(obj);
+                        return lecVar;
                     }
                     zzhkVar2 = (zzhk) this.zze;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     this.zze = null;
                     this.zzc = 3;
-                    return ((zzhg) obj).zza(zzhkVar2, this) == zy2Var ? jecVar : zy2Var;
+                    return ((zzhg) obj).zza(zzhkVar2, this) == zy2Var ? lecVar : zy2Var;
                 }
                 zzboVar = (zzbo) this.zzb;
                 Object obj3 = (hn7) this.zza;
                 zzhk zzhkVar3 = (zzhk) this.zze;
-                l3f.b(obj);
+                m3f.b(obj);
                 zzhkVar = zzhkVar3;
                 obj2 = obj3;
             }
             zzbpVar = zzboVar.zzc;
-            if (!vu5.a(zzbpVar, zzbp.zza)) {
-                return jecVar;
+            if (!uu5.a(zzbpVar, zzbp.zza)) {
+                return lecVar;
             }
             zzboVar.zzc = zzbp.zzb;
             ((jn7) obj2).f(null);
             zzbo zzboVar2 = this.zzd;
-            zzboVar2.zza = g4e.a();
-            j0e.b(zzbo.zzb(zzboVar2).zzc(), new zzbm(zzhkVar, zzboVar2, null));
+            zzboVar2.zza = h4e.a();
+            k0e.b(zzbo.zzb(zzboVar2).zzc(), new zzbm(zzhkVar, zzboVar2, null));
             this.zze = zzhkVar;
             this.zza = null;
             this.zzb = null;

@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class hy0 {
     private final Path A;
@@ -42,8 +42,8 @@ public final class hy0 {
     public final Bitmap r;
     public final Drawable s;
     public int t;
-    public final spb u;
-    public spb v;
+    public final upb u;
+    public upb v;
     public float w;
     public final float[] x;
     private final Path y;
@@ -55,7 +55,7 @@ public final class hy0 {
         Paint paint = new Paint(1);
         this.i = paint;
         this.j = new Paint(3);
-        rf0 f0 = ctb.f0(822083583, 1, -1);
+        rf0 f0 = etb.f0(822083583, 1, -1);
         this.l = f0;
         this.t = -1;
         this.x = new float[8];
@@ -76,7 +76,7 @@ public final class hy0 {
         this.r = jy0Var.F;
         String b = jy0Var.b();
         textPaint = ky0.getTextPaint();
-        this.u = new spb(zw3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, gl.o());
+        this.u = new upb(yw3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, gl.o());
         int i = jy0Var.q;
         this.n = i;
         this.p = gl.B(i) < 0.721f;
@@ -110,7 +110,7 @@ public final class hy0 {
         paint.setColor(f5);
         float f6 = f2 * 255.0f;
         paint.setAlpha((int) f6);
-        paint.setShadowLayer(gl.M(2.33f), 0.0f, gl.M(1.0f), ctb.p1(f2, TLObject.FLAG_28));
+        paint.setShadowLayer(gl.M(2.33f), 0.0f, gl.M(1.0f), etb.p1(f2, TLObject.FLAG_28));
         float[] fArr = this.x;
         fArr[3] = f;
         fArr[2] = f;
@@ -131,7 +131,7 @@ public final class hy0 {
         } else {
             canvas.save();
             canvas.clipPath(this.y);
-            int p1 = ctb.p1(0.07f * f2 * this.w, gl.B(f5) > 0.721f ? -16777216 : -1);
+            int p1 = etb.p1(0.07f * f2 * this.w, gl.B(f5) > 0.721f ? -16777216 : -1);
             Paint paint2 = this.h;
             paint2.setColor(p1);
             float f8 = rectF.left;
@@ -157,7 +157,7 @@ public final class hy0 {
         rf0Var.setBounds(M, i3, M2, M3);
         if (this.k != f11) {
             this.k = f11;
-            ctb.F1(rf0Var, f11, false);
+            etb.F1(rf0Var, f11, false);
         }
         rf0Var.draw(canvas);
         canvas.restore();
@@ -204,23 +204,23 @@ public final class hy0 {
                 i2 = intrinsicHeight - gl.M(2.0f);
             }
         }
-        spb spbVar = this.v;
-        if (spbVar != null) {
-            spbVar.p = (int) ((rectF.width() - gl.M(100.0f)) - r6);
+        upb upbVar = this.v;
+        if (upbVar != null) {
+            upbVar.p = (int) ((rectF.width() - gl.M(100.0f)) - r6);
             f4 = 1.0f;
-            spbVar.c(rectF.left + gl.M(60.0f) + i2, rectF.centerY(), of4.z(1.0f, this.w, f2, f3), f10, canvas);
+            upbVar.c(rectF.left + gl.M(60.0f) + i2, rectF.centerY(), nf4.z(1.0f, this.w, f2, f3), f10, canvas);
         } else {
             f4 = 1.0f;
         }
         float width2 = rectF.width() - gl.M(100.0f);
-        spb spbVar2 = this.u;
-        spbVar2.p = (int) (width2 - r6);
+        upb upbVar2 = this.u;
+        upbVar2.p = (int) (width2 - r6);
         float M6 = rectF.left + gl.M(60.0f) + i2;
         float centerY = rectF.centerY();
         if (this.v != null) {
             f4 = this.w;
         }
-        spbVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
+        upbVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
     }
 
     public final float b() {

@@ -1,30 +1,16 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class v14 extends c86 {
-    public final /* synthetic */ int r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v14(Context context, int i) {
-        super(context);
-        this.r = i;
-    }
-
-    @Override // c86
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return super.i(i, i2, i3, i4, i5) + this.r;
-    }
-
-    @Override // c86
-    public final int m(int i) {
-        return super.m(i) << 4;
-    }
-
-    @Override // c86
-    public final int p() {
-        return -1;
+public final class v14 extends ov1 {
+    @Override // ov1, org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        as1 as1Var;
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || (as1Var = this.a0) == null) {
+            return;
+        }
+        as1Var.i2();
+        this.a0.postDelayed(new zw3(this, (byte) 7), 100L);
     }
 }

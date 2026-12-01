@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ob2 extends sb9 {
+public final class ob2 extends tb9 {
     public final Context c;
     public ArrayList d = new ArrayList();
     public ArrayList e = new ArrayList();
@@ -22,17 +22,17 @@ public final class ob2 extends sb9 {
         this.c = context;
     }
 
-    @Override // bc9
-    public final void A(yc9 yc9Var) {
-        View view = yc9Var.a;
-        if (view instanceof sm6) {
-            ((sm6) view).a();
+    @Override // cc9
+    public final void A(zc9 zc9Var) {
+        View view = zc9Var.a;
+        if (view instanceof rm6) {
+            ((rm6) view).a();
         }
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
-        return yc9Var.f != 1;
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
+        return zc9Var.f != 1;
     }
 
     public final void E(ArrayList arrayList, ArrayList arrayList2) {
@@ -57,25 +57,25 @@ public final class ob2 extends sb9 {
             this.e.clear();
             super.f();
         } else {
-            aq3 aq3Var = Utilities.g;
+            zp3 zp3Var = Utilities.g;
             nb2 nb2Var = new nb2(this, str, (byte) 0);
             this.f = nb2Var;
-            aq3Var.d(nb2Var, 300L);
+            zp3Var.d(nb2Var, 300L);
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         return this.d.size();
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int d(int i) {
         return 0;
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
         TLRPC.Chat chat = (TLRPC.Chat) this.d.get(i);
         String K = ae2.K(chat, false);
         CharSequence charSequence = (CharSequence) this.e.get(i);
@@ -86,15 +86,15 @@ public final class ob2 extends sb9 {
                 charSequence = null;
             }
         }
-        sm6 sm6Var = (sm6) yc9Var.a;
-        sm6Var.setTag(Integer.valueOf(i));
-        sm6Var.c(chat, charSequence, charSequence2, false);
+        rm6 rm6Var = (rm6) zc9Var.a;
+        rm6Var.setTag(Integer.valueOf(i));
+        rm6Var.c(chat, charSequence, charSequence2, false);
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        sm6 sm6Var = new sm6(this.c, 6, 2, false, null);
-        aub.h(ctb.d6, null, sm6Var);
-        return new db9(sm6Var);
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        rm6 rm6Var = new rm6(this.c, 6, 2, false, null);
+        cub.h(etb.d6, null, rm6Var);
+        return new eb9(rm6Var);
     }
 }

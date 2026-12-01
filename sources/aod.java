@@ -1,45 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class aod {
-    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
-    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
+    public static final Object a = new Object();
+    public static ytc b;
 
-    public static boolean a(ic3 ic3Var) {
-        m28 m28Var = new m28(8);
-        int i = x1d.a(ic3Var, m28Var).a;
-        if (i != 1380533830 && i != 1380333108) {
-            return false;
+    public static void a(Context context) {
+        if (b == null) {
+            ytc ytcVar = new ytc(context);
+            b = ytcVar;
+            synchronized (ytcVar.a) {
+                ytcVar.g = true;
+            }
         }
-        ic3Var.d(m28Var.a, 0, 4, false);
-        m28Var.N(0);
-        int m = m28Var.m();
-        if (m == 1463899717) {
-            return true;
-        }
-        ald.c("WavHeaderReader", "Unsupported form type: " + m);
-        return false;
     }
 
-    public static x1d b(int i, ic3 ic3Var, m28 m28Var) {
-        x1d a2 = x1d.a(ic3Var, m28Var);
-        while (true) {
-            int i2 = a2.a;
-            if (i2 == i) {
-                return a2;
+    public static void b(Intent intent) {
+        synchronized (a) {
+            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
+                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+                b.c();
             }
-            m00.p(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
-            long j = a2.b;
-            long j2 = 8 + j;
-            if (j % 2 != 0) {
-                j2 = 9 + j;
+        }
+    }
+
+    public static void c(Context context, y8d y8dVar, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            if (!booleanExtra) {
+                b.a();
             }
-            if (j2 > 2147483647L) {
-                throw p28.d("Chunk is too large (~2GB+) to skip; id: " + i2);
+            y8dVar.b(intent).addOnCompleteListener(new lyb(intent, (byte) 14));
+        }
+    }
+
+    public static ComponentName d(Context context, Intent intent) {
+        synchronized (a) {
+            a(context);
+            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
+            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
+            ComponentName startService = context.startService(intent);
+            if (startService == null) {
+                return null;
             }
-            ic3Var.l((int) j2, false);
-            a2 = x1d.a(ic3Var, m28Var);
+            if (!booleanExtra) {
+                b.a();
+            }
+            return startService;
         }
     }
 }

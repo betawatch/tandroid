@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import org.telegram.messenger.AutoMessageHeardReceiver;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class AutoMessageHeardReceiver extends BroadcastReceiver {
     public static final /* synthetic */ int a = 0;
@@ -16,7 +16,7 @@ public class AutoMessageHeardReceiver extends BroadcastReceiver {
         final long longExtra = intent.getLongExtra("dialog_id", 0L);
         final int intExtra = intent.getIntExtra("max_id", 0);
         final int intExtra2 = intent.getIntExtra("currentAccount", 0);
-        if (longExtra == 0 || intExtra == 0 || !bgc.q(intExtra2)) {
+        if (longExtra == 0 || intExtra == 0 || !dgc.q(intExtra2)) {
             return;
         }
         final k5 a2 = k5.a(intExtra2);

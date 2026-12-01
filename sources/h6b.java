@@ -1,40 +1,80 @@
 // default package
 
+import android.content.Context;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class h6b {
-    public boolean a;
-    public String b;
-    public long c;
-    public cl1 d;
-    public cl1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+public abstract class h6b extends g6b {
+    public final int w;
+    public final /* synthetic */ w6b x;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public h6b(String str, int i) {
-        this.j = str;
-        this.i = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h6b(w6b w6bVar, Context context, int i, int i2, yf0 yf0Var) {
+        super(context, i2, yf0Var, null);
+        this.x = w6bVar;
+        this.w = i;
     }
 
-    public final void a(int i, int i2, int i3, khc khcVar) {
-        if (this.k) {
-            return;
+    @Override // g6b
+    public final void b(i6b i6bVar) {
+        int i;
+        w6b w6bVar = this.x;
+        i = ((e) w6bVar).classGuid;
+        i6bVar.a(this.w, i, w6bVar.a.stats_dc, new jp1(w6bVar, this.r, (byte) 1));
+    }
+
+    @Override // g6b
+    public final void c() {
+        int i;
+        if (this.r.c <= 0) {
+            performClick();
+            zf0 zf0Var = this.b;
+            if (zf0Var.u0.H) {
+                long selectedDate = zf0Var.getSelectedDate();
+                i6b i6bVar = this.r;
+                if (this.s == 4) {
+                    i6bVar.e = new hva(i6bVar.d, selectedDate);
+                    g(false);
+                    return;
+                }
+                if (i6bVar.g == null) {
+                    return;
+                }
+                w6b w6bVar = this.x;
+                w6bVar.c0();
+                String str = this.r.g + "_" + selectedDate;
+                cl1 cl1Var = (cl1) w6bVar.V.i(str);
+                if (cl1Var != null) {
+                    this.r.e = cl1Var;
+                    g(false);
+                    return;
+                }
+                TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+                tL_loadAsyncGraph.token = this.r.g;
+                if (selectedDate != 0) {
+                    tL_loadAsyncGraph.x = selectedDate;
+                    tL_loadAsyncGraph.flags |= 1;
+                }
+                v6b v6bVar = new v6b();
+                w6bVar.Z = v6bVar;
+                w6bVar.T.getClass();
+                v6bVar.a = RecyclerView.S(this);
+                zf0Var.u0.d(true, false);
+                int i2 = this.w;
+                int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_loadAsyncGraph, new es8(this, str, v6bVar, (byte) 21), null, null, 0, w6bVar.a.stats_dc, 1, true);
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                i = ((e) w6bVar).classGuid;
+                connectionsManager.bindRequestToGuid(sendRequest, i);
+            }
         }
-        this.k = true;
-        TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-        tL_loadAsyncGraph.token = this.f;
-        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new fxa(this, khcVar, (byte) 4), null, null, 0, i3, 1, true), i2);
+    }
+
+    @Override // g6b
+    public final void f() {
+        this.x.c0();
     }
 }

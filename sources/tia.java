@@ -1,135 +1,79 @@
 // default package
 
-import android.graphics.Typeface;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class tia extends gb {
-    public final /* synthetic */ uia x;
+public final class tia extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ jja c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tia(uia uiaVar, uia uiaVar2) {
-        super(uiaVar2);
-        this.x = uiaVar;
+    public /* synthetic */ tia(jja jjaVar, boolean z, byte b) {
+        this.a = b;
+        this.c = jjaVar;
+        this.b = z;
     }
 
-    @Override // gb
-    public final boolean b() {
-        ija ijaVar = this.x.w0;
-        if (ijaVar.I || !ijaVar.P1) {
-            return false;
-        }
-        return !ijaVar.j1.o();
-    }
-
-    @Override // gb
-    public final void e(float f, float f2, boolean z) {
-        uia uiaVar = this.x;
-        ija ijaVar = uiaVar.w0;
-        int i = ija.P2;
-        for (int i2 = 0; i2 < ijaVar.b.getChildCount(); i2++) {
-            View childAt = ijaVar.b.getChildAt(i2);
-            if (childAt != ijaVar.m1 && childAt != ijaVar.r1 && childAt != ijaVar.J1[1] && childAt != ijaVar.t1 && childAt != ijaVar.i1 && childAt != ijaVar.T1 && childAt != ijaVar.l1) {
-                childAt.setTranslationY(f);
-            }
-        }
-        iia iiaVar = ijaVar.w1;
-        ijaVar.k2 = f;
-        int i3 = uiaVar.r0;
-        if (i3 != -1) {
-            if (!z) {
-                f2 = 1.0f - f2;
-            }
-            float f3 = 1.0f - f2;
-            ijaVar.g2 = (int) ((uiaVar.s0 * f2) + (i3 * f3));
-            float f4 = ((i3 - r5) * f3) + f;
-            iiaVar.setTranslationY(f4);
-            if (z) {
-                ijaVar.x1.setTranslationY(f4);
-            } else {
-                ijaVar.x1.setTranslationY(f4 + ijaVar.w1.getPaddingTop());
-            }
-        } else {
-            int i4 = uiaVar.t0;
-            if (i4 != -1) {
-                float f5 = 1.0f - f2;
-                ijaVar.g2 = (int) ((uiaVar.u0 * f2) + (i4 * f5));
-                if (!z) {
-                    f5 = f2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        jja jjaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = jjaVar.K1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[0] = null;
+                    break;
                 }
-                if (z) {
-                    iiaVar.setTranslationY(f - ((i4 - r5) * f2));
-                } else {
-                    iiaVar.setTranslationY(((r5 - i4) * f5) + f);
+                break;
+            default:
+                if (animator.equals(jjaVar.u1)) {
+                    jjaVar.u1 = null;
+                    break;
                 }
-            }
+                break;
         }
-        ijaVar.w1.setTopGlowOffset((int) (ijaVar.g2 + ijaVar.k2));
-        ijaVar.h1.setTranslationY(ijaVar.g2 + ijaVar.k2);
-        ijaVar.H1.setTranslationY(ijaVar.g2 + ijaVar.k2);
-        ijaVar.i1.invalidate();
-        ijaVar.D0 = ijaVar.k2;
-        ijaVar.c.invalidate();
-        ijaVar.O0();
-        uiaVar.invalidate();
     }
 
-    @Override // gb
-    public final void f() {
-        ija ijaVar = this.x.w0;
-        nia niaVar = ijaVar.j1;
-        if (niaVar == null || !niaVar.o()) {
-            Typeface typeface = gl.a;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        jja jjaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = jjaVar.K1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        jjaVar.J1[0].setVisibility(4);
+                    }
+                    animatorSetArr[0] = null;
+                    break;
+                }
+                break;
+            default:
+                FrameLayout frameLayout = jjaVar.m1;
+                if (animator.equals(jjaVar.u1)) {
+                    if (!z) {
+                        jjaVar.i1.setVisibility(4);
+                        FrameLayout frameLayout2 = jjaVar.T1;
+                        if (frameLayout2 != null && frameLayout == null) {
+                            frameLayout2.setVisibility(4);
+                        }
+                        jjaVar.l1.setVisibility(4);
+                    } else if (frameLayout != null) {
+                        frameLayout.setVisibility(4);
+                    }
+                    jjaVar.u1 = null;
+                    break;
+                }
+                break;
         }
-        ijaVar.i2 = false;
-        int i = ijaVar.g2;
-        ijaVar.h2 = i;
-        ijaVar.w1.setTopGlowOffset(i);
-        ijaVar.h1.setTranslationY(ijaVar.g2);
-        ijaVar.H1.setTranslationY(ijaVar.g2);
-        ijaVar.w1.setTranslationY(0.0f);
-        ijaVar.x1.setTranslationY(0.0f);
-        ijaVar.O0();
-    }
-
-    @Override // gb
-    public final void g(boolean z) {
-        uia uiaVar = this.x;
-        ija ijaVar = uiaVar.w0;
-        int i = ijaVar.h2;
-        int i2 = ijaVar.g2;
-        if (i != i2) {
-            uiaVar.r0 = i;
-            uiaVar.s0 = i2;
-            ijaVar.i2 = true;
-            ijaVar.g2 = i;
-            i2 = i;
-        } else {
-            uiaVar.r0 = -1;
-            i = -1;
-        }
-        int i3 = uiaVar.p0;
-        int i4 = uiaVar.q0;
-        if (i3 != i4) {
-            uiaVar.t0 = 0;
-            uiaVar.u0 = 0;
-            ijaVar.i2 = true;
-            int i5 = i3 - i4;
-            if (z) {
-                uiaVar.u0 = i5;
-            } else {
-                uiaVar.u0 = 0 - i5;
-                i = uiaVar.s0;
-            }
-            ijaVar.g2 = i;
-            i2 = i;
-        } else {
-            uiaVar.t0 = -1;
-        }
-        ijaVar.w1.setTopGlowOffset((int) (ijaVar.k2 + i2));
-        ijaVar.h1.setTranslationY(ijaVar.k2 + ijaVar.g2);
-        ijaVar.H1.setTranslationY(ijaVar.k2 + ijaVar.g2);
-        uiaVar.invalidate();
     }
 }

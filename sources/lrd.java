@@ -1,21 +1,29 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
-import j$.util.Objects;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class lrd extends ClassLoader {
-    @Override // java.lang.ClassLoader
-    public final Class loadClass(String str, boolean z) {
-        if (!Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
-            return super.loadClass(str, z);
+public abstract class lrd {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        lrd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        if (!Log.isLoggable("CloudMessengerCompat", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("CloudMessengerCompat", 3))) {
-            return rxd.class;
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(nm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
         }
-        Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
-        return rxd.class;
     }
 }

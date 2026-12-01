@@ -1,30 +1,39 @@
 // default package
 
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class w95 extends m20 {
-    public final /* synthetic */ LaunchActivity E;
-    public final /* synthetic */ jc5 F;
+public final class w95 implements Runnable {
+    public final /* synthetic */ jc5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w95(jc5 jc5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
-        super(launchActivity);
-        this.F = jc5Var;
-        this.E = launchActivity2;
+    public w95(jc5 jc5Var) {
+        this.a = jc5Var;
     }
 
-    @Override // m20
-    public final TextView a() {
-        TextView textView = new TextView(this.E);
-        of4.x(textView, ctb.Yg, null, 1, 20.0f);
-        textView.setGravity(51);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setOnClickListener(new pf3(this, textView, (byte) 23));
-        return textView;
+    @Override // java.lang.Runnable
+    public final void run() {
+        jc5 jc5Var = this.a;
+        era eraVar = jc5Var.J1;
+        qb5 qb5Var = jc5Var.K1;
+        if (qb5Var == null || jc5Var.I) {
+            return;
+        }
+        yd2 yd2Var = jc5Var.P2;
+        int i = yd2Var != null ? yd2Var.b.schedule_date : jc5Var.Y3;
+        if (i != 0) {
+            int currentTime = i - ConnectionsManager.getInstance(jc5Var.j1.a).getCurrentTime();
+            if (currentTime >= 86400) {
+                qb5Var.l(ue6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
+            } else {
+                qb5Var.l(gl.k0(Math.abs(currentTime)), false);
+                if (currentTime < 0 && eraVar.getTag() == null) {
+                    eraVar.setTag(1);
+                    eraVar.l(ue6.M0(2131743083, null), false);
+                }
+            }
+            jc5Var.L1.l(ue6.W(3, i, true), false);
+            gl.e3(jc5Var.k4, 1000L);
+        }
     }
 }

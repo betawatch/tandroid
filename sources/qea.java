@@ -1,45 +1,23 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class qea {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
+    public static final pea Companion = new pea();
+    public final String a;
     public final String b;
-    public final Bundle c;
+    public final int c;
+    public final long d;
 
-    static {
-        String str = jhc.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public qea(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    public /* synthetic */ qea(int i, String str, String str2, int i2, long j) {
+        if (15 != (i & 15)) {
+            r1f.a(i, 15, oea.a.d());
+            throw null;
         }
-        x1f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
+        this.a = str;
+        this.b = str2;
+        this.c = i2;
+        this.d = j;
     }
 
     public final boolean equals(Object obj) {
@@ -50,14 +28,24 @@ public final class qea {
             return false;
         }
         qea qeaVar = (qea) obj;
-        return this.a == qeaVar.a && Objects.equals(this.b, qeaVar.b);
+        return uu5.a(this.a, qeaVar.a) && uu5.a(this.b, qeaVar.b) && this.c == qeaVar.c && this.d == qeaVar.d;
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
+        int j = (et2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j2 = this.d;
+        return j + ((int) (j2 ^ (j2 >>> 32)));
     }
 
-    public qea(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public qea(long j, String str, String str2, int i) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

@@ -1,39 +1,33 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mi8 implements View.OnClickListener {
+public final /* synthetic */ class mi8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ni8 b;
-    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ oi8 b;
 
-    public /* synthetic */ mi8(ni8 ni8Var, Runnable runnable, byte b) {
+    public /* synthetic */ mi8(oi8 oi8Var, byte b) {
         this.a = b;
-        this.b = ni8Var;
-        this.c = runnable;
+        this.b = oi8Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        ni8 ni8Var = this.b;
+        oi8 oi8Var = this.b;
         switch (b) {
             case 0:
-                tqa tqaVar = ni8Var.d;
-                if (tqaVar.I) {
-                    ni8Var.I = runnable;
-                    tqaVar.a(true);
-                    break;
-                }
+                oi8Var.d.a(false);
                 break;
             default:
-                tqa tqaVar2 = ni8Var.d;
-                if (tqaVar2.I) {
-                    ni8Var.I = runnable;
-                    tqaVar2.a(true);
+                Runnable runnable = oi8Var.I;
+                oi8Var.I = null;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                Runnable runnable2 = oi8Var.J;
+                if (runnable2 != null) {
+                    runnable2.run();
                     break;
                 }
                 break;

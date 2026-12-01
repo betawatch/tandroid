@@ -1,23 +1,61 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class il6 {
-    public static final byte[] a;
+public final class il6 extends wq4 {
+    public final /* synthetic */ byte f;
 
-    static {
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < 10; i++) {
-            bArr[i + 48] = (byte) i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ il6(exb exbVar, byte b) {
+        super(exbVar);
+        this.f = b;
+    }
+
+    @Override // wq4, exb
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                exb exbVar = this.e;
+                int e = exbVar.e(i, i2, z);
+                return e == -1 ? exbVar.a(z) : e;
+            default:
+                return super.e(i, i2, z);
         }
-        for (int i2 = 0; i2 < 26; i2++) {
-            byte b = (byte) (i2 + 10);
-            bArr[i2 + 65] = b;
-            bArr[i2 + 97] = b;
+    }
+
+    @Override // wq4, exb
+    public final bxb f(int i, bxb bxbVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, bxbVar, z);
+                bxbVar.f = true;
+                return bxbVar;
+            default:
+                return super.f(i, bxbVar, z);
         }
-        a = bArr;
+    }
+
+    @Override // wq4, exb
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                exb exbVar = this.e;
+                int k = exbVar.k(i, i2, z);
+                return k == -1 ? exbVar.c(z) : k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override // wq4, exb
+    public final dxb m(int i, dxb dxbVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, dxbVar, j);
+                dxbVar.j = true;
+                return dxbVar;
+            default:
+                return super.m(i, dxbVar, j);
+        }
     }
 }

@@ -1,59 +1,39 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cy8 implements View.OnClickListener {
+public final /* synthetic */ class cy8 implements vhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ xy8 b;
 
-    public /* synthetic */ cy8(FrameLayout frameLayout, boolean z, int i, byte b) {
+    public /* synthetic */ cy8(xy8 xy8Var, byte b) {
         this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
+        this.b = xy8Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // vhc
+    public final void a(Object obj) {
         byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
+        xy8 xy8Var = this.b;
         switch (b) {
             case 0:
-                bla blaVar = (bla) frameLayout;
-                if (blaVar.e.h() && blaVar.h.getCurrentPosition() != 0) {
-                    blaVar.a();
-                    break;
-                } else {
-                    int i = this.c;
-                    if (!z) {
-                        qz4.a1(false, ak0.a(i).b());
-                        break;
-                    } else {
-                        n05 n05Var = new n05(blaVar.getContext(), i, blaVar.c, null, null);
-                        n05Var.V0(ak0.a(i).c(blaVar.c));
-                        n05Var.show();
-                        break;
-                    }
+                xy8Var.f(true);
+                aoc aocVar = xy8Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                aocVar.e(i, xy8Var.e.f(i) + 1);
+                e eVar = xy8Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).k3(true);
                 }
+                xy8Var.o();
                 break;
             default:
-                eoa eoaVar = (eoa) frameLayout;
-                e eVar = eoaVar.y1;
-                if (!z) {
-                    eVar.getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
-                    ugb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                    break;
-                } else {
-                    eoaVar.U0(this.c, eoaVar.m1, eVar);
-                    break;
-                }
+                xy8Var.e.b(new cy8(xy8Var, (byte) 0), (String) obj);
+                break;
         }
     }
 }

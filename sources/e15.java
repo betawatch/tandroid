@@ -1,28 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class e15 implements Runnable {
-    public int a;
-    public int b;
-    public final /* synthetic */ h3a c;
-    public final /* synthetic */ k15 d;
+public final class e15 {
+    public boolean a;
+    public final /* synthetic */ j15 b;
 
-    public e15(k15 k15Var, h3a h3aVar) {
-        this.d = k15Var;
-        this.c = h3aVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        h3a h3aVar = this.c;
-        int scrollX = h3aVar.getScrollX();
-        int scrollY = h3aVar.getScrollY();
-        k15 k15Var = this.d;
-        k15Var.k = (scrollX - this.a) + k15Var.k;
-        k15Var.l = (scrollY - this.b) + k15Var.l;
-        this.a = scrollX;
-        this.b = scrollY;
-        k15Var.g++;
+    public e15(j15 j15Var) {
+        this.b = j15Var;
     }
 }

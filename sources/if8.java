@@ -1,27 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class if8 implements shc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rf8 b;
+import android.graphics.Canvas;
+import org.telegram.ui.PhotoViewer;
 
-    public /* synthetic */ if8(rf8 rf8Var, byte b) {
-        this.a = b;
-        this.b = rf8Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class if8 implements b25, vl0 {
+    public final im0 a;
+    public final /* synthetic */ PhotoViewer b;
+
+    public if8(PhotoViewer photoViewer) {
+        this.b = photoViewer;
+        this.a = new im0(photoViewer.c0, photoViewer.f0, 0, false);
     }
 
-    @Override // shc
-    public final void a(Object obj) {
-        byte b = this.a;
-        rf8 rf8Var = this.b;
-        switch (b) {
-            case 0:
-                new p31(rf8Var.b.f0, null).m(o31.r, 1, -115203550, -1, null).j();
-                break;
-            default:
-                new p31(rf8Var.b.f0, null).m(o31.r, 1, -115203550, -1, null).j();
-                break;
-        }
+    @Override // vl0
+    public final ul0 b() {
+        ul0 ul0Var = new ul0(this, this, this);
+        this.b.a0.add(ul0Var);
+        return ul0Var;
+    }
+
+    @Override // b25
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(f, f2, f3, f4);
+        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
+        canvas.drawColor(637534208);
+        canvas.restore();
+    }
+
+    @Override // vl0
+    public final void c(ul0 ul0Var) {
     }
 }

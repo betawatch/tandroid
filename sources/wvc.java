@@ -1,27 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wvc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xvc b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-    public /* synthetic */ wvc(xvc xvcVar, byte b) {
-        this.a = b;
-        this.b = xvcVar;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class wvc extends FrameLayout implements xsb {
+    public final atb a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
+
+    public wvc(Context context, atb atbVar) {
+        super(context);
+        this.a = atbVar;
+        setPadding(gl.M(36.0f), gl.M(8.0f), gl.M(36.0f), gl.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, vxe.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, vxe.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        et2.s(textView, 1, 14.0f);
+        TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, vxe.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xvc xvcVar = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new wvc(xvcVar, (byte) 1));
-                break;
-            default:
-                xvcVar.a();
-                break;
-        }
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
+    }
+
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(etb.G6));
+        hashSet.add(Integer.valueOf(etb.z6));
+    }
+
+    @Override // xsb
+    public final void updateColors() {
+        int i = etb.G6;
+        atb atbVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(etb.v0(i, atbVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(etb.v0(i, atbVar));
+        this.d.setTextColor(etb.v0(etb.z6, atbVar));
     }
 }

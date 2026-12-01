@@ -8,7 +8,7 @@ import org.scilab.forge.jlatexmath.dynamic.DynamicAtom;
 import org.telegram.tgnet.TLObject;
 import ru.noties.jlatexmath.awt.Color;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class PredefMacros {
     static {
@@ -124,7 +124,7 @@ public class PredefMacros {
     }
 
     public static final Atom Braket_macro(TeXParser teXParser, String[] strArr) {
-        return new TeXFormula(teXParser, sw6.o("\\left\\langle ", strArr[1].replaceAll("\\|", "\\\\middle\\\\vert "), "\\right\\rangle")).root;
+        return new TeXFormula(teXParser, rw6.o("\\left\\langle ", strArr[1].replaceAll("\\|", "\\\\middle\\\\vert "), "\\right\\rangle")).root;
     }
 
     public static final Atom DeclareMathSizes_macro(TeXParser teXParser, String[] strArr) {
@@ -146,7 +146,7 @@ public class PredefMacros {
         TeXFormula teXFormula = new TeXFormula("\\mathbb{G}\\mathsf{e}");
         teXFormula.add(new GeoGebraLogoAtom());
         teXFormula.add("\\mathsf{Gebra}");
-        return new ColorAtom(teXFormula.root, (Color) null, new Color(nr7.m1, nr7.m1, nr7.m1));
+        return new ColorAtom(teXFormula.root, (Color) null, new Color(or7.m1, or7.m1, or7.m1));
     }
 
     public static final Atom Hstrok_macro(TeXParser teXParser, String[] strArr) {
@@ -172,7 +172,7 @@ public class PredefMacros {
     }
 
     public static final Atom Set_macro(TeXParser teXParser, String[] strArr) {
-        return new TeXFormula(teXParser, sw6.o("\\left\\{", strArr[1].replaceFirst("\\|", "\\\\middle\\\\vert "), "\\right\\}")).root;
+        return new TeXFormula(teXParser, rw6.o("\\left\\{", strArr[1].replaceFirst("\\|", "\\\\middle\\\\vert "), "\\right\\}")).root;
     }
 
     public static final Atom TStroke_macro(TeXParser teXParser, String[] strArr) {
@@ -188,13 +188,13 @@ public class PredefMacros {
         float[] length = teXParser.getLength();
         Atom atom = new TeXFormula(teXParser, teXParser.getOverArgument(), false).root;
         if (length == null || length.length != 2) {
-            cn0.k("Invalid length in above macro");
+            cn0.j("Invalid length in above macro");
             return null;
         }
         if (formulaAtom != null && atom != null) {
             return new FractionAtom(formulaAtom, atom, (int) length[0], length[1]);
         }
-        cn0.k("Both numerator and denominator of a fraction can't be empty!");
+        cn0.j("Both numerator and denominator of a fraction can't be empty!");
         return null;
     }
 
@@ -203,11 +203,11 @@ public class PredefMacros {
         float[] length = teXParser.getLength();
         Atom atom = new TeXFormula(teXParser, teXParser.getOverArgument(), false).root;
         if (length == null || length.length != 2) {
-            cn0.k("Invalid length in above macro");
+            cn0.j("Invalid length in above macro");
             return null;
         }
         if (formulaAtom == null || atom == null) {
-            cn0.k("Both numerator and denominator of a fraction can't be empty!");
+            cn0.j("Both numerator and denominator of a fraction can't be empty!");
             return null;
         }
         Atom atom2 = new TeXFormula(teXParser, strArr[1], false).root;
@@ -259,13 +259,13 @@ public class PredefMacros {
             str = "mathring";
         } else if (charAt != '~') {
             switch (charAt) {
-                case nr7.A1 /* 116 */:
+                case or7.A1 /* 116 */:
                     str = "tie";
                     break;
-                case nr7.B1 /* 117 */:
+                case or7.B1 /* 117 */:
                     str = "breve";
                     break;
-                case nr7.C1 /* 118 */:
+                case or7.C1 /* 118 */:
                     str = "check";
                     break;
                 default:
@@ -296,7 +296,7 @@ public class PredefMacros {
         if (arrayOfAtoms.col == (Integer.parseInt(strArr[1]) << 1)) {
             return new MatrixAtom(teXParser.getIsPartial(), arrayOfAtoms, 3);
         }
-        cn0.k("Bad number of equations in alignat environment !");
+        cn0.j("Bad number of equations in alignat environment !");
         return null;
     }
 
@@ -314,7 +314,7 @@ public class PredefMacros {
         if (arrayOfAtoms.col == (Integer.parseInt(strArr[1]) << 1)) {
             return new MatrixAtom(teXParser.getIsPartial(), arrayOfAtoms, 7);
         }
-        cn0.k("Bad number of equations in alignedat environment !");
+        cn0.j("Bad number of equations in alignedat environment !");
         return null;
     }
 
@@ -347,7 +347,7 @@ public class PredefMacros {
         if (formulaAtom != null && atom != null) {
             return new FractionAtom(formulaAtom, atom, false);
         }
-        cn0.k("Both numerator and denominator of a fraction can't be empty!");
+        cn0.j("Both numerator and denominator of a fraction can't be empty!");
         return null;
     }
 
@@ -355,7 +355,7 @@ public class PredefMacros {
         Atom formulaAtom = teXParser.getFormulaAtom();
         Atom atom = new TeXFormula(teXParser, teXParser.getOverArgument(), false).root;
         if (formulaAtom == null || atom == null) {
-            cn0.k("Both numerator and denominator of a fraction can't be empty!");
+            cn0.j("Both numerator and denominator of a fraction can't be empty!");
             return null;
         }
         Atom atom2 = new TeXFormula(teXParser, strArr[1], false).root;
@@ -454,7 +454,7 @@ public class PredefMacros {
         if (atom2 != null && (atom = teXFormula2.root) != null) {
             return new FencedAtom(new FractionAtom(atom2, atom, false), new SymbolAtom("lbrack", 4, true), new SymbolAtom("rbrack", 5, true));
         }
-        cn0.k("Both binomial coefficients must be not empty !!");
+        cn0.j("Both binomial coefficients must be not empty !!");
         return null;
     }
 
@@ -481,7 +481,7 @@ public class PredefMacros {
         TeXFormula teXFormula2 = new TeXFormula(teXParser, strArr[2], false);
         Atom atom2 = teXFormula.root;
         if (atom2 == null || (atom = teXFormula2.root) == null) {
-            cn0.k("Both numerator and denominator of a fraction can't be empty!");
+            cn0.j("Both numerator and denominator of a fraction can't be empty!");
             return null;
         }
         FractionAtom fractionAtom = new FractionAtom(atom2, atom, true, i, 2);
@@ -512,7 +512,7 @@ public class PredefMacros {
         if (formulaAtom != null && atom != null) {
             return new FencedAtom(new FractionAtom(formulaAtom, atom, false), new SymbolAtom(str, 4, true), new SymbolAtom(str2, 5, true));
         }
-        cn0.k("Both numerator and denominator of choose can't be empty!");
+        cn0.j("Both numerator and denominator of choose can't be empty!");
         return null;
     }
 
@@ -635,18 +635,18 @@ public class PredefMacros {
         } else if ("rgb".equals(strArr[2])) {
             StringTokenizer stringTokenizer = new StringTokenizer(strArr[3], ";,");
             if (stringTokenizer.countTokens() != 3) {
-                cn0.k("The color definition must have three components !");
+                cn0.j("The color definition must have three components !");
                 return null;
             }
             color = new Color(Float.parseFloat(stringTokenizer.nextToken().trim()), Float.parseFloat(stringTokenizer.nextToken().trim()), Float.parseFloat(stringTokenizer.nextToken().trim()));
         } else {
             if (!"cmyk".equals(strArr[2])) {
-                cn0.k("The color model is incorrect !");
+                cn0.j("The color model is incorrect !");
                 return null;
             }
             StringTokenizer stringTokenizer2 = new StringTokenizer(strArr[3], ",;");
             if (stringTokenizer2.countTokens() != 4) {
-                cn0.k("The color definition must have four components !");
+                cn0.j("The color definition must have four components !");
                 return null;
             }
             float[] fArr = new float[4];
@@ -751,7 +751,7 @@ public class PredefMacros {
         if (atom2 != null && (atom = teXFormula2.root) != null) {
             return new FractionAtom(atom2, atom, true);
         }
-        cn0.k("Both numerator and denominator of a fraction can't be empty!");
+        cn0.j("Both numerator and denominator of a fraction can't be empty!");
         return null;
     }
 
@@ -761,7 +761,7 @@ public class PredefMacros {
         arrayOfAtoms.checkDimensions();
         int i = arrayOfAtoms.col;
         if (i > 1) {
-            cn0.k("Character '&' is only available in array mode !");
+            cn0.j("Character '&' is only available in array mode !");
             return null;
         }
         if (i == 0) {
@@ -776,7 +776,7 @@ public class PredefMacros {
         arrayOfAtoms.checkDimensions();
         int i = arrayOfAtoms.col;
         if (i > 1) {
-            cn0.k("Character '&' is only available in array mode !");
+            cn0.j("Character '&' is only available in array mode !");
             return null;
         }
         if (i == 0) {
@@ -805,7 +805,7 @@ public class PredefMacros {
         TeXFormula teXFormula2 = new TeXFormula(teXParser, strArr[6], false);
         Atom atom4 = teXFormula.root;
         if (atom4 == null || (atom = teXFormula2.root) == null) {
-            cn0.k("Both numerator and denominator of a fraction can't be empty!");
+            cn0.j("Both numerator and denominator of a fraction can't be empty!");
             return null;
         }
         FractionAtom fractionAtom = new FractionAtom(atom4, atom, z, (int) length[0], length[1]);
@@ -844,7 +844,7 @@ public class PredefMacros {
         if (teXParser.isArrayMode()) {
             return new HlineAtom();
         }
-        cn0.k("The macro \\hline is only available in array mode !");
+        cn0.j("The macro \\hline is only available in array mode !");
         return null;
     }
 
@@ -951,7 +951,7 @@ public class PredefMacros {
 
     public static final Atom intertext_macro(TeXParser teXParser, String[] strArr) {
         if (!teXParser.isArrayMode()) {
-            cn0.k("Bad environment for \\intertext command !");
+            cn0.j("Bad environment for \\intertext command !");
             return null;
         }
         RomanAtom romanAtom = new RomanAtom(new TeXFormula(teXParser, strArr[1].replaceAll("\\^\\{\\\\prime\\}", "'").replaceAll("\\^\\{\\\\prime\\\\prime\\}", "''"), "mathnormal", false, false).root);
@@ -977,7 +977,7 @@ public class PredefMacros {
         if (DynamicAtom.hasAnExternalConverterFactory()) {
             return new DynamicAtom(strArr[1], strArr[2]);
         }
-        cn0.k("No ExternalConverterFactory set !");
+        cn0.j("No ExternalConverterFactory set !");
         return null;
     }
 
@@ -1044,7 +1044,7 @@ public class PredefMacros {
         if (length.length != 1) {
             return new SpaceAtom((int) length[0], length[1], 0.0f, 0.0f);
         }
-        cn0.k("Error in getting kern in \\kern command !");
+        cn0.j("Error in getting kern in \\kern command !");
         return null;
     }
 
@@ -1101,7 +1101,7 @@ public class PredefMacros {
             }
             return new LongdivAtom(longValue2, longValue);
         } catch (NumberFormatException unused) {
-            cn0.k("Divisor and dividend must be integer numbers");
+            cn0.j("Divisor and dividend must be integer numbers");
             return null;
         }
     }
@@ -1226,7 +1226,7 @@ public class PredefMacros {
         arrayOfAtoms.checkDimensions();
         int i = arrayOfAtoms.col;
         if (i > 1) {
-            cn0.k("Character '&' is only available in array mode !");
+            cn0.j("Character '&' is only available in array mode !");
             return null;
         }
         if (i == 0) {
@@ -1274,7 +1274,7 @@ public class PredefMacros {
     public static final Atom newcommand_macro(TeXParser teXParser, String[] strArr) {
         String str = strArr[1];
         if (!teXParser.isValidName(str)) {
-            cn0.k(m00.i("Invalid name for the command :", str));
+            cn0.j(m00.i("Invalid name for the command :", str));
             return null;
         }
         String str2 = strArr[3];
@@ -1325,7 +1325,7 @@ public class PredefMacros {
         if (formulaAtom != null && atom != null) {
             return new FractionAtom(formulaAtom, atom, true);
         }
-        cn0.k("Both numerator and denominator of a fraction can't be empty!");
+        cn0.j("Both numerator and denominator of a fraction can't be empty!");
         return null;
     }
 
@@ -1365,7 +1365,7 @@ public class PredefMacros {
         Atom formulaAtom = teXParser.getFormulaAtom();
         Atom atom = new TeXFormula(teXParser, teXParser.getOverArgument(), false).root;
         if (formulaAtom == null || atom == null) {
-            cn0.k("Both numerator and denominator of a fraction can't be empty!");
+            cn0.j("Both numerator and denominator of a fraction can't be empty!");
             return null;
         }
         Atom atom2 = new TeXFormula(teXParser, strArr[1], false).root;
@@ -1412,7 +1412,7 @@ public class PredefMacros {
     public static final Atom raisebox_macro(TeXParser teXParser, String[] strArr) {
         float[] length = SpaceAtom.getLength(strArr[1]);
         if (length.length == 1) {
-            cn0.k("Error in getting raise in \\raisebox command !");
+            cn0.j("Error in getting raise in \\raisebox command !");
             return null;
         }
         float[] length2 = SpaceAtom.getLength(strArr[3]);
@@ -1437,7 +1437,7 @@ public class PredefMacros {
     public static final Atom renewcommand_macro(TeXParser teXParser, String[] strArr) {
         String str = strArr[1];
         if (!teXParser.isValidName(str)) {
-            cn0.k(m00.i("Invalid name for the command :", str));
+            cn0.j(m00.i("Invalid name for the command :", str));
             return null;
         }
         String str2 = strArr[3];
@@ -1482,7 +1482,7 @@ public class PredefMacros {
         String str = "";
         for (int i = 0; i < 13; i++) {
             while (parseInt >= iArr[i]) {
-                StringBuilder s = of4.s(str);
+                StringBuilder s = nf4.s(str);
                 s.append(strArr2[i]);
                 str = s.toString();
                 parseInt -= iArr[i];
@@ -1503,19 +1503,19 @@ public class PredefMacros {
     public static final Atom rule_macro(TeXParser teXParser, String[] strArr) {
         float[] length = SpaceAtom.getLength(strArr[1]);
         if (length.length == 1) {
-            cn0.k("Error in getting width in \\rule command !");
+            cn0.j("Error in getting width in \\rule command !");
             return null;
         }
         float[] length2 = SpaceAtom.getLength(strArr[2]);
         if (length2.length == 1) {
-            cn0.k("Error in getting height in \\rule command !");
+            cn0.j("Error in getting height in \\rule command !");
             return null;
         }
         float[] length3 = SpaceAtom.getLength(strArr[3]);
         if (length3.length != 1) {
             return new RuleAtom((int) length[0], length[1], (int) length2[0], length2[1], (int) length3[0], -length3[1]);
         }
-        cn0.k("Error in getting raise in \\rule command !");
+        cn0.j("Error in getting raise in \\rule command !");
         return null;
     }
 
@@ -1553,7 +1553,7 @@ public class PredefMacros {
         TeXFormula teXFormula = new TeXFormula(teXParser, strArr[1], false);
         TeXFormula teXFormula2 = new TeXFormula(teXParser, strArr[2], false);
         if (teXFormula.root == null || teXFormula2.root == null) {
-            cn0.k("Both numerator and denominator of a fraction can't be empty!");
+            cn0.j("Both numerator and denominator of a fraction can't be empty!");
             return null;
         }
         SymbolAtom symbolAtom2 = SymbolAtom.get("slash");

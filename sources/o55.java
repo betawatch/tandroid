@@ -1,62 +1,16 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.a;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class o55 implements lhc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class o55 implements AutoCloseable {
+    public TL_wallet.sendTransfer a;
+    public r55 b;
+    public byte[] c;
 
-    public /* synthetic */ o55(a aVar, byte b) {
-        this.a = b;
-        this.b = aVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v3, types: [org.telegram.tgnet.TLRPC$TL_error] */
-    @Override // lhc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        a aVar = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
-                String str = (String) obj2;
-                c cVar = aVar.d;
-                if (importedWalletProof != null) {
-                    TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
-                    disablebackup.new_public_key = aVar.c;
-                    TL_wallet.walletOwnershipProof walletownershipproof = new TL_wallet.walletOwnershipProof();
-                    disablebackup.proof = walletownershipproof;
-                    walletownershipproof.signature = importedWalletProof.signature;
-                    walletownershipproof.timestamp = importedWalletProof.timestamp;
-                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(disablebackup, new hc((byte) 0), new o55(aVar, (byte) 1));
-                    break;
-                } else {
-                    c.m("disable backup: failed to prove challenge: ".concat(str != null ? str : "NULL_ERROR"));
-                    break;
-                }
-            default:
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                ?? r5 = (TLRPC.TL_error) obj2;
-                c cVar2 = aVar.d;
-                if (walletState != null) {
-                    cVar2.C0(walletState);
-                    cVar2.c0();
-                    gl.e3(new pn3((byte) 10), 1000L);
-                    break;
-                } else {
-                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
-                    sb.append((Object) (r5 != 0 ? r5 : "NULL_ERROR"));
-                    c.m(sb.toString());
-                    break;
-                }
-        }
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.b.close();
     }
 }

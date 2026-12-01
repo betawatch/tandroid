@@ -1,40 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class w8f {
-    public static int a(int i) {
-        if (i == 1) {
-            return 0;
+    public static void a(Window window) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 35) {
+            npa.t(window);
+        } else if (i >= 30) {
+            npa.s(window);
+        } else {
+            View decorView = window.getDecorView();
+            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
         }
-        if (i == 2) {
-            return 1;
-        }
-        if (i == 4) {
-            return 2;
-        }
-        if (i == 8) {
-            return 3;
-        }
-        if (i == 16) {
-            return 4;
-        }
-        if (i == 32) {
-            return 5;
-        }
-        if (i == 64) {
-            return 6;
-        }
-        if (i == 128) {
-            return 7;
-        }
-        if (i == 256) {
-            return 8;
-        }
-        if (i == 512) {
-            return 9;
-        }
-        ue6.j(mm9.j(i, "type needs to be >= FIRST and <= LAST, type="));
-        return 0;
     }
 }

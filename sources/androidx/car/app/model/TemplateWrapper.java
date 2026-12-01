@@ -6,13 +6,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class TemplateWrapper {
     private int mCurrentTaskStep;
     private String mId;
     private boolean mIsRefresh;
-    private npb mTemplate;
+    private ppb mTemplate;
     private List<TemplateInfo> mTemplateInfoForScreenStack;
 
     private TemplateWrapper() {
@@ -36,10 +36,10 @@ public final class TemplateWrapper {
         return UUID.randomUUID().toString();
     }
 
-    public static TemplateWrapper wrap(npb npbVar, String str) {
-        Objects.requireNonNull(npbVar);
+    public static TemplateWrapper wrap(ppb ppbVar, String str) {
+        Objects.requireNonNull(ppbVar);
         Objects.requireNonNull(str);
-        return new TemplateWrapper(npbVar, str);
+        return new TemplateWrapper(ppbVar, str);
     }
 
     public int getCurrentTaskStep() {
@@ -52,10 +52,10 @@ public final class TemplateWrapper {
         return str;
     }
 
-    public npb getTemplate() {
-        npb npbVar = this.mTemplate;
-        Objects.requireNonNull(npbVar);
-        return npbVar;
+    public ppb getTemplate() {
+        ppb ppbVar = this.mTemplate;
+        Objects.requireNonNull(ppbVar);
+        return ppbVar;
     }
 
     public List<TemplateInfo> getTemplateInfosForScreenStack() {
@@ -79,8 +79,8 @@ public final class TemplateWrapper {
         this.mIsRefresh = z;
     }
 
-    public void setTemplate(npb npbVar) {
-        this.mTemplate = npbVar;
+    public void setTemplate(ppb ppbVar) {
+        this.mTemplate = ppbVar;
     }
 
     public void setTemplateInfosForScreenStack(List<TemplateInfo> list) {
@@ -94,13 +94,13 @@ public final class TemplateWrapper {
         return m00.k(sb, this.mId, "]");
     }
 
-    public static TemplateWrapper wrap(npb npbVar) {
-        return wrap(npbVar, createRandomId());
+    public static TemplateWrapper wrap(ppb ppbVar) {
+        return wrap(ppbVar, createRandomId());
     }
 
-    private TemplateWrapper(npb npbVar, String str) {
+    private TemplateWrapper(ppb ppbVar, String str) {
         this.mTemplateInfoForScreenStack = new ArrayList();
-        this.mTemplate = npbVar;
+        this.mTemplate = ppbVar;
         this.mId = str;
     }
 }

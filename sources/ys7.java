@@ -1,21 +1,217 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import org.telegram.ui.Components.Switch;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ys7 extends Switch {
-    public final /* synthetic */ zs7 b0;
+public final class ys7 extends yx0 implements kr7 {
+    public final xs7 h1;
+    public final w69 i1;
+    public vhc j1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ys7(zs7 zs7Var, Context context, ysb ysbVar) {
-        super(context, ysbVar);
-        this.b0 = zs7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ys7(Context context, boolean z, vhc vhcVar) {
+        super(context, false);
+        this.j1 = vhcVar;
+        final byte b = 1;
+        LinearLayout i = nm9.i(context, 1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        w69 w69Var = new w69(context);
+        this.i1 = w69Var;
+        w69Var.setScaleType(ImageView.ScaleType.CENTER);
+        w69Var.f(R.raw.silent_unmute, 46, 46, null);
+        w69Var.d();
+        int M = gl.M(72.0f);
+        int i2 = etb.Fi;
+        ShapeDrawable K = etb.K(M, etb.w0(null, i2, false));
+        ytb M2 = cub.M(i2);
+        w69Var.setBackground(K);
+        cub.j(w69Var, K, M2, null, null);
+        frameLayout.addView(w69Var, vxe.e(72, 72, 17));
+        xs7 xs7Var = new xs7(context);
+        this.h1 = xs7Var;
+        frameLayout.addView(xs7Var, vxe.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
+        xs7Var.a(0);
+        final Object[] objArr = 0 == true ? 1 : 0;
+        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: vs7
+            public final /* synthetic */ ys7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = objArr;
+                ys7 ys7Var = this.b;
+                switch (b2) {
+                    case 0:
+                        w69 w69Var2 = ys7Var.i1;
+                        if (!w69Var2.b()) {
+                            w69Var2.setProgress(0.0f);
+                            w69Var2.d();
+                            break;
+                        }
+                        break;
+                    default:
+                        vhc vhcVar2 = ys7Var.j1;
+                        if (vhcVar2 != null) {
+                            vhcVar2.a(Boolean.TRUE);
+                            ys7Var.j1 = null;
+                        }
+                        ys7Var.dismiss();
+                        break;
+                }
+            }
+        });
+        i.addView(frameLayout, vxe.o(-1, or7.u1));
+        TextView textView = new TextView(context);
+        int i3 = etb.j5;
+        cub.X(textView, i3, null);
+        textView.setTypeface(gl.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(1);
+        textView.setText(ue6.M0(2131747603, null));
+        textView.setPadding(gl.M(30.0f), 0, gl.M(30.0f), 0);
+        i.addView(textView, vxe.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        cub.X(textView2, i3, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        textView2.setText(ue6.M0(2131747604, null));
+        textView2.setPadding(gl.M(30.0f), gl.M(10.0f), gl.M(30.0f), gl.M(21.0f));
+        i.addView(textView2, vxe.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_message_s, context, ue6.M0(2131747607, null)), vxe.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_members_list2, context, ue6.M0(2131747606, null)), vxe.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_customize_s, context, ue6.M0(2131747605, null)), vxe.o(-1, -2));
+        this.N = i;
+        I(etb.h5);
+        TextView textView3 = new TextView(context);
+        textView3.setText(ue6.M0(z ? 2131747601 : 2131747602, null));
+        textView3.setGravity(17);
+        textView3.setTypeface(gl.o());
+        textView3.setTextSize(1, 14.0f);
+        cub.X(textView3, etb.Ji, null);
+        rf0 e = wsb.e(etb.w0(null, i2, false), 24.0f);
+        ytb M3 = cub.M(i2);
+        ytb e2 = cub.e(i2);
+        textView3.setBackground(e);
+        cub.j(textView3, e, M3, e2, null);
+        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: vs7
+            public final /* synthetic */ ys7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                ys7 ys7Var = this.b;
+                switch (b2) {
+                    case 0:
+                        w69 w69Var2 = ys7Var.i1;
+                        if (!w69Var2.b()) {
+                            w69Var2.setProgress(0.0f);
+                            w69Var2.d();
+                            break;
+                        }
+                        break;
+                    default:
+                        vhc vhcVar2 = ys7Var.j1;
+                        if (vhcVar2 != null) {
+                            vhcVar2.a(Boolean.TRUE);
+                            ys7Var.j1 = null;
+                        }
+                        ys7Var.dismiss();
+                        break;
+                }
+            }
+        });
+        i.addView(textView3, vxe.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
+        for (int i4 = 0; i4 < 4; i4++) {
+            try {
+                or7.f(i4).b(this, 2);
+            } catch (Exception unused) {
+            }
+        }
     }
 
-    @Override // org.telegram.ui.Components.Switch
-    public final int a(int i) {
-        return this.b0.a(i);
+    public static void y0() {
+        long j = fg7.e1().getLong("askNotificationsDuration", 86400000L);
+        long currentTimeMillis = System.currentTimeMillis() + j;
+        long j2 = 259200000;
+        if (j >= 259200000) {
+            j2 = 604800000;
+            if (j >= 604800000) {
+                j2 = 2592000000L;
+            }
+        }
+        fg7.e1().edit().putLong("askNotificationsAfter", currentTimeMillis).putLong("askNotificationsDuration", j2).apply();
+    }
+
+    public static boolean z0(Activity activity) {
+        if (activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == 0) {
+            return false;
+        }
+        long j = fg7.e1().getLong("askNotificationsAfter", -1L);
+        if (j != -2) {
+            return j < 0 || System.currentTimeMillis() >= j;
+        }
+        return false;
+    }
+
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == 2) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int i3 = fg7.s5;
+            if ((intValue & 256) >= 0) {
+                int i4 = 0;
+                for (int i5 = 0; i5 < 4; i5++) {
+                    i4 += vi7.a0(i5).L;
+                }
+                if (this.h1.a(i4)) {
+                    w69 w69Var = this.i1;
+                    if (w69Var.b()) {
+                        return;
+                    }
+                    w69Var.setProgress(0.0f);
+                    w69Var.d();
+                }
+            }
+        }
+    }
+
+    @Override // yx0, android.app.Dialog, android.content.DialogInterface, kg0
+    public final void dismiss() {
+        super.dismiss();
+        vhc vhcVar = this.j1;
+        if (vhcVar != null) {
+            vhcVar.a(Boolean.FALSE);
+            this.j1 = null;
+            y0();
+        }
+        for (int i = 0; i < 4; i++) {
+            try {
+                or7.f(i).n(this, 2);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override // yx0, android.app.Dialog
+    public final void show() {
+        super.show();
+        System.currentTimeMillis();
     }
 }

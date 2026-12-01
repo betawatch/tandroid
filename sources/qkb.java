@@ -1,39 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class qkb implements okb {
-    public static final v40 d = new v40(7);
-    public final Object a = new Object();
-    public volatile okb b;
-    public Object c;
+import java.io.Serializable;
 
-    public qkb(okb okbVar) {
-        this.b = okbVar;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class qkb implements pkb, Serializable {
+    public final transient Object a = new Object();
+    public final pkb b;
+    public volatile transient boolean c;
+    public transient Object d;
+
+    public qkb(pkb pkbVar) {
+        this.b = pkbVar;
     }
 
-    @Override // okb
+    @Override // pkb
     public final Object get() {
-        okb okbVar = this.b;
-        v40 v40Var = d;
-        if (okbVar != v40Var) {
+        if (!this.c) {
             synchronized (this.a) {
-                if (this.b != v40Var) {
+                if (!this.c) {
                     Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = v40Var;
+                    this.d = obj;
+                    this.c = true;
                     return obj;
                 }
             }
         }
-        return this.c;
+        return this.d;
     }
 
     public final String toString() {
-        Object obj = this.b;
+        Object obj;
         StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
         }
         sb.append(obj);
         sb.append(")");

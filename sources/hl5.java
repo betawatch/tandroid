@@ -1,25 +1,56 @@
 // default package
 
-import java.util.regex.Pattern;
+import java.util.ArrayList;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hl5 extends ws5 {
-    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
+public final class hl5 extends jl5 {
+    public final hl5 e;
+    public ArrayList f;
 
-    @Override // ws5
-    public final fm6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        al2 al2Var = new al2((byte) 1);
-        al2Var.h = a;
-        return al2Var;
+    public hl5(String str, int i, Map map, hl5 hl5Var) {
+        super(i, str, map);
+        this.e = hl5Var;
     }
 
-    @Override // ws5
-    public final char c() {
-        return '<';
+    @Override // jl5
+    public final Map a() {
+        return this.c;
+    }
+
+    public final void b(int i) {
+        if (this.d > -1) {
+            return;
+        }
+        this.d = i;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((hl5) obj).b(i);
+            }
+        }
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BlockImpl{name='");
+        sb.append(this.a);
+        sb.append("', start=");
+        sb.append(this.b);
+        sb.append(", end=");
+        sb.append(this.d);
+        sb.append(", attributes=");
+        sb.append(this.c);
+        sb.append(", parent=");
+        hl5 hl5Var = this.e;
+        sb.append(hl5Var != null ? hl5Var.a : null);
+        sb.append(", children=");
+        sb.append(this.f);
+        sb.append('}');
+        return sb.toString();
     }
 }

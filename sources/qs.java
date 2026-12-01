@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class qs implements Collection, Set {
     public int[] a;
@@ -15,8 +15,8 @@ public final class qs implements Collection, Set {
     public int c;
 
     public qs(int i) {
-        this.a = xr3.c;
-        this.b = xr3.e;
+        this.a = wr3.c;
+        this.b = wr3.e;
         if (i > 0) {
             this.a = new int[i];
             this.b = new Object[i];
@@ -29,12 +29,12 @@ public final class qs implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = bxd.a(this, null, 0);
+            a = cxd.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = bxd.a(this, obj, hashCode);
+            a = cxd.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -114,8 +114,8 @@ public final class qs implements Collection, Set {
     public final void clear() {
         int i = this.c;
         if (i != 0) {
-            this.a = xr3.c;
-            this.b = xr3.e;
+            this.a = wr3.c;
+            this.b = wr3.e;
             i = 0;
             this.c = 0;
         }
@@ -127,7 +127,7 @@ public final class qs implements Collection, Set {
 
     @Override // java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return (obj == null ? bxd.a(this, null, 0) : bxd.a(this, obj, obj.hashCode())) >= 0;
+        return (obj == null ? cxd.a(this, null, 0) : cxd.a(this, obj, obj.hashCode())) >= 0;
     }
 
     @Override // java.util.Collection, java.util.Set
@@ -226,7 +226,7 @@ public final class qs implements Collection, Set {
 
     @Override // java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
-        int a = obj == null ? bxd.a(this, null, 0) : bxd.a(this, obj, obj.hashCode());
+        int a = obj == null ? cxd.a(this, null, 0) : cxd.a(this, obj, obj.hashCode());
         if (a < 0) {
             return false;
         }
@@ -272,7 +272,7 @@ public final class qs implements Collection, Set {
                         if (i3 < 0) {
                             throw new ArithmeticException("Index overflow has happened.");
                         }
-                        if (vu5.a(obj, next)) {
+                        if (uu5.a(obj, next)) {
                             i2 = i3;
                             break;
                         }

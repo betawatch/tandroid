@@ -4,7 +4,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class hk3 {
     public final /* synthetic */ yk3 a;
@@ -16,25 +16,25 @@ public final class hk3 {
     public final long a() {
         yk3 yk3Var = this.a;
         qj3 qj3Var = yk3Var.H3;
-        if (qj3Var == null || !(qj3Var.getFragment() instanceof w4c)) {
+        if (qj3Var == null || !(qj3Var.getFragment() instanceof y4c)) {
             return 0L;
         }
-        return -((w4c) yk3Var.H3.getFragment()).a;
+        return -((y4c) yk3Var.H3.getFragment()).a;
     }
 
     public final void b() {
         yk3 yk3Var = this.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yk3Var.getParentActivity());
-        b2a b2aVar = yk3Var.D0.e0;
-        boolean z = b2aVar.O;
+        c2a c2aVar = yk3Var.D0.e0;
+        boolean z = c2aVar.O;
         hd hdVar = alertDialog$Builder.a;
-        if (z && b2aVar.O()) {
-            hdVar.S = ve6.M0(2131752016, null);
-            b2a b2aVar2 = yk3Var.D0.e0;
-            ArrayList arrayList = b2aVar2.O ? b2aVar2.w0 : b2aVar2.v0;
+        if (z && c2aVar.O()) {
+            hdVar.S = ue6.M0(2131752016, null);
+            c2a c2aVar2 = yk3Var.D0.e0;
+            ArrayList arrayList = c2aVar2.O ? c2aVar2.w0 : c2aVar2.v0;
             final byte b = 0;
-            hdVar.U = ve6.G(arrayList != null ? arrayList.size() : 0, "ClearSearchAlertPartial", new Object[0]);
-            alertDialog$Builder.j(ve6.M0(2131752058, null), new ed(this) { // from class: gk3
+            hdVar.U = ue6.G(arrayList != null ? arrayList.size() : 0, "ClearSearchAlertPartial", new Object[0]);
+            alertDialog$Builder.j(ue6.M0(2131752058, null), new ed(this) { // from class: gk3
                 public final /* synthetic */ hk3 b;
 
                 {
@@ -54,10 +54,10 @@ public final class hk3 {
                             boolean O = yk3Var2.D0.e0.O();
                             fk3 fk3Var = yk3Var2.D0;
                             if (!O) {
-                                b2a b2aVar3 = fk3Var.e0;
-                                b2aVar3.k0.c();
-                                b2aVar3.K.clear();
-                                b2aVar3.f();
+                                c2a c2aVar3 = fk3Var.e0;
+                                c2aVar3.k0.c();
+                                c2aVar3.K.clear();
+                                c2aVar3.f();
                                 break;
                             } else {
                                 fk3Var.e0.E();
@@ -67,10 +67,10 @@ public final class hk3 {
                 }
             });
         } else {
-            hdVar.S = ve6.M0(2131752013, null);
-            hdVar.U = ve6.M0(2131752018, null);
+            hdVar.S = ue6.M0(2131752013, null);
+            hdVar.U = ue6.M0(2131752018, null);
             final byte b2 = 1;
-            alertDialog$Builder.j(ve6.M0(2131752056, null), new ed(this) { // from class: gk3
+            alertDialog$Builder.j(ue6.M0(2131752056, null), new ed(this) { // from class: gk3
                 public final /* synthetic */ hk3 b;
 
                 {
@@ -90,10 +90,10 @@ public final class hk3 {
                             boolean O = yk3Var2.D0.e0.O();
                             fk3 fk3Var = yk3Var2.D0;
                             if (!O) {
-                                b2a b2aVar3 = fk3Var.e0;
-                                b2aVar3.k0.c();
-                                b2aVar3.K.clear();
-                                b2aVar3.f();
+                                c2a c2aVar3 = fk3Var.e0;
+                                c2aVar3.k0.c();
+                                c2aVar3.K.clear();
+                                c2aVar3.f();
                                 break;
                             } else {
                                 fk3Var.e0.E();
@@ -103,20 +103,20 @@ public final class hk3 {
                 }
             });
         }
-        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         yk3Var.showDialog(hdVar);
         TextView textView = (TextView) hdVar.c(-1);
         if (textView != null) {
-            aub.X(textView, ctb.q7, yk3Var.getResourceProvider());
+            cub.X(textView, etb.q7, yk3Var.getResourceProvider());
         }
     }
 
     public final void c() {
         fk3 fk3Var = this.a.D0;
         if (fk3Var != null) {
-            xa9 xa9Var = fk3Var.g0;
+            ya9 ya9Var = fk3Var.g0;
             int i = fk3Var.V0;
-            xa9Var.b(i > 0 ? i + 1 : 0);
+            ya9Var.b(i > 0 ? i + 1 : 0);
             fk3Var.V0 = fk3Var.e0.b();
         }
     }

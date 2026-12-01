@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iw1 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -43,7 +43,7 @@ public final /* synthetic */ class iw1 implements Runnable {
                 final int i3 = this.e;
                 final long j = this.d;
                 final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: ix7
+                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: jx7
                     @Override // org.telegram.tgnet.RequestDelegate
                     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                         gl.d3(new jw1(tLObject, i2, z, j, i3, str));

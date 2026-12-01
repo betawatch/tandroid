@@ -1,16 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class l3f {
-    public static final bj9 a(Throwable th) {
-        th.getClass();
-        return new bj9(th);
-    }
+public final class l3f {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final asf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public static final void b(Object obj) {
-        if (obj instanceof bj9) {
-            throw ((bj9) obj).a;
-        }
+    public /* synthetic */ l3f(z2f z2fVar) {
+        this.a = z2fVar.a;
+        this.b = z2fVar.b;
+        this.c = z2fVar.c;
+        this.d = z2fVar.d;
+        this.e = (asf) z2fVar.k;
+        this.f = z2fVar.e;
+        this.g = z2fVar.f;
+        this.h = z2fVar.g;
+        this.i = z2fVar.h;
+        this.j = z2fVar.i;
+        this.k = z2fVar.j;
     }
 }

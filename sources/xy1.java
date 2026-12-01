@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class xy1 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -32,9 +32,9 @@ public final class xy1 extends AnimatorListenerAdapter {
             int i = ChatActivityEnterView.X7;
             chatActivityEnterView.i0();
         }
-        zca zcaVar = chatActivityEnterView.q0;
-        if (zcaVar != null) {
-            zcaVar.setVisibility(z ? 0 : 8);
+        ada adaVar = chatActivityEnterView.q0;
+        if (adaVar != null) {
+            adaVar.setVisibility(z ? 0 : 8);
             chatActivityEnterView.q0.setAlpha(this.d);
             chatActivityEnterView.q0.setTranslationX(this.e);
             f = chatActivityEnterView.q0.getTranslationX();
@@ -43,7 +43,7 @@ public final class xy1 extends AnimatorListenerAdapter {
         }
         chatActivityEnterView.R0.setTranslationX(f);
         chatActivityEnterView.H = f;
-        chatActivityEnterView.B2();
+        chatActivityEnterView.C2();
         chatActivityEnterView.requestLayout();
     }
 
@@ -53,13 +53,13 @@ public final class xy1 extends AnimatorListenerAdapter {
             return;
         }
         ChatActivityEnterView chatActivityEnterView = this.f;
-        zca zcaVar = chatActivityEnterView.q0;
-        if (zcaVar != null) {
-            zcaVar.setVisibility(8);
+        ada adaVar = chatActivityEnterView.q0;
+        if (adaVar != null) {
+            adaVar.setVisibility(8);
         }
         chatActivityEnterView.R0.setTranslationX(0.0f);
         chatActivityEnterView.H = 0.0f;
-        chatActivityEnterView.B2();
+        chatActivityEnterView.C2();
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
@@ -72,9 +72,9 @@ public final class xy1 extends AnimatorListenerAdapter {
             chatActivityEnterView.i0();
             chatActivityEnterView.q0.setVisibility(0);
         }
-        zca zcaVar = chatActivityEnterView.q0;
-        if (zcaVar != null) {
-            zcaVar.setAlpha(this.b);
+        ada adaVar = chatActivityEnterView.q0;
+        if (adaVar != null) {
+            adaVar.setAlpha(this.b);
             chatActivityEnterView.q0.setTranslationX(this.c);
             f = chatActivityEnterView.q0.getTranslationX();
         } else {
@@ -82,7 +82,7 @@ public final class xy1 extends AnimatorListenerAdapter {
         }
         chatActivityEnterView.R0.setTranslationX(f);
         chatActivityEnterView.H = f;
-        chatActivityEnterView.B2();
+        chatActivityEnterView.C2();
         pp0 pp0Var = chatActivityEnterView.m0;
         if (pp0Var == null || pp0Var.getTag() != null) {
             return;

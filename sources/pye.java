@@ -1,46 +1,47 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class pye {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class pye extends mce {
+    private static final pye zzb;
+    private int zzd;
+    private kde zze = yke.e;
+    private String zzf = "";
+    private boolean zzg;
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw oze.b();
-            }
-            if (length > Integer.MAX_VALUE) {
-                throw oze.a();
-            }
-        } catch (oze e) {
-            throw new IllegalArgumentException(e);
-        }
+        pye pyeVar = new pye();
+        zzb = pyeVar;
+        mce.k(pye.class, pyeVar);
     }
 
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
+    public static /* synthetic */ void n(pye pyeVar, boolean z) {
+        pyeVar.zzd |= 2;
+        pyeVar.zzg = z;
     }
 
-    public static wxe b(Object obj, Object obj2) {
-        wxe wxeVar = (wxe) ((yne) obj);
-        sxe sxeVar = (sxe) wxeVar.d(5);
-        sxeVar.a(wxeVar);
-        yne yneVar = (yne) obj2;
-        if (sxeVar.a.getClass().isInstance(yneVar)) {
-            sxeVar.a((wxe) yneVar);
-            return sxeVar.e();
+    public static pye o() {
+        return zzb;
+    }
+
+    @Override // mce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        ue6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        if (i2 == 2) {
+            return new ele(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", fye.class, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new pye();
+        }
+        if (i2 == 4) {
+            return new pxe(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

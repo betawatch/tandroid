@@ -1,72 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Point;
-import android.util.Log;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.messenger.a;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class tn4 {
-    public static tn4 b;
-    public static tn4 c;
-    public final SharedPreferences a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class tn4 extends View {
+    public final RectF a;
+    public final lj4 b;
+    public long c;
+    public final /* synthetic */ wn4 d;
 
-    public tn4(Context context) {
-        boolean isEmpty;
-        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.android.gms.appid", 0);
-        this.a = sharedPreferences;
-        File file = new File(context.getNoBackupFilesDir(), "com.google.android.gms.appid-no-backup");
-        if (file.exists()) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tn4(wn4 wn4Var, Activity activity) {
+        super(activity);
+        this.d = wn4Var;
+        this.a = new RectF();
+        this.b = new lj4(this, (byte) 5);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        wn4 wn4Var = this.d;
+        yi8 yi8Var = wn4Var.b;
+        long duration = yi8Var.getDuration();
+        if (duration > 0 && etb.k2 != null) {
+            float a = bze.a(yi8Var.k() / duration, 0.0f, 1.0f);
+            float O = gl.O(1.5f);
+            RectF rectF = this.a;
+            rectF.set(O, O, getWidth() - O, getHeight() - O);
+            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, etb.k2);
+        }
+        lj4 lj4Var = this.b;
+        removeCallbacks(lj4Var);
+        if (wn4Var.N) {
             return;
         }
-        try {
-            if (file.createNewFile()) {
-                synchronized (this) {
-                    isEmpty = sharedPreferences.getAll().isEmpty();
-                }
-                if (isEmpty) {
-                    return;
-                }
-                Log.i("FirebaseMessaging", "App restored, clearing state");
-                a();
-            }
-        } catch (IOException e) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Error creating file in no backup dir: " + e.getMessage());
-            }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.c > 500) {
+            this.c = elapsedRealtime;
+            wn4Var.u();
         }
-    }
-
-    public static tn4 b(boolean z) {
-        if (z) {
-            tn4 tn4Var = c;
-            if (tn4Var != null) {
-                return tn4Var;
-            }
-            Point point = gl.q;
-            tn4 tn4Var2 = new tn4("pip_round_", point.x, point.y);
-            c = tn4Var2;
-            return tn4Var2;
+        if (yi8Var.g()) {
+            postInvalidateOnAnimation();
+        } else {
+            postDelayed(lj4Var, 250L);
         }
-        tn4 tn4Var3 = b;
-        if (tn4Var3 != null) {
-            return tn4Var3;
-        }
-        Point point2 = gl.q;
-        tn4 tn4Var4 = new tn4("pip_floating_", point2.x, point2.y);
-        b = tn4Var4;
-        return tn4Var4;
-    }
-
-    public final synchronized void a() {
-        this.a.edit().clear().commit();
-    }
-
-    public tn4(String str, int i, int i2) {
-        this.a = a.b.getSharedPreferences(m00.h(i, i2, str, "_"), 0);
     }
 }

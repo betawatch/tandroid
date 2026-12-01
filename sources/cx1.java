@@ -3,9 +3,9 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cx1 implements shc {
+public final /* synthetic */ class cx1 implements vhc {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ Object b;
     public final /* synthetic */ boolean c;
@@ -17,10 +17,10 @@ public final /* synthetic */ class cx1 implements shc {
     public final /* synthetic */ Object i;
     public final /* synthetic */ Object j;
 
-    public /* synthetic */ cx1(fz1 fz1Var, Object obj, sr6 sr6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
+    public /* synthetic */ cx1(fz1 fz1Var, Object obj, rr6 rr6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
         this.h = fz1Var;
         this.b = obj;
-        this.i = sr6Var;
+        this.i = rr6Var;
         this.c = z;
         this.d = i;
         this.e = i2;
@@ -29,7 +29,7 @@ public final /* synthetic */ class cx1 implements shc {
         this.j = obj2;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         byte b = this.a;
         Object obj2 = this.i;
@@ -38,16 +38,16 @@ public final /* synthetic */ class cx1 implements shc {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
                 int i = ChatActivityEnterView.X7;
-                hw1 hw1Var = new hw1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (w77) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
-                if (!chatActivityEnterView.g2(hw1Var)) {
+                hw1 hw1Var = new hw1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (v77) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
+                if (!chatActivityEnterView.h2(hw1Var)) {
                     hw1Var.run();
                     break;
                 }
                 break;
             default:
                 fz1 fz1Var = (fz1) obj3;
-                hw1 hw1Var2 = new hw1(fz1Var, this.b, (sr6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
-                if (!fz1Var.a.g2(hw1Var2)) {
+                hw1 hw1Var2 = new hw1(fz1Var, this.b, (rr6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
+                if (!fz1Var.a.h2(hw1Var2)) {
                     hw1Var2.run();
                     break;
                 }
@@ -55,11 +55,11 @@ public final /* synthetic */ class cx1 implements shc {
         }
     }
 
-    public /* synthetic */ cx1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, w77 w77Var, boolean z, int i, int i2, Object obj, boolean z2) {
+    public /* synthetic */ cx1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, v77 v77Var, boolean z, int i, int i2, Object obj, boolean z2) {
         this.h = chatActivityEnterView;
         this.i = document;
         this.g = str;
-        this.j = w77Var;
+        this.j = v77Var;
         this.c = z;
         this.d = i;
         this.e = i2;

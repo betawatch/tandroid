@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class k41 {
     public static volatile k41[] g = new k41[4];
@@ -49,10 +49,10 @@ public final class k41 {
         c(null);
     }
 
-    public final void c(shc shcVar) {
+    public final void c(vhc vhcVar) {
         boolean z;
-        if (shcVar != null) {
-            this.d.add(shcVar);
+        if (vhcVar != null) {
+            this.d.add(vhcVar);
         }
         if (this.e) {
             return;
@@ -71,11 +71,11 @@ public final class k41 {
             ArrayList arrayList = this.d;
             if (i >= arrayList.size()) {
                 arrayList.clear();
-                nr7.f(this.a).k(nr7.b4, new Object[0]);
+                or7.f(this.a).k(or7.b4, new Object[0]);
                 return;
             } else {
                 if (arrayList.get(i) != null) {
-                    ((shc) arrayList.get(i)).a(this.c);
+                    ((vhc) arrayList.get(i)).a(this.c);
                 }
                 i++;
             }

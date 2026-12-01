@@ -1,19 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class u1f {
-    public final Long a;
-    public final h3f b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
-
-    public /* synthetic */ u1f(dn2 dn2Var) {
-        this.a = (Long) dn2Var.b;
-        this.b = (h3f) dn2Var.c;
-        this.c = (Boolean) dn2Var.d;
-        this.d = (Boolean) dn2Var.e;
-        this.e = (Boolean) dn2Var.f;
-    }
+public abstract class u1f {
 }

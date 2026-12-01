@@ -1,122 +1,53 @@
 // default package
 
-import sun.misc.Unsafe;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class mrf extends ffc {
-    public final /* synthetic */ byte b;
+public final class mrf extends AbstractList implements RandomAccess, aqf {
+    public final ypf a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mrf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public mrf(ypf ypfVar) {
+        this.a = ypfVar;
     }
 
-    @Override // ffc
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    @Override // aqf
+    public final Object b(int i) {
+        return this.a.b.get(i);
     }
 
-    @Override // ffc
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        return this.a.get(i);
     }
 
-    @Override // ffc
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!nrf.g) {
-                    nrf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    nrf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!nrf.g) {
-                    nrf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    nrf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return new pmd(this);
     }
 
-    @Override // ffc
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!nrf.g) {
-                    nrf.d(obj, j, b);
-                    break;
-                } else {
-                    nrf.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!nrf.g) {
-                    nrf.d(obj, j, b);
-                    break;
-                } else {
-                    nrf.c(obj, j, b);
-                    break;
-                }
-        }
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        return new p9e(this, i);
     }
 
-    @Override // ffc
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.b.size();
     }
 
-    @Override // ffc
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
+    @Override // aqf
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.a.b);
     }
 
-    @Override // ffc
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!nrf.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!nrf.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return nrf.k(obj, j);
+    @Override // aqf
+    public final aqf zzd() {
+        return this;
     }
 }

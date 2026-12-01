@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ffe implements gv7 {
-    public static final ffe a = new ffe();
+public final class ffe extends afc {
+    public boolean b;
+    public final /* synthetic */ Object c;
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+    public ffe(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return !this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            a95.m();
+            return null;
         }
-        throw null;
+        this.b = true;
+        return this.c;
     }
 }

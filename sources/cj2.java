@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class cj2 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -31,13 +31,13 @@ public final class cj2 implements ValueAnimator.AnimatorUpdateListener {
                 gj2Var.invalidateSelf();
                 break;
             case 1:
-                v8b v8bVar = (v8b) obj2;
-                v8bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v8bVar.invalidate();
-                ((qz9) obj).invalidate();
+                w8b w8bVar = (w8b) obj2;
+                w8bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                w8bVar.invalidate();
+                ((rz9) obj).invalidate();
                 break;
             default:
-                ((xnc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((boc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

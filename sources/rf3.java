@@ -5,7 +5,7 @@ import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class rf3 {
     public final byte a;
@@ -44,20 +44,20 @@ public final class rf3 {
         return true;
     }
 
-    public final void b(vhc vhcVar) {
+    public final void b(yhc yhcVar) {
         for (int i = 0; i < this.g; i++) {
             boolean[] zArr = this.e;
             if (zArr == null || zArr[i]) {
-                vhcVar.b(i, (TLObject) this.c.get(i));
+                yhcVar.c(i, (TLObject) this.c.get(i));
             }
         }
     }
 
-    public final void c(vhc vhcVar) {
+    public final void c(yhc yhcVar) {
         boolean[] zArr;
         for (int i = 0; i < this.g; i++) {
             if (this.d[i] && ((zArr = this.e) == null || zArr[i])) {
-                vhcVar.b(i, (TLObject) this.c.get(i));
+                yhcVar.c(i, (TLObject) this.c.get(i));
             }
         }
     }
@@ -138,23 +138,23 @@ public final class rf3 {
                 }
             }
             tLObject = null;
-            String l = tLObject instanceof TLRPC.User ? ogc.l((TLRPC.User) tLObject) : pw2.o(tLObject);
+            String l = tLObject instanceof TLRPC.User ? rgc.l((TLRPC.User) tLObject) : pw2.o(tLObject);
             byte b = this.a;
             if (b == 0) {
-                this.b = ve6.M0(2131751459, null);
+                this.b = ue6.M0(2131751459, null);
                 return;
             }
             if (b == 1) {
-                this.b = d() ? ve6.M0(2131751539, null) : ve6.a0(null, null, 2131751544, l);
+                this.b = d() ? ue6.M0(2131751539, null) : ue6.a0(null, null, 2131751544, l);
                 return;
             }
             if (b == 3) {
-                this.b = d() ? ve6.M0(2131751534, null) : ve6.a0(null, null, 2131751535, l);
+                this.b = d() ? ue6.M0(2131751534, null) : ue6.a0(null, null, 2131751535, l);
             } else if (b == 2) {
                 if (this.j.X1) {
-                    this.b = d() ? ve6.M0(2131751457, null) : ve6.a0(null, null, 2131751458, l);
+                    this.b = d() ? ue6.M0(2131751457, null) : ue6.a0(null, null, 2131751458, l);
                 } else {
-                    this.b = d() ? ve6.M0(2131751524, null) : ve6.a0(null, null, 2131751525, l);
+                    this.b = d() ? ue6.M0(2131751524, null) : ue6.a0(null, null, 2131751525, l);
                 }
             }
         }

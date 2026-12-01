@@ -1,64 +1,162 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class utb {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public ysb f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public xtb n;
-    public ytb o;
+public final class utb extends ub9 {
+    public final /* synthetic */ byte f3;
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        return weakReference != null && weakReference.get() == null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ utb(Context context) {
+        super(context);
+        this.f3 = (byte) 12;
     }
 
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        ysb ysbVar = this.f;
-        if (ysbVar == null) {
-            WeakReference weakReference = this.e;
-            ysbVar = weakReference != null ? (ysb) weakReference.get() : null;
+    @Override // ub9
+    public final Integer a1(int i) {
+        switch (this.f3) {
+            case 1:
+                return 0;
+            case 2:
+                return 0;
+            case 5:
+                return 0;
+            case 8:
+                return 0;
+            case 13:
+                return 0;
+            default:
+                return super.a1(i);
         }
-        return aub.P(i, i2, b, f, ysbVar);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, int i2, int i3, float f, ysb ysbVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (ysbVar == null) {
-            this.e = null;
-            this.f = null;
-            return;
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 0:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
+            case 6:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent = getParent().getParent();
+                    boolean z = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z = false;
+                    }
+                    parent.requestDisallowInterceptTouchEvent(z);
+                }
+                break;
+            case 11:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent2 = getParent().getParent();
+                    boolean z2 = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z2 = false;
+                    }
+                    parent2.requestDisallowInterceptTouchEvent(z2);
+                }
+                break;
+            case 14:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
         }
-        Class<?> cls = ysbVar.getClass();
-        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = null;
-            this.f = ysbVar;
-        } else {
-            this.e = new WeakReference(ysbVar);
-            this.f = null;
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.f3) {
+            case 4:
+                int size = View.MeasureSpec.getSize(i2);
+                int b = (getAdapter().b() * gl.M(50.0f)) + gl.M(4.0f);
+                if (b <= size) {
+                    size = b;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+            case 9:
+                int size2 = View.MeasureSpec.getSize(i2);
+                int b2 = (getAdapter().b() * gl.M(50.0f)) + gl.M(4.0f);
+                if (b2 <= size2) {
+                    size2 = b2;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 12:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.f3) {
+            case 3:
+                rect.bottom = gl.M(60.0f) + rect.bottom;
+                break;
+            case 10:
+                rect.bottom = gl.M(60.0f) + rect.bottom;
+                break;
+        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean requestFocus(int i, Rect rect) {
+        switch (this.f3) {
+            case 7:
+                return false;
+            default:
+                return super.requestFocus(i, rect);
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void v0(View view, View view2) {
+        switch (this.f3) {
+            case 3:
+                if (view instanceof pm8) {
+                    super.v0(view, view2);
+                    break;
+                }
+                break;
+            case 10:
+                if (view instanceof pm8) {
+                    super.v0(view, view2);
+                    break;
+                }
+                break;
+            default:
+                super.v0(view, view2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ utb(Context context, atb atbVar, byte b) {
+        super(context, atbVar);
+        this.f3 = b;
     }
 }

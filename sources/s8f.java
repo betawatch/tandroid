@@ -1,83 +1,37 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class s8f {
-    public static volatile File a;
+public final /* synthetic */ class s8f implements o19 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lac b;
 
-    public static File a(String str) {
-        File file = a;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/image");
-            a = file;
-        }
-        if (!file.exists()) {
-            file.mkdirs();
-        }
-        return new File(file, str);
+    public /* synthetic */ s8f(lac lacVar, byte b) {
+        this.a = b;
+        this.b = lacVar;
     }
 
-    public static Bitmap b(String str) {
-        File a2 = a(str);
-        Bitmap bitmap = null;
-        if (!a2.exists()) {
-            return null;
-        }
-        try {
-            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
-        } catch (Throwable th) {
-            ae4.g(th, true);
-        }
-        if (bitmap == null) {
-            a2.delete();
-        }
-        return bitmap;
-    }
-
-    public static String c(long j) {
-        StringBuilder o = yo8.o(j, "photo_", "_w");
-        ConcurrentHashMap concurrentHashMap = d1d.a;
-        Point point = gl.q;
-        o.append(Math.min(1440, Math.min(point.x, point.y)));
-        return o.toString();
-    }
-
-    public static void d(String str, Bitmap bitmap) {
-        if (bitmap == null || bitmap.isRecycled()) {
-            return;
-        }
-        File a2 = a(str);
-        File parentFile = a2.getParentFile();
-        StringBuilder l = m00.l(str, ".");
-        l.append(Thread.currentThread().getId());
-        l.append(".tmp");
-        File file = new File(parentFile, l.toString());
-        try {
-            FileOutputStream fileOutputStream = new FileOutputStream(file);
-            try {
-                if (bitmap.hasAlpha() ? bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream) : bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream)) {
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    if (file.renameTo(a2)) {
-                    }
-                } else {
-                    fileOutputStream.close();
-                }
-            } finally {
-            }
-        } finally {
-            try {
-            } finally {
-            }
+    @Override // o19
+    public final Object get() {
+        byte b = this.a;
+        lac lacVar = this.b;
+        switch (b) {
+            case 0:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("json"), r9f.y);
+            case 1:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("proto"), dk7.x);
+            case 2:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("json"), mof.y);
+            case 3:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("proto"), rcf.E);
+            case 4:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("json"), pi5.E);
+            case 5:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("proto"), tk2.E);
+            case 6:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("json"), nge.y);
+            default:
+                return lacVar.a("FIREBASE_ML_SDK", new v44("proto"), dk7.E);
         }
     }
 }

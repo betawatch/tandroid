@@ -8,14 +8,14 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public class h31 {
     public static h31 x;
     public int a;
     public int b;
     public u11 c;
-    public tua d;
+    public uua d;
     public final l21 e;
     public final x11 f;
     public final e g;
@@ -91,10 +91,10 @@ public class h31 {
             return new e21();
         }
         if (eVar instanceof ov1) {
-            um4 um4Var = l21.IN_OUT_OFFSET_Y;
+            tm4 tm4Var = l21.IN_OUT_OFFSET_Y;
             l21Var.e(-2, 1);
         } else if (eVar instanceof yk3) {
-            um4 um4Var2 = l21.IN_OUT_OFFSET_Y;
+            tm4 tm4Var2 = l21.IN_OUT_OFFSET_Y;
             l21Var.e(-1, 0);
         }
         return new h31(eVar, eVar.getBulletinLayoutContainer(), l21Var, i);
@@ -120,7 +120,7 @@ public class h31 {
         if (x == this) {
             x = null;
         }
-        WeakHashMap weakHashMap = lmc.a;
+        WeakHashMap weakHashMap = pmc.a;
         byte b2 = 1;
         if (l21Var.isLaidOut() || this.u) {
             l21Var.removeCallbacks(this.i);
@@ -199,7 +199,7 @@ public class h31 {
         ViewParent parent = l21Var.getParent();
         x11 x11Var = this.f;
         if (parent != x11Var) {
-            qmb.g("Layout has incorrect parent");
+            rmb.g("Layout has incorrect parent");
             return;
         }
         h31 h31Var = x;
@@ -218,20 +218,20 @@ public class h31 {
                     int e = d21Var2 != null ? d21Var2.e(h31Var2.a) : 0;
                     int i9 = h31Var2.p;
                     if (i9 != e) {
-                        tua tuaVar = h31Var2.d;
-                        if (tuaVar == null || !tuaVar.f) {
-                            tua tuaVar2 = new tua(new wm4(i9));
-                            uua uuaVar = new uua();
-                            uuaVar.i = e;
-                            uuaVar.b(900.0f);
-                            uuaVar.a(1.0f);
-                            tuaVar2.m = uuaVar;
-                            h31Var2.d = tuaVar2;
+                        uua uuaVar = h31Var2.d;
+                        if (uuaVar == null || !uuaVar.f) {
+                            uua uuaVar2 = new uua(new vm4(i9));
+                            vua vuaVar = new vua();
+                            vuaVar.i = e;
+                            vuaVar.b(900.0f);
+                            vuaVar.a(1.0f);
+                            uuaVar2.m = vuaVar;
+                            h31Var2.d = uuaVar2;
                             byte b = 1;
-                            tuaVar2.b(new s10(h31Var2, b));
+                            uuaVar2.b(new s10(h31Var2, b));
                             h31Var2.d.a(new tw0(h31Var2, b));
                         } else {
-                            tuaVar.m.i = e;
+                            uuaVar.m.i = e;
                         }
                         h31Var2.d.h();
                     }

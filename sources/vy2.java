@@ -6,13 +6,13 @@ import java.util.concurrent.locks.LockSupport;
 import org.telegram.tgnet.ConnectionsManager;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class vy2 extends Thread {
     public static final /* synthetic */ AtomicIntegerFieldUpdater r = AtomicIntegerFieldUpdater.newUpdater(vy2.class, "workerCtl$volatile");
     public static final /* synthetic */ long s = dx.a.objectFieldOffset(vy2.class.getDeclaredField("workerCtl$volatile"));
-    public final y8d a;
-    public final id9 b;
+    public final z8d a;
+    public final jd9 b;
     public wy2 c;
     public long d;
     public long e;
@@ -27,8 +27,8 @@ public final class vy2 extends Thread {
         this.n = xy2Var;
         setDaemon(true);
         setContextClassLoader(xy2.class.getClassLoader());
-        this.a = new y8d();
-        this.b = new id9();
+        this.a = new z8d();
+        this.b = new jd9();
         this.c = wy2.d;
         this.nextParkedWorker = xy2.w;
         int nanoTime = (int) System.nanoTime();
@@ -36,56 +36,56 @@ public final class vy2 extends Thread {
         f(i);
     }
 
-    public final yob a(boolean z) {
-        yob e;
-        yob e2;
+    public final zob a(boolean z) {
+        zob e;
+        zob e2;
         long j;
         Unsafe unsafe;
         Unsafe unsafe2;
         wy2 wy2Var = this.c;
         xy2 xy2Var = this.n;
-        yob yobVar = null;
-        y8d y8dVar = this.a;
+        zob zobVar = null;
+        z8d z8dVar = this.a;
         wy2 wy2Var2 = wy2.a;
         if (wy2Var != wy2Var2) {
             AtomicLongFieldUpdater atomicLongFieldUpdater = xy2.r;
             do {
                 j = atomicLongFieldUpdater.get(xy2Var);
                 if (((int) ((9223367638808264704L & j) >> 42)) == 0) {
-                    y8dVar.getClass();
-                    long j2 = y8d.f;
+                    z8dVar.getClass();
+                    long j2 = z8d.f;
                     loop1: while (true) {
                         unsafe = dx.a;
-                        yob yobVar2 = (yob) unsafe.getObjectVolatile(y8dVar, j2);
-                        if (yobVar2 == null || !yobVar2.b) {
+                        zob zobVar2 = (zob) unsafe.getObjectVolatile(z8dVar, j2);
+                        if (zobVar2 == null || !zobVar2.b) {
                             break;
                         }
                         do {
                             unsafe2 = dx.a;
-                            if (unsafe2.compareAndSwapObject(y8dVar, y8d.f, yobVar2, (Object) null)) {
-                                yobVar = yobVar2;
+                            if (unsafe2.compareAndSwapObject(z8dVar, z8d.f, zobVar2, (Object) null)) {
+                                zobVar = zobVar2;
                                 break loop1;
                             }
-                        } while (unsafe2.getObjectVolatile(y8dVar, j2) == yobVar2);
+                        } while (unsafe2.getObjectVolatile(z8dVar, j2) == zobVar2);
                     }
-                    int intVolatile = unsafe.getIntVolatile(y8dVar, y8d.e);
-                    int intVolatile2 = unsafe.getIntVolatile(y8dVar, y8d.g);
+                    int intVolatile = unsafe.getIntVolatile(z8dVar, z8d.e);
+                    int intVolatile2 = unsafe.getIntVolatile(z8dVar, z8d.g);
                     while (true) {
-                        if (intVolatile == intVolatile2 || dx.a.getIntVolatile(y8dVar, y8d.d) == 0) {
+                        if (intVolatile == intVolatile2 || dx.a.getIntVolatile(z8dVar, z8d.d) == 0) {
                             break;
                         }
                         intVolatile2--;
-                        yob c = y8dVar.c(intVolatile2, true);
+                        zob c = z8dVar.c(intVolatile2, true);
                         if (c != null) {
-                            yobVar = c;
+                            zobVar = c;
                             break;
                         }
                     }
-                    if (yobVar != null) {
-                        return yobVar;
+                    if (zobVar != null) {
+                        return zobVar;
                     }
-                    yob yobVar3 = (yob) xy2Var.f.d();
-                    return yobVar3 == null ? i(1) : yobVar3;
+                    zob zobVar3 = (zob) xy2Var.f.d();
+                    return zobVar3 == null ? i(1) : zobVar3;
                 }
             } while (!xy2.r.compareAndSet(xy2Var, j, j - 4398046511104L));
             this.c = wy2Var2;
@@ -95,19 +95,19 @@ public final class vy2 extends Thread {
             if (z2 && (e2 = e()) != null) {
                 return e2;
             }
-            y8dVar.getClass();
-            yob yobVar4 = (yob) dx.a(y8d.f, y8dVar, null);
-            if (yobVar4 == null) {
-                yobVar4 = y8dVar.b();
+            z8dVar.getClass();
+            zob zobVar4 = (zob) dx.a(z8d.f, z8dVar, null);
+            if (zobVar4 == null) {
+                zobVar4 = z8dVar.b();
             }
-            if (yobVar4 != null) {
-                return yobVar4;
+            if (zobVar4 != null) {
+                return zobVar4;
             }
             if (!z2 && (e = e()) != null) {
                 return e;
             }
         } else {
-            yob e3 = e();
+            zob e3 = e();
             if (e3 != null) {
                 return e3;
             }
@@ -133,17 +133,17 @@ public final class vy2 extends Thread {
         return (i6 & i) == 0 ? i5 & i6 : (i5 & ConnectionsManager.DEFAULT_DATACENTER_ID) % i;
     }
 
-    public final yob e() {
+    public final zob e() {
         int d = d(2);
         xy2 xy2Var = this.n;
-        s25 s25Var = xy2Var.f;
-        s25 s25Var2 = xy2Var.e;
+        r25 r25Var = xy2Var.f;
+        r25 r25Var2 = xy2Var.e;
         if (d == 0) {
-            yob yobVar = (yob) s25Var2.d();
-            return yobVar != null ? yobVar : (yob) s25Var.d();
+            zob zobVar = (zob) r25Var2.d();
+            return zobVar != null ? zobVar : (zob) r25Var.d();
         }
-        yob yobVar2 = (yob) s25Var.d();
-        return yobVar2 != null ? yobVar2 : (yob) s25Var2.d();
+        zob zobVar2 = (zob) r25Var.d();
+        return zobVar2 != null ? zobVar2 : (zob) r25Var2.d();
     }
 
     public final void f(int i) {
@@ -171,10 +171,10 @@ public final class vy2 extends Thread {
         return z;
     }
 
-    public final yob i(int i) {
+    public final zob i(int i) {
         int i2;
         long j;
-        yob yobVar;
+        zob zobVar;
         long j2;
         long j3;
         Unsafe unsafe;
@@ -182,7 +182,7 @@ public final class vy2 extends Thread {
         AtomicLongFieldUpdater atomicLongFieldUpdater = xy2.r;
         xy2 xy2Var = this.n;
         int i4 = (int) (atomicLongFieldUpdater.get(xy2Var) & 2097151);
-        yob yobVar2 = null;
+        zob zobVar2 = null;
         if (i4 < 2) {
             return null;
         }
@@ -198,17 +198,17 @@ public final class vy2 extends Thread {
             if (vy2Var == null || vy2Var == this) {
                 i2 = i4;
             } else {
-                y8d y8dVar = vy2Var.a;
+                z8d z8dVar = vy2Var.a;
                 if (i3 == 3) {
-                    yobVar = y8dVar.b();
+                    zobVar = z8dVar.b();
                     i2 = i4;
                     j = 0;
                 } else {
-                    y8dVar.getClass();
+                    z8dVar.getClass();
                     Unsafe unsafe2 = dx.a;
-                    int intVolatile = unsafe2.getIntVolatile(y8dVar, y8d.e);
+                    int intVolatile = unsafe2.getIntVolatile(z8dVar, z8d.e);
                     j = 0;
-                    int intVolatile2 = unsafe2.getIntVolatile(y8dVar, y8d.g);
+                    int intVolatile2 = unsafe2.getIntVolatile(z8dVar, z8d.g);
                     boolean z = i3 == 1;
                     while (true) {
                         if (intVolatile == intVolatile2) {
@@ -217,63 +217,63 @@ public final class vy2 extends Thread {
                         }
                         if (z) {
                             i2 = i4;
-                            if (dx.a.getIntVolatile(y8dVar, y8d.d) == 0) {
+                            if (dx.a.getIntVolatile(z8dVar, z8d.d) == 0) {
                                 break;
                             }
                         } else {
                             i2 = i4;
                         }
                         int i6 = intVolatile + 1;
-                        yob c = y8dVar.c(intVolatile, z);
+                        zob c = z8dVar.c(intVolatile, z);
                         if (c != null) {
-                            yobVar = c;
+                            zobVar = c;
                             break;
                         }
                         intVolatile = i6;
                         i4 = i2;
                     }
-                    yobVar = yobVar2;
+                    zobVar = zobVar2;
                 }
-                id9 id9Var = this.b;
-                if (yobVar != null) {
-                    id9Var.a = yobVar;
+                jd9 jd9Var = this.b;
+                if (zobVar != null) {
+                    jd9Var.a = zobVar;
                     j3 = -1;
                     j2 = -1;
                 } else {
                     j2 = -1;
-                    long j5 = y8d.f;
+                    long j5 = z8d.f;
                     while (true) {
-                        yob yobVar3 = (yob) dx.a.getObjectVolatile(y8dVar, j5);
-                        if (yobVar3 == null) {
+                        zob zobVar3 = (zob) dx.a.getObjectVolatile(z8dVar, j5);
+                        if (zobVar3 == null) {
                             break;
                         }
-                        if (((yobVar3.b ? 1 : 2) & i) == 0) {
+                        if (((zobVar3.b ? 1 : 2) & i) == 0) {
                             break;
                         }
-                        cpb.f.getClass();
-                        y8d y8dVar2 = y8dVar;
-                        long nanoTime = System.nanoTime() - yobVar3.a;
-                        long j6 = cpb.b;
+                        dpb.f.getClass();
+                        z8d z8dVar2 = z8dVar;
+                        long nanoTime = System.nanoTime() - zobVar3.a;
+                        long j6 = dpb.b;
                         if (nanoTime < j6) {
                             j3 = j6 - nanoTime;
                             break;
                         }
                         do {
                             unsafe = dx.a;
-                            if (unsafe.compareAndSwapObject(y8dVar2, y8d.f, yobVar3, (Object) null)) {
-                                id9Var.a = yobVar3;
+                            if (unsafe.compareAndSwapObject(z8dVar2, z8d.f, zobVar3, (Object) null)) {
+                                jd9Var.a = zobVar3;
                                 j3 = -1;
                                 break;
                             }
-                        } while (unsafe.getObjectVolatile(y8dVar2, j5) == yobVar3);
-                        y8dVar = y8dVar2;
+                        } while (unsafe.getObjectVolatile(z8dVar2, j5) == zobVar3);
+                        z8dVar = z8dVar2;
                     }
                     j3 = -2;
                 }
                 if (j3 == j2) {
-                    yob yobVar4 = (yob) id9Var.a;
-                    id9Var.a = null;
-                    return yobVar4;
+                    zob zobVar4 = (zob) jd9Var.a;
+                    jd9Var.a = null;
+                    return zobVar4;
                 }
                 if (j3 > j) {
                     j4 = Math.min(j4, j3);
@@ -282,7 +282,7 @@ public final class vy2 extends Thread {
             i5++;
             i3 = i;
             i4 = i2;
-            yobVar2 = null;
+            zobVar2 = null;
         }
         if (j4 == Long.MAX_VALUE) {
             j4 = 0;
@@ -317,7 +317,7 @@ public final class vy2 extends Thread {
                 if (wy2Var2 == wy2Var3) {
                     break loop0;
                 }
-                yob a = a(this.h);
+                zob a = a(this.h);
                 if (a != null) {
                     this.e = 0L;
                     xy2 xy2Var = this.n;

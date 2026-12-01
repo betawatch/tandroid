@@ -1,51 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class fhd extends lhd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ lhd w;
+public abstract class fhd {
+    public static final oh6 a = new oh6("CastDynamiteModule", null);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fhd(lhd lhdVar, int i, int i2) {
-        super((byte) 3);
-        this.w = lhdVar;
-        this.r = i;
-        this.s = i2;
+    public static yhd a(Context context, zd1 zd1Var, bnd bndVar, HashMap hashMap) {
+        yhd ohdVar;
+        aid b = b(context);
+        jv7 jv7Var = new jv7(context.getApplicationContext());
+        Parcel R = b.R();
+        tqd.d(R, jv7Var);
+        tqd.c(R, zd1Var);
+        tqd.d(R, bndVar);
+        R.writeMap(hashMap);
+        Parcel T = b.T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = uhd.b;
+        if (readStrongBinder == null) {
+            ohdVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
+            ohdVar = queryLocalInterface instanceof yhd ? (yhd) queryLocalInterface : new ohd(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
+        }
+        T.recycle();
+        return ohdVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        qef.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // t9d
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override // t9d
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // t9d
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // lhd, java.util.List
-    /* renamed from: z */
-    public final lhd subList(int i, int i2) {
-        qef.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public static aid b(Context context) {
+        try {
+            IBinder b = du3.c(context, du3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
+            if (b == null) {
+                return null;
+            }
+            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
+            return queryLocalInterface instanceof aid ? (aid) queryLocalInterface : new aid(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
+        } catch (au3 e) {
+            throw new lk7(e);
+        }
     }
 }

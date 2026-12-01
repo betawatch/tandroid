@@ -44,7 +44,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class vi7 extends bg0 {
     public static volatile vi7[] p0 = new vi7[4];
@@ -58,7 +58,7 @@ public final class vi7 extends bg0 {
     public int H;
     public final ArrayList I;
     public final SparseArray J;
-    public final gl6 K;
+    public final fl6 K;
     public int L;
     public int M;
     public volatile int N;
@@ -71,10 +71,10 @@ public final class vi7 extends bg0 {
     public volatile String U;
     public final Object V;
     public SQLiteDatabase W;
-    public sg7 X;
+    public rg7 X;
     public int Y;
     public boolean Z;
-    public final aq3 a;
+    public final zp3 a;
     public boolean a0;
     public SQLiteDatabase b;
     public long b0;
@@ -93,10 +93,10 @@ public final class vi7 extends bg0 {
     public final int[][] j0;
     public final int[] k0;
     public final int[] l0;
-    public final gl6 m0;
+    public final fl6 m0;
     public int n;
-    public final gl6 n0;
-    public final fo3 o0;
+    public final fl6 n0;
+    public final eo3 o0;
     public int r;
     public int s;
     public int w;
@@ -128,7 +128,7 @@ public final class vi7 extends bg0 {
         this.H = 0;
         this.I = new ArrayList();
         this.J = new SparseArray();
-        this.K = new gl6();
+        this.K = new fl6();
         this.Q = new CountDownLatch(1);
         this.S = new LongSparseIntArray();
         this.T = "";
@@ -142,13 +142,13 @@ public final class vi7 extends bg0 {
         this.j0 = new int[][]{new int[2], new int[2]};
         this.k0 = new int[2];
         this.l0 = new int[2];
-        this.m0 = new gl6();
-        this.n0 = new gl6();
-        this.o0 = new fo3((byte) 1);
-        aq3 aq3Var = new aq3(mm9.j(i, "storageQueue_"));
-        this.a = aq3Var;
-        aq3Var.setPriority(8);
-        aq3Var.c(new hi7(this, (byte) 3));
+        this.m0 = new fl6();
+        this.n0 = new fl6();
+        this.o0 = new eo3((byte) 1);
+        zp3 zp3Var = new zp3(nm9.j(i, "storageQueue_"));
+        this.a = zp3Var;
+        zp3Var.setPriority(8);
+        zp3Var.c(new gi7(this, (byte) 3));
     }
 
     public static void B(SQLiteDatabase sQLiteDatabase) {
@@ -199,7 +199,8 @@ public final class vi7 extends bg0 {
         et2.A(sQLiteDatabase, "CREATE INDEX IF NOT EXISTS idx_to_reply_welcome_messages ON welcome_messages(reply_to_message_id, mid);", "CREATE TABLE business_links(data BLOB, order_value INTEGER);", "CREATE TABLE fact_checks(hash INTEGER PRIMARY KEY, data BLOB, expires INTEGER);", "CREATE TABLE popular_bots(uid INTEGER PRIMARY KEY, time INTEGER, offset TEXT, pos INTEGER);");
         et2.A(sQLiteDatabase, "CREATE TABLE star_gifts2(id INTEGER PRIMARY KEY, data BLOB, hash INTEGER, time INTEGER, pos INTEGER);", "CREATE TABLE gift_themes (slug TEXT PRIMARY KEY, data BLOB);", "CREATE TABLE poll_votes_mentions(message_id INTEGER, state INTEGER, dialog_id INTEGER, PRIMARY KEY(message_id, dialog_id))", "CREATE INDEX IF NOT EXISTS poll_votes_mentions_did ON poll_votes_mentions(dialog_id);");
         et2.A(sQLiteDatabase, "CREATE TABLE poll_votes_mentions_topics(message_id INTEGER, state INTEGER, dialog_id INTEGER, topic_id INTEGER, PRIMARY KEY(message_id, dialog_id, topic_id))", "CREATE INDEX IF NOT EXISTS poll_votes_mentions_topics_did ON poll_votes_mentions_topics(dialog_id, topic_id);", "CREATE TABLE ephemeral_messages (id INTEGER, dialog_id INTEGER, topic_id INTEGER, date INTEGER, data BLOB, PRIMARY KEY(dialog_id, id));", "CREATE INDEX IF NOT EXISTS ephemeral_messages_date_idx ON ephemeral_messages(date);");
-        et2.A(sQLiteDatabase, "CREATE TABLE widget_state(uid INTEGER, mid INTEGER, local TEXT, PRIMARY KEY(uid, mid));", "CREATE TABLE widget_heights(uid INTEGER, mid INTEGER, width INTEGER, height INTEGER, date INTEGER, anchor INTEGER default 0, PRIMARY KEY(uid, mid, width));", "CREATE TABLE onchain_offer_intents(slug TEXT, amount INTEGER, duration INTEGER, random_id INTEGER, used_at INTEGER, PRIMARY KEY(slug, amount, duration));", "PRAGMA user_version = 184");
+        et2.A(sQLiteDatabase, "CREATE TABLE widget_state(uid INTEGER, mid INTEGER, local TEXT, PRIMARY KEY(uid, mid));", "CREATE TABLE widget_heights(uid INTEGER, mid INTEGER, width INTEGER, height INTEGER, date INTEGER, anchor INTEGER default 0, PRIMARY KEY(uid, mid, width));", "CREATE TABLE onchain_offer_intents(slug TEXT, amount INTEGER, duration INTEGER, random_id INTEGER, used_at INTEGER, PRIMARY KEY(slug, amount, duration));", "CREATE TABLE news_feed_messages(feed_type INTEGER, pos INTEGER, uid INTEGER, mid INTEGER, date INTEGER, data BLOB, PRIMARY KEY(feed_type, pos));");
+        et2.y(sQLiteDatabase, "CREATE TABLE news_feed_state(feed_type INTEGER PRIMARY KEY, offset_pos BLOB, read_pos BLOB, updated_at INTEGER);", "PRAGMA user_version = 185");
     }
 
     public static void K(TLRPC.Message message) {
@@ -314,7 +315,7 @@ public final class vi7 extends bg0 {
         }
     }
 
-    public static void c(TLRPC.Message message, gl6 gl6Var, gl6 gl6Var2) {
+    public static void c(TLRPC.Message message, fl6 fl6Var, fl6 fl6Var2) {
         long B1;
         TLRPC.MessageReplyHeader messageReplyHeader = message.reply_to;
         int i = messageReplyHeader.reply_to_msg_id;
@@ -322,16 +323,16 @@ public final class vi7 extends bg0 {
             B1 = message.quick_reply_shortcut_id;
         } else {
             TLRPC.Peer peer = messageReplyHeader.reply_to_peer_id;
-            B1 = peer != null ? a87.B1(peer) : a87.B0(message);
+            B1 = peer != null ? z77.B1(peer) : z77.B0(message);
         }
-        SparseArray sparseArray = (SparseArray) gl6Var.f(B1);
-        ArrayList arrayList = (ArrayList) gl6Var2.f(B1);
+        SparseArray sparseArray = (SparseArray) fl6Var.f(B1);
+        ArrayList arrayList = (ArrayList) fl6Var2.f(B1);
         if (sparseArray == null) {
             sparseArray = new SparseArray();
-            gl6Var.k(B1, sparseArray);
+            fl6Var.k(B1, sparseArray);
         }
         if (arrayList == null) {
-            arrayList = of4.t(gl6Var2, B1);
+            arrayList = nf4.t(fl6Var2, B1);
         }
         ArrayList arrayList2 = (ArrayList) sparseArray.get(message.reply_to.reply_to_msg_id);
         if (arrayList2 == null) {
@@ -357,7 +358,7 @@ public final class vi7 extends bg0 {
         TL_stories.StoryItem storyItem;
         TLRPC.Peer peer6;
         TLRPC.Peer peer7;
-        long B1 = a87.B1(message.from_id);
+        long B1 = z77.B1(message.from_id);
         if (bh3.D(B1)) {
             if (!arrayList.contains(Long.valueOf(B1))) {
                 arrayList.add(Long.valueOf(B1));
@@ -637,17 +638,17 @@ public final class vi7 extends bg0 {
                     return 1;
                 }
             }
-            return ((message.media instanceof TLRPC.TL_messageMediaPhoto) || a87.K4(message)) ? 0 : -1;
+            return ((message.media instanceof TLRPC.TL_messageMediaPhoto) || z77.K4(message)) ? 0 : -1;
         }
-        if (!(message.media instanceof TLRPC.TL_messageMediaPhoto) && !a87.t3(message) && !a87.Q4(message) && !a87.K4(message) && !a87.i4(message)) {
+        if (!(message.media instanceof TLRPC.TL_messageMediaPhoto) && !z77.t3(message) && !z77.Q4(message) && !z77.K4(message) && !z77.i4(message)) {
             return -1;
         }
         int i = message.ttl;
         return (i <= 0 || i > 60) ? 0 : 1;
     }
 
-    public static boolean s0(gl6 gl6Var) {
-        return gl6Var == null || gl6Var.m() == 0;
+    public static boolean s0(fl6 fl6Var) {
+        return fl6Var == null || fl6Var.m() == 0;
     }
 
     public static boolean t0(LongSparseIntArray longSparseIntArray) {
@@ -704,7 +705,7 @@ public final class vi7 extends bg0 {
             return 0L;
         }
         long andAdd = this.f.getAndAdd(1L);
-        this.a.c(new gt6((Object) this, andAdd, (Object) nativeByteBuffer, (byte) 12));
+        this.a.c(new ft6((Object) this, andAdd, (Object) nativeByteBuffer, (byte) 12));
         return andAdd;
     }
 
@@ -911,7 +912,7 @@ public final class vi7 extends bg0 {
                                         E(arrayList, true);
                                         gl.d3(new c51(this, arrayList3, (byte) 19));
                                         getFileLoader().getClass();
-                                        vd4.q(i, arrayList2);
+                                        ud4.q(i, arrayList2);
                                         String str12 = "DELETE FROM widget_heights WHERE uid = ";
                                         if (i == 0) {
                                         }
@@ -939,10 +940,10 @@ public final class vi7 extends bg0 {
                                         vi7Var.b.executeFast(str5 + j2).stepThis().dispose();
                                         vi7Var.b.executeFast(str8 + j2).stepThis().dispose();
                                         vi7Var.b.executeFast(str6 + j2).stepThis().dispose();
-                                        ov6 mediaDataController = vi7Var.getMediaDataController();
+                                        nv6 mediaDataController = vi7Var.getMediaDataController();
                                         mediaDataController.getClass();
-                                        gl.d3(new pt6(mediaDataController, j2, (byte) 0));
-                                        gl.d3(new hi7(vi7Var, (byte) 1));
+                                        gl.d3(new ot6(mediaDataController, j2, (byte) 0));
+                                        gl.d3(new gi7(vi7Var, (byte) 1));
                                         vi7Var.u1(false);
                                         ArrayList arrayList5 = new ArrayList();
                                         arrayList5.add(Long.valueOf(j2));
@@ -995,7 +996,7 @@ public final class vi7 extends bg0 {
                     E(arrayList, true);
                     gl.d3(new c51(this, arrayList3, (byte) 19));
                     getFileLoader().getClass();
-                    vd4.q(i, arrayList2);
+                    ud4.q(i, arrayList2);
                 } catch (Exception e6) {
                     e = e6;
                     vi7Var = this;
@@ -1037,10 +1038,10 @@ public final class vi7 extends bg0 {
                         vi7Var.b.executeFast(str5 + j2).stepThis().dispose();
                         vi7Var.b.executeFast(str8 + j2).stepThis().dispose();
                         vi7Var.b.executeFast(str6 + j2).stepThis().dispose();
-                        ov6 mediaDataController2 = vi7Var.getMediaDataController();
+                        nv6 mediaDataController2 = vi7Var.getMediaDataController();
                         mediaDataController2.getClass();
-                        gl.d3(new pt6(mediaDataController2, j2, (byte) 0));
-                        gl.d3(new hi7(vi7Var, (byte) 1));
+                        gl.d3(new ot6(mediaDataController2, j2, (byte) 0));
+                        gl.d3(new gi7(vi7Var, (byte) 1));
                         vi7Var.u1(false);
                         ArrayList arrayList52 = new ArrayList();
                         arrayList52.add(Long.valueOf(j2));
@@ -1088,9 +1089,9 @@ public final class vi7 extends bg0 {
                                                                 this.b.executeFast("DELETE FROM media_counts_v2 WHERE uid = " + j).stepThis().dispose();
                                                                 this.b.executeFast(str5 + j).stepThis().dispose();
                                                                 this.b.executeFast("DELETE FROM media_holes_v2 WHERE uid = " + j).stepThis().dispose();
-                                                                ov6 mediaDataController3 = getMediaDataController();
+                                                                nv6 mediaDataController3 = getMediaDataController();
                                                                 mediaDataController3.getClass();
-                                                                gl.d3(new pt6(mediaDataController3, j, (byte) 0));
+                                                                gl.d3(new ot6(mediaDataController3, j, (byte) 0));
                                                                 sQLitePreparedStatement = this.b.executeFast("REPLACE INTO messages_holes VALUES(?, ?, ?)");
                                                                 sQLitePreparedStatement2 = this.b.executeFast("REPLACE INTO media_holes_v2 VALUES(?, ?, ?, ?)");
                                                                 i3 = i2;
@@ -1229,9 +1230,9 @@ public final class vi7 extends bg0 {
                                                     this.b.executeFast("DELETE FROM media_counts_v2 WHERE uid = " + j).stepThis().dispose();
                                                     this.b.executeFast(str5 + j).stepThis().dispose();
                                                     this.b.executeFast("DELETE FROM media_holes_v2 WHERE uid = " + j).stepThis().dispose();
-                                                    ov6 mediaDataController32 = getMediaDataController();
+                                                    nv6 mediaDataController32 = getMediaDataController();
                                                     mediaDataController32.getClass();
-                                                    gl.d3(new pt6(mediaDataController32, j, (byte) 0));
+                                                    gl.d3(new ot6(mediaDataController32, j, (byte) 0));
                                                     sQLitePreparedStatement = this.b.executeFast("REPLACE INTO messages_holes VALUES(?, ?, ?)");
                                                     sQLitePreparedStatement2 = this.b.executeFast("REPLACE INTO media_holes_v2 VALUES(?, ?, ?, ?)");
                                                     i3 = i2;
@@ -1296,9 +1297,9 @@ public final class vi7 extends bg0 {
                                 this.b.executeFast("DELETE FROM media_counts_v2 WHERE uid = " + j).stepThis().dispose();
                                 this.b.executeFast(str5 + j).stepThis().dispose();
                                 this.b.executeFast("DELETE FROM media_holes_v2 WHERE uid = " + j).stepThis().dispose();
-                                ov6 mediaDataController322 = getMediaDataController();
+                                nv6 mediaDataController322 = getMediaDataController();
                                 mediaDataController322.getClass();
-                                gl.d3(new pt6(mediaDataController322, j, (byte) 0));
+                                gl.d3(new ot6(mediaDataController322, j, (byte) 0));
                                 sQLitePreparedStatement = this.b.executeFast("REPLACE INTO messages_holes VALUES(?, ?, ?)");
                             } catch (Exception e13) {
                                 e = e13;
@@ -1459,10 +1460,10 @@ public final class vi7 extends bg0 {
             vi7Var.b.executeFast(str5 + j2).stepThis().dispose();
             vi7Var.b.executeFast(str8 + j2).stepThis().dispose();
             vi7Var.b.executeFast(str6 + j2).stepThis().dispose();
-            ov6 mediaDataController22 = vi7Var.getMediaDataController();
+            nv6 mediaDataController22 = vi7Var.getMediaDataController();
             mediaDataController22.getClass();
-            gl.d3(new pt6(mediaDataController22, j2, (byte) 0));
-            gl.d3(new hi7(vi7Var, (byte) 1));
+            gl.d3(new ot6(mediaDataController22, j2, (byte) 0));
+            gl.d3(new gi7(vi7Var, (byte) 1));
             vi7Var.u1(false);
             ArrayList arrayList522 = new ArrayList();
             arrayList522.add(Long.valueOf(j2));
@@ -1552,7 +1553,7 @@ public final class vi7 extends bg0 {
         ArrayList arrayList2;
         TLRPC.TL_messages_dialogs tL_messages_dialogs2;
         int i4;
-        gl6 gl6Var;
+        fl6 fl6Var;
         ArrayList arrayList3;
         ArrayList arrayList4;
         vi7 vi7Var2;
@@ -1596,8 +1597,8 @@ public final class vi7 extends bg0 {
                 ArrayList arrayList14 = new ArrayList();
                 ArrayList arrayList15 = new ArrayList();
                 ArrayList arrayList16 = new ArrayList();
-                gl6 gl6Var2 = new gl6();
-                gl6 gl6Var3 = new gl6();
+                fl6 fl6Var2 = new fl6();
+                fl6 fl6Var3 = new fl6();
                 ArrayList arrayList17 = new ArrayList(2);
                 arrayList17.add(Integer.valueOf(i));
                 int i10 = 0;
@@ -1744,7 +1745,7 @@ public final class vi7 extends bg0 {
                                                             if (TLdeserialize != null) {
                                                                 TLdeserialize.readAttachPath(byteBufferValue2, getUserConfig().n);
                                                                 byteBufferValue2.reuse();
-                                                                a87.L5(queryFinalized.intValue(5), TLdeserialize);
+                                                                z77.L5(queryFinalized.intValue(5), TLdeserialize);
                                                                 TLdeserialize.id = queryFinalized.intValue(6);
                                                                 int intValue4 = queryFinalized.intValue(9);
                                                                 if (intValue4 != 0) {
@@ -1798,7 +1799,7 @@ public final class vi7 extends bg0 {
                                                                             }
                                                                         }
                                                                         if (TLdeserialize.replyMessage == null) {
-                                                                            c(TLdeserialize, gl6Var2, gl6Var3);
+                                                                            c(TLdeserialize, fl6Var2, fl6Var3);
                                                                         }
                                                                         vi7Var4 = this;
                                                                     }
@@ -2040,7 +2041,7 @@ public final class vi7 extends bg0 {
                                                                 try {
                                                                     TLdeserialize3.readAttachPath(byteBufferValue5, vi7Var3.getUserConfig().n);
                                                                     byteBufferValue5.reuse();
-                                                                    a87.L5(queryFinalized2.intValue(2), TLdeserialize3);
+                                                                    z77.L5(queryFinalized2.intValue(2), TLdeserialize3);
                                                                     TLdeserialize3.id = queryFinalized2.intValue(3);
                                                                     int intValue5 = queryFinalized2.intValue(5);
                                                                     if (intValue5 != 0) {
@@ -2080,7 +2081,7 @@ public final class vi7 extends bg0 {
                                                                                 }
                                                                             }
                                                                             if (TLdeserialize3.replyMessage == null) {
-                                                                                c(TLdeserialize3, gl6Var2, gl6Var3);
+                                                                                c(TLdeserialize3, fl6Var2, fl6Var3);
                                                                             }
                                                                         }
                                                                         vi7Var3 = this;
@@ -2180,7 +2181,7 @@ public final class vi7 extends bg0 {
                 ArrayList arrayList21 = arrayList14;
                 ArrayList arrayList22 = arrayList15;
                 try {
-                    vi7Var5.K0(gl6Var2, gl6Var3, arrayList12, arrayList13, 0);
+                    vi7Var5.K0(fl6Var2, fl6Var3, arrayList12, arrayList13, 0);
                     vi7Var = vi7Var5;
                     if (jArr != null) {
                         try {
@@ -2209,16 +2210,16 @@ public final class vi7 extends bg0 {
                             }
                             if (arrayList23.isEmpty()) {
                                 i4 = 0;
-                                gl6Var = null;
+                                fl6Var = null;
                             } else {
-                                gl6Var = new gl6(arrayList23.size());
+                                fl6Var = new fl6(arrayList23.size());
                                 SQLiteDatabase sQLiteDatabase3 = vi7Var.b;
                                 Locale locale3 = Locale.US;
                                 i4 = 0;
                                 SQLiteCursor queryFinalized3 = sQLiteDatabase3.queryFinalized("SELECT did, folder_id FROM dialogs WHERE did IN(" + TextUtils.join(",", arrayList23) + ")", new Object[0]);
                                 while (queryFinalized3.next()) {
                                     try {
-                                        gl6Var.k(queryFinalized3.longValue(0), Integer.valueOf(queryFinalized3.intValue(1)));
+                                        fl6Var.k(queryFinalized3.longValue(0), Integer.valueOf(queryFinalized3.intValue(1)));
                                     } catch (Exception e18) {
                                         e = e18;
                                         sQLiteCursor = queryFinalized3;
@@ -2243,7 +2244,7 @@ public final class vi7 extends bg0 {
                                 queryFinalized3.dispose();
                                 sQLiteCursor3 = null;
                             }
-                            gl.d3(new og7(vi7Var, gl6Var, (byte) 3));
+                            gl.d3(new ng7(vi7Var, fl6Var, (byte) 3));
                         } catch (Exception e19) {
                             e = e19;
                             tL_messages_dialogs = tL_messages_dialogs2;
@@ -2378,7 +2379,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void B1(int i, int i2, int i3, int i4) {
-        this.a.c(new uh7(this, i, i2, i3, i4, (byte) 0));
+        this.a.c(new th7(this, i, i2, i3, i4, (byte) 0));
     }
 
     public final void C(long j, SparseArray sparseArray) {
@@ -2492,7 +2493,7 @@ public final class vi7 extends bg0 {
                             TLdeserialize.readAttachPath(byteBufferValue, getUserConfig().n);
                             byteBufferValue.reuse();
                             if (sparseArray.indexOfKey(TLdeserialize.id) < 0) {
-                                a87.L5(sQLiteCursor.intValue(0), TLdeserialize);
+                                z77.L5(sQLiteCursor.intValue(0), TLdeserialize);
                                 TLdeserialize.id = sQLiteCursor.intValue(3);
                                 TLdeserialize.date = sQLiteCursor.intValue(4);
                                 if (!sQLiteCursor.isNull(5)) {
@@ -2718,7 +2719,7 @@ public final class vi7 extends bg0 {
                     arrayList2 = arrayList15;
                     R(sb.toString(), arrayList2);
                 }
-                nca sendMessagesHelper = getSendMessagesHelper();
+                oca sendMessagesHelper = getSendMessagesHelper();
                 sendMessagesHelper.getClass();
                 gl.d3(new jc7((Object) sendMessagesHelper, (Object) arrayList, (Object) arrayList2, (Object) arrayList9, (Object) arrayList5, (Object) arrayList6, (byte) 1));
             } catch (Throwable th3) {
@@ -2786,19 +2787,19 @@ public final class vi7 extends bg0 {
         String str;
         ArrayList arrayList3;
         ArrayList arrayList4;
-        gl6 gl6Var;
+        fl6 fl6Var;
         ArrayList arrayList5;
         String str2;
         ArrayList arrayList6;
         ArrayList arrayList7;
         SQLiteCursor queryFinalized;
-        gl6 gl6Var2;
+        fl6 fl6Var2;
         ArrayList arrayList8;
         ArrayList arrayList9;
         ArrayList arrayList10;
-        gl6 gl6Var3;
-        gl6 gl6Var4;
-        gl6 gl6Var5;
+        fl6 fl6Var3;
+        fl6 fl6Var4;
+        fl6 fl6Var5;
         ArrayList arrayList11;
         ArrayList arrayList12;
         ArrayList arrayList13;
@@ -2810,7 +2811,7 @@ public final class vi7 extends bg0 {
             arrayList = new ArrayList();
             arrayList2 = new ArrayList();
             ArrayList arrayList16 = new ArrayList();
-            gl6 gl6Var6 = new gl6();
+            fl6 fl6Var6 = new fl6();
             SQLiteCursor queryFinalized2 = this.b.queryFinalized("SELECT d.did, d.unread_count, s.flags FROM dialogs as d LEFT JOIN dialog_settings as s ON d.did = s.did WHERE d.unread_count > 0", new Object[0]);
             try {
                 StringBuilder sb = new StringBuilder();
@@ -2826,7 +2827,7 @@ public final class vi7 extends bg0 {
                     if (queryFinalized2.isNull(2) || !z || (i != 0 && i < currentTime)) {
                         long longValue2 = queryFinalized2.longValue(0);
                         if (!bh3.C(longValue2)) {
-                            gl6Var6.k(longValue2, Integer.valueOf(queryFinalized2.intValue(1)));
+                            fl6Var6.k(longValue2, Integer.valueOf(queryFinalized2.intValue(1)));
                             if (sb.length() != 0) {
                                 sb.append(",");
                             }
@@ -2848,8 +2849,8 @@ public final class vi7 extends bg0 {
                     }
                 }
                 queryFinalized2.dispose();
-                gl6 gl6Var7 = new gl6();
-                gl6 gl6Var8 = new gl6();
+                fl6 fl6Var7 = new fl6();
+                fl6 fl6Var8 = new fl6();
                 ArrayList arrayList17 = new ArrayList();
                 ArrayList arrayList18 = new ArrayList();
                 arrayList3 = new ArrayList();
@@ -2858,7 +2859,7 @@ public final class vi7 extends bg0 {
                 if (sb.length() > 0) {
                     SQLiteDatabase sQLiteDatabase = this.b;
                     StringBuilder sb2 = new StringBuilder();
-                    gl6 gl6Var9 = gl6Var6;
+                    fl6 fl6Var9 = fl6Var6;
                     sb2.append("SELECT read_state, data, send_state, mid, date, uid, replydata FROM messages_v2 WHERE rowid IN (SELECT rowid FROM messages_v2 WHERE uid IN (");
                     sb2.append(sb.toString());
                     sb2.append(") AND out = 0 AND read_state IN(0,2) ORDER BY date DESC LIMIT 50) ORDER BY date DESC, mid DESC");
@@ -2874,7 +2875,7 @@ public final class vi7 extends bg0 {
                                     arrayList13 = arrayList20;
                                     TLdeserialize.readAttachPath(byteBufferValue2, getUserConfig().n);
                                     byteBufferValue2.reuse();
-                                    a87.L5(queryFinalized3.intValue(0), TLdeserialize);
+                                    z77.L5(queryFinalized3.intValue(0), TLdeserialize);
                                     TLdeserialize.id = queryFinalized3.intValue(3);
                                     TLdeserialize.date = queryFinalized3.intValue(4);
                                     str3 = str;
@@ -2943,7 +2944,7 @@ public final class vi7 extends bg0 {
                                                 }
                                             }
                                             if (TLdeserialize.replyMessage == null) {
-                                                c(TLdeserialize, gl6Var7, gl6Var8);
+                                                c(TLdeserialize, fl6Var7, fl6Var8);
                                             }
                                         }
                                     } catch (Exception e3) {
@@ -2991,8 +2992,8 @@ public final class vi7 extends bg0 {
                                 byteBufferValue3.reuse();
                                 TLdeserialize3.id = queryFinalized4.intValue(1);
                                 TLdeserialize3.date = queryFinalized4.intValue(2);
-                                gl6Var4 = gl6Var7;
-                                gl6Var5 = gl6Var8;
+                                fl6Var4 = fl6Var7;
+                                fl6Var5 = fl6Var8;
                                 TLdeserialize3.dialog_id = queryFinalized4.longValue(3);
                                 TLdeserialize3.random_id = queryFinalized4.longValue(4);
                                 String stringValue = queryFinalized4.isNull(5) ? null : queryFinalized4.stringValue(5);
@@ -3000,7 +3001,7 @@ public final class vi7 extends bg0 {
                                 String stringValue3 = queryFinalized4.isNull(7) ? null : queryFinalized4.stringValue(7);
                                 int intValue = queryFinalized4.intValue(8);
                                 int intValue2 = queryFinalized4.intValue(9);
-                                if (a87.a1(TLdeserialize3) == 0 && bh3.D(TLdeserialize3.dialog_id)) {
+                                if (z77.a1(TLdeserialize3) == 0 && bh3.D(TLdeserialize3.dialog_id)) {
                                     TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                     TLdeserialize3.from_id = tL_peerUser;
                                     arrayList11 = arrayList24;
@@ -3023,19 +3024,19 @@ public final class vi7 extends bg0 {
                                     tL_messageReplyHeader.forum_topic = true;
                                     tL_messageReplyHeader.reply_to_top_id = intValue2;
                                 }
-                                a87 a87Var = new a87(this.currentAccount, TLdeserialize3, stringValue, stringValue2, stringValue3, (intValue & 1) != 0, (intValue & 2) != 0, (TLdeserialize3.flags & TLObject.FLAG_31) != 0, false);
+                                z77 z77Var = new z77(this.currentAccount, TLdeserialize3, stringValue, stringValue2, stringValue3, (intValue & 1) != 0, (intValue & 2) != 0, (TLdeserialize3.flags & TLObject.FLAG_31) != 0, false);
                                 int intValue3 = queryFinalized4.intValue(10);
-                                a87Var.I = intValue3 == 1;
-                                a87Var.J = intValue3 == 2;
-                                arrayList18.add(a87Var);
+                                z77Var.I = intValue3 == 1;
+                                z77Var.J = intValue3 == 2;
+                                arrayList18.add(z77Var);
                                 d(TLdeserialize3, arrayList, arrayList2, null);
                             } else {
-                                gl6Var4 = gl6Var7;
-                                gl6Var5 = gl6Var8;
+                                fl6Var4 = fl6Var7;
+                                fl6Var5 = fl6Var8;
                                 arrayList11 = arrayList24;
                             }
-                            gl6Var7 = gl6Var4;
-                            gl6Var8 = gl6Var5;
+                            fl6Var7 = fl6Var4;
+                            fl6Var8 = fl6Var5;
                             arrayList24 = arrayList11;
                             r9 = 0;
                         } catch (Exception e5) {
@@ -3052,13 +3053,13 @@ public final class vi7 extends bg0 {
                             throw th;
                         }
                     }
-                    gl6 gl6Var10 = gl6Var7;
-                    gl6 gl6Var11 = gl6Var8;
+                    fl6 fl6Var10 = fl6Var7;
+                    fl6 fl6Var11 = fl6Var8;
                     ArrayList arrayList25 = arrayList24;
                     sQLiteCursor = null;
                     queryFinalized4.dispose();
                     arrayList4 = arrayList21;
-                    K0(gl6Var10, gl6Var11, arrayList, arrayList2, 0);
+                    K0(fl6Var10, fl6Var11, arrayList, arrayList2, 0);
                     if (arrayList25.isEmpty()) {
                         arrayList8 = arrayList22;
                     } else {
@@ -3088,8 +3089,8 @@ public final class vi7 extends bg0 {
                                 this.b.executeFast(String.format(Locale.US, "UPDATE messages_v2" + this.T + " SET read_state = 3 WHERE uid = %d AND mid > 0 AND read_state IN(0,2) AND out = 0", Long.valueOf(j3))).stepThis().dispose();
                                 arrayList7.remove(i3);
                                 i3 += -1;
-                                gl6Var3 = gl6Var9;
-                                gl6Var3.l(j3);
+                                fl6Var3 = fl6Var9;
+                                fl6Var3.l(j3);
                                 int i4 = 0;
                                 while (i4 < arrayList4.size()) {
                                     if (((TLRPC.Message) arrayList4.get(i4)).dialog_id == j3) {
@@ -3099,16 +3100,16 @@ public final class vi7 extends bg0 {
                                     i4++;
                                 }
                                 i3++;
-                                gl6Var9 = gl6Var3;
+                                fl6Var9 = fl6Var3;
                                 arrayList18 = arrayList10;
                                 arrayList8 = arrayList9;
                                 sQLiteCursor = null;
                             }
                             arrayList9 = arrayList8;
                             arrayList10 = arrayList18;
-                            gl6Var3 = gl6Var9;
+                            fl6Var3 = fl6Var9;
                             i3++;
-                            gl6Var9 = gl6Var3;
+                            fl6Var9 = fl6Var3;
                             arrayList18 = arrayList10;
                             arrayList8 = arrayList9;
                             sQLiteCursor = null;
@@ -3116,10 +3117,10 @@ public final class vi7 extends bg0 {
                     }
                     arrayList5 = arrayList8;
                     arrayList6 = arrayList18;
-                    gl6Var = gl6Var9;
+                    fl6Var = fl6Var9;
                 } else {
                     arrayList4 = arrayList17;
-                    gl6Var = gl6Var6;
+                    fl6Var = fl6Var6;
                     arrayList5 = arrayList20;
                     str2 = ",";
                     arrayList6 = arrayList18;
@@ -3159,24 +3160,24 @@ public final class vi7 extends bg0 {
                 long longValue5 = queryFinalized.longValue(3);
                 String stringValue4 = queryFinalized.stringValue(4);
                 int intValue5 = queryFinalized.intValue(5);
-                nt7 nt7Var = (nt7) hashMap.get(Long.valueOf(longValue3));
-                if (nt7Var != null) {
-                    gl6Var2 = gl6Var;
-                    nt7Var.c.put(Integer.valueOf(intValue4), new Pair(Long.valueOf(longValue4), Long.valueOf(longValue5)));
-                    nt7Var.e = nt7Var.a();
-                    nt7Var.d |= (intValue5 & 1) != 0;
+                ot7 ot7Var = (ot7) hashMap.get(Long.valueOf(longValue3));
+                if (ot7Var != null) {
+                    fl6Var2 = fl6Var;
+                    ot7Var.c.put(Integer.valueOf(intValue4), new Pair(Long.valueOf(longValue4), Long.valueOf(longValue5)));
+                    ot7Var.e = ot7Var.a();
+                    ot7Var.d |= (intValue5 & 1) != 0;
                     if (!TextUtils.isEmpty(stringValue4)) {
-                        nt7Var.b = stringValue4;
+                        ot7Var.b = stringValue4;
                     }
                 } else {
-                    gl6Var2 = gl6Var;
-                    nt7 nt7Var2 = new nt7(stringValue4, longValue3, intValue4, longValue4, longValue5);
-                    nt7Var2.d = (intValue5 & 1) != 0;
-                    hashMap.put(Long.valueOf(longValue3), nt7Var2);
+                    fl6Var2 = fl6Var;
+                    ot7 ot7Var2 = new ot7(stringValue4, longValue3, intValue4, longValue4, longValue5);
+                    ot7Var2.d = (intValue5 & 1) != 0;
+                    hashMap.put(Long.valueOf(longValue3), ot7Var2);
                 }
-                gl6Var = gl6Var2;
+                fl6Var = fl6Var2;
             }
-            gl6 gl6Var12 = gl6Var;
+            fl6 fl6Var12 = fl6Var;
             queryFinalized.dispose();
             if (!arrayList.isEmpty()) {
                 l0(arrayList, arrayList3);
@@ -3184,7 +3185,7 @@ public final class vi7 extends bg0 {
             if (!arrayList2.isEmpty()) {
                 R(TextUtils.join(str2, arrayList2), arrayList7);
             }
-            gl.d3(new yn0((Object) this, (Object) gl6Var12, (Object) arrayList4, (Object) arrayList6, (Object) arrayList3, (Object) arrayList7, (Object) arrayList5, (Object) hashMap, (byte) 7));
+            gl.d3(new yn0((Object) this, (Object) fl6Var12, (Object) arrayList4, (Object) arrayList6, (Object) arrayList3, (Object) arrayList7, (Object) arrayList5, (Object) hashMap, (byte) 7));
         } catch (Exception e8) {
             e = e8;
             sQLiteCursor = queryFinalized;
@@ -3201,7 +3202,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void D1(int i, long j, List list, boolean z) {
-        this.a.c(new ro3(this, j, list, z, i));
+        this.a.c(new qo3(this, j, list, z, i));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:27:0x006e  */
@@ -3259,7 +3260,7 @@ public final class vi7 extends bg0 {
             if (z) {
                 this.b.commitTransaction();
             }
-            gl.d3(new c51(this, arrayList, (byte) 11));
+            gl.d3(new c51(this, arrayList, (byte) 9));
             if (!z || (sQLiteDatabase3 = this.b) == null) {
                 return;
             }
@@ -3291,9 +3292,9 @@ public final class vi7 extends bg0 {
         	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
         	at jadx.core.dex.visitors.typeinference.TypeInferenceVisitor.visit(TypeInferenceVisitor.java:77)
         */
-    public final void E0(int r49, int r50, int r51, long r52, long r54, org.telegram.tgnet.TLRPC.messages_Messages r56, boolean r57) {
+    public final void E0(int r48, int r49, int r50, long r51, long r53, org.telegram.tgnet.TLRPC.messages_Messages r55, boolean r56) {
         /*
-            Method dump skipped, instructions count: 3804
+            Method dump skipped, instructions count: 3830
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: vi7.E0(int, int, int, long, long, org.telegram.tgnet.TLRPC$messages_Messages, boolean):void");
@@ -3545,7 +3546,7 @@ public final class vi7 extends bg0 {
 
     public final TLRPC.ChatFull F0(final long j, final boolean z, final CountDownLatch countDownLatch, final boolean z2, final boolean z3, final int i) {
         final TLRPC.ChatFull[] chatFullArr = new TLRPC.ChatFull[1];
-        this.a.c(new Runnable(chatFullArr, j, z, z2, z3, i, countDownLatch) { // from class: ci7
+        this.a.c(new Runnable(chatFullArr, j, z, z2, z3, i, countDownLatch) { // from class: bi7
             public final /* synthetic */ TLRPC.ChatFull[] b;
             public final /* synthetic */ long c;
             public final /* synthetic */ boolean d;
@@ -3576,14 +3577,14 @@ public final class vi7 extends bg0 {
     }
 
     public final void F1(long j) {
-        sg7 sg7Var = this.X;
-        aq3 aq3Var = this.a;
-        if (sg7Var != null) {
-            aq3Var.a(sg7Var);
+        rg7 rg7Var = this.X;
+        zp3 zp3Var = this.a;
+        if (rg7Var != null) {
+            zp3Var.a(rg7Var);
         }
-        sg7 sg7Var2 = new sg7(this, (byte) 0);
-        this.X = sg7Var2;
-        aq3Var.d(sg7Var2, j);
+        rg7 rg7Var2 = new rg7(this, (byte) 0);
+        this.X = rg7Var2;
+        zp3Var.d(rg7Var2, j);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -3604,12 +3605,12 @@ public final class vi7 extends bg0 {
                 SQLiteDatabase sQLiteDatabase = this.b;
                 if (i == 0) {
                     Locale locale = Locale.US;
-                    StringBuilder o = yo8.o(j, "DELETE FROM media_holes_topics WHERE uid = ", " AND topic_id = ");
+                    StringBuilder o = zo8.o(j, "DELETE FROM media_holes_topics WHERE uid = ", " AND topic_id = ");
                     o.append(j2);
                     sQLiteDatabase.executeFast(o.toString()).stepThis().dispose();
                 } else {
                     Locale locale2 = Locale.US;
-                    StringBuilder o2 = yo8.o(j, "DELETE FROM media_holes_topics WHERE uid = ", " AND topic_id = ");
+                    StringBuilder o2 = zo8.o(j, "DELETE FROM media_holes_topics WHERE uid = ", " AND topic_id = ");
                     o2.append(j2);
                     o2.append(" AND start = 0");
                     sQLiteDatabase.executeFast(o2.toString()).stepThis().dispose();
@@ -3672,14 +3673,14 @@ public final class vi7 extends bg0 {
             SQLiteDatabase sQLiteDatabase4 = this.b;
             if (i == 0) {
                 Locale locale5 = Locale.US;
-                StringBuilder o3 = yo8.o(j, "DELETE FROM media_holes_topics WHERE uid = ", " AND topic_id = ");
+                StringBuilder o3 = zo8.o(j, "DELETE FROM media_holes_topics WHERE uid = ", " AND topic_id = ");
                 o3.append(j2);
                 o3.append(" AND type = ");
                 o3.append(i2);
                 et2.x(sQLiteDatabase4, o3.toString());
             } else {
                 Locale locale6 = Locale.US;
-                StringBuilder o4 = yo8.o(j, "DELETE FROM media_holes_topics WHERE uid = ", " AND topic_id = ");
+                StringBuilder o4 = zo8.o(j, "DELETE FROM media_holes_topics WHERE uid = ", " AND topic_id = ");
                 o4.append(j2);
                 o4.append(" AND type = ");
                 o4.append(i2);
@@ -4054,7 +4055,7 @@ public final class vi7 extends bg0 {
                         @Override // java.lang.Runnable
                         public final void run() {
                             fg7 fg7Var = fg7.this;
-                            gl6 gl6Var = fg7Var.c1;
+                            fl6 fl6Var = fg7Var.c1;
                             long j4 = j;
                             boolean z8 = z3;
                             if (j4 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j4, 0L) > 60000) {
@@ -4062,8 +4063,8 @@ public final class vi7 extends bg0 {
                             }
                             TLRPC.ChatFull chatFull3 = chatFull2;
                             if (chatFull3 != null) {
-                                if (gl6Var.f(j4) == null) {
-                                    gl6Var.k(j4, chatFull3);
+                                if (fl6Var.f(j4) == null) {
+                                    fl6Var.k(j4, chatFull3);
                                     fg7Var.j4.M(-j4);
                                 }
                                 fg7Var.j4(arrayList11, true);
@@ -4074,9 +4075,9 @@ public final class vi7 extends bg0 {
                                 if (chatFull3.emojiset != null) {
                                     fg7Var.getMediaDataController().a0(chatFull3.emojiset);
                                 }
-                                fg7Var.getNotificationCenter().k(nr7.T, chatFull3, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                fg7Var.getNotificationCenter().k(or7.T, chatFull3, 0, Boolean.valueOf(z8), Boolean.FALSE);
                             }
-                            fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j4), arrayList10, hashMap, Integer.valueOf(i12), Boolean.valueOf(z4));
+                            fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j4), arrayList10, hashMap, Integer.valueOf(i12), Boolean.valueOf(z4));
                         }
                     };
                     gl.d3(runnable);
@@ -4095,7 +4096,7 @@ public final class vi7 extends bg0 {
                         @Override // java.lang.Runnable
                         public final void run() {
                             fg7 fg7Var = fg7.this;
-                            gl6 gl6Var = fg7Var.c1;
+                            fl6 fl6Var = fg7Var.c1;
                             long j4 = j;
                             boolean z8 = z3;
                             if (j4 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j4, 0L) > 60000) {
@@ -4103,8 +4104,8 @@ public final class vi7 extends bg0 {
                             }
                             TLRPC.ChatFull chatFull32 = chatFull3;
                             if (chatFull32 != null) {
-                                if (gl6Var.f(j4) == null) {
-                                    gl6Var.k(j4, chatFull32);
+                                if (fl6Var.f(j4) == null) {
+                                    fl6Var.k(j4, chatFull32);
                                     fg7Var.j4.M(-j4);
                                 }
                                 fg7Var.j4(arrayList13, true);
@@ -4115,9 +4116,9 @@ public final class vi7 extends bg0 {
                                 if (chatFull32.emojiset != null) {
                                     fg7Var.getMediaDataController().a0(chatFull32.emojiset);
                                 }
-                                fg7Var.getNotificationCenter().k(nr7.T, chatFull32, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                fg7Var.getNotificationCenter().k(or7.T, chatFull32, 0, Boolean.valueOf(z8), Boolean.FALSE);
                             }
-                            fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j4), arrayList12, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                            fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j4), arrayList12, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                         }
                     });
                     throw th;
@@ -4198,7 +4199,7 @@ public final class vi7 extends bg0 {
                             @Override // java.lang.Runnable
                             public final void run() {
                                 fg7 fg7Var = fg7.this;
-                                gl6 gl6Var = fg7Var.c1;
+                                fl6 fl6Var = fg7Var.c1;
                                 long j4 = j;
                                 boolean z8 = z3;
                                 if (j4 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j4, 0L) > 60000) {
@@ -4206,8 +4207,8 @@ public final class vi7 extends bg0 {
                                 }
                                 TLRPC.ChatFull chatFull32 = chatFull2;
                                 if (chatFull32 != null) {
-                                    if (gl6Var.f(j4) == null) {
-                                        gl6Var.k(j4, chatFull32);
+                                    if (fl6Var.f(j4) == null) {
+                                        fl6Var.k(j4, chatFull32);
                                         fg7Var.j4.M(-j4);
                                     }
                                     fg7Var.j4(arrayList112, true);
@@ -4218,9 +4219,9 @@ public final class vi7 extends bg0 {
                                     if (chatFull32.emojiset != null) {
                                         fg7Var.getMediaDataController().a0(chatFull32.emojiset);
                                     }
-                                    fg7Var.getNotificationCenter().k(nr7.T, chatFull32, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                    fg7Var.getNotificationCenter().k(or7.T, chatFull32, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                 }
-                                fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j4), arrayList102, hashMap, Integer.valueOf(i122), Boolean.valueOf(z4));
+                                fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j4), arrayList102, hashMap, Integer.valueOf(i122), Boolean.valueOf(z4));
                             }
                         };
                         gl.d3(runnable);
@@ -4243,7 +4244,7 @@ public final class vi7 extends bg0 {
                             @Override // java.lang.Runnable
                             public final void run() {
                                 fg7 fg7Var = fg7.this;
-                                gl6 gl6Var = fg7Var.c1;
+                                fl6 fl6Var = fg7Var.c1;
                                 long j4 = j;
                                 boolean z8 = z3;
                                 if (j4 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j4, 0L) > 60000) {
@@ -4251,8 +4252,8 @@ public final class vi7 extends bg0 {
                                 }
                                 TLRPC.ChatFull chatFull322 = chatFull32;
                                 if (chatFull322 != null) {
-                                    if (gl6Var.f(j4) == null) {
-                                        gl6Var.k(j4, chatFull322);
+                                    if (fl6Var.f(j4) == null) {
+                                        fl6Var.k(j4, chatFull322);
                                         fg7Var.j4.M(-j4);
                                     }
                                     fg7Var.j4(arrayList132, true);
@@ -4263,9 +4264,9 @@ public final class vi7 extends bg0 {
                                     if (chatFull322.emojiset != null) {
                                         fg7Var.getMediaDataController().a0(chatFull322.emojiset);
                                     }
-                                    fg7Var.getNotificationCenter().k(nr7.T, chatFull322, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                    fg7Var.getNotificationCenter().k(or7.T, chatFull322, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                 }
-                                fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j4), arrayList122, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                                fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j4), arrayList122, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                             }
                         });
                         throw th;
@@ -4323,7 +4324,7 @@ public final class vi7 extends bg0 {
                                                                 @Override // java.lang.Runnable
                                                                 public final void run() {
                                                                     fg7 fg7Var = fg7.this;
-                                                                    gl6 gl6Var = fg7Var.c1;
+                                                                    fl6 fl6Var = fg7Var.c1;
                                                                     long j4 = j;
                                                                     boolean z8 = z3;
                                                                     if (j4 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j4, 0L) > 60000) {
@@ -4331,8 +4332,8 @@ public final class vi7 extends bg0 {
                                                                     }
                                                                     TLRPC.ChatFull chatFull3222 = chatFull322;
                                                                     if (chatFull3222 != null) {
-                                                                        if (gl6Var.f(j4) == null) {
-                                                                            gl6Var.k(j4, chatFull3222);
+                                                                        if (fl6Var.f(j4) == null) {
+                                                                            fl6Var.k(j4, chatFull3222);
                                                                             fg7Var.j4.M(-j4);
                                                                         }
                                                                         fg7Var.j4(arrayList1322, true);
@@ -4343,9 +4344,9 @@ public final class vi7 extends bg0 {
                                                                         if (chatFull3222.emojiset != null) {
                                                                             fg7Var.getMediaDataController().a0(chatFull3222.emojiset);
                                                                         }
-                                                                        fg7Var.getNotificationCenter().k(nr7.T, chatFull3222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                        fg7Var.getNotificationCenter().k(or7.T, chatFull3222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                                     }
-                                                                    fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j4), arrayList1222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                                                                    fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j4), arrayList1222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                                                                 }
                                                             });
                                                             throw th;
@@ -4381,7 +4382,7 @@ public final class vi7 extends bg0 {
                                                                     arrayList5.add(user2);
                                                                     channelParticipant.date = queryFinalized2.intValue(3);
                                                                     TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-                                                                    tL_chatChannelParticipant.user_id = a87.B1(channelParticipant.peer);
+                                                                    tL_chatChannelParticipant.user_id = z77.B1(channelParticipant.peer);
                                                                     tL_chatChannelParticipant.date = channelParticipant.date;
                                                                     tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
                                                                     tL_chatChannelParticipant.channelParticipant = channelParticipant;
@@ -4415,7 +4416,7 @@ public final class vi7 extends bg0 {
                                                                             @Override // java.lang.Runnable
                                                                             public final void run() {
                                                                                 fg7 fg7Var = fg7.this;
-                                                                                gl6 gl6Var = fg7Var.c1;
+                                                                                fl6 fl6Var = fg7Var.c1;
                                                                                 long j4 = j;
                                                                                 boolean z8 = z3;
                                                                                 if (j4 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j4, 0L) > 60000) {
@@ -4423,8 +4424,8 @@ public final class vi7 extends bg0 {
                                                                                 }
                                                                                 TLRPC.ChatFull chatFull3222 = chatFull2;
                                                                                 if (chatFull3222 != null) {
-                                                                                    if (gl6Var.f(j4) == null) {
-                                                                                        gl6Var.k(j4, chatFull3222);
+                                                                                    if (fl6Var.f(j4) == null) {
+                                                                                        fl6Var.k(j4, chatFull3222);
                                                                                         fg7Var.j4.M(-j4);
                                                                                     }
                                                                                     fg7Var.j4(arrayList1122, true);
@@ -4435,9 +4436,9 @@ public final class vi7 extends bg0 {
                                                                                     if (chatFull3222.emojiset != null) {
                                                                                         fg7Var.getMediaDataController().a0(chatFull3222.emojiset);
                                                                                     }
-                                                                                    fg7Var.getNotificationCenter().k(nr7.T, chatFull3222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                                    fg7Var.getNotificationCenter().k(or7.T, chatFull3222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                                                 }
-                                                                                fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j4), arrayList1022, hashMap, Integer.valueOf(i1222), Boolean.valueOf(z4));
+                                                                                fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j4), arrayList1022, hashMap, Integer.valueOf(i1222), Boolean.valueOf(z4));
                                                                             }
                                                                         };
                                                                         gl.d3(runnable);
@@ -4464,7 +4465,7 @@ public final class vi7 extends bg0 {
                                                                     @Override // java.lang.Runnable
                                                                     public final void run() {
                                                                         fg7 fg7Var = fg7.this;
-                                                                        gl6 gl6Var = fg7Var.c1;
+                                                                        fl6 fl6Var = fg7Var.c1;
                                                                         long j4 = j;
                                                                         boolean z8 = z3;
                                                                         if (j4 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j4, 0L) > 60000) {
@@ -4472,8 +4473,8 @@ public final class vi7 extends bg0 {
                                                                         }
                                                                         TLRPC.ChatFull chatFull32222 = chatFull3222;
                                                                         if (chatFull32222 != null) {
-                                                                            if (gl6Var.f(j4) == null) {
-                                                                                gl6Var.k(j4, chatFull32222);
+                                                                            if (fl6Var.f(j4) == null) {
+                                                                                fl6Var.k(j4, chatFull32222);
                                                                                 fg7Var.j4.M(-j4);
                                                                             }
                                                                             fg7Var.j4(arrayList13222, true);
@@ -4484,9 +4485,9 @@ public final class vi7 extends bg0 {
                                                                             if (chatFull32222.emojiset != null) {
                                                                                 fg7Var.getMediaDataController().a0(chatFull32222.emojiset);
                                                                             }
-                                                                            fg7Var.getNotificationCenter().k(nr7.T, chatFull32222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                            fg7Var.getNotificationCenter().k(or7.T, chatFull32222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                                         }
-                                                                        fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j4), arrayList12222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                                                                        fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j4), arrayList12222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                                                                     }
                                                                 });
                                                                 throw th;
@@ -4534,7 +4535,7 @@ public final class vi7 extends bg0 {
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             fg7 fg7Var = fg7.this;
-                                                            gl6 gl6Var = fg7Var.c1;
+                                                            fl6 fl6Var = fg7Var.c1;
                                                             long j4 = j;
                                                             boolean z8 = z3;
                                                             if (j4 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j4, 0L) > 60000) {
@@ -4542,8 +4543,8 @@ public final class vi7 extends bg0 {
                                                             }
                                                             TLRPC.ChatFull chatFull32222 = chatFull2;
                                                             if (chatFull32222 != null) {
-                                                                if (gl6Var.f(j4) == null) {
-                                                                    gl6Var.k(j4, chatFull32222);
+                                                                if (fl6Var.f(j4) == null) {
+                                                                    fl6Var.k(j4, chatFull32222);
                                                                     fg7Var.j4.M(-j4);
                                                                 }
                                                                 fg7Var.j4(arrayList11222, true);
@@ -4554,9 +4555,9 @@ public final class vi7 extends bg0 {
                                                                 if (chatFull32222.emojiset != null) {
                                                                     fg7Var.getMediaDataController().a0(chatFull32222.emojiset);
                                                                 }
-                                                                fg7Var.getNotificationCenter().k(nr7.T, chatFull32222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                fg7Var.getNotificationCenter().k(or7.T, chatFull32222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                             }
-                                                            fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j4), arrayList10222, hashMap, Integer.valueOf(i12222), Boolean.valueOf(z4));
+                                                            fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j4), arrayList10222, hashMap, Integer.valueOf(i12222), Boolean.valueOf(z4));
                                                         }
                                                     };
                                                     gl.d3(runnable);
@@ -4580,7 +4581,7 @@ public final class vi7 extends bg0 {
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             fg7 fg7Var = fg7.this;
-                                                            gl6 gl6Var = fg7Var.c1;
+                                                            fl6 fl6Var = fg7Var.c1;
                                                             long j4 = j;
                                                             boolean z8 = z3;
                                                             if (j4 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j4, 0L) > 60000) {
@@ -4588,8 +4589,8 @@ public final class vi7 extends bg0 {
                                                             }
                                                             TLRPC.ChatFull chatFull322222 = chatFull32222;
                                                             if (chatFull322222 != null) {
-                                                                if (gl6Var.f(j4) == null) {
-                                                                    gl6Var.k(j4, chatFull322222);
+                                                                if (fl6Var.f(j4) == null) {
+                                                                    fl6Var.k(j4, chatFull322222);
                                                                     fg7Var.j4.M(-j4);
                                                                 }
                                                                 fg7Var.j4(arrayList132222, true);
@@ -4600,9 +4601,9 @@ public final class vi7 extends bg0 {
                                                                 if (chatFull322222.emojiset != null) {
                                                                     fg7Var.getMediaDataController().a0(chatFull322222.emojiset);
                                                                 }
-                                                                fg7Var.getNotificationCenter().k(nr7.T, chatFull322222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                fg7Var.getNotificationCenter().k(or7.T, chatFull322222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                             }
-                                                            fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j4), arrayList122222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                                                            fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j4), arrayList122222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                                                         }
                                                     });
                                                     throw th;
@@ -4656,7 +4657,7 @@ public final class vi7 extends bg0 {
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             fg7 fg7Var = fg7.this;
-                                                            gl6 gl6Var = fg7Var.c1;
+                                                            fl6 fl6Var = fg7Var.c1;
                                                             long j42 = j;
                                                             boolean z8 = z3;
                                                             if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -4664,8 +4665,8 @@ public final class vi7 extends bg0 {
                                                             }
                                                             TLRPC.ChatFull chatFull322222 = chatFull2;
                                                             if (chatFull322222 != null) {
-                                                                if (gl6Var.f(j42) == null) {
-                                                                    gl6Var.k(j42, chatFull322222);
+                                                                if (fl6Var.f(j42) == null) {
+                                                                    fl6Var.k(j42, chatFull322222);
                                                                     fg7Var.j4.M(-j42);
                                                                 }
                                                                 fg7Var.j4(arrayList112222, true);
@@ -4676,9 +4677,9 @@ public final class vi7 extends bg0 {
                                                                 if (chatFull322222.emojiset != null) {
                                                                     fg7Var.getMediaDataController().a0(chatFull322222.emojiset);
                                                                 }
-                                                                fg7Var.getNotificationCenter().k(nr7.T, chatFull322222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                fg7Var.getNotificationCenter().k(or7.T, chatFull322222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                             }
-                                                            fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList102222, hashMap, Integer.valueOf(i122222), Boolean.valueOf(z4));
+                                                            fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList102222, hashMap, Integer.valueOf(i122222), Boolean.valueOf(z4));
                                                         }
                                                     };
                                                     gl.d3(runnable);
@@ -4703,7 +4704,7 @@ public final class vi7 extends bg0 {
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             fg7 fg7Var = fg7.this;
-                                                            gl6 gl6Var = fg7Var.c1;
+                                                            fl6 fl6Var = fg7Var.c1;
                                                             long j42 = j;
                                                             boolean z8 = z3;
                                                             if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -4711,8 +4712,8 @@ public final class vi7 extends bg0 {
                                                             }
                                                             TLRPC.ChatFull chatFull3222222 = chatFull322222;
                                                             if (chatFull3222222 != null) {
-                                                                if (gl6Var.f(j42) == null) {
-                                                                    gl6Var.k(j42, chatFull3222222);
+                                                                if (fl6Var.f(j42) == null) {
+                                                                    fl6Var.k(j42, chatFull3222222);
                                                                     fg7Var.j4.M(-j42);
                                                                 }
                                                                 fg7Var.j4(arrayList1322222, true);
@@ -4723,9 +4724,9 @@ public final class vi7 extends bg0 {
                                                                 if (chatFull3222222.emojiset != null) {
                                                                     fg7Var.getMediaDataController().a0(chatFull3222222.emojiset);
                                                                 }
-                                                                fg7Var.getNotificationCenter().k(nr7.T, chatFull3222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                fg7Var.getNotificationCenter().k(or7.T, chatFull3222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                             }
-                                                            fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList1222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                                                            fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList1222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                                                         }
                                                     });
                                                     throw th;
@@ -4760,7 +4761,7 @@ public final class vi7 extends bg0 {
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             fg7 fg7Var = fg7.this;
-                                                            gl6 gl6Var = fg7Var.c1;
+                                                            fl6 fl6Var = fg7Var.c1;
                                                             long j42 = j;
                                                             boolean z8 = z3;
                                                             if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -4768,8 +4769,8 @@ public final class vi7 extends bg0 {
                                                             }
                                                             TLRPC.ChatFull chatFull3222222 = chatFull2;
                                                             if (chatFull3222222 != null) {
-                                                                if (gl6Var.f(j42) == null) {
-                                                                    gl6Var.k(j42, chatFull3222222);
+                                                                if (fl6Var.f(j42) == null) {
+                                                                    fl6Var.k(j42, chatFull3222222);
                                                                     fg7Var.j4.M(-j42);
                                                                 }
                                                                 fg7Var.j4(arrayList1122222, true);
@@ -4780,9 +4781,9 @@ public final class vi7 extends bg0 {
                                                                 if (chatFull3222222.emojiset != null) {
                                                                     fg7Var.getMediaDataController().a0(chatFull3222222.emojiset);
                                                                 }
-                                                                fg7Var.getNotificationCenter().k(nr7.T, chatFull3222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                fg7Var.getNotificationCenter().k(or7.T, chatFull3222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                             }
-                                                            fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList1022222, hashMap, Integer.valueOf(i1222222), Boolean.valueOf(z4));
+                                                            fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList1022222, hashMap, Integer.valueOf(i1222222), Boolean.valueOf(z4));
                                                         }
                                                     };
                                                     gl.d3(runnable);
@@ -4806,7 +4807,7 @@ public final class vi7 extends bg0 {
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             fg7 fg7Var = fg7.this;
-                                                            gl6 gl6Var = fg7Var.c1;
+                                                            fl6 fl6Var = fg7Var.c1;
                                                             long j42 = j;
                                                             boolean z8 = z3;
                                                             if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -4814,8 +4815,8 @@ public final class vi7 extends bg0 {
                                                             }
                                                             TLRPC.ChatFull chatFull32222222 = chatFull3222222;
                                                             if (chatFull32222222 != null) {
-                                                                if (gl6Var.f(j42) == null) {
-                                                                    gl6Var.k(j42, chatFull32222222);
+                                                                if (fl6Var.f(j42) == null) {
+                                                                    fl6Var.k(j42, chatFull32222222);
                                                                     fg7Var.j4.M(-j42);
                                                                 }
                                                                 fg7Var.j4(arrayList13222222, true);
@@ -4826,9 +4827,9 @@ public final class vi7 extends bg0 {
                                                                 if (chatFull32222222.emojiset != null) {
                                                                     fg7Var.getMediaDataController().a0(chatFull32222222.emojiset);
                                                                 }
-                                                                fg7Var.getNotificationCenter().k(nr7.T, chatFull32222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                fg7Var.getNotificationCenter().k(or7.T, chatFull32222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                             }
-                                                            fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList12222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                                                            fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList12222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                                                         }
                                                     });
                                                     throw th;
@@ -4859,7 +4860,7 @@ public final class vi7 extends bg0 {
                                                 @Override // java.lang.Runnable
                                                 public final void run() {
                                                     fg7 fg7Var = fg7.this;
-                                                    gl6 gl6Var = fg7Var.c1;
+                                                    fl6 fl6Var = fg7Var.c1;
                                                     long j42 = j;
                                                     boolean z8 = z3;
                                                     if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -4867,8 +4868,8 @@ public final class vi7 extends bg0 {
                                                     }
                                                     TLRPC.ChatFull chatFull322222222 = chatFull32222222;
                                                     if (chatFull322222222 != null) {
-                                                        if (gl6Var.f(j42) == null) {
-                                                            gl6Var.k(j42, chatFull322222222);
+                                                        if (fl6Var.f(j42) == null) {
+                                                            fl6Var.k(j42, chatFull322222222);
                                                             fg7Var.j4.M(-j42);
                                                         }
                                                         fg7Var.j4(arrayList132222222, true);
@@ -4879,9 +4880,9 @@ public final class vi7 extends bg0 {
                                                         if (chatFull322222222.emojiset != null) {
                                                             fg7Var.getMediaDataController().a0(chatFull322222222.emojiset);
                                                         }
-                                                        fg7Var.getNotificationCenter().k(nr7.T, chatFull322222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                        fg7Var.getNotificationCenter().k(or7.T, chatFull322222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                     }
-                                                    fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList122222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                                                    fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList122222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                                                 }
                                             });
                                             throw th;
@@ -4908,7 +4909,7 @@ public final class vi7 extends bg0 {
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 fg7 fg7Var = fg7.this;
-                                                gl6 gl6Var = fg7Var.c1;
+                                                fl6 fl6Var = fg7Var.c1;
                                                 long j42 = j;
                                                 boolean z8 = z3;
                                                 if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -4916,8 +4917,8 @@ public final class vi7 extends bg0 {
                                                 }
                                                 TLRPC.ChatFull chatFull322222222 = chatFull2;
                                                 if (chatFull322222222 != null) {
-                                                    if (gl6Var.f(j42) == null) {
-                                                        gl6Var.k(j42, chatFull322222222);
+                                                    if (fl6Var.f(j42) == null) {
+                                                        fl6Var.k(j42, chatFull322222222);
                                                         fg7Var.j4.M(-j42);
                                                     }
                                                     fg7Var.j4(arrayList11222222, true);
@@ -4928,9 +4929,9 @@ public final class vi7 extends bg0 {
                                                     if (chatFull322222222.emojiset != null) {
                                                         fg7Var.getMediaDataController().a0(chatFull322222222.emojiset);
                                                     }
-                                                    fg7Var.getNotificationCenter().k(nr7.T, chatFull322222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                    fg7Var.getNotificationCenter().k(or7.T, chatFull322222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                 }
-                                                fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList10222222, hashMap, Integer.valueOf(i12222222), Boolean.valueOf(z4));
+                                                fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList10222222, hashMap, Integer.valueOf(i12222222), Boolean.valueOf(z4));
                                             }
                                         };
                                         gl.d3(runnable);
@@ -4965,7 +4966,7 @@ public final class vi7 extends bg0 {
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         fg7 fg7Var = fg7.this;
-                                        gl6 gl6Var = fg7Var.c1;
+                                        fl6 fl6Var = fg7Var.c1;
                                         long j42 = j;
                                         boolean z8 = z3;
                                         if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -4973,8 +4974,8 @@ public final class vi7 extends bg0 {
                                         }
                                         TLRPC.ChatFull chatFull322222222 = chatFull2;
                                         if (chatFull322222222 != null) {
-                                            if (gl6Var.f(j42) == null) {
-                                                gl6Var.k(j42, chatFull322222222);
+                                            if (fl6Var.f(j42) == null) {
+                                                fl6Var.k(j42, chatFull322222222);
                                                 fg7Var.j4.M(-j42);
                                             }
                                             fg7Var.j4(arrayList112222222, true);
@@ -4985,9 +4986,9 @@ public final class vi7 extends bg0 {
                                             if (chatFull322222222.emojiset != null) {
                                                 fg7Var.getMediaDataController().a0(chatFull322222222.emojiset);
                                             }
-                                            fg7Var.getNotificationCenter().k(nr7.T, chatFull322222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                            fg7Var.getNotificationCenter().k(or7.T, chatFull322222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                         }
-                                        fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList102222222, hashMap, Integer.valueOf(i122222222), Boolean.valueOf(z4));
+                                        fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList102222222, hashMap, Integer.valueOf(i122222222), Boolean.valueOf(z4));
                                     }
                                 };
                                 gl.d3(runnable);
@@ -5012,7 +5013,7 @@ public final class vi7 extends bg0 {
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         fg7 fg7Var = fg7.this;
-                                        gl6 gl6Var = fg7Var.c1;
+                                        fl6 fl6Var = fg7Var.c1;
                                         long j42 = j;
                                         boolean z8 = z3;
                                         if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -5020,8 +5021,8 @@ public final class vi7 extends bg0 {
                                         }
                                         TLRPC.ChatFull chatFull3222222222 = chatFull322222222;
                                         if (chatFull3222222222 != null) {
-                                            if (gl6Var.f(j42) == null) {
-                                                gl6Var.k(j42, chatFull3222222222);
+                                            if (fl6Var.f(j42) == null) {
+                                                fl6Var.k(j42, chatFull3222222222);
                                                 fg7Var.j4.M(-j42);
                                             }
                                             fg7Var.j4(arrayList1322222222, true);
@@ -5032,9 +5033,9 @@ public final class vi7 extends bg0 {
                                             if (chatFull3222222222.emojiset != null) {
                                                 fg7Var.getMediaDataController().a0(chatFull3222222222.emojiset);
                                             }
-                                            fg7Var.getNotificationCenter().k(nr7.T, chatFull3222222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                            fg7Var.getNotificationCenter().k(or7.T, chatFull3222222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                         }
-                                        fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList1222222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                                        fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList1222222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                                     }
                                 });
                                 throw th;
@@ -5081,7 +5082,7 @@ public final class vi7 extends bg0 {
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 fg7 fg7Var = fg7.this;
-                                                gl6 gl6Var = fg7Var.c1;
+                                                fl6 fl6Var = fg7Var.c1;
                                                 long j42 = j;
                                                 boolean z8 = z3;
                                                 if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -5089,8 +5090,8 @@ public final class vi7 extends bg0 {
                                                 }
                                                 TLRPC.ChatFull chatFull3222222222 = chatFull2;
                                                 if (chatFull3222222222 != null) {
-                                                    if (gl6Var.f(j42) == null) {
-                                                        gl6Var.k(j42, chatFull3222222222);
+                                                    if (fl6Var.f(j42) == null) {
+                                                        fl6Var.k(j42, chatFull3222222222);
                                                         fg7Var.j4.M(-j42);
                                                     }
                                                     fg7Var.j4(arrayList1122222222, true);
@@ -5101,9 +5102,9 @@ public final class vi7 extends bg0 {
                                                     if (chatFull3222222222.emojiset != null) {
                                                         fg7Var.getMediaDataController().a0(chatFull3222222222.emojiset);
                                                     }
-                                                    fg7Var.getNotificationCenter().k(nr7.T, chatFull3222222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                    fg7Var.getNotificationCenter().k(or7.T, chatFull3222222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                 }
-                                                fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList1022222222, hashMap, Integer.valueOf(i1222222222), Boolean.valueOf(z4));
+                                                fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList1022222222, hashMap, Integer.valueOf(i1222222222), Boolean.valueOf(z4));
                                             }
                                         };
                                         gl.d3(runnable);
@@ -5127,7 +5128,7 @@ public final class vi7 extends bg0 {
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 fg7 fg7Var = fg7.this;
-                                                gl6 gl6Var = fg7Var.c1;
+                                                fl6 fl6Var = fg7Var.c1;
                                                 long j42 = j;
                                                 boolean z8 = z3;
                                                 if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -5135,8 +5136,8 @@ public final class vi7 extends bg0 {
                                                 }
                                                 TLRPC.ChatFull chatFull32222222222 = chatFull3222222222;
                                                 if (chatFull32222222222 != null) {
-                                                    if (gl6Var.f(j42) == null) {
-                                                        gl6Var.k(j42, chatFull32222222222);
+                                                    if (fl6Var.f(j42) == null) {
+                                                        fl6Var.k(j42, chatFull32222222222);
                                                         fg7Var.j4.M(-j42);
                                                     }
                                                     fg7Var.j4(arrayList13222222222, true);
@@ -5147,9 +5148,9 @@ public final class vi7 extends bg0 {
                                                     if (chatFull32222222222.emojiset != null) {
                                                         fg7Var.getMediaDataController().a0(chatFull32222222222.emojiset);
                                                     }
-                                                    fg7Var.getNotificationCenter().k(nr7.T, chatFull32222222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                    fg7Var.getNotificationCenter().k(or7.T, chatFull32222222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                 }
-                                                fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList12222222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                                                fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList12222222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                                             }
                                         });
                                         throw th;
@@ -5162,7 +5163,7 @@ public final class vi7 extends bg0 {
                                         } else {
                                             arrayList = arrayList5;
                                             try {
-                                                ov6 mediaDataController = getMediaDataController();
+                                                nv6 mediaDataController = getMediaDataController();
                                                 if (z) {
                                                     j2 = j;
                                                 }
@@ -5172,8 +5173,8 @@ public final class vi7 extends bg0 {
                                                     if (S0 != null) {
                                                         int size = S0.size();
                                                         for (int i16 = i6; i16 < size; i16++) {
-                                                            a87 a87Var = (a87) S0.get(i16);
-                                                            hashMap.put(Integer.valueOf(a87Var.e1()), a87Var);
+                                                            z77 z77Var = (z77) S0.get(i16);
+                                                            hashMap.put(Integer.valueOf(z77Var.e1()), z77Var);
                                                         }
                                                     }
                                                 } catch (Exception e18) {
@@ -5198,7 +5199,7 @@ public final class vi7 extends bg0 {
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             fg7 fg7Var = fg7.this;
-                                                            gl6 gl6Var = fg7Var.c1;
+                                                            fl6 fl6Var = fg7Var.c1;
                                                             long j42 = j;
                                                             boolean z8 = z3;
                                                             if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -5206,8 +5207,8 @@ public final class vi7 extends bg0 {
                                                             }
                                                             TLRPC.ChatFull chatFull32222222222 = chatFull2;
                                                             if (chatFull32222222222 != null) {
-                                                                if (gl6Var.f(j42) == null) {
-                                                                    gl6Var.k(j42, chatFull32222222222);
+                                                                if (fl6Var.f(j42) == null) {
+                                                                    fl6Var.k(j42, chatFull32222222222);
                                                                     fg7Var.j4.M(-j42);
                                                                 }
                                                                 fg7Var.j4(arrayList11222222222, true);
@@ -5218,9 +5219,9 @@ public final class vi7 extends bg0 {
                                                                 if (chatFull32222222222.emojiset != null) {
                                                                     fg7Var.getMediaDataController().a0(chatFull32222222222.emojiset);
                                                                 }
-                                                                fg7Var.getNotificationCenter().k(nr7.T, chatFull32222222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                fg7Var.getNotificationCenter().k(or7.T, chatFull32222222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                             }
-                                                            fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList10222222222, hashMap, Integer.valueOf(i12222222222), Boolean.valueOf(z4));
+                                                            fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList10222222222, hashMap, Integer.valueOf(i12222222222), Boolean.valueOf(z4));
                                                         }
                                                     };
                                                     gl.d3(runnable);
@@ -5244,7 +5245,7 @@ public final class vi7 extends bg0 {
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
                                                             fg7 fg7Var = fg7.this;
-                                                            gl6 gl6Var = fg7Var.c1;
+                                                            fl6 fl6Var = fg7Var.c1;
                                                             long j42 = j;
                                                             boolean z8 = z3;
                                                             if (j42 > 0 && !z8 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -5252,8 +5253,8 @@ public final class vi7 extends bg0 {
                                                             }
                                                             TLRPC.ChatFull chatFull322222222222 = chatFull32222222222;
                                                             if (chatFull322222222222 != null) {
-                                                                if (gl6Var.f(j42) == null) {
-                                                                    gl6Var.k(j42, chatFull322222222222);
+                                                                if (fl6Var.f(j42) == null) {
+                                                                    fl6Var.k(j42, chatFull322222222222);
                                                                     fg7Var.j4.M(-j42);
                                                                 }
                                                                 fg7Var.j4(arrayList132222222222, true);
@@ -5264,9 +5265,9 @@ public final class vi7 extends bg0 {
                                                                 if (chatFull322222222222.emojiset != null) {
                                                                     fg7Var.getMediaDataController().a0(chatFull322222222222.emojiset);
                                                                 }
-                                                                fg7Var.getNotificationCenter().k(nr7.T, chatFull322222222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
+                                                                fg7Var.getNotificationCenter().k(or7.T, chatFull322222222222, 0, Boolean.valueOf(z8), Boolean.FALSE);
                                                             }
-                                                            fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList122222222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
+                                                            fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList122222222222, hashMap, Integer.valueOf(i8), Boolean.valueOf(z4));
                                                         }
                                                     });
                                                     throw th;
@@ -5289,7 +5290,7 @@ public final class vi7 extends bg0 {
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 fg7 fg7Var = fg7.this;
-                                                gl6 gl6Var = fg7Var.c1;
+                                                fl6 fl6Var = fg7Var.c1;
                                                 long j42 = j;
                                                 boolean z82 = z3;
                                                 if (j42 > 0 && !z82 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -5297,8 +5298,8 @@ public final class vi7 extends bg0 {
                                                 }
                                                 TLRPC.ChatFull chatFull322222222222 = chatFull2;
                                                 if (chatFull322222222222 != null) {
-                                                    if (gl6Var.f(j42) == null) {
-                                                        gl6Var.k(j42, chatFull322222222222);
+                                                    if (fl6Var.f(j42) == null) {
+                                                        fl6Var.k(j42, chatFull322222222222);
                                                         fg7Var.j4.M(-j42);
                                                     }
                                                     fg7Var.j4(arrayList15, true);
@@ -5309,9 +5310,9 @@ public final class vi7 extends bg0 {
                                                     if (chatFull322222222222.emojiset != null) {
                                                         fg7Var.getMediaDataController().a0(chatFull322222222222.emojiset);
                                                     }
-                                                    fg7Var.getNotificationCenter().k(nr7.T, chatFull322222222222, 0, Boolean.valueOf(z82), Boolean.FALSE);
+                                                    fg7Var.getNotificationCenter().k(or7.T, chatFull322222222222, 0, Boolean.valueOf(z82), Boolean.FALSE);
                                                 }
-                                                fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList14, hashMap, Integer.valueOf(i18), Boolean.valueOf(z8));
+                                                fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList14, hashMap, Integer.valueOf(i18), Boolean.valueOf(z8));
                                             }
                                         };
                                         gl.d3(runnable);
@@ -5334,7 +5335,7 @@ public final class vi7 extends bg0 {
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         fg7 fg7Var = fg7.this;
-                                        gl6 gl6Var = fg7Var.c1;
+                                        fl6 fl6Var = fg7Var.c1;
                                         long j42 = j;
                                         boolean z822 = z3;
                                         if (j42 > 0 && !z822 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -5342,8 +5343,8 @@ public final class vi7 extends bg0 {
                                         }
                                         TLRPC.ChatFull chatFull322222222222 = chatFull2;
                                         if (chatFull322222222222 != null) {
-                                            if (gl6Var.f(j42) == null) {
-                                                gl6Var.k(j42, chatFull322222222222);
+                                            if (fl6Var.f(j42) == null) {
+                                                fl6Var.k(j42, chatFull322222222222);
                                                 fg7Var.j4.M(-j42);
                                             }
                                             fg7Var.j4(arrayList152, true);
@@ -5354,9 +5355,9 @@ public final class vi7 extends bg0 {
                                             if (chatFull322222222222.emojiset != null) {
                                                 fg7Var.getMediaDataController().a0(chatFull322222222222.emojiset);
                                             }
-                                            fg7Var.getNotificationCenter().k(nr7.T, chatFull322222222222, 0, Boolean.valueOf(z822), Boolean.FALSE);
+                                            fg7Var.getNotificationCenter().k(or7.T, chatFull322222222222, 0, Boolean.valueOf(z822), Boolean.FALSE);
                                         }
-                                        fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList142, hashMap, Integer.valueOf(i182), Boolean.valueOf(z82));
+                                        fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList142, hashMap, Integer.valueOf(i182), Boolean.valueOf(z82));
                                     }
                                 };
                                 gl.d3(runnable);
@@ -5377,7 +5378,7 @@ public final class vi7 extends bg0 {
                             @Override // java.lang.Runnable
                             public final void run() {
                                 fg7 fg7Var = fg7.this;
-                                gl6 gl6Var = fg7Var.c1;
+                                fl6 fl6Var = fg7Var.c1;
                                 long j42 = j;
                                 boolean z8222 = z3;
                                 if (j42 > 0 && !z8222 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -5385,8 +5386,8 @@ public final class vi7 extends bg0 {
                                 }
                                 TLRPC.ChatFull chatFull322222222222 = chatFull2;
                                 if (chatFull322222222222 != null) {
-                                    if (gl6Var.f(j42) == null) {
-                                        gl6Var.k(j42, chatFull322222222222);
+                                    if (fl6Var.f(j42) == null) {
+                                        fl6Var.k(j42, chatFull322222222222);
                                         fg7Var.j4.M(-j42);
                                     }
                                     fg7Var.j4(arrayList1522, true);
@@ -5397,9 +5398,9 @@ public final class vi7 extends bg0 {
                                     if (chatFull322222222222.emojiset != null) {
                                         fg7Var.getMediaDataController().a0(chatFull322222222222.emojiset);
                                     }
-                                    fg7Var.getNotificationCenter().k(nr7.T, chatFull322222222222, 0, Boolean.valueOf(z8222), Boolean.FALSE);
+                                    fg7Var.getNotificationCenter().k(or7.T, chatFull322222222222, 0, Boolean.valueOf(z8222), Boolean.FALSE);
                                 }
-                                fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList1422, hashMap, Integer.valueOf(i1822), Boolean.valueOf(z822));
+                                fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList1422, hashMap, Integer.valueOf(i1822), Boolean.valueOf(z822));
                             }
                         };
                         gl.d3(runnable);
@@ -5459,7 +5460,7 @@ public final class vi7 extends bg0 {
                     @Override // java.lang.Runnable
                     public final void run() {
                         fg7 fg7Var = fg7.this;
-                        gl6 gl6Var = fg7Var.c1;
+                        fl6 fl6Var = fg7Var.c1;
                         long j42 = j;
                         boolean z82222 = z3;
                         if (j42 > 0 && !z82222 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -5467,8 +5468,8 @@ public final class vi7 extends bg0 {
                         }
                         TLRPC.ChatFull chatFull322222222222 = chatFull2;
                         if (chatFull322222222222 != null) {
-                            if (gl6Var.f(j42) == null) {
-                                gl6Var.k(j42, chatFull322222222222);
+                            if (fl6Var.f(j42) == null) {
+                                fl6Var.k(j42, chatFull322222222222);
                                 fg7Var.j4.M(-j42);
                             }
                             fg7Var.j4(arrayList15222, true);
@@ -5479,9 +5480,9 @@ public final class vi7 extends bg0 {
                             if (chatFull322222222222.emojiset != null) {
                                 fg7Var.getMediaDataController().a0(chatFull322222222222.emojiset);
                             }
-                            fg7Var.getNotificationCenter().k(nr7.T, chatFull322222222222, 0, Boolean.valueOf(z82222), Boolean.FALSE);
+                            fg7Var.getNotificationCenter().k(or7.T, chatFull322222222222, 0, Boolean.valueOf(z82222), Boolean.FALSE);
                         }
-                        fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList14222, hashMap, Integer.valueOf(i18222), Boolean.valueOf(z8222));
+                        fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList14222, hashMap, Integer.valueOf(i18222), Boolean.valueOf(z8222));
                     }
                 };
                 gl.d3(runnable);
@@ -5532,7 +5533,7 @@ public final class vi7 extends bg0 {
             @Override // java.lang.Runnable
             public final void run() {
                 fg7 fg7Var = fg7.this;
-                gl6 gl6Var = fg7Var.c1;
+                fl6 fl6Var = fg7Var.c1;
                 long j42 = j;
                 boolean z822222 = z3;
                 if (j42 > 0 && !z822222 && System.currentTimeMillis() - fg7Var.p1.get(j42, 0L) > 60000) {
@@ -5540,8 +5541,8 @@ public final class vi7 extends bg0 {
                 }
                 TLRPC.ChatFull chatFull322222222222 = chatFull2;
                 if (chatFull322222222222 != null) {
-                    if (gl6Var.f(j42) == null) {
-                        gl6Var.k(j42, chatFull322222222222);
+                    if (fl6Var.f(j42) == null) {
+                        fl6Var.k(j42, chatFull322222222222);
                         fg7Var.j4.M(-j42);
                     }
                     fg7Var.j4(arrayList152222, true);
@@ -5552,9 +5553,9 @@ public final class vi7 extends bg0 {
                     if (chatFull322222222222.emojiset != null) {
                         fg7Var.getMediaDataController().a0(chatFull322222222222.emojiset);
                     }
-                    fg7Var.getNotificationCenter().k(nr7.T, chatFull322222222222, 0, Boolean.valueOf(z822222), Boolean.FALSE);
+                    fg7Var.getNotificationCenter().k(or7.T, chatFull322222222222, 0, Boolean.valueOf(z822222), Boolean.FALSE);
                 }
-                fg7Var.getNotificationCenter().k(nr7.F0, Long.valueOf(-j42), arrayList142222, hashMap, Integer.valueOf(i182222), Boolean.valueOf(z82222));
+                fg7Var.getNotificationCenter().k(or7.F0, Long.valueOf(-j42), arrayList142222, hashMap, Integer.valueOf(i182222), Boolean.valueOf(z82222));
             }
         };
         gl.d3(runnable);
@@ -5562,7 +5563,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void G1(long j, long j2) {
-        this.a.c(new kh7(this, j, j2, (byte) 4));
+        this.a.c(new mh7(this, j, j2, (byte) 4));
     }
 
     public final void H(int i, long j, long j2, String str) {
@@ -5571,14 +5572,14 @@ public final class vi7 extends bg0 {
         int i2 = 2;
         if (j2 != 0) {
             if (i == 0) {
-                sQLiteDatabase.executeFast(String.format(Locale.US, sw6.o("DELETE FROM ", str, " WHERE uid = %d AND topic_id = %d"), Long.valueOf(j), Long.valueOf(j2))).stepThis().dispose();
+                sQLiteDatabase.executeFast(String.format(Locale.US, rw6.o("DELETE FROM ", str, " WHERE uid = %d AND topic_id = %d"), Long.valueOf(j), Long.valueOf(j2))).stepThis().dispose();
             } else {
-                sQLiteDatabase.executeFast(String.format(Locale.US, sw6.o("DELETE FROM ", str, " WHERE uid = %d AND topic_id = %d AND start = 0"), Long.valueOf(j), Long.valueOf(j2))).stepThis().dispose();
+                sQLiteDatabase.executeFast(String.format(Locale.US, rw6.o("DELETE FROM ", str, " WHERE uid = %d AND topic_id = %d AND start = 0"), Long.valueOf(j), Long.valueOf(j2))).stepThis().dispose();
             }
         } else if (i == 0) {
-            sQLiteDatabase.executeFast(String.format(Locale.US, sw6.o("DELETE FROM ", str, " WHERE uid = %d"), Long.valueOf(j))).stepThis().dispose();
+            sQLiteDatabase.executeFast(String.format(Locale.US, rw6.o("DELETE FROM ", str, " WHERE uid = %d"), Long.valueOf(j))).stepThis().dispose();
         } else {
-            sQLiteDatabase.executeFast(String.format(Locale.US, sw6.o("DELETE FROM ", str, " WHERE uid = %d AND start = 0"), Long.valueOf(j))).stepThis().dispose();
+            sQLiteDatabase.executeFast(String.format(Locale.US, rw6.o("DELETE FROM ", str, " WHERE uid = %d AND start = 0"), Long.valueOf(j))).stepThis().dispose();
         }
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
@@ -5633,8 +5634,8 @@ public final class vi7 extends bg0 {
         NativeByteBuffer byteBufferValue3;
         vi7 vi7Var = this;
         TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
-        gl6 gl6Var = new gl6();
-        gl6 gl6Var2 = new gl6();
+        fl6 fl6Var = new fl6();
+        fl6 fl6Var2 = new fl6();
         try {
             SQLiteDatabase sQLiteDatabase = vi7Var.b;
             Locale locale = Locale.US;
@@ -5675,7 +5676,7 @@ public final class vi7 extends bg0 {
                         tL_dialog.unread_reactions_count = queryFinalized2.intValue(19);
                         long longValue3 = queryFinalized2.longValue(20);
                         if (longValue3 != 0) {
-                            gl6Var2.a(longValue, Long.valueOf(longValue3));
+                            fl6Var2.a(longValue, Long.valueOf(longValue3));
                         }
                         tL_dialog.ttl_period = queryFinalized2.intValue(21);
                         tL_dialog.unread_poll_votes_count = queryFinalized2.intValue(22);
@@ -5686,7 +5687,7 @@ public final class vi7 extends bg0 {
                             if (TLdeserialize != null) {
                                 TLdeserialize.readAttachPath(byteBufferValue4, vi7Var.getUserConfig().n);
                                 byteBufferValue4.reuse();
-                                a87.L5(queryFinalized2.intValue(5), TLdeserialize);
+                                z77.L5(queryFinalized2.intValue(5), TLdeserialize);
                                 TLdeserialize.id = queryFinalized2.intValue(6);
                                 int intValue4 = queryFinalized2.intValue(9);
                                 if (intValue4 != 0) {
@@ -5723,7 +5724,7 @@ public final class vi7 extends bg0 {
                                             }
                                         }
                                         if (TLdeserialize.replyMessage == null) {
-                                            gl6Var.k(tL_dialog.id, TLdeserialize);
+                                            fl6Var.k(tL_dialog.id, TLdeserialize);
                                         }
                                     }
                                 } catch (Exception e2) {
@@ -5769,19 +5770,19 @@ public final class vi7 extends bg0 {
                 }
             }
             queryFinalized2.dispose();
-            if (gl6Var2.i()) {
+            if (fl6Var2.i()) {
                 queryFinalized = null;
             } else {
                 try {
                     StringBuilder sb = new StringBuilder();
                     int i4 = 0;
-                    while (i4 < gl6Var2.m()) {
+                    while (i4 < fl6Var2.m()) {
                         sb.append("uid = ");
-                        sb.append(gl6Var2.j(i4));
+                        sb.append(fl6Var2.j(i4));
                         sb.append(" AND group_id = ");
-                        sb.append(gl6Var2.n(i4));
+                        sb.append(fl6Var2.n(i4));
                         i4++;
-                        if (i4 < gl6Var2.m()) {
+                        if (i4 < fl6Var2.m()) {
                             sb.append(" OR ");
                         }
                     }
@@ -5810,7 +5811,7 @@ public final class vi7 extends bg0 {
                                     if (TLdeserialize3 != null) {
                                         TLdeserialize3.readAttachPath(byteBufferValue, vi7Var.getUserConfig().n);
                                         byteBufferValue.reuse();
-                                        a87.L5(queryFinalized.intValue(2), TLdeserialize3);
+                                        z77.L5(queryFinalized.intValue(2), TLdeserialize3);
                                         TLdeserialize3.id = queryFinalized.intValue(3);
                                         int intValue5 = queryFinalized.intValue(5);
                                         if (intValue5 != 0) {
@@ -5834,7 +5835,7 @@ public final class vi7 extends bg0 {
                                                     }
                                                 }
                                                 if (TLdeserialize3.replyMessage == null) {
-                                                    gl6Var.k(dialog.id, TLdeserialize3);
+                                                    fl6Var.k(dialog.id, TLdeserialize3);
                                                 }
                                             }
                                         } catch (Exception e4) {
@@ -5879,12 +5880,12 @@ public final class vi7 extends bg0 {
                     throw th;
                 }
             }
-            if (!gl6Var.i()) {
-                int m = gl6Var.m();
+            if (!fl6Var.i()) {
+                int m = fl6Var.m();
                 int i7 = 0;
                 while (i7 < m) {
-                    long j3 = gl6Var.j(i7);
-                    TLRPC.Message message3 = (TLRPC.Message) gl6Var.n(i7);
+                    long j3 = fl6Var.j(i7);
+                    TLRPC.Message message3 = (TLRPC.Message) fl6Var.n(i7);
                     SQLiteDatabase sQLiteDatabase3 = vi7Var.b;
                     Locale locale3 = Locale.US;
                     SQLiteCursor queryFinalized3 = sQLiteDatabase3.queryFinalized("SELECT data, mid, date, uid FROM messages_v2 WHERE mid = " + message3.id + " and uid = " + j3, new Object[0]);
@@ -5928,7 +5929,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void H1(long j, boolean z) {
-        this.a.c(new sh7(this, j, z, (byte) 0));
+        this.a.c(new rh7(this, j, z, (byte) 0));
     }
 
     public final void I() {
@@ -5940,41 +5941,41 @@ public final class vi7 extends bg0 {
 
     public final void I0(ArrayList arrayList) {
         try {
-            gl6 gl6Var = new gl6();
+            fl6 fl6Var = new fl6();
             for (int i = 0; i < arrayList.size(); i++) {
-                if (!((s3c) arrayList.get(i)).i && !((s3c) arrayList.get(i)).j && ((s3c) arrayList.get(i)).g != null) {
-                    long j = ((s3c) arrayList.get(i)).g.grouped_id;
+                if (!((u3c) arrayList.get(i)).i && !((u3c) arrayList.get(i)).j && ((u3c) arrayList.get(i)).g != null) {
+                    long j = ((u3c) arrayList.get(i)).g.grouped_id;
                     if (j != 0) {
-                        ArrayList arrayList2 = (ArrayList) gl6Var.f(j);
+                        ArrayList arrayList2 = (ArrayList) fl6Var.f(j);
                         if (arrayList2 == null) {
                             arrayList2 = new ArrayList();
-                            gl6Var.k(j, arrayList2);
+                            fl6Var.k(j, arrayList2);
                         }
-                        arrayList2.add((s3c) arrayList.get(i));
+                        arrayList2.add((u3c) arrayList.get(i));
                     }
                 }
             }
-            for (int i2 = 0; i2 < gl6Var.m(); i2++) {
-                long j2 = gl6Var.j(i2);
-                ArrayList arrayList3 = (ArrayList) gl6Var.n(i2);
+            for (int i2 = 0; i2 < fl6Var.m(); i2++) {
+                long j2 = fl6Var.j(i2);
+                ArrayList arrayList3 = (ArrayList) fl6Var.n(i2);
                 SQLiteDatabase sQLiteDatabase = this.b;
                 Locale locale = Locale.US;
-                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + ((s3c) arrayList3.get(0)).b + " AND group_id = " + j2 + " ORDER BY +date DESC, +mid DESC", new Object[0]);
+                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + ((u3c) arrayList3.get(0)).b + " AND group_id = " + j2 + " ORDER BY +date DESC, +mid DESC", new Object[0]);
                 ArrayList arrayList4 = null;
                 while (queryFinalized.next()) {
                     NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
                     TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                     if (TLdeserialize != null) {
-                        TLdeserialize.readAttachPath(byteBufferValue, bgc.h(this.currentAccount).n);
+                        TLdeserialize.readAttachPath(byteBufferValue, dgc.h(this.currentAccount).n);
                     }
                     if (arrayList4 == null) {
                         arrayList4 = new ArrayList();
                     }
-                    arrayList4.add(new a87(this.currentAccount, TLdeserialize, false, false));
+                    arrayList4.add(new z77(this.currentAccount, TLdeserialize, false, false));
                 }
                 queryFinalized.dispose();
                 for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                    ((s3c) arrayList3.get(i3)).h = arrayList4;
+                    ((u3c) arrayList3.get(i3)).h = arrayList4;
                 }
             }
         } catch (Throwable th) {
@@ -5991,9 +5992,9 @@ public final class vi7 extends bg0 {
 
     public final void J(Runnable runnable) {
         Thread currentThread = Thread.currentThread();
-        aq3 aq3Var = this.a;
-        if (currentThread != aq3Var) {
-            aq3Var.c(runnable);
+        zp3 zp3Var = this.a;
+        if (currentThread != zp3Var) {
+            zp3Var.c(runnable);
         } else {
             runnable.run();
         }
@@ -6002,37 +6003,37 @@ public final class vi7 extends bg0 {
     public final void J0(ArrayList arrayList, long j) {
         if (arrayList != null) {
             try {
-                gl6 gl6Var = new gl6();
+                fl6 fl6Var = new fl6();
                 for (int i = 0; i < arrayList.size(); i++) {
                     if (((TLRPC.TL_forumTopic) arrayList.get(i)).topMessage != null) {
                         long j2 = ((TLRPC.TL_forumTopic) arrayList.get(i)).topMessage.grouped_id;
                         if (j2 != 0) {
-                            ArrayList arrayList2 = (ArrayList) gl6Var.f(j2);
+                            ArrayList arrayList2 = (ArrayList) fl6Var.f(j2);
                             if (arrayList2 == null) {
                                 arrayList2 = new ArrayList();
-                                gl6Var.k(j2, arrayList2);
+                                fl6Var.k(j2, arrayList2);
                             }
                             arrayList2.add((TLRPC.TL_forumTopic) arrayList.get(i));
                         }
                     }
                 }
-                for (int i2 = 0; i2 < gl6Var.m(); i2++) {
-                    long j3 = gl6Var.j(i2);
-                    ArrayList arrayList3 = (ArrayList) gl6Var.n(i2);
+                for (int i2 = 0; i2 < fl6Var.m(); i2++) {
+                    long j3 = fl6Var.j(i2);
+                    ArrayList arrayList3 = (ArrayList) fl6Var.n(i2);
                     SQLiteDatabase sQLiteDatabase = this.b;
                     Locale locale = Locale.US;
                     SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + j + " AND group_id = " + j3 + " ORDER BY +date DESC, +mid DESC", new Object[0]);
-                    ArrayList<a87> arrayList4 = null;
+                    ArrayList<z77> arrayList4 = null;
                     while (queryFinalized.next()) {
                         NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
                         TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                         if (TLdeserialize != null) {
-                            TLdeserialize.readAttachPath(byteBufferValue, bgc.h(this.currentAccount).n);
+                            TLdeserialize.readAttachPath(byteBufferValue, dgc.h(this.currentAccount).n);
                         }
                         if (arrayList4 == null) {
                             arrayList4 = new ArrayList<>();
                         }
-                        arrayList4.add(new a87(this.currentAccount, TLdeserialize, false, false));
+                        arrayList4.add(new z77(this.currentAccount, TLdeserialize, false, false));
                     }
                     queryFinalized.dispose();
                     for (int i3 = 0; i3 < arrayList3.size(); i3++) {
@@ -6060,7 +6061,7 @@ public final class vi7 extends bg0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void K0(gl6 gl6Var, gl6 gl6Var2, ArrayList arrayList, ArrayList arrayList2, int i) {
+    public final void K0(fl6 fl6Var, fl6 fl6Var2, ArrayList arrayList, ArrayList arrayList2, int i) {
         boolean z;
         int i2;
         boolean z2;
@@ -6069,8 +6070,8 @@ public final class vi7 extends bg0 {
         ?? r3;
         SQLiteCursor sQLiteCursor;
         vi7 vi7Var = this;
-        gl6 gl6Var3 = gl6Var;
-        if (gl6Var3.i()) {
+        fl6 fl6Var3 = fl6Var;
+        if (fl6Var3.i()) {
             return;
         }
         int i4 = 1;
@@ -6078,12 +6079,12 @@ public final class vi7 extends bg0 {
         boolean z4 = i == 5;
         boolean z5 = i == 9;
         long e = vi7Var.getUserConfig().e();
-        int m = gl6Var3.m();
+        int m = fl6Var3.m();
         int i5 = 0;
         while (i5 < m) {
-            long j = gl6Var3.j(i5);
-            SparseArray sparseArray = (SparseArray) gl6Var3.n(i5);
-            ArrayList arrayList3 = (ArrayList) gl6Var2.f(j);
+            long j = fl6Var3.j(i5);
+            SparseArray sparseArray = (SparseArray) fl6Var3.n(i5);
+            ArrayList arrayList3 = (ArrayList) fl6Var2.f(j);
             if (arrayList3 == null) {
                 z = z5;
             } else {
@@ -6163,7 +6164,7 @@ public final class vi7 extends bg0 {
                                             int i7 = 0;
                                             for (int size = arrayList4.size(); i7 < size; size = size) {
                                                 ((TLRPC.Message) arrayList4.get(i7)).replyMessage = TLdeserialize;
-                                                a87.B0(TLdeserialize);
+                                                z77.B0(TLdeserialize);
                                                 i7++;
                                             }
                                             queryFinalized = sQLiteCursor3;
@@ -6201,7 +6202,7 @@ public final class vi7 extends bg0 {
             }
             i5++;
             vi7Var = this;
-            gl6Var3 = gl6Var;
+            fl6Var3 = fl6Var;
             z5 = z;
             i4 = 1;
         }
@@ -6281,7 +6282,7 @@ public final class vi7 extends bg0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:127:0x02a2, code lost:
     
-        r7 = (um3) r6.f(r13.id);
+        r7 = (tm3) r6.f(r13.id);
         r8 = r13.status;
      */
     /* JADX WARN: Code restructure failed: missing block: B:128:0x02ac, code lost:
@@ -6309,7 +6310,7 @@ public final class vi7 extends bg0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:136:0x02cd, code lost:
     
-        r7.c = gl.s0("@" + ogc.p(r13), null, "@" + r14);
+        r7.c = gl.s0("@" + rgc.p(r13), null, "@" + r14);
      */
     /* JADX WARN: Code restructure failed: missing block: B:137:0x02bb, code lost:
     
@@ -6372,42 +6373,42 @@ public final class vi7 extends bg0 {
         String str3;
         int i4;
         ArrayList arrayList5;
-        gl6 gl6Var;
+        fl6 fl6Var;
         int i5;
         String str4;
         int i6;
-        gl6 gl6Var2;
+        fl6 fl6Var2;
         String str5;
         int i7;
         ArrayList arrayList6;
         int i8;
         int i9;
-        gl6 gl6Var3;
+        fl6 fl6Var3;
         int i10;
         int i11;
         TLRPC.EncryptedChat encryptedChat;
         TLRPC.User user;
         SQLiteCursor sQLiteCursor2;
-        gl6 gl6Var4;
+        fl6 fl6Var4;
         ArrayList arrayList7;
         ?? r5;
         String str6;
-        gl6 gl6Var5;
+        fl6 fl6Var5;
         String str7;
         int i12;
         String str8;
         int i13;
         TLRPC.User X1;
-        long e = bgc.h(this.currentAccount).e();
+        long e = dgc.h(this.currentAccount).e();
         try {
             String lowerCase = str.trim().toLowerCase();
             if (TextUtils.isEmpty(lowerCase)) {
                 return;
             }
-            String lowerCase2 = ve6.L0(2131745621).toLowerCase();
-            String lowerCase3 = ve6.L0(2131745985).toLowerCase();
+            String lowerCase2 = ue6.L0(2131745619).toLowerCase();
+            String lowerCase3 = ue6.L0(2131745983).toLowerCase();
             String str9 = "replies";
-            String R0 = ve6.D0().R0(lowerCase);
+            String R0 = ue6.D0().R0(lowerCase);
             if (!lowerCase.equals(R0)) {
                 try {
                 } catch (Exception e2) {
@@ -6442,7 +6443,7 @@ public final class vi7 extends bg0 {
             ArrayList arrayList8 = new ArrayList();
             ArrayList arrayList9 = new ArrayList();
             ArrayList arrayList10 = new ArrayList();
-            gl6 gl6Var6 = new gl6();
+            fl6 fl6Var6 = new fl6();
             SQLiteDatabase sQLiteDatabase = this.b;
             if (i2 >= 0) {
                 i3 = i14;
@@ -6458,10 +6459,10 @@ public final class vi7 extends bg0 {
                         break;
                     }
                     long longValue = queryFinalized.longValue(0);
-                    um3 um3Var = new um3();
+                    tm3 tm3Var = new tm3();
                     String str10 = str9;
-                    um3Var.b = queryFinalized.intValue(1);
-                    gl6Var6.k(longValue, um3Var);
+                    tm3Var.b = queryFinalized.intValue(1);
+                    fl6Var6.k(longValue, tm3Var);
                     if (i != 15 || (arrayList4 != null && arrayList4.contains(Long.valueOf(longValue)))) {
                         if (bh3.B(longValue)) {
                             if (i == 0 || i == 3) {
@@ -6506,18 +6507,18 @@ public final class vi7 extends bg0 {
                         X1 = getMessagesController().X1(1271266957L);
                     }
                     if (X1 != null) {
-                        um3 um3Var2 = new um3();
-                        um3Var2.b = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        um3Var2.c = ve6.L0(2131745985);
-                        um3Var2.a = X1;
-                        gl6Var6.k(X1.id, um3Var2);
+                        tm3 tm3Var2 = new tm3();
+                        tm3Var2.b = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                        tm3Var2.c = ue6.L0(2131745983);
+                        tm3Var2.a = X1;
+                        fl6Var6.k(X1.id, tm3Var2);
                         i4++;
                     }
                 }
                 String str12 = ";;;";
                 if (arrayList8.isEmpty()) {
                     arrayList5 = arrayList10;
-                    gl6Var = gl6Var6;
+                    fl6Var = fl6Var6;
                     i5 = i3;
                     str4 = ";;;";
                 } else {
@@ -6526,7 +6527,7 @@ public final class vi7 extends bg0 {
                     SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT data, status, name FROM users WHERE uid IN(" + TextUtils.join(",", arrayList8) + ")", new Object[0]);
                     while (queryFinalized2.next()) {
                         String stringValue = queryFinalized2.stringValue(2);
-                        String R02 = ve6.D0().R0(stringValue);
+                        String R02 = ue6.D0().R0(stringValue);
                         if (stringValue.equals(R02)) {
                             R02 = null;
                         }
@@ -6575,14 +6576,14 @@ public final class vi7 extends bg0 {
                                                 break;
                                             }
                                             i12 = i13;
-                                            gl6Var5 = gl6Var6;
+                                            fl6Var5 = fl6Var6;
                                         } else {
-                                            gl6Var5 = gl6Var6;
+                                            fl6Var5 = fl6Var6;
                                             i12 = i17;
                                         }
                                     } else {
                                         str6 = R02;
-                                        gl6Var5 = gl6Var6;
+                                        fl6Var5 = fl6Var6;
                                         str7 = substring;
                                         i12 = i17;
                                         str8 = stringValue;
@@ -6592,7 +6593,7 @@ public final class vi7 extends bg0 {
                                     substring = str7;
                                     stringValue = str8;
                                     i17 = i12;
-                                    gl6Var6 = gl6Var5;
+                                    fl6Var6 = fl6Var5;
                                     z = r5;
                                     arrayList10 = arrayList7;
                                 }
@@ -6605,20 +6606,20 @@ public final class vi7 extends bg0 {
                             substring = str7;
                             stringValue = str8;
                             i17 = i12;
-                            gl6Var6 = gl6Var5;
+                            fl6Var6 = fl6Var5;
                             z = r5;
                             arrayList10 = arrayList7;
                         }
-                        gl6 gl6Var7 = gl6Var6;
+                        fl6 fl6Var7 = fl6Var6;
                         int i20 = i17;
                         i4 = i15;
                         str12 = str13;
                         arrayList10 = arrayList7;
                         i3 = i20;
-                        gl6Var6 = gl6Var7;
+                        fl6Var6 = fl6Var7;
                     }
                     arrayList5 = arrayList10;
-                    gl6Var = gl6Var6;
+                    fl6Var = fl6Var6;
                     int i21 = i4;
                     i5 = i3;
                     str4 = str12;
@@ -6627,7 +6628,7 @@ public final class vi7 extends bg0 {
                 }
                 if (arrayList9.isEmpty()) {
                     i6 = i5;
-                    gl6Var2 = gl6Var;
+                    fl6Var2 = fl6Var;
                 } else {
                     SQLiteDatabase sQLiteDatabase3 = this.b;
                     Locale locale2 = Locale.US;
@@ -6635,7 +6636,7 @@ public final class vi7 extends bg0 {
                     while (queryFinalized3.next()) {
                         try {
                             String stringValue2 = queryFinalized3.stringValue(1);
-                            String R03 = ve6.D0().R0(stringValue2);
+                            String R03 = ue6.D0().R0(stringValue2);
                             if (stringValue2.equals(R03)) {
                                 R03 = null;
                             }
@@ -6680,12 +6681,12 @@ public final class vi7 extends bg0 {
                                 byteBufferValue2.reuse();
                                 if ((i != 15 || (arrayList4 != null && arrayList4.contains(Long.valueOf(-TLdeserialize2.id)))) && ((i != 6 || !ae2.V(TLdeserialize2)) && (i != 5 || ae2.V(TLdeserialize2)))) {
                                     if (TLdeserialize2.monoforum) {
-                                        String j2 = rq4.j(this.currentAccount, TLdeserialize2, true);
+                                        String j2 = qq4.j(this.currentAccount, TLdeserialize2, true);
                                         if (j2 == null) {
                                             j2 = "";
                                         }
                                         String lowerCase4 = j2.toLowerCase();
-                                        String R04 = ve6.D0().R0(lowerCase4);
+                                        String R04 = ue6.D0().R0(lowerCase4);
                                         if (lowerCase4.equals(R04)) {
                                             R04 = null;
                                         }
@@ -6704,17 +6705,17 @@ public final class vi7 extends bg0 {
                                         }
                                     }
                                     if (!TLdeserialize2.deactivated && (!ae2.T(TLdeserialize2) || !ae2.r0(TLdeserialize2))) {
-                                        gl6Var4 = gl6Var;
-                                        um3 um3Var3 = (um3) gl6Var4.f(-TLdeserialize2.id);
-                                        um3Var3.c = gl.s0(TLdeserialize2.monoforum ? rq4.j(this.currentAccount, TLdeserialize2, false) : TLdeserialize2.title, null, str15);
-                                        um3Var3.a = TLdeserialize2;
+                                        fl6Var4 = fl6Var;
+                                        tm3 tm3Var3 = (tm3) fl6Var4.f(-TLdeserialize2.id);
+                                        tm3Var3.c = gl.s0(TLdeserialize2.monoforum ? qq4.j(this.currentAccount, TLdeserialize2, false) : TLdeserialize2.title, null, str15);
+                                        tm3Var3.a = TLdeserialize2;
                                         i4++;
-                                        gl6Var = gl6Var4;
+                                        fl6Var = fl6Var4;
                                         i5 = i22;
                                         queryFinalized3 = sQLiteCursor2;
                                     }
-                                    gl6Var4 = gl6Var;
-                                    gl6Var = gl6Var4;
+                                    fl6Var4 = fl6Var;
+                                    fl6Var = fl6Var4;
                                     i5 = i22;
                                     queryFinalized3 = sQLiteCursor2;
                                 }
@@ -6722,8 +6723,8 @@ public final class vi7 extends bg0 {
                                 queryFinalized3 = sQLiteCursor2;
                             }
                             sQLiteCursor2 = queryFinalized3;
-                            gl6Var4 = gl6Var;
-                            gl6Var = gl6Var4;
+                            fl6Var4 = fl6Var;
+                            fl6Var = fl6Var4;
                             i5 = i22;
                             queryFinalized3 = sQLiteCursor2;
                         } catch (Exception e5) {
@@ -6736,7 +6737,7 @@ public final class vi7 extends bg0 {
                     }
                     sQLiteCursor2 = queryFinalized3;
                     i6 = i5;
-                    gl6Var2 = gl6Var;
+                    fl6Var2 = fl6Var;
                     sQLiteCursor2.dispose();
                 }
                 if (!arrayList5.isEmpty() || i == 15) {
@@ -6748,7 +6749,7 @@ public final class vi7 extends bg0 {
                     SQLiteCursor queryFinalized4 = sQLiteDatabase4.queryFinalized("SELECT q.data, u.name, q.user, q.g, q.authkey, q.ttl, u.data, u.status, q.layer, q.seq_in, q.seq_out, q.use_count, q.exchange_id, q.key_date, q.fprint, q.fauthkey, q.khash, q.in_seq_no, q.admin_id, q.mtproto_seq FROM enc_chats as q INNER JOIN users as u ON q.user = u.uid WHERE q.uid IN(" + TextUtils.join(",", arrayList5) + ")", new Object[0]);
                     while (queryFinalized4.next()) {
                         String stringValue3 = queryFinalized4.stringValue(1);
-                        String R05 = ve6.D0().R0(stringValue3);
+                        String R05 = ue6.D0().R0(stringValue3);
                         String str17 = stringValue3.equals(R05) ? null : R05;
                         String str18 = str4;
                         int lastIndexOf2 = stringValue3.lastIndexOf(str18);
@@ -6785,7 +6786,7 @@ public final class vi7 extends bg0 {
                                             user = null;
                                         }
                                         if (encryptedChat != null && user != null) {
-                                            um3 um3Var4 = (um3) gl6Var2.f(bh3.E(encryptedChat.id));
+                                            tm3 tm3Var4 = (tm3) fl6Var2.f(bh3.E(encryptedChat.id));
                                             int i25 = i4;
                                             i10 = i6;
                                             encryptedChat.user_id = queryFinalized4.longValue(2);
@@ -6815,12 +6816,12 @@ public final class vi7 extends bg0 {
                                             }
                                             if (c == 1) {
                                                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pw2.n(user.first_name, user.last_name));
-                                                um3Var4.c = spannableStringBuilder;
-                                                spannableStringBuilder.setSpan(new ForegroundColorSpan(ctb.u0(ctb.Z8)), 0, um3Var4.c.length(), 33);
+                                                tm3Var4.c = spannableStringBuilder;
+                                                spannableStringBuilder.setSpan(new ForegroundColorSpan(etb.u0(etb.Z8)), 0, tm3Var4.c.length(), 33);
                                             } else {
-                                                um3Var4.c = gl.s0("@" + ogc.p(user), null, "@" + str19);
+                                                tm3Var4.c = gl.s0("@" + rgc.p(user), null, "@" + str19);
                                             }
-                                            um3Var4.a = encryptedChat;
+                                            tm3Var4.a = encryptedChat;
                                             arrayList3.add(user);
                                             i11 = i25 + 1;
                                         }
@@ -6847,26 +6848,26 @@ public final class vi7 extends bg0 {
                     i4 = i26;
                 }
                 arrayList6 = new ArrayList(i4);
-                for (i8 = 0; i8 < gl6Var2.m(); i8++) {
-                    um3 um3Var5 = (um3) gl6Var2.n(i8);
-                    if (um3Var5.a != null && um3Var5.c != null) {
-                        arrayList6.add(um3Var5);
+                for (i8 = 0; i8 < fl6Var2.m(); i8++) {
+                    tm3 tm3Var5 = (tm3) fl6Var2.n(i8);
+                    if (tm3Var5.a != null && tm3Var5.c != null) {
+                        arrayList6.add(tm3Var5);
                     }
                 }
-                Collections.sort(arrayList6, new jc6((byte) 27));
+                Collections.sort(arrayList6, new ic6((byte) 27));
                 for (i9 = 0; i9 < arrayList6.size(); i9++) {
-                    um3 um3Var6 = (um3) arrayList6.get(i9);
-                    arrayList.add(um3Var6.a);
-                    arrayList2.add(um3Var6.c);
+                    tm3 tm3Var6 = (tm3) arrayList6.get(i9);
+                    arrayList.add(tm3Var6.a);
+                    arrayList2.add(tm3Var6.c);
                 }
                 if (i == 2 || i == 15 || i == 6 || i == 5) {
                     return;
                 }
                 queryFinalized = this.b.queryFinalized("SELECT u.data, u.status, u.name, u.uid FROM contacts as c CROSS JOIN users as u ON u.uid = c.uid", new Object[0]);
                 while (queryFinalized.next()) {
-                    if (gl6Var2.h(queryFinalized.longValue(3)) < 0) {
+                    if (fl6Var2.h(queryFinalized.longValue(3)) < 0) {
                         String stringValue4 = queryFinalized.stringValue(2);
-                        String R06 = ve6.D0().R0(stringValue4);
+                        String R06 = ue6.D0().R0(stringValue4);
                         if (stringValue4.equals(R06)) {
                             R06 = null;
                         }
@@ -6877,14 +6878,14 @@ public final class vi7 extends bg0 {
                         char c2 = 0;
                         while (true) {
                             if (i28 >= i27) {
-                                gl6Var3 = gl6Var2;
+                                fl6Var3 = fl6Var2;
                                 break;
                             }
                             String str20 = strArr[i28];
                             if (stringValue4.startsWith(str20)) {
-                                gl6Var3 = gl6Var2;
+                                fl6Var3 = fl6Var2;
                             } else {
-                                gl6Var3 = gl6Var2;
+                                fl6Var3 = fl6Var2;
                                 if (!stringValue4.contains(" " + str20)) {
                                     if (R06 != null) {
                                         if (!R06.startsWith(str20)) {
@@ -6905,13 +6906,13 @@ public final class vi7 extends bg0 {
                                             if (c2 == 1) {
                                                 arrayList2.add(gl.s0(TLdeserialize3.first_name, TLdeserialize3.last_name, str20));
                                             } else {
-                                                arrayList2.add(gl.s0("@" + ogc.p(TLdeserialize3), null, "@" + str20));
+                                                arrayList2.add(gl.s0("@" + rgc.p(TLdeserialize3), null, "@" + str20));
                                             }
                                             arrayList.add(TLdeserialize3);
                                         }
                                     } else {
                                         i28++;
-                                        gl6Var2 = gl6Var3;
+                                        fl6Var2 = fl6Var3;
                                     }
                                 }
                             }
@@ -6920,18 +6921,18 @@ public final class vi7 extends bg0 {
                             }
                         }
                         i7 = i27;
-                        gl6Var2 = gl6Var3;
+                        fl6Var2 = fl6Var3;
                     }
                 }
                 queryFinalized.dispose();
                 return;
             }
-            TLRPC.User f = bgc.h(this.currentAccount).f();
-            um3 um3Var7 = new um3();
-            um3Var7.b = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            um3Var7.c = lowerCase2;
-            um3Var7.a = f;
-            gl6Var6.k(f.id, um3Var7);
+            TLRPC.User f = dgc.h(this.currentAccount).f();
+            tm3 tm3Var7 = new tm3();
+            tm3Var7.b = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            tm3Var7.c = lowerCase2;
+            tm3Var7.a = f;
+            fl6Var6.k(f.id, tm3Var7);
             i4 = 1;
             if (i != 4) {
                 X1 = getMessagesController().X1(708513L);
@@ -6949,9 +6950,9 @@ public final class vi7 extends bg0 {
                 str5 = str4;
                 i7 = i6;
                 arrayList6 = new ArrayList(i4);
-                while (i8 < gl6Var2.m()) {
+                while (i8 < fl6Var2.m()) {
                 }
-                Collections.sort(arrayList6, new jc6((byte) 27));
+                Collections.sort(arrayList6, new ic6((byte) 27));
                 while (i9 < arrayList6.size()) {
                 }
                 if (i == 2) {
@@ -6975,9 +6976,9 @@ public final class vi7 extends bg0 {
             str5 = str4;
             i7 = i6;
             arrayList6 = new ArrayList(i4);
-            while (i8 < gl6Var2.m()) {
+            while (i8 < fl6Var2.m()) {
             }
-            Collections.sort(arrayList6, new jc6((byte) 27));
+            Collections.sort(arrayList6, new ic6((byte) 27));
             while (i9 < arrayList6.size()) {
             }
             if (i == 2) {
@@ -6997,11 +6998,11 @@ public final class vi7 extends bg0 {
     }
 
     public final void N(String str, RequestDelegate requestDelegate) {
-        this.a.c(new b76((Object) this, getConnectionsManager().getCurrentTime(), (Object) str, (Object) requestDelegate, (byte) 12));
+        this.a.c(new a76((Object) this, getConnectionsManager().getCurrentTime(), (Object) str, (Object) requestDelegate, (byte) 12));
     }
 
     public final void N0(int i, TLRPC.Message message) {
-        this.a.c(new mi7((Object) this, i, (Object) message, (byte) 0));
+        this.a.c(new li7((Object) this, i, (Object) message, (byte) 0));
     }
 
     public final int O(long j) {
@@ -7188,7 +7189,7 @@ public final class vi7 extends bg0 {
                             }
                             sQLitePreparedStatement = executeFast;
                             try {
-                                a87.p5(TLdeserialize);
+                                z77.p5(TLdeserialize);
                                 NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(TLdeserialize.getObjectSize());
                                 TLdeserialize.serializeToStream(nativeByteBuffer);
                                 sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
@@ -7197,7 +7198,7 @@ public final class vi7 extends bg0 {
                                 nativeByteBuffer.reuse();
                             } catch (Exception e6) {
                                 try {
-                                    ae4.g(e6, true);
+                                    zd4.g(e6, true);
                                 } catch (SQLiteException e7) {
                                     e = e7;
                                     z2 = true;
@@ -7281,7 +7282,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void P1(TLRPC.ChatFull chatFull, boolean z) {
-        this.a.c(new zu6((Object) this, (Object) chatFull, z, (byte) 3));
+        this.a.c(new yu6((Object) this, (Object) chatFull, z, (byte) 3));
     }
 
     public final TLRPC.Chat Q(long j) {
@@ -7305,7 +7306,7 @@ public final class vi7 extends bg0 {
         */
     public final java.util.ArrayList Q0(int r47, int r48, long r49, java.util.ArrayList r51, boolean r52) {
         /*
-            Method dump skipped, instructions count: 4024
+            Method dump skipped, instructions count: 4026
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: vi7.Q0(int, int, long, java.util.ArrayList, boolean):java.util.ArrayList");
@@ -7315,7 +7316,7 @@ public final class vi7 extends bg0 {
         if (chatParticipants == null) {
             return;
         }
-        this.a.c(new dc7(this, chatParticipants, (byte) 16));
+        this.a.c(new dc7(this, chatParticipants, (byte) 17));
     }
 
     public final void R(String str, ArrayList arrayList) {
@@ -7324,7 +7325,7 @@ public final class vi7 extends bg0 {
         }
         SQLiteDatabase sQLiteDatabase = this.b;
         Locale locale = Locale.US;
-        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.o("SELECT data FROM chats WHERE uid IN(", str, ")"), new Object[0]);
+        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.o("SELECT data FROM chats WHERE uid IN(", str, ")"), new Object[0]);
         ArrayList arrayList2 = null;
         while (queryFinalized.next()) {
             try {
@@ -7356,7 +7357,7 @@ public final class vi7 extends bg0 {
         if (arrayList2 != null) {
             SQLiteDatabase sQLiteDatabase2 = this.b;
             Locale locale2 = Locale.US;
-            SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized(sw6.o("SELECT data FROM chats WHERE uid IN(", TextUtils.join(", ", arrayList2), ")"), new Object[0]);
+            SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized(rw6.o("SELECT data FROM chats WHERE uid IN(", TextUtils.join(", ", arrayList2), ")"), new Object[0]);
             while (queryFinalized2.next()) {
                 try {
                     NativeByteBuffer byteBufferValue2 = queryFinalized2.byteBufferValue(0);
@@ -7376,15 +7377,15 @@ public final class vi7 extends bg0 {
     }
 
     public final void R0(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray) {
-        this.a.c(new s17(this, longSparseIntArray, longSparseIntArray2, sparseIntArray, (byte) 9));
+        this.a.c(new r17(this, longSparseIntArray, longSparseIntArray2, sparseIntArray, (byte) 9));
     }
 
     public final void R1(int i) {
-        gl.d3(new sg7(this, (byte) 7));
+        gl.d3(new rg7(this, (byte) 7));
         long currentTimeMillis = System.currentTimeMillis();
-        StringBuilder l = mm9.l(i, "MessagesStorage start db migration from ", " to 184, db size ");
+        StringBuilder l = nm9.l(i, "MessagesStorage start db migration from ", " to 185, db size ");
         File file = this.c;
-        yo8.q(file != null ? file.length() : -1L, l);
+        zo8.q(file != null ? file.length() : -1L, l);
         int d = ha3.d(this, this.b, i);
         String[][] strArr = s0;
         try {
@@ -7404,18 +7405,18 @@ public final class vi7 extends bg0 {
                             this.b.executeFast(strArr2[i3]).stepThis().dispose();
                             i3++;
                         }
-                        ae4.b("deferred index " + str + " built during migration in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + "ms, db size " + length);
+                        zd4.b("deferred index " + str + " built during migration in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + "ms, db size " + length);
                     }
                 }
             }
         } catch (Throwable th) {
-            ae4.g(th, true);
+            zd4.g(th, true);
         }
-        StringBuilder l2 = mm9.l(d, "MessagesStorage db migration finished to varsion ", " in ");
+        StringBuilder l2 = nm9.l(d, "MessagesStorage db migration finished to varsion ", " in ");
         l2.append(System.currentTimeMillis() - currentTimeMillis);
         l2.append("ms");
-        ae4.b(l2.toString());
-        gl.d3(new sg7(this, (byte) 8));
+        zd4.b(l2.toString());
+        gl.d3(new rg7(this, (byte) 8));
     }
 
     public final long S() {
@@ -7434,7 +7435,7 @@ public final class vi7 extends bg0 {
 
     public final void S1(long j, int i, boolean z, boolean z2) {
         String str = z2 ? "unread_reactions" : "unread_poll_votes";
-        this.a.c(new ro3(this, z, str, j, i, str));
+        this.a.c(new qo3(this, z, str, j, i, str));
     }
 
     public final int T(long j) {
@@ -7521,7 +7522,7 @@ public final class vi7 extends bg0 {
                         try {
                             vi7Var = this;
                             try {
-                                this.a.c(new ei7(vi7Var, arrayList2, j, (byte) 2));
+                                this.a.c(new di7(vi7Var, arrayList2, j, (byte) 2));
                             } catch (Exception e3) {
                                 e = e3;
                                 exc = e;
@@ -7564,7 +7565,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void T1(long j, long j2, ArrayList arrayList, ArrayList arrayList2) {
-        J(new wx4((Object) this, j, j2, (Object) arrayList, (Object) arrayList2, (byte) 8));
+        J(new vx4((Object) this, j, j2, (Object) arrayList, (Object) arrayList2, (byte) 8));
     }
 
     public final int U(long j, boolean z) {
@@ -7744,7 +7745,7 @@ public final class vi7 extends bg0 {
                     arrayList4 = new ArrayList();
                     arrayList5 = new ArrayList();
                     arrayList6 = new ArrayList();
-                    gl6 gl6Var = new gl6();
+                    fl6 fl6Var = new fl6();
                     SQLiteDatabase sQLiteDatabase4 = this.b;
                     Locale locale2 = Locale.US;
                     int i3 = 0;
@@ -7792,7 +7793,7 @@ public final class vi7 extends bg0 {
                                 tL_dialog.unread_reactions_count = queryFinalized2.intValue(17);
                                 long longValue3 = queryFinalized2.longValue(18);
                                 if (longValue3 != 0) {
-                                    gl6Var.k(longValue2, Long.valueOf(longValue3));
+                                    fl6Var.k(longValue2, Long.valueOf(longValue3));
                                 }
                                 tL_dialog.ttl_period = queryFinalized2.intValue(19);
                                 tL_dialog.unread_poll_votes_count = queryFinalized2.intValue(20);
@@ -7802,7 +7803,7 @@ public final class vi7 extends bg0 {
                                     TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
                                     TLdeserialize.readAttachPath(byteBufferValue2, getUserConfig().n);
                                     byteBufferValue2.reuse();
-                                    a87.L5(queryFinalized2.intValue(5), TLdeserialize);
+                                    z77.L5(queryFinalized2.intValue(5), TLdeserialize);
                                     TLdeserialize.id = queryFinalized2.intValue(6);
                                     TLdeserialize.send_state = queryFinalized2.intValue(7);
                                     int intValue3 = queryFinalized2.intValue(8);
@@ -7869,21 +7870,21 @@ public final class vi7 extends bg0 {
                     }
                     arrayList7 = arrayList11;
                     queryFinalized2.dispose();
-                    if (gl6Var.i()) {
+                    if (fl6Var.i()) {
                         tL_messages_dialogs = tL_messages_dialogs3;
                         sQLitePreparedStatement2 = null;
                         sQLiteCursor2 = null;
                     } else {
                         StringBuilder sb = new StringBuilder();
                         int i5 = 0;
-                        while (i5 < gl6Var.m()) {
+                        while (i5 < fl6Var.m()) {
                             try {
                                 sb.append("uid = ");
-                                sb.append(gl6Var.j(i5));
+                                sb.append(fl6Var.j(i5));
                                 sb.append(" AND group_id = ");
-                                sb.append(gl6Var.n(i5));
+                                sb.append(fl6Var.n(i5));
                                 i5++;
-                                if (i5 < gl6Var.m()) {
+                                if (i5 < fl6Var.m()) {
                                     sb.append(" OR ");
                                 }
                             } catch (Exception e5) {
@@ -7965,7 +7966,7 @@ public final class vi7 extends bg0 {
                                         TLRPC.Message TLdeserialize2 = TLRPC.Message.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), false);
                                         TLdeserialize2.readAttachPath(byteBufferValue3, getUserConfig().n);
                                         byteBufferValue3.reuse();
-                                        a87.L5(queryFinalized3.intValue(2), TLdeserialize2);
+                                        z77.L5(queryFinalized3.intValue(2), TLdeserialize2);
                                         TLdeserialize2.id = queryFinalized3.intValue(3);
                                         TLdeserialize2.send_state = queryFinalized3.intValue(4);
                                         int intValue4 = queryFinalized3.intValue(5);
@@ -8132,7 +8133,7 @@ public final class vi7 extends bg0 {
         }
         SQLiteDatabase sQLiteDatabase = this.b;
         Locale locale = Locale.US;
-        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.o("SELECT data, user, g, authkey, ttl, layer, seq_in, seq_out, use_count, exchange_id, key_date, fprint, fauthkey, khash, in_seq_no, admin_id, mtproto_seq FROM enc_chats WHERE uid IN(", str, ")"), new Object[0]);
+        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.o("SELECT data, user, g, authkey, ttl, layer, seq_in, seq_out, use_count, exchange_id, key_date, fprint, fauthkey, khash, in_seq_no, admin_id, mtproto_seq FROM enc_chats WHERE uid IN(", str, ")"), new Object[0]);
         while (queryFinalized.next()) {
             try {
                 NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
@@ -8179,14 +8180,14 @@ public final class vi7 extends bg0 {
         if (arrayList == null || arrayList.isEmpty()) {
             return;
         }
-        gl.d3(new c51(this, arrayList, (byte) 6));
+        gl.d3(new c51(this, arrayList, (byte) 5));
     }
 
-    public final void V1(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, gl6 gl6Var, LongSparseIntArray longSparseIntArray3) {
-        if (t0(longSparseIntArray) && t0(longSparseIntArray2) && s0(gl6Var) && t0(longSparseIntArray3)) {
+    public final void V1(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, fl6 fl6Var, LongSparseIntArray longSparseIntArray3) {
+        if (t0(longSparseIntArray) && t0(longSparseIntArray2) && s0(fl6Var) && t0(longSparseIntArray3)) {
             return;
         }
-        this.a.c(new iz4((Object) this, (Object) longSparseIntArray, (Object) longSparseIntArray2, (Object) gl6Var, (Object) longSparseIntArray3, (byte) 28));
+        this.a.c(new hz4((Object) this, (Object) longSparseIntArray, (Object) longSparseIntArray2, (Object) fl6Var, (Object) longSparseIntArray3, (byte) 28));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:23:0x0050  */
@@ -8270,7 +8271,7 @@ public final class vi7 extends bg0 {
         }
         File h = a.h();
         if (this.currentAccount != 0) {
-            File file = new File(h, mm9.k(new StringBuilder("account"), this.currentAccount, "/"));
+            File file = new File(h, nm9.k(new StringBuilder("account"), this.currentAccount, "/"));
             file.mkdirs();
             h = file;
         }
@@ -8290,7 +8291,7 @@ public final class vi7 extends bg0 {
             if (exists) {
                 int intValue = this.b.executeInt("PRAGMA user_version", new Object[0]).intValue();
                 if (r11.a) {
-                    ae4.b("current db version = " + intValue);
+                    zd4.b("current db version = " + intValue);
                 }
                 if (intValue == 0) {
                     throw new Exception("malformed");
@@ -8316,7 +8317,7 @@ public final class vi7 extends bg0 {
                     }
                     queryFinalized.dispose();
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     if (e2.getMessage() != null && e2.getMessage().contains("malformed")) {
                         throw new RuntimeException("malformed");
                     }
@@ -8324,27 +8325,27 @@ public final class vi7 extends bg0 {
                         this.b.executeFast("CREATE TABLE IF NOT EXISTS params(id INTEGER PRIMARY KEY, seq INTEGER, pts INTEGER, date INTEGER, qts INTEGER, lsv INTEGER, sg INTEGER, pbytes BLOB)").stepThis().dispose();
                         this.b.executeFast("INSERT INTO params VALUES(1, 0, 0, 0, 0, 0, 0, NULL)").stepThis().dispose();
                     } catch (Exception e3) {
-                        ae4.g(e3, true);
+                        zd4.g(e3, true);
                     }
                 }
-                if (intValue < 184) {
+                if (intValue < 185) {
                     try {
                         R1(intValue);
                     } catch (Exception e4) {
                         boolean z = r11.a;
-                        ae4.g(e4, true);
+                        zd4.g(e4, true);
                         throw new RuntimeException("malformed");
                     }
                 }
             } else {
                 if (r11.a) {
-                    ae4.b("create new database");
+                    zd4.b("create new database");
                 }
                 B(this.b);
             }
             this.P = true;
         } catch (Exception e5) {
-            ae4.g(e5, true);
+            zd4.g(e5, true);
             if (i < 3 && e5.getMessage() != null && e5.getMessage().contains("malformed")) {
                 if (i == 2) {
                     q(true);
@@ -8356,16 +8357,16 @@ public final class vi7 extends bg0 {
                 return;
             }
         }
-        gl.d3(new sg7(this, b));
+        gl.d3(new rg7(this, b));
         l();
-        this.a.c(new sg7(this, (byte) 29));
-        this.a.c(new sg7(this, (byte) 24));
-        this.a.c(new hi7(this, b2));
+        this.a.c(new rg7(this, (byte) 29));
+        this.a.c(new rg7(this, (byte) 24));
+        this.a.c(new gi7(this, b2));
         try {
             this.Q.countDown();
         } catch (Throwable unused) {
         }
-        gl.d3(new sg7(this, b3));
+        gl.d3(new rg7(this, b3));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -8382,7 +8383,7 @@ public final class vi7 extends bg0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void W1(ArrayList arrayList, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, gl6 gl6Var, LongSparseIntArray longSparseIntArray3) {
+    public final void W1(ArrayList arrayList, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, fl6 fl6Var, LongSparseIntArray longSparseIntArray3) {
         vi7 vi7Var;
         boolean z;
         boolean z2;
@@ -8444,7 +8445,7 @@ public final class vi7 extends bg0 {
                                         try {
                                             longSparseIntArray4.put(keyAt, i3);
                                             boolean z4 = r11.a;
-                                            ae4.b(keyAt + " update unread messages count by still unread " + i3);
+                                            zd4.b(keyAt + " update unread messages count by still unread " + i3);
                                             i4 = i11;
                                             str = str4;
                                         } catch (Exception e) {
@@ -8488,23 +8489,23 @@ public final class vi7 extends bg0 {
                                                 int intValue = queryFinalized3.intValue(i13);
                                                 longSparseIntArray4.put(keyAt, intValue);
                                                 boolean z5 = r11.a;
-                                                ae4.b(keyAt + " update unread messages count " + intValue);
+                                                zd4.b(keyAt + " update unread messages count " + intValue);
                                             } else {
                                                 boolean z6 = r11.a;
-                                                ae4.b(keyAt + " can't update unread messages count cursor trouble");
+                                                zd4.b(keyAt + " can't update unread messages count cursor trouble");
                                             }
                                             queryFinalized3.dispose();
                                         } else {
                                             i4 = i11;
                                             str = str4;
                                             boolean z7 = r11.a;
-                                            ae4.b(keyAt + " can't update unread messages count");
+                                            zd4.b(keyAt + " can't update unread messages count");
                                         }
                                     }
                                     SQLiteCursor queryFinalized4 = vi7Var2.b.queryFinalized("SELECT inbox_max FROM dialogs WHERE did = " + keyAt, new Object[0]);
                                     int intValue2 = queryFinalized4.next() ? queryFinalized4.intValue(0) : 0;
                                     queryFinalized4.dispose();
-                                    ae4.b(keyAt + " set inbox max " + i12);
+                                    zd4.b(keyAt + " set inbox max " + i12);
                                     SQLitePreparedStatement executeFast = vi7Var2.b.executeFast("UPDATE dialogs SET inbox_max = max((SELECT inbox_max FROM dialogs WHERE did = ?), ?) WHERE did = ?");
                                     executeFast.requery();
                                     executeFast.bindLong(i2, keyAt);
@@ -8526,11 +8527,11 @@ public final class vi7 extends bg0 {
                             }
                             String str5 = str3;
                             int i14 = 3;
-                            if (!s0(gl6Var)) {
-                                int m = gl6Var.m();
+                            if (!s0(fl6Var)) {
+                                int m = fl6Var.m();
                                 int i15 = 0;
                                 while (i15 < m) {
-                                    ArrayList arrayList3 = (ArrayList) gl6Var.n(i15);
+                                    ArrayList arrayList3 = (ArrayList) fl6Var.n(i15);
                                     ArrayList arrayList4 = new ArrayList(arrayList3);
                                     String join2 = TextUtils.join(str5, arrayList3);
                                     SQLiteDatabase sQLiteDatabase4 = vi7Var2.b;
@@ -8711,7 +8712,7 @@ public final class vi7 extends bg0 {
             try {
                 sQLiteCursor = this.b.queryFinalized("SELECT data FROM ephemeral_messages WHERE dialog_id = ? AND topic_id = ? AND date >= ? ORDER BY date DESC LIMIT 30", Long.valueOf(j), Long.valueOf(j2), Integer.valueOf(getConnectionsManager().getCurrentTime() - 172800));
                 while (sQLiteCursor.next()) {
-                    TL_ephemeral.EphemeralMessage ephemeralMessage = (TL_ephemeral.EphemeralMessage) sQLiteCursor.tlObjectValue(0, new i27((byte) 24), false);
+                    TL_ephemeral.EphemeralMessage ephemeralMessage = (TL_ephemeral.EphemeralMessage) sQLiteCursor.tlObjectValue(0, new h27((byte) 24), false);
                     if (ephemeralMessage != null && ephemeralMessage.anchor_msg_id == 0) {
                         arrayList.add(ephemeralMessage);
                     }
@@ -8737,14 +8738,14 @@ public final class vi7 extends bg0 {
         if (arrayList.isEmpty()) {
             return;
         }
-        J(new pk6((Object) this, (Object) arrayList, (Object) wa7Var, (byte) 29));
+        J(new ok6((Object) this, (Object) arrayList, (Object) wa7Var, (byte) 29));
     }
 
     public final void X1(TLRPC.EncryptedChat encryptedChat) {
         if (encryptedChat == null) {
             return;
         }
-        this.a.c(new vg7(this, encryptedChat, (byte) 1));
+        this.a.c(new ug7(this, encryptedChat, (byte) 1));
     }
 
     public final ArrayList Y(ArrayList arrayList, long j) {
@@ -8788,7 +8789,7 @@ public final class vi7 extends bg0 {
         if (arrayList.isEmpty()) {
             return;
         }
-        J(new zg7(this, arrayList, va7Var, (byte) 6));
+        J(new ah7(this, arrayList, va7Var, (byte) 7));
     }
 
     /*  JADX ERROR: JadxRuntimeException in pass: IfRegionVisitor
@@ -8992,7 +8993,7 @@ public final class vi7 extends bg0 {
             }
         }
         if (z2) {
-            Collections.sort(this.I, new jc6((byte) 26));
+            Collections.sort(this.I, new ic6((byte) 26));
             A1();
         }
         int i4 = z ? 1 : 2;
@@ -9004,7 +9005,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void Z1(long j, TLRPC.Message message) {
-        this.a.c(new gt6((Object) this, (Object) message, j, (byte) 13));
+        this.a.c(new ft6((Object) this, (Object) message, j, (byte) 13));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:11:0x0080  */
@@ -9016,18 +9017,18 @@ public final class vi7 extends bg0 {
     public final boolean a(TLRPC.Message message, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, boolean z) {
         long j;
         int i;
-        TLRPC.Document G0 = a87.G0(message);
-        TLRPC.Photo C1 = a87.C1(message);
+        TLRPC.Document G0 = z77.G0(message);
+        TLRPC.Photo C1 = z77.C1(message);
         int i2 = 0;
-        if (!a87.Q4(message)) {
-            if (a87.v4(message) || a87.L2(message)) {
+        if (!z77.Q4(message)) {
+            if (z77.v4(message) || z77.L2(message)) {
                 if (G0 != null) {
                     j = G0.id;
                     i = 1;
                 }
                 return false;
             }
-            if (a87.K4(message) || a87.i4(message) || a87.t3(message)) {
+            if (z77.K4(message) || z77.i4(message) || z77.t3(message)) {
                 if (G0 != null) {
                     j = G0.id;
                     i = 4;
@@ -9040,7 +9041,7 @@ public final class vi7 extends bg0 {
                 }
                 j = G0.id;
                 i = 8;
-            } else if (C1 == null || vd4.x(C1.sizes, gl.Z0(false), false, null, false) == null) {
+            } else if (C1 == null || ud4.x(C1.sizes, gl.Z0(false), false, null, false) == null) {
                 j = 0;
                 i = 0;
             } else {
@@ -9063,12 +9064,12 @@ public final class vi7 extends bg0 {
         }
         if (C1 != null) {
             if (G0 != null) {
-                String s = vd4.s(null, G0);
+                String s = ud4.s(null, G0);
                 if (!TextUtils.isEmpty(s)) {
                     arrayList3.add(s);
                 }
                 getFileLoader().getClass();
-                File L = vd4.L(G0, null, z, true);
+                File L = ud4.L(G0, null, z, true);
                 if (L.toString().length() > 0) {
                     arrayList.add(L);
                 }
@@ -9076,7 +9077,7 @@ public final class vi7 extends bg0 {
                 while (i2 < size) {
                     TLRPC.PhotoSize photoSize = G0.thumbs.get(i2);
                     getFileLoader().getClass();
-                    File J = vd4.J(photoSize);
+                    File J = ud4.J(photoSize);
                     if (J.toString().length() > 0) {
                         arrayList.add(J);
                     }
@@ -9088,12 +9089,12 @@ public final class vi7 extends bg0 {
         int size2 = C1.sizes.size();
         while (i2 < size2) {
             TLRPC.PhotoSize photoSize2 = C1.sizes.get(i2);
-            String s2 = vd4.s(null, photoSize2);
+            String s2 = ud4.s(null, photoSize2);
             if (!TextUtils.isEmpty(s2)) {
                 arrayList3.add(s2);
             }
             getFileLoader().getClass();
-            File L2 = vd4.L(photoSize2, null, z, true);
+            File L2 = ud4.L(photoSize2, null, z, true);
             if (L2.toString().length() > 0) {
                 arrayList.add(L2);
             }
@@ -9115,7 +9116,7 @@ public final class vi7 extends bg0 {
     public final TLRPC.Message b0(long j, long j2) {
         CountDownLatch countDownLatch = new CountDownLatch(1);
         AtomicReference atomicReference = new AtomicReference();
-        this.a.c(new wx4((Object) this, j, j2, (Object) atomicReference, (Object) countDownLatch, (byte) 7));
+        this.a.c(new vx4((Object) this, j, j2, (Object) atomicReference, (Object) countDownLatch, (byte) 7));
         try {
             countDownLatch.await();
         } catch (Exception e) {
@@ -9124,11 +9125,11 @@ public final class vi7 extends bg0 {
         return (TLRPC.Message) atomicReference.get();
     }
 
-    public final void b1(gl6 gl6Var, gl6 gl6Var2, gl6 gl6Var3, boolean z) {
-        if (s0(gl6Var) && s0(gl6Var2) && s0(gl6Var3)) {
+    public final void b1(fl6 fl6Var, fl6 fl6Var2, fl6 fl6Var3, boolean z) {
+        if (s0(fl6Var) && s0(fl6Var2) && s0(fl6Var3)) {
             return;
         }
-        this.a.c(new ge7((Object) this, (Object) gl6Var, (Object) gl6Var2, (Object) gl6Var3, z, (byte) 14));
+        this.a.c(new ge7((Object) this, (Object) fl6Var, (Object) fl6Var2, (Object) fl6Var3, z, (byte) 14));
     }
 
     public final void b2(long j, int i, TLRPC.TL_messageReactions tL_messageReactions) {
@@ -9194,7 +9195,7 @@ public final class vi7 extends bg0 {
             if (chat.min) {
                 SQLiteDatabase sQLiteDatabase = this.b;
                 Locale locale = Locale.US;
-                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.n(chat.id, "SELECT data FROM chats WHERE uid = "), new Object[0]);
+                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.n(chat.id, "SELECT data FROM chats WHERE uid = "), new Object[0]);
                 if (queryFinalized.next()) {
                     try {
                         NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
@@ -9215,7 +9216,7 @@ public final class vi7 extends bg0 {
                                     TLdeserialize.linked_monoforum_id = chat.linked_monoforum_id;
                                     TLdeserialize.flags2 |= 262144;
                                 }
-                                if (azd.a(chat.flags2, TLObject.FLAG_20)) {
+                                if (bzd.a(chat.flags2, TLObject.FLAG_20)) {
                                     TLdeserialize.linked_community_id = chat.linked_community_id;
                                     TLdeserialize.flags2 |= TLObject.FLAG_20;
                                 }
@@ -9250,7 +9251,7 @@ public final class vi7 extends bg0 {
                             }
                         }
                     } catch (Exception e) {
-                        ae4.g(e, true);
+                        zd4.g(e, true);
                     }
                 }
                 queryFinalized.dispose();
@@ -9894,7 +9895,7 @@ public final class vi7 extends bg0 {
                                             sQLitePreparedStatement3.step();
                                             sQLitePreparedStatement3.dispose();
                                             String str4 = "DELETE FROM media_topics WHERE mid = ";
-                                            if (a87.f3(i)) {
+                                            if (z77.f3(i)) {
                                             }
                                             executeFast = this.b.executeFast("UPDATE dialogs SET last_mid = ? WHERE last_mid = ?");
                                             executeFast.bindInteger(1, i);
@@ -9914,7 +9915,7 @@ public final class vi7 extends bg0 {
                                         sQLitePreparedStatement3.step();
                                         sQLitePreparedStatement3.dispose();
                                         String str42 = "DELETE FROM media_topics WHERE mid = ";
-                                        if (a87.f3(i)) {
+                                        if (z77.f3(i)) {
                                         }
                                         executeFast = this.b.executeFast("UPDATE dialogs SET last_mid = ? WHERE last_mid = ?");
                                         executeFast.bindInteger(1, i);
@@ -9931,7 +9932,7 @@ public final class vi7 extends bg0 {
                                     sQLitePreparedStatement3.step();
                                     sQLitePreparedStatement3.dispose();
                                     String str422 = "DELETE FROM media_topics WHERE mid = ";
-                                    if (a87.f3(i)) {
+                                    if (z77.f3(i)) {
                                     }
                                     try {
                                         executeFast = this.b.executeFast("UPDATE dialogs SET last_mid = ? WHERE last_mid = ?");
@@ -9991,7 +9992,7 @@ public final class vi7 extends bg0 {
                             sQLitePreparedStatement3.step();
                             sQLitePreparedStatement3.dispose();
                             String str4222 = "DELETE FROM media_topics WHERE mid = ";
-                            if (a87.f3(i)) {
+                            if (z77.f3(i)) {
                             }
                             executeFast = this.b.executeFast("UPDATE dialogs SET last_mid = ? WHERE last_mid = ?");
                             executeFast.bindInteger(1, i);
@@ -10009,7 +10010,7 @@ public final class vi7 extends bg0 {
                             sQLitePreparedStatement3.step();
                             sQLitePreparedStatement3.dispose();
                             String str42222 = "DELETE FROM media_topics WHERE mid = ";
-                            if (a87.f3(i)) {
+                            if (z77.f3(i)) {
                                 try {
                                     SQLiteDatabase sQLiteDatabase7 = this.b;
                                     Locale locale6 = Locale.US;
@@ -10306,7 +10307,7 @@ public final class vi7 extends bg0 {
 
     public final void d1(ArrayList arrayList, boolean z) {
         if (!arrayList.isEmpty() || z) {
-            this.a.c(new qg7(this, z, new ArrayList(arrayList)));
+            this.a.c(new pg7(this, z, new ArrayList(arrayList)));
         }
     }
 
@@ -10341,7 +10342,7 @@ public final class vi7 extends bg0 {
                             SQLitePreparedStatement executeFast = vi7Var.b.executeFast("UPDATE messages_v2 SET custom_params = ? WHERE mid = ? AND uid = ?");
                             try {
                                 executeFast.requery();
-                                NativeByteBuffer c = x67.c(e0);
+                                NativeByteBuffer c = w67.c(e0);
                                 if (c != null) {
                                     executeFast.bindByteBuffer(1, c);
                                 } else {
@@ -10400,7 +10401,7 @@ public final class vi7 extends bg0 {
         if (TextUtils.isEmpty(str)) {
             return;
         }
-        this.a.c(new zg7(this, str, str2, (byte) 1));
+        this.a.c(new ah7(this, str, str2, (byte) 1));
     }
 
     public final TLRPC.TL_message e0(int i, long j) {
@@ -10419,7 +10420,7 @@ public final class vi7 extends bg0 {
         }
         try {
             if (queryFinalized.next()) {
-                x67.b(tL_message, queryFinalized.byteBufferValue(0));
+                w67.b(tL_message, queryFinalized.byteBufferValue(0));
                 z = true;
             } else {
                 z = false;
@@ -10428,7 +10429,7 @@ public final class vi7 extends bg0 {
             if (!z) {
                 sQLiteCursor = this.b.queryFinalized("SELECT custom_params FROM messages_topics WHERE mid = ? AND uid = ?", Integer.valueOf(i), Long.valueOf(j));
                 if (sQLiteCursor.next()) {
-                    x67.b(tL_message, sQLiteCursor.byteBufferValue(0));
+                    w67.b(tL_message, sQLiteCursor.byteBufferValue(0));
                 }
                 sQLiteCursor.dispose();
                 return tL_message;
@@ -10456,11 +10457,11 @@ public final class vi7 extends bg0 {
         if (messages_dialogs.dialogs.isEmpty()) {
             return;
         }
-        this.a.c(new qd4((Object) this, (Object) messages_dialogs, i, (byte) 11));
+        this.a.c(new pd4((Object) this, (Object) messages_dialogs, i, (byte) 12));
     }
 
     public final void e2(final long j, final ArrayList arrayList, final boolean z, final int i, final int i2, final boolean z2, final HashMap hashMap) {
-        this.a.c(new Runnable() { // from class: li7
+        this.a.c(new Runnable() { // from class: ki7
             /* JADX WARN: Multi-variable type inference failed */
             /* JADX WARN: Removed duplicated region for block: B:61:0x034e  */
             /* JADX WARN: Removed duplicated region for block: B:63:0x0353  */
@@ -10579,10 +10580,10 @@ public final class vi7 extends bg0 {
                                     r2.bindLong(1, j2);
                                     int i10 = i8;
                                     r2.bindInteger(2, num.intValue());
-                                    a87 a87Var = hashMap3 != null ? (a87) hashMap3.get(num) : null;
-                                    if (a87Var != null) {
-                                        nativeByteBuffer = new NativeByteBuffer(a87Var.k.getObjectSize());
-                                        a87Var.k.serializeToStream(nativeByteBuffer);
+                                    z77 z77Var = hashMap3 != null ? (z77) hashMap3.get(num) : null;
+                                    if (z77Var != null) {
+                                        nativeByteBuffer = new NativeByteBuffer(z77Var.k.getObjectSize());
+                                        z77Var.k.serializeToStream(nativeByteBuffer);
                                         r2.bindByteBuffer(3, nativeByteBuffer);
                                     } else {
                                         r2.bindNull(3);
@@ -10635,7 +10636,7 @@ public final class vi7 extends bg0 {
                                 r2.dispose();
                                 final byte b = 0;
                                 final int i12 = max2;
-                                gl.d3(new Runnable() { // from class: rh7
+                                gl.d3(new Runnable() { // from class: xg7
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b2 = b;
@@ -10767,7 +10768,7 @@ public final class vi7 extends bg0 {
                                 final int i13 = max;
                                 final ArrayList arrayList6 = arrayList2;
                                 final int i14 = i3;
-                                gl.d3(new Runnable() { // from class: rh7
+                                gl.d3(new Runnable() { // from class: xg7
                                     @Override // java.lang.Runnable
                                     public final void run() {
                                         byte b22 = b2;
@@ -10839,7 +10840,7 @@ public final class vi7 extends bg0 {
         if (tL_messageReactions == null || !tL_messageReactions.reactions_as_tags || (arrayList = tL_messageReactions.results) == null || arrayList.isEmpty()) {
             return;
         }
-        ve6 D0 = ve6.D0();
+        ue6 D0 = ue6.D0();
         String str = message.message;
         if (str == null) {
             str = "";
@@ -10856,7 +10857,7 @@ public final class vi7 extends bg0 {
             if ((reaction instanceof TLRPC.TL_reactionEmoji) || (reaction instanceof TLRPC.TL_reactionCustomEmoji)) {
                 sQLitePreparedStatement.requery();
                 sQLitePreparedStatement.bindLong(1, message.id);
-                sQLitePreparedStatement.bindLong(2, a87.Q1(e, message));
+                sQLitePreparedStatement.bindLong(2, z77.Q1(e, message));
                 TLRPC.Reaction reaction2 = reactionCount2.reaction;
                 sQLitePreparedStatement.bindLong(3, reaction2 instanceof TLRPC.TL_reactionEmoji ? ((TLRPC.TL_reactionEmoji) reaction2).emoticon.hashCode() : reaction2 instanceof TLRPC.TL_reactionCustomEmoji ? ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id : 0L);
                 sQLitePreparedStatement.bindString(4, S0 == null ? "" : S0);
@@ -10874,12 +10875,12 @@ public final class vi7 extends bg0 {
         */
     /* JADX WARN: Unreachable blocks removed: 2, instructions: 15 */
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:182:0x025c -> B:77:0x2466). Please report as a decompilation issue!!! */
-    public final yh7 f0(long r83, long r85, int r87, int r88, int r89, int r90, int r91, int r92, int r93, long r94, int r96, boolean r97, boolean r98, txb r99) {
+    public final yh7 f0(long r83, long r85, int r87, int r88, int r89, int r90, int r91, int r92, int r93, long r94, int r96, boolean r97, boolean r98, vxb r99) {
         /*
             Method dump skipped, instructions count: 9445
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: vi7.f0(long, long, int, int, int, int, int, int, int, long, int, boolean, boolean, txb):yh7");
+        throw new UnsupportedOperationException("Method not decompiled: vi7.f0(long, long, int, int, int, int, int, int, int, long, int, boolean, boolean, vxb):yh7");
     }
 
     /*  JADX ERROR: Type inference failed
@@ -10898,11 +10899,11 @@ public final class vi7 extends bg0 {
     }
 
     public final void f2(int i, int i2, long j, long j2) {
-        this.a.c(new n45(this, j, j2, i, i2, (byte) 2));
+        this.a.c(new m45(this, j, j2, i, i2, (byte) 2));
     }
 
     public final void g() {
-        gl.d3(new sg7(this, (byte) 14));
+        gl.d3(new rg7(this, (byte) 14));
     }
 
     public final Object[] g0(int i, String str) {
@@ -10911,7 +10912,7 @@ public final class vi7 extends bg0 {
         }
         CountDownLatch countDownLatch = new CountDownLatch(1);
         Object[] objArr = new Object[2];
-        this.a.c(new mg6(this, str, i, objArr, countDownLatch));
+        this.a.c(new lg6(this, str, i, objArr, countDownLatch));
         try {
             countDownLatch.await();
         } catch (Exception e) {
@@ -10927,7 +10928,7 @@ public final class vi7 extends bg0 {
         if (arrayList.isEmpty()) {
             return;
         }
-        J(new qg7(this, arrayList, z, (byte) 1));
+        J(new pg7(this, arrayList, z, (byte) 1));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:101:0x02de  */
@@ -11133,12 +11134,12 @@ public final class vi7 extends bg0 {
                         final int i4 = intValue;
                         z = z3;
                         try {
-                            gl.d3(new Runnable() { // from class: gi7
+                            gl.d3(new Runnable() { // from class: fi7
                                 @Override // java.lang.Runnable
                                 public final void run() {
-                                    v3c v3cVar = vi7.this.getMessagesController().h4;
+                                    x3c x3cVar = vi7.this.getMessagesController().h4;
                                     long j3 = -j;
-                                    TLRPC.TL_forumTopic f = v3cVar.f(j3, j2);
+                                    TLRPC.TL_forumTopic f = x3cVar.f(j3, j2);
                                     if (f != null) {
                                         f.read_inbox_max_id = i;
                                         f.unread_count = i4;
@@ -11146,7 +11147,7 @@ public final class vi7 extends bg0 {
                                         if (i5 >= 0) {
                                             f.unread_mentions_count = i5;
                                         }
-                                        v3cVar.y(j3, true);
+                                        x3cVar.y(j3, true);
                                     }
                                 }
                             });
@@ -11206,7 +11207,7 @@ public final class vi7 extends bg0 {
         try {
             int intValue = queryFinalized.next() ? queryFinalized.intValue(0) : 0;
             queryFinalized.dispose();
-            gl.d3(new k95((Object) this, (Object) l, intValue, (byte) 14));
+            gl.d3(new j95((Object) this, (Object) l, intValue, (byte) 14));
         } catch (Exception e2) {
             e = e2;
             sQLiteCursor = queryFinalized;
@@ -11441,7 +11442,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void i1(int i, int i2, int i3, long j, long j2, TLRPC.messages_Messages messages_messages, boolean z) {
-        this.a.c(new au6(this, i3, messages_messages, j, j2, i, i2, z));
+        this.a.c(new zt6(this, i3, messages_messages, j, j2, i, i2, z));
     }
 
     public final void i2(long j, long j2, long j3) {
@@ -11551,9 +11552,9 @@ public final class vi7 extends bg0 {
     public final void l() {
         this.T = "";
         this.U = "";
-        sg7 sg7Var = this.X;
-        if (sg7Var != null) {
-            this.a.a(sg7Var);
+        rg7 rg7Var = this.X;
+        if (rg7Var != null) {
+            this.a.a(rg7Var);
             this.X = null;
         }
         if (this.b != null) {
@@ -11572,7 +11573,7 @@ public final class vi7 extends bg0 {
                     }
                     i++;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             }
@@ -11598,14 +11599,14 @@ public final class vi7 extends bg0 {
         */
     public final void l1(java.util.ArrayList r63, boolean r64, boolean r65, int r66, boolean r67, int r68, long r69) {
         /*
-            Method dump skipped, instructions count: 8630
+            Method dump skipped, instructions count: 8639
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: vi7.l1(java.util.ArrayList, boolean, boolean, int, boolean, int, long):void");
     }
 
     public final void l2(TLRPC.UserFull userFull, boolean z) {
-        this.a.c(new zu6((Object) this, (Object) userFull, z, (byte) 2));
+        this.a.c(new yu6((Object) this, (Object) userFull, z, (byte) 2));
     }
 
     public final void m(int i) {
@@ -11631,7 +11632,7 @@ public final class vi7 extends bg0 {
                 }
                 sQLiteCursor.dispose();
                 if (z) {
-                    gl.d3(new ng7(this, i, (byte) 3));
+                    gl.d3(new kg7(this, i, (byte) 4));
                     this.b.executeFast("DELETE FROM dialogs WHERE did = " + (i | 2305843009213693952L)).stepThis().dispose();
                 }
                 sQLiteCursor.dispose();
@@ -11672,7 +11673,7 @@ public final class vi7 extends bg0 {
         }
         SQLiteDatabase sQLiteDatabase = this.b;
         Locale locale = Locale.US;
-        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.o("SELECT data, status FROM users WHERE uid IN(", TextUtils.join(",", arrayList), ")"), new Object[0]);
+        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.o("SELECT data, status FROM users WHERE uid IN(", TextUtils.join(",", arrayList), ")"), new Object[0]);
         while (queryFinalized.next()) {
             try {
                 NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
@@ -11701,20 +11702,20 @@ public final class vi7 extends bg0 {
         if (str == null || tLObject == null) {
             return;
         }
-        this.a.c(new mg6(this, str, tLObject, i, str2, (byte) 3));
+        this.a.c(new lg6(this, str, tLObject, i, str2, (byte) 3));
     }
 
     public final void m2(ArrayList arrayList, boolean z) {
         if (arrayList.isEmpty()) {
             return;
         }
-        this.a.c(new qg7(this, arrayList, z, (byte) 0));
+        this.a.c(new pg7(this, arrayList, z, (byte) 0));
     }
 
     public final boolean n(long j) {
         boolean[] zArr = new boolean[1];
         CountDownLatch countDownLatch = new CountDownLatch(1);
-        this.a.c(new wg7(this, j, zArr, countDownLatch, (byte) 2));
+        this.a.c(new vg7(this, j, zArr, countDownLatch, (byte) 2));
         try {
             countDownLatch.await();
         } catch (Exception e) {
@@ -11742,7 +11743,7 @@ public final class vi7 extends bg0 {
         }
         SQLiteDatabase sQLiteDatabase = this.b;
         Locale locale = Locale.US;
-        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.o("SELECT data, status FROM users WHERE uid IN(", TextUtils.join(",", hashSet), ")"), new Object[0]);
+        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.o("SELECT data, status FROM users WHERE uid IN(", TextUtils.join(",", hashSet), ")"), new Object[0]);
         while (queryFinalized.next()) {
             try {
                 NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
@@ -11803,7 +11804,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void o0() {
-        this.a.c(new sg7(this, (byte) 27));
+        this.a.c(new rg7(this, (byte) 27));
     }
 
     public final void o1(List list, List list2, boolean z) {
@@ -11869,11 +11870,11 @@ public final class vi7 extends bg0 {
         HashSet hashSet;
         int i;
         if (!(th instanceof SQLiteException) || th.getMessage() == null || !th.getMessage().contains("is malformed") || this.d0) {
-            ae4.g(th, z);
+            zd4.g(th, z);
             return;
         }
         this.d0 = true;
-        ae4.d("disk image malformed detected, try recover");
+        zd4.d("disk image malformed detected, try recover");
         String str5 = "PRAGMA journal_mode = WAL";
         String str6 = "PRAGMA temp_store = MEMORY";
         String str7 = "PRAGMA secure_delete = ON";
@@ -11881,7 +11882,7 @@ public final class vi7 extends bg0 {
         File file = this.c;
         File file2 = this.d;
         File file3 = this.e;
-        File file4 = new File(a.h(), of4.o(this.currentAccount, "recover_database_", "/"));
+        File file4 = new File(a.h(), nf4.o(this.currentAccount, "recover_database_", "/"));
         file4.mkdirs();
         File file5 = new File(file4, "cache4.db");
         File file6 = new File(file4, "cache4.db-wal");
@@ -11895,7 +11896,7 @@ public final class vi7 extends bg0 {
         }
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
-        ae4.b("start recover database");
+        zd4.b("start recover database");
         try {
             j = System.currentTimeMillis();
             try {
@@ -11926,12 +11927,12 @@ public final class vi7 extends bg0 {
             str2 = "PRAGMA journal_mode = WAL";
             str3 = str6;
             str4 = str7;
-            ae4.g(e, true);
+            zd4.g(e, true);
             z2 = false;
             if (z2) {
             }
             z3 = false;
-            ae4.d("Database restored = " + z3);
+            zd4.d("Database restored = " + z3);
             if (z3) {
             }
             r11 = 1;
@@ -11942,13 +11943,13 @@ public final class vi7 extends bg0 {
             if (!z4) {
             }
         }
-        if (intValue != 184) {
-            ae4.d("can't restore database from version " + intValue);
+        if (intValue != 185) {
+            zd4.d("can't restore database from version " + intValue);
             str2 = "PRAGMA journal_mode = WAL";
             str3 = "PRAGMA temp_store = MEMORY";
             str4 = "PRAGMA secure_delete = ON";
             z3 = false;
-            ae4.d("Database restored = " + z3);
+            zd4.d("Database restored = " + z3);
             if (z3) {
                 vi7Var3 = this;
             } else {
@@ -11969,7 +11970,7 @@ public final class vi7 extends bg0 {
                 } catch (SQLiteException e6) {
                     e = e6;
                     r11 = 1;
-                    ae4.g(new Exception(e), true);
+                    zd4.g(new Exception(e), true);
                     z4 = false;
                     vi7Var2 = vi7Var;
                     if (!z4) {
@@ -11985,18 +11986,18 @@ public final class vi7 extends bg0 {
                 vi7Var2.q(r11);
                 vi7Var2.W0(r11);
                 z4 = vi7Var2.P;
-                ae4.d("Try create new database = " + z4);
+                zd4.d("Try create new database = " + z4);
             }
             if (!z4) {
-                ae4.g(new Exception(th), z);
+                zd4.g(new Exception(th), z);
                 return;
             }
             vi7Var2.l();
             vi7Var2.t1();
             vi7Var2.d0 = false;
             vi7Var2.t();
-            gl.d3(new sg7(vi7Var2, (byte) 26));
-            ae4.g(new Exception("database restored!!"), true);
+            gl.d3(new rg7(vi7Var2, (byte) 26));
+            zd4.g(new Exception("database restored!!"), true);
             return;
         }
         HashSet hashSet2 = new HashSet();
@@ -12082,12 +12083,12 @@ public final class vi7 extends bg0 {
                     e = e7;
                     str3 = str6;
                     str4 = str7;
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     z2 = false;
                     if (z2) {
                     }
                     z3 = false;
-                    ae4.d("Database restored = " + z3);
+                    zd4.d("Database restored = " + z3);
                     if (z3) {
                     }
                     r11 = 1;
@@ -12113,12 +12114,12 @@ public final class vi7 extends bg0 {
                     x(l2.longValue(), executeFast, executeFast2, (int) longValue3, 0L);
                 } catch (Exception e8) {
                     e = e8;
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     z2 = false;
                     if (z2) {
                     }
                     z3 = false;
-                    ae4.d("Database restored = " + z3);
+                    zd4.d("Database restored = " + z3);
                     if (z3) {
                     }
                     r11 = 1;
@@ -12160,12 +12161,12 @@ public final class vi7 extends bg0 {
                 file5.delete();
                 file6.delete();
                 file7.delete();
-                ae4.b("database recovered time " + (System.currentTimeMillis() - j));
+                zd4.b("database recovered time " + (System.currentTimeMillis() - j));
                 z3 = true;
             } catch (IOException e9) {
                 e9.printStackTrace();
             }
-            ae4.d("Database restored = " + z3);
+            zd4.d("Database restored = " + z3);
             if (z3) {
             }
             r11 = 1;
@@ -12177,7 +12178,7 @@ public final class vi7 extends bg0 {
             }
         }
         z3 = false;
-        ae4.d("Database restored = " + z3);
+        zd4.d("Database restored = " + z3);
         if (z3) {
         }
         r11 = 1;
@@ -12191,7 +12192,7 @@ public final class vi7 extends bg0 {
 
     public final void p0(final int i, final int i2, final ArrayList arrayList, final ArrayList arrayList2, final ArrayList arrayList3, final boolean z) {
         final CountDownLatch countDownLatch = new CountDownLatch(1);
-        this.a.c(new Runnable() { // from class: ji7
+        this.a.c(new Runnable() { // from class: hi7
             /* JADX WARN: Type inference failed for: r15v11, types: [int] */
             @Override // java.lang.Runnable
             public final void run() {
@@ -12326,7 +12327,7 @@ public final class vi7 extends bg0 {
                 if (user.min) {
                     SQLiteDatabase sQLiteDatabase = this.b;
                     Locale locale = Locale.US;
-                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.n(user.id, "SELECT data FROM users WHERE uid = "), new Object[0]);
+                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.n(user.id, "SELECT data FROM users WHERE uid = "), new Object[0]);
                     if (queryFinalized.next()) {
                         try {
                             NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
@@ -12430,7 +12431,7 @@ public final class vi7 extends bg0 {
     }
 
     public final void q1(int i, ArrayList arrayList) {
-        this.a.c(new oh7(this, i, arrayList, (byte) 0));
+        this.a.c(new ph7(this, i, arrayList, (byte) 0));
     }
 
     public final void r() {
@@ -12453,25 +12454,25 @@ public final class vi7 extends bg0 {
         this.E = 0;
     }
 
-    public final boolean r0(gl6 gl6Var, TLRPC.Chat chat) {
+    public final boolean r0(fl6 fl6Var, TLRPC.Chat chat) {
         long j = chat.linked_community_id;
         if (j == 0) {
             return false;
         }
-        TLRPC.Chat chat2 = (TLRPC.Chat) gl6Var.f(j);
+        TLRPC.Chat chat2 = (TLRPC.Chat) fl6Var.f(j);
         if (chat2 == null) {
             chat2 = P(chat.linked_community_id);
-            gl6Var.k(chat.linked_community_id, chat2);
+            fl6Var.k(chat.linked_community_id, chat2);
         }
         return chat2 != null && chat2.collapsed_in_dialogs;
     }
 
     public final void r1(long j) {
-        this.a.c(new xh7(this, j, (byte) 5));
+        this.a.c(new wh7(this, j, (byte) 5));
     }
 
     public final void s(int i) {
-        this.a.c(new fi7(this, i, (byte) 0));
+        this.a.c(new ei7(this, i, (byte) 0));
     }
 
     public final void s1(TLRPC.Message message, ArrayList arrayList, ArrayList arrayList2, boolean z) {
@@ -12491,7 +12492,7 @@ public final class vi7 extends bg0 {
 
     public final void t1() {
         r();
-        gl.d3(new sg7(this, (byte) 11));
+        gl.d3(new rg7(this, (byte) 11));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:31:0x0486  */
@@ -12616,7 +12617,7 @@ public final class vi7 extends bg0 {
                                 int intValue2 = sQLiteCursor2.intValue(1);
                                 int intValue3 = sQLiteCursor2.intValue(2);
                                 if (intValue2 != intValue3 || intValue2 != 1) {
-                                    arrayList2.add(new oi7(intValue, intValue2, intValue3));
+                                    arrayList2.add(new ni7(intValue, intValue2, intValue3));
                                 }
                             } catch (Exception e3) {
                                 e = e3;
@@ -12641,10 +12642,10 @@ public final class vi7 extends bg0 {
                     if (arrayList2 != null) {
                         int i10 = 0;
                         while (i10 < arrayList2.size()) {
-                            oi7 oi7Var = (oi7) arrayList2.get(i10);
-                            int i11 = oi7Var.b;
-                            int i12 = oi7Var.c;
-                            int i13 = oi7Var.a;
+                            ni7 ni7Var = (ni7) arrayList2.get(i10);
+                            int i11 = ni7Var.b;
+                            int i12 = ni7Var.c;
+                            int i13 = ni7Var.a;
                             if (i9 >= i11 - 1) {
                                 if (i8 <= i13 + 1) {
                                     vi7Var = this;
@@ -12830,7 +12831,7 @@ public final class vi7 extends bg0 {
             }
         }
         i(false);
-        gl.d3(new sg7(this, (byte) 28));
+        gl.d3(new rg7(this, (byte) 28));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -12939,10 +12940,10 @@ public final class vi7 extends bg0 {
                             int i11 = r332;
                             int intValue2 = sQLiteCursor2.intValue(i11);
                             if (intValue != intValue2 || intValue != i11) {
-                                oi7 oi7Var = new oi7();
-                                oi7Var.a = intValue;
-                                oi7Var.b = intValue2;
-                                arrayList.add(oi7Var);
+                                ni7 ni7Var = new ni7();
+                                ni7Var.a = intValue;
+                                ni7Var.b = intValue2;
+                                arrayList.add(ni7Var);
                             }
                             r332 = 1;
                         } catch (Exception e4) {
@@ -12965,9 +12966,9 @@ public final class vi7 extends bg0 {
                 if (arrayList != null) {
                     int i12 = 0;
                     while (i12 < arrayList.size()) {
-                        oi7 oi7Var2 = (oi7) arrayList.get(i12);
-                        int i13 = oi7Var2.b;
-                        int i14 = oi7Var2.a;
+                        ni7 ni7Var2 = (ni7) arrayList.get(i12);
+                        int i13 = ni7Var2.b;
+                        int i14 = ni7Var2.a;
                         boolean z4 = z3;
                         int i15 = i9;
                         int i16 = i12;
@@ -13255,30 +13256,30 @@ public final class vi7 extends bg0 {
         if (tLObject == null || TextUtils.isEmpty(str)) {
             return;
         }
-        this.a.c(new zg7(this, tLObject, str, (byte) 2));
+        this.a.c(new ah7(this, tLObject, str, (byte) 2));
     }
 
-    public final boolean x0(gl6 gl6Var, TLRPC.User user) {
+    public final boolean x0(fl6 fl6Var, TLRPC.User user) {
         long j = user.linked_community_id;
         if (j == 0) {
             return false;
         }
-        TLRPC.Chat chat = (TLRPC.Chat) gl6Var.f(j);
+        TLRPC.Chat chat = (TLRPC.Chat) fl6Var.f(j);
         if (chat == null) {
             chat = P(user.linked_community_id);
-            gl6Var.k(user.linked_community_id, chat);
+            fl6Var.k(user.linked_community_id, chat);
         }
         return chat != null && chat.collapsed_in_dialogs;
     }
 
     public final void x1(int i, long j) {
-        this.a.c(new tg7(this, i, j, (byte) 2));
+        this.a.c(new sg7(this, i, j, (byte) 2));
     }
 
     public final SQLiteCursor y(int i, int i2, long j) {
         SQLiteDatabase sQLiteDatabase = this.b;
         Locale locale = Locale.US;
-        StringBuilder o = yo8.o(j, "SELECT data, seen, pin FROM profile_stories JOIN profile_stories_albums_links ON profile_stories.story_id = profile_stories_albums_links.story_id WHERE profile_stories.dialog_id = ", " AND profile_stories_albums_links.dialog_id = ");
+        StringBuilder o = zo8.o(j, "SELECT data, seen, pin FROM profile_stories JOIN profile_stories_albums_links ON profile_stories.story_id = profile_stories_albums_links.story_id WHERE profile_stories.dialog_id = ", " AND profile_stories_albums_links.dialog_id = ");
         o.append(j);
         o.append("  AND profile_stories_albums_links.album_id = ");
         o.append(i);
@@ -13321,7 +13322,7 @@ public final class vi7 extends bg0 {
             executeFast.bindInteger(4, lf7Var.g);
             executeFast.bindString(5, lf7Var.a == 0 ? "ALL_CHATS" : lf7Var.b);
             executeFast.bindInteger(6, lf7Var.m);
-            Vector vector = new Vector(new i27((byte) 23));
+            Vector vector = new Vector(new h27((byte) 23));
             vector.objects.addAll(lf7Var.c);
             NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(vector.getObjectSize());
             vector.serializeToStream(nativeByteBuffer);
@@ -13416,12 +13417,12 @@ public final class vi7 extends bg0 {
             ArrayList arrayList = new ArrayList();
             arrayList.add(tL_forumTopic);
             E1(j, arrayList, false, false, message.date);
-            gl.d3(new gt6((Object) this, j, (Object) tL_forumTopic, (byte) 9));
+            gl.d3(new ft6((Object) this, j, (Object) tL_forumTopic, (byte) 9));
             return;
         }
         if (messageAction instanceof TLRPC.TL_messageActionTopicEdit) {
             TLRPC.TL_messageActionTopicEdit tL_messageActionTopicEdit = (TLRPC.TL_messageActionTopicEdit) messageAction;
-            tL_forumTopic.id = (int) a87.b2(this.currentAccount, message, true, false);
+            tL_forumTopic.id = (int) z77.b2(this.currentAccount, message, true, false);
             tL_forumTopic.icon_emoji_id = tL_messageActionTopicEdit.icon_emoji_id;
             tL_forumTopic.title = tL_messageActionTopicEdit.title;
             tL_forumTopic.closed = tL_messageActionTopicEdit.closed;
@@ -13484,7 +13485,7 @@ public final class vi7 extends bg0 {
             this.b.executeFast("DELETE FROM ephemeral_messages").stepThis().dispose();
             this.b.executeFast("DELETE FROM widget_state").stepThis().dispose();
             this.b.executeFast("DELETE FROM widget_heights").stepThis().dispose();
-            d6d.v(this.currentAccount);
+            e6d.v(this.currentAccount);
             this.b.executeFast("DELETE FROM poll_votes_mentions").stepThis().dispose();
             this.b.executeFast("DELETE FROM poll_votes_mentions_topics").stepThis().dispose();
             this.b.executeFast("DELETE FROM reaction_mentions").stepThis().dispose();
@@ -13581,7 +13582,7 @@ public final class vi7 extends bg0 {
                                                         try {
                                                             i2 = i4;
                                                             try {
-                                                                TLdeserialize.readAttachPath(byteBufferValue, bgc.h(this.currentAccount).n);
+                                                                TLdeserialize.readAttachPath(byteBufferValue, dgc.h(this.currentAccount).n);
                                                                 i5 = i6;
                                                             } catch (Exception e3) {
                                                                 e = e3;
@@ -13601,7 +13602,7 @@ public final class vi7 extends bg0 {
                                                                 this.b.executeFast("DELETE FROM media_v4 WHERE uid = " + l).stepThis().dispose();
                                                                 this.b.executeFast("DELETE FROM media_holes_v2 WHERE uid = " + l).stepThis().dispose();
                                                                 r15 = 0;
-                                                                gl.d3(new pt6(ov6.d0(this.currentAccount), l.longValue(), r15));
+                                                                gl.d3(new ot6(nv6.d0(this.currentAccount), l.longValue(), r15));
                                                                 if (i3 != -1) {
                                                                 }
                                                                 sQLiteCursor.dispose();
@@ -13636,7 +13637,7 @@ public final class vi7 extends bg0 {
                                                         this.b.executeFast("DELETE FROM media_v4 WHERE uid = " + l).stepThis().dispose();
                                                         this.b.executeFast("DELETE FROM media_holes_v2 WHERE uid = " + l).stepThis().dispose();
                                                         r15 = 0;
-                                                        gl.d3(new pt6(ov6.d0(this.currentAccount), l.longValue(), r15));
+                                                        gl.d3(new ot6(nv6.d0(this.currentAccount), l.longValue(), r15));
                                                         if (i3 != -1) {
                                                         }
                                                         sQLiteCursor.dispose();
@@ -13670,7 +13671,7 @@ public final class vi7 extends bg0 {
                                         this.b.executeFast("DELETE FROM media_v4 WHERE uid = " + l).stepThis().dispose();
                                         this.b.executeFast("DELETE FROM media_holes_v2 WHERE uid = " + l).stepThis().dispose();
                                         r15 = 0;
-                                        gl.d3(new pt6(ov6.d0(this.currentAccount), l.longValue(), r15));
+                                        gl.d3(new ot6(nv6.d0(this.currentAccount), l.longValue(), r15));
                                         if (i3 != -1) {
                                             x(l.longValue(), executeFast, executeFast2, i3, 0L);
                                         }
@@ -13767,7 +13768,7 @@ public final class vi7 extends bg0 {
                 this.b.executeFast("VACUUM").stepThis().dispose();
                 this.b.executeFast("PRAGMA journal_size_limit = -1").stepThis().dispose();
                 getMessagesController().h4.b();
-                gl.d3(new sg7(this, (byte) 23));
+                gl.d3(new rg7(this, (byte) 22));
                 SQLiteDatabase sQLiteDatabase4 = this.b;
                 if (sQLiteDatabase4 != null) {
                     sQLiteDatabase4.commitTransaction();
@@ -13845,6 +13846,6 @@ public final class vi7 extends bg0 {
     }
 
     public final void z1() {
-        this.a.c(new c51(this, new ArrayList(getMessagesController().G0), (byte) 7));
+        this.a.c(new c51(this, new ArrayList(getMessagesController().G0), (byte) 6));
     }
 }

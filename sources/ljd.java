@@ -1,31 +1,8 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ljd extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
-
-    public ljd(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
-    }
+public abstract class ljd {
+    public static final yd3 a = new yd3("REMOVED_TASK", (byte) 2);
+    public static final yd3 b = new yd3("CLOSED_EMPTY", (byte) 2);
 }

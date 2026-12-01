@@ -1,44 +1,46 @@
 // default package
 
-import android.view.DisplayCutout;
 import android.view.WindowInsets;
-import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class x7d extends w7d {
-    public x7d(e8d e8dVar, WindowInsets windowInsets) {
-        super(e8dVar, windowInsets);
+    public kt5 n;
+
+    public x7d(f8d f8dVar, WindowInsets windowInsets) {
+        super(f8dVar, windowInsets);
+        this.n = null;
     }
 
-    @Override // b8d
-    public e8d a() {
-        return e8d.h(null, this.c.consumeDisplayCutout());
+    @Override // c8d
+    public f8d b() {
+        return f8d.h(null, this.c.consumeStableInsets());
     }
 
-    @Override // b8d
-    public jq3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
+    @Override // c8d
+    public f8d c() {
+        return f8d.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override // c8d
+    public final kt5 i() {
+        kt5 kt5Var = this.n;
+        if (kt5Var != null) {
+            return kt5Var;
         }
-        return new jq3(displayCutout);
+        WindowInsets windowInsets = this.c;
+        kt5 b = kt5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+        this.n = b;
+        return b;
     }
 
-    @Override // v7d, b8d
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof x7d)) {
-            return false;
-        }
-        x7d x7dVar = (x7d) obj;
-        return Objects.equals(this.c, x7dVar.c) && Objects.equals(this.g, x7dVar.g) && v7d.B(this.h, x7dVar.h);
+    @Override // c8d
+    public boolean n() {
+        return this.c.isConsumed();
     }
 
-    @Override // b8d
-    public int hashCode() {
-        return this.c.hashCode();
+    @Override // c8d
+    public void s(kt5 kt5Var) {
+        this.n = kt5Var;
     }
 }

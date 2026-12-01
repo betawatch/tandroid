@@ -14,7 +14,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class h20 extends a {
     public final /* synthetic */ byte I1;
@@ -76,7 +76,7 @@ public final class h20 extends a {
                 super.L(i, z);
                 if (!z) {
                     profileActivity.I5 = i;
-                    profileActivity.V3();
+                    profileActivity.W3();
                     ImageView imageView2 = profileActivity.Y0;
                     if (imageView2 != null) {
                         imageView2.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
@@ -137,7 +137,7 @@ public final class h20 extends a {
                 super.onLayout(z, i, i2, i3, i4);
                 ProfileActivity profileActivity = (ProfileActivity) this.J1;
                 RectF rectF = ProfileActivity.Z6;
-                profileActivity.h4(false);
+                profileActivity.i4(false);
                 break;
             default:
                 super.onLayout(z, i, i2, i3, i4);
@@ -150,9 +150,9 @@ public final class h20 extends a {
         switch (this.I1) {
             case 5:
                 ProfileActivity profileActivity = (ProfileActivity) this.J1;
-                g56 g56Var = profileActivity.Y;
+                f56 f56Var = profileActivity.Y;
                 Rect rect = profileActivity.M2;
-                g56Var.getHitRect(rect);
+                f56Var.getHitRect(rect);
                 if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                     break;
                 }
@@ -199,12 +199,12 @@ public final class h20 extends a {
                 break;
             case 3:
                 super.setAlpha(f);
-                ((ln8) obj).b.invalidate();
+                ((mn8) obj).b.invalidate();
                 break;
             case 4:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((np8) obj).b.invalidate();
+                    ((op8) obj).b.invalidate();
                     break;
                 }
                 break;
@@ -222,15 +222,15 @@ public final class h20 extends a {
         switch (this.I1) {
             case 4:
                 super.setTag(obj);
-                np8 np8Var = (np8) this.J1;
-                h20 h20Var = np8Var.D1;
+                op8 op8Var = (op8) this.J1;
+                h20 h20Var = op8Var.D1;
                 if (h20Var != null && h20Var.getTag() != null) {
-                    gl.m3(np8Var, yn2.h(ctb.v0(ctb.h5, np8Var.H0)) > 0.699999988079071d);
+                    gl.m3(op8Var, yn2.h(etb.v0(etb.h5, op8Var.H0)) > 0.699999988079071d);
                     break;
                 } else {
-                    e eVar = np8Var.h1;
+                    e eVar = op8Var.h1;
                     if (eVar != null) {
-                        gl.m3(np8Var, eVar.isLightStatusBar());
+                        gl.m3(op8Var, eVar.isLightStatusBar());
                         break;
                     }
                 }
@@ -258,9 +258,9 @@ public final class h20 extends a {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h20(jr7 jr7Var, Context context, ysb ysbVar, byte b) {
-        super(context, ysbVar);
+    public /* synthetic */ h20(kr7 kr7Var, Context context, atb atbVar, byte b) {
+        super(context, atbVar);
         this.I1 = b;
-        this.J1 = jr7Var;
+        this.J1 = kr7Var;
     }
 }

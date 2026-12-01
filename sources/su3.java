@@ -1,30 +1,124 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class su3 {
-    public static final su3 a;
-    public static final su3 b;
-    public static final su3 c;
-    public static final /* synthetic */ su3[] d;
+public class su3 extends View {
+    public final upb a;
+    public final Drawable b;
+    public final ImageReceiver c;
+    public final Rect d;
+    public final RectF e;
+    public ul0 f;
 
-    static {
-        su3 su3Var = new su3("NONE", 0);
-        a = su3Var;
-        su3 su3Var2 = new su3("VERTICAL", 1);
-        b = su3Var2;
-        su3 su3Var3 = new su3("FULL", 2);
-        c = su3Var3;
-        d = new su3[]{su3Var, su3Var2, su3Var3};
+    public su3(Context context, String str) {
+        super(context);
+        this.d = new Rect();
+        this.e = new RectF();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        imageReceiver.q0(gl.M(22.66f));
+        this.a = new upb(str, 14.0f, gl.o());
+        Drawable e = m00.e(context, R.drawable.arrow_newchat);
+        this.b = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
-    public static su3 valueOf(String str) {
-        return (su3) Enum.valueOf(su3.class, str);
+    public final void a(TLRPC.Photo photo, Object obj) {
+        TLRPC.PhotoSize x = ud4.x(photo.sizes, gl.M(48.0f), false, null, true);
+        TLRPC.PhotoSize x2 = ud4.x(photo.sizes, gl.M(24.0f), false, x, false);
+        this.c.Z(iq5.i(x, photo), "24_24", iq5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
     }
 
-    public static su3[] values() {
-        return (su3[]) d.clone();
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.c;
+        boolean B = imageReceiver.B();
+        int M = gl.M(19.0f) + ((int) Math.ceil(this.a.c)) + gl.M(B ? 30.33f : 11.33f);
+        int M2 = gl.M(24.0f);
+        int width = (getWidth() - M) / 2;
+        int height = getHeight() / 2;
+        int i = height - (M2 / 2);
+        int i2 = M + width;
+        Rect rect = this.d;
+        rect.set(width, i, i2, M2 + i);
+        rect.inset(-gl.M(4.0f), -gl.M(4.0f));
+        ul0 ul0Var = this.f;
+        if (ul0Var != null) {
+            ul0Var.setBounds(rect);
+            this.f.draw(canvas);
+        }
+        if (B) {
+            float M3 = gl.M(0.66f) + width;
+            float f = height;
+            float M4 = f - (gl.M(22.66f) / 2.0f);
+            float M5 = gl.M(23.32f) + width;
+            float M6 = (gl.M(22.66f) / 2.0f) + f;
+            RectF rectF = this.e;
+            rectF.set(M3, M4, M5, M6);
+            imageReceiver.k0(rectF);
+            imageReceiver.h(canvas, null);
+        }
+        this.a.c(width + r2, height, 1.0f, -1, canvas);
+        int M7 = i2 - gl.M(17.0f);
+        int M8 = height - gl.M(6.0f);
+        int M9 = i2 - gl.M(5.0f);
+        int M10 = gl.M(6.0f) + height;
+        Drawable drawable = this.b;
+        drawable.setBounds(M7, M8, M9, M10);
+        drawable.draw(canvas);
+    }
+
+    public void setBlurredBackgroundDrawable(ul0 ul0Var) {
+        ul0Var.r(gl.M(4.0f));
+        ul0Var.s(gl.M(11.0f));
+        this.f = ul0Var;
+    }
+
+    public void setImage(String str) {
+        if (str == null) {
+            setImage((Bitmap) null);
+        } else {
+            Utilities.e.c(new bi3(this, str, (byte) 22));
+        }
+    }
+
+    public void setImage(Bitmap bitmap) {
+        this.c.f0(bitmap);
+        invalidate();
     }
 }

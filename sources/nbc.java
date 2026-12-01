@@ -1,39 +1,58 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class nbc {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
+public final class nbc extends ep4 implements RunnableFuture {
+    public volatile mbc n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public nbc(int i, int i2, int i3) {
-        this.a = i != Integer.MIN_VALUE ? pp1.n(i, "/") : "";
-        this.b = i2;
-        this.c = i3;
-        this.d = TLObject.FLAG_31;
-        this.e = "";
+    public nbc(Callable callable) {
+        this.n = new mbc(this, callable);
     }
 
-    public final void a() {
-        int i = this.d;
-        this.d = i == Integer.MIN_VALUE ? this.b : i + this.c;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
+    @Override // u2
+    public final void d() {
+        mbc mbcVar;
+        Object obj = this.a;
+        if ((obj instanceof i2) && ((i2) obj).a && (mbcVar = this.n) != null) {
+            rv rvVar = mbc.e;
+            rv rvVar2 = mbc.d;
+            Runnable runnable = (Runnable) mbcVar.get();
+            if (runnable instanceof Thread) {
+                tu5 tu5Var = new tu5(mbcVar);
+                tu5Var.a(Thread.currentThread());
+                if (mbcVar.compareAndSet(runnable, tu5Var)) {
+                    try {
+                        ((Thread) runnable).interrupt();
+                    } finally {
+                        if (((Runnable) mbcVar.getAndSet(rvVar2)) == rvVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                    }
+                }
+            }
         }
-        qmb.g("generateNewId() must be called before retrieving ids.");
+        this.n = null;
     }
 
-    public nbc(int i, int i2) {
-        this(TLObject.FLAG_31, i, i2);
+    @Override // u2
+    public final String j() {
+        mbc mbcVar = this.n;
+        if (mbcVar == null) {
+            return super.j();
+        }
+        return "task=[" + mbcVar + "]";
+    }
+
+    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
+    public final void run() {
+        mbc mbcVar = this.n;
+        if (mbcVar != null) {
+            mbcVar.run();
+        }
+        this.n = null;
     }
 }

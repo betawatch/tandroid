@@ -1,48 +1,111 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Rect;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class gq9 extends edc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class gq9 implements qrb {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    static {
-        edc.h(new gq9());
+    public /* synthetic */ gq9(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        TL_iv.RichText richText;
-        hq9 hq9Var = (hq9) view;
-        xk0 xk0Var = (xk0) fdcVar.H;
-        fq9 fq9Var = (fq9) fdcVar.I;
-        wk9 wk9Var = hq9Var.r;
-        hq9Var.a = xk0Var;
-        hq9Var.s = fq9Var;
-        hq9Var.f(gl.M(16.0f), gl.M(1.0f), gl.M(16.0f), gl.M(8.0f));
-        hq9Var.c(xk0Var);
-        if (fq9Var != null) {
-            richText = (TL_iv.RichText) ((om9) fq9Var).a.u3.get(Long.valueOf(xk0Var.t));
-        } else {
-            richText = null;
+    @Override // qrb
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
+            default:
+                return ((qrb) obj).a();
         }
-        if (String.valueOf(wk9Var.getText()).equals(fr9.l(richText))) {
-            return;
+    }
+
+    @Override // qrb
+    public final Rect c() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override // qrb
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((qrb) this.b).getPrefix();
         }
-        wk9Var.setTextSilently(zw3.m(fr9.r(richText, null, true), wk9Var.getPaint().getFontMetricsInt(), false, null, 0));
-        wk9Var.f();
     }
 
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new hq9(context, ysbVar);
+    @Override // qrb
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((qrb) this.b).getRow();
+        }
     }
 
-    @Override // edc
-    public final boolean f() {
-        return false;
+    @Override // qrb
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((qrb) obj).getText();
+        }
+    }
+
+    @Override // qrb
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((qrb) this.b).getX() + this.c;
+        }
+    }
+
+    @Override // qrb
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((qrb) this.b).getY() + this.d;
+        }
     }
 }

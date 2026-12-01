@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class pa2 implements l86 {
+public final class pa2 implements k86 {
     public final /* synthetic */ Context a;
     public final /* synthetic */ wa2 b;
 
@@ -13,24 +13,24 @@ public final class pa2 implements l86 {
         this.a = context;
     }
 
-    @Override // l86
+    @Override // k86
     public final void e() {
-        this.b.c0(true);
+        this.b.d0(true);
     }
 
-    @Override // l86
-    public final void f() {
+    @Override // k86
+    public final void h() {
         wa2 wa2Var = this.b;
-        dw5 dw5Var = new dw5(this.a, wa2Var.m0, wa2Var.Z, wa2Var.p0, wa2Var, wa2Var.a0, true, ae2.T(wa2Var.Y));
-        wa2Var.q0 = dw5Var;
-        dw5Var.show();
+        cw5 cw5Var = new cw5(this.a, wa2Var.m0, wa2Var.Z, wa2Var.p0, wa2Var, wa2Var.a0, true, ae2.T(wa2Var.Y));
+        wa2Var.q0 = cw5Var;
+        cw5Var.show();
     }
 
-    @Override // l86
+    @Override // k86
     public final void b() {
     }
 
-    @Override // l86
-    public final void h() {
+    @Override // k86
+    public final void i() {
     }
 }

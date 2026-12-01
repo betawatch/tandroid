@@ -1,10 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class aoa extends a87 {
-    @Override // a87
-    public final float G1() {
-        return this.m.h;
+public final class aoa extends ooc {
+    public final /* synthetic */ coa h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aoa(coa coaVar, ebb ebbVar, long j, int i) {
+        super(i, j, ebbVar);
+        this.h = coaVar;
+    }
+
+    @Override // ooc
+    public final void a(ArrayList arrayList) {
+        jla jlaVar;
+        z77 messageObject;
+        coa coaVar = this.h;
+        foa foaVar = coaVar.G;
+        int i = 0;
+        while (true) {
+            zma[] zmaVarArr = foaVar.n0;
+            if (i >= zmaVarArr.length) {
+                jlaVar = null;
+                break;
+            }
+            jla jlaVar2 = zmaVarArr[i].h;
+            if (jlaVar2 != null && jlaVar2.getAdapter() == coaVar) {
+                jlaVar = foaVar.n0[i].h;
+                break;
+            }
+            i++;
+        }
+        if (jlaVar != null) {
+            for (int i2 = 0; i2 < jlaVar.getChildCount(); i2++) {
+                View childAt = jlaVar.getChildAt(i2);
+                if ((childAt instanceof joa) && (messageObject = ((joa) childAt).getMessageObject()) != null && messageObject.w4()) {
+                    arrayList.add(Integer.valueOf(messageObject.l.id));
+                }
+            }
+        }
+    }
+
+    @Override // ooc
+    public final boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        TL_stories.StoryItem storyItem;
+        xab xabVar = this.h.s;
+        ArrayList<TL_stories.StoryViews> arrayList2 = tL_stories_storyViews.views;
+        xabVar.getClass();
+        if (arrayList != null && arrayList2 != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList.size(); i++) {
+                Integer num = (Integer) arrayList.get(i);
+                num.getClass();
+                if (i >= arrayList2.size()) {
+                    break;
+                }
+                TL_stories.StoryViews storyViews = arrayList2.get(i);
+                z77 z77Var = (z77) xabVar.j.get(num);
+                if (z77Var != null && (storyItem = z77Var.l) != null) {
+                    storyItem.views = storyViews;
+                    z = true;
+                }
+            }
+            if (z) {
+                xabVar.x();
+            }
+        }
+        return true;
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class op1 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -23,12 +23,12 @@ public final /* synthetic */ class op1 implements Runnable {
         byte b2 = this.b;
         switch (b) {
             case 0:
-                ov1Var.ed(b2, z);
+                ov1Var.fd(b2, z);
                 break;
             default:
                 if (b2 != 2) {
-                    ov1Var.ia();
-                    ov1Var.Bc();
+                    ov1Var.ja();
+                    ov1Var.Cc();
                 }
                 jq2.f(p31.b0(ov1Var), b2, z);
                 break;

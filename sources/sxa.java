@@ -1,29 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sxa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wza b;
+import android.content.DialogInterface;
 
-    public /* synthetic */ sxa(wza wzaVar, byte b) {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sxa implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xza b;
+
+    public /* synthetic */ sxa(xza xzaVar, byte b) {
         this.a = b;
-        this.b = wzaVar;
+        this.b = xzaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        wza wzaVar = this.b;
+        xza xzaVar = this.b;
         switch (b) {
             case 0:
-                wzaVar.V1();
-                break;
-            case 1:
-                wzaVar.onBackPressed();
+                xzaVar.b2.setLoading(false);
                 break;
             default:
-                new xg5(wzaVar.getContext()).show();
+                xzaVar.b2.setLoading(false);
                 break;
         }
     }

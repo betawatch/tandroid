@@ -1,183 +1,153 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import j$.util.Comparator$-CC;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class mx8 extends FrameLayout implements vsb {
-    public final ysb a;
-    public final TextView b;
-    public final gk2 c;
-    public final tg3 d;
-    public boolean e;
-    public final lm f;
-    public final be6 h;
-    public boolean n;
+public final class mx8 {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public int e;
+    public long f;
+    public int g;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public mx8(e eVar) {
-        super(eVar.getContext());
-        q53 q53Var = q53.h;
-        this.f = new lm(320L, q53Var);
-        this.n = false;
-        Context context = eVar.getContext();
-        ysb resourceProvider = eVar.getResourceProvider();
-        this.a = resourceProvider;
-        LinearLayout i = mm9.i(context, 0);
-        addView(i, uxe.d(-1, -2.0f, 55, 16.66f, 11.6f, 16.66f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTypeface(gl.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setText(ve6.M0(2131746404, null));
-        i.addView(textView, uxe.r(-2, -2, 51));
-        gk2 gk2Var = new gk2(context);
-        this.c = gk2Var;
-        gk2Var.getDrawable().r(true, true);
-        gk2Var.b(0.3f, 165L, q53Var);
-        gk2Var.setTypeface(gl.o());
-        gk2Var.setTextSize(gl.M(11.0f));
-        gk2Var.setPadding(gl.M(4.33f), 0, gl.M(4.33f), 0);
-        gk2Var.setGravity(3);
-        i.addView(gk2Var, uxe.t(-1, 17, 51, 4, 1, 4, 0));
-        tg3 tg3Var = new tg3(null, context, true, bgc.t0, resourceProvider);
-        this.d = tg3Var;
-        tg3Var.setBackgroundColor(0);
-        tg3Var.setDialogCellDelegate(new jx8((ew8) this, eVar, context));
-        tg3Var.I = (byte) 15;
-        tg3Var.J = (byte) 83;
-        addView(tg3Var, uxe.e(-1, -2, 87));
-        updateColors();
-        setWillNotDraw(false);
-        be6 be6Var = new be6();
-        this.h = be6Var;
-        int i2 = ctb.i6;
-        be6Var.f(ctb.p1(1.25f, ctb.v0(i2, resourceProvider)), ctb.p1(0.8f, ctb.v0(i2, resourceProvider)));
-        be6Var.j(8.0f);
+    public mx8(int i) {
+        this.a = i;
     }
 
-    public final void a(ArrayList arrayList, TLRPC.Chat chat) {
-        String S;
-        boolean z = this.n;
-        boolean z2 = chat == null || chat.participants_count > 0;
-        gk2 gk2Var = this.c;
-        gk2Var.a();
-        gk2Var.setPivotX(0.0f);
-        if (z) {
-            gk2Var.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.8f).scaleY(z2 ? 1.0f : 0.8f).setDuration(420L).setInterpolator(q53.h).start();
+    public final void a() {
+        int i = 0;
+        this.b = false;
+        this.c = true;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        arrayList.clear();
+    }
+
+    public final void b(TLRPC.UserFull userFull) {
+        ArrayList arrayList = this.d;
+        if (userFull == null || (userFull.flags2 & 64) == 0) {
+            this.e++;
+            this.c = true;
+            arrayList.clear();
+            a();
+            return;
+        }
+        long j = userFull.personal_channel_id;
+        int i = userFull.personal_channel_message;
+        if (this.c || this.b) {
+            if (this.f == j && this.g == i) {
+                return;
+            }
+            this.c = false;
+            arrayList.clear();
+        }
+        int i2 = this.e + 1;
+        this.e = i2;
+        this.b = true;
+        this.f = j;
+        this.g = i;
+        int i3 = this.a;
+        long e = dgc.h(i3).e();
+        vi7 a0 = vi7.a0(i3);
+        a0.a.c(new ch7(this, i, a0, j, e, i2));
+    }
+
+    public final /* synthetic */ void c(TLObject tLObject, vi7 vi7Var, long j, int i, ArrayList arrayList) {
+        if (!(tLObject instanceof TLRPC.messages_Messages)) {
+            if (i != this.e) {
+                return;
+            }
+            a();
+            return;
+        }
+        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        int i2 = this.a;
+        fg7.s1(i2).j4(messages_messages.users, false);
+        fg7.s1(i2).c4(messages_messages.chats, false);
+        vi7Var.n1(messages_messages.users, messages_messages.chats, true, true);
+        vi7Var.i1(3, 0, 0, -j, 0L, messages_messages, false);
+        if (i != this.e || messages_messages.messages.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList2 = this.d;
+        arrayList2.clear();
+        Collections.sort(arrayList, Comparator$-CC.comparingInt(new mm((byte) 10)));
+        TLRPC.Message message = (TLRPC.Message) m00.g(1, messages_messages.messages);
+        long j2 = message.grouped_id;
+        if (j2 != 0) {
+            ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
+            int size = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size) {
+                TLRPC.Message message2 = arrayList3.get(i3);
+                i3++;
+                TLRPC.Message message3 = message2;
+                if (message3.grouped_id == j2) {
+                    arrayList2.add(new z77(i2, message3, false, true));
+                }
+            }
         } else {
-            gk2Var.setAlpha(z2 ? 1.0f : 0.0f);
-            gk2Var.setScaleX(z2 ? 1.0f : 0.0f);
-            gk2Var.setScaleY(z2 ? 1.0f : 0.0f);
+            arrayList2.add(new z77(i2, message, false, true));
         }
-        if (chat != null) {
-            int[] iArr = new int[1];
-            boolean B1 = gl.B1();
-            int i = chat.participants_count;
-            if (B1) {
-                iArr[0] = i;
-                S = String.valueOf(i);
+        if (arrayList2.isEmpty()) {
+            return;
+        }
+        a();
+    }
+
+    public final /* synthetic */ void d(int i, int i2, long j, vi7 vi7Var, ArrayList arrayList) {
+        if (i != this.e) {
+            return;
+        }
+        boolean isEmpty = arrayList.isEmpty();
+        int i3 = this.a;
+        if (!isEmpty) {
+            ArrayList arrayList2 = this.d;
+            arrayList2.clear();
+            Collections.sort(arrayList, Comparator$-CC.comparingInt(new mm((byte) 9)));
+            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
+            long j2 = message.grouped_id;
+            if (j2 != 0) {
+                int size = arrayList.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj = arrayList.get(i4);
+                    i4++;
+                    TLRPC.Message message2 = (TLRPC.Message) obj;
+                    if (message2.grouped_id == j2) {
+                        arrayList2.add(new z77(i3, message2, false, true));
+                    }
+                }
             } else {
-                S = ve6.S(iArr, i);
+                arrayList2.add(new z77(i3, message, false, true));
             }
-            gk2Var.c(ve6.G(iArr[0], "Subscribers", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S), true, true);
-            boolean z3 = arrayList == null || arrayList.isEmpty();
-            this.e = z3;
-            tg3 tg3Var = this.d;
-            if (z3) {
-                tg3Var.e0(-chat.id, null, 0, false, z);
-            } else {
-                a87 a87Var = (a87) m00.g(1, arrayList);
-                long j = -chat.id;
-                int i2 = a87Var.k.date;
-                if (tg3Var.I0 != j) {
-                    tg3Var.y4 = -1;
-                }
-                tg3Var.I0 = j;
-                tg3Var.C4 = System.currentTimeMillis();
-                tg3Var.g1 = a87Var;
-                tg3Var.v2 = false;
-                tg3Var.O0 = false;
-                tg3Var.S0 = i2;
-                int i3 = a87Var.k.edit_date;
-                tg3Var.T0 = 0;
-                tg3Var.U0 = false;
-                tg3Var.m1 = a87Var.e1();
-                tg3Var.V0 = 0;
-                tg3Var.W0 = 0;
-                tg3Var.X0 = 0;
-                tg3Var.Y0 = a87Var.E4();
-                tg3Var.h1 = arrayList;
-                a87 a87Var2 = tg3Var.g1;
-                if (a87Var2 != null) {
-                    tg3Var.Z0 = a87Var2.k.send_state;
-                }
-                tg3Var.j0(0, z);
+            if (!arrayList2.isEmpty()) {
+                a();
+                return;
             }
         }
-        if (!z) {
-            this.f.f(this.e, true);
+        TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
+        tL_channels_getMessages.channel = fg7.s1(i3).h1(j);
+        for (int i5 = 10; i5 >= 0; i5--) {
+            int i6 = i2 - i5;
+            if (i6 >= 0) {
+                tL_channels_getMessages.id.add(Integer.valueOf(i6));
+            }
         }
-        invalidate();
-        this.n = true;
-    }
-
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.L6));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float d = this.f.d(this.e);
-        if (d > 0.0f) {
-            be6 be6Var = this.h;
-            be6Var.setAlpha((int) (d * 255.0f));
-            RectF rectF = gl.P;
-            tg3 tg3Var = this.d;
-            rectF.set(tg3Var.getX() + gl.M(tg3Var.J + 6), tg3Var.getY() + gl.M(38.0f), (getWidth() * 0.5f) + tg3Var.getX() + gl.M(tg3Var.J + 6), tg3Var.getY() + gl.M(46.33f));
-            be6Var.e(rectF);
-            be6Var.draw(canvas);
-            rectF.set(tg3Var.getX() + gl.M(tg3Var.J + 6), tg3Var.getY() + gl.M(56.0f), (getWidth() * 0.36f) + tg3Var.getX() + gl.M(tg3Var.J + 6), tg3Var.getY() + gl.M(64.33f));
-            be6Var.e(rectF);
-            be6Var.draw(canvas);
-            rectF.set(((tg3Var.getX() + tg3Var.getWidth()) - gl.M(16.0f)) - gl.M(43.0f), tg3Var.getY() + gl.M(12.0f), (tg3Var.getX() + tg3Var.getWidth()) - gl.M(16.0f), tg3Var.getY() + gl.M(20.33f));
-            be6Var.e(rectF);
-            be6Var.draw(canvas);
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(102.0f), TLObject.FLAG_30));
-    }
-
-    @Override // vsb
-    public final void updateColors() {
-        int v0 = ctb.v0(ctb.L6, this.a);
-        RectF rectF = ProfileActivity.Z6;
-        gk2 gk2Var = this.c;
-        gk2Var.setTextColor(v0);
-        gk2Var.setBackground(ctb.c0(gl.M(9.0f), gl.M(9.0f), ctb.p1(0.1f, v0)));
-        this.b.setTextColor(v0);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.h == drawable || super.verifyDrawable(drawable);
+        ConnectionsManager.getInstance(i3).sendRequest(tL_channels_getMessages, new ve7(this, vi7Var, j, i, arrayList));
     }
 }

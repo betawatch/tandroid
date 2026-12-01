@@ -7,7 +7,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class qg3 {
     public long a;
@@ -91,12 +91,12 @@ public final class qg3 {
             }
             return false;
         }
-        a87 a87Var = tg3Var.g1;
-        int hashCode = a87Var == null ? 0 : tg3Var.g1.hashCode() + a87Var.e1();
+        z77 z77Var = tg3Var.g1;
+        int hashCode = z77Var == null ? 0 : tg3Var.g1.hashCode() + z77Var.e1();
         long j4 = dialog.read_inbox_max_id + (dialog.read_outbox_max_id << 8) + ((dialog.unread_count + (dialog.unread_mark ? -1 : 0)) << 16) + (dialog.unread_reactions_count > 0 ? 262144 : 0) + (dialog.unread_mentions_count > 0 ? TLObject.FLAG_19 : 0) + (dialog.unread_poll_votes_count > 0 ? TLObject.FLAG_21 : 0);
         if (tg3Var.X()) {
             fg7.s1(i2).h4.h(-tg3Var.I0);
-            int[] iArr = v3c.w;
+            int[] iArr = x3c.w;
             if (iArr[2] > 0) {
                 j4 |= 1048576;
             }
@@ -123,8 +123,8 @@ public final class qg3 {
                         j = j4;
                         z = false;
                         if (tg3Var.O0) {
-                            z2 = ov6.d0(i2).U(tg3Var.I0, 0L) != null;
-                            T = !z2 ? ov6.d0(i2).T(tg3Var.I0, 0L) : null;
+                            z2 = nv6.d0(i2).U(tg3Var.I0, 0L) != null;
+                            T = !z2 ? nv6.d0(i2).T(tg3Var.I0, 0L) : null;
                             if (T == null) {
                             }
                             TLRPC.Chat chat = tg3Var.h2;
@@ -177,7 +177,7 @@ public final class qg3 {
                         this.c = A;
                         return true;
                     }
-                    ov6 d0 = ov6.d0(i2);
+                    nv6 d0 = nv6.d0(i2);
                     long j7 = tg3Var.I0;
                     topicId = tg3Var.getTopicId();
                     z = false;
@@ -186,7 +186,7 @@ public final class qg3 {
                         j = j4;
                         T = null;
                     } else {
-                        ov6 d02 = ov6.d0(i2);
+                        nv6 d02 = nv6.d0(i2);
                         long j8 = tg3Var.I0;
                         topicId2 = tg3Var.getTopicId();
                         j = j4;

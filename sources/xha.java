@@ -1,60 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class xha extends yha {
-    public final qha f;
-    public final float g;
-    public final float h;
-    public final /* synthetic */ zha i;
+public final class xha extends zha {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ wha g;
+    public final /* synthetic */ aia h;
 
-    public xha(zha zhaVar, qha qhaVar, boolean z, boolean z2) {
-        this.i = zhaVar;
-        this.b = false;
-        this.f = qhaVar;
-        this.g = z ? -1.0f : 1.0f;
-        this.h = z2 ? -1.0f : 1.0f;
-        a();
+    public /* synthetic */ xha(aia aiaVar, wha whaVar, byte b) {
+        this.f = b;
+        this.h = aiaVar;
+        this.g = whaVar;
     }
 
-    @Override // yha
+    @Override // zha
     public final void a() {
-        qha qhaVar = this.f;
-        if (qhaVar != null) {
-            float f = (this.g * qhaVar.d) + qhaVar.b;
-            float f2 = (this.h * qhaVar.e) + qhaVar.c;
-            zha zhaVar = this.i;
-            zhaVar.c(f, f2, true);
-            float[] fArr = zhaVar.p;
-            float f3 = fArr[0];
-            float f4 = fArr[1];
-            this.d = f3;
-            this.e = f4;
+        byte b = this.f;
+        aia aiaVar = this.h;
+        switch (b) {
+            case 0:
+                rha rhaVar = aiaVar.h;
+                float f = rhaVar.i;
+                float f2 = rhaVar.j;
+                this.d = f;
+                this.e = f2;
+                break;
+            default:
+                rha rhaVar2 = aiaVar.h;
+                float f3 = rhaVar2.d;
+                float f4 = rhaVar2.e;
+                this.d = f3;
+                this.e = f4;
+                break;
         }
     }
 
-    @Override // yha
+    @Override // zha
     public final void b(float f, float f2) {
-        this.d = f;
-        this.e = f2;
-        qha qhaVar = this.f;
-        float f3 = ((-this.g) * qhaVar.d) + qhaVar.b;
-        float f4 = ((-this.h) * qhaVar.e) + qhaVar.c;
-        zha zhaVar = this.i;
-        zhaVar.c(f, f2, false);
-        zhaVar.c(f3, f4, true);
-        float[] fArr = zhaVar.p;
-        float f5 = fArr[0];
-        float f6 = fArr[1];
-        double atan2 = (3.141592653589793d - Math.atan2(f2 - f6, f - f5)) - qhaVar.h;
-        double cos = Math.cos(atan2) * zye.a(f, f2, f5, f6);
-        double sin = Math.sin(atan2) * zye.a(f, f2, f5, f6);
-        qhaVar.d = ((float) Math.abs(cos)) / 2.0f;
-        qhaVar.e = ((float) Math.abs(sin)) / 2.0f;
-        qhaVar.b = (f + f5) / 2.0f;
-        qhaVar.c = (f2 + f6) / 2.0f;
-        for (int i = 0; i < zhaVar.m.size(); i++) {
-            ((yha) zhaVar.m.get(i)).a();
+        byte b = this.f;
+        wha whaVar = this.g;
+        aia aiaVar = this.h;
+        switch (b) {
+            case 0:
+                rha rhaVar = aiaVar.h;
+                rhaVar.i = f;
+                rhaVar.j = f2;
+                this.d = f;
+                this.e = f2;
+                whaVar.a();
+                break;
+            default:
+                rha rhaVar2 = aiaVar.h;
+                rhaVar2.d = f;
+                rhaVar2.e = f2;
+                this.d = f;
+                this.e = f2;
+                whaVar.a();
+                break;
         }
     }
 }

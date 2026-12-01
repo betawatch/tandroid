@@ -1,1804 +1,632 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.content.Intent;
 import android.text.TextUtils;
-import j$.util.Comparator$-CC;
-import j$.util.Objects;
+import android.util.LongSparseArray;
+import android.webkit.MimeTypeMap;
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
+import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
-import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.recorder.StoryUploadingService;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class dbb {
-    public static final Comparator X = Comparator$-CC.comparingInt(new mm(20));
-    public TL_stories.TL_storiesStealthMode B;
-    public final zh7 K;
-    public int N;
-    public boolean R;
-    public vx S;
-    public final ArrayList T;
-    public boolean U;
-    public boolean V;
-    public final HashSet W;
-    public final int a;
-    public final obb k;
-    public final SharedPreferences l;
-    public boolean n;
-    public String o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
+public final class dbb implements kr7 {
+    public long E;
+    public z77 F;
+    public vjc G;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public final long K;
+    public z77 L;
+    public TL_bots.botPreviewMedia M;
+    public final /* synthetic */ ebb N;
+    public final boolean b;
+    public final ddb c;
+    public boolean d;
+    public String e;
+    public final String f;
+    public float h;
+    public float n;
+    public float r;
     public boolean s;
-    public final HashSet t;
-    public int u;
-    public int v;
-    public final is3 w;
-    public String y;
-    public final gl6 b = new gl6();
-    public final gl6 c = new gl6();
-    public int d = 0;
-    public final gl6 e = new gl6();
-    public LongSparseIntArray f = new LongSparseIntArray();
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final gl6 i = new gl6();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final gl6 m = new gl6();
-    public final gl6 x = new gl6();
-    public boolean z = true;
-    public boolean A = true;
-    public final HashSet C = new HashSet();
-    public final HashSet D = new HashSet();
-    public final gl6 E = new gl6();
-    public final gl6 F = new gl6();
-    public final HashMap[] G = new HashMap[5];
-    public final HashMap H = new HashMap();
-    public final ArrayList I = new ArrayList();
-    public final vz0 J = new vz0(this, 9);
-    public final HashSet L = new HashSet();
-    public final gl6 M = new gl6();
-    public boolean O = false;
-    public boolean P = false;
-    public long Q = 0;
+    public boolean w;
+    public int x;
+    public long y = -1;
+    public final long a = Utilities.b.nextLong();
 
-    public dbb(int i) {
-        this.o = "";
-        byte b = 1;
-        ArrayList arrayList = new ArrayList();
-        this.T = arrayList;
-        arrayList.add(new TLRPC.TL_inputPeerSelf());
-        this.U = false;
-        this.V = false;
-        this.W = new HashSet();
-        this.a = i;
-        obb obbVar = new obb();
-        obbVar.a = i;
-        obbVar.b = vi7.a0(i);
-        this.k = obbVar;
-        SharedPreferences sharedPreferences = fg7.s1(i).Y3;
-        this.l = sharedPreferences;
-        this.o = sharedPreferences.getString("last_stories_state", "");
-        this.y = sharedPreferences.getString("last_stories_state_hidden", "");
-        this.v = sharedPreferences.getInt("total_stores_hidden", 0);
-        this.u = sharedPreferences.getInt("total_stores", 0);
-        this.s = sharedPreferences.getBoolean("read_loaded", false);
-        this.t = new HashSet(sharedPreferences.getStringSet("unsupported_stories_checked", new HashSet()));
-        TL_stories.TL_storiesStealthMode tL_storiesStealthMode = null;
-        String string = sharedPreferences.getString("stories_stealth_mode", null);
-        if (string != null) {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            try {
-                tL_storiesStealthMode = TL_stories.TL_storiesStealthMode.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-            } catch (Throwable th) {
-                ae4.g(th, true);
-            }
+    public dbb(ebb ebbVar, ddb ddbVar) {
+        this.N = ebbVar;
+        this.c = ddbVar;
+        this.b = ddbVar.g;
+        File file = ddbVar.N0;
+        if (file != null) {
+            this.f = file.getAbsolutePath();
         }
-        this.B = tL_storiesStealthMode;
-        obb obbVar2 = this.k;
-        obbVar2.b.a.c(new y1b(obbVar2, new iab(this, b), (byte) 18));
-        this.K = new zh7((Object) this, i, (byte) 20);
-        this.w = new is3(i);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0073, code lost:
-    
-        if (r6 >= (r4 << 2)) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x008f, code lost:
-    
-        if ((r6 * 0.6d) >= r4) goto L37;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static TLRPC.Document B(int i, TL_stories.StoryItem storyItem) {
-        ArrayList<TLRPC.Document> arrayList;
-        TLRPC.Document document = storyItem.media.getDocument();
-        if (document == null || (arrayList = storyItem.media.alt_documents) == null) {
-            return document;
-        }
-        int size = arrayList.size();
-        boolean z = false;
-        TLRPC.Document document2 = document;
-        int i2 = 0;
-        while (i2 < size) {
-            TLRPC.Document document3 = arrayList.get(i2);
-            i2++;
-            TLRPC.Document document4 = document3;
-            if (document4 != null && a87.J4(document4)) {
-                long j = document4.size;
-                if (j > 0 && j < document2.size) {
-                    document2 = document4;
-                }
-            }
-        }
-        if (document2 != document) {
-            double H0 = a87.H0(document);
-            double d = document.size << 3;
-            if (H0 <= 0.0d) {
-                H0 = 15.0d;
-            }
-            long max = (long) (d / Math.max(1.0d, H0));
-            long c = xr3.c();
-            if (!a.p() && !a.s()) {
-                if (!O(i, document)) {
-                    if (!O(i, document2)) {
-                        if (F(i, document) != F(i, document2)) {
-                            z = F(i, document);
-                        }
-                    }
-                }
-                z = true;
-            }
-            if (!z) {
-                return document2;
-            }
-        }
-        return document;
-    }
-
-    public static boolean F(int i, TLRPC.Document document) {
-        String s = vd4.s(null, document);
-        int lastIndexOf = s.lastIndexOf(46);
-        if (vd4.H(i).U(s)) {
-            return true;
-        }
-        File A = vd4.A(4);
-        if (lastIndexOf > 0) {
-            s = s.substring(0, lastIndexOf);
-        }
-        return new File(A, s.concat(".temp")).exists();
-    }
-
-    public static boolean O(int i, TLRPC.Document document) {
-        if (!new File(vd4.A(6), vd4.s(null, document)).exists()) {
-            vd4.H(i);
-            if (!vd4.L(document, null, true, true).exists()) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public static TL_stories.StoryItem e(TL_stories.StoryItem storyItem, TL_stories.StoryItem storyItem2) {
-        if (storyItem2 == null) {
-            return storyItem;
-        }
-        if (storyItem == null || !storyItem2.min) {
-            return storyItem2;
-        }
-        storyItem.pinned = storyItem2.pinned;
-        storyItem.isPublic = storyItem2.isPublic;
-        storyItem.close_friends = storyItem2.close_friends;
-        int i = storyItem2.date;
-        if (i != 0) {
-            storyItem.date = i;
-        }
-        int i2 = storyItem2.expire_date;
-        if (i2 != 0) {
-            storyItem.expire_date = i2;
-        }
-        storyItem.caption = storyItem2.caption;
-        storyItem.entities = storyItem2.entities;
-        TLRPC.MessageMedia messageMedia = storyItem2.media;
-        if (messageMedia != null) {
-            storyItem.media = messageMedia;
-        }
-        return storyItem;
-    }
-
-    public static String j0(List list) {
-        if (list == null) {
-            return "null";
-        }
-        String str = "";
-        for (int i = 0; i < list.size(); i++) {
-            try {
-                if (i > 0) {
-                    str = str + ", ";
-                }
-                str = str + ((TL_stories.StoryItem) list.get(i)).id + "@" + ((TL_stories.StoryItem) list.get(i)).dialogId;
-            } catch (Exception unused) {
-                return "err";
-            }
-        }
-        return str;
-    }
-
-    public static String k0(ArrayList arrayList) {
-        String str = "";
-        for (int i = 0; i < arrayList.size(); i++) {
-            try {
-                if (i > 0) {
-                    str = str + ", ";
-                }
-                TL_stories.StoryItem storyItem = ((a87) arrayList.get(i)).l;
-                str = storyItem == null ? str + "null" : str + storyItem.id + "@" + storyItem.dialogId;
-            } catch (Exception unused) {
-                return "err";
-            }
-        }
-        return str;
-    }
-
-    public final sab A(long j, boolean z) {
-        gl6 gl6Var = this.F;
-        sab sabVar = (sab) gl6Var.f(j);
-        if (sabVar != null || !z) {
-            return sabVar;
-        }
-        sab sabVar2 = new sab(this.a, j, this);
-        gl6Var.k(j, sabVar2);
-        return sabVar2;
-    }
-
-    public final int C(boolean z) {
-        return z ? this.z ? Math.max(1, this.v) : this.h.size() : this.p ? Math.max(1, this.u) : this.g.size();
-    }
-
-    public final int D(int i, long j) {
-        if (j == 0) {
-            return 0;
-        }
-        TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.i.f(j);
-        if (peerStories == null) {
-            peerStories = y(j);
-        }
-        if (peerStories == null) {
-            return 0;
-        }
-        if (j == bgc.h(this.a).e() && !Utilities.x((Collection) this.b.f(j))) {
-            return 1;
-        }
-        int max = Math.max(peerStories.max_read_id, this.f.get(j, 0));
-        boolean z = false;
-        for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
-            if (peerStories.stories.get(i2).media instanceof TLRPC.TL_messageMediaVideoStream) {
-                return 3;
-            }
-            if ((i == 0 || peerStories.stories.get(i2).id == i) && peerStories.stories.get(i2).id > max) {
-                if (peerStories.stories.get(i2).close_friends) {
-                    return 2;
-                }
-                z = true;
-            }
-        }
-        return (!P(j) && z) ? 1 : 0;
-    }
-
-    public final ArrayList E(long j) {
-        return (ArrayList) this.b.f(j);
-    }
-
-    public final boolean G(long j) {
-        TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.i.f(j);
-        if (peerStories == null) {
-            peerStories = y(j);
-        }
-        if (peerStories == null) {
-            return false;
-        }
-        for (int size = peerStories.stories.size() - 1; size >= 0; size--) {
-            TL_stories.StoryItem storyItem = peerStories.stories.get(size);
-            if (storyItem != null && (storyItem.media instanceof TLRPC.TL_messageMediaVideoStream)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean H() {
-        if (I()) {
-            ArrayList arrayList = this.g;
-            if (arrayList.isEmpty() || (arrayList.size() == 1 && bh3.n(((TL_stories.PeerStories) arrayList.get(0)).peer) == bgc.h(this.a).n)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean I() {
-        long j = bgc.h(this.a).n;
-        TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.i.f(j);
-        return ((peerStories == null || peerStories.stories.isEmpty()) && Utilities.x((Collection) this.b.f(j))) ? false : true;
-    }
-
-    public final boolean J(long j) {
-        if (j == 0) {
-            return false;
-        }
-        if (L(j) || P(j)) {
-            return true;
-        }
-        TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.i.f(j);
-        if (peerStories == null) {
-            peerStories = y(j);
-        }
-        return (peerStories == null || peerStories.stories.isEmpty()) ? false : true;
-    }
-
-    public final boolean K(long j) {
-        TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.i.f(j);
-        if (peerStories == null) {
-            peerStories = y(j);
-        }
-        if (peerStories == null) {
-            return false;
-        }
-        if (j == bgc.h(this.a).e() && !Utilities.x((Collection) this.b.f(j))) {
-            return true;
-        }
-        for (int i = 0; i < peerStories.stories.size(); i++) {
-            TL_stories.StoryItem storyItem = peerStories.stories.get(i);
-            if (storyItem != null && storyItem.id > peerStories.max_read_id) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean L(long j) {
-        ArrayList arrayList = (ArrayList) this.b.f(j);
-        HashMap hashMap = (HashMap) this.e.f(j);
-        if (arrayList == null || arrayList.isEmpty()) {
-            return (hashMap == null || hashMap.isEmpty()) ? false : true;
-        }
-        return true;
-    }
-
-    public final boolean M(TL_stories.StoryView storyView) {
-        if (storyView == null) {
-            return false;
-        }
-        long j = storyView.user_id;
-        gl6 gl6Var = this.M;
-        if (gl6Var.d(j)) {
-            return ((Boolean) gl6Var.f(storyView.user_id)).booleanValue();
-        }
-        if (this.Q == 0) {
-            return storyView.blocked_my_stories_from || storyView.blocked;
-        }
-        return this.L.contains(Long.valueOf(storyView.user_id)) || storyView.blocked_my_stories_from || storyView.blocked;
-    }
-
-    public final boolean N(TLRPC.User user) {
-        if (user != null) {
-            return user.contact || user.id == fg7.s1(this.a).l4.l3.f();
-        }
-        return false;
-    }
-
-    public final boolean P(long j) {
-        ArrayList arrayList = (ArrayList) this.b.f(j);
-        if (arrayList == null || arrayList.isEmpty()) {
-            return false;
-        }
-        return ((cbb) m00.g(1, arrayList)).J;
-    }
-
-    public final void Q(long j) {
-        Long valueOf = Long.valueOf(j);
-        HashSet hashSet = this.C;
-        if (hashSet.contains(valueOf)) {
+        boolean z = ddbVar.w;
+        this.I = z;
+        this.J = z;
+        long j = ddbVar.J0;
+        if (j != 0) {
+            this.K = j;
             return;
         }
-        hashSet.add(Long.valueOf(j));
-        ae4.b("StoriesController loadAllStoriesForDialog " + j);
-        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
-        int i = this.a;
-        tL_stories_getPeerStories.peer = fg7.s1(i).j1(j);
-        ConnectionsManager.getInstance(i).sendRequest(tL_stories_getPeerStories, new cw2(this, j, (byte) 6));
-    }
-
-    public final void R() {
-        if (this.P || this.O) {
+        if (ddbVar.g) {
+            this.K = ddbVar.e;
             return;
         }
-        this.P = true;
-        TLRPC.TL_contacts_getBlocked tL_contacts_getBlocked = new TLRPC.TL_contacts_getBlocked();
-        tL_contacts_getBlocked.my_stories_from = true;
-        tL_contacts_getBlocked.offset = this.L.size();
-        tL_contacts_getBlocked.limit = 25;
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_getBlocked, new hab(this, (byte) 1));
+        TLRPC.InputPeer inputPeer = ddbVar.v0;
+        if (inputPeer == null || (inputPeer instanceof TLRPC.TL_inputPeerSelf)) {
+            this.K = dgc.h(ebbVar.a).n;
+        } else {
+            this.K = bh3.m(inputPeer);
+        }
     }
 
-    public final void S(boolean z) {
-        String str;
-        boolean z2;
+    public final void a() {
+        ebb ebbVar = this.N;
+        int i = ebbVar.a;
+        boolean z = this.J;
+        ddb ddbVar = this.c;
         if (z) {
-            if (this.r) {
-                return;
-            }
-        } else if (this.q) {
-            return;
+            ebbVar.w.b(ddbVar);
+            ((ArrayList) ebbVar.b.f(this.K)).remove(this);
         }
-        if (this.n) {
-            return;
+        this.w = true;
+        if (ddbVar.D()) {
+            MediaController.z().d(this.F);
         }
-        boolean z3 = true;
-        if (z) {
-            this.r = true;
-        } else {
-            this.q = true;
+        ud4.H(i).b(this.e, false);
+        if (this.x >= 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(this.x, true);
         }
-        TL_stories.TL_stories_getAllStories tL_stories_getAllStories = new TL_stories.TL_stories_getAllStories();
-        if (z) {
-            str = this.y;
-            z2 = this.z;
-        } else {
-            str = this.o;
-            z2 = this.p;
-        }
-        if (!TextUtils.isEmpty(str)) {
-            tL_stories_getAllStories.state = str;
-            tL_stories_getAllStories.flags |= 1;
-        }
-        if (!z2 || TextUtils.isEmpty(str)) {
-            z3 = false;
-        } else {
-            tL_stories_getAllStories.next = true;
-        }
-        tL_stories_getAllStories.include_hidden = z;
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getAllStories, new mab(this, z, tL_stories_getAllStories, z3));
+        b();
     }
 
-    public final void T() {
-        if (this.U || this.V) {
-            return;
-        }
-        this.U = true;
-        ConnectionsManager.getInstance(this.a).sendRequest(new TL_stories.TL_stories_getChatsToSend(), new hab(this, (byte) 0));
-    }
-
-    public final void U(final TL_stories.PeerStories peerStories, final boolean z) {
-        if (peerStories != null) {
-            final long n = bh3.n(peerStories.peer);
-            final long j = n * (z ? -1 : 1);
-            Long valueOf = Long.valueOf(j);
-            HashSet hashSet = this.D;
-            if (hashSet.contains(valueOf)) {
-                return;
-            }
-            ArrayList<Integer> arrayList = null;
-            for (int i = 0; i < peerStories.stories.size(); i++) {
-                if (peerStories.stories.get(i) instanceof TL_stories.TL_storyItemSkipped) {
-                    if (arrayList == null) {
-                        arrayList = new ArrayList<>();
-                    }
-                    arrayList.add(Integer.valueOf(peerStories.stories.get(i).id));
-                }
-                if (arrayList != null && arrayList.size() > 14) {
-                    break;
-                }
-            }
-            if (arrayList != null) {
-                hashSet.add(Long.valueOf(j));
-                TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
-                tL_stories_getStoriesByID.id = arrayList;
-                int i2 = this.a;
-                tL_stories_getStoriesByID.peer = fg7.s1(i2).j1(n);
-                ConnectionsManager.getInstance(i2).sendRequest(tL_stories_getStoriesByID, new RequestDelegate() { // from class: lab
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        gl.d3(new id4(dbb.this, j, z, peerStories, n, tLObject));
-                    }
-                });
-            }
-        }
-    }
-
-    public final void V() {
-        if (this.A) {
-            this.n = true;
-            iab iabVar = new iab(this, (byte) 2);
-            obb obbVar = this.k;
-            obbVar.b.a.c(new y1b(obbVar, iabVar, (byte) 20));
-        } else {
-            S(false);
-            S(true);
-        }
-        this.A = false;
-    }
-
-    public final void W(int i, long j) {
-        gl.d3(new mc2((Object) this, j, i, (byte) 7));
-    }
-
-    public final boolean X(TL_stories.PeerStories peerStories, TL_stories.StoryItem storyItem, boolean z) {
-        if (storyItem != null && peerStories != null) {
-            long n = bh3.n(peerStories.peer);
-            if (storyItem.justUploaded) {
-                storyItem.justUploaded = false;
-            }
-            int i = this.f.get(n);
-            int max = Math.max(peerStories.max_read_id, Math.max(i, storyItem.id));
-            int i2 = this.a;
-            ot7.l0.c(new et7(ot7.n(i2), n, max, (byte) 1));
-            peerStories.max_read_id = max;
-            this.f.put(n, max);
-            if (max > i) {
-                if (!z) {
-                    this.k.i(max, n);
-                }
-                TL_stories.TL_stories_readStories tL_stories_readStories = new TL_stories.TL_stories_readStories();
-                tL_stories_readStories.peer = fg7.s1(i2).j1(n);
-                tL_stories_readStories.max_id = storyItem.id;
-                ConnectionsManager.getInstance(i2).sendRequest(tL_stories_readStories, null);
-                nr7.f(i2).k(nr7.I5, new Object[0]);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void Y(long j, TL_stories.StoryItem storyItem) {
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        if (storyItem.attachPath == null) {
-            int i = this.a;
-            if (tr3.q(i).f()) {
-                TLRPC.MessageMedia messageMedia = storyItem.media;
-                boolean z = messageMedia != null && a87.J4(messageMedia.getDocument());
-                storyItem.dialogId = j;
-                TLRPC.MessageMedia messageMedia2 = storyItem.media;
-                if (z) {
-                    TLRPC.PhotoSize x = vd4.x(messageMedia2.getDocument().thumbs, 1000, false, null, false);
-                    vd4.H(i).Z(B(i, storyItem), storyItem, 0, 1);
-                    vd4.H(i).X(jq5.c(x, storyItem.media.getDocument()), storyItem, "jpg", 0, 1);
-                } else {
-                    TLRPC.Photo photo = messageMedia2 == null ? null : messageMedia2.photo;
-                    if (photo != null && (arrayList = photo.sizes) != null) {
-                        vd4.H(i).X(jq5.i(vd4.x(arrayList, ConnectionsManager.DEFAULT_DATACENTER_ID, false, null, false), photo), storyItem, "jpg", 0, 1);
-                    }
-                }
-                if (storyItem.media_areas != null) {
-                    for (int i2 = 0; i2 < Math.min(2, storyItem.media_areas.size()); i2++) {
-                        if (storyItem.media_areas.get(i2) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
-                            m99 d = m99.d(((TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i2)).reaction);
-                            if (d.f != null) {
-                                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ov6.d0(i).r.get(d.f);
-                                if (tL_availableReaction != null) {
-                                    vd4.H(i).Z(tL_availableReaction.select_animation, d, 0, 0);
-                                }
-                            } else {
-                                vl vlVar = new vl(1, i, d.g);
-                                vlVar.m = true;
-                                vlVar.u();
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    public final void Z(TL_stories.PeerStories peerStories) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= peerStories.stories.size()) {
-                break;
-            }
-            if (peerStories.stories.get(i2).id > peerStories.max_read_id) {
-                i = i2;
-                break;
-            }
-            i2++;
-        }
-        if (peerStories.stories.isEmpty()) {
-            return;
-        }
-        long n = bh3.n(peerStories.peer);
-        Y(n, peerStories.stories.get(i));
-        if (i > 0) {
-            Y(n, peerStories.stories.get(i - 1));
-        }
-        if (i < peerStories.stories.size() - 1) {
-            Y(n, peerStories.stories.get(i + 1));
-        }
-    }
-
-    public final void a(int i, long j, ArrayList arrayList) {
-        sab A = A(j, true);
-        A.getClass();
-        dbb dbbVar = A.j;
-        TL_stories.TL_updateAlbum tL_updateAlbum = new TL_stories.TL_updateAlbum();
-        int i2 = A.a;
-        tL_updateAlbum.peer = fg7.s1(i2).j1(A.b);
-        tL_updateAlbum.album_id = i;
-        tL_updateAlbum.add_stories = new ArrayList<>(arrayList.size());
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            tL_updateAlbum.add_stories.add(Integer.valueOf(((TL_stories.StoryItem) obj).id));
-        }
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList.get(i4);
-            i4++;
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj2;
-            ArrayList<Integer> arrayList2 = storyItem.albums;
-            if (arrayList2 == null) {
-                ArrayList<Integer> arrayList3 = new ArrayList<>();
-                storyItem.albums = arrayList3;
-                arrayList3.add(Integer.valueOf(i));
-            } else if (!arrayList2.contains(Integer.valueOf(i))) {
-                storyItem.albums.add(Integer.valueOf(i));
-            }
-        }
-        ConnectionsManager.getInstance(i2).sendRequest(tL_updateAlbum, null);
-        wab z = dbbVar.z(0, i, A.b, false);
-        if (z != null) {
-            z.D(arrayList, true);
-        }
-        ArrayList arrayList4 = A.h;
-        int size3 = arrayList4.size();
-        int i5 = 0;
-        while (i5 < size3) {
-            Object obj3 = arrayList4.get(i5);
-            i5++;
-            wab z2 = dbbVar.z(0, ((xab) obj3).a, A.b, false);
-            if (z2 != null) {
-                z2.E(i, tL_updateAlbum.add_stories, false);
-            }
-        }
-    }
-
-    public final void a0(TL_stories.TL_stories_allStories tL_stories_allStories, boolean z, boolean z2, boolean z3) {
-        ArrayList<TL_stories.StoryItem> arrayList;
-        ArrayList arrayList2 = this.h;
-        ArrayList arrayList3 = this.g;
-        if (!z3) {
-            if (z) {
-                arrayList2.clear();
-            } else {
-                arrayList3.clear();
-            }
-        }
-        if (r11.a) {
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < tL_stories_allStories.peer_stories.size(); i++) {
-                if (sb.length() != 0) {
-                    sb.append(", ");
-                }
-                sb.append(bh3.n(tL_stories_allStories.peer_stories.get(i).peer));
-            }
-            ae4.b("StoriesController cache=" + z2 + " hidden=" + z + " processAllStoriesResponse {" + ((Object) sb) + "}");
-        }
-        int i2 = this.a;
-        fg7.s1(i2).j4(tL_stories_allStories.users, z2);
-        fg7.s1(i2).c4(tL_stories_allStories.chats, z2);
-        int currentTime = ConnectionsManager.getInstance(i2).getCurrentTime();
-        for (int i3 = 0; i3 < tL_stories_allStories.peer_stories.size(); i3++) {
-            TL_stories.PeerStories peerStories = tL_stories_allStories.peer_stories.get(i3);
-            long n = bh3.n(peerStories.peer);
-            int i4 = 0;
-            while (true) {
-                int size = peerStories.stories.size();
-                arrayList = peerStories.stories;
-                if (i4 >= size) {
-                    break;
-                }
-                TL_stories.StoryItem storyItem = arrayList.get(i4);
-                if ((storyItem instanceof TL_stories.TL_storyItemDeleted) || ((storyItem instanceof TL_stories.TL_storyItem) && currentTime > storyItem.expire_date && !(storyItem.media instanceof TLRPC.TL_messageMediaVideoStream))) {
-                    ot7.l0.c(new et7(ot7.n(i2), n, storyItem.id, (byte) 0));
-                    peerStories.stories.remove(i4);
-                    i4--;
-                }
-                i4++;
-            }
-            if (arrayList.isEmpty()) {
-                this.i.l(n);
-            } else {
-                d0(n, peerStories);
-                int i5 = 0;
-                while (i5 < 2) {
-                    ArrayList arrayList4 = i5 == 0 ? arrayList2 : arrayList3;
-                    int i6 = 0;
-                    while (true) {
-                        if (i6 >= arrayList4.size()) {
-                            break;
-                        }
-                        if (bh3.n(((TL_stories.PeerStories) arrayList4.get(i6)).peer) == n) {
-                            arrayList4.remove(i6);
-                            break;
-                        }
-                        i6++;
-                    }
-                    i5++;
-                }
-                if (n > 0) {
-                    TLRPC.User X1 = fg7.s1(i2).X1(Long.valueOf(n));
-                    if (X1 != null) {
-                        if (X1.stories_hidden) {
-                            d(peerStories);
-                        } else {
-                            arrayList3.add(peerStories);
-                            Z(peerStories);
-                        }
-                    }
-                } else {
-                    TLRPC.Chat M0 = fg7.s1(i2).M0(Long.valueOf(-n));
-                    if (M0 != null) {
-                        if (M0.stories_hidden) {
-                            d(peerStories);
-                        } else {
-                            arrayList3.add(peerStories);
-                            Z(peerStories);
-                        }
-                    }
-                }
-            }
-        }
-        if (!z2) {
-            ArrayList<TL_stories.PeerStories> arrayList5 = tL_stories_allStories.peer_stories;
-            jc jcVar = new jc((byte) 10);
-            obb obbVar = this.k;
-            obbVar.b.a.c(new q17(obbVar, arrayList5, z3, z, jcVar, (byte) 6));
-        }
-        zh7 zh7Var = this.K;
-        gl.r(zh7Var);
-        zh7Var.run();
-    }
-
-    public final void b(int i, long j, TL_stories.StoryItem storyItem) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(storyItem);
-        a(i, j, arrayList);
-    }
-
-    public final void b0(TL_stories.TL_updateStory tL_updateStory) {
-        TLRPC.User user;
-        if (tL_updateStory.story == null) {
-            return;
-        }
-        long n = bh3.n(tL_updateStory.peer);
-        if (n == 0) {
-            ae4.b("StoriesController can't update story dialogId == 0");
-            return;
-        }
-        byte b = 16;
-        obb obbVar = this.k;
-        if (n > 0) {
-            user = fg7.s1(this.a).X1(Long.valueOf(n));
-            if (user != null && (N(user) || user.self)) {
-                obbVar.b.a.c(new y1b(obbVar, tL_updateStory, b));
-            }
-        } else {
-            obbVar.b.a.c(new y1b(obbVar, tL_updateStory, b));
-            user = null;
-        }
-        gl.d3(new p59((Object) this, n, (TLObject) tL_updateStory, (Object) user, (byte) 10));
-    }
-
-    public final void c(long j, cbb cbbVar, gl6 gl6Var, boolean z) {
-        ArrayList arrayList = (ArrayList) gl6Var.f(j);
-        if (z && (arrayList == null || arrayList.isEmpty())) {
-            this.d = 0;
-        }
-        if (arrayList == null) {
-            arrayList = of4.t(gl6Var, j);
-        }
-        arrayList.add(cbbVar);
-    }
-
-    public final void c0(long j, TL_stories.PeerStories peerStories) {
-        d0(j, peerStories);
-        byte b = 1;
-        obb obbVar = this.k;
-        int i = this.a;
-        if (j <= 0) {
-            if (ae2.j0(fg7.s1(i).M0(Long.valueOf(-j)))) {
-                obbVar.b.a.c(new nbb(obbVar, peerStories, b));
-            }
-        } else {
-            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
-            if (N(X1) || X1.self) {
-                obbVar.b.a.c(new nbb(obbVar, peerStories, b));
-            }
-        }
-    }
-
-    public final void d(TL_stories.PeerStories peerStories) {
+    public final void b() {
+        LongSparseArray longSparseArray;
+        vr0 vr0Var;
+        LongSparseArray longSparseArray2;
+        LongSparseArray longSparseArray3;
+        vr0 vr0Var2;
+        LongSparseArray longSparseArray4;
+        HashMap hashMap;
         ArrayList arrayList;
-        long n = bh3.n(peerStories.peer);
-        int i = this.a;
-        if (n == bgc.h(i).e()) {
-            return;
+        ebb ebbVar = this.N;
+        int i = ebbVar.a;
+        or7.f(i).n(this, or7.U1);
+        or7.f(i).n(this, or7.V1);
+        or7.f(i).n(this, or7.W1);
+        or7.f(i).n(this, or7.c2);
+        or7.f(i).n(this, or7.a2);
+        or7.f(i).n(this, or7.b2);
+        boolean z = this.J;
+        long j = this.K;
+        if (!z && (arrayList = (ArrayList) ebbVar.b.f(j)) != null) {
+            arrayList.remove(this);
         }
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            arrayList = this.h;
-            if (i2 >= arrayList.size()) {
-                break;
+        ArrayList arrayList2 = (ArrayList) ebbVar.c.f(j);
+        if (arrayList2 != null) {
+            arrayList2.remove(this);
+            if (arrayList2.isEmpty()) {
+                ebbVar.d = 0;
+            } else {
+                ebbVar.d++;
             }
-            if (bh3.n(((TL_stories.PeerStories) arrayList.get(i2)).peer) == n) {
-                z = true;
-            }
-            i2++;
         }
-        if (!z) {
-            arrayList.add(peerStories);
+        boolean z2 = this.b;
+        ddb ddbVar = this.c;
+        if (z2 && (hashMap = (HashMap) ebbVar.e.f(j)) != null) {
+            hashMap.remove(Integer.valueOf(ddbVar.f));
         }
-        fg7.s1(i).B();
-    }
-
-    public final void d0(long j, TL_stories.PeerStories peerStories) {
-        ArrayList<TL_stories.StoryItem> arrayList;
-        ArrayList<TL_stories.StoryItem> arrayList2;
-        gl6 gl6Var = this.i;
-        TL_stories.PeerStories peerStories2 = (TL_stories.PeerStories) gl6Var.f(j);
-        if (peerStories2 != null && (arrayList = peerStories2.stories) != null && !arrayList.isEmpty() && peerStories != null && (arrayList2 = peerStories.stories) != null && !arrayList2.isEmpty()) {
-            for (int i = 0; i < peerStories.stories.size(); i++) {
-                if (peerStories.stories.get(i) instanceof TL_stories.TL_storyItemSkipped) {
-                    int i2 = peerStories.stories.get(i).id;
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= peerStories2.stories.size()) {
-                            break;
+        if (this.M != null) {
+            xab z3 = ebbVar.z(4, -1, this.K, false);
+            if (ddbVar == null || !ddbVar.g) {
+                if (z3 instanceof rab) {
+                    ((rab) z3).I(this.M);
+                }
+                String str = ddbVar.K0;
+                TL_bots.botPreviewMedia botpreviewmedia = this.M;
+                LongSparseArray longSparseArray5 = vr0.G;
+                if (longSparseArray5 != null && (longSparseArray2 = (LongSparseArray) longSparseArray5.get(i)) != null) {
+                    rab rabVar = (rab) longSparseArray2.get(j);
+                    int i2 = rabVar.c;
+                    ArrayList arrayList3 = rabVar.G;
+                    if (i2 == i) {
+                        if (TextUtils.equals(rabVar.E, str)) {
+                            rabVar.I(botpreviewmedia);
+                        } else if (!TextUtils.isEmpty(str) && !arrayList3.contains(str)) {
+                            arrayList3.add(str);
+                            uab uabVar = rabVar.q;
+                            gl.r(uabVar);
+                            gl.d3(uabVar);
                         }
-                        if (peerStories2.stories.get(i3).id == i2 && (peerStories2.stories.get(i3) instanceof TL_stories.TL_storyItem)) {
-                            peerStories.stories.set(i, peerStories2.stories.get(i3));
-                            break;
+                    }
+                }
+                LongSparseArray longSparseArray6 = vr0.F;
+                if (longSparseArray6 != null && (longSparseArray = (LongSparseArray) longSparseArray6.get(i)) != null && (vr0Var = (vr0) longSparseArray.get(j)) != null) {
+                    ArrayList arrayList4 = vr0Var.f;
+                    for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+                        rab rabVar2 = (rab) arrayList4.get(i3);
+                        if (rabVar2.c == i && TextUtils.equals(rabVar2.E, str)) {
+                            rabVar2.I(botpreviewmedia);
                         }
-                        i3++;
+                    }
+                }
+            } else {
+                if (z3 instanceof rab) {
+                    ((rab) z3).G(ddbVar.L0, this.M);
+                }
+                String str2 = ddbVar.K0;
+                TLRPC.InputMedia inputMedia = ddbVar.L0;
+                TL_bots.botPreviewMedia botpreviewmedia2 = this.M;
+                LongSparseArray longSparseArray7 = vr0.G;
+                if (longSparseArray7 != null && (longSparseArray4 = (LongSparseArray) longSparseArray7.get(i)) != null) {
+                    rab rabVar3 = (rab) longSparseArray4.get(j);
+                    int i4 = rabVar3.c;
+                    ArrayList arrayList5 = rabVar3.G;
+                    if (i4 == i) {
+                        if (TextUtils.equals(rabVar3.E, str2)) {
+                            rabVar3.G(inputMedia, botpreviewmedia2);
+                        } else if (!TextUtils.isEmpty(str2) && !arrayList5.contains(str2)) {
+                            arrayList5.add(str2);
+                            uab uabVar2 = rabVar3.q;
+                            gl.r(uabVar2);
+                            gl.d3(uabVar2);
+                        }
+                    }
+                }
+                LongSparseArray longSparseArray8 = vr0.F;
+                if (longSparseArray8 != null && (longSparseArray3 = (LongSparseArray) longSparseArray8.get(i)) != null && (vr0Var2 = (vr0) longSparseArray3.get(j)) != null) {
+                    ArrayList arrayList6 = vr0Var2.f;
+                    for (int i5 = 0; i5 < arrayList6.size(); i5++) {
+                        rab rabVar4 = (rab) arrayList6.get(i5);
+                        if (rabVar4.c == i && TextUtils.equals(rabVar4.E, str2)) {
+                            rabVar4.G(inputMedia, botpreviewmedia2);
+                        }
                     }
                 }
             }
+            this.M = null;
         }
-        gl6Var.k(j, peerStories);
+        or7.f(i).k(or7.y5, new Object[0]);
+        if (ddbVar != null && !ddbVar.h && !this.d) {
+            ddbVar.i(false);
+            this.d = true;
+        }
+        or7.e().k(or7.E5, this.e);
     }
 
-    public final void e0(int i, long j, ArrayList arrayList) {
-        sab A = A(j, true);
-        A.getClass();
-        dbb dbbVar = A.j;
-        TL_stories.TL_updateAlbum tL_updateAlbum = new TL_stories.TL_updateAlbum();
-        int i2 = A.a;
-        tL_updateAlbum.peer = fg7.s1(i2).j1(A.b);
-        tL_updateAlbum.album_id = i;
-        tL_updateAlbum.delete_stories = new ArrayList<>(arrayList.size());
-        int size = arrayList.size();
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList.get(i4);
-            i4++;
-            tL_updateAlbum.delete_stories.add(Integer.valueOf(((TL_stories.StoryItem) obj).id));
-        }
-        int size2 = arrayList.size();
-        int i5 = 0;
-        while (i5 < size2) {
-            Object obj2 = arrayList.get(i5);
-            i5++;
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj2;
-            ArrayList<Integer> arrayList2 = storyItem.albums;
-            if (arrayList2 != null) {
-                arrayList2.remove(Integer.valueOf(i));
-                if (storyItem.albums.isEmpty()) {
-                    storyItem.albums = null;
-                }
-            }
-        }
-        ConnectionsManager.getInstance(i2).sendRequest(tL_updateAlbum, null);
-        wab z = dbbVar.z(0, i, A.b, false);
-        if (z != null) {
-            z.A(arrayList);
-        }
-        ArrayList arrayList3 = A.h;
-        int size3 = arrayList3.size();
-        while (i3 < size3) {
-            Object obj3 = arrayList3.get(i3);
-            i3++;
-            wab z2 = dbbVar.z(0, ((xab) obj3).a, A.b, false);
-            if (z2 != null) {
-                z2.E(i, tL_updateAlbum.delete_stories, true);
-            }
-        }
-    }
-
-    public final void f(TL_stories.PeerStories peerStories) {
-        TLRPC.Chat M0;
-        ArrayList arrayList;
-        boolean z;
-        boolean z2;
-        ArrayList arrayList2;
-        long n = bh3.n(peerStories.peer);
-        TLRPC.User user = null;
-        int i = this.a;
-        if (n > 0) {
-            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(n));
-            if (X1 == null) {
-                ae4.b("StoriesController can't apply story user == null");
-                return;
-            } else {
-                user = X1;
-                M0 = null;
-            }
-        } else {
-            M0 = fg7.s1(i).M0(Long.valueOf(-n));
-            if (M0 == null) {
-                ae4.b("StoriesController can't apply story chat == null");
-                return;
-            }
-        }
-        int i2 = 0;
-        while (true) {
-            arrayList = this.g;
-            z = true;
-            if (i2 >= arrayList.size()) {
-                z2 = false;
-                break;
-            } else {
-                if (bh3.n(((TL_stories.PeerStories) arrayList.get(i2)).peer) == n) {
-                    arrayList.remove(i2);
-                    z2 = true;
-                    break;
-                }
-                i2++;
-            }
-        }
-        int i3 = 0;
-        while (true) {
-            arrayList2 = this.h;
-            if (i3 >= arrayList2.size()) {
-                break;
-            }
-            if (bh3.n(((TL_stories.PeerStories) arrayList2.get(i3)).peer) == n) {
-                arrayList2.remove(i3);
-                z2 = true;
-                break;
-            }
-            i3++;
-        }
-        if ((user == null || !user.stories_hidden) && (M0 == null || !M0.stories_hidden)) {
-            z = false;
-        }
-        if (r11.a) {
-            ae4.b("StoriesController move user stories to first hidden=" + z + " did=" + n);
-        }
-        if (z) {
-            arrayList2.add(0, peerStories);
-        } else {
-            arrayList.add(0, peerStories);
-        }
-        if (!z2) {
-            Q(n);
-        }
-        fg7.s1(i).B();
-    }
-
-    public final void f0(int i, long j, shc shcVar) {
-        TL_stories.PeerStories x = x(j);
-        if (x != null) {
-            for (int i2 = 0; i2 < x.stories.size(); i2++) {
-                if (x.stories.get(i2).id == i && !(x.stories.get(i2) instanceof TL_stories.TL_storyItemSkipped)) {
-                    shcVar.a(x.stories.get(i2));
-                    return;
-                }
-            }
-        }
-        long j2 = (i + j) << 12;
-        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.E.f(j2);
-        if (storyItem != null) {
-            shcVar.a(storyItem);
-            return;
-        }
-        TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
-        tL_stories_getStoriesByID.id.add(Integer.valueOf(i));
-        int i3 = this.a;
-        tL_stories_getStoriesByID.peer = fg7.s1(i3).j1(j);
-        ConnectionsManager.getInstance(i3).sendRequest(tL_stories_getStoriesByID, new oab(this, j2, shcVar));
-    }
-
-    public final boolean g(long j) {
-        TLRPC.Chat M0;
-        if (j >= 0 || (M0 = fg7.s1(this.a).M0(Long.valueOf(-j))) == null) {
-            return false;
-        }
-        if (M0.creator) {
-            return true;
-        }
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = M0.admin_rights;
-        return tL_chatAdminRights != null && tL_chatAdminRights.edit_stories;
-    }
-
-    public final void g0(long j, boolean z) {
-        LongSparseIntArray longSparseIntArray = this.j;
-        if (z) {
-            longSparseIntArray.put(j, 1);
-        } else {
-            longSparseIntArray.delete(j);
-        }
-    }
-
-    public final boolean h(long j) {
-        return bgc.h(this.a).e() == j || g(j);
-    }
-
-    public final void h0(TL_stories.TL_storiesStealthMode tL_storiesStealthMode) {
-        this.B = tL_storiesStealthMode;
-        int i = this.a;
-        nr7.f(i).k(nr7.G5, new Object[0]);
-        SharedPreferences.Editor edit = fg7.s1(i).Y3.edit();
-        if (tL_storiesStealthMode == null) {
-            edit.remove("stories_stealth_mode").apply();
-            return;
-        }
-        SerializedData serializedData = new SerializedData(tL_storiesStealthMode.getObjectSize());
-        tL_storiesStealthMode.serializeToStream(serializedData);
-        edit.putString("stories_stealth_mode", Utilities.f(serializedData.toByteArray())).apply();
-    }
-
-    public final boolean i(long j) {
-        TLRPC.User X1;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        int i = this.a;
-        if (j >= 0) {
-            return j > 0 && (X1 = fg7.s1(i).X1(Long.valueOf(j))) != null && X1.bot && X1.bot_can_edit;
-        }
-        TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-j));
-        if (M0 == null || !ae2.R(M0)) {
-            return false;
-        }
-        return M0.creator || ((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.post_stories);
-    }
-
-    public final void i0(long j, TL_stories.StoryItem storyItem, m99 m99Var) {
-        if (storyItem == null) {
-            return;
-        }
-        TL_stories.TL_stories_sendReaction tL_stories_sendReaction = new TL_stories.TL_stories_sendReaction();
-        tL_stories_sendReaction.story_id = storyItem.id;
-        int i = this.a;
-        tL_stories_sendReaction.peer = fg7.s1(i).j1(j);
-        if (m99Var == null) {
-            tL_stories_sendReaction.reaction = new TLRPC.TL_reactionEmpty();
-            storyItem.flags &= -32769;
-            storyItem.sent_reaction = null;
-        } else if (m99Var.g != 0) {
-            TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
-            tL_reactionCustomEmoji.document_id = m99Var.g;
-            tL_stories_sendReaction.reaction = tL_reactionCustomEmoji;
-            storyItem.flags |= 32768;
-            storyItem.sent_reaction = tL_reactionCustomEmoji;
-        } else if (m99Var.f != null) {
-            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
-            tL_reactionEmoji.emoticon = m99Var.f;
-            tL_stories_sendReaction.reaction = tL_reactionEmoji;
-            storyItem.flags |= 32768;
-            storyItem.sent_reaction = tL_reactionEmoji;
-        }
-        s0(j, storyItem, false);
-        ConnectionsManager.getInstance(i).sendRequest(tL_stories_sendReaction, new ag2((byte) 0));
-    }
-
-    public final void j(long j, shc shcVar, boolean z, ysb ysbVar) {
-        TL_stories.TL_stories_canSendStory tL_stories_canSendStory = new TL_stories.TL_stories_canSendStory();
-        int i = this.a;
-        tL_stories_canSendStory.peer = fg7.s1(i).j1(j);
-        ConnectionsManager.getInstance(i).sendRequest(tL_stories_canSendStory, new dt0((Object) this, z, j, (Object) shcVar, (Object) ysbVar, (byte) 4), 1024);
-    }
-
-    public final void k(ArrayList arrayList) {
-        int i;
-        ArrayList<TL_stories.StoryItem> arrayList2;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            int size = arrayList.size();
-            i = this.a;
-            if (i2 >= size) {
-                break;
-            }
-            TL_stories.PeerStories peerStories = (TL_stories.PeerStories) arrayList.get(i2);
-            long n = bh3.n(peerStories.peer);
-            int i3 = 0;
-            while (true) {
-                int size2 = peerStories.stories.size();
-                arrayList2 = peerStories.stories;
-                if (i3 >= size2) {
-                    break;
-                }
-                if (tbb.w(i, arrayList2.get(i3))) {
-                    peerStories.stories.remove(i3);
-                    i3--;
-                }
-                i3++;
-            }
-            if (arrayList2.isEmpty() && !L(n)) {
-                this.i.l(n);
-                arrayList.remove(peerStories);
-                z = true;
-            }
-            i2++;
-        }
-        if (z) {
-            nr7.f(i).k(nr7.y5, new Object[0]);
-        }
-    }
-
-    public final void l(TL_stories.PeerStories peerStories) {
-        if (peerStories == null || peerStories.stories == null) {
-            return;
-        }
-        int i = 0;
-        while (i < peerStories.stories.size()) {
-            if (tbb.w(this.a, peerStories.stories.get(i))) {
-                peerStories.stories.remove(i);
-                i--;
-            }
-            i++;
-        }
-        peerStories.checkedExpired = true;
-    }
-
-    public final void l0(long j, boolean z, boolean z2) {
-        TL_stories.PeerStories peerStories;
-        ArrayList arrayList = this.h;
-        ArrayList arrayList2 = this.g;
-        if (z) {
-            arrayList2 = arrayList;
-            arrayList = arrayList2;
-        }
-        byte b = 0;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                peerStories = null;
-                break;
-            } else {
-                if (bh3.n(((TL_stories.PeerStories) arrayList.get(i)).peer) == j) {
-                    peerStories = (TL_stories.PeerStories) arrayList.remove(i);
-                    break;
-                }
-                i++;
-            }
-        }
-        if (peerStories != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 >= arrayList2.size()) {
-                    arrayList2.add(0, peerStories);
-                    zh7 zh7Var = this.K;
-                    gl.r(zh7Var);
-                    zh7Var.run();
-                    break;
-                }
-                if (bh3.n(((TL_stories.PeerStories) arrayList2.get(i2)).peer) == j) {
-                    break;
-                } else {
-                    i2++;
-                }
-            }
-        }
-        int i3 = this.a;
-        nr7.f(i3).k(nr7.y5, new Object[0]);
-        fg7.s1(i3).B();
-        if (z2) {
-            if (j >= 0) {
-                TLRPC.User X1 = fg7.s1(i3).X1(Long.valueOf(j));
-                X1.stories_hidden = z;
-                vi7.a0(i3).n1(Collections.singletonList(X1), null, false, true);
-                fg7.s1(i3).i4(X1, false, false);
-            } else {
-                TLRPC.Chat M0 = fg7.s1(i3).M0(Long.valueOf(-j));
-                M0.stories_hidden = z;
-                vi7.a0(i3).n1(null, Collections.singletonList(M0), false, true);
-                fg7.s1(i3).a4(M0, false);
-            }
-            TL_stories.TL_stories_togglePeerStoriesHidden tL_stories_togglePeerStoriesHidden = new TL_stories.TL_stories_togglePeerStoriesHidden();
-            tL_stories_togglePeerStoriesHidden.peer = fg7.s1(i3).j1(j);
-            tL_stories_togglePeerStoriesHidden.hidden = z;
-            ConnectionsManager.getInstance(i3).sendRequest(tL_stories_togglePeerStoriesHidden, new ag2(b));
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0094  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean m(TLRPC.TL_error tL_error) {
-        boolean z;
-        String str;
-        int i = this.a;
-        if (tL_error != null && (str = tL_error.text) != null) {
-            long j = 0;
-            z = true;
-            if (str.startsWith("STORY_SEND_FLOOD_WEEKLY_")) {
-                try {
-                    j = Long.parseLong(tL_error.text.substring(24));
-                } catch (Exception unused) {
-                }
-                this.S = new vx(2, 0, j);
-            } else if (tL_error.text.startsWith("STORY_SEND_FLOOD_MONTHLY_")) {
-                try {
-                    j = Long.parseLong(tL_error.text.substring(25));
-                } catch (Exception unused2) {
-                }
-                this.S = new vx(3, 0, j);
-            } else if (tL_error.text.equals("STORIES_TOO_MUCH")) {
-                this.S = new vx(1, 0, 0L);
-            } else if (tL_error.text.equals("PREMIUM_ACCOUNT_REQUIRED")) {
-                fg7 s1 = fg7.s1(i);
-                if ("enabled".equals(s1.S3)) {
-                    SharedPreferences.Editor edit = s1.Y3.edit();
-                    s1.S3 = "premium";
-                    edit.putString("storiesPosting", "premium").apply();
-                    nr7.f(i).k(nr7.a3, new Object[0]);
-                }
-            }
-            if (z) {
-                nr7.f(i).k(nr7.c3, new Object[0]);
-            }
-            return z;
-        }
-        z = false;
-        if (z) {
-        }
-        return z;
-    }
-
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0164, code lost:
+    
+        if (r1.isEmpty() == false) goto L70;
+     */
     /* JADX WARN: Multi-variable type inference failed */
-    public final void m0(long j, boolean z, boolean z2) {
-        TLRPC.TL_contacts_unblock tL_contacts_unblock;
-        int i = this.a;
-        TLRPC.InputPeer j1 = fg7.s1(i).j1(j);
-        if (j1 instanceof TLRPC.TL_inputPeerEmpty) {
-            return;
-        }
-        this.M.k(j, Boolean.valueOf(z));
-        Long valueOf = Long.valueOf(j);
-        HashSet hashSet = this.L;
-        if (hashSet.contains(valueOf) != z) {
-            if (z) {
-                hashSet.add(Long.valueOf(j));
-                this.N++;
-            } else {
-                hashSet.remove(Long.valueOf(j));
-                this.N--;
-            }
-        }
-        if (z2) {
-            if (z) {
-                TLRPC.TL_contacts_block tL_contacts_block = new TLRPC.TL_contacts_block();
-                tL_contacts_block.my_stories_from = true;
-                tL_contacts_block.id = j1;
-                tL_contacts_unblock = tL_contacts_block;
-            } else {
-                TLRPC.TL_contacts_unblock tL_contacts_unblock2 = new TLRPC.TL_contacts_unblock();
-                tL_contacts_unblock2.my_stories_from = true;
-                tL_contacts_unblock2.id = j1;
-                tL_contacts_unblock = tL_contacts_unblock2;
-            }
-            ConnectionsManager.getInstance(i).sendRequest(tL_contacts_unblock, null);
-        }
-        nr7.f(i).k(nr7.b3, new Object[0]);
-    }
-
-    public final vx n() {
-        ArrayList<TL_stories.StoryItem> arrayList;
-        int i = this.a;
-        int f = bgc.h(i).p() ? fg7.s1(i).l4.F1.f() : fg7.s1(i).l4.E1.f();
-        ArrayList arrayList2 = (ArrayList) this.c.f(bgc.h(i).e());
-        int size = arrayList2 == null ? 0 : arrayList2.size();
-        TL_stories.PeerStories x = x(bgc.h(i).e());
-        if (x != null && (arrayList = x.stories) != null) {
-            size += arrayList.size();
-        }
-        if (size >= f) {
-            return new vx(1, 0, 0L);
-        }
-        if (this.R) {
-            return this.S;
-        }
-        TL_stories.TL_stories_canSendStory tL_stories_canSendStory = new TL_stories.TL_stories_canSendStory();
-        tL_stories_canSendStory.peer = fg7.s1(i).j1(bgc.h(i).e());
-        ConnectionsManager.getInstance(i).sendRequest(tL_stories_canSendStory, new hab(this, (byte) 5), 1024);
-        return null;
-    }
-
-    public final void n0(long j, List list) {
+    /* JADX WARN: Removed duplicated region for block: B:128:0x0298  */
+    /* JADX WARN: Removed duplicated region for block: B:173:0x0194  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0078  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0128  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x0187  */
+    /* JADX WARN: Removed duplicated region for block: B:78:0x01a8  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(TLRPC.InputFile inputFile) {
+        TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto;
+        boolean z;
+        TL_stories.TL_stories_sendStory tL_stories_sendStory;
+        TL_stories.TL_stories_sendStory tL_stories_sendStory2;
+        CharSequence charSequence;
         ArrayList arrayList;
-        StringBuilder o = yo8.o(j, "updateDeletedStoriesInLists ", " storyItems[");
-        o.append(list.size());
-        o.append("] {");
-        o.append(j0(list));
-        o.append("}");
-        ae4.b(o.toString());
-        wab z = z(0, -1, j, false);
-        wab z2 = z(1, -1, j, false);
-        if (z != null) {
-            z.A(list);
-        }
-        if (z2 != null) {
-            z2.A(list);
-        }
-        int i = 0;
-        sab A = A(j, false);
-        if (A == null || (arrayList = A.h) == null) {
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto2;
+        int i = this.N.a;
+        if (this.w) {
             return;
         }
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wab z3 = z(0, ((xab) obj).a, j, false);
-            if (z3 != null) {
-                z3.A(list);
+        ddb ddbVar = this.c;
+        ddbVar.getClass();
+        ArrayList arrayList2 = ddbVar.F0;
+        byte b = 0;
+        if (ddbVar.n && !ddbVar.j && (messageMedia = ddbVar.t) != null) {
+            if (messageMedia instanceof TLRPC.TL_messageMediaDocument) {
+                TLRPC.TL_inputMediaDocument tL_inputMediaDocument = new TLRPC.TL_inputMediaDocument();
+                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                TLRPC.MessageMedia messageMedia2 = ddbVar.t;
+                TLRPC.Document document = messageMedia2.document;
+                tL_inputDocument.id = document.id;
+                tL_inputDocument.access_hash = document.access_hash;
+                tL_inputDocument.file_reference = document.file_reference;
+                tL_inputMediaDocument.id = tL_inputDocument;
+                tL_inputMediaDocument.spoiler = messageMedia2.spoiler;
+                tL_inputMediaPhoto2 = tL_inputMediaDocument;
+            } else if (messageMedia instanceof TLRPC.TL_messageMediaPhoto) {
+                TLRPC.TL_inputMediaPhoto tL_inputMediaPhoto3 = new TLRPC.TL_inputMediaPhoto();
+                TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+                TLRPC.Photo photo = ddbVar.t.photo;
+                tL_inputPhoto.id = photo.id;
+                tL_inputPhoto.access_hash = photo.access_hash;
+                tL_inputPhoto.file_reference = photo.file_reference;
+                tL_inputMediaPhoto3.id = tL_inputPhoto;
+                tL_inputMediaPhoto2 = tL_inputMediaPhoto3;
             }
-        }
-    }
-
-    public final void o(int i, long j) {
-        String str = "236:" + j + ":" + i;
-        HashSet hashSet = this.W;
-        if (hashSet.contains(str) || this.t.contains(str)) {
-            return;
-        }
-        hashSet.add(str);
-        TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
-        int i2 = this.a;
-        tL_stories_getStoriesByID.peer = fg7.s1(i2).j1(j);
-        tL_stories_getStoriesByID.id.add(Integer.valueOf(i));
-        ConnectionsManager.getInstance(i2).sendRequest(tL_stories_getStoriesByID, new fg((Object) this, i, (Object) str, j, (byte) 7));
-    }
-
-    public final void o0(long j, List list, boolean z) {
-        TL_stories.PeerStories peerStories;
-        boolean z2;
-        int i = this.a;
-        if (j > 0) {
-            TLRPC.UserFull Y1 = fg7.s1(i).Y1(j);
-            if (Y1 == null) {
-                return;
-            }
-            if (Y1.stories == null) {
-                if (!z) {
-                    return;
-                }
-                TL_stories.TL_peerStories tL_peerStories = new TL_stories.TL_peerStories();
-                Y1.stories = tL_peerStories;
-                tL_peerStories.peer = fg7.s1(i).y1(j);
-                Y1.stories.max_read_id = w(j);
-            }
-            peerStories = Y1.stories;
-        } else {
-            TLRPC.ChatFull N0 = fg7.s1(i).N0(-j);
-            if (N0 == null) {
-                return;
-            }
-            if (N0.stories == null) {
-                if (!z) {
-                    return;
-                }
-                TL_stories.TL_peerStories tL_peerStories2 = new TL_stories.TL_peerStories();
-                N0.stories = tL_peerStories2;
-                tL_peerStories2.peer = fg7.s1(i).y1(j);
-                N0.stories.max_read_id = w(j);
-            }
-            peerStories = N0.stories;
-        }
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) list.get(i2);
-            int i3 = 0;
-            while (true) {
-                if (i3 >= peerStories.stories.size()) {
-                    z2 = false;
-                    break;
-                }
-                if (peerStories.stories.get(i3).id == storyItem.id) {
-                    boolean z3 = storyItem instanceof TL_stories.TL_storyItemDeleted;
-                    ArrayList<TL_stories.StoryItem> arrayList = peerStories.stories;
-                    z2 = true;
-                    if (z3) {
-                        arrayList.remove(i3);
-                    } else {
-                        TL_stories.StoryItem storyItem2 = arrayList.get(i3);
-                        storyItem = e(storyItem2, storyItem);
-                        peerStories.stories.set(i3, storyItem);
-                        if (storyItem.attachPath == null) {
-                            storyItem.attachPath = storyItem2.attachPath;
+            z = true;
+            tL_inputMediaPhoto = tL_inputMediaPhoto2;
+            TLRPC.InputMedia inputMedia = tL_inputMediaPhoto;
+            inputMedia = tL_inputMediaPhoto;
+            if (tL_inputMediaPhoto == null && inputFile != null) {
+                if (ddbVar.D()) {
+                    TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
+                    tL_inputMediaUploadedPhoto.file = inputFile;
+                    MimeTypeMap singleton = MimeTypeMap.getSingleton();
+                    int lastIndexOf = this.e.lastIndexOf(46);
+                    tL_inputMediaUploadedPhoto.mime_type = singleton.getMimeTypeFromExtension(lastIndexOf != -1 ? this.e.substring(lastIndexOf + 1).toLowerCase() : "txt");
+                    ArrayList arrayList3 = ddbVar.U0;
+                    inputMedia = tL_inputMediaUploadedPhoto;
+                    if (arrayList3 != null) {
+                        if (arrayList3.isEmpty()) {
+                            ArrayList arrayList4 = ddbVar.V0;
+                            inputMedia = tL_inputMediaUploadedPhoto;
+                            if (arrayList4 != null) {
+                                inputMedia = tL_inputMediaUploadedPhoto;
+                            }
                         }
-                        if (storyItem.firstFramePath == null) {
-                            storyItem.firstFramePath = storyItem2.firstFramePath;
+                        tL_inputMediaUploadedPhoto.flags |= 1;
+                        ArrayList arrayList5 = ddbVar.V0;
+                        if (arrayList5 != null) {
+                            tL_inputMediaUploadedPhoto.stickers.addAll(arrayList5);
                         }
-                        m00.q(storyItem.id, new StringBuilder("StoriesController update story for full peer storyId="));
+                        tL_inputMediaUploadedPhoto.stickers = new ArrayList<>(ddbVar.U0);
+                        inputMedia = tL_inputMediaUploadedPhoto;
                     }
                 } else {
-                    i3++;
-                }
-            }
-            if (!z2) {
-                if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    m00.q(storyItem.id, new StringBuilder("StoriesController story is not found, but already deleted storyId="));
-                } else if (z) {
-                    m00.q(storyItem.id, new StringBuilder("StoriesController add new story for full peer storyId="));
-                    peerStories.stories.add(storyItem);
-                    peerStories.checkedExpired = false;
-                }
-            }
-        }
-    }
-
-    public final void p() {
-        this.s = false;
-        this.y = "";
-        this.o = "";
-        this.l.edit().putBoolean("stories_loaded", false).remove("last_stories_state").putBoolean("stories_loaded_hidden", false).remove("last_stories_state_hidden").putBoolean("read_loaded", false).apply();
-        is3 is3Var = this.w;
-        Objects.requireNonNull(is3Var);
-        gl.d3(new hoa((Object) is3Var, (byte) 25));
-        V();
-        if (this.s) {
-            return;
-        }
-        ConnectionsManager.getInstance(this.a).sendRequest(new TL_stories.TL_stories_getAllReadPeerStories(), new hab(this, (byte) 4));
-    }
-
-    public final void p0(long j, TL_stories.PeerStories peerStories) {
-        TL_stories.PeerStories peerStories2;
-        if (peerStories == null || (peerStories2 = (TL_stories.PeerStories) this.i.f(j)) == null) {
-            return;
-        }
-        ae4.b("StoriesController update stories from full peer " + j);
-        for (int i = 0; i < peerStories2.stories.size(); i++) {
-            if (peerStories2.stories.get(i) instanceof TL_stories.TL_storyItemSkipped) {
-                int i2 = peerStories2.stories.get(i).id;
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= peerStories.stories.size()) {
-                        break;
-                    }
-                    if (peerStories.stories.get(i3).id == i2 && (peerStories.stories.get(i3) instanceof TL_stories.TL_storyItem)) {
-                        peerStories2.stories.set(i, peerStories.stories.get(i3));
-                        break;
-                    }
-                    i3++;
-                }
-            }
-        }
-    }
-
-    public final void q(long j, String str, shc shcVar) {
-        sab A = A(j, true);
-        int i = A.a;
-        if (A.i) {
-            return;
-        }
-        A.i = true;
-        TL_stories.TL_createAlbum tL_createAlbum = new TL_stories.TL_createAlbum();
-        tL_createAlbum.peer = fg7.s1(i).j1(A.b);
-        tL_createAlbum.title = str;
-        ConnectionsManager.getInstance(i).sendRequest(tL_createAlbum, new fxa(A, shcVar, (byte) 10));
-    }
-
-    public final void q0(long j, List list, boolean z) {
-        ArrayList arrayList;
-        StringBuilder o = yo8.o(j, "updateStoriesInLists ", " storyItems[");
-        o.append(list.size());
-        o.append("] {");
-        o.append(j0(list));
-        o.append("}");
-        ae4.b(o.toString());
-        wab z2 = z(0, -1, j, false);
-        wab z3 = z(1, -1, j, false);
-        if (z2 != null) {
-            z2.D(list, z);
-        }
-        if (z3 != null) {
-            z3.D(list, z);
-        }
-        ArrayList arrayList2 = this.I;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            ((rab) obj).D(list, z);
-        }
-        sab A = A(j, false);
-        if (A == null || (arrayList = A.h) == null) {
-            return;
-        }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            wab z4 = z(0, ((xab) obj2).a, j, false);
-            if (z4 != null) {
-                z4.D(list, z);
-            }
-        }
-    }
-
-    public final void r(ArrayList arrayList, long j) {
-        TLRPC.ChatFull N0;
-        TL_stories.PeerStories peerStories;
-        TLRPC.UserFull Y1;
-        TL_stories.TL_stories_deleteStories tL_stories_deleteStories = new TL_stories.TL_stories_deleteStories();
-        int i = this.a;
-        tL_stories_deleteStories.peer = fg7.s1(i).j1(j);
-        gl6 gl6Var = this.i;
-        TL_stories.PeerStories peerStories2 = (TL_stories.PeerStories) gl6Var.f(j);
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
-            if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
-                if (peerStories2 != null) {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= peerStories2.stories.size()) {
-                            break;
-                        }
-                        if (peerStories2.stories.get(i3).id == storyItem.id) {
-                            peerStories2.stories.remove(i3);
-                            if (peerStories2.stories.isEmpty()) {
-                                gl6Var.l(j);
+                    TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
+                    tL_inputMediaUploadedDocument.file = inputFile;
+                    TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
+                    if (ddbVar.c0 != null) {
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 >= ddbVar.c0.attributes.size()) {
+                                break;
                             }
+                            if (ddbVar.c0.attributes.get(i2) instanceof TLRPC.TL_documentAttributeVideo) {
+                                tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) ddbVar.c0.attributes.get(i2);
+                                break;
+                            }
+                            i2++;
+                        }
+                    } else {
+                        oca.w(this.e, tL_documentAttributeVideo, null);
+                    }
+                    tL_inputMediaUploadedDocument.attributes.add(tL_documentAttributeVideo);
+                    tL_documentAttributeVideo.supports_streaming = true;
+                    int i3 = tL_documentAttributeVideo.flags;
+                    tL_documentAttributeVideo.flags = i3 | 4;
+                    tL_documentAttributeVideo.preload_prefix_size = (int) this.y;
+                    if (ddbVar.e0 >= 0) {
+                        tL_documentAttributeVideo.flags = i3 | 20;
+                        tL_documentAttributeVideo.video_start_ts = (r13 - (ddbVar.Z * ddbVar.h0)) / 1000.0d;
+                    }
+                    ArrayList arrayList6 = ddbVar.U0;
+                    if (arrayList6 != null && (!arrayList6.isEmpty() || ((arrayList = ddbVar.V0) != null && !arrayList.isEmpty()))) {
+                        tL_inputMediaUploadedDocument.flags |= 1;
+                        ArrayList<TLRPC.InputDocument> arrayList7 = new ArrayList<>(ddbVar.U0);
+                        tL_inputMediaUploadedDocument.stickers = arrayList7;
+                        ArrayList arrayList8 = ddbVar.V0;
+                        if (arrayList8 != null) {
+                            arrayList7.addAll(arrayList8);
+                        }
+                        tL_inputMediaUploadedDocument.attributes.add(new TLRPC.TL_documentAttributeHasStickers());
+                    }
+                    tL_inputMediaUploadedDocument.nosound_video = ddbVar.y == null && (ddbVar.Y || !ddbVar.K);
+                    tL_inputMediaUploadedDocument.mime_type = "video/mp4";
+                    inputMedia = tL_inputMediaUploadedDocument;
+                }
+            }
+            int f = (!dgc.h(i).p() ? fg7.s1(i).l4.s1 : fg7.s1(i).l4.r1).f();
+            long j = ddbVar.J0;
+            long j2 = this.K;
+            if (this.b) {
+                if (j != 0) {
+                    TL_bots.addPreviewMedia addpreviewmedia = new TL_bots.addPreviewMedia();
+                    addpreviewmedia.bot = fg7.s1(i).o1(ddbVar.J0);
+                    addpreviewmedia.media = inputMedia;
+                    addpreviewmedia.lang_code = ddbVar.K0;
+                    tL_stories_sendStory2 = addpreviewmedia;
+                } else {
+                    TL_stories.TL_stories_sendStory tL_stories_sendStory3 = new TL_stories.TL_stories_sendStory();
+                    tL_stories_sendStory3.random_id = this.a;
+                    tL_stories_sendStory3.peer = fg7.s1(i).j1(j2);
+                    tL_stories_sendStory3.media = inputMedia;
+                    tL_stories_sendStory3.privacy_rules.addAll(arrayList2);
+                    tL_stories_sendStory3.pinned = ddbVar.G0;
+                    tL_stories_sendStory3.noforwards = !ddbVar.H0;
+                    tL_stories_sendStory3.albums = ddbVar.w0 != null ? new ArrayList<>(ddbVar.w0) : null;
+                    TLRPC.InputDocument inputDocument = ddbVar.z;
+                    if (inputDocument != null) {
+                        tL_stories_sendStory3.flags |= 512;
+                        tL_stories_sendStory3.music = inputDocument;
+                    }
+                    CharSequence charSequence2 = ddbVar.C0;
+                    if (charSequence2 != null) {
+                        tL_stories_sendStory3.flags |= 3;
+                        CharSequence[] charSequenceArr = {charSequence2};
+                        if (charSequence2.length() > f) {
+                            charSequenceArr[0] = charSequenceArr[0].subSequence(0, f);
+                        }
+                        if (fg7.s1(i).l5()) {
+                            tL_stories_sendStory3.entities = nv6.d0(i).Y(charSequenceArr, true, true);
                         } else {
-                            i3++;
+                            tL_stories_sendStory3.entities.clear();
+                        }
+                        if (charSequenceArr[0].length() > f) {
+                            charSequenceArr[0] = charSequenceArr[0].subSequence(0, f);
+                        }
+                        tL_stories_sendStory3.caption = charSequenceArr[0].toString();
+                    }
+                    if (ddbVar.n) {
+                        tL_stories_sendStory3.flags |= 64;
+                        tL_stories_sendStory3.fwd_from_id = fg7.s1(i).m1(ddbVar.q);
+                        tL_stories_sendStory3.fwd_from_story = ddbVar.r;
+                        tL_stories_sendStory3.fwd_modified = !z;
+                    }
+                    int i4 = ddbVar.I0;
+                    if (i4 == Integer.MAX_VALUE) {
+                        tL_stories_sendStory3.pinned = true;
+                    } else {
+                        tL_stories_sendStory3.flags |= 8;
+                        tL_stories_sendStory3.period = i4;
+                    }
+                    tL_stories_sendStory = tL_stories_sendStory3;
+                    if (ddbVar.T0 != null) {
+                        for (int i5 = 0; i5 < ddbVar.T0.size(); i5++) {
+                            TL_stories.MediaArea mediaArea = ((tjc) ddbVar.T0.get(i5)).N;
+                            if (mediaArea != null) {
+                                tL_stories_sendStory3.media_areas.add(mediaArea);
+                            }
+                        }
+                        boolean isEmpty = tL_stories_sendStory3.media_areas.isEmpty();
+                        tL_stories_sendStory = tL_stories_sendStory3;
+                        if (!isEmpty) {
+                            tL_stories_sendStory3.flags |= 32;
+                            tL_stories_sendStory = tL_stories_sendStory3;
+                        }
+                    }
+                    tL_stories_sendStory2 = tL_stories_sendStory;
+                }
+            } else if (j != 0) {
+                TL_bots.editPreviewMedia editpreviewmedia = new TL_bots.editPreviewMedia();
+                editpreviewmedia.bot = fg7.s1(i).o1(ddbVar.J0);
+                editpreviewmedia.media = ddbVar.L0;
+                editpreviewmedia.new_media = inputMedia;
+                editpreviewmedia.lang_code = ddbVar.K0;
+                tL_stories_sendStory2 = editpreviewmedia;
+            } else {
+                TL_stories.TL_stories_editStory tL_stories_editStory = new TL_stories.TL_stories_editStory();
+                tL_stories_editStory.id = ddbVar.f;
+                tL_stories_editStory.peer = fg7.s1(i).j1(j2);
+                tL_stories_editStory.flags |= 16;
+                TLRPC.InputDocument inputDocument2 = ddbVar.z;
+                if (inputDocument2 != null) {
+                    tL_stories_editStory.music = inputDocument2;
+                } else {
+                    tL_stories_editStory.music = new TLRPC.TL_inputDocumentEmpty();
+                }
+                if (inputMedia != null && ddbVar.j) {
+                    tL_stories_editStory.flags |= 1;
+                    tL_stories_editStory.media = inputMedia;
+                }
+                if (ddbVar.k && (charSequence = ddbVar.C0) != null) {
+                    tL_stories_editStory.flags |= 2;
+                    CharSequence[] charSequenceArr2 = {charSequence};
+                    if (charSequence.length() > f) {
+                        charSequenceArr2[0] = charSequenceArr2[0].subSequence(0, f);
+                    }
+                    if (fg7.s1(i).l5()) {
+                        tL_stories_editStory.entities = nv6.d0(i).Y(charSequenceArr2, true, true);
+                    } else {
+                        tL_stories_editStory.entities.clear();
+                    }
+                    if (charSequenceArr2[0].length() > f) {
+                        charSequenceArr2[0] = charSequenceArr2[0].subSequence(0, f);
+                    }
+                    tL_stories_editStory.caption = charSequenceArr2[0].toString();
+                }
+                if (ddbVar.l) {
+                    tL_stories_editStory.flags |= 4;
+                    tL_stories_editStory.privacy_rules.addAll(arrayList2);
+                }
+                ArrayList arrayList9 = ddbVar.m;
+                if (arrayList9 != null) {
+                    tL_stories_editStory.media_areas.addAll(arrayList9);
+                }
+                if (ddbVar.T0 != null) {
+                    for (int i6 = 0; i6 < ddbVar.T0.size(); i6++) {
+                        TL_stories.MediaArea mediaArea2 = ((tjc) ddbVar.T0.get(i6)).N;
+                        if (mediaArea2 != null) {
+                            tL_stories_editStory.media_areas.add(mediaArea2);
                         }
                     }
                 }
-                tL_stories_deleteStories.id.add(Integer.valueOf(storyItem.id));
-            }
-        }
-        if (j < 0 ? !((N0 = fg7.s1(i).N0(-j)) == null || (peerStories = N0.stories) == null) : !((Y1 = fg7.s1(i).Y1(j)) == null || (peerStories = Y1.stories) == null)) {
-            peerStories2 = peerStories;
-        }
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            TL_stories.StoryItem storyItem2 = (TL_stories.StoryItem) arrayList.get(i4);
-            if (!(storyItem2 instanceof TL_stories.TL_storyItemDeleted) && peerStories2 != null) {
-                int i5 = 0;
-                while (true) {
-                    if (i5 >= peerStories2.stories.size()) {
-                        break;
-                    }
-                    if (peerStories2.stories.get(i5).id == storyItem2.id) {
-                        peerStories2.stories.remove(i5);
-                        break;
-                    }
-                    i5++;
+                boolean isEmpty2 = tL_stories_editStory.media_areas.isEmpty();
+                tL_stories_sendStory = tL_stories_editStory;
+                if (!isEmpty2) {
+                    tL_stories_editStory.flags |= 8;
+                    tL_stories_sendStory = tL_stories_editStory;
                 }
+                tL_stories_sendStory2 = tL_stories_sendStory;
+            }
+            abb abbVar = new abb(this, b);
+            boolean z2 = r11.a;
+            this.x = ConnectionsManager.getInstance(i).sendRequest(tL_stories_sendStory2, abbVar, 64);
+        }
+        tL_inputMediaPhoto = null;
+        z = false;
+        TLRPC.InputMedia inputMedia2 = tL_inputMediaPhoto;
+        inputMedia2 = tL_inputMediaPhoto;
+        if (tL_inputMediaPhoto == null) {
+            if (ddbVar.D()) {
             }
         }
-        ConnectionsManager.getInstance(i).sendRequest(tL_stories_deleteStories, new hab(this, (byte) 2));
-        n0(j, arrayList);
-        ArrayList<Integer> arrayList2 = tL_stories_deleteStories.id;
-        obb obbVar = this.k;
-        obbVar.b.a.c(new kab((Object) obbVar, (Object) arrayList2, j, (byte) 3));
-        nr7.f(i).k(nr7.y5, new Object[0]);
-    }
-
-    public final void r0(long j, ArrayList arrayList, boolean z, lw1 lw1Var) {
-        TL_stories.togglePinned togglepinned = new TL_stories.togglePinned();
-        TL_stories.PeerStories x = x(j);
-        for (int i = 0; i < arrayList.size(); i++) {
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i);
-            if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
-                storyItem.pinned = z;
-                togglepinned.id.add(Integer.valueOf(storyItem.id));
-                if (x != null) {
-                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
-                        if (x.stories.get(i2).id == storyItem.id) {
-                            x.stories.get(i2).pinned = z;
-                            this.k.k(j, storyItem);
-                        }
-                    }
-                }
-            }
+        int f2 = (!dgc.h(i).p() ? fg7.s1(i).l4.s1 : fg7.s1(i).l4.r1).f();
+        long j3 = ddbVar.J0;
+        long j22 = this.K;
+        if (this.b) {
         }
-        ae4.b("StoriesController updateStoriesPinned");
-        q0(j, arrayList, false);
-        o0(j, arrayList, false);
-        togglepinned.pinned = z;
-        int i3 = this.a;
-        togglepinned.peer = fg7.s1(i3).j1(j);
-        ConnectionsManager.getInstance(i3).sendRequest(togglepinned, new ru9(lw1Var, (byte) 8));
+        abb abbVar2 = new abb(this, b);
+        boolean z22 = r11.a;
+        this.x = ConnectionsManager.getInstance(i).sendRequest(tL_stories_sendStory2, abbVar2, 64);
     }
 
-    public final cbb s(long j, TL_stories.StoryItem storyItem) {
-        HashMap hashMap = (HashMap) this.e.f(j);
-        if (hashMap == null || hashMap.isEmpty()) {
-            return null;
+    public final void d() {
+        ddb ddbVar = this.c;
+        if (ddbVar.b0) {
+            TLRPC.TL_inputFileStoryDocument tL_inputFileStoryDocument = new TLRPC.TL_inputFileStoryDocument();
+            TLRPC.Document document = this.c.c0;
+            int i = fg7.s5;
+            TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+            tL_inputDocument.id = document.id;
+            tL_inputDocument.access_hash = document.access_hash;
+            tL_inputDocument.file_reference = document.file_reference;
+            tL_inputFileStoryDocument.doc = tL_inputDocument;
+            c(tL_inputFileStoryDocument);
+        } else if ((ddbVar.g || (ddbVar.n && ddbVar.t != null)) && !ddbVar.j && ddbVar.o0 == null) {
+            c(null);
+            return;
         }
-        return (cbb) hashMap.get(Integer.valueOf(storyItem.id));
-    }
-
-    public final void s0(long j, TL_stories.StoryItem storyItem, boolean z) {
-        String str;
-        StringBuilder o = yo8.o(j, "StoriesController updateStoryItem ", " ");
-        if (storyItem == null) {
-            str = "null";
+        xeb xebVar = this.c.E0;
+        byte b = 1;
+        this.H = xebVar != null && xebVar.a == 1;
+        or7.f(this.N.a).a(this, or7.U1);
+        or7.f(this.N.a).a(this, or7.V1);
+        or7.f(this.N.a).a(this, or7.W1);
+        or7.f(this.N.a).a(this, or7.c2);
+        or7.f(this.N.a).a(this, or7.a2);
+        or7.f(this.N.a).a(this, or7.b2);
+        boolean D = this.c.D();
+        this.s = D;
+        if (D) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.id = 1;
+            String absolutePath = ddb.w(this.N.a, "mp4").getAbsolutePath();
+            tL_message.attachPath = absolutePath;
+            this.e = absolutePath;
+            this.F = new z77(this.N.a, tL_message, null, false, false);
+            this.c.s(new cbb(this, b));
         } else {
-            str = storyItem.id + "@" + storyItem.dialogId;
+            File w = ddb.w(this.N.a, "jpg");
+            this.e = w.getAbsolutePath();
+            Utilities.i.c(new w1b((Object) this, (Object) w, (byte) 16));
         }
-        o.append(str);
-        ae4.b(o.toString());
-        q0(j, Collections.singletonList(storyItem), z);
-        this.k.k(j, storyItem);
-        o0(j, Collections.singletonList(storyItem), false);
-    }
-
-    public final TL_stories.StoryItem t(int i, long j) {
-        TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.i.f(j);
-        if (peerStories == null) {
-            return null;
-        }
-        for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
-            if (peerStories.stories.get(i2).id == i) {
-                return peerStories.stories.get(i2);
-            }
-        }
-        return null;
-    }
-
-    public final void t0(long j, int i, TLRPC.Reaction reaction) {
-        TL_stories.StoryItem t = t(i, j);
-        if (t != null) {
-            t.sent_reaction = reaction;
-            int i2 = t.flags;
-            if (reaction != null) {
-                t.flags = i2 | 32768;
-            } else {
-                t.flags = i2 & (-32769);
-            }
-            s0(j, t, false);
+        Intent intent = new Intent(a.b, (Class<?>) StoryUploadingService.class);
+        intent.putExtra("path", this.e);
+        intent.putExtra("currentAccount", this.N.a);
+        try {
+            a.b.startService(intent);
+        } catch (Throwable th) {
+            zd4.g(th, true);
         }
     }
 
-    public final void u(ArrayList arrayList) {
-        boolean z;
-        TLRPC.User X1;
-        int i = 0;
-        while (i < arrayList.size()) {
-            TL_stories.PeerStories peerStories = (TL_stories.PeerStories) arrayList.get(i);
-            long n = bh3.n(peerStories.peer);
-            if (n <= 0 || (X1 = fg7.s1(this.a).X1(Long.valueOf(n))) == null || N(X1)) {
-                z = false;
-            } else {
-                arrayList.remove(i);
-                i--;
-                z = true;
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ebb ebbVar = this.N;
+        int i3 = ebbVar.a;
+        if (i == or7.a2) {
+            if (objArr[0] == this.F) {
+                this.e = (String) objArr[1];
+                e();
+                return;
             }
-            int i2 = 0;
-            while (i2 < peerStories.stories.size()) {
-                if (peerStories.stories.get(i2) instanceof TL_stories.TL_storyItemDeleted) {
-                    peerStories.stories.remove(i2);
-                    i2--;
+            return;
+        }
+        int i4 = or7.b2;
+        int i5 = or7.D5;
+        if (i == i4) {
+            if (objArr[0] == this.F) {
+                String str = (String) objArr[1];
+                long longValue = ((Long) objArr[2]).longValue();
+                long longValue2 = ((Long) objArr[3]).longValue();
+                float floatValue = ((Float) objArr[4]).floatValue();
+                this.n = floatValue;
+                this.h = (this.r * 0.7f) + (floatValue * 0.3f);
+                or7.f(i3).k(i5, this.e, Float.valueOf(this.h));
+                if (this.y < 0 && this.n * this.E >= 1000.0f) {
+                    this.y = longValue;
                 }
-                i2++;
+                ud4.H(i3).o(str, false, Math.max(1L, longValue), longValue2, Float.valueOf(this.n));
+                if (longValue2 <= 0 || this.y >= 0) {
+                    return;
+                }
+                this.y = longValue2;
+                return;
             }
-            if (!z && peerStories.stories.isEmpty() && !L(n)) {
-                arrayList.remove(i);
-                i--;
+            return;
+        }
+        if (i == or7.c2) {
+            if (objArr[0] == this.F) {
+                if (!this.b) {
+                    ddb ddbVar = this.c;
+                    ddbVar.w = true;
+                    TLRPC.TL_error tL_error = new TLRPC.TL_error();
+                    ddbVar.x = tL_error;
+                    tL_error.code = 400;
+                    tL_error.text = "FILE_PREPARE_FAILED";
+                    this.d = true;
+                    this.J = true;
+                    this.I = true;
+                    ebbVar.w.d(ddbVar);
+                }
+                b();
+                return;
             }
-            i++;
+            return;
+        }
+        if (i == or7.U1) {
+            String str2 = (String) objArr[0];
+            String str3 = this.e;
+            if (str3 == null || !str2.equals(str3)) {
+                return;
+            }
+            c((TLRPC.InputFile) objArr[1]);
+            return;
+        }
+        if (i == or7.V1) {
+            String str4 = (String) objArr[0];
+            String str5 = this.e;
+            if (str5 == null || !str4.equals(str5)) {
+                return;
+            }
+            or7.e().k(or7.S4, 1, ue6.M0(2131744096, null));
+            b();
+            return;
+        }
+        if (i == or7.W1 && ((String) objArr[0]).equals(this.e)) {
+            float min = Math.min(1.0f, ((Long) objArr[1]).longValue() / ((Long) objArr[2]).longValue());
+            this.r = min;
+            this.h = (min * 0.7f) + (this.n * 0.3f);
+            or7.f(i3).k(i5, this.e, Float.valueOf(this.h));
         }
     }
 
-    public final String v(int i, long j) {
-        xab b;
-        sab A = A(j, false);
-        if (A == null || (b = A.b(i)) == null) {
-            return null;
+    public final void e() {
+        ddb ddbVar = this.c;
+        ddbVar.getClass();
+        ud4 H = ud4.H(this.N.a);
+        String str = this.e;
+        boolean z = !ddbVar.K;
+        if (this.s) {
+            vjc vjcVar = this.G;
+            r6 = Math.max(1, (int) (vjcVar != null ? vjcVar.q : 0L));
         }
-        return b.b;
-    }
-
-    public final int w(long j) {
-        TL_stories.PeerStories x = x(j);
-        if (x == null) {
-            x = y(j);
-        }
-        return x != null ? Math.max(x.max_read_id, this.f.get(j, 0)) : this.f.get(j, 0);
-    }
-
-    public final TL_stories.PeerStories x(long j) {
-        return (TL_stories.PeerStories) this.i.f(j);
-    }
-
-    public final TL_stories.PeerStories y(long j) {
-        TL_stories.PeerStories peerStories;
-        TL_stories.PeerStories peerStories2;
-        int i = this.a;
-        if (j > 0) {
-            TLRPC.UserFull Y1 = fg7.s1(i).Y1(j);
-            if (Y1 != null && (peerStories2 = Y1.stories) != null && !peerStories2.checkedExpired) {
-                l(peerStories2);
-            }
-            if (Y1 == null) {
-                return null;
-            }
-            return Y1.stories;
-        }
-        TLRPC.ChatFull N0 = fg7.s1(i).N0(-j);
-        if (N0 != null && (peerStories = N0.stories) != null && !peerStories.checkedExpired) {
-            l(peerStories);
-        }
-        if (N0 == null) {
-            return null;
-        }
-        return N0.stories;
-    }
-
-    public final wab z(int i, int i2, long j, boolean z) {
-        byte b = 0;
-        if (i == 0 && i2 > 0) {
-            Long valueOf = Long.valueOf(j);
-            HashMap hashMap = this.H;
-            HashMap hashMap2 = (HashMap) hashMap.get(valueOf);
-            if (hashMap2 == null) {
-                hashMap2 = new HashMap();
-                hashMap.put(Long.valueOf(j), hashMap2);
-            }
-            HashMap hashMap3 = hashMap2;
-            wab wabVar = (wab) hashMap3.get(Integer.valueOf(i2));
-            if (wabVar != null || !z) {
-                return wabVar;
-            }
-            wab wabVar2 = new wab(this.a, j, i, i2, new iab(this, b));
-            hashMap3.put(Integer.valueOf(i2), wabVar2);
-            return wabVar2;
-        }
-        HashMap[] hashMapArr = this.G;
-        if (hashMapArr[i] == null) {
-            hashMapArr[i] = new HashMap();
-        }
-        wab wabVar3 = (wab) hashMapArr[i].get(Long.valueOf(j));
-        if (wabVar3 != null || !z) {
-            return wabVar3;
-        }
-        if (i == 4) {
-            HashMap hashMap4 = hashMapArr[i];
-            Long valueOf2 = Long.valueOf(j);
-            qab qabVar = new qab(this.a, j, null, new iab(this, b));
-            hashMap4.put(valueOf2, qabVar);
-            return qabVar;
-        }
-        HashMap hashMap5 = hashMapArr[i];
-        Long valueOf3 = Long.valueOf(j);
-        wab wabVar4 = new wab(this.a, j, i, i2, new iab(this, b));
-        hashMap5.put(valueOf3, wabVar4);
-        return wabVar4;
+        H.i0(str, false, z, r6, ddbVar.K ? 33554432 : 16777216, true);
     }
 }

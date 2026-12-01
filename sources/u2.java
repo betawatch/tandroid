@@ -13,12 +13,12 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class u2 implements bb6 {
     public static final boolean d;
-    public static final m56 e;
-    public static final jvd f;
+    public static final l56 e;
+    public static final kvd f;
     public static final Object h;
     public volatile Object a;
     public volatile l2 b;
@@ -27,14 +27,14 @@ public abstract class u2 implements bb6 {
     static {
         boolean z;
         Throwable th;
-        jvd o2Var;
+        kvd o2Var;
         try {
             z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
         } catch (SecurityException unused) {
             z = false;
         }
         d = z;
-        e = new m56(u2.class, (byte) 0);
+        e = new l56(u2.class, (byte) 0);
         Throwable th2 = null;
         try {
             o2Var = new s2();
@@ -50,11 +50,11 @@ public abstract class u2 implements bb6 {
         }
         f = o2Var;
         if (th2 != null) {
-            m56 m56Var = e;
-            Logger a = m56Var.a();
+            l56 l56Var = e;
+            Logger a = l56Var.a();
             Level level = Level.SEVERE;
             a.log(level, "UnsafeAtomicHelper is broken!", th);
-            m56Var.a().log(level, "SafeAtomicHelper is broken!", th2);
+            l56Var.a().log(level, "SafeAtomicHelper is broken!", th2);
         }
         h = new Object();
     }
@@ -352,10 +352,10 @@ public abstract class u2 implements bb6 {
                 t2 t2Var3 = new t2();
                 z = true;
                 while (true) {
-                    jvd jvdVar = f;
-                    jvdVar.f(t2Var3, t2Var2);
+                    kvd kvdVar = f;
+                    kvdVar.f(t2Var3, t2Var2);
                     j2 = j3;
-                    if (!jvdVar.c(this, t2Var2, t2Var3)) {
+                    if (!kvdVar.c(this, t2Var2, t2Var3)) {
                         t2Var2 = this.c;
                         if (t2Var2 == t2Var) {
                             break;
@@ -387,7 +387,7 @@ public abstract class u2 implements bb6 {
                     String obj3 = timeUnit.toString();
                     Locale locale = Locale.ROOT;
                     String lowerCase = obj3.toLowerCase(locale);
-                    StringBuilder o = yo8.o(j, "Waited ", " ");
+                    StringBuilder o = zo8.o(j, "Waited ", " ");
                     o.append(timeUnit.toString().toLowerCase(locale));
                     String sb = o.toString();
                     if (nanos + 1000 < j2) {
@@ -404,14 +404,14 @@ public abstract class u2 implements bb6 {
                             concat = str.concat(" ");
                         }
                         if (z2) {
-                            concat = yo8.n(nanos2, concat, " nanoseconds ");
+                            concat = zo8.n(nanos2, concat, " nanoseconds ");
                         }
                         sb = concat.concat("delay)");
                     }
                     if (isDone()) {
                         throw new TimeoutException(sb.concat(" but future completed as timeout expired"));
                     }
-                    throw new TimeoutException(sw6.o(sb, " for ", u2Var));
+                    throw new TimeoutException(rw6.o(sb, " for ", u2Var));
                 }
                 Object obj4 = this.a;
                 if ((obj4 != null ? z : false) && (!(obj4 instanceof n2))) {
@@ -513,7 +513,7 @@ public abstract class u2 implements bb6 {
             n2 n2Var = new n2(this, bb6Var);
             if (f.b(this, null, n2Var)) {
                 try {
-                    bb6Var.b(n2Var, tp3.a);
+                    bb6Var.b(n2Var, sp3.a);
                     return true;
                 } catch (Throwable th) {
                     try {
@@ -583,7 +583,7 @@ public abstract class u2 implements bb6 {
                     str = "Exception thrown from implementation: " + e3.getClass();
                 }
                 if (str != null) {
-                    yo8.z(", info=[", str, "]", sb);
+                    zo8.z(", info=[", str, "]", sb);
                 }
             }
             if (isDone()) {
@@ -611,9 +611,9 @@ public abstract class u2 implements bb6 {
             if (t2Var2 != t2Var) {
                 t2 t2Var3 = new t2();
                 do {
-                    jvd jvdVar = f;
-                    jvdVar.f(t2Var3, t2Var2);
-                    if (jvdVar.c(this, t2Var2, t2Var3)) {
+                    kvd kvdVar = f;
+                    kvdVar.f(t2Var3, t2Var2);
+                    if (kvdVar.c(this, t2Var2, t2Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

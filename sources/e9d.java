@@ -1,9 +1,43 @@
 // default package
 
-import java.util.EnumMap;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class e9d {
+    public static final e9d c;
+    public static final e9d d;
+    public static final e9d e;
+    public static final e9d f;
+    public static final /* synthetic */ e9d[] h;
+    public static final /* synthetic */ q54 n;
+    public final char a;
+    public final char b;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public interface e9d {
-    ck0 p(String str, lf0 lf0Var, EnumMap enumMap);
+    static {
+        e9d e9dVar = new e9d("OBJ", 0, '{', '}');
+        c = e9dVar;
+        e9d e9dVar2 = new e9d("LIST", 1, '[', ']');
+        d = e9dVar2;
+        e9d e9dVar3 = new e9d("MAP", 2, '{', '}');
+        e = e9dVar3;
+        e9d e9dVar4 = new e9d("POLY_OBJ", 3, '[', ']');
+        f = e9dVar4;
+        e9d[] e9dVarArr = {e9dVar, e9dVar2, e9dVar3, e9dVar4};
+        h = e9dVarArr;
+        n = new q54(e9dVarArr);
+    }
+
+    public e9d(String str, int i, char c2, char c3) {
+        this.a = c2;
+        this.b = c3;
+    }
+
+    public static e9d valueOf(String str) {
+        return (e9d) Enum.valueOf(e9d.class, str);
+    }
+
+    public static e9d[] values() {
+        return (e9d[]) h.clone();
+    }
 }

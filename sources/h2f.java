@@ -1,7 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public abstract class h2f extends m9d implements q6f {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class h2f extends j1f {
+    @Override // j1f
+    public final void a(xxe xxeVar, xxe xxeVar2, long j) {
+        uze uzeVar = (uze) saf.l(xxeVar, j);
+        uze uzeVar2 = (uze) saf.l(xxeVar2, j);
+        int size = uzeVar.size();
+        int size2 = uzeVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!uzeVar.zza()) {
+                uzeVar = uzeVar.zza(size2 + size);
+            }
+            uzeVar.addAll(uzeVar2);
+        }
+        if (size > 0) {
+            uzeVar2 = uzeVar;
+        }
+        saf.d(j, xxeVar, uzeVar2);
+    }
+
+    @Override // j1f
+    public final void b(long j, Object obj) {
+        ((uze) saf.l(obj, j)).zzb();
+    }
 }

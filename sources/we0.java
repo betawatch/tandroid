@@ -2,19 +2,19 @@
 
 import android.graphics.Paint;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class we0 extends s76 {
-    public final ysb q;
+public final class we0 extends r76 {
+    public final atb q;
     public final Paint r;
     public int s;
 
-    public we0(bl1 bl1Var, ysb ysbVar) {
+    public we0(bl1 bl1Var, atb atbVar) {
         super(bl1Var, false, null);
         Paint paint = new Paint();
         this.r = paint;
         this.s = 0;
-        this.q = ysbVar;
+        this.q = atbVar;
         Paint paint2 = this.c;
         Paint.Style style = Paint.Style.STROKE;
         paint2.setStyle(style);
@@ -22,9 +22,9 @@ public final class we0 extends s76 {
         this.c.setAntiAlias(false);
     }
 
-    @Override // s76
+    @Override // r76
     public final void a() {
         super.a();
-        this.s = yn2.f(0.3f, ctb.v0(ctb.d6, this.q), this.m);
+        this.s = yn2.f(0.3f, etb.v0(etb.d6, this.q), this.m);
     }
 }

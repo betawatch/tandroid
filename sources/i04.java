@@ -1,37 +1,19 @@
 // default package
 
-import android.text.InputFilter;
-import android.widget.TextView;
+import android.widget.EditText;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class i04 extends xpe {
-    public final h04 a;
+public final class i04 extends my3 {
+    public final WeakReference a;
 
-    public i04(TextView textView) {
-        this.a = new h04(textView);
+    public i04(EditText editText) {
+        this.a = new WeakReference(editText);
     }
 
-    @Override // xpe
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        return !(qy3.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
-    }
-
-    @Override // xpe
-    public final void b(boolean z) {
-        if (qy3.j != null) {
-            this.a.b(z);
-        }
-    }
-
-    @Override // xpe
-    public final void c(boolean z) {
-        boolean z2 = qy3.j != null;
-        h04 h04Var = this.a;
-        if (z2) {
-            h04Var.c(z);
-        } else {
-            h04Var.c = z;
-        }
+    @Override // my3
+    public final void a() {
+        j04.a((EditText) this.a.get(), 1);
     }
 }

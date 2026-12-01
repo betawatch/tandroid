@@ -12,10 +12,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class wk3 extends lx5 {
-    public yc9 e;
+public final class wk3 extends kx5 {
+    public zc9 e;
     public boolean f;
     public boolean g;
     public final xk3 h;
@@ -26,7 +26,7 @@ public final class wk3 extends lx5 {
         this.h = xk3Var;
     }
 
-    @Override // lx5
+    @Override // kx5
     public final int b(int i, int i2) {
         if (this.g) {
             return 0;
@@ -34,7 +34,7 @@ public final class wk3 extends lx5 {
         return super.b(i, i2);
     }
 
-    @Override // lx5
+    @Override // kx5
     public final long d(RecyclerView recyclerView, int i, float f, float f2) {
         yk3 yk3Var;
         tg3 tg3Var;
@@ -50,15 +50,15 @@ public final class wk3 extends lx5 {
 
     /* JADX WARN: Code restructure failed: missing block: B:102:0x0141, code lost:
     
-        if (vja.m(r14) == 4) goto L80;
+        if (wja.m(r14) == 4) goto L80;
      */
     /* JADX WARN: Code restructure failed: missing block: B:105:0x00e5, code lost:
     
-        if (vja.m(r14) != 2) goto L62;
+        if (wja.m(r14) != 2) goto L62;
      */
     /* JADX WARN: Code restructure failed: missing block: B:50:0x00be, code lost:
     
-        if (vja.m(r8) != 5) goto L50;
+        if (wja.m(r8) != 5) goto L50;
      */
     /* JADX WARN: Code restructure failed: missing block: B:64:0x00f9, code lost:
     
@@ -68,12 +68,12 @@ public final class wk3 extends lx5 {
     
         if (((org.telegram.ui.ActionBar.ActionBarLayout) r2).w() == false) goto L8;
      */
-    @Override // lx5
+    @Override // kx5
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int f(RecyclerView recyclerView, yc9 yc9Var) {
-        xn5 xn5Var;
+    public final int f(RecyclerView recyclerView, zc9 zc9Var) {
+        wn5 wn5Var;
         a aVar;
         int i;
         boolean z;
@@ -85,17 +85,17 @@ public final class wk3 extends lx5 {
         int i6;
         int i7;
         int i8;
-        xn5 xn5Var2;
+        wn5 wn5Var2;
         xk3 xk3Var = this.h;
         if (!xk3Var.y.k()) {
             yk3 yk3Var = this.i;
-            xn5Var = ((e) yk3Var).parentLayout;
-            if (xn5Var != null) {
-                xn5Var2 = ((e) yk3Var).parentLayout;
+            wn5Var = ((e) yk3Var).parentLayout;
+            if (wn5Var != null) {
+                wn5Var2 = ((e) yk3Var).parentLayout;
             }
             if (!yk3Var.H3.c() && yk3Var.a3 == 0) {
                 if (this.f && this.g) {
-                    View view = yc9Var.a;
+                    View view = zc9Var.a;
                     if (view instanceof tg3) {
                         ((tg3) view).x = true;
                     }
@@ -103,19 +103,19 @@ public final class wk3 extends lx5 {
                     return 0;
                 }
                 if (!yk3Var.n2 && xk3Var.a() && yk3Var.Y0 == null) {
-                    View view2 = yc9Var.a;
+                    View view2 = zc9Var.a;
                     if (view2 instanceof tg3) {
                         tg3 tg3Var = (tg3) view2;
                         long dialogId = tg3Var.getDialogId();
                         aVar = ((e) yk3Var).actionBar;
                         if (aVar.E(null)) {
                             TLRPC.Dialog dialog2 = (TLRPC.Dialog) yk3Var.getMessagesController().R.f(dialogId);
-                            if (yk3Var.a1 && dialog2 != null && yk3Var.G3(dialog2) && !bh3.C(dialogId) && !yk3Var.J3(xk3Var)) {
-                                tg3 tg3Var2 = (tg3) yc9Var.a;
+                            if (yk3Var.a1 && dialog2 != null && yk3Var.H3(dialog2) && !bh3.C(dialogId) && !yk3Var.K3(xk3Var)) {
+                                tg3 tg3Var2 = (tg3) zc9Var.a;
                                 yk3Var.Z0 = tg3Var2;
-                                aub.h(ctb.d6, yk3Var.getResourceProvider(), tg3Var2);
+                                cub.h(etb.d6, yk3Var.getResourceProvider(), tg3Var2);
                                 this.g = false;
-                                return lx5.m(3, 0);
+                                return kx5.m(3, 0);
                             }
                         } else {
                             int i9 = yk3Var.T0;
@@ -139,11 +139,11 @@ public final class wk3 extends lx5 {
                                     i3 = ((e) yk3Var).currentAccount;
                                     if (dialogId >= 0 || !ae2.Y(fg7.s1(i3).M0(Long.valueOf(-dialogId)))) {
                                         i4 = ((e) yk3Var).currentAccount;
-                                        if (vja.m(i4) != 3) {
+                                        if (wja.m(i4) != 3) {
                                             i5 = ((e) yk3Var).currentAccount;
-                                            if (vja.m(i5) != 1) {
+                                            if (wja.m(i5) != 1) {
                                                 i6 = ((e) yk3Var).currentAccount;
-                                                if (vja.m(i6) != 0) {
+                                                if (wja.m(i6) != 0) {
                                                     i7 = ((e) yk3Var).currentAccount;
                                                 }
                                             }
@@ -152,24 +152,24 @@ public final class wk3 extends lx5 {
                                     if (!yk3Var.H3.c()) {
                                         z = true;
                                         i2 = ((e) yk3Var).currentAccount;
-                                        if (vja.m(i2) == 1 && (dialog = (TLRPC.Dialog) yk3Var.getMessagesController().R.f(dialogId)) != null && yk3Var.G4(xk3Var, dialog) && yk3Var.getMessagesController().s2(dialog)) {
+                                        if (wja.m(i2) == 1 && (dialog = (TLRPC.Dialog) yk3Var.getMessagesController().R.f(dialogId)) != null && yk3Var.H4(xk3Var, dialog) && yk3Var.getMessagesController().s2(dialog)) {
                                             z = false;
                                         }
                                         this.g = false;
-                                        this.f = !(z || bh3.C(tg3Var.getDialogId())) || (vja.m1 && bh3.C(tg3Var.getDialogId()));
+                                        this.f = !(z || bh3.C(tg3Var.getDialogId())) || (wja.m1 && bh3.C(tg3Var.getDialogId()));
                                         tg3Var.setSliding(true);
-                                        return lx5.m(0, 4);
+                                        return kx5.m(0, 4);
                                     }
                                 }
                                 z = false;
                                 i2 = ((e) yk3Var).currentAccount;
-                                if (vja.m(i2) == 1) {
+                                if (wja.m(i2) == 1) {
                                     z = false;
                                 }
                                 this.g = false;
-                                this.f = !(z || bh3.C(tg3Var.getDialogId())) || (vja.m1 && bh3.C(tg3Var.getDialogId()));
+                                this.f = !(z || bh3.C(tg3Var.getDialogId())) || (wja.m1 && bh3.C(tg3Var.getDialogId()));
                                 tg3Var.setSliding(true);
-                                return lx5.m(0, 4);
+                                return kx5.m(0, 4);
                             }
                         }
                     }
@@ -179,32 +179,32 @@ public final class wk3 extends lx5 {
         return 0;
     }
 
-    @Override // lx5
+    @Override // kx5
     public final float g(float f) {
         return 3500.0f;
     }
 
-    @Override // lx5
+    @Override // kx5
     public final float h() {
         return 0.45f;
     }
 
-    @Override // lx5
+    @Override // kx5
     public final float i(float f) {
         return Float.MAX_VALUE;
     }
 
-    @Override // lx5
-    public final boolean o(RecyclerView recyclerView, yc9 yc9Var, yc9 yc9Var2) {
+    @Override // kx5
+    public final boolean o(RecyclerView recyclerView, zc9 zc9Var, zc9 zc9Var2) {
         yk3 yk3Var = this.i;
         ArrayList arrayList = yk3Var.c1;
-        View view = yc9Var2.a;
+        View view = zc9Var2.a;
         if (view instanceof tg3) {
             long dialogId = ((tg3) view).getDialogId();
             TLRPC.Dialog dialog = (TLRPC.Dialog) yk3Var.getMessagesController().R.f(dialogId);
-            if (dialog != null && yk3Var.G3(dialog) && !bh3.C(dialogId)) {
-                int b = yc9Var.b();
-                int b2 = yc9Var2.b();
+            if (dialog != null && yk3Var.H3(dialog) && !bh3.C(dialogId)) {
+                int b = zc9Var.b();
+                int b2 = zc9Var2.b();
                 xk3 xk3Var = this.h;
                 if (xk3Var.a.getItemAnimator() == null) {
                     xk3Var.a.setItemAnimator(xk3Var.y);
@@ -212,11 +212,11 @@ public final class wk3 extends lx5 {
                 dj3 dj3Var = xk3Var.d;
                 yk3 yk3Var2 = dj3Var.S;
                 int i = dj3Var.G;
-                ArrayList n3 = yk3Var2.n3(i, dj3Var.h, dj3Var.r, false);
+                ArrayList o3 = yk3Var2.o3(i, dj3Var.h, dj3Var.r, false);
                 int H = dj3Var.H(b);
                 int H2 = dj3Var.H(b2);
-                TLRPC.Dialog dialog2 = (TLRPC.Dialog) n3.get(H);
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) n3.get(H2);
+                TLRPC.Dialog dialog2 = (TLRPC.Dialog) o3.get(H);
+                TLRPC.Dialog dialog3 = (TLRPC.Dialog) o3.get(H2);
                 int i2 = dj3Var.h;
                 if (i2 == 7 || i2 == 8) {
                     LongSparseIntArray longSparseIntArray = fg7.s1(i).N[dj3Var.h == 8 ? (char) 1 : (char) 0].j;
@@ -228,7 +228,7 @@ public final class wk3 extends lx5 {
                     dialog2.pinnedNum = dialog3.pinnedNum;
                     dialog3.pinnedNum = i4;
                 }
-                Collections.swap(n3, H, H2);
+                Collections.swap(o3, H, H2);
                 dj3Var.S(null);
                 int i5 = yk3Var.f0[0].s;
                 if (i5 != 7 && i5 != 8) {
@@ -246,29 +246,29 @@ public final class wk3 extends lx5 {
         return false;
     }
 
-    @Override // lx5
-    public final void q(yc9 yc9Var, int i) {
-        if (yc9Var != null) {
+    @Override // kx5
+    public final void q(zc9 zc9Var, int i) {
+        if (zc9Var != null) {
             this.h.a.i1(false);
         }
-        this.e = yc9Var;
-        if (yc9Var != null) {
-            View view = yc9Var.a;
+        this.e = zc9Var;
+        if (zc9Var != null) {
+            View view = zc9Var.a;
             if (view instanceof tg3) {
                 ((tg3) view).x = false;
             }
         }
     }
 
-    @Override // lx5
-    public final void r(yc9 yc9Var) {
+    @Override // kx5
+    public final void r(zc9 zc9Var) {
         int i;
         yk3 yk3Var = this.i;
-        if (yc9Var == null) {
+        if (zc9Var == null) {
             yk3Var.Y0 = null;
             return;
         }
-        tg3 tg3Var = (tg3) yc9Var.a;
+        tg3 tg3Var = (tg3) zc9Var.a;
         long dialogId = tg3Var.getDialogId();
         boolean C = bh3.C(dialogId);
         xk3 xk3Var = this.h;
@@ -284,45 +284,45 @@ public final class wk3 extends lx5 {
         }
         if (!yk3Var.getMessagesController().G2(dialogId, false) && yk3Var.Y2 == 0) {
             i = ((e) yk3Var).currentAccount;
-            if (vja.m(i) == 1) {
+            if (wja.m(i) == 1) {
                 ArrayList arrayList = new ArrayList();
                 arrayList.add(Long.valueOf(dialogId));
                 yk3Var.P2 = (dialog.unread_count > 0 || dialog.unread_mark) ? 1 : 0;
-                yk3Var.J4(arrayList, 101, true, false, null);
+                yk3Var.K4(arrayList, 101, true, false, null);
                 return;
             }
         }
         if (ae2.Y(yk3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
             ArrayList arrayList2 = new ArrayList();
             arrayList2.add(Long.valueOf(dialogId));
-            yk3Var.J4(arrayList2, nr7.v1, true, false, null);
+            yk3Var.K4(arrayList2, or7.v1, true, false, null);
             return;
         }
         yk3Var.Y0 = tg3Var;
-        oq1 oq1Var = new oq1((Object) this, (Object) dialog, xk3Var.d.b(), yc9Var.b(), (byte) 4);
-        yk3Var.T4(true, true);
+        oq1 oq1Var = new oq1((Object) this, (Object) dialog, xk3Var.d.b(), zc9Var.b(), (byte) 4);
+        yk3Var.U4(true, true);
         if (Utilities.b.nextInt(1000) != 1) {
             oq1Var.run();
             return;
         }
-        zy7 zy7Var = yk3Var.X0;
-        if (zy7Var == null) {
+        az7 az7Var = yk3Var.X0;
+        if (az7Var == null) {
             uk3 uk3Var2 = xk3Var.a;
-            zy7Var = new zy7();
-            zy7Var.a = new Paint(1);
+            az7Var = new az7();
+            az7Var.a = new Paint(1);
             Paint paint = new Paint(1);
-            zy7Var.b = paint;
-            zy7Var.e = 0L;
-            zy7Var.f = new RectF();
+            az7Var.b = paint;
+            az7Var.e = 0L;
+            az7Var.f = new RectF();
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(gl.M(2.0f));
-            zy7Var.c = uk3Var2;
-            yk3Var.X0 = zy7Var;
+            az7Var.c = uk3Var2;
+            yk3Var.X0 = az7Var;
         }
-        zy7Var.d = oq1Var;
-        zy7Var.h = 0.0f;
-        zy7Var.g = 0.0f;
-        zy7Var.e = System.currentTimeMillis();
-        zy7Var.c.invalidate();
+        az7Var.d = oq1Var;
+        az7Var.h = 0.0f;
+        az7Var.g = 0.0f;
+        az7Var.e = System.currentTimeMillis();
+        az7Var.c.invalidate();
     }
 }

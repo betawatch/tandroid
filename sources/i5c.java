@@ -1,42 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class i5c extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q5c b;
+public final /* synthetic */ class i5c implements qhc {
+    public final /* synthetic */ s5c a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Boolean d;
 
-    public /* synthetic */ i5c(q5c q5cVar, byte b) {
-        this.a = b;
-        this.b = q5cVar;
+    public /* synthetic */ i5c(s5c s5cVar, String str, long j, Boolean bool) {
+        this.a = s5cVar;
+        this.b = str;
+        this.c = j;
+        this.d = bool;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        q5c q5cVar = this.b;
-        switch (b) {
-            case 0:
-                if (q5cVar.b0 == animator) {
-                    q5cVar.b0 = null;
-                    break;
+    @Override // qhc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        w3c w3cVar = (w3c) obj2;
+        Integer num = (Integer) obj3;
+        s5c s5cVar = this.a;
+        ArrayList arrayList2 = s5cVar.N;
+        s5cVar.O = 0;
+        if (this.b.equals(s5cVar.M)) {
+            if (this.c == s5cVar.V) {
+                if (Objects.equals(this.d, s5cVar.W)) {
+                    arrayList2.addAll(arrayList);
+                    s5cVar.Q = w3cVar;
+                    s5cVar.R = w3cVar == null || arrayList2.size() >= num.intValue();
+                    s5cVar.n();
                 }
-                break;
-            case 1:
-                if (q5cVar.k0 == animator) {
-                    q5cVar.k0 = null;
-                }
-                q5cVar.b(1.0f);
-                break;
-            default:
-                if (q5cVar.K == animator) {
-                    q5cVar.K = null;
-                    break;
-                }
-                break;
+            }
         }
     }
 }

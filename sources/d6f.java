@@ -1,37 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class d6f {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
+    public static final Object a(long j, gu4 gu4Var, dy2 dy2Var) {
+        Object br2Var;
+        Object C;
+        if (j <= 0) {
+            throw new rxb("Timed out immediately", null);
         }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case nr7.u0 /* 58 */:
-                    case nr7.v0 /* 59 */:
-                    case nr7.w0 /* 60 */:
-                    case nr7.x0 /* 61 */:
-                    case nr7.y0 /* 62 */:
-                    case nr7.z0 /* 63 */:
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case nr7.b1 /* 91 */:
-                            case nr7.c1 /* 92 */:
-                            case nr7.d1 /* 93 */:
-                                break;
-                            default:
-                        }
-                }
+        sxb sxbVar = new sxb(j, dy2Var);
+        fwe.c(sxbVar, true, new lq3(aoe.b(sxbVar.e.getContext()).a(sxbVar.f, sxbVar, sxbVar.d)));
+        try {
+            wcc.a(2, gu4Var);
+            br2Var = gu4Var.invoke(sxbVar, sxbVar);
+        } catch (Throwable th) {
+            br2Var = new br2(th, false);
+        }
+        Object obj = zy2.a;
+        if (br2Var == obj || (C = sxbVar.C(br2Var)) == wkd.b) {
+            return obj;
+        }
+        if (C instanceof br2) {
+            Throwable th2 = ((br2) C).a;
+            if (!(th2 instanceof rxb)) {
+                throw th2;
             }
-            return false;
+            if (((rxb) th2).a != sxbVar) {
+                throw th2;
+            }
+            if (br2Var instanceof br2) {
+                throw ((br2) br2Var).a;
+            }
+        } else {
+            br2Var = wkd.a(C);
         }
-        return true;
+        return br2Var;
     }
 }

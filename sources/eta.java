@@ -1,241 +1,241 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import java.nio.ByteBuffer;
+import java.nio.ShortBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class eta {
-    public final int a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final cta i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public double q;
+public final class eta implements dta {
+    public int a;
+    public int b;
+    public int c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public final Object h;
 
-    public eta(int i, int i2, float f, float f2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-        this.d = f2;
-        this.e = i / i3;
-        this.f = i / 400;
-        int i4 = i / 65;
-        this.g = i4;
-        this.h = i4 << 1;
-        this.i = z ? new bta(this) : new dta(this);
+    public eta(Canvas canvas) {
+        this.e = new BitSet();
+        this.f = new Matrix();
+        this.g = new ArrayList();
+        this.h = new ArrayList();
+        this.d = canvas;
     }
 
-    public final void a(int i, int i2) {
-        cta ctaVar = this.i;
-        ctaVar.i(i2);
-        Object g = ctaVar.g();
-        int i3 = this.b;
-        System.arraycopy(g, i * i3, ctaVar.h(), this.k * i3, i3 * i2);
-        this.k += i2;
+    @Override // dta
+    public final void a(int i, ByteBuffer byteBuffer) {
+        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
+        short[] sArr = (short[]) this.e;
+        fta ftaVar = (fta) this.h;
+        asShortBuffer.get(sArr, ftaVar.j * ftaVar.b, i / 2);
+        byteBuffer.position(byteBuffer.position() + i);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b() {
-        float f;
-        int i;
-        double d;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        long j;
-        long j2;
-        int i9;
-        int i10 = this.k;
-        float f2 = this.c;
-        float f3 = this.d;
-        double d2 = f2 / f3;
-        float f4 = this.e * f3;
-        int i11 = this.a;
-        int i12 = 1;
-        cta ctaVar = this.i;
-        int i13 = this.b;
-        if (d2 > 1.0000100135803223d || d2 < 0.9999899864196777d) {
-            int i14 = this.j;
-            int i15 = this.h;
-            if (i14 >= i15) {
-                int i16 = 0;
-                while (true) {
-                    int i17 = this.o;
-                    if (i17 > 0) {
-                        int min = Math.min(i15, i17);
-                        a(i16, min);
-                        this.o -= min;
-                        i16 += min;
-                        f = f4;
-                        d = d2;
-                        i4 = i12;
-                        i2 = i15;
-                    } else {
-                        int i18 = i11 > 4000 ? i11 / 4000 : i12;
-                        int i19 = this.g;
-                        int i20 = this.f;
-                        if (i13 == i12 && i18 == i12) {
-                            i = ctaVar.e(i16, i20, i19);
-                            f = f4;
-                        } else {
-                            ctaVar.d(i16, i18);
-                            f = f4;
-                            int q = ctaVar.q(i20 / i18, i19 / i18);
-                            if (i18 != i12) {
-                                int i21 = q * i18;
-                                int i22 = i18 << 2;
-                                int i23 = i21 - i22;
-                                int i24 = i21 + i22;
-                                if (i23 >= i20) {
-                                    i20 = i23;
-                                }
-                                if (i24 <= i19) {
-                                    i19 = i24;
-                                }
-                                if (i13 == i12) {
-                                    i = ctaVar.e(i16, i20, i19);
-                                } else {
-                                    ctaVar.d(i16, i12);
-                                    i = ctaVar.q(i20, i19);
-                                }
-                            } else {
-                                i = q;
-                            }
-                        }
-                        int i25 = ctaVar.j() ? this.p : i;
-                        ctaVar.f();
-                        this.p = i;
-                        double d3 = this.q;
-                        if (d2 > 1.0d) {
-                            if (d2 >= 2.0d) {
-                                i5 = i12;
-                                double d4 = (i25 / (d2 - 1.0d)) + d3;
-                                i6 = (int) Math.round(d4);
-                                d = d2;
-                                this.q = d4 - i6;
-                                ctaVar = ctaVar;
-                            } else {
-                                d = d2;
-                                i5 = i12;
-                                double d5 = (((2.0d - d) * i25) / (d - 1.0d)) + d3;
-                                int round = (int) Math.round(d5);
-                                this.o = round;
-                                this.q = d5 - round;
-                                i6 = i25;
-                            }
-                            ctaVar.i(i6);
-                            int i26 = i15;
-                            int i27 = i6;
-                            ctaVar.m(i27, this.b, this.k, i16, i16 + i25);
-                            this.k += i27;
-                            i16 = i25 + i27 + i16;
-                            i2 = i26;
-                            i4 = i5;
-                        } else {
-                            d = d2;
-                            int i28 = i12;
-                            i2 = i15;
-                            if (d < 0.5d) {
-                                double d6 = ((i25 * d) / (1.0d - d)) + d3;
-                                i3 = (int) Math.round(d6);
-                                this.q = d6 - i3;
-                            } else {
-                                double d7 = ((((2.0d * d) - 1.0d) * i25) / (1.0d - d)) + d3;
-                                int round2 = (int) Math.round(d7);
-                                this.o = round2;
-                                this.q = d7 - round2;
-                                i3 = i25;
-                            }
-                            int i29 = i25 + i3;
-                            ctaVar.i(i29);
-                            i4 = i28;
-                            System.arraycopy(ctaVar.g(), i16 * i13, ctaVar.h(), this.k * i13, i25 * i13);
-                            int i30 = i16;
-                            ctaVar.m(i3, this.b, this.k + i25, i25 + i16, i30);
-                            this.k += i29;
-                            i16 = i30 + i3;
-                        }
-                    }
-                    if (i16 + i2 > i14) {
-                        break;
-                    }
-                    i15 = i2;
-                    f4 = f;
-                    i12 = i4;
-                    d2 = d;
-                }
-                int i31 = this.j - i16;
-                System.arraycopy(ctaVar.g(), i16 * i13, ctaVar.g(), 0, i31 * i13);
-                this.j = i31;
-                if (f != 1.0f || this.k == i10) {
-                }
-                long j3 = (long) (i11 / f);
-                long j4 = i11;
-                while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
-                    j3 /= 2;
-                    j4 /= 2;
-                }
-                int i32 = this.k - i10;
-                ctaVar.n(i32);
-                System.arraycopy(ctaVar.h(), i10 * i13, ctaVar.l(), this.l * i13, i32 * i13);
-                this.k = i10;
-                this.l += i32;
-                int i33 = 0;
-                while (true) {
-                    i7 = this.l - 1;
-                    if (i33 >= i7) {
-                        break;
-                    }
-                    while (true) {
-                        i8 = this.m + 1;
-                        j = i8;
-                        long j5 = j * j3;
-                        j2 = this.n;
-                        i9 = i4;
-                        if (j5 <= j2 * j4) {
-                            break;
-                        }
-                        ctaVar.i(i9);
-                        ctaVar.k(j4, i33, j3);
-                        this.n += i9;
-                        this.k += i9;
-                    }
-                    this.m = i8;
-                    if (j == j4) {
-                        this.m = 0;
-                        x1f.p(j2 == j3 ? i9 : 0);
-                        this.n = 0;
-                    }
-                    i33++;
-                    i4 = i9;
-                }
-                if (i7 != 0) {
-                    System.arraycopy(ctaVar.l(), i7 * i13, ctaVar.l(), 0, (this.l - i7) * i13);
-                    this.l -= i7;
-                    return;
-                }
+    @Override // dta
+    public final void b(int i, ByteBuffer byteBuffer) {
+        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
+        short[] sArr = (short[]) this.f;
+        int i2 = ((fta) this.h).b;
+        asShortBuffer.put(sArr, 0, i * i2);
+        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
+    }
+
+    @Override // dta
+    public final void c(int i, int i2) {
+        for (int i3 = 0; i3 < ((fta) this.h).b * i2; i3++) {
+            ((short[]) this.e)[i + i3] = 0;
+        }
+    }
+
+    @Override // dta
+    public final void d(int i, int i2) {
+        short[] sArr = (short[]) this.e;
+        fta ftaVar = (fta) this.h;
+        int i3 = ftaVar.h / i2;
+        int i4 = ftaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i5; i9++) {
+                i8 += sArr[(i7 * i5) + i6 + i9];
+            }
+            ((short[]) this.d)[i7] = (short) (i8 / i5);
+        }
+    }
+
+    @Override // dta
+    public final int e(int i, int i2, int i3) {
+        return s((short[]) this.e, i, i2, i3);
+    }
+
+    @Override // dta
+    public final void f() {
+        this.c = this.a;
+    }
+
+    @Override // dta
+    public final void flush() {
+        this.c = 0;
+        this.a = 0;
+        this.b = 0;
+    }
+
+    @Override // dta
+    public final Object g() {
+        return (short[]) this.e;
+    }
+
+    @Override // dta
+    public final Object h() {
+        return (short[]) this.f;
+    }
+
+    @Override // dta
+    public final void i(int i) {
+        this.f = r((short[]) this.f, ((fta) this.h).k, i);
+    }
+
+    @Override // dta
+    public final boolean j() {
+        int i = this.a;
+        return i != 0 && ((fta) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3;
+    }
+
+    @Override // dta
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            fta ftaVar = (fta) this.h;
+            int i3 = ftaVar.b;
+            if (i2 >= i3) {
                 return;
             }
-        } else {
-            a(0, this.j);
-            this.j = 0;
+            short[] sArr = (short[]) this.f;
+            int i4 = (ftaVar.k * i3) + i2;
+            short[] sArr2 = (short[]) this.g;
+            int i5 = (i * i3) + i2;
+            short s = sArr2[i5];
+            short s2 = sArr2[i5 + i3];
+            long j3 = ftaVar.n * j;
+            long j4 = (r1 + 1) * j2;
+            long j5 = j4 - j3;
+            long j6 = j4 - (ftaVar.m * j2);
+            sArr[i4] = (short) ((((j6 - j5) * s2) + (s * j5)) / j6);
+            i2++;
         }
-        f = f4;
-        i4 = 1;
-        if (f != 1.0f) {
+    }
+
+    @Override // dta
+    public final Object l() {
+        return (short[]) this.g;
+    }
+
+    @Override // dta
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        short[] sArr = (short[]) this.f;
+        short[] sArr2 = (short[]) this.e;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
         }
+    }
+
+    @Override // dta
+    public final void n(int i) {
+        this.g = r((short[]) this.g, ((fta) this.h).l, i);
+    }
+
+    @Override // dta
+    public final int o() {
+        return 2;
+    }
+
+    @Override // dta
+    public final void p(int i) {
+        this.e = r((short[]) this.e, ((fta) this.h).j, i);
+    }
+
+    @Override // dta
+    public final int q(int i, int i2) {
+        return s((short[]) this.d, 0, i, i2);
+    }
+
+    public final short[] r(short[] sArr, int i, int i2) {
+        int length = sArr.length;
+        int i3 = ((fta) this.h).b;
+        int i4 = length / i3;
+        return i + i2 <= i4 ? sArr : Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(short[] sArr, int i, int i2, int i3) {
+        int i4 = i * ((fta) this.h).b;
+        int i5 = or7.d4;
+        int i6 = 1;
+        int i7 = 0;
+        int i8 = 0;
+        while (i2 <= i3) {
+            int i9 = 0;
+            for (int i10 = 0; i10 < i2; i10++) {
+                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+            }
+            if (i9 * i7 < i6 * i2) {
+                i7 = i2;
+                i6 = i9;
+            }
+            if (i9 * i5 > i8 * i2) {
+                i5 = i2;
+                i8 = i9;
+            }
+            i2++;
+        }
+        this.a = i6 / i7;
+        this.b = i8 / i5;
+        return i7;
+    }
+
+    public final void t() {
+        ((Canvas) this.d).restore();
+        Matrix matrix = (Matrix) this.f;
+        ArrayList arrayList = (ArrayList) this.g;
+        matrix.set((Matrix) nf4.m(1, arrayList));
+        if (((BitSet) this.e).get(arrayList.size())) {
+            this.c--;
+        }
+        this.a--;
+    }
+
+    public final void u(boolean z) {
+        BitSet bitSet = (BitSet) this.e;
+        ArrayList arrayList = (ArrayList) this.g;
+        bitSet.set(arrayList.size(), z);
+        if (z) {
+            this.c++;
+        }
+        arrayList.add(new Matrix((Matrix) this.f));
+        this.a++;
+    }
+
+    public eta(fta ftaVar) {
+        this.h = ftaVar;
+        int i = ftaVar.h;
+        this.d = new short[i];
+        int i2 = i * ftaVar.b;
+        this.e = new short[i2];
+        this.f = new short[i2];
+        this.g = new short[i2];
     }
 }

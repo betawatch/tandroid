@@ -1,127 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
 import androidx.appcompat.widget.Toolbar;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class j2c implements e67 {
-    public k57 a;
-    public o57 b;
-    public final /* synthetic */ Toolbar c;
+public final /* synthetic */ class j2c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Toolbar b;
 
-    public j2c(Toolbar toolbar) {
-        this.c = toolbar;
+    public /* synthetic */ j2c(Toolbar toolbar, byte b) {
+        this.a = b;
+        this.b = toolbar;
     }
 
-    @Override // e67
-    public final boolean b(cjb cjbVar) {
-        return false;
-    }
-
-    @Override // e67
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // e67
-    public final boolean d(o57 o57Var) {
-        Toolbar toolbar = this.c;
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof pm2) {
-            ((pm2) callback).onActionViewCollapsed();
-        }
-        toolbar.removeView(toolbar.r);
-        toolbar.removeView(toolbar.n);
-        toolbar.r = null;
-        ArrayList arrayList = toolbar.V;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            toolbar.addView((View) arrayList.get(size));
-        }
-        arrayList.clear();
-        this.b = null;
-        toolbar.requestLayout();
-        o57Var.C = false;
-        o57Var.n.p(false);
-        toolbar.t();
-        return true;
-    }
-
-    @Override // e67
-    public final boolean i(o57 o57Var) {
-        Toolbar toolbar = this.c;
-        toolbar.c();
-        ViewParent parent = toolbar.n.getParent();
-        if (parent != toolbar) {
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(toolbar.n);
-            }
-            toolbar.addView(toolbar.n);
-        }
-        View actionView = o57Var.getActionView();
-        toolbar.r = actionView;
-        this.b = o57Var;
-        ViewParent parent2 = actionView.getParent();
-        if (parent2 != toolbar) {
-            if (parent2 instanceof ViewGroup) {
-                ((ViewGroup) parent2).removeView(toolbar.r);
-            }
-            k2c h = Toolbar.h();
-            h.a = (toolbar.E & nr7.w1) | 8388611;
-            h.b = (byte) 2;
-            toolbar.r.setLayoutParams(h);
-            toolbar.addView(toolbar.r);
-        }
-        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
-            View childAt = toolbar.getChildAt(childCount);
-            if (((k2c) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
-                toolbar.removeViewAt(childCount);
-                toolbar.V.add(childAt);
-            }
-        }
-        toolbar.requestLayout();
-        o57Var.C = true;
-        o57Var.n.p(false);
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof pm2) {
-            ((pm2) callback).onActionViewExpanded();
-        }
-        toolbar.t();
-        return true;
-    }
-
-    @Override // e67
-    public final void j() {
-        if (this.b != null) {
-            k57 k57Var = this.a;
-            if (k57Var != null) {
-                int size = k57Var.f.size();
-                for (int i = 0; i < size; i++) {
-                    if (this.a.getItem(i) == this.b) {
-                        return;
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Toolbar toolbar = this.b;
+        switch (b) {
+            case 0:
+                l2c l2cVar = toolbar.f0;
+                n57 n57Var = l2cVar == null ? null : l2cVar.b;
+                if (n57Var != null) {
+                    n57Var.collapseActionView();
+                    break;
                 }
-            }
-            d(this.b);
+                break;
+            default:
+                toolbar.m();
+                break;
         }
-    }
-
-    @Override // e67
-    public final void k(Context context, k57 k57Var) {
-        o57 o57Var;
-        k57 k57Var2 = this.a;
-        if (k57Var2 != null && (o57Var = this.b) != null) {
-            k57Var2.d(o57Var);
-        }
-        this.a = k57Var;
-    }
-
-    @Override // e67
-    public final void f(k57 k57Var, boolean z) {
     }
 }

@@ -1,56 +1,43 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rpc extends View {
-    public final Paint a;
-    public final sc0 b;
-    public spb c;
+public final class rpc extends LinearLayout {
+    public final /* synthetic */ vpc a;
 
-    public rpc(Activity activity) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rpc(vpc vpcVar, Activity activity) {
         super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-14538189);
-        sc0 sc0Var = new sc0(this, false);
-        this.b = sc0Var;
-        sc0Var.p = gl.M(100.0f);
-        sc0Var.o = gl.M(30.0f);
-        sc0Var.x = false;
-        sc0Var.s = gl.M(24.0f);
-        sc0Var.h(gl.M(18.0f));
-        sc0Var.t = 0.58f;
+        this.a = vpcVar;
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null) {
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPServiceState sharedState = VoIPService.getSharedState();
+        CharSequence text = this.a.F.getText();
+        if (sharedState == null || TextUtils.isEmpty(text)) {
             return;
         }
-        float M = gl.M(4.0f);
-        sc0 sc0Var = this.b;
-        float c = sc0Var.c() + M + gl.M(7.0f) + this.c.c + gl.M(13.0f);
-        float M2 = gl.M(30.0f);
-        RectF rectF = gl.P;
-        rectF.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
-        float f = M2 / 2.0f;
-        canvas.drawRoundRect(rectF, f, f, this.a);
-        canvas.save();
-        canvas.translate(rectF.left + gl.M(4.0f), 0.0f);
-        sc0Var.g(canvas);
-        canvas.translate(sc0Var.A + gl.M(7.0f), 0.0f);
-        this.c.c(0.0f, f, 1.0f, -1, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(30.0f));
+        StringBuilder sb = new StringBuilder(text);
+        sb.append(", ");
+        if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
+            sb.append(ue6.M0(2131742942, null));
+        } else {
+            sb.append(ue6.M0(2131742939, null));
+        }
+        long callDuration = sharedState.getCallDuration();
+        if (callDuration > 0) {
+            sb.append(", ");
+            sb.append(ue6.z((int) (callDuration / 1000)));
+        }
+        accessibilityNodeInfo.setText(sb);
     }
 }

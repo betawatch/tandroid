@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class mu2 implements t3a {
+public class mu2 implements u3a {
     public final long a;
     public final long b;
     public final int c;
@@ -29,23 +29,23 @@ public class mu2 implements t3a {
         }
     }
 
-    @Override // t3a
+    @Override // u3a
     public final boolean c() {
         return this.d != -1 || this.g;
     }
 
-    @Override // t3a
+    @Override // u3a
     public final boolean d() {
         return this.h;
     }
 
-    @Override // t3a
-    public s3a e(long j) {
+    @Override // u3a
+    public t3a e(long j) {
         long j2 = this.d;
         long j3 = this.b;
         if (j2 == -1 && !this.g) {
-            v3a v3aVar = new v3a(0L, j3);
-            return new s3a(v3aVar, v3aVar);
+            w3a w3aVar = new w3a(0L, j3);
+            return new t3a(w3aVar, w3aVar);
         }
         int i = this.e;
         long j4 = this.c;
@@ -55,17 +55,17 @@ public class mu2 implements t3a {
         }
         long max = Math.max(j5, 0L) + j3;
         long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i;
-        v3a v3aVar2 = new v3a(max2, max);
+        w3a w3aVar2 = new w3a(max2, max);
         if (j2 != -1 && max2 < j) {
             long j6 = max + j4;
             if (j6 < this.a) {
-                return new s3a(v3aVar2, new v3a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i, j6));
+                return new t3a(w3aVar2, new w3a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i, j6));
             }
         }
-        return new s3a(v3aVar2, v3aVar2);
+        return new t3a(w3aVar2, w3aVar2);
     }
 
-    @Override // t3a
+    @Override // u3a
     public long h() {
         return this.f;
     }

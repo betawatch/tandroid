@@ -1,64 +1,92 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class lra extends ah0 {
-    public final int F;
-    public final kq4 G;
-    public long H;
-    public boolean I;
+public final class lra implements k94 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public int d;
+    public byte e;
+    public m94 f;
+    public c7c g;
 
-    public lra(n83 n83Var, t83 t83Var, kq4 kq4Var, int i, Object obj, long j, long j2, long j3, int i2, kq4 kq4Var2) {
-        super(n83Var, t83Var, kq4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = kq4Var2;
+    public lra(int i, int i2, String str) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
     }
 
-    @Override // ud6
-    public final void a() {
-        a7b a7bVar = this.r;
-        ni2 ni2Var = this.y;
-        ni2Var.getClass();
-        int i = 0;
-        for (rx9 rx9Var : (rx9[]) ni2Var.c) {
-            if (rx9Var.I != 0) {
-                rx9Var.I = 0L;
-                rx9Var.C = true;
+    @Override // k94
+    public final int b(l94 l94Var, h21 h21Var) {
+        byte b = this.e;
+        if (b != 1) {
+            if (b == 2) {
+                return -1;
             }
+            rmb.c();
+            return 0;
         }
-        a7c R = ni2Var.R(this.F);
-        R.g(this.G);
-        try {
-            long open = a7bVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
-            }
-            ic3 ic3Var = new ic3(a7bVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i == -1) {
-                    R.a(this.h, 1, (int) j, 0, null);
-                    cne.a(a7bVar);
-                    this.I = true;
-                    return;
-                }
-                this.H = j + i;
-                i = R.f(ic3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
-            }
-        } catch (Throwable th) {
-            cne.a(a7bVar);
-            throw th;
+        c7c c7cVar = this.g;
+        c7cVar.getClass();
+        int f = c7cVar.f(l94Var, 1024, true);
+        if (f != -1) {
+            this.d += f;
+            return 0;
+        }
+        this.e = (byte) 2;
+        this.g.a(0L, 1, this.d, 0, null);
+        this.d = 0;
+        return 0;
+    }
+
+    @Override // k94
+    public final boolean c(l94 l94Var) {
+        int i = this.b;
+        int i2 = this.a;
+        y1f.p((i2 == -1 || i == -1) ? false : true);
+        n28 n28Var = new n28(i);
+        ((ic3) l94Var).d(n28Var.a, 0, i, false);
+        return n28Var.H() == i2;
+    }
+
+    @Override // k94
+    public final void d(long j, long j2) {
+        if (j == 0 || this.e == 1) {
+            this.e = (byte) 1;
+            this.d = 0;
         }
     }
 
-    @Override // lp6
-    public final boolean c() {
-        return this.I;
+    @Override // k94
+    public final List e() {
+        mr5 mr5Var = or5.b;
+        return de9.e;
     }
 
-    @Override // ud6
-    public final void e() {
+    @Override // k94
+    public final void f(m94 m94Var) {
+        this.f = m94Var;
+        c7c c0 = m94Var.c0(1024, 4);
+        this.g = c0;
+        iq4 iq4Var = new iq4();
+        String str = this.c;
+        iq4Var.r = pj7.n(str);
+        iq4Var.s = pj7.n(str);
+        psb.w(iq4Var, c0);
+        this.f.B();
+        this.f.f0(new nra());
+        this.e = (byte) 1;
+    }
+
+    @Override // k94
+    public final k94 a() {
+        return this;
+    }
+
+    @Override // k94
+    public final void release() {
     }
 }

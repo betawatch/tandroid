@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class d80 implements gv7 {
+public final class d80 implements hv7 {
     public static final d80 a = new d80();
-    public static final qc4 b = qc4.c("processName");
-    public static final qc4 c = qc4.c("pid");
-    public static final qc4 d = qc4.c("importance");
-    public static final qc4 e = qc4.c("defaultProcess");
+    public static final pc4 b = pc4.c("processName");
+    public static final pc4 c = pc4.c("pid");
+    public static final pc4 d = pc4.c("importance");
+    public static final pc4 e = pc4.c("defaultProcess");
 
-    @Override // u44
+    @Override // t44
     public final void a(Object obj, Object obj2) {
-        et8 et8Var = (et8) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, et8Var.a);
-        hv7Var.e(c, et8Var.b);
-        hv7Var.e(d, et8Var.c);
-        hv7Var.d(e, et8Var.d);
+        ft8 ft8Var = (ft8) obj;
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.a(b, ft8Var.a);
+        iv7Var.e(c, ft8Var.b);
+        iv7Var.e(d, ft8Var.c);
+        iv7Var.d(e, ft8Var.d);
     }
 }

@@ -1,32 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ib5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jc5 b;
+public final class ib5 implements kr7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ k5 c;
 
-    public /* synthetic */ ib5(jc5 jc5Var, byte b) {
-        this.a = b;
-        this.b = jc5Var;
+    public ib5(long j, LaunchActivity launchActivity, k5 k5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = k5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        jc5 jc5Var = this.b;
-        switch (b) {
-            case 0:
-                jc5Var.K1.setVisibility(4);
-                jc5Var.L1.setVisibility(4);
-                jc5Var.J1.setVisibility(4);
-                break;
-            default:
-                jc5Var.W1 = null;
-                break;
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        yd2 yd2Var;
+        TLRPC.GroupCall groupCall;
+        if (VoIPService.getSharedInstance() != null) {
+            or7.e().n(this, or7.u2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance == null || (yd2Var = sharedInstance.groupCall) == null || (groupCall = yd2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
+                return;
+            }
+            jc5.N0(this.b, this.c, null, null, false, null);
         }
     }
 }

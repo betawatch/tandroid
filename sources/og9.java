@@ -3,19 +3,19 @@
 import android.net.Uri;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class og9 extends pg9 {
-    public final d79 f;
-    public final ic9 h;
+    public final f79 f;
+    public final jc9 h;
 
-    public og9(kq4 kq4Var, pr5 pr5Var, g4a g4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(kq4Var, pr5Var, g4aVar, arrayList, arrayList2, arrayList3);
-        Uri.parse(((hh0) pr5Var.get(0)).a);
-        long j = g4aVar.e;
-        d79 d79Var = j <= 0 ? null : new d79(g4aVar.d, j, null);
-        this.f = d79Var;
-        this.h = d79Var == null ? new ic9(new d79(0L, -1L, null), (byte) 12) : null;
+    public og9(jq4 jq4Var, or5 or5Var, h4a h4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(jq4Var, or5Var, h4aVar, arrayList, arrayList2, arrayList3);
+        Uri.parse(((hh0) or5Var.get(0)).a);
+        long j = h4aVar.e;
+        f79 f79Var = j <= 0 ? null : new f79(h4aVar.d, j, null);
+        this.f = f79Var;
+        this.h = f79Var == null ? new jc9(new f79(0L, -1L, null), (byte) 12) : null;
     }
 
     @Override // pg9
@@ -29,7 +29,7 @@ public final class og9 extends pg9 {
     }
 
     @Override // pg9
-    public final d79 c() {
+    public final f79 c() {
         return this.f;
     }
 }

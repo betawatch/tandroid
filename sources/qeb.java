@@ -1,214 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.TextureView;
-import android.view.WindowManager;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.ui.Components.UndoView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class qeb extends AnimatorListenerAdapter {
+public final /* synthetic */ class qeb implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ seb b;
 
-    public /* synthetic */ qeb(Object obj, byte b) {
+    public /* synthetic */ qeb(seb sebVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = sebVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        seb sebVar = this.b;
+        switch (b) {
             case 0:
-                reb rebVar = (reb) this.b;
-                rebVar.setTranslationY(0.0f);
-                rebVar.d = null;
-                break;
-            case 1:
-                ((jjb) this.b).e = false;
-                break;
-            case 2:
-                ((srb) this.b).setVisibility(4);
-                break;
-            case 3:
-                svb svbVar = ((hvb) this.b).a;
-                if (!svbVar.r1.b()) {
-                    svbVar.T1.setVisibility(8);
-                    break;
-                }
-                break;
-            case 4:
-                super.onAnimationEnd(animator);
-                dn3 dn3Var = (dn3) ((fb) this.b).b;
-                ((uvb) dn3Var.b).getTransitionParams().e();
-                ((uvb) dn3Var.b).getTransitionParams().h = false;
-                ((uvb) dn3Var.b).getTransitionParams().L1 = 1.0f;
-                break;
-            case 5:
-                ((p2c) this.b).setVisibility(8);
-                break;
-            case 6:
-                super.onAnimationEnd(animator);
-                ((z2c) this.b).d = null;
-                break;
-            case 7:
-                super.onAnimationEnd(animator);
-                ((u4c) this.b).setScrollEnabled(true);
-                break;
-            case 8:
-                vn4 vn4Var = ((j6c) this.b).f;
-                vn4Var.setScaleX(1.0f);
-                vn4Var.setScaleY(1.0f);
-                vn4Var.invalidate();
-                break;
-            case 9:
-                n6c n6cVar = (n6c) this.b;
-                n6cVar.M = 1.0f;
-                n6cVar.h.invalidate();
-                break;
-            case 10:
-                ((o7c) this.b).P = null;
-                break;
-            case 11:
-                ((fbc) this.b).M = null;
-                break;
-            case 12:
-                scc sccVar = ((rcc) this.b).d;
-                if (animator.equals(sccVar.L)) {
-                    sccVar.L = null;
-                    break;
-                }
-                break;
-            case 13:
-                UndoView undoView = (UndoView) this.b;
-                undoView.setVisibility(4);
-                undoView.setScaleX(1.0f);
-                undoView.setScaleY(1.0f);
-                undoView.setAlpha(1.0f);
-                break;
-            case 14:
-                nfc nfcVar = (nfc) this.b;
-                if (nfcVar.a.getTag() == null) {
-                    nfcVar.a.setVisibility(4);
-                    break;
-                }
-                break;
-            case 15:
-                super.onAnimationEnd(animator);
-                ygc ygcVar = (ygc) this.b;
-                ygcVar.b = 0.0f;
-                ygcVar.setTranslationY(0.0f);
-                ygcVar.a = null;
-                break;
-            case 16:
-                fhc fhcVar = (fhc) this.b;
-                fhcVar.d = null;
-                fhcVar.a = null;
-                fhcVar.b = false;
-                fhcVar.f.c.setAllowDrawCursor(true);
-                break;
-            case 17:
-                clc clcVar = (clc) ((lm2) this.b).b;
-                clcVar.G = true;
-                clcVar.invalidate();
-                break;
-            case 18:
-                wnc wncVar = (wnc) this.b;
-                wncVar.K = false;
-                wncVar.setEnabled(true);
-                vnc vncVar = wncVar.E;
-                if (vncVar != null) {
-                    vncVar.a(1.0f);
-                }
-                wncVar.invalidate();
-                break;
-            case 19:
-                noc nocVar = (noc) this.b;
-                nocVar.i = false;
-                nocVar.l.setAlpha(35);
-                nocVar.k.setAlpha(nr7.m1);
-                nocVar.j.setAlpha(35);
-                nocVar.c();
-                break;
-            case 20:
-                zoc zocVar = ((xoc) this.b).c;
-                zocVar.P = false;
-                zocVar.requestLayout();
-                break;
-            case 21:
-                nrc nrcVar = (nrc) this.b;
-                nrcVar.O = 0.0f;
-                nrcVar.P = 0.0f;
-                mrc mrcVar = nrcVar.d;
-                mrcVar.setScaleX(nrcVar.U);
-                mrcVar.setScaleY(nrcVar.U);
-                TextureView textureView = nrcVar.e;
-                if (textureView != null) {
-                    textureView.setScaleX(nrcVar.V);
-                    textureView.setScaleY(nrcVar.V);
-                }
-                nrcVar.setTranslationY(0.0f);
-                nrcVar.setTranslationX(0.0f);
-                nrcVar.a0 = nrcVar.W;
-                nrcVar.c0 = null;
-                break;
-            case 22:
-                qrc qrcVar = (qrc) this.b;
-                qrcVar.R = qrcVar.Q ? 1.0f : 0.0f;
-                qrcVar.a(qrcVar.S, qrcVar.T);
-                break;
-            case 23:
-                ((wrc) this.b).c.e();
-                gl.L3(((wrc) this.b).a);
-                if (((wrc) this.b).getParent() != null) {
-                    WindowManager windowManager = (WindowManager) ((wrc) this.b).a.getSystemService("window");
-                    ((wrc) this.b).setVisibility(8);
-                    try {
-                        windowManager.removeView((wrc) this.b);
-                    } catch (Exception unused) {
-                    }
-                    OrientationHelper.cameraRotationDisabled = false;
-                    break;
-                }
-                break;
-            case 24:
-                csc cscVar = (csc) this.b;
-                AnimatorSet animatorSet = cscVar.R;
-                cscVar.K = false;
-                cscVar.U.e = false;
-                if (cscVar.V && animatorSet != null) {
-                    animatorSet.cancel();
-                    animatorSet.start();
-                }
-                cscVar.c();
-                break;
-            case 25:
-                ((ksc) this.b).e.setVisibility(8);
-                break;
-            case 26:
-                ((guc) this.b).f();
-                break;
-            case 27:
-                cwc cwcVar = (cwc) this.b;
-                if (cwcVar.S0 == animator) {
-                    cwcVar.S0 = null;
-                    break;
-                }
-                break;
-            case 28:
-                awc awcVar = (awc) this.b;
-                awcVar.n = false;
-                awcVar.r = null;
-                awcVar.c.setLayerType(0, null);
+                sebVar.b(valueAnimator);
                 break;
             default:
-                iwc iwcVar = (iwc) this.b;
-                iwcVar.O = 0.0f;
-                iwcVar.P = 0.0f;
-                iwcVar.c0 = null;
+                sebVar.getClass();
+                sebVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

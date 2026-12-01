@@ -1,35 +1,64 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class sdd extends c4 {
-    public static final Parcelable.Creator<sdd> CREATOR = new kbd((byte) 14);
-    public final int a;
-    public final Account b;
-    public final int c;
-    public final GoogleSignInAccount d;
+public final class sdd extends s25 {
+    public final opb F;
 
-    public sdd(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
-        this.a = i;
-        this.b = account;
-        this.c = i2;
-        this.d = googleSignInAccount;
+    public sdd(Context context, Looper looper, df4 df4Var, opb opbVar, z25 z25Var, a35 a35Var) {
+        super(or7.s4, df4Var, z25Var, a35Var, context, looper);
+        this.F = opbVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        x3f.k(parcel, 2, this.b, i);
-        x3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        x3f.k(parcel, 4, this.d, i);
-        x3f.s(parcel, r);
+    @Override // sg0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        return queryLocalInterface instanceof kdd ? (kdd) queryLocalInterface : new kdd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override // sg0
+    public final ga4[] f() {
+        return lod.c;
+    }
+
+    @Override // sg0
+    public final Bundle h() {
+        opb opbVar = this.F;
+        opbVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = opbVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override // sg0
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override // sg0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override // sg0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override // sg0
+    public final boolean p() {
+        return true;
     }
 }

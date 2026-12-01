@@ -1,19 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class byd implements gv7 {
-    public static final byd a = new byd();
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class byd extends s25 {
+    public final vqa F;
+    public final vqa G;
+    public final vqa H;
+
+    public byd(df4 df4Var, z25 z25Var, a35 a35Var, Context context, Looper looper) {
+        super(23, df4Var, z25Var, a35Var, context, looper);
+        this.F = new vqa(0);
+        this.G = new vqa(0);
+        this.H = new vqa(0);
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // sg0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        throw null;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
+        return queryLocalInterface instanceof idf ? (idf) queryLocalInterface : new idf(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
+    }
+
+    @Override // sg0
+    public final ga4[] f() {
+        return fvd.a;
+    }
+
+    @Override // sg0
+    public final int i() {
+        return 11717000;
+    }
+
+    @Override // sg0
+    public final String l() {
+        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
+    }
+
+    @Override // sg0
+    public final String n() {
+        return "com.google.android.location.internal.GoogleLocationManagerService.START";
+    }
+
+    @Override // sg0
+    public final void t(int i) {
+        super.t(i);
+        synchronized (this.F) {
+            this.F.clear();
+        }
+        synchronized (this.G) {
+            this.G.clear();
+        }
+        synchronized (this.H) {
+            this.H.clear();
+        }
+    }
+
+    @Override // sg0
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,184 +1,91 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class fpb extends h07 {
-    public final /* synthetic */ gpb g;
+public final /* synthetic */ class fpb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fpb(gpb gpbVar) {
-        super((byte) 1);
-        this.g = gpbVar;
+    public /* synthetic */ fpb(int i, String str, VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.c = voIPService;
+        this.d = tLObject;
+        this.b = i;
+        this.e = str;
+        this.f = tL_error;
     }
 
-    @Override // h07
-    public final void A(String str, Bundle bundle) {
-        t(str);
-    }
-
-    @Override // h07
-    public final void G(long j) {
-        a87 a87Var = MediaController.z().v0;
-        if (a87Var != null) {
-            MediaController.z().k0(a87Var, (float) ((j / 1000.0d) / a87Var.L0()));
-        }
-    }
-
-    @Override // h07
-    public final void M(int i) {
-        vja.D(i != 1 ? (i == 2 || i == 3) ? 1 : 0 : 2);
-        this.g.f();
-        gl.d3(new ubb(this, (byte) 18));
-    }
-
-    @Override // h07
-    public final void P(int i) {
-        boolean z = true;
-        if (i != 1 && i != 2) {
-            z = false;
-        }
-        if (z != vja.J0) {
-            MediaController.z().n0(z ? 2 : 0);
-        }
-        this.g.b.w0(vja.J0 ? 1 : 0);
-        gl.d3(new ubb(this, (byte) 18));
-    }
-
-    @Override // h07
-    public final void S() {
-        a87 a87Var = MediaController.z().v0;
-        if (a87Var == null || !a87Var.I3()) {
-            return;
-        }
-        MediaController.z().X(false);
-    }
-
-    @Override // h07
-    public final void V() {
-        a87 a87Var = MediaController.z().v0;
-        if (a87Var == null || !a87Var.I3()) {
-            return;
-        }
-        MediaController.z().Y();
-    }
-
-    @Override // h07
-    public final void Y(long j) {
-        MediaController.z().W((int) j);
-    }
-
-    @Override // h07
-    public final void f(String str) {
-        boolean equals = "org.telegram.android.musicplayer.repeat".equals(str);
-        gpb gpbVar = this.g;
-        if (equals) {
-            vja.D((vja.O0 + 1) % 3);
-            gpbVar.f();
-        } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-            MediaController.z().n0(vja.J0 ? 0 : 2);
-            gpbVar.b.w0(vja.J0 ? 1 : 0);
-        }
-    }
-
-    @Override // h07
-    public final void k() {
-        MediaController.z().U(MediaController.z().v0, true);
-    }
-
-    @Override // h07
-    public final void n() {
-        a87 a87Var = MediaController.z().v0;
-        if (a87Var != null) {
-            MediaController.z().V(a87Var);
-            return;
-        }
-        gpb gpbVar = this.g;
-        if (gpbVar.d != 0) {
-            q(sw6.q(new StringBuilder(), gpbVar.d, "_0"), null);
-        }
-    }
-
-    @Override // h07
-    public final void q(String str, Bundle bundle) {
-        gpb gpbVar = this.g;
-        v07 v07Var = gpbVar.b;
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        String[] split = str.split("_");
-        if (split.length == 2) {
-            try {
-                long parseLong = Long.parseLong(split[0]);
-                int parseInt = Integer.parseInt(split[1]);
-                ArrayList arrayList = (ArrayList) gpbVar.j.f(parseLong);
-                if (arrayList == null) {
-                    gpbVar.e(new pxa(this, str, bundle, (byte) 24), parseLong);
-                    return;
-                }
-                ArrayList arrayList2 = (ArrayList) gpbVar.k.f(parseLong);
-                if (parseInt < 0 || parseInt >= arrayList.size()) {
-                    return;
-                }
-                gpbVar.d = parseLong;
-                fg7.s1(gpbVar.c).X3.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
-                MediaController.z().q0(arrayList, (a87) arrayList.get(parseInt), 0L, false, null, 0L);
-                v07Var.u0(arrayList2);
-                if (bh3.D(parseLong)) {
-                    TLRPC.User user = (TLRPC.User) gpbVar.h.f(parseLong);
-                    ((i07) v07Var.b).a.setQueueTitle(user != null ? pw2.m(0, user.first_name, user.last_name) : "DELETED USER");
-                } else {
-                    TLRPC.Chat chat = (TLRPC.Chat) gpbVar.i.f(-parseLong);
-                    ((i07) v07Var.b).a.setQueueTitle(chat != null ? chat.title : "DELETED CHAT");
-                }
-            } catch (Exception e) {
-                ae4.g(e, true);
-            }
-        }
-    }
-
-    @Override // h07
-    public final void t(String str) {
-        String str2;
-        gpb gpbVar = this.g;
-        ArrayList arrayList = gpbVar.g;
-        if (str == null || str.length() == 0) {
-            return;
-        }
-        String lowerCase = str.toLowerCase();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long longValue = ((Long) arrayList.get(i)).longValue();
-            if (bh3.D(longValue)) {
-                TLRPC.User user = (TLRPC.User) gpbVar.h.f(longValue);
-                if (user == null) {
-                    continue;
-                } else {
-                    String str3 = user.first_name;
-                    String lowerCase2 = str3 != null ? str3.toLowerCase() : null;
-                    String str4 = user.last_name;
-                    String lowerCase3 = str4 != null ? str4.toLowerCase() : null;
-                    if ((lowerCase2 != null && lowerCase2.contains(lowerCase)) || (lowerCase3 != null && lowerCase3.contains(lowerCase))) {
-                        q(longValue + "_0", null);
-                        return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        int i = this.b;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ipb ipbVar = (ipb) obj4;
+                ArrayList arrayList = (ArrayList) obj3;
+                fl6 fl6Var = (fl6) obj2;
+                fl6 fl6Var2 = (fl6) obj;
+                ArrayList arrayList2 = ipbVar.o;
+                fl6 fl6Var3 = ipbVar.i;
+                fl6 fl6Var4 = ipbVar.h;
+                ArrayList arrayList3 = ipbVar.g;
+                if (i == ipbVar.c) {
+                    arrayList3.clear();
+                    arrayList3.addAll(arrayList);
+                    fl6Var4.b();
+                    for (int i2 = 0; i2 < fl6Var.m(); i2++) {
+                        fl6Var4.k(fl6Var.j(i2), (TLRPC.User) fl6Var.n(i2));
                     }
+                    fl6Var3.b();
+                    for (int i3 = 0; i3 < fl6Var2.m(); i3++) {
+                        fl6Var3.k(fl6Var2.j(i3), (TLRPC.Chat) fl6Var2.n(i3));
+                    }
+                    ipbVar.e = true;
+                    ipbVar.f = false;
+                    if (ipbVar.d == 0 && !arrayList3.isEmpty()) {
+                        ipbVar.d = ((Long) arrayList3.get(0)).longValue();
+                    }
+                    ArrayList arrayList4 = new ArrayList(arrayList2);
+                    arrayList2.clear();
+                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
+                        gpb gpbVar = (gpb) arrayList4.get(i4);
+                        ipbVar.c(gpbVar.a, gpbVar.b);
+                    }
+                    break;
                 }
-            } else {
-                TLRPC.Chat chat = (TLRPC.Chat) gpbVar.i.f(-longValue);
-                if (chat != null && (str2 = chat.title) != null && str2.toLowerCase().contains(lowerCase)) {
-                    q(longValue + "_0", null);
-                    return;
-                }
-            }
+                break;
+            case 1:
+                ((VoIPService) obj4).lambda$startConferenceGroupCall$36((TLObject) obj3, i, (String) obj2, (TLRPC.TL_error) obj);
+                break;
+            default:
+                bc0 bc0Var = (bc0) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                ((int[]) obj4)[0] = i;
+                bc0Var.q(user);
+                ((ne0) obj).g(user, bc0Var);
+                break;
         }
     }
 
-    @Override // h07
-    public final void x(String str, Bundle bundle) {
-        q(str, bundle);
+    public /* synthetic */ fpb(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
     }
 }

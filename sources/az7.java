@@ -1,195 +1,160 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class az7 extends dc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class az7 {
+    public Paint a;
+    public Paint b;
+    public View c;
+    public oq1 d;
+    public long e;
+    public RectF f;
+    public float g;
+    public float h;
+    public float i;
+    private Path j;
+    public boolean k;
+    public boolean l;
 
-    public /* synthetic */ az7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // dc9
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((bz7) obj).f();
-                break;
-            case 1:
-                tb9 tb9Var = (tb9) obj;
-                tb9Var.O0(true);
-                if (tb9Var.r2) {
-                    tb9Var.r1 = -1;
-                    if (tb9Var.U1 == null) {
-                        tb9Var.F1.setEmpty();
-                    }
-                }
-                tb9Var.invalidate();
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                recyclerView.v0.f = true;
-                boolean z = r11.a;
-                recyclerView.d.h("notifyDataSetChanged()");
-                recyclerView.q0(true);
-                if (!recyclerView.d.g()) {
-                    recyclerView.requestLayout();
-                    break;
-                }
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x00e3, code lost:
+    
+        if (r27.k != r27.l) goto L20;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Canvas canvas, int i) {
+        float f;
+        Paint paint = this.b;
+        View view = this.c;
+        RectF rectF = this.f;
+        Paint paint2 = this.a;
+        int M = gl.M(110.0f);
+        int M2 = gl.M(wja.l1 ? 78.0f : 72.0f);
+        float measuredWidth = ((view.getMeasuredWidth() + r2) * this.h) - nm9.y(62.0f, 3, M);
+        int i2 = M / 2;
+        paint2.setColor(etb.w0(null, etb.d6, false));
+        int i3 = M2 / 2;
+        float f2 = measuredWidth + i2;
+        canvas.drawRect(0.0f, i - i3, f2, i + i3 + 1, paint2);
+        paint2.setColor(-69120);
+        float f3 = M + measuredWidth;
+        rectF.set(measuredWidth, i - i2, f3, r14 + M);
+        float f4 = this.g;
+        int e = (int) (f4 < 0.5f ? nm9.e(f4, 0.5f, 1.0f, 35.0f) : ((f4 - 0.5f) * 35.0f) / 0.5f);
+        float f5 = e;
+        float f6 = 360 - (e << 1);
+        canvas.drawArc(rectF, f5, f6, true, paint);
+        canvas.drawArc(rectF, f5, f6, true, paint2);
+        int i4 = -16777216;
+        paint2.setColor(-16777216);
+        float f7 = 8.0f;
+        canvas.drawCircle(f2 - gl.M(8.0f), (M / 4) + r14, gl.M(8.0f), paint2);
+        canvas.save();
+        float f8 = 20.0f;
+        canvas.translate(f3 + gl.M(20.0f), i - gl.M(25.0f));
+        int i5 = 0;
+        for (int i6 = 3; i5 < i6; i6 = 3) {
+            Path path = this.j;
+            float f9 = f7;
+            if (path != null) {
+                f = f8;
+            } else {
+                f = f8;
+                path = new Path();
+                this.j = path;
+            }
+            path.reset();
+            boolean z = this.k;
+            this.l = z;
+            Path path2 = this.j;
+            if (z) {
+                path2.moveTo(0.0f, gl.M(50.0f));
+                this.j.lineTo(0.0f, gl.M(24.0f));
+                rectF.set(0.0f, 0.0f, gl.M(42.0f), gl.M(24.0f));
+                this.j.arcTo(rectF, 180.0f, 180.0f, false);
+                this.j.lineTo(gl.M(42.0f), gl.M(50.0f));
+                this.j.lineTo(gl.M(35.0f), gl.M(43.0f));
+                this.j.lineTo(gl.M(28.0f), gl.M(50.0f));
+                this.j.lineTo(gl.M(21.0f), gl.M(43.0f));
+                this.j.lineTo(gl.M(14.0f), gl.M(50.0f));
+                this.j.lineTo(gl.M(7.0f), gl.M(43.0f));
+            } else {
+                path2.moveTo(0.0f, gl.M(43.0f));
+                this.j.lineTo(0.0f, gl.M(24.0f));
+                rectF.set(0.0f, 0.0f, gl.M(42.0f), gl.M(24.0f));
+                this.j.arcTo(rectF, 180.0f, 180.0f, false);
+                this.j.lineTo(gl.M(42.0f), gl.M(43.0f));
+                this.j.lineTo(gl.M(35.0f), gl.M(50.0f));
+                this.j.lineTo(gl.M(28.0f), gl.M(43.0f));
+                this.j.lineTo(gl.M(21.0f), gl.M(50.0f));
+                this.j.lineTo(gl.M(14.0f), gl.M(43.0f));
+                this.j.lineTo(gl.M(7.0f), gl.M(50.0f));
+            }
+            this.j.close();
+            canvas.drawPath(this.j, paint);
+            if (i5 == 0) {
+                paint2.setColor(-90112);
+            } else if (i5 == 1) {
+                paint2.setColor(-85326);
+            } else {
+                paint2.setColor(-16720161);
+            }
+            canvas.drawPath(this.j, paint2);
+            paint2.setColor(-1);
+            rectF.set(gl.M(f9), gl.M(14.0f), gl.M(f), gl.M(28.0f));
+            canvas.drawOval(rectF, paint2);
+            rectF.set(gl.M(24.0f), gl.M(14.0f), gl.M(36.0f), gl.M(28.0f));
+            canvas.drawOval(rectF, paint2);
+            paint2.setColor(i4);
+            rectF.set(gl.M(14.0f), gl.M(18.0f), gl.M(19.0f), gl.M(24.0f));
+            canvas.drawOval(rectF, paint2);
+            rectF.set(gl.M(30.0f), gl.M(18.0f), gl.M(35.0f), gl.M(24.0f));
+            canvas.drawOval(rectF, paint2);
+            canvas.translate(gl.M(62.0f), 0.0f);
+            i5++;
+            f7 = f9;
+            f8 = f;
+            i4 = -16777216;
         }
-    }
-
-    @Override // dc9
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((bz7) this.b).l(i + 1, i2);
-                break;
+        canvas.restore();
+        if (this.h >= 1.0f) {
+            this.d.run();
         }
-    }
-
-    @Override // dc9
-    public final void c(int i, int i2, Object obj) {
-        switch (this.a) {
-            case 2:
-                RecyclerView recyclerView = (RecyclerView) this.b;
-                recyclerView.l(null);
-                ha haVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) haVar.d;
-                if (i2 >= 1) {
-                    boolean z = r11.a;
-                    StringBuilder o = et2.o("onItemRangeChanged(", i, ", ", i2, ", ");
-                    o.append(obj);
-                    o.append(")");
-                    haVar.h(o.toString());
-                    arrayList.add(haVar.i(obj, 4, i, i2));
-                    haVar.b |= 4;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.c(i, i2, obj);
-                break;
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.e;
+        this.e = currentTimeMillis;
+        if (j > 17) {
+            j = 17;
         }
-    }
-
-    @Override // dc9
-    public final void d(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((bz7) obj).p(i + 1, i2);
-                break;
-            case 1:
-                tb9 tb9Var = (tb9) obj;
-                tb9Var.O0(true);
-                View view = tb9Var.q1;
-                if (view != null && view.getAlpha() == 0.0f) {
-                    tb9Var.r1 = -1;
-                    tb9Var.l1();
-                    break;
-                }
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ha haVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) haVar.d;
-                if (i2 >= 1) {
-                    boolean z = r11.a;
-                    haVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
-                    arrayList.add(haVar.i(null, 1, i, i2));
-                    haVar.b = haVar.b | 1;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
+        float f10 = this.g;
+        if (f10 >= 1.0f) {
+            this.g = 0.0f;
+            f10 = 0.0f;
         }
-    }
-
-    @Override // dc9
-    public final void e(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((bz7) obj).l(i + 1, i2 + 2);
-                break;
-            case 2:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ha haVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) haVar.d;
-                if (i != i2) {
-                    boolean z = r11.a;
-                    haVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
-                    arrayList.add(haVar.i(null, 8, i, i2));
-                    haVar.b = haVar.b | 8;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
+        float f11 = j;
+        float f12 = (f11 / 400.0f) + f10;
+        this.g = f12;
+        if (f12 > 1.0f) {
+            this.g = 1.0f;
         }
-    }
-
-    @Override // dc9
-    public final void f(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((bz7) obj).q(i + 1, i2);
-                break;
-            case 1:
-                ((tb9) obj).O0(true);
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ha haVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) haVar.d;
-                if (i2 >= 1) {
-                    boolean z = r11.a;
-                    haVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
-                    arrayList.add(haVar.i(null, 2, i, i2));
-                    haVar.b = haVar.b | 2;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
+        float f13 = (f11 / 2000.0f) + this.h;
+        this.h = f13;
+        if (f13 > 1.0f) {
+            this.h = 1.0f;
         }
-    }
-
-    public final void g() {
-        int[] iArr = RecyclerView.R0;
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        if (!recyclerView.I || !recyclerView.H) {
-            recyclerView.requestLayout();
-            return;
+        float f14 = (f11 / 200.0f) + this.i;
+        this.i = f14;
+        if (f14 >= 1.0f) {
+            this.k = !this.k;
+            this.i = 0.0f;
         }
-        zb9 zb9Var = recyclerView.n;
-        WeakHashMap weakHashMap = lmc.a;
-        recyclerView.postOnAnimation(zb9Var);
+        view.invalidate();
     }
 }

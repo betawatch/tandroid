@@ -1,52 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum jzb extends v1c {
+public enum jzb extends x1c {
     public jzb() {
-        super("RCDATAEndTagName", 12);
+        super("RcdataLessthanSign", 10);
     }
 
-    public static void e(fzb fzbVar, wk1 wk1Var) {
-        fzbVar.h("</".concat(fzbVar.h.toString()));
-        wk1Var.q();
-        fzbVar.c = v1c.c;
-    }
-
-    @Override // v1c
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        if (wk1Var.o()) {
-            String e = wk1Var.e();
-            fzbVar.i.y(e);
-            fzbVar.h.append(e);
+    @Override // x1c
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        if (wk1Var.m('/')) {
+            hzbVar.e();
+            hzbVar.a(x1c.w);
             return;
         }
-        char d = wk1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            if (fzbVar.n()) {
-                fzbVar.c = v1c.X;
-                return;
-            } else {
-                e(fzbVar, wk1Var);
-                return;
-            }
-        }
-        if (d == '/') {
-            if (fzbVar.n()) {
-                fzbVar.c = v1c.f0;
-                return;
-            } else {
-                e(fzbVar, wk1Var);
+        if (wk1Var.o() && hzbVar.o != null) {
+            String str = "</" + hzbVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str.toLowerCase(locale);
+            String upperCase = str.toUpperCase(locale);
+            if (wk1Var.p(lowerCase) <= -1 && wk1Var.p(upperCase) <= -1) {
+                czb d = hzbVar.d(false);
+                String str2 = hzbVar.o;
+                d.e = str2;
+                d.f = str2 != null ? str2.toLowerCase(locale) : "";
+                hzbVar.i = d;
+                hzbVar.k();
+                wk1Var.q();
+                hzbVar.c = x1c.a;
                 return;
             }
         }
-        if (d != '>') {
-            e(fzbVar, wk1Var);
-        } else if (!fzbVar.n()) {
-            e(fzbVar, wk1Var);
-        } else {
-            fzbVar.k();
-            fzbVar.c = v1c.a;
-        }
+        hzbVar.h("<");
+        hzbVar.c = x1c.c;
     }
 }

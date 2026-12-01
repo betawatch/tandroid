@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class up6 extends Exception {
-    public final String a;
-    public final boolean b;
-    public final tp6 c;
-    public final String d;
+public final class up6 {
+    public static final up6 i = new up6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
+    public final long a;
+    public final long b;
+    public final long c;
+    public long e;
+    public int f;
+    public boolean g;
+    public final hq d = new hq();
+    public long h = -9223372036854775807L;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public up6(kq4 kq4Var, zp6 zp6Var, boolean z, int i) {
-        this(r3, zp6Var, r5, z, null, r10.toString());
-        String str = "Decoder init failed: [" + i + "], " + kq4Var;
-        String str2 = kq4Var.t;
-        StringBuilder l = m00.l("androidx.media3.exoplayer.mediacodec.MediaCodecRenderer_", i < 0 ? "neg_" : "");
-        l.append(Math.abs(i));
-    }
-
-    public up6(String str, Throwable th, String str2, boolean z, tp6 tp6Var, String str3) {
-        super(str, th);
-        this.a = str2;
-        this.b = z;
-        this.c = tp6Var;
-        this.d = str3;
+    public up6(long j, long j2, long j3, long j4, int i2) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.e = j4;
+        this.f = i2;
     }
 }

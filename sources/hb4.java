@@ -1,19 +1,46 @@
 // default package
 
-import android.widget.TextView;
+import android.content.Context;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hb4 extends TextView {
-    public boolean a;
-    public boolean b;
+public final class hb4 extends gdc {
+    public static final /* synthetic */ int b = 0;
 
-    @Override // android.view.View
-    public final void requestLayout() {
-        if (this.b) {
-            invalidate();
-        } else {
-            super.requestLayout();
+    static {
+        gdc.h(new hb4());
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        mb4 mb4Var = (mb4) view;
+        mb4Var.Q = z;
+        mb4Var.setHost(vecVar instanceof jb4 ? (jb4) vecVar : null);
+        if (mb4Var.h0 != 0.0f) {
+            mb4Var.h0 = 0.0f;
+            mb4Var.invalidate();
         }
+        mb4Var.setScrimHidden(false);
+        mb4Var.o((z77) hdcVar.H, (ArrayList) hdcVar.I);
+        mb4Var.invalidate();
+    }
+
+    @Override // gdc
+    public final boolean c(hdc hdcVar, hdc hdcVar2) {
+        return hdcVar.H == hdcVar2.H && Objects.equals(hdcVar.I, hdcVar2.I) && hdcVar.j == hdcVar2.j;
+    }
+
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new mb4(i, atbVar, context);
+    }
+
+    @Override // gdc
+    public final boolean e(hdc hdcVar, hdc hdcVar2) {
+        return hdcVar.d == hdcVar2.d && hdcVar.C == hdcVar2.C;
     }
 }

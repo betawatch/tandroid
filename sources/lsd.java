@@ -1,23 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class lsd extends c4 {
-    public static final Parcelable.Creator<lsd> CREATOR = new rqd((byte) 10);
-    public final int a;
+public final class lsd extends hqd {
+    public final transient rhd c;
+    public final transient Object[] d;
+    public final transient int e;
 
-    public lsd(int i) {
-        this.a = i;
+    public lsd(rhd rhdVar, Object[] objArr, int i) {
+        this.c = rhdVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        x3f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // yod
+    public final int h(Object[] objArr) {
+        return k().h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override // hqd
+    public final ppd n() {
+        return new esd(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.e;
     }
 }

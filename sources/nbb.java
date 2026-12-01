@@ -1,34 +1,51 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class nbb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ obb b;
-    public final /* synthetic */ TL_stories.PeerStories c;
+    public final /* synthetic */ qbb b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ nbb(obb obbVar, TL_stories.PeerStories peerStories, byte b) {
+    public /* synthetic */ nbb(qbb qbbVar, long j, int i, byte b) {
         this.a = b;
-        this.b = obbVar;
-        this.c = peerStories;
+        this.b = qbbVar;
+        this.c = j;
+        this.d = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TL_stories.PeerStories peerStories = this.c;
-        obb obbVar = this.b;
+        int i = this.d;
+        long j = this.c;
+        qbb qbbVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < peerStories.stories.size(); i++) {
-                    obbVar.l(bh3.n(peerStories.peer), peerStories.stories.get(i));
+                vi7 vi7Var = qbbVar.b;
+                SQLiteDatabase sQLiteDatabase = vi7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
+                    break;
+                } catch (Throwable th) {
+                    vi7Var.p(th, true);
+                    return;
                 }
-                break;
             default:
-                obbVar.g(bh3.n(peerStories.peer), peerStories);
-                break;
+                vi7 vi7Var2 = qbbVar.b;
+                SQLiteDatabase sQLiteDatabase2 = vi7Var2.b;
+                try {
+                    Locale locale2 = Locale.US;
+                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
+                    break;
+                } catch (Throwable th2) {
+                    vi7Var2.p(th2, true);
+                }
         }
     }
 }

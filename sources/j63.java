@@ -17,9 +17,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class j63 extends FrameLayout implements vsb {
+public final class j63 extends FrameLayout implements xsb {
     public final Drawable a;
     public final Rect b;
     public final Paint c;
@@ -56,13 +56,13 @@ public final class j63 extends FrameLayout implements vsb {
         rect.right = M;
         rect.top = M;
         rect.left = M;
-        int i = ctb.Ke;
-        ysb ysbVar = k63Var.t;
-        aub.x(this, mutate, i, ysbVar, PorterDuff.Mode.MULTIPLY);
+        int i = etb.Ke;
+        atb atbVar = k63Var.t;
+        cub.x(this, mutate, i, atbVar, PorterDuff.Mode.MULTIPLY);
         if (k63Var.z == 2) {
             paint.setColor(yn2.f(0.13f, -16777216, -1));
         } else {
-            paint.setColor(ctb.v0(ctb.G8, ysbVar));
+            paint.setColor(etb.v0(etb.G8, atbVar));
         }
     }
 
@@ -83,9 +83,9 @@ public final class j63 extends FrameLayout implements vsb {
         float f3;
         RectF rectF2;
         byte b2;
-        y89 y89Var;
+        a99 a99Var;
         byte b3;
-        y89 y89Var2;
+        a99 a99Var2;
         byte b4;
         float f4;
         ml mlVar;
@@ -96,7 +96,7 @@ public final class j63 extends FrameLayout implements vsb {
         HashMap hashMap2;
         RectF rectF3;
         RectF rectF4;
-        y89 y89Var3;
+        a99 a99Var3;
         RectF rectF5;
         RectF rectF6;
         float f5;
@@ -104,7 +104,7 @@ public final class j63 extends FrameLayout implements vsb {
         float f7;
         float f8;
         float f9;
-        y89 y89Var4;
+        a99 a99Var4;
         RectF rectF7;
         ml mlVar2;
         int[] iArr;
@@ -120,7 +120,7 @@ public final class j63 extends FrameLayout implements vsb {
         float f17;
         float f18;
         float f19;
-        m99 m99Var;
+        o99 o99Var;
         byte b7;
         float f20;
         Canvas canvas2 = canvas;
@@ -129,29 +129,29 @@ public final class j63 extends FrameLayout implements vsb {
         byte b8 = k63Var.z;
         RectF rectF9 = k63Var.i;
         g63 g63Var = k63Var.m;
-        y89 y89Var5 = k63Var.n;
+        a99 a99Var5 = k63Var.n;
         if (k63Var.l) {
             float i4 = Utilities.i(k63Var.j, 1.0f, 0.0f);
             RectF rectF10 = gl.P;
             rectF10.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
             if (b8 == 4) {
-                rectF8.set(y89Var5.x);
+                rectF8.set(a99Var5.x);
                 rectF8.offset(k63Var.g, k63Var.h);
             }
             gl.W1(k63Var.j, rectF8, rectF10, rectF9);
             float S1 = gl.S1(k63Var.e, gl.M(b8 == 5 ? 20.0f : 8.0f), k63Var.j);
             HashMap hashMap3 = this.e;
             hashMap3.clear();
-            if (b8 == 1 || (y89Var5.getDelegate() != null && y89Var5.getDelegate().t())) {
+            if (b8 == 1 || (a99Var5.getDelegate() != null && a99Var5.getDelegate().t())) {
                 f = 1.0f;
-                x89 delegate = y89Var5.getDelegate();
+                z89 delegate = a99Var5.getDelegate();
                 float x = getX();
                 j63 j63Var = k63Var.a;
                 z = true;
                 hashMap = hashMap3;
                 b = 4;
                 f2 = 255.0f;
-                delegate.q(canvas, rectF9, S1, x, b8 == 1 ? j63Var.getY() - gl.m : j63Var.getY() + k63Var.c.getY(), nr7.d4, true);
+                delegate.q(canvas, rectF9, S1, x, b8 == 1 ? j63Var.getY() - gl.m : j63Var.getY() + k63Var.c.getY(), or7.d4, true);
                 canvas2 = canvas;
                 rectF = rectF9;
             } else {
@@ -183,10 +183,10 @@ public final class j63 extends FrameLayout implements vsb {
                 f2 = 255.0f;
                 z = true;
             }
-            if (y89Var5.S0 != null) {
+            if (a99Var5.S0 != null) {
                 canvas2.save();
                 float f21 = rectF.left;
-                float y = y89Var5.S0.getY() + rectF.top;
+                float y = a99Var5.S0.getY() + rectF.top;
                 if (b8 == 3 || b8 == b) {
                     b7 = 5;
                 } else {
@@ -197,19 +197,19 @@ public final class j63 extends FrameLayout implements vsb {
                         rectF2 = rectF8;
                         f3 = S1;
                         b2 = b7;
-                        canvas2.saveLayerAlpha(0.0f, 0.0f, y89Var5.S0.getMeasuredWidth(), y89Var5.S0.getMeasuredHeight(), (int) ((f - k63Var.j) * y89Var5.S0.getAlpha() * f2), 31);
-                        y89Var5.S0.draw(canvas2);
+                        canvas2.saveLayerAlpha(0.0f, 0.0f, a99Var5.S0.getMeasuredWidth(), a99Var5.S0.getMeasuredHeight(), (int) ((f - k63Var.j) * a99Var5.S0.getAlpha() * f2), 31);
+                        a99Var5.S0.draw(canvas2);
                         canvas2.restore();
                         canvas2.restore();
                     }
                 }
-                f20 = y89Var5.x.top;
+                f20 = a99Var5.x.top;
                 canvas2.translate(f21, y - f20);
                 rectF2 = rectF8;
                 f3 = S1;
                 b2 = b7;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, y89Var5.S0.getMeasuredWidth(), y89Var5.S0.getMeasuredHeight(), (int) ((f - k63Var.j) * y89Var5.S0.getAlpha() * f2), 31);
-                y89Var5.S0.draw(canvas2);
+                canvas2.saveLayerAlpha(0.0f, 0.0f, a99Var5.S0.getMeasuredWidth(), a99Var5.S0.getMeasuredHeight(), (int) ((f - k63Var.j) * a99Var5.S0.getAlpha() * f2), 31);
+                a99Var5.S0.draw(canvas2);
                 canvas2.restore();
                 canvas2.restore();
             } else {
@@ -217,20 +217,20 @@ public final class j63 extends FrameLayout implements vsb {
                 rectF2 = rectF8;
                 b2 = 5;
             }
-            float width = (rectF.width() - y89Var5.x.width()) + (rectF.left - y89Var5.x.left);
+            float width = (rectF.width() - a99Var5.x.width()) + (rectF.left - a99Var5.x.left);
             if (k63Var.j > 0.05f || b8 == b2) {
                 canvas2.save();
-                canvas2.translate(width, (rectF.height() - y89Var5.x.height()) + (rectF.top - y89Var5.x.top));
-                float max = (Math.max(0.25f, Math.min(y89Var5.w, f)) - 0.25f) / 0.75f;
+                canvas2.translate(width, (rectF.height() - a99Var5.x.height()) + (rectF.top - a99Var5.x.top));
+                float max = (Math.max(0.25f, Math.min(a99Var5.w, f)) - 0.25f) / 0.75f;
                 Canvas canvas3 = canvas2;
-                y89Var5.c(y89Var5.F * max, max, y89Var5.G * max, y89Var5.N0 == b2 ? nr7.d4 : (int) of4.z(1.0f, y89Var5.x0, Utilities.i(y89Var5.x0 / 0.2f, 1.0f, 0.0f), f2), canvas3);
-                y89Var = y89Var5;
+                a99Var5.c(a99Var5.F * max, max, a99Var5.G * max, a99Var5.N0 == b2 ? or7.d4 : (int) nf4.z(1.0f, a99Var5.x0, Utilities.i(a99Var5.x0 / 0.2f, 1.0f, 0.0f), f2), canvas3);
+                a99Var = a99Var5;
                 canvas2 = canvas3;
                 canvas2.restore();
                 b3 = 5;
             } else {
                 b3 = b2;
-                y89Var = y89Var5;
+                a99Var = a99Var5;
             }
             if (b8 == b3) {
                 this.w.rewind();
@@ -243,17 +243,17 @@ public final class j63 extends FrameLayout implements vsb {
             this.n = 1.0f;
             this.r = 0.0f;
             this.s = 0.0f;
-            if (y89Var != null) {
+            if (a99Var != null) {
                 for (int childCount = g63Var.i0.getChildCount() - 1; childCount >= 0; childCount--) {
-                    if (g63Var.i0.getChildAt(childCount) instanceof q5a) {
-                        q5a q5aVar = (q5a) g63Var.i0.getChildAt(childCount);
-                        if (q5aVar.E && (m99Var = q5aVar.y) != null) {
-                            hashMap.put(m99Var, q5aVar);
+                    if (g63Var.i0.getChildAt(childCount) instanceof r5a) {
+                        r5a r5aVar = (r5a) g63Var.i0.getChildAt(childCount);
+                        if (r5aVar.E && (o99Var = r5aVar.y) != null) {
+                            hashMap.put(o99Var, r5aVar);
                         }
                     }
                 }
                 int save = canvas2.save();
-                canvas2.translate(rectF.left, of4.A(1.0f, k63Var.j, y89Var.d() + y89Var.getTopOffset(), rectF.top));
+                canvas2.translate(rectF.left, nf4.A(1.0f, k63Var.j, a99Var.d() + a99Var.getTopOffset(), rectF.top));
                 float max2 = Math.max(1.0f - (g63Var.j0.getVisibility() == 0 ? g63Var.j0.getAlpha() : 0.0f), 1.0f - k63Var.j);
                 if (max2 != 1.0f) {
                     canvas2.saveLayerAlpha(0.0f, 0.0f, rectF.width(), rectF.height(), (int) (max2 * 255.0f), 31);
@@ -276,8 +276,8 @@ public final class j63 extends FrameLayout implements vsb {
                 }
                 int i7 = -1;
                 int i8 = -1;
-                while (i8 < y89Var.b.getChildCount()) {
-                    View childAt = i8 == i7 ? y89Var.A0 : y89Var.b.getChildAt(i8);
+                while (i8 < a99Var.b.getChildCount()) {
+                    View childAt = i8 == i7 ? a99Var.A0 : a99Var.b.getChildAt(i8);
                     if (childAt.getLeft() < 0 || childAt.getVisibility() == 8) {
                         i = i8;
                         b5 = b8;
@@ -286,32 +286,32 @@ public final class j63 extends FrameLayout implements vsb {
                         hashMap2 = hashMap;
                         rectF3 = rectF2;
                         rectF4 = rectF;
-                        y89Var3 = y89Var;
+                        a99Var3 = a99Var;
                     } else {
                         canvas2.save();
-                        if (childAt instanceof w89) {
-                            w89 w89Var = (w89) childAt;
-                            v89 v89Var = w89Var.a;
-                            v89 v89Var2 = w89Var.b;
-                            sp8 sp8Var = w89Var.f;
-                            if (sp8Var != null) {
-                                sp8Var.setAlpha(1.0f - k63Var.j);
+                        if (childAt instanceof y89) {
+                            y89 y89Var = (y89) childAt;
+                            x89 x89Var = y89Var.a;
+                            x89 x89Var2 = y89Var.b;
+                            tp8 tp8Var = y89Var.f;
+                            if (tp8Var != null) {
+                                tp8Var.setAlpha(1.0f - k63Var.j);
                             }
-                            q5a q5aVar2 = (q5a) hashMap.get(w89Var.e);
-                            if (q5aVar2 != null) {
+                            r5a r5aVar2 = (r5a) hashMap.get(y89Var.e);
+                            if (r5aVar2 != null) {
                                 float x3 = childAt.getX();
                                 float y3 = childAt.getY();
                                 if (i8 == -1) {
-                                    x3 -= y89Var.b.getX();
-                                    f10 = y3 - y89Var.b.getY();
+                                    x3 -= a99Var.b.getX();
+                                    f10 = y3 - a99Var.b.getY();
                                 } else {
                                     f10 = y3;
                                 }
                                 i = i8;
-                                float x4 = ((g63Var.i0.getX() + (g63Var.getX() + q5aVar2.getX())) - v89Var2.getX()) - gl.M(1.0f);
-                                float y4 = (g63Var.i0.getY() + (g63Var.h0.getY() + (g63Var.getY() + q5aVar2.getY()))) - v89Var2.getY();
-                                float measuredWidth = q5aVar2.getMeasuredWidth();
-                                if (q5aVar2.M) {
+                                float x4 = ((g63Var.i0.getX() + (g63Var.getX() + r5aVar2.getX())) - x89Var2.getX()) - gl.M(1.0f);
+                                float y4 = (g63Var.i0.getY() + (g63Var.h0.getY() + (g63Var.getY() + r5aVar2.getY()))) - x89Var2.getY();
+                                float measuredWidth = r5aVar2.getMeasuredWidth();
+                                if (r5aVar2.M) {
                                     b6 = 4;
                                 } else {
                                     b6 = 4;
@@ -324,15 +324,15 @@ public final class j63 extends FrameLayout implements vsb {
                                         float f24 = x3;
                                         float S13 = gl.S1(f10, f23, k63Var.j);
                                         float f25 = f10;
-                                        float measuredWidth2 = measuredWidth / v89Var2.getMeasuredWidth();
+                                        float measuredWidth2 = measuredWidth / x89Var2.getMeasuredWidth();
                                         i3 = save;
                                         rectF5 = rectF;
                                         f9 = gl.S1(1.0f, measuredWidth2, k63Var.j);
-                                        if (w89Var.E != 0) {
+                                        if (y89Var.E != 0) {
                                             f14 = gl.M(6.0f);
                                             f16 = f14;
                                             f15 = 0.0f;
-                                        } else if (w89Var.x) {
+                                        } else if (y89Var.x) {
                                             f14 = gl.M(6.0f);
                                             f15 = f14;
                                             f16 = f15;
@@ -381,7 +381,7 @@ public final class j63 extends FrameLayout implements vsb {
                                     f11 = x4;
                                     f12 = measuredWidth;
                                 }
-                                float f26 = q5aVar2.M ? 0.95f * f12 : f12;
+                                float f26 = r5aVar2.M ? 0.95f * f12 : f12;
                                 float f27 = (measuredWidth - f26) / f4;
                                 measuredWidth = f26;
                                 f13 = f11 + f27;
@@ -393,11 +393,11 @@ public final class j63 extends FrameLayout implements vsb {
                                 float f242 = x3;
                                 float S132 = gl.S1(f10, f232, k63Var.j);
                                 float f252 = f10;
-                                float measuredWidth22 = measuredWidth / v89Var2.getMeasuredWidth();
+                                float measuredWidth22 = measuredWidth / x89Var2.getMeasuredWidth();
                                 i3 = save;
                                 rectF5 = rectF;
                                 f9 = gl.S1(1.0f, measuredWidth22, k63Var.j);
-                                if (w89Var.E != 0) {
+                                if (y89Var.E != 0) {
                                 }
                                 f17 = 0.0f;
                                 canvas2.translate(S122, S132);
@@ -417,37 +417,37 @@ public final class j63 extends FrameLayout implements vsb {
                                 i3 = save;
                                 hashMap2 = hashMap;
                                 rectF6 = rectF2;
-                                canvas2.translate(v89Var2.getX() + childAt.getX(), v89Var2.getY() + childAt.getY());
+                                canvas2.translate(x89Var2.getX() + childAt.getX(), x89Var2.getY() + childAt.getY());
                                 f5 = 0.0f;
                                 f6 = 0.0f;
                                 f7 = 0.0f;
                                 f8 = 0.0f;
                                 f9 = 1.0f;
                             }
-                            if (q5aVar2 != null) {
-                                if (q5aVar2.M) {
-                                    float measuredWidth3 = w89Var.getMeasuredWidth() / f4;
-                                    float measuredHeight = w89Var.getMeasuredHeight() / f4;
-                                    float measuredWidth4 = w89Var.getMeasuredWidth() - gl.M(f4);
-                                    float S14 = gl.S1(measuredWidth4, (q5aVar2.getMeasuredWidth() - gl.M(f4)) / f9, k63Var.j);
+                            if (r5aVar2 != null) {
+                                if (r5aVar2.M) {
+                                    float measuredWidth3 = y89Var.getMeasuredWidth() / f4;
+                                    float measuredHeight = y89Var.getMeasuredHeight() / f4;
+                                    float measuredWidth4 = y89Var.getMeasuredWidth() - gl.M(f4);
+                                    float S14 = gl.S1(measuredWidth4, (r5aVar2.getMeasuredWidth() - gl.M(f4)) / f9, k63Var.j);
                                     RectF rectF11 = gl.P;
                                     float f28 = S14 / f4;
                                     rectF7 = rectF6;
-                                    y89Var4 = y89Var;
+                                    a99Var4 = a99Var;
                                     rectF11.set(measuredWidth3 - f28, measuredHeight - f28, measuredWidth3 + f28, measuredHeight + f28);
                                     float S15 = gl.S1(measuredWidth4 / f4, gl.M(4.0f), k63Var.j);
                                     canvas2.drawRoundRect(rectF11, S15, S15, g63Var.M);
                                 } else {
-                                    y89Var4 = y89Var;
+                                    a99Var4 = a99Var;
                                     rectF7 = rectF6;
                                 }
-                                w89Var.y = false;
+                                y89Var.y = false;
                                 if (f5 == 0.0f) {
-                                    w89Var.draw(canvas2);
+                                    y89Var.draw(canvas2);
                                 } else {
-                                    ImageReceiver imageReceiver = v89Var2.getImageReceiver();
-                                    w89Var.a();
-                                    vl vlVar = v89Var2.e;
+                                    ImageReceiver imageReceiver = x89Var2.getImageReceiver();
+                                    y89Var.a();
+                                    vl vlVar = x89Var2.e;
                                     if (vlVar != null && (mlVar3 = vlVar.k) != null) {
                                         imageReceiver = mlVar3;
                                     }
@@ -462,40 +462,40 @@ public final class j63 extends FrameLayout implements vsb {
                                         i9++;
                                     }
                                     imageReceiver.r0((int) gl.S1(f6, 0.0f, k63Var.j), (int) gl.S1(f7, 0.0f, k63Var.j), (int) gl.S1(f8, 0.0f, k63Var.j), (int) gl.S1(f5, 0.0f, k63Var.j));
-                                    w89Var.draw(canvas2);
+                                    y89Var.draw(canvas2);
                                     imageReceiver.s0(iArr);
                                 }
                                 boolean z3 = z;
-                                w89Var.y = z3;
-                                if (!q5aVar2.b) {
-                                    q5aVar2.b = z3;
-                                    q5aVar2.invalidate();
+                                y89Var.y = z3;
+                                if (!r5aVar2.b) {
+                                    r5aVar2.b = z3;
+                                    r5aVar2.invalidate();
                                 }
                             } else {
-                                y89Var4 = y89Var;
+                                a99Var4 = a99Var;
                                 rectF7 = rectF6;
-                                if (w89Var.r && v89Var2.getImageReceiver().y() == null) {
-                                    float alpha = v89Var.getImageReceiver().getAlpha();
-                                    v89Var.getImageReceiver().setAlpha((1.0f - i4) * alpha);
-                                    v89Var.draw(canvas2);
-                                    v89Var.getImageReceiver().setAlpha(alpha);
+                                if (y89Var.r && x89Var2.getImageReceiver().y() == null) {
+                                    float alpha = x89Var.getImageReceiver().getAlpha();
+                                    x89Var.getImageReceiver().setAlpha((1.0f - i4) * alpha);
+                                    x89Var.draw(canvas2);
+                                    x89Var.getImageReceiver().setAlpha(alpha);
                                 } else {
-                                    w89Var.a();
-                                    ImageReceiver imageReceiver2 = v89Var2.getImageReceiver();
-                                    vl vlVar2 = v89Var2.e;
+                                    y89Var.a();
+                                    ImageReceiver imageReceiver2 = x89Var2.getImageReceiver();
+                                    vl vlVar2 = x89Var2.e;
                                     if (vlVar2 != null && (mlVar2 = vlVar2.k) != null) {
                                         imageReceiver2 = mlVar2;
                                     }
                                     float alpha2 = imageReceiver2.getAlpha();
                                     imageReceiver2.setAlpha((1.0f - i4) * alpha2);
-                                    v89Var2.draw(canvas2);
+                                    x89Var2.draw(canvas2);
                                     imageReceiver2.setAlpha(alpha2);
                                 }
                             }
-                            if (v89Var2.getVisibility() != 0) {
+                            if (x89Var2.getVisibility() != 0) {
                                 invalidate();
                             }
-                            y89Var3 = y89Var4;
+                            a99Var3 = a99Var4;
                             rectF4 = rectF5;
                             rectF3 = rectF7;
                             i2 = -1;
@@ -505,10 +505,10 @@ public final class j63 extends FrameLayout implements vsb {
                             b5 = b8;
                             i3 = save;
                             hashMap2 = hashMap;
-                            y89Var3 = y89Var;
+                            a99Var3 = a99Var;
                             rectF3 = rectF2;
                             rectF4 = rectF12;
-                            canvas2.translate((rectF12.width() + childAt.getX()) - y89Var3.x.width(), (childAt.getY() + rectF3.top) - rectF4.top);
+                            canvas2.translate((rectF12.width() + childAt.getX()) - a99Var3.x.width(), (childAt.getY() + rectF3.top) - rectF4.top);
                             i2 = -1;
                             canvas2.saveLayerAlpha(0.0f, 0.0f, childAt.getMeasuredWidth(), childAt.getMeasuredHeight(), (int) ((1.0f - i4) * 255.0f), 31);
                             float f29 = 1.0f - k63Var.j;
@@ -519,7 +519,7 @@ public final class j63 extends FrameLayout implements vsb {
                         canvas2.restore();
                     }
                     i8 = i + 1;
-                    y89Var = y89Var3;
+                    a99Var = a99Var3;
                     rectF2 = rectF3;
                     rectF = rectF4;
                     i7 = i2;
@@ -528,11 +528,11 @@ public final class j63 extends FrameLayout implements vsb {
                     save = i3;
                     z = true;
                 }
-                y89Var2 = y89Var;
+                a99Var2 = a99Var;
                 b4 = b8;
                 canvas2.restoreToCount(save);
             } else {
-                y89Var2 = y89Var;
+                a99Var2 = a99Var;
                 b4 = b8;
                 f4 = 2.0f;
             }
@@ -540,51 +540,51 @@ public final class j63 extends FrameLayout implements vsb {
             int i10 = k63Var.G;
             if (i10 < 5) {
                 if (i10 == 3) {
-                    y89Var2.setSkipDraw(true);
+                    a99Var2.setSkipDraw(true);
                 }
                 k63Var.G++;
             }
             Paint paint2 = g63Var.Z1;
-            e5a e5aVar = g63Var.i0;
+            f5a f5aVar = g63Var.i0;
             ImageReceiver imageReceiver3 = g63Var.W0;
             if (g63Var.T0 != null) {
                 imageReceiver3.p0(this);
-                q5a q5aVar3 = g63Var.T0;
-                if (q5aVar3 != null) {
+                r5a r5aVar3 = g63Var.T0;
+                if (r5aVar3 != null) {
                     float f30 = g63Var.V0;
                     if (f30 != 1.0f && !g63Var.U0 && g63Var.i1) {
                         float f31 = f30 + 0.010666667f;
                         g63Var.V0 = f31;
                         if (f31 >= 1.0f) {
                             g63Var.V0 = 1.0f;
-                            f6a f6aVar = g63Var.I;
-                            if (f6aVar != null) {
-                                boolean z4 = q5aVar3.s;
-                                y89 y89Var6 = (y89) ((tr9) f6aVar).b;
+                            g6a g6aVar = g63Var.I;
+                            if (g6aVar != null) {
+                                boolean z4 = r5aVar3.s;
+                                a99 a99Var6 = (a99) ((vr9) g6aVar).b;
                                 if (z4) {
-                                    y89Var6.i(q5aVar3, q5aVar3.y, true);
+                                    a99Var6.i(r5aVar3, r5aVar3.y, true);
                                 } else {
-                                    long j = q5aVar3.e.documentId;
-                                    m99 m99Var2 = new m99();
-                                    m99Var2.g = j;
-                                    m99Var2.h = j;
-                                    y89Var6.i(q5aVar3, m99Var2, true);
+                                    long j = r5aVar3.e.documentId;
+                                    o99 o99Var2 = new o99();
+                                    o99Var2.g = j;
+                                    o99Var2.h = j;
+                                    a99Var6.i(r5aVar3, o99Var2, true);
                                 }
                             }
                         }
-                        q5a q5aVar4 = g63Var.T0;
+                        r5a r5aVar4 = g63Var.T0;
                         f30 = g63Var.V0;
-                        q5aVar4.H = f30;
+                        r5aVar4.H = f30;
                     }
                     float f32 = (f30 * f4) + 1.0f;
                     canvas2.save();
-                    canvas2.translate(g63Var.T0.getX() + e5aVar.getX(), g63Var.T0.getY() + e5aVar.getY() + g63Var.h0.getY());
-                    paint2.setColor(ctb.v0(ctb.G8, g63Var.a1));
+                    canvas2.translate(g63Var.T0.getX() + f5aVar.getX(), g63Var.T0.getY() + f5aVar.getY() + g63Var.h0.getY());
+                    paint2.setColor(etb.v0(etb.G8, g63Var.a1));
                     canvas2.drawRect(0.0f, 0.0f, g63Var.T0.getMeasuredWidth(), g63Var.T0.getMeasuredHeight(), paint2);
                     canvas2.scale(f32, f32, g63Var.T0.getMeasuredWidth() / f4, g63Var.T0.getMeasuredHeight());
-                    q5a q5aVar5 = g63Var.T0;
-                    if (!q5aVar5.s) {
-                        imageReceiver3 = q5aVar5.r;
+                    r5a r5aVar5 = g63Var.T0;
+                    if (!r5aVar5.s) {
+                        imageReceiver3 = r5aVar5.r;
                     }
                     vl vlVar3 = g63Var.X0;
                     if (vlVar3 != null && (mlVar = vlVar3.k) != null && mlVar.B()) {
@@ -604,10 +604,10 @@ public final class j63 extends FrameLayout implements vsb {
             if (k63Var.y != null) {
                 invalidate();
             }
-            Runnable runnable = sl5.c;
+            Runnable runnable = rl5.c;
             if (runnable != null) {
                 runnable.run();
-                sl5.c = null;
+                rl5.c = null;
             }
         }
     }
@@ -616,8 +616,8 @@ public final class j63 extends FrameLayout implements vsb {
     public final void invalidate() {
         super.invalidate();
         k63 k63Var = this.x;
-        y89 y89Var = k63Var.n;
-        if (k63Var.z == 1 || !(y89Var == null || y89Var.getDelegate() == null || !y89Var.getDelegate().t())) {
+        a99 a99Var = k63Var.n;
+        if (k63Var.z == 1 || !(a99Var == null || a99Var.getDelegate() == null || !a99Var.getDelegate().t())) {
             k63Var.m.g0.invalidate();
         }
     }
@@ -633,10 +633,10 @@ public final class j63 extends FrameLayout implements vsb {
         int M;
         int M2;
         k63 k63Var = this.x;
-        y89 y89Var = k63Var.n;
+        a99 a99Var = k63Var.n;
         byte b = k63Var.z;
         if (b == 1 || b == 2 || b == 4) {
-            measuredWidth = y89Var.getMeasuredWidth();
+            measuredWidth = a99Var.getMeasuredWidth();
         } else if (b == 5) {
             measuredWidth = gl.M(12.0f) + (gl.M(36.0f) << 3);
         } else {
@@ -647,7 +647,7 @@ public final class j63 extends FrameLayout implements vsb {
             }
         }
         if (b != 4) {
-            if (y89Var.G0) {
+            if (a99Var.G0) {
                 int ceil = (int) Math.ceil(k63Var.p.size() / 8.0f);
                 if (ceil <= 8) {
                     i3 = gl.M(8.0f) + (gl.M(36.0f) * ceil);
@@ -671,7 +671,7 @@ public final class j63 extends FrameLayout implements vsb {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         Paint paint;
         try {
@@ -679,14 +679,14 @@ public final class j63 extends FrameLayout implements vsb {
             if (k63Var.z == 2 || (paint = this.c) == null) {
                 return;
             }
-            paint.setColor(ctb.v0(ctb.G8, k63Var.t));
+            paint.setColor(etb.v0(etb.G8, k63Var.t));
             invalidate();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

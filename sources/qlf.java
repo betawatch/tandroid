@@ -1,19 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qlf {
-    public final ief a;
-    public final ydf b;
-    public final vmf c;
-    public final eod d;
-    public final eod e;
+public final class qlf extends dpf {
+    private static final hpf zzb = new kgd();
+    private static final qlf zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzi;
+    private long zzk;
+    private gpf zzh = epf.d;
+    private lpf zzj = zqf.d;
 
-    public /* synthetic */ qlf(dn2 dn2Var) {
-        this.a = (ief) dn2Var.b;
-        this.b = (ydf) dn2Var.c;
-        this.c = (vmf) dn2Var.d;
-        this.d = (eod) dn2Var.e;
-        this.e = (eod) dn2Var.f;
+    static {
+        qlf qlfVar = new qlf();
+        zzd = qlfVar;
+        dpf.e(qlf.class, qlfVar);
+    }
+
+    @Override // dpf
+    public final Object h(int i, dpf dpfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new arf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", nge.x, "zzg", tk2.r, "zzh", dk7.y, "zzi", dk7.n, "zzj", flf.class, "zzk"});
+        }
+        if (i2 == 3) {
+            return new qlf();
+        }
+        if (i2 == 4) {
+            return new ejf(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

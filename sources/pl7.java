@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class pl7 {
     public int a;
@@ -20,8 +20,8 @@ public final class pl7 {
             return false;
         }
         this.a = i2;
-        this.b = hld.a[3 - i3];
-        int i6 = hld.b[i5];
+        this.b = ild.a[3 - i3];
+        int i6 = ild.b[i5];
         this.d = i6;
         if (i2 == 2) {
             i6 /= 2;
@@ -35,7 +35,7 @@ public final class pl7 {
         if (i3 != 1) {
             if (i3 != 2) {
                 if (i3 != 3) {
-                    ze8.d();
+                    af8.d();
                     return false;
                 }
                 i8 = 384;
@@ -45,22 +45,22 @@ public final class pl7 {
         }
         this.g = i8;
         if (i3 == 3) {
-            int i9 = i2 == 3 ? hld.c[i4 - 1] : hld.d[i4 - 1];
+            int i9 = i2 == 3 ? ild.c[i4 - 1] : ild.d[i4 - 1];
             this.f = i9;
-            this.c = sw6.z(i9, 12, i6, i7) << 2;
+            this.c = rw6.z(i9, 12, i6, i7) << 2;
         } else {
-            int i10 = nr7.Z1;
+            int i10 = or7.Z1;
             if (i2 == 3) {
-                int i11 = i3 == 2 ? hld.e[i4 - 1] : hld.f[i4 - 1];
+                int i11 = i3 == 2 ? ild.e[i4 - 1] : ild.f[i4 - 1];
                 this.f = i11;
-                this.c = sw6.z(i11, nr7.Z1, i6, i7);
+                this.c = rw6.z(i11, or7.Z1, i6, i7);
             } else {
-                int i12 = hld.g[i4 - 1];
+                int i12 = ild.g[i4 - 1];
                 this.f = i12;
                 if (i3 == 1) {
                     i10 = 72;
                 }
-                this.c = sw6.z(i10, i12, i6, i7);
+                this.c = rw6.z(i10, i12, i6, i7);
             }
         }
         this.e = ((i >> 6) & 3) == 3 ? (byte) 1 : (byte) 2;

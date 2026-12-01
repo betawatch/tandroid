@@ -8,9 +8,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class mr extends LinearLayout implements vsb {
+public final class mr extends LinearLayout implements xsb {
     public static final /* synthetic */ int h = 0;
     public Paint a;
     public Paint b;
@@ -23,11 +23,11 @@ public final class mr extends LinearLayout implements vsb {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int w0 = ctb.w0(null, ctb.G6, false);
-        int i = ctb.I6;
-        textView.setTextColor(yn2.f(f, w0, ctb.w0(null, i, false)));
+        int w0 = etb.w0(null, etb.G6, false);
+        int i = etb.I6;
+        textView.setTextColor(yn2.f(f, w0, etb.w0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(yn2.f(f, yn2.o(ctb.w0(null, ctb.M6, false), 63), ctb.w0(null, i, false)));
+        paint.setColor(yn2.f(f, yn2.o(etb.w0(null, etb.M6, false), 63), etb.w0(null, i, false)));
         paint.setStrokeWidth(Math.max(2, gl.M(gl.S1(0.5f, 2.0f, f))));
         invalidate();
     }
@@ -43,7 +43,7 @@ public final class mr extends LinearLayout implements vsb {
             return;
         }
         ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-        duration.setInterpolator(mu3.e);
+        duration.setInterpolator(lu3.e);
         duration.addUpdateListener(new g0(this, (byte) 6));
         duration.start();
     }
@@ -60,7 +60,7 @@ public final class mr extends LinearLayout implements vsb {
         canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), paint);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         try {
             if (!this.f || this.d == null) {
@@ -68,11 +68,11 @@ public final class mr extends LinearLayout implements vsb {
             }
             a(this.e);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

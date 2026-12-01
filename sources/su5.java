@@ -1,127 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class su5 {
-    public final /* synthetic */ byte a;
+public final class su5 extends n9d implements IInterface {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    public /* synthetic */ su5(byte b) {
-        this.a = b;
-    }
-
-    public final t25 a(Context context, Looper looper, ef4 ef4Var, Object obj, a35 a35Var, b35 b35Var) {
-        byte b = this.a;
-        switch (b) {
-            case 2:
-                Object obj2 = ef4Var.f;
-                Integer num = (Integer) ef4Var.h;
-                Bundle bundle = new Bundle();
-                bundle.putParcelable("com.google.android.gms.signin.internal.clientRequestedAccount", null);
-                if (num != null) {
-                    bundle.putInt("com.google.android.gms.common.internal.ClientSettings.sessionId", num.intValue());
-                }
-                bundle.putBoolean("com.google.android.gms.signin.internal.offlineAccessRequested", false);
-                bundle.putBoolean("com.google.android.gms.signin.internal.idTokenRequested", false);
-                bundle.putString("com.google.android.gms.signin.internal.serverClientId", null);
-                bundle.putBoolean("com.google.android.gms.signin.internal.usePromptModeForAuthCode", true);
-                bundle.putBoolean("com.google.android.gms.signin.internal.forceCodeForRefreshToken", false);
-                bundle.putString("com.google.android.gms.signin.internal.hostedDomain", null);
-                bundle.putString("com.google.android.gms.signin.internal.logSessionId", null);
-                bundle.putBoolean("com.google.android.gms.signin.internal.waitForAccessTokenRefresh", false);
-                return new xpa(context, looper, ef4Var, bundle, a35Var, b35Var);
-            case 3:
-                obj.getClass();
-                throw new ClassCastException();
-            case 4:
-            case 5:
-            case 6:
-            case 8:
-            case 11:
-            case 14:
-            case 15:
-            case 17:
-            case 19:
-            default:
-                switch (b) {
-                    case 0:
-                        context.getClass();
-                        looper.getClass();
-                        ef4Var.getClass();
-                        ((un) obj).getClass();
-                        return new cp5(nr7.W5, ef4Var, a35Var, b35Var, context, looper);
-                    case 1:
-                        context.getClass();
-                        looper.getClass();
-                        ef4Var.getClass();
-                        ((un) obj).getClass();
-                        return new tad(429, ef4Var, a35Var, b35Var, context, looper);
-                    case 2:
-                    case 3:
-                    case 7:
-                    case 9:
-                    case 10:
-                    case 12:
-                    case 13:
-                    case 16:
-                    case 18:
-                    default:
-                        throw new UnsupportedOperationException("buildClient must be implemented");
-                    case 4:
-                        return new wdd(nr7.e5, ef4Var, a35Var, b35Var, context, looper);
-                    case 5:
-                        return new xbd(449, ef4Var, a35Var, b35Var, context, looper);
-                    case 6:
-                        return new rdd(context, looper, ef4Var, (mpb) obj, a35Var, b35Var);
-                    case 8:
-                        return new aed(ef4Var, a35Var, b35Var, context, looper);
-                    case 11:
-                        return new hrf(nr7.J1, ef4Var, a35Var, b35Var, context, looper);
-                    case 14:
-                        return new ayd(ef4Var, a35Var, b35Var, context, looper);
-                    case 15:
-                        return new tgd(19, ef4Var, a35Var, b35Var, context, looper);
-                    case 17:
-                        return new jxd(457, ef4Var, a35Var, b35Var, context, looper);
-                    case 19:
-                        context.getClass();
-                        looper.getClass();
-                        ef4Var.getClass();
-                        ((un) obj).getClass();
-                        return new haf(380, ef4Var, a35Var, b35Var, context, looper);
-                }
-            case 7:
-                return new hed(context, looper, ef4Var, (ged) obj, a35Var, b35Var);
-            case 9:
-                return new ied(context, looper, ef4Var, (GoogleSignInOptions) obj, a35Var, b35Var);
-            case 10:
-                return new ixe(40, ef4Var, a35Var, b35Var, context, looper);
-            case 12:
-                ytc ytcVar = (ytc) obj;
-                if (ytcVar == null) {
-                    ytcVar = new ytc(new o00());
-                }
-                return new fgd(ytcVar.a, ef4Var, a35Var, b35Var, context, looper);
-            case 13:
-                ud1 ud1Var = (ud1) obj;
-                w1f.i(ud1Var, "Setting the API options is required.");
-                return new srf(context, looper, ef4Var, ud1Var.a, ud1Var.c, ud1Var.d, a35Var, b35Var);
-            case 16:
-                ud1 ud1Var2 = (ud1) obj;
-                w1f.i(ud1Var2, "Setting the API options is required.");
-                return new frf(context, looper, ef4Var, ud1Var2.a, ud1Var2.b, ud1Var2.c, a35Var, b35Var);
-            case 18:
-                return new sue(ef4Var, a35Var, b35Var, context, looper);
-            case 20:
-                return new mff(nr7.q2, ef4Var, a35Var, b35Var, context, looper);
-            case 21:
-                return new ygd(ef4Var, a35Var, b35Var, context, looper);
-            case 22:
-                return new xhf(nr7.d2, ef4Var, a35Var, b35Var, context, looper);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public su5(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 7, false);
+        this.b = b;
+        this.c = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
     }
 }

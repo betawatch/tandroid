@@ -8,7 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class fl0 {
     public static final Matrix a = new Matrix();
@@ -18,16 +18,16 @@ public abstract class fl0 {
     public static final Matrix e = new Matrix();
     public static int f;
 
-    public static void a(zl5 zl5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
-        b(zl5Var, canvas, rectF, view, viewGroup, nr7.d4);
+    public static void a(yl5 yl5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup) {
+        b(yl5Var, canvas, rectF, view, viewGroup, or7.d4);
     }
 
-    public static void b(zl5 zl5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
-        if (i <= 0 || zl5Var == null) {
+    public static void b(yl5 yl5Var, Canvas canvas, RectF rectF, View view, ViewGroup viewGroup, int i) {
+        if (i <= 0 || yl5Var == null) {
             return;
         }
         RectF rectF2 = c;
-        if (aoc.c(view, viewGroup, rectF2)) {
+        if (eoc.c(view, viewGroup, rectF2)) {
             float f2 = rectF2.left;
             float f3 = rectF2.top;
             RectF rectF3 = b;
@@ -42,7 +42,7 @@ public abstract class fl0 {
             if (z2) {
                 canvas.saveLayerAlpha(rectF3, i);
             }
-            zl5Var.e(canvas, rectF3);
+            yl5Var.e(canvas, rectF3);
             if (z2) {
                 canvas.restore();
             }
@@ -94,15 +94,15 @@ public abstract class fl0 {
         }
     }
 
-    public static void d(d25 d25Var, View view) {
+    public static void d(c25 c25Var, View view) {
         Bitmap bitmap;
-        if (d25Var == null || view == null || view.getWidth() == 0 || view.getHeight() == 0 || (bitmap = d25Var.d) == null || bitmap.isRecycled() || bitmap.getWidth() == 0 || bitmap.getHeight() == 0) {
+        if (c25Var == null || view == null || view.getWidth() == 0 || view.getHeight() == 0 || (bitmap = c25Var.d) == null || bitmap.isRecycled() || bitmap.getWidth() == 0 || bitmap.getHeight() == 0) {
             return;
         }
         Matrix matrix = a;
         matrix.reset();
         matrix.setScale(view.getWidth() / bitmap.getWidth(), view.getHeight() / bitmap.getHeight());
-        d25Var.b.set(matrix);
+        c25Var.b.set(matrix);
     }
 
     public static el0 e(ul0 ul0Var, int i, int i2) {

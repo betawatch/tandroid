@@ -1,168 +1,82 @@
 // default package
 
 import java.lang.ref.Reference;
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Iterator;
 import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class kd9 implements Iterable {
-    public final boolean a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public boolean e;
-    public final Semaphore f;
-    public kd9 h;
-    public jd9 n;
+public final class kd9 implements Iterator {
+    public int a;
+    public Object b;
+    public final /* synthetic */ ld9 c;
 
-    public kd9(int i, boolean z) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.f = z ? new Semaphore(1) : null;
-        this.a = true;
-        this.b = new ArrayList();
+    public kd9(ld9 ld9Var) {
+        this.c = ld9Var;
+        this.a = ld9Var.b.size();
     }
 
-    public final boolean add(Object obj) {
-        synchronized (this.b) {
-            boolean z = false;
-            if (indexOf(obj) != -1) {
-                return false;
-            }
-            if (!this.e) {
-                this.b.add(new WeakReference(obj));
-                return true;
-            }
-            ArrayList arrayList = this.d;
-            boolean z2 = false;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                Reference reference = (Reference) arrayList.get(size);
-                Object obj2 = reference != null ? reference.get() : null;
-                if (obj2 == null) {
-                    arrayList.remove(size);
-                } else if (obj2 == obj) {
-                    z2 = true;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        Object obj;
+        int i;
+        synchronized (this.c.b) {
+            this.b = null;
+            while (true) {
+                obj = this.b;
+                if (obj != null || (i = this.a) <= 0) {
+                    break;
+                }
+                ArrayList arrayList = this.c.b;
+                int i2 = i - 1;
+                this.a = i2;
+                Reference reference = (Reference) arrayList.get(i2);
+                Object obj2 = reference.get();
+                if (obj2 != null && !this.c.c.contains(reference)) {
+                    this.b = obj2;
+                    obj = obj2;
+                    break;
                 }
             }
-            if (!z2) {
-                arrayList.add(new WeakReference(obj));
-                z = true;
-            }
-            a3f.a(this.c, obj);
-            return z;
-        }
-    }
-
-    public final void clear() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    Reference reference = (Reference) obj;
-                    if (!this.c.contains(reference)) {
-                        this.c.add(reference);
+            if (obj == null) {
+                ld9 ld9Var = this.c;
+                if (ld9Var.a) {
+                    ArrayList arrayList2 = ld9Var.b;
+                    ArrayList arrayList3 = ld9Var.d;
+                    ArrayList arrayList4 = ld9Var.c;
+                    if (!ld9Var.e) {
+                        throw new IllegalStateException();
                     }
-                    a3f.a(this.d, reference.get());
-                }
-            } else {
-                arrayList.clear();
-            }
-        }
-    }
-
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        ArrayList arrayList = this.b;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (((Reference) arrayList.get(size)).get() == obj) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    public final boolean isEmpty() {
-        synchronized (this.b) {
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                return arrayList.isEmpty() && this.d.isEmpty();
-            }
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 2; size >= 0; size--) {
-                    if (((Reference) arrayList.get(size)).get() == null) {
-                        arrayList.remove(size);
+                    ld9Var.e = false;
+                    if (!arrayList4.isEmpty()) {
+                        arrayList2.removeAll(arrayList4);
+                        arrayList4.clear();
+                    }
+                    if (!arrayList3.isEmpty()) {
+                        arrayList2.addAll(arrayList3);
+                        arrayList3.clear();
                     }
                 }
             }
-            return this.b.isEmpty();
         }
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        jd9 jd9Var;
-        Semaphore semaphore = this.f;
-        if (semaphore != null) {
-            semaphore.acquireUninterruptibly();
-        }
-        synchronized (this.b) {
-            if (!this.a) {
-                if (this.b.isEmpty()) {
-                    return Collections.emptyIterator();
-                }
-                return new jd9(this);
-            }
-            if (this.e) {
-                throw new IllegalStateException();
-            }
-            this.e = true;
-            jd9 jd9Var2 = this.n;
-            if (jd9Var2 == null) {
-                jd9Var = new jd9(this);
-                this.n = jd9Var;
-            } else {
-                jd9Var2.a = this.b.size();
-                jd9Var = this.n;
-                jd9Var.b = null;
-            }
-            return jd9Var;
-        }
-    }
-
-    public final boolean remove(Object obj) {
-        synchronized (this.b) {
-            int indexOf = indexOf(obj);
-            if (indexOf == -1) {
-                return false;
-            }
-            boolean z = this.e;
-            ArrayList arrayList = this.b;
-            if (z) {
-                Reference reference = (Reference) arrayList.get(indexOf);
-                if (!this.c.contains(reference)) {
-                    this.c.add(reference);
-                }
-                a3f.a(this.d, reference.get());
-            } else {
-                arrayList.remove(indexOf);
-            }
+        if (this.b != null) {
             return true;
         }
+        Semaphore semaphore = this.c.f;
+        if (semaphore != null) {
+            semaphore.release();
+        }
+        return false;
     }
 
-    public kd9() {
-        this(0, false);
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        if (obj != null) {
+            return obj;
+        }
+        a95.m();
+        return null;
     }
 }

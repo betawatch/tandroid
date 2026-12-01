@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface m94 extends f83 {
-    void b(int i, int i2, byte[] bArr);
+public interface m94 {
+    public static final rcf v = new rcf((byte) 19);
 
-    boolean c(byte[] bArr, int i, int i2, boolean z);
+    void B();
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    c7c c0(int i, int i2);
 
-    long e();
-
-    void g(int i);
-
-    long getLength();
-
-    long getPosition();
-
-    void k();
-
-    void n(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    void f0(u3a u3aVar);
 }

@@ -10,7 +10,7 @@ import java.io.File;
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class wp0 {
     public Long a;
@@ -34,8 +34,8 @@ public final class wp0 {
         this.c = str2;
         TLRPC.User X1 = fg7.s1(xp0Var.b).X1(Long.valueOf(xp0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(ogc.r(X1));
-        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : sw6.o("Downloading ", str2, "..."));
+        request.setTitle(rgc.r(X1));
+        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : rw6.o("Downloading ", str2, "..."));
         request.setNotificationVisibility(0);
         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
         this.a = Long.valueOf(xp0Var.d.enqueue(request));
@@ -118,7 +118,7 @@ public final class wp0 {
                     a();
                 }
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
             cursor.close();
             xp0Var.e();

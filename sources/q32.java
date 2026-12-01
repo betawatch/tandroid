@@ -7,10 +7,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class q32 extends ob9 {
-    public final int r = bgc.t0;
+public final class q32 extends pb9 {
+    public final int r = dgc.t0;
     public final Context s;
     public final /* synthetic */ w32 w;
 
@@ -19,7 +19,7 @@ public final class q32 extends ob9 {
         this.s = context;
     }
 
-    @Override // ob9
+    @Override // pb9
     public final int M(int i) {
         if (i == 0 || i == R() - 1) {
             return 1;
@@ -34,7 +34,7 @@ public final class q32 extends ob9 {
         return 0;
     }
 
-    @Override // ob9
+    @Override // pb9
     public final Object O(int i, int i2) {
         if (i == 0) {
             return null;
@@ -52,7 +52,7 @@ public final class q32 extends ob9 {
         return null;
     }
 
-    @Override // ob9
+    @Override // pb9
     public final int P(int i, int i2) {
         if (i == 0) {
             return 1;
@@ -60,13 +60,13 @@ public final class q32 extends ob9 {
         return i == R() - 1 ? 2 : 0;
     }
 
-    @Override // ob9
+    @Override // pb9
     public final int R() {
         return pw2.r(this.r).d0.size() + 2;
     }
 
-    @Override // ob9
-    public final boolean V(int i, int i2, yc9 yc9Var) {
+    @Override // pb9
+    public final boolean V(int i, int i2, zc9 zc9Var) {
         if (i == 0 || i == R() - 1) {
             return false;
         }
@@ -74,11 +74,11 @@ public final class q32 extends ob9 {
         return i2 < ((ArrayList) pw2.r(i3).c0.get(pw2.r(i3).d0.get(i + (-1)))).size();
     }
 
-    @Override // ob9
-    public final void W(int i, int i2, yc9 yc9Var) {
+    @Override // pb9
+    public final void W(int i, int i2, zc9 zc9Var) {
         TLRPC.User user;
-        if (yc9Var.f == 0) {
-            v32 v32Var = (v32) yc9Var.a;
+        if (zc9Var.f == 0) {
+            v32 v32Var = (v32) zc9Var.a;
             Object O = O(i, i2);
             boolean z = true;
             if (i == R() - 2 && i2 == M(i) - 1) {
@@ -107,14 +107,14 @@ public final class q32 extends ob9 {
         }
     }
 
-    @Override // ob9, bc9
+    @Override // pb9, cc9
     public final void f() {
         X(false);
         this.w.f0();
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
         View v32Var;
         Context context = this.s;
         if (i == 0) {
@@ -124,9 +124,9 @@ public final class q32 extends ob9 {
             v32Var.setTag(-33024);
         } else {
             v32Var = new View(context);
-            v32Var.setLayoutParams(new kc9(-1, gl.M(56.0f)));
+            v32Var.setLayoutParams(new lc9(-1, gl.M(56.0f)));
             v32Var.setTag(-33024);
         }
-        return new db9(v32Var);
+        return new eb9(v32Var);
     }
 }

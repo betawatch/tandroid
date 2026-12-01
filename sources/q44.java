@@ -1,57 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class q44 {
+    public static final q44 E;
+    public static final /* synthetic */ q44[] F;
+    public static final q44 a;
+    public static final q44 b;
+    public static final q44 c;
+    public static final q44 d;
+    public static final q44 e;
+    public static final q44 f;
+    public static final q44 h;
+    public static final q44 n;
+    public static final q44 r;
+    public static final q44 s;
+    public static final q44 w;
+    public static final q44 x;
+    public static final q44 y;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class q44 extends e {
-    public long a;
-    public TLRPC.Chat b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public m44 f;
-    public bp0 h;
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 14));
-        this.simpleActionBar.setTitle(ve6.M0(2131743628, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        m44 m44Var = new m44(this, new o92(this, (byte) 27), new pv3(this, (byte) 7), null, (byte) 0);
-        this.f = m44Var;
-        m44Var.x1();
-        this.f.setSectionsDrawBackground(true);
-        frameLayout.addView(this.f, uxe.e(-1, -1, nr7.D1));
-        this.fragmentView = frameLayout;
-        return frameLayout;
+    static {
+        q44 q44Var = new q44("ERROR_CORRECTION", 0);
+        a = q44Var;
+        q44 q44Var2 = new q44("CHARACTER_SET", 1);
+        b = q44Var2;
+        q44 q44Var3 = new q44("DATA_MATRIX_SHAPE", 2);
+        q44 q44Var4 = new q44("DATA_MATRIX_COMPACT", 3);
+        q44 q44Var5 = new q44("MIN_SIZE", 4);
+        q44 q44Var6 = new q44("MAX_SIZE", 5);
+        q44 q44Var7 = new q44("MARGIN", 6);
+        c = q44Var7;
+        q44 q44Var8 = new q44("PDF417_COMPACT", 7);
+        d = q44Var8;
+        q44 q44Var9 = new q44("PDF417_COMPACTION", 8);
+        e = q44Var9;
+        q44 q44Var10 = new q44("PDF417_DIMENSIONS", 9);
+        f = q44Var10;
+        q44 q44Var11 = new q44("PDF417_AUTO_ECI", 10);
+        h = q44Var11;
+        q44 q44Var12 = new q44("AZTEC_LAYERS", 11);
+        n = q44Var12;
+        q44 q44Var13 = new q44("QR_VERSION", 12);
+        r = q44Var13;
+        q44 q44Var14 = new q44("QR_MASK_PATTERN", 13);
+        s = q44Var14;
+        q44 q44Var15 = new q44("QR_COMPACT", 14);
+        w = q44Var15;
+        q44 q44Var16 = new q44("GS1_FORMAT", 15);
+        x = q44Var16;
+        q44 q44Var17 = new q44("FORCE_CODE_SET", 16);
+        y = q44Var17;
+        q44 q44Var18 = new q44("FORCE_C40", 17);
+        q44 q44Var19 = new q44("CODE128_COMPACT", 18);
+        E = q44Var19;
+        F = new q44[]{q44Var, q44Var2, q44Var3, q44Var4, q44Var5, q44Var6, q44Var7, q44Var8, q44Var9, q44Var10, q44Var11, q44Var12, q44Var13, q44Var14, q44Var15, q44Var16, q44Var17, q44Var18, q44Var19};
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final tb9 getListViewForSimpleGlass() {
-        return this.f;
+    public static q44 valueOf(String str) {
+        return (q44) Enum.valueOf(q44.class, str);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.b = getMessagesController().M0(Long.valueOf(-this.a));
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public static q44[] values() {
+        return (q44[]) F.clone();
     }
 }

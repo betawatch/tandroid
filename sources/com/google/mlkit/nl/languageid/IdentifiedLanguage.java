@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,20 +37,20 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        mxd mxdVar = new mxd("IdentifiedLanguage", (byte) 5);
+        nxd nxdVar = new nxd("IdentifiedLanguage", (byte) 5);
         byte b = 29;
         boolean z = false;
-        gs9 gs9Var = new gs9(b, z);
-        ((gs9) mxdVar.d).d = gs9Var;
-        mxdVar.d = gs9Var;
-        gs9Var.c = this.a;
-        gs9Var.b = "languageTag";
+        is9 is9Var = new is9(b, z);
+        ((is9) nxdVar.d).d = is9Var;
+        nxdVar.d = is9Var;
+        is9Var.c = this.a;
+        is9Var.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        drd drdVar = new drd(b, z);
-        ((gs9) mxdVar.d).d = drdVar;
-        mxdVar.d = drdVar;
-        drdVar.c = valueOf;
-        drdVar.b = "confidence";
-        return mxdVar.toString();
+        erd erdVar = new erd(b, z);
+        ((is9) nxdVar.d).d = erdVar;
+        nxdVar.d = erdVar;
+        erdVar.c = valueOf;
+        erdVar.b = "confidence";
+        return nxdVar.toString();
     }
 }

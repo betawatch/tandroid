@@ -1,23 +1,25 @@
 // default package
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class yad extends cad {
-    @Override // cad
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            return false;
-        }
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) had.a(parcel);
-        had.b(parcel);
-        b(bundle);
-        return true;
+public final class yad extends c4 {
+    public static final Parcelable.Creator<yad> CREATOR = new p07((byte) 26);
+    public final List a;
+
+    public yad(List list) {
+        list.getClass();
+        this.a = list;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = y3f.r(parcel, 20293);
+        y3f.h(parcel, 1, this.a);
+        y3f.s(parcel, r);
+    }
 }

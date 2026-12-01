@@ -1,28 +1,31 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class bx5 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public final /* synthetic */ ix5 U;
+public final class bx5 extends m8 {
+    public final /* synthetic */ ViewGroup o;
+    public final /* synthetic */ hx5 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bx5(ix5 ix5Var, Context context, ysb ysbVar, int i) {
-        super(R.drawable.popup_fixed_alert4, i, ysbVar, context);
-        this.U = ix5Var;
+    public bx5(hx5 hx5Var, View view, ViewGroup viewGroup) {
+        super(view, -2, -2);
+        this.p = hx5Var;
+        this.o = viewGroup;
     }
 
-    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        ix5 ix5Var = this.U;
-        if (this == ix5Var.F && (i3 = ix5Var.i0) > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        ViewGroup viewGroup = this.o;
+        hx5 hx5Var = this.p;
+        hx5Var.w(viewGroup);
+        Runnable runnable = hx5Var.p;
+        if (runnable != null) {
+            runnable.run();
+            hx5Var.p = null;
         }
-        super.onMeasure(i, i2);
     }
 }

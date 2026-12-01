@@ -1,33 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class c44 extends FrameLayout {
-    public int a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class c44 implements qy2, Serializable {
+    public static final c44 a = new c44();
 
-    public c44(Context context) {
-        this(context, 8);
+    @Override // qy2
+    public final oy2 get(py2 py2Var) {
+        py2Var.getClass();
+        return null;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    public final int hashCode() {
+        return 0;
     }
 
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
+    @Override // qy2
+    public final qy2 minusKey(py2 py2Var) {
+        py2Var.getClass();
+        return this;
     }
 
-    public c44(Context context, int i) {
-        super(context);
-        this.a = i;
+    @Override // qy2
+    public final qy2 plus(qy2 qy2Var) {
+        qy2Var.getClass();
+        return qy2Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // qy2
+    public final Object fold(Object obj, gu4 gu4Var) {
+        return obj;
     }
 }

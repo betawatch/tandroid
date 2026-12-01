@@ -5,7 +5,7 @@ import android.graphics.Shader;
 import java.security.SecureRandom;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ic5 {
     public float c;
@@ -26,12 +26,12 @@ public final class ic5 {
     public final void a() {
         byte b = this.i;
         if (jc5.c1(b)) {
-            this.a = sw6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
+            this.a = rw6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
             this.b = 1.0f;
         } else if (b == 1) {
             SecureRandom secureRandom = Utilities.b;
-            this.a = sw6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = sw6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+            this.a = rw6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
+            this.b = rw6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
         } else {
             SecureRandom secureRandom2 = Utilities.b;
             this.a = m00.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
@@ -45,7 +45,7 @@ public final class ic5 {
         }
         float f2 = this.e;
         if (f2 == 0.0f || this.f >= f2) {
-            this.e = Utilities.b.nextInt(nr7.d3) + 1500;
+            this.e = Utilities.b.nextInt(or7.d3) + 1500;
             this.f = 0.0f;
             if (this.a == -1.0f) {
                 a();

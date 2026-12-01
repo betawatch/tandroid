@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ila extends xo {
     public final /* synthetic */ gla c;
-    public final /* synthetic */ eoa d;
+    public final /* synthetic */ foa d;
 
-    public ila(eoa eoaVar, gla glaVar) {
-        this.d = eoaVar;
+    public ila(foa foaVar, gla glaVar) {
+        this.d = foaVar;
         this.c = glaVar;
     }
 
@@ -28,20 +28,20 @@ public final class ila extends xo {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int i(int i) {
-        eoa eoaVar = this.d;
-        int[] iArr = eoaVar.p1;
-        uma umaVar = eoaVar.R;
+        foa foaVar = this.d;
+        int[] iArr = foaVar.p1;
+        uma umaVar = foaVar.R;
         gla glaVar = this.c;
-        int i2 = iArr[eoa.j0(glaVar.F) ? 1 : 0];
-        bc9 adapter = glaVar.h.getAdapter();
-        lma lmaVar = eoaVar.K;
+        int i2 = iArr[foa.j0(glaVar.F) ? 1 : 0];
+        cc9 adapter = glaVar.h.getAdapter();
+        lma lmaVar = foaVar.K;
         if (adapter != lmaVar) {
-            int x1 = eoaVar.x1(glaVar.h.getAdapter());
+            int x1 = foaVar.x1(glaVar.h.getAdapter());
             jla jlaVar = glaVar.h;
             if (x1 == -1) {
                 if (jlaVar.getAdapter() != umaVar) {
                     i2 = glaVar.x.J;
-                } else if (glaVar.h.getAdapter() == umaVar && eoaVar.w1[5].a.isEmpty()) {
+                } else if (glaVar.h.getAdapter() == umaVar && foaVar.w1[5].a.isEmpty()) {
                     i2 = glaVar.x.J;
                 } else {
                     hla hlaVar = glaVar.x;

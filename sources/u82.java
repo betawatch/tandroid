@@ -4,7 +4,7 @@ import android.content.Intent;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class u82 implements f42 {
     public final /* synthetic */ j22 a;
@@ -17,16 +17,16 @@ public final class u82 implements f42 {
 
     @Override // f42
     public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        hn9 hn9Var = this.b.K;
+        in9 in9Var = this.b.K;
         if (!arrayList.isEmpty()) {
-            hn9Var.d2((String) arrayList.get(0));
+            in9Var.d2((String) arrayList.get(0));
         } else if (!arrayList3.isEmpty()) {
-            a87 a87Var = (a87) arrayList3.get(0);
-            hn9Var.getClass();
-            if (a87Var != null && a87Var.F0() != null) {
-                TLRPC.Document F0 = a87Var.F0();
-                TLRPC.Message message = a87Var.k;
-                hn9Var.e2(F0, message != null ? message.attachPath : null);
+            z77 z77Var = (z77) arrayList3.get(0);
+            in9Var.getClass();
+            if (z77Var != null && z77Var.F0() != null) {
+                TLRPC.Document F0 = z77Var.F0();
+                TLRPC.Message message = z77Var.k;
+                in9Var.e2(F0, message != null ? message.attachPath : null);
             }
         }
         this.a.W(true);
@@ -39,12 +39,12 @@ public final class u82 implements f42 {
             intent.setType("*/*");
             this.b.d.k1.startActivityForResult(intent, 21);
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
     @Override // f42
-    public final void S() {
+    public final void T() {
     }
 
     @Override // f42

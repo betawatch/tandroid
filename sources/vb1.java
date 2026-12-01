@@ -9,7 +9,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vb1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,9 +40,9 @@ public final /* synthetic */ class vb1 implements Runnable {
                         valueAnimator.cancel();
                         dc1Var.q0 = null;
                     }
-                    shc shcVar = dc1Var.k0;
-                    if (shcVar != null) {
-                        shcVar.a(Boolean.valueOf(z));
+                    vhc vhcVar = dc1Var.k0;
+                    if (vhcVar != null) {
+                        vhcVar.a(Boolean.valueOf(z));
                     }
                     dc1Var.d(z);
                     if (z) {
@@ -66,11 +66,11 @@ public final /* synthetic */ class vb1 implements Runnable {
                         valueAnimator2.setInterpolator(gb.w);
                         dc1Var.q0.setDuration(250L);
                     } else {
-                        valueAnimator2.setInterpolator(new ea4((byte) 1));
+                        valueAnimator2.setInterpolator(new da4((byte) 1));
                         dc1Var.q0.setDuration(420L);
                     }
                     dc1Var.q0.start();
-                    gv3 editText = xb1Var.getEditText();
+                    fv3 editText = xb1Var.getEditText();
                     if (editText != null && editText.getLayout() != null) {
                         ObjectAnimator objectAnimator = dc1Var.g0;
                         if (objectAnimator != null) {
@@ -89,7 +89,7 @@ public final /* synthetic */ class vb1 implements Runnable {
                     if (!z) {
                         xb1Var.getEditText().j(false, true);
                         break;
-                    } else if (vja.o() >= 1 && !mb6.f()) {
+                    } else if (wja.o() >= 1 && !mb6.f()) {
                         Bitmap bitmap = dc1Var.r0;
                         if (bitmap == null) {
                             bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);

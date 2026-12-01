@@ -1,56 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class bya extends ClickableSpan {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ ysb d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ String h;
+public final class bya extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b88 b;
+    public final /* synthetic */ xza c;
 
-    public bya(boolean[] zArr, int i, Context context, ysb ysbVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = ysbVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public bya(xza xzaVar, int i, b88 b88Var) {
+        this.c = xzaVar;
+        this.a = i;
+        this.b = b88Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        xza xzaVar = this.c;
+        xzaVar.J1();
+        hya hyaVar = xzaVar.X1;
+        byte b = this.a;
+        hyaVar.setVisibility(b == 0 ? 0 : 8);
+        xzaVar.j2.setVisibility(b == 1 ? 0 : 8);
+        xzaVar.s2.setVisibility(b == 2 ? 0 : 8);
+        xzaVar.u2.setVisibility(b == 3 ? 0 : 8);
+        xzaVar.w2();
+        xzaVar.T2 = null;
+        b88 b88Var = this.b;
+        if (b88Var != null) {
+            b88Var.run();
         }
-        zArr[0] = true;
-        int i = this.b;
-        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        String str = this.f;
-        if (j != 0) {
-            fVar.a(Long.valueOf(j), str);
-            return;
-        }
-        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-        getuniquestargift.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new fxa(fVar, str, (byte) 1));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
     }
 }

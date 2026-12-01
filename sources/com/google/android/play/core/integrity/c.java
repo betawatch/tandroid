@@ -2,7 +2,7 @@ package com.google.android.play.core.integrity;
 
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 final class c extends StandardIntegrityManager.PrepareIntegrityTokenRequest.Builder {
     private long a;
@@ -26,7 +26,7 @@ final class c extends StandardIntegrityManager.PrepareIntegrityTokenRequest.Buil
         if ((this.b & 2) == 0) {
             sb.append(" webViewRequestMode");
         }
-        qmb.g("Missing required properties:".concat(sb.toString()));
+        rmb.g("Missing required properties:".concat(sb.toString()));
         return null;
     }
 

@@ -1,72 +1,81 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.ColorFilter;
 import android.util.SparseIntArray;
-import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class e5a extends j5a {
-    public final /* synthetic */ int n3;
-    public final /* synthetic */ h6a o3;
+public final class e5a extends f04 {
+    public final /* synthetic */ int g0;
+    public final /* synthetic */ i6a h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e5a(h6a h6aVar, Context context, int i) {
-        super(h6aVar, context);
-        this.o3 = h6aVar;
-        this.n3 = i;
+    public e5a(i6a i6aVar, Context context, atb atbVar, boolean z, boolean z2, int i, ko9 ko9Var, int i2, int i3) {
+        super(context, atbVar, z, z2, false, true, i, ko9Var, i2, false);
+        this.h0 = i6aVar;
+        this.g0 = i3;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void n0(int i) {
-        h6a h6aVar = this.o3;
-        y4a y4aVar = h6aVar.g0;
-        if (i == 0) {
-            h6aVar.y1 = false;
-            if (h6aVar.a == -1 || y4aVar.getVisibility() != 0 || y4aVar.getTranslationY() <= (-gl.M(51.0f))) {
-                return;
-            }
-            h6aVar.u(y4aVar.getTranslationY() > ((float) (-gl.M(16.0f))) ? 0 : 1, 0);
-        }
+    @Override // f04
+    public final ColorFilter getEmojiColorFilter() {
+        return this.h0.l1;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
+    @Override // f04
+    public final boolean h(int i) {
         int i2;
-        h6a h6aVar = this.o3;
-        h6aVar.f();
-        if (!h6aVar.y1) {
-            int H0 = h6aVar.s0.H0();
-            ArrayList arrayList = h6aVar.E0;
-            SparseIntArray sparseIntArray = h6aVar.x0;
-            if (H0 != -1) {
-                if (H0 > ((arrayList.size() <= 40 || h6aVar.D0) ? arrayList.size() + (h6aVar.O0 ? 1 : 0) : 40) && H0 > h6aVar.J0.size()) {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= sparseIntArray.size()) {
-                            break;
-                        }
-                        int keyAt = sparseIntArray.keyAt(i3);
-                        int valueAt = sparseIntArray.valueAt(i3);
-                        l24 l24Var = valueAt >= 0 ? (l24) h6aVar.N0.get(valueAt) : null;
-                        if (l24Var != null) {
-                            boolean z = l24Var.h;
-                            ArrayList arrayList2 = l24Var.c;
-                            int size = z ? arrayList2.size() : Math.min(24, arrayList2.size());
-                            if (H0 > keyAt && H0 <= keyAt + 1 + size) {
-                                g04 g04Var = h6aVar.e0;
-                                g04Var.j(((g04Var.E == null || !g04Var.b0) ? 0 : 1) + (g04Var.y != null ? 1 : 0) + valueAt, true);
-                            }
-                        }
-                        i3++;
-                    }
-                } else {
-                    h6aVar.e0.j(0, true);
+        w5a w5aVar;
+        i6a i6aVar = this.h0;
+        SparseIntArray sparseIntArray = i6aVar.y0;
+        if (i6aVar.y1) {
+            return false;
+        }
+        int i3 = this.g0;
+        if (i3 == 4 && i == 0) {
+            i6aVar.R = !i6aVar.R;
+            i6aVar.e0.setVisibility(8);
+            f04 f04Var = i6aVar.d0[i6aVar.R ? 1 : 0];
+            i6aVar.e0 = f04Var;
+            f04Var.setVisibility(0);
+            i6aVar.e0.x.setDrawable(getContext().getDrawable(i6aVar.R ? R.drawable.msg_emoji_stickers : R.drawable.msg_emoji_smiles));
+            i6aVar.e0.x.setContentDescription(ue6.M0(i6aVar.R ? 2131754751 : 2131751153, null));
+            i6aVar.B(true, false, false);
+            i6aVar.s0.g1(0, 0);
+            return true;
+        }
+        c04 c04Var = this.E;
+        int i4 = ((c04Var == null || !this.b0) ? 0 : 1) + 1;
+        if (c04Var != null && this.b0 && i == 1) {
+            i2 = i6aVar.n;
+        } else {
+            if ((i3 != 4 || i != 0) && i > 0) {
+                int i5 = i - i4;
+                if (sparseIntArray.indexOfKey(i5) >= 0) {
+                    i2 = sparseIntArray.get(i5);
                 }
             }
+            i2 = 0;
         }
-        h6aVar.C();
-        gl.U3(h6aVar.f0, h6aVar.i0.computeVerticalScrollOffset() != 0 || (i2 = this.n3) == 0 || i2 == 12 || i2 == 10 || i2 == 1 || i2 == 11 || i2 == 6, 1.0f, true, true);
-        h6aVar.l();
+        i6aVar.u(i2, gl.M((i3 == 6 ? 7 : 0) - 2));
+        i6aVar.e0.j(i, true);
+        i6aVar.i0.K1 = true;
+        i6aVar.v(null, true, true);
+        z4a z4aVar = i6aVar.g0;
+        if (z4aVar != null && (w5aVar = z4aVar.n) != null) {
+            w5aVar.O1(null);
+        }
+        return true;
+    }
+
+    @Override // f04
+    public final void i(c04 c04Var) {
+        ValueAnimator valueAnimator = this.h0.W1;
+        if (valueAnimator == null || valueAnimator.isRunning()) {
+            c04Var.setScaleX(0.0f);
+            c04Var.setScaleY(0.0f);
+        }
     }
 }

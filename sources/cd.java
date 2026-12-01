@@ -19,9 +19,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class cd extends LinearLayout implements vsb {
+public final class cd extends LinearLayout implements xsb {
     public boolean a;
     public final lm b;
     public final Paint c;
@@ -142,7 +142,7 @@ public final class cd extends LinearLayout implements vsb {
         int i3;
         int measuredHeight;
         int i4;
-        r76 r76Var;
+        q76 q76Var;
         ViewGroup viewGroup;
         hd hdVar = this.d;
         byte b = hdVar.g0;
@@ -161,7 +161,7 @@ public final class cd extends LinearLayout implements vsb {
         }
         int paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
         int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        int f = yo8.f(48.0f, paddingLeft, TLObject.FLAG_30);
+        int f = zo8.f(48.0f, paddingLeft, TLObject.FLAG_30);
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30);
         ViewGroup viewGroup2 = hdVar.u0;
         if (viewGroup2 != null) {
@@ -174,7 +174,7 @@ public final class cd extends LinearLayout implements vsb {
                 }
                 View childAt = viewGroup.getChildAt(i6);
                 if (childAt instanceof TextView) {
-                    ((TextView) childAt).setMaxWidth(gl.M(yo8.D(24.0f, paddingLeft, 2)));
+                    ((TextView) childAt).setMaxWidth(gl.M(zo8.D(24.0f, paddingLeft, 2)));
                 }
                 i6++;
             }
@@ -184,9 +184,9 @@ public final class cd extends LinearLayout implements vsb {
         } else {
             i3 = paddingTop;
         }
-        rua ruaVar = hdVar.f;
-        if (ruaVar != null) {
-            ruaVar.measure(f, i2);
+        sua suaVar = hdVar.f;
+        if (suaVar != null) {
+            suaVar.measure(f, i2);
         }
         FrameLayout frameLayout = hdVar.s;
         if (frameLayout != null) {
@@ -200,9 +200,9 @@ public final class cd extends LinearLayout implements vsb {
             LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) hdVar.h.getLayoutParams();
             i3 -= (hdVar.h.getMeasuredHeight() + layoutParams3.bottomMargin) + layoutParams3.topMargin;
         }
-        u69 u69Var = hdVar.l0;
-        if (u69Var != null) {
-            u69Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(hdVar.b0), TLObject.FLAG_30));
+        w69 w69Var = hdVar.l0;
+        if (w69Var != null) {
+            w69Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(hdVar.b0), TLObject.FLAG_30));
             i3 -= hdVar.l0.getMeasuredHeight();
         }
         View view = hdVar.W;
@@ -246,18 +246,18 @@ public final class cd extends LinearLayout implements vsb {
                 measuredHeight = hdVar.r.getMeasuredHeight() + layoutParams5.bottomMargin;
                 i4 = layoutParams5.topMargin;
             } else {
-                ew3 ew3Var = hdVar.n;
-                if (ew3Var != null) {
-                    ew3Var.measure(f, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
+                dw3 dw3Var = hdVar.n;
+                if (dw3Var != null) {
+                    dw3Var.measure(f, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
                     if (hdVar.n.getVisibility() != 8) {
                         LinearLayout.LayoutParams layoutParams6 = (LinearLayout.LayoutParams) hdVar.n.getLayoutParams();
                         measuredHeight = hdVar.n.getMeasuredHeight() + layoutParams6.bottomMargin;
                         i4 = layoutParams6.topMargin;
                     }
                 }
-                r76Var = hdVar.v0;
-                if (r76Var != null) {
-                    r76Var.measure(f, View.MeasureSpec.makeMeasureSpec(gl.M(4.0f), TLObject.FLAG_30));
+                q76Var = hdVar.v0;
+                if (q76Var != null) {
+                    q76Var.measure(f, View.MeasureSpec.makeMeasureSpec(gl.M(4.0f), TLObject.FLAG_30));
                     LinearLayout.LayoutParams layoutParams7 = (LinearLayout.LayoutParams) hdVar.v0.getLayoutParams();
                     int measuredHeight2 = i3 - ((hdVar.v0.getMeasuredHeight() + layoutParams7.bottomMargin) + layoutParams7.topMargin);
                     hdVar.w0.measure(f, View.MeasureSpec.makeMeasureSpec(measuredHeight2, TLObject.FLAG_31));
@@ -266,8 +266,8 @@ public final class cd extends LinearLayout implements vsb {
                 }
             }
             i3 -= measuredHeight + i4;
-            r76Var = hdVar.v0;
-            if (r76Var != null) {
+            q76Var = hdVar.v0;
+            if (q76Var != null) {
             }
         }
         setMeasuredDimension(size, (getPaddingBottom() + (getPaddingTop() + (paddingTop - i3))) - (hdVar.X ? gl.M(8.0f) : 0));
@@ -296,7 +296,7 @@ public final class cd extends LinearLayout implements vsb {
         super.requestLayout();
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         int e;
         int e2;
@@ -312,47 +312,47 @@ public final class cd extends LinearLayout implements vsb {
                 }
                 FrameLayout frameLayout = hdVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    ctb.A1(hdVar.V0, hdVar.r.getBackground());
+                    etb.A1(hdVar.V0, hdVar.r.getBackground());
                 }
                 cd cdVar = hdVar.b1;
                 if (cdVar != null) {
                     cdVar.invalidate();
                 }
             }
-            r76 r76Var = hdVar.v0;
-            if (r76Var != null) {
-                r76Var.setProgressColor(hdVar.e(ctb.F5));
-                hdVar.v0.setBackColor(hdVar.e(ctb.G5));
+            q76 q76Var = hdVar.v0;
+            if (q76Var != null) {
+                q76Var.setProgressColor(hdVar.e(etb.F5));
+                hdVar.v0.setBackColor(hdVar.e(etb.G5));
                 hdVar.v0.invalidate();
             }
-            if (hdVar.w != null && (e = hdVar.e(ctb.A5)) != hdVar.e1) {
+            if (hdVar.w != null && (e = hdVar.e(etb.A5)) != hdVar.e1) {
                 hdVar.e1 = e;
                 gl.v3(hdVar.w, e);
             }
             if (hdVar.h1) {
                 return;
             }
-            rua ruaVar = hdVar.f;
-            if (ruaVar != null && ruaVar.getCurrentTextColor() == hdVar.f1) {
-                rua ruaVar2 = hdVar.f;
-                int e3 = hdVar.e(ctb.j5);
+            sua suaVar = hdVar.f;
+            if (suaVar != null && suaVar.getCurrentTextColor() == hdVar.f1) {
+                sua suaVar2 = hdVar.f;
+                int e3 = hdVar.e(etb.j5);
                 hdVar.f1 = e3;
-                ruaVar2.setTextColor(e3);
+                suaVar2.setTextColor(e3);
             }
-            ew3 ew3Var = hdVar.n;
-            if (ew3Var == null || ew3Var.getCurrentTextColor() != hdVar.g1) {
+            dw3 dw3Var = hdVar.n;
+            if (dw3Var == null || dw3Var.getCurrentTextColor() != hdVar.g1) {
                 return;
             }
-            ew3 ew3Var2 = hdVar.n;
-            int e4 = hdVar.e(hdVar.X ? ctb.y6 : ctb.j5);
+            dw3 dw3Var2 = hdVar.n;
+            int e4 = hdVar.e(hdVar.X ? etb.y6 : etb.j5);
             hdVar.g1 = e4;
-            ew3Var2.setTextColor(e4);
+            dw3Var2.setTextColor(e4);
         } catch (Exception e5) {
-            ae4.g(e5, true);
+            zd4.g(e5, true);
         }
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,16 +1,18 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import dalvik.system.PathClassLoader;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class zxd extends old implements j3e {
-    public static j3e asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class zxd extends PathClassLoader {
+    @Override // java.lang.ClassLoader
+    public final Class loadClass(String str, boolean z) {
+        if (!str.startsWith("java.") && !str.startsWith("android.")) {
+            try {
+                return findClass(str);
+            } catch (ClassNotFoundException unused) {
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        return queryLocalInterface instanceof j3e ? (j3e) queryLocalInterface : new rrd(iBinder);
+        return super.loadClass(str, z);
     }
 }

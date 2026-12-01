@@ -21,9 +21,9 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_stories;
 import org.xml.sax.Attributes;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, sc2, us5, ez8, ml0, vga, h33 {
+public final class tk2 implements py2, y4d, wr2, bae, d8c, n30, mz1, s30, m19, sc2, ts5, fz8, ml0, wga, h33 {
     public final /* synthetic */ byte a;
     public static final /* synthetic */ tk2 b = new tk2(1);
     public static final String[] c = new String[0];
@@ -204,7 +204,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
         return null;
     }
 
-    @Override // ez8
+    @Override // fz8
     public final void D() {
         Log.d("ProfileInstaller", "DIAGNOSTIC_PROFILE_IS_COMPRESSED");
     }
@@ -255,7 +255,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
     }
 
     @Override // sc2
-    public final ri8 M1() {
+    public final si8 M1() {
         return null;
     }
 
@@ -284,7 +284,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
         return 0;
     }
 
-    @Override // w4d
+    @Override // y4d
     public final String[] R0() {
         return c;
     }
@@ -300,7 +300,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
     }
 
     @Override // sc2
-    public final boolean U1(a87 a87Var) {
+    public final boolean U1(z77 z77Var) {
         return true;
     }
 
@@ -311,7 +311,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
 
     @Override // wr2
     public final Object X(dn2 dn2Var) {
-        return new prd((t3e) dn2Var.a(t3e.class), (x64) dn2Var.a(x64.class));
+        return new qrd((u3e) dn2Var.a(u3e.class), (w64) dn2Var.a(w64.class));
     }
 
     @Override // sc2
@@ -334,7 +334,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
         return null;
     }
 
-    @Override // b8c
+    @Override // d8c
     public final Object apply(Object obj) {
         return (byte[]) obj;
     }
@@ -349,7 +349,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
         return true;
     }
 
-    @Override // w4d
+    @Override // y4d
     public final WebViewProviderBoundaryInterface createWebView(WebView webView) {
         throw new UnsupportedOperationException("This should never happen, if this method was called it means we're trying to reach into WebView APK code on an incompatible device. This most likely means the current method is being called too early, or is being called on start-up rather than lazily");
     }
@@ -364,7 +364,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
         return false;
     }
 
-    @Override // ez8
+    @Override // fz8
     public final void f(int i, Serializable serializable) {
         String str;
         switch (i) {
@@ -410,9 +410,9 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
         }
     }
 
-    @Override // us5
-    public final ts5 f1(ap4 ap4Var) {
-        return new vs5(ap4Var);
+    @Override // ts5
+    public final ss5 f1(zo4 zo4Var) {
+        return new us5(zo4Var);
     }
 
     @Override // sc2
@@ -430,12 +430,12 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
         return 0.0f;
     }
 
-    @Override // m19
+    @Override // n19
     public final Object get() {
-        return yhc.a;
+        return bic.a;
     }
 
-    @Override // w4d
+    @Override // y4d
     public final StaticsBoundaryInterface getStatics() {
         throw new UnsupportedOperationException("This should never happen, if this method was called it means we're trying to reach into WebView APK code on an incompatible device. This most likely means the current method is being called too early, or is being called on start-up rather than lazily");
     }
@@ -463,7 +463,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
                 break;
             default:
                 if (i2 != 1 && i2 != 2) {
-                    ue6.j("Output must be 2 or 1 channels");
+                    te6.i("Output must be 2 or 1 channels");
                     break;
                 } else {
                     int min = Math.min(shortBuffer.remaining() / i, shortBuffer2.remaining() / i2);
@@ -475,7 +475,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
                             shortBuffer2.put(s2);
                             shortBuffer2.put(s3);
                         } else if (i2 == 1) {
-                            shortBuffer2.put(qcf.z3(s2, s3));
+                            shortBuffer2.put(rcf.z3(s2, s3));
                         }
                     }
                     break;
@@ -499,8 +499,8 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
     }
 
     @Override // sc2
-    public final /* synthetic */ boolean m1(a87 a87Var) {
-        return pp1.a(a87Var);
+    public final /* synthetic */ boolean m1(z77 z77Var) {
+        return pp1.a(z77Var);
     }
 
     @Override // sc2
@@ -514,7 +514,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
     }
 
     @Override // sc2
-    public final boolean n2(yc2 yc2Var, a87 a87Var) {
+    public final boolean n2(yc2 yc2Var, z77 z77Var) {
         return false;
     }
 
@@ -534,12 +534,12 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
     }
 
     @Override // sc2
-    public final frb p2() {
+    public final hrb p2() {
         return null;
     }
 
-    @Override // vga
-    public final ega q0(q9f q9fVar, JSONObject jSONObject) {
+    @Override // wga
+    public final fga q0(r9f r9fVar, JSONObject jSONObject) {
         jSONObject.optInt("settings_version", 0);
         int optInt = jSONObject.optInt("cache_duration", 3600);
         double optDouble = jSONObject.optDouble("on_demand_upload_rate_per_minute", 10.0d);
@@ -547,7 +547,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
         int optInt2 = jSONObject.optInt("on_demand_backoff_step_duration_seconds", 60);
         q30 q30Var = jSONObject.has("session") ? new q30(jSONObject.getJSONObject("session").optInt("max_custom_exception_events", 8)) : new q30(new JSONObject().optInt("max_custom_exception_events", 8));
         JSONObject jSONObject2 = jSONObject.getJSONObject("features");
-        return new ega(jSONObject.has("expires_at") ? jSONObject.optLong("expires_at") : (optInt * 1000) + System.currentTimeMillis(), q30Var, new u00(jSONObject2.optBoolean("collect_reports", true), jSONObject2.optBoolean("collect_anrs", false), jSONObject2.optBoolean("collect_build_ids", false)), optDouble, optDouble2, optInt2);
+        return new fga(jSONObject.has("expires_at") ? jSONObject.optLong("expires_at") : (optInt * 1000) + System.currentTimeMillis(), q30Var, new u00(jSONObject2.optBoolean("collect_reports", true), jSONObject2.optBoolean("collect_anrs", false), jSONObject2.optBoolean("collect_build_ids", false)), optDouble, optDouble2, optInt2);
     }
 
     @Override // ml0
@@ -600,7 +600,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
         return false;
     }
 
-    @Override // aae
+    @Override // bae
     public final Object zza() {
         throw new IllegalStateException();
     }
@@ -778,7 +778,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
     }
 
     @Override // sc2
-    public final void T(a87 a87Var) {
+    public final void T(z77 z77Var) {
     }
 
     @Override // sc2
@@ -806,7 +806,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
     }
 
     @Override // sc2
-    public final void e0(a87 a87Var) {
+    public final void e0(z77 z77Var) {
     }
 
     @Override // sc2
@@ -838,7 +838,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
     }
 
     @Override // sc2
-    public final void q1(x77 x77Var) {
+    public final void q1(w77 w77Var) {
     }
 
     @Override // sc2
@@ -874,7 +874,7 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
     }
 
     @Override // sc2
-    public final void P1(yc2 yc2Var, a88 a88Var) {
+    public final void P1(yc2 yc2Var, b88 b88Var) {
     }
 
     @Override // sc2
@@ -1002,6 +1002,6 @@ public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, s
     }
 
     @Override // sc2
-    public final void w1(a87 a87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void w1(z77 z77Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

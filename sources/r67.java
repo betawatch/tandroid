@@ -1,163 +1,24 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class r67 extends Drawable {
-    public Paint a;
-    public Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public long l;
-    public yc2 m;
+public final class r67 extends gm {
+    public final /* synthetic */ u67 a;
 
-    public final void a() {
-        Rect bounds = getBounds();
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        int i = bounds.left;
-        float f = (i - centerX) * (i - centerX);
-        int i2 = bounds.top;
-        this.g = (float) Math.ceil(Math.sqrt(of4.A(i2, centerY, i2 - centerY, f)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r67(u67 u67Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = u67Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0049, code lost:
-    
-        if (r7 < 0.0f) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0055, code lost:
-    
-        if (r7 < 0.0f) goto L22;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        float f;
-        yc2 yc2Var;
-        Paint paint = this.a;
-        float f2 = this.d;
-        if (f2 == 1.0f) {
-            Rect bounds = getBounds();
-            Paint paint2 = this.b;
-            if (paint2 != null) {
-                paint = paint2;
-            }
-            canvas.drawRect(bounds, paint);
-        } else if (f2 != 0.0f) {
-            float interpolation = this.e ? q53.h.getInterpolation(f2) : 1.0f - q53.h.getInterpolation(1.0f - f2);
-            Rect bounds2 = getBounds();
-            float centerX = bounds2.centerX();
-            float centerY = bounds2.centerY();
-            float f3 = this.j;
-            if (f3 >= 0.0f) {
-                f = this.k;
-            }
-            f3 = this.h;
-            if (f3 >= 0.0f) {
-                f = this.i;
-            }
-            f = centerY;
-            f3 = centerX;
-            float f4 = 1.0f - interpolation;
-            float A = of4.A(f3, centerX, f4, centerX);
-            float A2 = of4.A(f, centerY, f4, centerY);
-            float f5 = this.g * interpolation;
-            Paint paint3 = this.b;
-            if (paint3 != null) {
-                paint = paint3;
-            }
-            canvas.drawCircle(A, A2, f5, paint);
-        }
-        if (!this.f) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        if (j > 20) {
-            j = 17;
-        }
-        this.c = elapsedRealtime;
-        boolean z = this.e;
-        float f6 = this.d;
-        if (z) {
-            float f7 = (j / 240.0f) + f6;
-            this.d = f7;
-            if (f7 >= 1.0f) {
-                this.d = 1.0f;
-                this.h = -1.0f;
-                this.i = -1.0f;
-                this.j = -1.0f;
-                this.k = -1.0f;
-                this.f = false;
-            }
-            yc2Var = this.m;
-            if (yc2Var == null) {
-                yc2Var.invalidate();
-                if (yc2Var.getParent() != null) {
-                    ((ViewGroup) yc2Var.getParent()).invalidate();
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        float f8 = f6 - (j / 240.0f);
-        this.d = f8;
-        if (f8 <= 0.0f) {
-            this.d = 0.0f;
-            this.h = -1.0f;
-            this.i = -1.0f;
-            this.j = -1.0f;
-            this.k = -1.0f;
-            this.f = false;
-        }
-        yc2Var = this.m;
-        if (yc2Var == null) {
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(Rect rect) {
-        super.setBounds(rect);
-        a();
+    @Override // gm, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6 = i5 + i3;
+        int i7 = this.measuredSize;
+        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
     }
 }

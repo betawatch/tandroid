@@ -1,33 +1,29 @@
 // default package
 
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wz8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+    public final /* synthetic */ zz8 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ wz8(ProfileActivity profileActivity, byte b) {
+    public /* synthetic */ wz8(zz8 zz8Var, int i, byte b) {
         this.a = b;
-        this.b = profileActivity;
+        this.b = zz8Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ProfileActivity profileActivity = this.b;
+        int i = this.c;
+        zz8 zz8Var = this.b;
         switch (b) {
             case 0:
-                profileActivity.j3(true);
+                zz8Var.b.e(i, zz8Var.d.i(i));
                 break;
             default:
-                yv8 yv8Var = profileActivity.O;
-                if (yv8Var != null) {
-                    yv8Var.f1(14);
-                    profileActivity.j3(false);
-                    break;
-                }
+                zz8Var.b.e(i, zz8Var.d.i(i));
                 break;
         }
     }

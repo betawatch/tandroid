@@ -1,43 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sz4 implements shc {
+public final /* synthetic */ class sz4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ n05 b;
+    public final /* synthetic */ m05 b;
+    public final /* synthetic */ vhc c;
 
-    public /* synthetic */ sz4(n05 n05Var, byte b) {
+    public /* synthetic */ sz4(m05 m05Var, vhc vhcVar, byte b) {
         this.a = b;
-        this.b = n05Var;
+        this.b = m05Var;
+        this.c = vhcVar;
     }
 
-    @Override // shc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        n05 n05Var = this.b;
+        vhc vhcVar = this.c;
+        m05 m05Var = this.b;
         switch (b) {
             case 0:
-                n05Var.q2.setTitleMinSideInset(gl.M(6.0f) + ((Integer) obj).intValue());
+                if (vhcVar != null) {
+                    vhcVar.a(Boolean.FALSE);
+                }
+                m05Var.dismiss();
+                break;
+            case 1:
+                if (vhcVar != null) {
+                    vhcVar.a(Boolean.FALSE);
+                }
+                m05Var.dismiss();
                 break;
             default:
-                List list = (List) obj;
-                if (n05Var.getContext() != null && !n05Var.I) {
-                    ArrayList c = zn0.c(1, list);
-                    n05Var.Q1 = c;
-                    List d = zn0.d(c);
-                    n05Var.Q1 = d;
-                    if (!((ArrayList) d).isEmpty()) {
-                        n05Var.W0();
-                        oec oecVar = n05Var.P1;
-                        if (oecVar != null) {
-                            oecVar.O(true);
-                            break;
-                        }
-                    }
+                if (vhcVar != null) {
+                    vhcVar.a(Boolean.FALSE);
                 }
+                m05Var.dismiss();
                 break;
         }
     }

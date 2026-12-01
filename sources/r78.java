@@ -1,50 +1,52 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r78 implements uv7, ed {
+public final /* synthetic */ class r78 implements ohc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q88 b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ kr7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ r78(q88 q88Var, byte b) {
+    public /* synthetic */ r78(kr7 kr7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
         this.a = b;
-        this.b = q88Var;
+        this.d = kr7Var;
+        this.e = obj;
+        this.b = tL_starGiftUnique;
+        this.c = j;
+        this.f = obj2;
     }
 
-    @Override // uv7
-    public final e8d q0(View view, e8d e8dVar) {
-        lt5 I0 = gl.I0(e8dVar, false);
-        q88 q88Var = this.b;
-        q88Var.c0 = I0;
-        z78 z78Var = q88Var.h.b;
-        int i = I0.a;
-        int paddingTop = z78Var.getPaddingTop();
-        lt5 lt5Var = q88Var.c0;
-        z78Var.setPadding(i, paddingTop, lt5Var.c, gl.M(72.0f) + lt5Var.d);
-        z78 z78Var2 = q88Var.n.b;
-        int i2 = q88Var.c0.a;
-        int paddingTop2 = z78Var2.getPaddingTop();
-        lt5 lt5Var2 = q88Var.c0;
-        z78Var2.setPadding(i2, paddingTop2, lt5Var2.c, gl.M(72.0f) + lt5Var2.d);
-        FrameLayout frameLayout = q88Var.Q;
-        lt5 lt5Var3 = q88Var.c0;
-        frameLayout.setPadding(lt5Var3.a, 0, lt5Var3.c, lt5Var3.d);
-        return e8d.b;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
+    @Override // ohc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        q88 q88Var = this.b;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        kr7 kr7Var = this.d;
         switch (b) {
-            case 1:
-                q88Var.finishFragment();
+            case 0:
+                ((r88) kr7Var).H0((boolean[]) obj4, this.b, this.c, (o78) obj3, (aza) obj, (x01) obj2);
                 break;
             default:
-                q88Var.A0();
+                xza xzaVar = (xza) kr7Var;
+                vy4 vy4Var = (vy4) obj3;
+                ((x01) obj4).b();
+                if (((Boolean) obj).booleanValue()) {
+                    jya jyaVar = xzaVar.I2;
+                    if (jyaVar != null) {
+                        jyaVar.b(this.b, this.c, vy4Var != null);
+                    }
+                    if (vy4Var != null) {
+                        gl.d3(new oy4(vy4Var, (byte) 3));
+                        xzaVar.M0 = true;
+                    }
+                    xzaVar.dismiss();
+                    break;
+                }
                 break;
         }
     }

@@ -2,34 +2,35 @@
 
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public final class up3 implements Executor {
-    public static final up3 b = new up3(0);
-    public static final /* synthetic */ up3 c = new up3(1);
-    public static final /* synthetic */ up3 d = new up3(2);
-    public static final /* synthetic */ up3 e = new up3(3);
-    public final /* synthetic */ byte a;
+    public static final up3 a;
+    public static final /* synthetic */ up3[] b;
 
-    public /* synthetic */ up3(byte b2) {
-        this.a = b2;
+    static {
+        up3 up3Var = new up3("INSTANCE", 0);
+        a = up3Var;
+        b = new up3[]{up3Var};
+    }
+
+    public static up3 valueOf(String str) {
+        return (up3) Enum.valueOf(up3.class, str);
+    }
+
+    public static up3[] values() {
+        return (up3[]) b.clone();
     }
 
     @Override // java.util.concurrent.Executor
     public final void execute(Runnable runnable) {
-        switch (this.a) {
-            case 0:
-                runnable.run();
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                runnable.run();
-                break;
-            default:
-                runnable.run();
-                break;
-        }
+        runnable.run();
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "DirectExecutor";
     }
 }

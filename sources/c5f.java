@@ -1,17 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class c5f implements gv7 {
-    public static final c5f a = new c5f();
-    public static final qc4 b = new qc4("errorCode", m00.n(nsb.q(qsd.class, new kqd(1))));
-    public static final qc4 c = new qc4("subjectSegmenterOptions", m00.n(nsb.q(qsd.class, new kqd(2))));
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        flf flfVar = (flf) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, flfVar.a);
-        hv7Var.a(c, flfVar.b);
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class c5f {
+    public static String a(String str, Object... objArr) {
+        int indexOf;
+        String sb;
+        String valueOf = String.valueOf(str);
+        int i = 0;
+        for (int i2 = 0; i2 < objArr.length; i2++) {
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = zo8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
+            }
+            objArr[i2] = sb;
+        }
+        StringBuilder sb2 = new StringBuilder(valueOf.length() + (objArr.length << 4));
+        int i3 = 0;
+        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i3)) != -1) {
+            sb2.append((CharSequence) valueOf, i3, indexOf);
+            sb2.append(objArr[i]);
+            i3 = indexOf + 2;
+            i++;
+        }
+        sb2.append((CharSequence) valueOf, i3, valueOf.length());
+        if (i < objArr.length) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 }

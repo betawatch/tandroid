@@ -1,56 +1,133 @@
 // default package
 
-import java.util.Arrays;
+import java.nio.ByteOrder;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class em4 extends xhb {
-    public fm4 n;
-    public fz0 o;
+public final class em4 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final long j;
+    public final t07 k;
+    public final gj7 l;
 
-    @Override // xhb
-    public final boolean c(m28 m28Var, long j, whb whbVar) {
-        byte[] bArr = m28Var.a;
-        fm4 fm4Var = this.n;
-        if (fm4Var == null) {
-            fm4 fm4Var2 = new fm4(17, bArr);
-            this.n = fm4Var2;
-            jq4 a = fm4Var2.c(Arrays.copyOfRange(bArr, 9, m28Var.c), null).a();
-            a.r = pj7.n("audio/ogg");
-            whbVar.b = new kq4(a);
-            return true;
-        }
-        byte b = bArr[0];
-        if ((b & Byte.MAX_VALUE) != 3) {
-            if (b != -1) {
-                return true;
-            }
-            fz0 fz0Var = this.o;
-            if (fz0Var != null) {
-                fz0Var.a = j;
-                whbVar.c = fz0Var;
-            }
-            ((kq4) whbVar.b).getClass();
-            return false;
-        }
-        u07 b2 = ore.b(m28Var);
-        fm4 fm4Var3 = new fm4(fm4Var.a, fm4Var.b, fm4Var.c, fm4Var.d, fm4Var.e, fm4Var.g, fm4Var.h, fm4Var.j, b2, fm4Var.l);
-        this.n = fm4Var3;
-        fz0 fz0Var2 = new fz0();
-        fz0Var2.c = fm4Var3;
-        fz0Var2.d = b2;
-        fz0Var2.a = -1L;
-        fz0Var2.b = -1L;
-        this.o = fz0Var2;
-        return true;
+    public em4(int i, byte[] bArr) {
+        ne1 ne1Var = new ne1(bArr.length, bArr);
+        ne1Var.l(i << 3);
+        this.a = ne1Var.f(16);
+        this.b = ne1Var.f(16);
+        this.c = ne1Var.f(24);
+        this.d = ne1Var.f(24);
+        int f = ne1Var.f(20);
+        this.e = f;
+        this.f = d(f);
+        this.g = ne1Var.f(3) + 1;
+        int f2 = ne1Var.f(5) + 1;
+        this.h = f2;
+        this.i = a(f2);
+        this.j = ne1Var.h(36);
+        this.k = null;
+        this.l = null;
     }
 
-    @Override // xhb
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = null;
-            this.o = null;
+    public static int a(int i) {
+        if (i == 8) {
+            return 1;
         }
+        if (i == 12) {
+            return 2;
+        }
+        if (i == 16) {
+            return 4;
+        }
+        if (i == 20) {
+            return 5;
+        }
+        if (i != 24) {
+            return i != 32 ? -1 : 7;
+        }
+        return 6;
+    }
+
+    public static int d(int i) {
+        switch (i) {
+            case 8000:
+                return 4;
+            case cd1.AUDIO_CONTENT_SAMPLING_RATE /* 16000 */:
+                return 5;
+            case 22050:
+                return 6;
+            case 24000:
+                return 7;
+            case 32000:
+                return 8;
+            case 44100:
+                return 9;
+            case 48000:
+                return 10;
+            case 88200:
+                return 1;
+            case 96000:
+                return 11;
+            case 176400:
+                return 2;
+            case 192000:
+                return 3;
+            default:
+                return -1;
+        }
+    }
+
+    public final long b() {
+        long j = this.j;
+        if (j == 0) {
+            return -9223372036854775807L;
+        }
+        return (j * 1000000) / this.e;
+    }
+
+    public final jq4 c(byte[] bArr, gj7 gj7Var) {
+        bArr[4] = Byte.MIN_VALUE;
+        int i = this.d;
+        if (i <= 0) {
+            i = -1;
+        }
+        gj7 gj7Var2 = this.l;
+        if (gj7Var2 != null) {
+            gj7Var = gj7Var2.b(gj7Var);
+        }
+        iq4 iq4Var = new iq4();
+        iq4Var.s = pj7.n("audio/flac");
+        iq4Var.t = i;
+        iq4Var.M = this.g;
+        iq4Var.O = this.e;
+        String str = mhc.a;
+        iq4Var.P = mhc.F(this.h, ByteOrder.LITTLE_ENDIAN);
+        iq4Var.v = Collections.singletonList(bArr);
+        iq4Var.l = gj7Var;
+        return new jq4(iq4Var);
+    }
+
+    public em4(int i, int i2, int i3, int i4, int i5, int i6, int i7, long j, t07 t07Var, gj7 gj7Var) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = d(i5);
+        this.g = i6;
+        this.h = i7;
+        this.i = a(i7);
+        this.j = j;
+        this.k = t07Var;
+        this.l = gj7Var;
     }
 }

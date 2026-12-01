@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ng2 implements qe2 {
     public final /* synthetic */ int a;
@@ -25,7 +25,7 @@ public final class ng2 implements qe2 {
 
     @Override // qe2
     public final void a(TLRPC.User user) {
-        this.f.v0(user);
+        this.f.w0(user);
     }
 
     @Override // qe2
@@ -36,7 +36,7 @@ public final class ng2 implements qe2 {
         int i2 = this.a;
         if (i2 != 0) {
             if (i2 == 1 && i == 0) {
-                eh2Var.y0(j);
+                eh2Var.z0(j);
                 return;
             }
             return;
@@ -48,7 +48,7 @@ public final class ng2 implements qe2 {
             }
             TLObject tLObject = (TLObject) arrayList.get(i3);
             if (tLObject instanceof TLRPC.ChannelParticipant) {
-                if (a87.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                if (z77.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
                     TLRPC.ChannelParticipant tL_channelParticipantAdmin = i == 1 ? new TLRPC.TL_channelParticipantAdmin() : new TLRPC.TL_channelParticipant();
                     tL_channelParticipantAdmin.admin_rights = tL_chatAdminRights;
                     tL_channelParticipantAdmin.banned_rights = tL_chatBannedRights;
@@ -77,7 +77,7 @@ public final class ng2 implements qe2 {
                 if (indexOf >= 0) {
                     eh2Var.r.participants.participants.set(indexOf, tL_chatParticipantAdmin);
                 }
-                eh2Var.t0();
+                eh2Var.u0();
             }
             i3++;
         }

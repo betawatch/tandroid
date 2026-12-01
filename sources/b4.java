@@ -12,19 +12,19 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class b4 implements bb6 {
     public static final boolean d = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
     public static final Logger e = Logger.getLogger(b4.class.getName());
-    public static final xvd f;
+    public static final yvd f;
     public static final Object h;
     public volatile Object a;
     public volatile w3 b;
     public volatile a4 c;
 
     static {
-        xvd z3Var;
+        yvd z3Var;
         try {
             z3Var = new x3(AtomicReferenceFieldUpdater.newUpdater(a4.class, Thread.class, "a"), AtomicReferenceFieldUpdater.newUpdater(a4.class, a4.class, "b"), AtomicReferenceFieldUpdater.newUpdater(b4.class, a4.class, "c"), AtomicReferenceFieldUpdater.newUpdater(b4.class, w3.class, "b"), AtomicReferenceFieldUpdater.newUpdater(b4.class, Object.class, "a"));
             th = null;
@@ -279,9 +279,9 @@ public abstract class b4 implements bb6 {
                 a4 a4Var3 = new a4();
                 z = true;
                 do {
-                    xvd xvdVar = f;
-                    xvdVar.d(a4Var3, a4Var2);
-                    if (xvdVar.c(this, a4Var2, a4Var3)) {
+                    yvd yvdVar = f;
+                    yvdVar.d(a4Var3, a4Var2);
+                    if (yvdVar.c(this, a4Var2, a4Var3)) {
                         while (true) {
                             LockSupport.parkNanos(this, nanos);
                             if (Thread.interrupted()) {
@@ -312,7 +312,7 @@ public abstract class b4 implements bb6 {
             String obj3 = timeUnit.toString();
             Locale locale = Locale.ROOT;
             String lowerCase = obj3.toLowerCase(locale);
-            StringBuilder o = yo8.o(j, "Waited ", " ");
+            StringBuilder o = zo8.o(j, "Waited ", " ");
             o.append(timeUnit.toString().toLowerCase(locale));
             String sb = o.toString();
             if (nanos + 1000 < 0) {
@@ -329,14 +329,14 @@ public abstract class b4 implements bb6 {
                     concat = str.concat(" ");
                 }
                 if (z2) {
-                    concat = yo8.n(nanos2, concat, " nanoseconds ");
+                    concat = zo8.n(nanos2, concat, " nanoseconds ");
                 }
                 sb = concat.concat("delay)");
             }
             if (isDone()) {
                 throw new TimeoutException(sb.concat(" but future completed as timeout expired"));
             }
-            throw new TimeoutException(sw6.o(sb, " for ", b4Var));
+            throw new TimeoutException(rw6.o(sb, " for ", b4Var));
         }
         Object obj4 = this.a;
         if ((obj4 != null ? z : false) && (!(obj4 instanceof y3))) {
@@ -435,7 +435,7 @@ public abstract class b4 implements bb6 {
                 str = "Exception thrown from implementation: " + e2.getClass();
             }
             if (str != null && !str.isEmpty()) {
-                yo8.z("PENDING, info=[", str, "]", sb);
+                zo8.z("PENDING, info=[", str, "]", sb);
             } else if (isDone()) {
                 a(sb);
             } else {
@@ -462,9 +462,9 @@ public abstract class b4 implements bb6 {
             if (a4Var2 != a4Var) {
                 a4 a4Var3 = new a4();
                 do {
-                    xvd xvdVar = f;
-                    xvdVar.d(a4Var3, a4Var2);
-                    if (xvdVar.c(this, a4Var2, a4Var3)) {
+                    yvd yvdVar = f;
+                    yvdVar.d(a4Var3, a4Var2);
+                    if (yvdVar.c(this, a4Var2, a4Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

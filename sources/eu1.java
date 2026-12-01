@@ -9,20 +9,20 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class eu1 implements nh8 {
+public final class eu1 implements oh8 {
     public final TL_iv.RichMessage a;
     public final ArrayList b;
-    public final a87 c;
+    public final z77 c;
 
-    public eu1(TL_iv.RichMessage richMessage, ArrayList arrayList, a87 a87Var) {
+    public eu1(TL_iv.RichMessage richMessage, ArrayList arrayList, z77 z77Var) {
         this.a = richMessage;
         this.b = arrayList;
-        this.c = a87Var;
+        this.c = z77Var;
     }
 
-    @Override // nh8
+    @Override // oh8
     public final boolean a(int i) {
         if (i < 0) {
             return false;
@@ -37,12 +37,12 @@ public final class eu1 implements nh8 {
         }
         TLRPC.Document b = bx.b(this.a, ((TL_iv.pageBlockVideo) pageBlock).video_id);
         if (b != null) {
-            return a87.J4(b);
+            return z77.J4(b);
         }
         return false;
     }
 
-    @Override // nh8
+    @Override // oh8
     public final File b(int i) {
         TLRPC.Document b;
         TLRPC.PhotoSize x;
@@ -54,7 +54,7 @@ public final class eu1 implements nh8 {
                 TL_iv.RichMessage richMessage = this.a;
                 if (z) {
                     TLRPC.Photo f = bx.f(richMessage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                    if (f != null && (x = vd4.x(f.sizes, gl.Z0(false), false, null, false)) != null) {
+                    if (f != null && (x = ud4.x(f.sizes, gl.Z0(false), false, null, false)) != null) {
                         return bx.c(x);
                     }
                 } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (b = bx.b(richMessage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
@@ -65,16 +65,16 @@ public final class eu1 implements nh8 {
         return null;
     }
 
-    @Override // nh8
+    @Override // oh8
     public final String c(int i) {
         TLObject d = d(i);
         if (d instanceof TLRPC.Photo) {
-            d = vd4.x(((TLRPC.Photo) d).sizes, gl.Z0(false), false, null, false);
+            d = ud4.x(((TLRPC.Photo) d).sizes, gl.Z0(false), false, null, false);
         }
-        return vd4.s(null, d);
+        return ud4.s(null, d);
     }
 
-    @Override // nh8
+    @Override // oh8
     public final TLObject d(int i) {
         if (i < 0) {
             return null;
@@ -95,15 +95,15 @@ public final class eu1 implements nh8 {
         return null;
     }
 
-    @Override // nh8
+    @Override // oh8
     public final boolean e(int i) {
         return false;
     }
 
-    @Override // nh8
+    @Override // oh8
     public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
         if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize x = vd4.x(((TLRPC.Photo) tLObject).sizes, gl.Z0(false), false, null, false);
+            TLRPC.PhotoSize x = ud4.x(((TLRPC.Photo) tLObject).sizes, gl.Z0(false), false, null, false);
             if (x == null) {
                 iArr[0] = -1;
                 return null;
@@ -117,9 +117,9 @@ public final class eu1 implements nh8 {
         }
         if (tLObject instanceof TLRPC.Document) {
             TLRPC.Document document = (TLRPC.Document) tLObject;
-            TLRPC.PhotoSize x2 = vd4.x(document.thumbs, nr7.q5, false, null, true);
+            TLRPC.PhotoSize x2 = ud4.x(document.thumbs, or7.q5, false, null, true);
             if (x2 == null) {
-                x2 = vd4.x(document.thumbs, 90, false, null, false);
+                x2 = ud4.x(document.thumbs, 90, false, null, false);
             }
             if (x2 != null) {
                 int i2 = x2.size;
@@ -134,48 +134,48 @@ public final class eu1 implements nh8 {
         return null;
     }
 
-    @Override // nh8
+    @Override // oh8
     public final Object g() {
         return this.c;
     }
 
-    @Override // nh8
+    @Override // oh8
     public final TL_iv.PageBlock get(int i) {
         return (TL_iv.PageBlock) this.b.get(i);
     }
 
-    @Override // nh8
+    @Override // oh8
     public final List getAll() {
         return this.b;
     }
 
-    @Override // nh8
+    @Override // oh8
     public final void h(TL_iv.PageBlock pageBlock) {
-        zp9 zp9Var = this.c.y2;
-        if (zp9Var != null) {
-            ArrayList arrayList = zp9Var.g;
+        bq9 bq9Var = this.c.y2;
+        if (bq9Var != null) {
+            ArrayList arrayList = bq9Var.g;
             if (pageBlock != null) {
                 for (int i = 0; i < arrayList.size(); i++) {
-                    vo9 vo9Var = (vo9) arrayList.get(i);
-                    if (vo9Var instanceof mp9) {
-                        mp9 mp9Var = (mp9) vo9Var;
-                        ArrayList arrayList2 = mp9Var.a0;
+                    xo9 xo9Var = (xo9) arrayList.get(i);
+                    if (xo9Var instanceof op9) {
+                        op9 op9Var = (op9) xo9Var;
+                        ArrayList arrayList2 = op9Var.a0;
                         for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            if (((po9) arrayList2.get(i2)).b == pageBlock) {
+                            if (((ro9) arrayList2.get(i2)).b == pageBlock) {
                                 int max = Math.max(0, Math.min(i2, arrayList2.size() - 1));
-                                ValueAnimator valueAnimator = mp9Var.n0;
+                                ValueAnimator valueAnimator = op9Var.n0;
                                 if (valueAnimator != null) {
                                     valueAnimator.cancel();
-                                    mp9Var.n0 = null;
+                                    op9Var.n0 = null;
                                 }
-                                if (mp9Var.d0 == max && mp9Var.e0 == 0.0f) {
+                                if (op9Var.d0 == max && op9Var.e0 == 0.0f) {
                                     return;
                                 }
-                                mp9Var.d0 = max;
-                                mp9Var.e0 = 0.0f;
-                                mp9Var.f0 = false;
-                                mp9Var.g0 = false;
-                                View view = mp9Var.Y;
+                                op9Var.d0 = max;
+                                op9Var.e0 = 0.0f;
+                                op9Var.f0 = false;
+                                op9Var.g0 = false;
+                                View view = op9Var.Y;
                                 if (view != null) {
                                     view.invalidate();
                                     return;
@@ -189,12 +189,12 @@ public final class eu1 implements nh8 {
         }
     }
 
-    @Override // nh8
+    @Override // oh8
     public final CharSequence i(int i) {
         return null;
     }
 
-    @Override // nh8
+    @Override // oh8
     public final int j() {
         return this.b.size();
     }

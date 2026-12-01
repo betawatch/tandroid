@@ -2,25 +2,25 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class hra extends ey2 {
-    public jn7 a;
-    public boolean b;
+    public Object a;
+    public jn7 b;
     public /* synthetic */ Object c;
-    public final /* synthetic */ jra d;
+    public final /* synthetic */ kra d;
     public int e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hra(jra jraVar, dy2 dy2Var) {
+    public hra(kra kraVar, dy2 dy2Var) {
         super(dy2Var);
-        this.d = jraVar;
+        this.d = kraVar;
     }
 
     @Override // ag0
     public final Object invokeSuspend(Object obj) {
         this.c = obj;
         this.e |= TLObject.FLAG_31;
-        return this.d.e(null, this);
+        return this.d.c(null, this);
     }
 }

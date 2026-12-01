@@ -28,9 +28,9 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c implements lhc {
+public final /* synthetic */ class c implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -40,7 +40,7 @@ public final /* synthetic */ class c implements lhc {
     }
 
     private final void b(Object obj, Object obj2) {
-        oec oecVar;
+        qec qecVar;
         s41 s41Var = (s41) this.b;
         s41Var.M.dismiss();
         s41Var.E = (String) obj;
@@ -48,12 +48,12 @@ public final /* synthetic */ class c implements lhc {
         s41Var.x = false;
         gl.r(s41Var.e);
         s41Var.n.setSticker(s41Var.E);
-        s41Var.f0(true);
+        s41Var.g0(true);
         va vaVar = s41Var.a;
-        if (vaVar == null || (oecVar = vaVar.g3) == null) {
+        if (vaVar == null || (qecVar = vaVar.g3) == null) {
             return;
         }
-        oecVar.O(true);
+        qecVar.O(true);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -65,15 +65,15 @@ public final /* synthetic */ class c implements lhc {
         ArrayList arrayList2 = w91Var.x;
         boolean isEmpty2 = arrayList2.isEmpty();
         if (!isEmpty || !isEmpty2) {
-            fdc c = fdc.c(1, R.drawable.menu_call_create, ve6.M0(2131749236, null));
+            hdc c = hdc.c(1, R.drawable.menu_call_create, ue6.M0(2131749236, null));
             c.r = true;
             arrayList.add(c);
             if (!w91Var.getUserConfig().X && !w91Var.getMessagesController().E3()) {
-                fdc c2 = fdc.c(2, R.drawable.menu_add_tab_24, ve6.M0(2131749207, null));
+                hdc c2 = hdc.c(2, R.drawable.menu_add_tab_24, ue6.M0(2131749207, null));
                 c2.r = true;
                 arrayList.add(c2);
             }
-            arrayList.add(fdc.D(null));
+            arrayList.add(hdc.D(null));
         }
         int i = 0;
         Object[] objArr = 0;
@@ -88,13 +88,13 @@ public final /* synthetic */ class c implements lhc {
                 if (l != null && (M0 = w91Var.getMessagesController().M0(l)) != null) {
                     y81 y81Var = new y81(w91Var, objArr == true ? 1 : 0);
                     int i3 = u91.b;
-                    fdc L = fdc.L(u91.class);
+                    hdc L = hdc.L(u91.class);
                     L.H = M0;
                     L.E = y81Var;
                     arrayList.add(L);
                 }
             }
-            arrayList.add(fdc.D(null));
+            arrayList.add(hdc.D(null));
         }
         if (isEmpty2) {
             return;
@@ -106,18 +106,18 @@ public final /* synthetic */ class c implements lhc {
             t91 t91Var = (t91) obj4;
             t tVar = new t(w91Var, t91Var, (byte) 29);
             int i4 = r91.b;
-            fdc L2 = fdc.L(r91.class);
+            hdc L2 = hdc.L(r91.class);
             L2.H = t91Var;
             L2.E = tVar;
-            L2.M(w91Var.e0(t91Var.c));
+            L2.M(w91Var.f0(t91Var.c));
             arrayList.add(L2);
         }
         if (w91Var.F) {
             return;
         }
-        arrayList.add(fdc.q(-1, 8));
-        arrayList.add(fdc.q(-2, 8));
-        arrayList.add(fdc.q(-3, 8));
+        arrayList.add(hdc.q(-1, 8));
+        arrayList.add(hdc.q(-2, 8));
+        arrayList.add(hdc.q(-3, 8));
     }
 
     private final void d(Object obj, Object obj2) {
@@ -134,8 +134,8 @@ public final /* synthetic */ class c implements lhc {
                 runnable.run();
                 return;
             }
-            gv3 editText = xb1Var.getEditText();
-            canvas.saveLayerAlpha(0.0f, 0.0f, editText.getWidth(), editText.getHeight(), nr7.d4, 31);
+            fv3 editText = xb1Var.getEditText();
+            canvas.saveLayerAlpha(0.0f, 0.0f, editText.getWidth(), editText.getHeight(), or7.d4, 31);
             runnable.run();
             canvas.drawRect(0.0f, 0.0f, editText.getWidth(), editText.getHeight(), c);
             canvas.restore();
@@ -146,23 +146,23 @@ public final /* synthetic */ class c implements lhc {
             return;
         }
         canvas.translate(-xb1Var.getEditText().q0, 0.0f);
-        canvas.saveLayerAlpha(0.0f, 0.0f, dc1Var.H.getWidth(), dc1Var.H.getHeight(), nr7.d4, 31);
+        canvas.saveLayerAlpha(0.0f, 0.0f, dc1Var.H.getWidth(), dc1Var.H.getHeight(), or7.d4, 31);
         rectF.set(0.0f, 1.0f, dc1Var.H.getWidth(), dc1Var.H.getHeight() - 1);
         dc1Var.h(dc1Var.Q, canvas, rectF, 0.0f, true, (-xb1Var.getX()) - r13.getPaddingLeft(), ((-xb1Var.getY()) - r13.getPaddingTop()) - r13.getExtendedPaddingTop(), true);
         canvas.save();
-        paint.setAlpha(nr7.u2);
+        paint.setAlpha(or7.u2);
         canvas.drawBitmap(dc1Var.H, 0.0f, 0.0f, paint);
         canvas.restore();
         canvas.restore();
     }
 
     private final void e(Object obj, Object obj2) {
-        ((bh1) this.b).C0((ArrayList) obj, (oec) obj2);
+        ((bh1) this.b).D0((ArrayList) obj, (qec) obj2);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     private final void f(Object obj, Object obj2) {
-        h6b h6bVar;
+        i6b i6bVar;
         wj1 wj1Var = (wj1) this.b;
         ArrayList arrayList = (ArrayList) obj;
         wj1Var.R0 = -1;
@@ -170,36 +170,36 @@ public final /* synthetic */ class c implements lhc {
         TLRPC.ChatFull N0 = fg7.s1(wj1Var.o0).N0(-wj1Var.p0);
         int i = N0 != null ? N0.stats_dc : -1;
         if (wj1Var.b1) {
-            arrayList.add(fdc.g(wj1Var.s0));
-            h6b h6bVar2 = wj1Var.l1;
-            if (h6bVar2 != null && !h6bVar2.l) {
-                arrayList.add(fdc.h(5, i, h6bVar2));
-                arrayList.add(fdc.C(-1, null));
+            arrayList.add(hdc.g(wj1Var.s0));
+            i6b i6bVar2 = wj1Var.l1;
+            if (i6bVar2 != null && !i6bVar2.l) {
+                arrayList.add(hdc.h(5, i, i6bVar2));
+                arrayList.add(hdc.C(-1, null));
             }
-            h6b h6bVar3 = wj1Var.m1;
-            if (h6bVar3 != null && !h6bVar3.l) {
-                arrayList.add(fdc.h(2, i, h6bVar3));
-                arrayList.add(fdc.C(-2, null));
+            i6b i6bVar3 = wj1Var.m1;
+            if (i6bVar3 != null && !i6bVar3.l) {
+                arrayList.add(hdc.h(2, i, i6bVar3));
+                arrayList.add(hdc.C(-2, null));
             }
         }
-        if (wj1Var.c1 && (h6bVar = wj1Var.n1) != null && !h6bVar.l) {
-            arrayList.add(fdc.h(2, i, h6bVar));
-            arrayList.add(fdc.C(-3, null));
+        if (wj1Var.c1 && (i6bVar = wj1Var.n1) != null && !i6bVar.l) {
+            arrayList.add(hdc.h(2, i, i6bVar));
+            arrayList.add(hdc.C(-3, null));
         }
         if (wj1Var.o1) {
-            arrayList.add(fdc.b(ve6.M0(2131748131, null)));
-            arrayList.add(fdc.w(wj1Var.p1));
-            arrayList.add(fdc.w(wj1Var.q1));
-            arrayList.add(fdc.w(wj1Var.r1));
-            arrayList.add(fdc.C(-4, wj1Var.u0));
+            arrayList.add(hdc.b(ue6.M0(2131748131, null)));
+            arrayList.add(hdc.w(wj1Var.p1));
+            arrayList.add(hdc.w(wj1Var.q1));
+            arrayList.add(hdc.w(wj1Var.r1));
+            arrayList.add(hdc.C(-4, wj1Var.u0));
         }
         if (M0 != null && M0.creator) {
             if (wj1Var.b1) {
-                arrayList.add(fdc.b(ve6.M0(2131748152, null)));
-                arrayList.add(fdc.k(wj1Var.w0));
-                arrayList.add(fdc.C(-5, wj1Var.t0));
+                arrayList.add(hdc.b(ue6.M0(2131748152, null)));
+                arrayList.add(hdc.k(wj1Var.w0));
+                arrayList.add(hdc.C(-5, wj1Var.t0));
                 int f = fg7.s1(wj1Var.o0).l4.c2.f();
-                String M02 = ve6.M0(2131748111, null);
+                String M02 = ue6.M0(2131748111, null);
                 boolean z = false;
                 int i2 = wj1Var.r0 < f ? f : 0;
                 if (i2 > 0) {
@@ -211,29 +211,29 @@ public final /* synthetic */ class c implements lhc {
                     spannableStringBuilder.setSpan(zn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                     M02 = spannableStringBuilder;
                 }
-                fdc i3 = fdc.i(1, M02);
+                hdc i3 = hdc.i(1, M02);
                 if (wj1Var.r0 >= f && wj1Var.j1) {
                     z = true;
                 }
                 i3.M(z);
                 arrayList.add(i3);
-                arrayList.add(fdc.C(-8, ve6.M0(2131748110, null)));
+                arrayList.add(hdc.C(-8, ue6.M0(2131748110, null)));
             }
             if (wj1Var.c1) {
-                arrayList.add(fdc.b(ve6.M0(2131748119, null)));
-                arrayList.add(fdc.j(3, wj1Var.C0));
-                arrayList.add(fdc.C(-6, wj1Var.v0));
+                arrayList.add(hdc.b(ue6.M0(2131748119, null)));
+                arrayList.add(hdc.j(3, wj1Var.C0));
+                arrayList.add(hdc.C(-6, wj1Var.v0));
             }
         }
         if (ae2.V(fg7.s1(wj1Var.o0).M0(Long.valueOf(-wj1Var.p0))) && fg7.s1(wj1Var.o0).l4.L2.f) {
-            arrayList.add(xb.i(4, ctb.v0(ctb.lk, wj1Var.n0), ha2.a0(ve6.M0(2131752441, null)), ve6.M0(2131752442, null)));
-            arrayList.add(fdc.C(-7, null));
+            arrayList.add(xb.i(4, etb.v0(etb.lk, wj1Var.n0), ha2.b0(ue6.M0(2131752441, null)), ue6.M0(2131752442, null)));
+            arrayList.add(hdc.C(-7, null));
         }
         if (!wj1Var.a1.a()) {
-            arrayList.add(fdc.C(-10, null));
+            arrayList.add(hdc.C(-10, null));
         } else {
             wj1Var.R0 = arrayList.size();
-            arrayList.add(fdc.n(wj1Var.T0, -2));
+            arrayList.add(hdc.n(wj1Var.T0, -2));
         }
     }
 
@@ -249,8 +249,8 @@ public final /* synthetic */ class c implements lhc {
         while (i3 < size) {
             Object obj3 = arrayList2.get(i3);
             i3++;
-            int i4 = f4b.b;
-            fdc L = fdc.L(f4b.class);
+            int i4 = g4b.b;
+            hdc L = hdc.L(g4b.class);
             L.H = (TL_stars.StarsTransaction) obj3;
             L.r = true;
             arrayList.add(L);
@@ -258,13 +258,13 @@ public final /* synthetic */ class c implements lhc {
         if (TextUtils.isEmpty(i == 0 ? sj1Var.s : sj1Var.h)) {
             return;
         }
-        arrayList.add(fdc.q(arrayList.size(), 7));
-        arrayList.add(fdc.q(arrayList.size(), 7));
-        arrayList.add(fdc.q(arrayList.size(), 7));
+        arrayList.add(hdc.q(arrayList.size(), 7));
+        arrayList.add(hdc.q(arrayList.size(), 7));
+        arrayList.add(hdc.q(arrayList.size(), 7));
     }
 
     private final void h(Object obj, Object obj2) {
-        ((ChatActivityEnterView) this.b).y0((Canvas) obj, (khc) obj2);
+        ((ChatActivityEnterView) this.b).y0((Canvas) obj, (nhc) obj2);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:116:0x026f  */
@@ -277,39 +277,39 @@ public final /* synthetic */ class c implements lhc {
     private final void i(Object obj, Object obj2) {
         boolean z;
         String str;
-        oec oecVar;
+        qec qecVar;
         String str2;
         CharSequence charSequence;
-        jr6 jr6Var;
+        ir6 ir6Var;
         t22 t22Var = (t22) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        oec oecVar2 = (oec) obj2;
+        qec qecVar2 = (qec) obj2;
         boolean z2 = t22Var.e0;
         ArrayList arrayList2 = t22Var.b0;
         ag7 ag7Var = t22Var.V;
         ArrayList arrayList3 = t22Var.W;
         HashSet hashSet = t22Var.U;
         ArrayList arrayList4 = t22Var.a0;
-        arrayList.add(fdc.F(-100, gl.M(1.0f)));
+        arrayList.add(hdc.F(-100, gl.M(1.0f)));
         int size = arrayList.size();
         byte b = 0;
         boolean z3 = true;
         if (TextUtils.isEmpty(t22Var.P)) {
-            oecVar2.V();
+            qecVar2.V();
             for (int i = 0; i < t22Var.T.size(); i++) {
-                jr6 jr6Var2 = (jr6) t22Var.T.get(i);
-                jr6Var2.e.J5(null, true);
-                fdc i2 = sja.i(jr6Var2, new l22(t22Var, b));
-                i2.M(hashSet.contains(jr6Var2));
+                ir6 ir6Var2 = (ir6) t22Var.T.get(i);
+                ir6Var2.e.J5(null, true);
+                hdc i2 = tja.i(ir6Var2, new l22(t22Var, b));
+                i2.M(hashSet.contains(ir6Var2));
                 i2.d = -1;
                 arrayList.add(i2);
             }
             if (t22Var.S) {
-                arrayList.add(fdc.q(11, 4));
-                arrayList.add(fdc.q(12, 4));
-                arrayList.add(fdc.q(13, 4));
+                arrayList.add(hdc.q(11, 4));
+                arrayList.add(hdc.q(12, 4));
+                arrayList.add(hdc.q(13, 4));
             }
-            oecVar2.U();
+            qecVar2.U();
             if (ag7Var != null) {
                 ArrayList arrayList5 = ag7Var.c;
                 int size2 = arrayList5.size();
@@ -320,14 +320,14 @@ public final /* synthetic */ class c implements lhc {
                 while (i3 < size2) {
                     boolean z4 = z3;
                     if (i3 >= arrayList3.size()) {
-                        jr6Var = new jr6();
-                        arrayList3.add(jr6Var);
+                        ir6Var = new ir6();
+                        arrayList3.add(ir6Var);
                     } else {
-                        jr6Var = (jr6) arrayList3.get(i3);
+                        ir6Var = (ir6) arrayList3.get(i3);
                     }
-                    if (jr6Var.e != arrayList5.get(i3)) {
+                    if (ir6Var.e != arrayList5.get(i3)) {
                         t22Var.x0--;
-                        jr6Var.e = (a87) arrayList5.get(i3);
+                        ir6Var.e = (z77) arrayList5.get(i3);
                     }
                     i3++;
                     z3 = z4;
@@ -336,52 +336,52 @@ public final /* synthetic */ class c implements lhc {
             boolean z5 = z3;
             if (ag7Var != null && arrayList3 != null && !arrayList3.isEmpty()) {
                 if (arrayList.size() > size) {
-                    arrayList.add(fdc.C(-98, null));
+                    arrayList.add(hdc.C(-98, null));
                 }
-                oecVar2.V();
-                arrayList.add(fdc.u(45, ve6.M0(2131753889, null)));
+                qecVar2.V();
+                arrayList.add(hdc.u(45, ue6.M0(2131753889, null)));
                 for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                    jr6 jr6Var3 = (jr6) arrayList3.get(i4);
-                    fdc i5 = sja.i(jr6Var3, new l22(t22Var, (byte) 0));
-                    i5.M(hashSet.contains(jr6Var3));
+                    ir6 ir6Var3 = (ir6) arrayList3.get(i4);
+                    hdc i5 = tja.i(ir6Var3, new l22(t22Var, (byte) 0));
+                    i5.M(hashSet.contains(ir6Var3));
                     arrayList.add(i5);
                 }
                 if (ag7Var.f) {
-                    arrayList.add(fdc.q(41, 4));
-                    arrayList.add(fdc.q(42, 4));
-                    arrayList.add(fdc.q(43, 4));
+                    arrayList.add(hdc.q(41, 4));
+                    arrayList.add(hdc.q(42, 4));
+                    arrayList.add(hdc.q(43, 4));
                 }
                 if (!ag7Var.f && !ag7Var.e) {
-                    fdc c = fdc.c(t22Var.g0, R.drawable.arrow_more, ve6.M0(2131745059, null));
+                    hdc c = hdc.c(t22Var.g0, R.drawable.arrow_more, ue6.M0(2131745057, null));
                     c.r = z5;
                     arrayList.add(c);
                 }
-                oecVar2.U();
+                qecVar2.U();
             }
             if (arrayList4 != null && (!arrayList4.isEmpty() || t22Var.j0 >= 0 || t22Var.l0)) {
                 if (arrayList.size() > size) {
-                    arrayList.add(fdc.C(-98, null));
+                    arrayList.add(hdc.C(-98, null));
                 }
-                oecVar2.V();
-                arrayList.add(fdc.u(((t22Var.j0 >= 0 || t22Var.l0) && arrayList4.isEmpty()) ? 25 : 20, ve6.M0(2131753892, null)));
+                qecVar2.V();
+                arrayList.add(hdc.u(((t22Var.j0 >= 0 || t22Var.l0) && arrayList4.isEmpty()) ? 25 : 20, ue6.M0(2131753892, null)));
                 for (int i6 = 0; i6 < arrayList4.size(); i6++) {
-                    jr6 jr6Var4 = (jr6) arrayList4.get(i6);
-                    jr6Var4.e.J5(t22Var.P, true);
-                    fdc i7 = sja.i(jr6Var4, new l22(t22Var, (byte) 0));
-                    i7.M(hashSet.contains(jr6Var4));
+                    ir6 ir6Var4 = (ir6) arrayList4.get(i6);
+                    ir6Var4.e.J5(t22Var.P, true);
+                    hdc i7 = tja.i(ir6Var4, new l22(t22Var, (byte) 0));
+                    i7.M(hashSet.contains(ir6Var4));
                     arrayList.add(i7);
                 }
                 if (t22Var.j0 >= 0 || t22Var.l0) {
-                    arrayList.add(fdc.q(21, 4));
-                    arrayList.add(fdc.q(22, 4));
-                    arrayList.add(fdc.q(23, 4));
+                    arrayList.add(hdc.q(21, 4));
+                    arrayList.add(hdc.q(22, 4));
+                    arrayList.add(hdc.q(23, 4));
                 }
                 if (t22Var.o0) {
-                    fdc c2 = fdc.c(z2 ? 1 : 0, R.drawable.arrow_more, ve6.M0(2131745059, null));
+                    hdc c2 = hdc.c(z2 ? 1 : 0, R.drawable.arrow_more, ue6.M0(2131745057, null));
                     c2.r = true;
                     arrayList.add(c2);
                 }
-                oecVar2.U();
+                qecVar2.U();
             }
         } else {
             String lowerCase = t22Var.P.toLowerCase();
@@ -389,117 +389,117 @@ public final /* synthetic */ class c implements lhc {
             boolean z6 = false;
             int i8 = 0;
             while (i8 < t22Var.T.size()) {
-                jr6 jr6Var5 = (jr6) t22Var.T.get(i8);
-                String str3 = jr6Var5.a;
+                ir6 ir6Var5 = (ir6) t22Var.T.get(i8);
+                String str3 = ir6Var5.a;
                 if (str3 != null) {
                     String lowerCase2 = str3.toLowerCase();
                     String J32 = gl.J3(lowerCase2);
-                    if (lowerCase2.startsWith(lowerCase) || mm9.s(" ", lowerCase, lowerCase2) || J32.startsWith(J3) || J32.contains(" ".concat(J3))) {
+                    if (lowerCase2.startsWith(lowerCase) || nm9.s(" ", lowerCase, lowerCase2) || J32.startsWith(J3) || J32.contains(" ".concat(J3))) {
                         z = true;
-                        str = jr6Var5.b;
+                        str = ir6Var5.b;
                         if (str == null) {
                             String lowerCase3 = str.toLowerCase();
-                            oecVar = oecVar2;
+                            qecVar = qecVar2;
                             String J33 = gl.J3(lowerCase3);
-                            z = z || lowerCase3.startsWith(lowerCase) || mm9.s(" ", lowerCase, lowerCase3) || J33.startsWith(J3) || J33.contains(" ".concat(J3));
+                            z = z || lowerCase3.startsWith(lowerCase) || nm9.s(" ", lowerCase, lowerCase3) || J33.startsWith(J3) || J33.contains(" ".concat(J3));
                         } else {
-                            oecVar = oecVar2;
+                            qecVar = qecVar2;
                         }
                         if (z) {
                             if (!z6) {
                                 if (arrayList.size() > size) {
                                     str2 = null;
-                                    arrayList.add(fdc.C(-97, null));
+                                    arrayList.add(hdc.C(-97, null));
                                 } else {
                                     str2 = null;
                                 }
-                                oecVar.V();
-                                arrayList.add(fdc.u(10, ve6.M0(2131753890, str2)));
+                                qecVar.V();
+                                arrayList.add(hdc.u(10, ue6.M0(2131753890, str2)));
                                 z6 = true;
                             }
-                            jr6Var5.e.J5(t22Var.P, true);
-                            fdc i9 = sja.i(jr6Var5, new l22(t22Var, (byte) 0));
-                            i9.M(hashSet.contains(jr6Var5));
+                            ir6Var5.e.J5(t22Var.P, true);
+                            hdc i9 = tja.i(ir6Var5, new l22(t22Var, (byte) 0));
+                            i9.M(hashSet.contains(ir6Var5));
                             i9.d = 10;
                             arrayList.add(i9);
                         }
                         i8++;
-                        oecVar2 = oecVar;
+                        qecVar2 = qecVar;
                     }
                 }
                 z = false;
-                str = jr6Var5.b;
+                str = ir6Var5.b;
                 if (str == null) {
                 }
                 if (z) {
                 }
                 i8++;
-                oecVar2 = oecVar;
+                qecVar2 = qecVar;
             }
-            oec oecVar3 = oecVar2;
-            oecVar3.U();
+            qec qecVar3 = qecVar2;
+            qecVar3.U();
             if (arrayList4 != null && (!arrayList4.isEmpty() || t22Var.j0 >= 0 || t22Var.l0)) {
                 if (arrayList.size() > size) {
-                    arrayList.add(fdc.C(-98, null));
+                    arrayList.add(hdc.C(-98, null));
                 }
-                oecVar3.V();
-                arrayList.add(fdc.u(((t22Var.j0 >= 0 || t22Var.l0) && arrayList4.isEmpty()) ? 25 : 20, ve6.M0(2131753892, null)));
+                qecVar3.V();
+                arrayList.add(hdc.u(((t22Var.j0 >= 0 || t22Var.l0) && arrayList4.isEmpty()) ? 25 : 20, ue6.M0(2131753892, null)));
                 for (int i10 = 0; i10 < arrayList4.size(); i10++) {
-                    jr6 jr6Var6 = (jr6) arrayList4.get(i10);
-                    jr6Var6.e.J5(t22Var.P, true);
-                    fdc i11 = sja.i(jr6Var6, new l22(t22Var, (byte) 0));
-                    i11.M(hashSet.contains(jr6Var6));
+                    ir6 ir6Var6 = (ir6) arrayList4.get(i10);
+                    ir6Var6.e.J5(t22Var.P, true);
+                    hdc i11 = tja.i(ir6Var6, new l22(t22Var, (byte) 0));
+                    i11.M(hashSet.contains(ir6Var6));
                     arrayList.add(i11);
                 }
                 if (t22Var.j0 >= 0 || t22Var.l0) {
-                    arrayList.add(fdc.q(21, 4));
-                    arrayList.add(fdc.q(22, 4));
-                    arrayList.add(fdc.q(23, 4));
+                    arrayList.add(hdc.q(21, 4));
+                    arrayList.add(hdc.q(22, 4));
+                    arrayList.add(hdc.q(23, 4));
                 }
                 if (t22Var.o0) {
-                    fdc c3 = fdc.c(z2 ? 1 : 0, R.drawable.arrow_more, ve6.M0(2131745059, null));
+                    hdc c3 = hdc.c(z2 ? 1 : 0, R.drawable.arrow_more, ue6.M0(2131745057, null));
                     c3.r = true;
                     arrayList.add(c3);
                 }
-                oecVar3.U();
+                qecVar3.U();
             }
             if (arrayList2 != null && (!arrayList2.isEmpty() || t22Var.p0 >= 0 || t22Var.y0)) {
                 if (arrayList.size() > size) {
-                    arrayList.add(fdc.C(-96, null));
+                    arrayList.add(hdc.C(-96, null));
                 }
-                oecVar3.V();
-                arrayList.add(fdc.u(((t22Var.p0 >= 0 || t22Var.y0) && arrayList2.isEmpty()) ? 35 : 30, ve6.M0(2131753891, null)));
+                qecVar3.V();
+                arrayList.add(hdc.u(((t22Var.p0 >= 0 || t22Var.y0) && arrayList2.isEmpty()) ? 35 : 30, ue6.M0(2131753891, null)));
                 int size3 = arrayList2.size();
                 for (int i12 = 0; i12 < size3; i12++) {
-                    jr6 jr6Var7 = (jr6) arrayList2.get(i12);
-                    jr6Var7.e.J5(t22Var.P, true);
-                    fdc i13 = sja.i(jr6Var7, new l22(t22Var, (byte) 0));
-                    i13.M(hashSet.contains(jr6Var7));
+                    ir6 ir6Var7 = (ir6) arrayList2.get(i12);
+                    ir6Var7.e.J5(t22Var.P, true);
+                    hdc i13 = tja.i(ir6Var7, new l22(t22Var, (byte) 0));
+                    i13.M(hashSet.contains(ir6Var7));
                     arrayList.add(i13);
                 }
                 if (t22Var.p0 >= 0 || t22Var.y0) {
-                    arrayList.add(fdc.q(31, 4));
-                    arrayList.add(fdc.q(32, 4));
-                    arrayList.add(fdc.q(33, 4));
+                    arrayList.add(hdc.q(31, 4));
+                    arrayList.add(hdc.q(32, 4));
+                    arrayList.add(hdc.q(33, 4));
                 }
                 if (t22Var.s0) {
-                    fdc c4 = fdc.c(t22Var.f0, R.drawable.arrow_more, ve6.M0(2131745059, null));
+                    hdc c4 = hdc.c(t22Var.f0, R.drawable.arrow_more, ue6.M0(2131745057, null));
                     c4.r = true;
                     arrayList.add(c4);
                 }
-                oecVar3.U();
+                qecVar3.U();
             }
         }
         if (arrayList.size() > size || t22Var.S) {
             charSequence = null;
         } else if (TextUtils.isEmpty(t22Var.P)) {
             charSequence = null;
-            arrayList.add(r22.i(ve6.M0(2131747967, null), ve6.M0(2131747968, null)));
+            arrayList.add(r22.i(ue6.M0(2131747965, null), ue6.M0(2131747966, null)));
         } else {
             charSequence = null;
-            arrayList.add(r22.i(gl.T2(ve6.a0(null, null, t22Var.P.length() >= 3 ? 2131747964 : 2131747965, t22Var.P)), ve6.M0(2131747966, null)));
+            arrayList.add(r22.i(gl.T2(ue6.a0(null, null, t22Var.P.length() >= 3 ? 2131747962 : 2131747963, t22Var.P)), ue6.M0(2131747964, null)));
         }
-        arrayList.add(fdc.C(-99, charSequence));
+        arrayList.add(hdc.C(-99, charSequence));
     }
 
     private final void j(Object obj, Object obj2) {
@@ -515,25 +515,25 @@ public final /* synthetic */ class c implements lhc {
         if (r1.equals("application/vnd.openxmlformats-officedocument.presentationml.presentation") == false) goto L172;
      */
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // lhc
+    @Override // ohc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(Object obj, Object obj2) {
         String str;
-        fdc i;
+        hdc i;
         TL_iv.RichMessage richMessage;
-        fdc i2;
+        hdc i2;
         TL_iv.RichMessage richMessage2;
         String substring;
         String str2;
-        fdc i3;
+        hdc i3;
         TL_iv.RichMessage richMessage3;
         String substring2;
         String substring3;
         TLRPC.TL_textWithEntities tL_textWithEntities;
         String upperCase;
-        x4d x4dVar;
+        z4d z4dVar;
         int i4 = 2;
         str = "";
         byte b = 15;
@@ -546,24 +546,24 @@ public final /* synthetic */ class c implements lhc {
             case 0:
                 b1 b1Var = (b1) this.b;
                 ArrayList arrayList = (ArrayList) obj;
-                oec oecVar = (oec) obj2;
+                qec qecVar = (qec) obj2;
                 boolean[] zArr = b1Var.g2;
                 boolean[] zArr2 = b1Var.h2;
                 a1 a1Var = b1Var.q2;
-                arrayList.add(fdc.D(null));
-                arrayList.add(fdc.m(b1Var.o2));
-                arrayList.add(fdc.D(null));
-                oecVar.G = true;
-                oecVar.V();
+                arrayList.add(hdc.D(null));
+                arrayList.add(hdc.m(b1Var.o2));
+                arrayList.add(hdc.D(null));
+                qecVar.G = true;
+                qecVar.V();
                 a1 a1Var2 = b1Var.p2;
                 int selectedTab = a1Var2 != null ? a1Var2.getSelectedTab() : 0;
                 if (selectedTab == 0) {
                     String str3 = b1Var.i2;
                     if (str3 == null || str3.equalsIgnoreCase("und")) {
-                        arrayList.add(y8c.i(3, ve6.M0(2131754983, null), null, null, null));
+                        arrayList.add(a9c.i(3, ue6.M0(2131754983, null), null, null, null));
                     } else {
-                        String E0 = u8c.E0(b1Var.i2, null, zArr2);
-                        String M0 = ve6.M0((zArr2 == null || !zArr2[0]) ? 2131754990 : 2131754991, null);
+                        String E0 = w8c.E0(b1Var.i2, null, zArr2);
+                        String M0 = ue6.M0((zArr2 == null || !zArr2[0]) ? 2131754990 : 2131754991, null);
                         int indexOf = M0.indexOf("%s");
                         if (indexOf < 0) {
                             substring3 = "";
@@ -573,13 +573,13 @@ public final /* synthetic */ class c implements lhc {
                             substring3 = M0.substring(indexOf + 2);
                         }
                         if (TextUtils.isEmpty(substring2)) {
-                            E0 = u8c.z0(E0);
+                            E0 = w8c.z0(E0);
                         }
-                        arrayList.add(y8c.i(3, substring2, E0, substring3, null));
+                        arrayList.add(a9c.i(3, substring2, E0, substring3, null));
                     }
-                    arrayList.add(b1Var.d1() ? b1Var.f1(4, b1Var.P1, false) : c9c.i(4, b1Var.O1, b1Var.N2, new b(b1Var, b2), null, null));
-                    String E02 = u8c.E0(b1Var.j2, zArr, null);
-                    String M02 = ve6.M0((zArr == null || !zArr[0]) ? 2131754957 : 2131754958, null);
+                    arrayList.add(b1Var.d1() ? b1Var.f1(4, b1Var.P1, false) : e9c.i(4, b1Var.O1, b1Var.N2, new b(b1Var, b2), null, null));
+                    String E02 = w8c.E0(b1Var.j2, zArr, null);
+                    String M02 = ue6.M0((zArr == null || !zArr[0]) ? 2131754957 : 2131754958, null);
                     int indexOf2 = M02.indexOf("%s");
                     if (indexOf2 < 0) {
                         str2 = "";
@@ -590,11 +590,11 @@ public final /* synthetic */ class c implements lhc {
                         str2 = substring4;
                     }
                     if (TextUtils.isEmpty(str2)) {
-                        E02 = u8c.z0(E02);
+                        E02 = w8c.z0(E02);
                     }
-                    StringBuilder s = of4.s(E02);
+                    StringBuilder s = nf4.s(E02);
                     s.append(b1Var.k2 != null ? m00.k(new StringBuilder(" ("), b1Var.k2, ")") : "");
-                    arrayList.add(y8c.j(5, str2, s.toString(), substring, new b(b1Var, (byte) 5), b1Var.m2, new b(b1Var, (byte) 6), null));
+                    arrayList.add(a9c.j(5, str2, s.toString(), substring, new b(b1Var, (byte) 5), b1Var.m2, new b(b1Var, (byte) 6), null));
                     boolean d1 = b1Var.d1();
                     boolean z = b1Var.Q1;
                     if (d1) {
@@ -603,19 +603,19 @@ public final /* synthetic */ class c implements lhc {
                         }
                         i3 = b1Var.f1(6, richMessage3, z);
                     } else {
-                        i3 = c9c.i(z ? 7 : 6, b1Var.R1, false, null, null, !z ? new b(b1Var, b4) : null);
+                        i3 = e9c.i(z ? 7 : 6, b1Var.R1, false, null, null, !z ? new b(b1Var, b4) : null);
                     }
                     arrayList.add(i3);
                 } else if (selectedTab == 1) {
-                    arrayList.add(fdc.k(a1Var));
+                    arrayList.add(hdc.k(a1Var));
                     if (a1Var.getSelectedTone() instanceof u0) {
-                        arrayList.add(fdc.j(10, b1Var.s2));
-                        oecVar.U();
-                        arrayList.add(fdc.C(11, null));
-                        oecVar.V();
+                        arrayList.add(hdc.j(10, b1Var.s2));
+                        qecVar.U();
+                        arrayList.add(hdc.C(11, null));
+                        qecVar.V();
                     }
                     if ((a1Var.getSelectedTab() >= 0 || b1Var.m2) && (!(a1Var.getSelectedTone() instanceof u0) || TextUtils.equals(b1Var.t2.getText().toString(), b1Var.B2))) {
-                        arrayList.add(y8c.j(7, ve6.M0(2131754981, null), null, null, null, b1Var.m2, new b(b1Var, (byte) 6), null));
+                        arrayList.add(a9c.j(7, ue6.M0(2131754981, null), null, null, null, b1Var.m2, new b(b1Var, (byte) 6), null));
                         boolean d12 = b1Var.d1();
                         boolean z2 = b1Var.T1;
                         if (d12) {
@@ -624,17 +624,17 @@ public final /* synthetic */ class c implements lhc {
                             }
                             i2 = b1Var.f1(8, richMessage2, z2);
                         } else {
-                            i2 = c9c.i(z2 ? 7 : 6, b1Var.U1, false, null, null, !z2 ? new b(b1Var, b4) : null);
+                            i2 = e9c.i(z2 ? 7 : 6, b1Var.U1, false, null, null, !z2 ? new b(b1Var, b4) : null);
                         }
                         arrayList.add(i2);
                     } else {
-                        arrayList.add(y8c.j(5, ve6.M0(2131754984, null), null, null, null, b1Var.m2, new b(b1Var, (byte) 6), null));
-                        arrayList.add(b1Var.d1() ? b1Var.f1(6, b1Var.P1, false) : c9c.i(b1Var.T1 ? 7 : 6, b1Var.O1, false, null, null, null));
+                        arrayList.add(a9c.j(5, ue6.M0(2131754984, null), null, null, null, b1Var.m2, new b(b1Var, (byte) 6), null));
+                        arrayList.add(b1Var.d1() ? b1Var.f1(6, b1Var.P1, false) : e9c.i(b1Var.T1 ? 7 : 6, b1Var.O1, false, null, null, null));
                     }
                 } else if (selectedTab == 2) {
-                    arrayList.add(y8c.i(3, ve6.M0(2131754984, null), null, null, null));
-                    arrayList.add(b1Var.d1() ? b1Var.f1(4, b1Var.P1, false) : c9c.i(4, b1Var.O1, b1Var.N2, new b(b1Var, b2), null, null));
-                    arrayList.add(y8c.i(5, ve6.M0(2131754981, null), null, null, null));
+                    arrayList.add(a9c.i(3, ue6.M0(2131754984, null), null, null, null));
+                    arrayList.add(b1Var.d1() ? b1Var.f1(4, b1Var.P1, false) : e9c.i(4, b1Var.O1, b1Var.N2, new b(b1Var, b2), null, null));
+                    arrayList.add(a9c.i(5, ue6.M0(2131754981, null), null, null, null));
                     boolean d13 = b1Var.d1();
                     boolean z3 = b1Var.W1;
                     if (d13) {
@@ -643,78 +643,78 @@ public final /* synthetic */ class c implements lhc {
                         }
                         i = b1Var.f1(6, richMessage, z3);
                     } else {
-                        i = c9c.i(z3 ? 7 : 6, b1Var.X1, false, null, null, !z3 ? new b(b1Var, b4) : null);
+                        i = e9c.i(z3 ? 7 : 6, b1Var.X1, false, null, null, !z3 ? new b(b1Var, b4) : null);
                     }
                     arrayList.add(i);
                 }
-                oecVar.U();
+                qecVar.U();
                 if (b1Var.c1()) {
-                    arrayList.add(fdc.C(21, null));
-                    oecVar.V();
-                    arrayList.add(fdc.j(20, b1Var.O2));
-                    oecVar.U();
-                    arrayList.add(fdc.C(22, "Every message you send in this chat will be rewritten with these settings."));
+                    arrayList.add(hdc.C(21, null));
+                    qecVar.V();
+                    arrayList.add(hdc.j(20, b1Var.O2));
+                    qecVar.U();
+                    arrayList.add(hdc.C(22, "Every message you send in this chat will be rewritten with these settings."));
                     break;
                 } else {
-                    arrayList.add(fdc.D(null));
+                    arrayList.add(hdc.D(null));
                     break;
                 }
                 break;
             case 1:
                 f0 f0Var = (f0) this.b;
                 ArrayList arrayList2 = (ArrayList) obj;
-                oec oecVar2 = (oec) obj2;
-                oecVar2.G = true;
-                arrayList2.add(fdc.D(null));
+                qec qecVar2 = (qec) obj2;
+                qecVar2.G = true;
+                arrayList2.add(hdc.D(null));
                 FrameLayout frameLayout = f0Var.R1;
-                fdc fdcVar = new fdc(-4);
-                fdcVar.c = frameLayout;
-                fdcVar.A = -1;
-                fdcVar.e = true;
-                arrayList2.add(fdcVar);
-                arrayList2.add(fdc.D(null));
-                arrayList2.add(fdc.m(f0Var.S1));
-                arrayList2.add(fdc.E(gl.M(1.0f)));
-                arrayList2.add(fdc.m(f0Var.T1));
-                arrayList2.add(fdc.E(gl.M(24.0f)));
+                hdc hdcVar = new hdc(-4);
+                hdcVar.c = frameLayout;
+                hdcVar.A = -1;
+                hdcVar.e = true;
+                arrayList2.add(hdcVar);
+                arrayList2.add(hdc.D(null));
+                arrayList2.add(hdc.m(f0Var.S1));
+                arrayList2.add(hdc.E(gl.M(1.0f)));
+                arrayList2.add(hdc.m(f0Var.T1));
+                arrayList2.add(hdc.E(gl.M(24.0f)));
                 TL_aicompose.AiComposeTone aiComposeTone = f0Var.O1;
                 if (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) {
                     TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone;
                     TL_aicompose.aiComposeToneExample aicomposetoneexample = f0Var.Z1[f0Var.Y1];
-                    oecVar2.V();
-                    arrayList2.add(y8c.j(3, ve6.M0(2131754998, null), null, null, null, false, null, new b0(f0Var, b5)));
-                    arrayList2.add(c9c.i(4, aicomposetoneexample == null ? f0.U0() : a87.h0(aicomposetoneexample.from, false), false, null, null, null));
-                    arrayList2.add(y8c.i(5, ve6.M0(2131755001, null), null, null, null));
-                    arrayList2.add(c9c.i(6, aicomposetoneexample == null ? f0.U0() : a87.h0(aicomposetoneexample.to, false), false, null, null, null));
-                    oecVar2.U();
+                    qecVar2.V();
+                    arrayList2.add(a9c.j(3, ue6.M0(2131754998, null), null, null, null, false, null, new b0(f0Var, b5)));
+                    arrayList2.add(e9c.i(4, aicomposetoneexample == null ? f0.U0() : z77.h0(aicomposetoneexample.from, false), false, null, null, null));
+                    arrayList2.add(a9c.i(5, ue6.M0(2131755001, null), null, null, null));
+                    arrayList2.add(e9c.i(6, aicomposetoneexample == null ? f0.U0() : z77.h0(aicomposetoneexample.to, false), false, null, null, null));
+                    qecVar2.U();
                     TLRPC.User X1 = tL_aiComposeTone.author_id != 0 ? fg7.s1(f0Var.a).X1(Long.valueOf(tL_aiComposeTone.author_id)) : null;
-                    String p = ogc.p(X1);
+                    String p = rgc.p(X1);
                     int i5 = tL_aiComposeTone.installs_count;
                     if (X1 != null) {
-                        arrayList2.add(fdc.D(gl.N2((i5 > 0 ? ve6.G(i5, "AIEditorUsedBy", new Object[0]).concat(" ") : "").concat(TextUtils.isEmpty(p) ? ve6.a0(null, null, 2131754996, ogc.r(X1)) : ve6.a0(null, null, 2131754996, m00.i("@", p))), ctb.Xc, f0Var.H0, new yf2(f0Var, tL_aiComposeTone, (byte) 16), false)));
+                        arrayList2.add(hdc.D(gl.N2((i5 > 0 ? ue6.G(i5, "AIEditorUsedBy", new Object[0]).concat(" ") : "").concat(TextUtils.isEmpty(p) ? ue6.a0(null, null, 2131754996, rgc.r(X1)) : ue6.a0(null, null, 2131754996, m00.i("@", p))), etb.Xc, f0Var.H0, new yf2(f0Var, tL_aiComposeTone, (byte) 16), false)));
                     } else if (i5 > 0) {
-                        arrayList2.add(fdc.D(ve6.G(i5, "AIEditorUsedBy", new Object[0])));
+                        arrayList2.add(hdc.D(ue6.G(i5, "AIEditorUsedBy", new Object[0])));
                     }
                 }
-                arrayList2.add(fdc.E(gl.M(32.0f)));
+                arrayList2.add(hdc.E(gl.M(32.0f)));
                 break;
             case 2:
                 s0 s0Var = (s0) this.b;
                 ArrayList arrayList3 = (ArrayList) obj;
-                arrayList3.add(fdc.D(null));
-                arrayList3.add(fdc.m(s0Var.O1));
-                arrayList3.add(fdc.D(null));
-                arrayList3.add(fdc.k(s0Var.R1));
-                arrayList3.add(fdc.D(null));
-                arrayList3.add(fdc.k(s0Var.S1));
-                arrayList3.add(fdc.D(null));
+                arrayList3.add(hdc.D(null));
+                arrayList3.add(hdc.m(s0Var.O1));
+                arrayList3.add(hdc.D(null));
+                arrayList3.add(hdc.k(s0Var.R1));
+                arrayList3.add(hdc.D(null));
+                arrayList3.add(hdc.k(s0Var.S1));
+                arrayList3.add(hdc.D(null));
                 if (s0Var.a2 != null) {
-                    fdc e = fdc.e(1, ve6.M0(2131754995, null));
+                    hdc e = hdc.e(1, ue6.M0(2131754995, null));
                     e.s = true;
                     arrayList3.add(e);
-                    arrayList3.add(fdc.D(null));
+                    arrayList3.add(hdc.D(null));
                 }
-                arrayList3.add(fdc.m(s0Var.T1));
+                arrayList3.add(hdc.m(s0Var.T1));
                 break;
             case 3:
                 p5 p5Var = (p5) this.b;
@@ -722,16 +722,16 @@ public final /* synthetic */ class c implements lhc {
                 List<TL_stars.TL_StarGiftAuctionAcquiredGift> list = p5Var.O1;
                 if (list != null) {
                     for (TL_stars.TL_StarGiftAuctionAcquiredGift tL_StarGiftAuctionAcquiredGift : list) {
-                        zx4 zx4Var = p5Var.P1;
+                        yx4 yx4Var = p5Var.P1;
                         t tVar = new t(p5Var, tL_StarGiftAuctionAcquiredGift, b3);
                         int i6 = n5.b;
-                        fdc L = fdc.L(n5.class);
+                        hdc L = hdc.L(n5.class);
                         L.H = tL_StarGiftAuctionAcquiredGift;
-                        L.I = zx4Var;
+                        L.I = yx4Var;
                         L.E = tVar;
                         arrayList4.add(L);
                     }
-                    arrayList4.add(fdc.E(gl.M(16.0f)));
+                    arrayList4.add(hdc.E(gl.M(16.0f)));
                     break;
                 }
                 break;
@@ -744,7 +744,7 @@ public final /* synthetic */ class c implements lhc {
                 cb cbVar = ebVar.E;
                 ArrayList arrayList6 = ebVar.y;
                 if (!ebVar.b && arrayList6.isEmpty()) {
-                    arrayList5.add(fdc.k(ebVar.d));
+                    arrayList5.add(hdc.k(ebVar.d));
                 }
                 SharedPreferences sharedPreferences = ebVar.getContext().getSharedPreferences("webhistory", 0);
                 ArrayList arrayList7 = new ArrayList();
@@ -776,7 +776,7 @@ public final /* synthetic */ class c implements lhc {
                 arrayList6.size();
                 arrayList7.size();
                 if (!arrayList6.isEmpty()) {
-                    arrayList5.add(fdc.k(ebVar.w));
+                    arrayList5.add(hdc.k(ebVar.w));
                 }
                 int i9 = 0;
                 while (i9 < arrayList6.size()) {
@@ -808,7 +808,7 @@ public final /* synthetic */ class c implements lhc {
                         }
                     };
                     int i10 = wa.b;
-                    fdc L2 = fdc.L(wa.class);
+                    hdc L2 = hdc.L(wa.class);
                     L2.A = 1;
                     L2.m = str4;
                     L2.E = onClickListener;
@@ -820,7 +820,7 @@ public final /* synthetic */ class c implements lhc {
                     i9++;
                 }
                 if (!arrayList7.isEmpty()) {
-                    arrayList5.add(fdc.t(ve6.M0(2131742462, null), ve6.M0(2131742466, null), new k1(ebVar, (byte) 5)));
+                    arrayList5.add(hdc.t(ue6.M0(2131742460, null), ue6.M0(2131742464, null), new k1(ebVar, (byte) 5)));
                     int i11 = 0;
                     while (i11 < arrayList7.size()) {
                         final String str5 = (String) arrayList7.get(i11);
@@ -851,7 +851,7 @@ public final /* synthetic */ class c implements lhc {
                             }
                         };
                         int i12 = wa.b;
-                        fdc L3 = fdc.L(wa.class);
+                        hdc L3 = hdc.L(wa.class);
                         L3.A = 0;
                         L3.m = str5;
                         L3.E = onClickListener2;
@@ -866,23 +866,23 @@ public final /* synthetic */ class c implements lhc {
                 if (cbVar != null) {
                     ArrayList arrayList9 = cbVar.a;
                     if (!arrayList9.isEmpty()) {
-                        arrayList5.add(fdc.s(ve6.M0(2131742463, null)));
+                        arrayList5.add(hdc.s(ue6.M0(2131742461, null)));
                         while (b6 < arrayList9.size()) {
-                            a87 a87Var = (a87) arrayList9.get(b6);
-                            if (!TextUtils.isEmpty(eb.a(a87Var))) {
+                            z77 z77Var = (z77) arrayList9.get(b6);
+                            if (!TextUtils.isEmpty(eb.a(z77Var))) {
                                 int i13 = ab.b;
-                                fdc L4 = fdc.L(ab.class);
+                                hdc L4 = hdc.L(ab.class);
                                 L4.A = 3;
                                 L4.r = true;
-                                L4.I = a87Var;
+                                L4.I = z77Var;
                                 arrayList5.add(L4);
                             }
                             b6++;
                         }
                         if (!cbVar.f) {
-                            arrayList5.add(fdc.q(arrayList5.size(), 32));
-                            arrayList5.add(fdc.q(arrayList5.size(), 32));
-                            arrayList5.add(fdc.q(arrayList5.size(), 32));
+                            arrayList5.add(hdc.q(arrayList5.size(), 32));
+                            arrayList5.add(hdc.q(arrayList5.size(), 32));
+                            arrayList5.add(hdc.q(arrayList5.size(), 32));
                             break;
                         }
                     }
@@ -893,89 +893,89 @@ public final /* synthetic */ class c implements lhc {
                 ArrayList arrayList10 = (ArrayList) obj;
                 boolean z8 = ibVar.S1;
                 if (ibVar.P1 != null) {
-                    arrayList10.add(fdc.D(null));
-                    arrayList10.add(fdc.v(ve6.M0(2131750959, null)));
-                    fdc B = fdc.B(ibVar.T0(0), ve6.M0(z8 ? 2131750938 : 2131750936, null), 2);
+                    arrayList10.add(hdc.D(null));
+                    arrayList10.add(hdc.v(ue6.M0(2131750959, null)));
+                    hdc B = hdc.B(ibVar.T0(0), ue6.M0(z8 ? 2131750938 : 2131750936, null), 2);
                     TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter = ibVar.P1;
                     B.M(tL_channelAdminLogEventsFilter.promote || tL_channelAdminLogEventsFilter.demote || (z8 && (tL_channelAdminLogEventsFilter.kick || tL_channelAdminLogEventsFilter.ban || tL_channelAdminLogEventsFilter.unkick || tL_channelAdminLogEventsFilter.unban)) || tL_channelAdminLogEventsFilter.invite || tL_channelAdminLogEventsFilter.join || tL_channelAdminLogEventsFilter.leave || tL_channelAdminLogEventsFilter.edit_rank);
                     B.f = !ibVar.U1;
                     B.E = new hb(ibVar, b6, b6);
                     arrayList10.add(B);
                     if (ibVar.U1) {
-                        fdc A = fdc.A(3, ve6.M0(2131750941, null));
+                        hdc A = hdc.A(3, ue6.M0(2131750941, null));
                         A.i = 1;
                         TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter2 = ibVar.P1;
                         A.M(tL_channelAdminLogEventsFilter2.promote || tL_channelAdminLogEventsFilter2.demote);
                         arrayList10.add(A);
                         if (z8) {
-                            fdc A2 = fdc.A(4, ve6.M0(2131750944, null));
+                            hdc A2 = hdc.A(4, ue6.M0(2131750944, null));
                             A2.i = 1;
                             TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter3 = ibVar.P1;
                             A2.M(tL_channelAdminLogEventsFilter3.kick || tL_channelAdminLogEventsFilter3.ban || tL_channelAdminLogEventsFilter3.unkick || tL_channelAdminLogEventsFilter3.unban);
                             arrayList10.add(A2);
                         }
-                        fdc A3 = fdc.A(5, ve6.M0(z8 ? 2131750945 : 2131750943, null));
+                        hdc A3 = hdc.A(5, ue6.M0(z8 ? 2131750945 : 2131750943, null));
                         A3.i = 1;
                         TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter4 = ibVar.P1;
                         A3.M(tL_channelAdminLogEventsFilter4.invite || tL_channelAdminLogEventsFilter4.join);
                         arrayList10.add(A3);
-                        fdc A4 = fdc.A(6, ve6.M0(z8 ? 2131750949 : 2131750948, null));
+                        hdc A4 = hdc.A(6, ue6.M0(z8 ? 2131750949 : 2131750948, null));
                         A4.i = 1;
                         A4.M(ibVar.P1.leave);
                         arrayList10.add(A4);
                         if (z8) {
-                            fdc A5 = fdc.A(7, ve6.M0(2131750947, null));
+                            hdc A5 = hdc.A(7, ue6.M0(2131750947, null));
                             A5.i = 1;
                             A5.M(ibVar.P1.edit_rank);
                             arrayList10.add(A5);
                         }
                     }
-                    fdc B2 = fdc.B(ibVar.T0(1), ve6.M0(z8 ? 2131750939 : 2131750940, null), 8);
+                    hdc B2 = hdc.B(ibVar.T0(1), ue6.M0(z8 ? 2131750939 : 2131750940, null), 8);
                     TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter5 = ibVar.P1;
                     B2.M(tL_channelAdminLogEventsFilter5.info || tL_channelAdminLogEventsFilter5.settings || tL_channelAdminLogEventsFilter5.invites || tL_channelAdminLogEventsFilter5.group_call);
                     B2.f = !ibVar.V1;
                     B2.E = new hb(ibVar, b5, b6);
                     arrayList10.add(B2);
                     if (ibVar.V1) {
-                        fdc A6 = fdc.A(9, ve6.M0(z8 ? 2131750952 : 2131750955, null));
+                        hdc A6 = hdc.A(9, ue6.M0(z8 ? 2131750952 : 2131750955, null));
                         A6.i = 1;
                         TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter6 = ibVar.P1;
                         A6.M(tL_channelAdminLogEventsFilter6.info || tL_channelAdminLogEventsFilter6.settings);
                         arrayList10.add(A6);
-                        fdc A7 = fdc.A(10, ve6.M0(2131750951, null));
+                        hdc A7 = hdc.A(10, ue6.M0(2131750951, null));
                         A7.i = 1;
                         A7.M(ibVar.P1.invites);
                         arrayList10.add(A7);
-                        fdc A8 = fdc.A(11, ve6.M0(2131750956, null));
+                        hdc A8 = hdc.A(11, ue6.M0(2131750956, null));
                         A8.i = 1;
                         A8.M(ibVar.P1.group_call);
                         arrayList10.add(A8);
                     }
-                    fdc B3 = fdc.B(ibVar.T0(2), ve6.M0(2131750937, null), 12);
+                    hdc B3 = hdc.B(ibVar.T0(2), ue6.M0(2131750937, null), 12);
                     TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter7 = ibVar.P1;
                     B3.M(tL_channelAdminLogEventsFilter7.delete || tL_channelAdminLogEventsFilter7.edit || tL_channelAdminLogEventsFilter7.pinned);
                     B3.f = !ibVar.W1;
                     B3.E = new hb(ibVar, i4, b6);
                     arrayList10.add(B3);
                     if (ibVar.W1) {
-                        fdc A9 = fdc.A(13, ve6.M0(2131750954, null));
+                        hdc A9 = hdc.A(13, ue6.M0(2131750954, null));
                         A9.i = 1;
                         A9.M(ibVar.P1.delete);
                         arrayList10.add(A9);
-                        fdc A10 = fdc.A(14, ve6.M0(2131750953, null));
+                        hdc A10 = hdc.A(14, ue6.M0(2131750953, null));
                         A10.i = 1;
                         A10.M(ibVar.P1.edit);
                         arrayList10.add(A10);
-                        fdc A11 = fdc.A(15, ve6.M0(2131750942, null));
+                        hdc A11 = hdc.A(15, ue6.M0(2131750942, null));
                         A11.i = 1;
                         A11.M(ibVar.P1.pinned);
                         arrayList10.add(A11);
                     }
-                    arrayList10.add(fdc.D(null));
-                    arrayList10.add(fdc.v(ve6.M0(2131750958, null)));
-                    fdc A12 = fdc.A(16, ve6.M0(2131750957, null));
-                    gl6 gl6Var = ibVar.R1;
-                    int m = gl6Var == null ? 0 : gl6Var.m();
+                    arrayList10.add(hdc.D(null));
+                    arrayList10.add(hdc.v(ue6.M0(2131750958, null)));
+                    hdc A12 = hdc.A(16, ue6.M0(2131750957, null));
+                    fl6 fl6Var = ibVar.R1;
+                    int m = fl6Var == null ? 0 : fl6Var.m();
                     ArrayList arrayList11 = ibVar.Q1;
                     A12.M(m >= (arrayList11 == null ? 0 : arrayList11.size()));
                     arrayList10.add(A12);
@@ -983,27 +983,27 @@ public final /* synthetic */ class c implements lhc {
                         for (int i14 = 0; i14 < ibVar.Q1.size(); i14++) {
                             long n = bh3.n(((TLRPC.ChannelParticipant) ibVar.Q1.get(i14)).peer);
                             TLRPC.User X12 = fg7.s1(ibVar.a).X1(Long.valueOf(n));
-                            fdc fdcVar2 = new fdc(37);
-                            fdcVar2.d = (-1) - i14;
-                            fdcVar2.H = X12;
-                            fdcVar2.i = 1;
-                            gl6 gl6Var2 = ibVar.R1;
-                            fdcVar2.M(gl6Var2 != null && gl6Var2.d(n));
-                            arrayList10.add(fdcVar2);
+                            hdc hdcVar2 = new hdc(37);
+                            hdcVar2.d = (-1) - i14;
+                            hdcVar2.H = X12;
+                            hdcVar2.i = 1;
+                            fl6 fl6Var2 = ibVar.R1;
+                            hdcVar2.M(fl6Var2 != null && fl6Var2.d(n));
+                            arrayList10.add(hdcVar2);
                         }
                         break;
                     }
                 }
                 break;
             case 7:
-                ((bc) this.b).C0((ArrayList) obj, (oec) obj2);
+                ((bc) this.b).D0((ArrayList) obj, (qec) obj2);
                 break;
             case 8:
                 tf2 tf2Var = (tf2) this.b;
                 TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 if (tL_error == null && tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null) {
-                    tf2Var.a(a87.h0(tL_textWithEntities, false), null);
+                    tf2Var.a(z77.h0(tL_textWithEntities, false), null);
                     break;
                 } else {
                     if (tL_error == null) {
@@ -1032,21 +1032,21 @@ public final /* synthetic */ class c implements lhc {
             case 10:
                 ArrayList arrayList13 = (ArrayList) obj;
                 arrayList13.add(((fz) this.b).P1);
-                arrayList13.add(fdc.E(gl.M(16.0f)));
+                arrayList13.add(hdc.E(gl.M(16.0f)));
                 break;
             case 11:
-                ((ArrayList) obj).add(fdc.j(-1, ((qz) this.b).Q1));
+                ((ArrayList) obj).add(hdc.j(-1, ((qz) this.b).Q1));
                 break;
             case 12:
-                ((ArrayList) obj).add(fdc.j(-1, ((yz) this.b).Q1));
+                ((ArrayList) obj).add(hdc.j(-1, ((yz) this.b).Q1));
                 break;
             case 13:
                 nc0 nc0Var = (nc0) this.b;
                 nc0Var.w.setBackground(new BitmapDrawable((Bitmap) obj));
                 nc0Var.x = false;
-                d25 d25Var = nc0Var.h;
-                d25Var.a((Bitmap) obj2);
-                fl0.d(d25Var, nc0Var);
+                c25 c25Var = nc0Var.h;
+                c25Var.a((Bitmap) obj2);
+                fl0.d(c25Var, nc0Var);
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = nc0Var.d;
                 if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
                     actionBarPopupWindow$ActionBarPopupWindowLayout.invalidate();
@@ -1054,10 +1054,10 @@ public final /* synthetic */ class c implements lhc {
                 }
                 break;
             case 14:
-                ((nd0) this.b).Z((ArrayList) obj, (oec) obj2);
+                ((nd0) this.b).a0((ArrayList) obj, (qec) obj2);
                 break;
             case 15:
-                ((gp0) this.b).Y((ArrayList) obj);
+                ((gp0) this.b).Z((ArrayList) obj);
                 break;
             case 16:
                 hn hnVar = (hn) this.b;
@@ -1440,7 +1440,7 @@ public final /* synthetic */ class c implements lhc {
                             case 29:
                                 str = "7z";
                                 break;
-                            case nr7.S /* 30 */:
+                            case or7.S /* 30 */:
                                 str = "arc";
                                 break;
                             case 32:
@@ -1490,15 +1490,15 @@ public final /* synthetic */ class c implements lhc {
                     sb.append(upperCase.toUpperCase());
                 }
                 if (sb.length() <= 0) {
-                    sb.append(ve6.M0(2131753960, null));
+                    sb.append(ue6.M0(2131753960, null));
                 }
                 hnVar.setText(sb);
                 break;
             case 17:
                 xs0 xs0Var = (xs0) this.b;
                 ArrayList arrayList14 = (ArrayList) obj;
-                arrayList14.add(fdc.j(-1, xs0Var.R1));
-                arrayList14.add(fdc.D(gl.T2(ve6.a0(null, null, 2131752953, xs0Var.P1))));
+                arrayList14.add(hdc.j(-1, xs0Var.R1));
+                arrayList14.add(hdc.D(gl.T2(ue6.a0(null, null, 2131752953, xs0Var.P1))));
                 break;
             case 18:
                 lt0 lt0Var = (lt0) this.b;
@@ -1509,18 +1509,18 @@ public final /* synthetic */ class c implements lhc {
                 while (i15 < size2) {
                     Object obj4 = arrayList16.get(i15);
                     i15++;
-                    int i16 = f4b.b;
-                    fdc L5 = fdc.L(f4b.class);
+                    int i16 = g4b.b;
+                    hdc L5 = hdc.L(g4b.class);
                     L5.H = (TL_stars.StarsTransaction) obj4;
                     L5.r = true;
                     arrayList15.add(L5);
                 }
                 if (lt0Var.h) {
-                    arrayList15.add(fdc.e(-1, ve6.M0(2131745771, null)));
+                    arrayList15.add(hdc.e(-1, ue6.M0(2131745769, null)));
                     break;
                 } else if (!lt0Var.f) {
                     for (int i17 = 0; i17 < 3; i17++) {
-                        arrayList15.add(fdc.q(i17, 7));
+                        arrayList15.add(hdc.q(i17, 7));
                     }
                     break;
                 }
@@ -1528,8 +1528,8 @@ public final /* synthetic */ class c implements lhc {
             case 19:
                 ix0 ix0Var = (ix0) this.b;
                 TLRPC.TL_webViewResultUrl tL_webViewResultUrl = (TLRPC.TL_webViewResultUrl) obj;
-                if (((TLRPC.TL_error) obj2) == null && (x4dVar = ix0Var.x0) != null) {
-                    x4dVar.a(tL_webViewResultUrl);
+                if (((TLRPC.TL_error) obj2) == null && (z4dVar = ix0Var.x0) != null) {
+                    z4dVar.a(tL_webViewResultUrl);
                     ix0Var.s();
                     break;
                 }
@@ -1562,7 +1562,7 @@ public final /* synthetic */ class c implements lhc {
                 j(obj, obj2);
                 break;
             default:
-                Utilities.i.c(new co1((String) obj, (String[]) this.b, (lhc) obj2, b));
+                Utilities.i.c(new co1((String) obj, (String[]) this.b, (ohc) obj2, b));
                 break;
         }
     }

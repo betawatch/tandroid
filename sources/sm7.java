@@ -6,16 +6,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class sm7 extends r3 {
     public final r3 e;
-    public final uh4 f;
+    public final th4 f;
 
-    public sm7(r3 r3Var, uh4 uh4Var) {
+    public sm7(r3 r3Var, th4 th4Var) {
         r3Var.getClass();
         this.e = r3Var;
-        this.f = uh4Var;
+        this.f = th4Var;
     }
 
     @Override // r3
@@ -25,7 +25,7 @@ public final class sm7 extends r3 {
 
     @Override // r3
     public final Map d() {
-        return new zn6(this.e.a(), new hp6(this, (byte) 14));
+        return new yn6(this.e.a(), new gp6(this, (byte) 14));
     }
 
     @Override // r3
@@ -40,12 +40,12 @@ public final class sm7 extends r3 {
 
     @Override // r3
     public final Iterator h() {
-        return new qx5(this.e.g().iterator(), new wn6(this.f));
+        return new px5(this.e.g().iterator(), new vn6(this.f));
     }
 
     @Override // r3
     public final Collection i(Object obj) {
-        return lye.b((List) this.e.i(obj), new un6(this.f, obj));
+        return mye.b((List) this.e.i(obj), new tn6(this.f, obj));
     }
 
     @Override // r3

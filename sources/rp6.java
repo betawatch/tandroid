@@ -1,21 +1,28 @@
 // default package
 
-import android.os.Bundle;
+import android.media.MediaCodec;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface rp6 {
-    void a(int i, m53 m53Var, long j, int i2);
+public class rp6 extends wa3 {
+    public final int a;
 
-    void b(int i, int i2, int i3, long j);
-
-    void e();
-
-    void flush();
-
-    void setParameters(Bundle bundle);
-
-    void shutdown();
-
-    void start();
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public rp6(IllegalStateException illegalStateException, sp6 sp6Var) {
+        super(r0.toString(), illegalStateException);
+        int i;
+        StringBuilder sb = new StringBuilder("Decoder failed: ");
+        sb.append(sp6Var == null ? null : sp6Var.a);
+        if (illegalStateException instanceof MediaCodec.CodecException) {
+            MediaCodec.CodecException codecException = (MediaCodec.CodecException) illegalStateException;
+            codecException.getDiagnosticInfo();
+            i = codecException.getErrorCode();
+        } else {
+            i = 0;
+        }
+        this.a = i;
+    }
 }

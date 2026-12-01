@@ -1,13 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class j74 {
-    public final byte[] a;
-    public final String b;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-    public j74(String str, byte[] bArr) {
-        this.a = bArr;
-        this.b = str;
-    }
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public interface j74 {
+    Map b(byte[] bArr);
+
+    i74 d();
+
+    mt4 g(byte[] bArr);
+
+    byte[] h();
+
+    void j(byte[] bArr, byte[] bArr2);
+
+    void l(byte[] bArr);
+
+    void m(sed sedVar);
+
+    byte[] n(byte[] bArr, byte[] bArr2);
+
+    void r(byte[] bArr);
+
+    void release();
+
+    h74 u(byte[] bArr, List list, int i, HashMap hashMap);
+
+    int w();
+
+    void y(byte[] bArr, yk8 yk8Var);
+
+    boolean z(String str, byte[] bArr);
 }

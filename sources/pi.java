@@ -2,20 +2,20 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class pi extends ou7 {
+public final class pi extends pu7 {
     public final /* synthetic */ int[] z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pi(Context context, ysb ysbVar, int[] iArr) {
-        super(context, ysbVar);
+    public pi(Context context, atb atbVar, int[] iArr) {
+        super(context, atbVar);
         this.z0 = iArr;
     }
 
-    @Override // ou7
+    @Override // pu7
     public final CharSequence d(int i) {
         int i2 = this.z0[i];
-        return i2 == 0 ? ve6.M0(2131753834, null) : i2 < 10080 ? ve6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? ve6.G(i2 / 1440, "Weeks", new Object[0]) : i2 < 525600 ? ve6.G(i2 / 10080, "Months", new Object[0]) : ve6.G(((i2 * 5) / 31) * 1440, "Years", new Object[0]);
+        return i2 == 0 ? ue6.M0(2131753834, null) : i2 < 10080 ? ue6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? ue6.G(i2 / 1440, "Weeks", new Object[0]) : i2 < 525600 ? ue6.G(i2 / 10080, "Months", new Object[0]) : ue6.G(((i2 * 5) / 31) * 1440, "Years", new Object[0]);
     }
 }

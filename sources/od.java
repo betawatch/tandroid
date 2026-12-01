@@ -8,7 +8,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class od implements ed, m38 {
     public final /* synthetic */ byte a;
@@ -20,9 +20,9 @@ public final /* synthetic */ class od implements ed, m38 {
     }
 
     @Override // m38
-    public final void b(o38 o38Var) {
+    public final void j(o38 o38Var) {
         String str = LaunchActivity.C1;
-        vja.B = false;
+        wja.B = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.K0;
         if (intent != null) {
@@ -50,11 +50,11 @@ public final /* synthetic */ class od implements ed, m38 {
                 launchActivity.r0.getView().setVisibility(0);
             }
         }
-        nr7.e().k(nr7.o0, o38Var);
+        or7.e().k(or7.o0, o38Var);
         try {
-            ot7.n(bgc.t0).Y();
+            pt7.n(dgc.t0).Y();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -70,7 +70,7 @@ public final /* synthetic */ class od implements ed, m38 {
                     launchActivity.startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 1:

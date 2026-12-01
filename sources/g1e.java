@@ -1,76 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class g1e {
-    public static final g1e b = new g1e(0);
-    public static final g1e c = new g1e(1);
-    public static final g1e d = new g1e(2);
-    public static final g1e e = new g1e(3);
-    public static final g1e f = new g1e(4);
-    public static final g1e g = new g1e(5);
-    public static final g1e h = new g1e(6);
-    public static final g1e i = new g1e(7);
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ g1e(byte b2) {
-        this.a = b2;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public abstract class g1e {
+    public static void a(long j, n28 n28Var, c7c[] c7cVarArr) {
+        int i;
+        while (true) {
+            if (n28Var.a() <= 1) {
+                return;
+            }
+            int i2 = 0;
+            while (true) {
+                if (n28Var.a() == 0) {
+                    i = -1;
+                    break;
+                }
+                int A = n28Var.A();
+                i2 += A;
+                if (A != 255) {
+                    i = i2;
+                    break;
+                }
+            }
+            int i3 = 0;
+            while (true) {
+                if (n28Var.a() == 0) {
+                    i3 = -1;
+                    break;
+                }
+                int A2 = n28Var.A();
+                i3 += A2;
+                if (A2 != 255) {
+                    break;
+                }
+            }
+            int i4 = n28Var.b + i3;
+            if (i3 == -1 || i3 > n28Var.a()) {
+                bld.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                i4 = n28Var.c;
+            } else if (i == 4 && i3 >= 8) {
+                int A3 = n28Var.A();
+                int H = n28Var.H();
+                int m = H == 49 ? n28Var.m() : 0;
+                int A4 = n28Var.A();
+                if (H == 47) {
+                    n28Var.O(1);
+                }
+                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
+                if (H == 49) {
+                    z &= m == 1195456820;
+                }
+                if (z) {
+                    b(j, n28Var, c7cVarArr);
+                }
+            }
+            n28Var.N(i4);
+        }
     }
 
-    public final boolean a(int i2) {
-        switch (this.a) {
-            case 0:
-                switch (i2) {
-                }
-            case 1:
-                switch (i2) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                    case 7:
-                    case 8:
-                    case 9:
-                    case 10:
-                    case 11:
-                    case 12:
-                    case 13:
-                    case 14:
-                    case 15:
-                        break;
-                    default:
-                        switch (i2) {
-                        }
-                }
-                break;
-            case 2:
-                if (nsb.d(i2) != 0) {
-                    break;
-                }
-                break;
-            case 3:
-                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : mue.e : mue.d : mue.c : mue.b) != null) {
-                    break;
-                }
-                break;
-            case 4:
-                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
-                    break;
-                }
-            case 5:
-                switch (i2) {
-                }
-            case 6:
-                switch (i2) {
-                }
-            default:
-                if (i2 == 0 || i2 == 1) {
-                    break;
-                }
+    public static void b(long j, n28 n28Var, c7c[] c7cVarArr) {
+        int A = n28Var.A();
+        if ((A & 64) != 0) {
+            n28Var.O(1);
+            int i = (A & 31) * 3;
+            int i2 = n28Var.b;
+            for (c7c c7cVar : c7cVarArr) {
+                n28Var.N(i2);
+                c7cVar.e(i, n28Var);
+                y1f.p(j != -9223372036854775807L);
+                c7cVar.a(j, 1, i, 0, null);
+            }
         }
-        return true;
     }
 }

@@ -12,21 +12,21 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ko extends Button implements dyb {
-    public final pw4 a;
+public final class ko extends Button implements fyb {
+    public final ow4 a;
     public final oq b;
     public hp c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ko(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.buttonStyle);
-        byb.a(context);
-        ewb.a(getContext(), this);
-        pw4 pw4Var = new pw4(this);
-        this.a = pw4Var;
-        pw4Var.h(attributeSet, R.attr.buttonStyle);
+        dyb.a(context);
+        gwb.a(getContext(), this);
+        ow4 ow4Var = new ow4(this);
+        this.a = ow4Var;
+        ow4Var.h(attributeSet, R.attr.buttonStyle);
         oq oqVar = new oq(this);
         this.b = oqVar;
         oqVar.f(attributeSet, R.attr.buttonStyle);
@@ -47,9 +47,9 @@ public final class ko extends Button implements dyb {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.b();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.b();
         }
         oq oqVar = this.b;
         if (oqVar != null) {
@@ -59,7 +59,7 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeMaxTextSize() {
-        if (ioc.b) {
+        if (moc.b) {
             return super.getAutoSizeMaxTextSize();
         }
         oq oqVar = this.b;
@@ -71,7 +71,7 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeMinTextSize() {
-        if (ioc.b) {
+        if (moc.b) {
             return super.getAutoSizeMinTextSize();
         }
         oq oqVar = this.b;
@@ -83,7 +83,7 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeStepGranularity() {
-        if (ioc.b) {
+        if (moc.b) {
             return super.getAutoSizeStepGranularity();
         }
         oq oqVar = this.b;
@@ -95,7 +95,7 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public int[] getAutoSizeTextAvailableSizes() {
-        if (ioc.b) {
+        if (moc.b) {
             return super.getAutoSizeTextAvailableSizes();
         }
         oq oqVar = this.b;
@@ -104,7 +104,7 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeTextType() {
-        if (ioc.b) {
+        if (moc.b) {
             return super.getAutoSizeTextType() == 1 ? 1 : 0;
         }
         oq oqVar = this.b;
@@ -116,21 +116,21 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return y5f.d(super.getCustomSelectionActionModeCallback());
+        return z5f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            return pw4Var.f();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            return ow4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            return pw4Var.g();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            return ow4Var.g();
         }
         return null;
     }
@@ -159,7 +159,7 @@ public final class ko extends Button implements dyb {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         oq oqVar = this.b;
-        if (oqVar == null || ioc.b) {
+        if (oqVar == null || moc.b) {
             return;
         }
         oqVar.i.a();
@@ -171,7 +171,7 @@ public final class ko extends Button implements dyb {
         oq oqVar = this.b;
         if (oqVar != null) {
             yq yqVar = oqVar.i;
-            if (ioc.b || !yqVar.f()) {
+            if (moc.b || !yqVar.f()) {
                 return;
             }
             yqVar.a();
@@ -186,7 +186,7 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (ioc.b) {
+        if (moc.b) {
             super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
             return;
         }
@@ -198,7 +198,7 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (ioc.b) {
+        if (moc.b) {
             super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
             return;
         }
@@ -210,7 +210,7 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (ioc.b) {
+        if (moc.b) {
             super.setAutoSizeTextTypeWithDefaults(i);
             return;
         }
@@ -223,24 +223,24 @@ public final class ko extends Button implements dyb {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.i();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.j(i);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.j(i);
         }
     }
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(y5f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(z5f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -249,7 +249,7 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((xpe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((ype) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportAllCaps(boolean z) {
@@ -260,27 +260,27 @@ public final class ko extends Button implements dyb {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.p(colorStateList);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.q(mode);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.q(mode);
         }
     }
 
-    @Override // dyb
+    @Override // fyb
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         oq oqVar = this.b;
         oqVar.l(colorStateList);
         oqVar.b();
     }
 
-    @Override // dyb
+    @Override // fyb
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         oq oqVar = this.b;
         oqVar.m(mode);
@@ -298,7 +298,7 @@ public final class ko extends Button implements dyb {
 
     @Override // android.widget.TextView
     public final void setTextSize(int i, float f) {
-        boolean z = ioc.b;
+        boolean z = moc.b;
         if (z) {
             super.setTextSize(i, f);
             return;

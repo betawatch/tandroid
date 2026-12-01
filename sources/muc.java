@@ -1,30 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class muc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cwc b;
+public final /* synthetic */ class muc implements ed, thc, uhc {
+    public final /* synthetic */ dwc a;
 
-    public /* synthetic */ muc(cwc cwcVar, byte b) {
-        this.a = b;
-        this.b = cwcVar;
+    public /* synthetic */ muc(dwc dwcVar) {
+        this.a = dwcVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        cwc cwcVar = this.b;
-        switch (b) {
-            case 0:
-                cwcVar.R0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                cwcVar.Q0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cwcVar.a1();
-                break;
+    @Override // uhc
+    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.c0(hdcVar, view));
+    }
+
+    @Override // thc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.b0((hdc) obj, (View) obj2);
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        dwc dwcVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            dwcVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
     }
 }

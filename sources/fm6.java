@@ -1,120 +1,51 @@
 // default package
 
-import java.io.DataInputStream;
-import java.io.EOFException;
+import android.os.Looper;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class fm6 {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
+    public static final kh5 a;
 
-    public fm6(u51 u51Var, fm6 fm6Var, String str) {
-        this.a = (byte) 0;
-        this.b = u51Var;
-        this.c = fm6Var;
-        this.d = str;
-        this.e = new DataInputStream(u51Var);
-    }
-
-    public void a(bwd bwdVar) {
-        bwdVar.v(this);
-    }
-
-    public final void b(fm6 fm6Var) {
-        fm6Var.g();
-        fm6Var.e(this);
-        fm6 fm6Var2 = (fm6) this.d;
-        if (fm6Var2 == null) {
-            this.c = fm6Var;
-            this.d = fm6Var;
-        } else {
-            fm6Var2.f = fm6Var;
-            fm6Var.e = fm6Var2;
-            this.d = fm6Var;
+    static {
+        Object obj;
+        int i = fmb.a;
+        try {
+            System.getProperty("kotlinx.coroutines.fast.service.loader");
+        } catch (SecurityException unused) {
         }
-    }
-
-    public final em6 c() {
-        u51 u51Var = (u51) this.b;
-        DataInputStream dataInputStream = (DataInputStream) this.e;
-        em6 em6Var = (em6) this.f;
-        if (em6Var != null) {
-            while (em6Var.i() > 0) {
-                if (((c79) ((u51) em6Var.b)).skip(em6Var.i()) == 0) {
-                    throw new EOFException("Cannot skip atom");
+        try {
+            byte b = 1;
+            Iterator it = Arrays.asList(new ck()).iterator();
+            it.getClass();
+            Iterator it2 = ida.a(new ou2(new jda(it, b))).iterator();
+            if (it2.hasNext()) {
+                Object next = it2.next();
+                if (it2.hasNext()) {
+                    ((ck) next).getClass();
+                    do {
+                        ((ck) it2.next()).getClass();
+                    } while (it2.hasNext());
                 }
+                obj = next;
+            } else {
+                obj = null;
             }
-        }
-        int readInt = dataInputStream.readInt();
-        byte[] bArr = new byte[4];
-        dataInputStream.readFully(bArr);
-        em6 em6Var2 = new em6(readInt == 1 ? new c79(u51Var, 16L, dataInputStream.readLong() - 16) : new c79(u51Var, 8L, readInt - 8), this, new String(bArr, "ISO8859_1"), (byte) 0);
-        this.f = em6Var2;
-        return em6Var2;
-    }
-
-    public final em6 d(String str) {
-        em6 c = c();
-        String str2 = (String) c.d;
-        if (str2.matches(str)) {
-            return c;
-        }
-        et3.d(of4.r("atom type mismatch, expected ", str, ", got ", str2));
-        return null;
-    }
-
-    public void e(fm6 fm6Var) {
-        this.b = fm6Var;
-    }
-
-    public String f() {
-        return "";
-    }
-
-    public final void g() {
-        fm6 fm6Var = (fm6) this.e;
-        if (fm6Var != null) {
-            fm6Var.f = (fm6) this.f;
-        } else {
-            fm6 fm6Var2 = (fm6) this.b;
-            if (fm6Var2 != null) {
-                fm6Var2.c = (fm6) this.f;
+            if (((ck) obj) == null) {
+                rmb.g("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
+                return;
             }
-        }
-        fm6 fm6Var3 = (fm6) this.f;
-        if (fm6Var3 != null) {
-            fm6Var3.e = fm6Var;
-        } else {
-            fm6 fm6Var4 = (fm6) this.b;
-            if (fm6Var4 != null) {
-                fm6Var4.d = fm6Var;
+            Looper mainLooper = Looper.getMainLooper();
+            if (mainLooper != null) {
+                a = new kh5(lh5.a(mainLooper), false);
+            } else {
+                rmb.g("The main looper is not available");
             }
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
         }
-        this.b = null;
-        this.f = null;
-        this.e = null;
-    }
-
-    public String toString() {
-        switch (this.a) {
-            case 1:
-                return getClass().getSimpleName() + "{" + f() + "}";
-            default:
-                return super.toString();
-        }
-    }
-
-    public fm6() {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = null;
     }
 }

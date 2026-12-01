@@ -2,109 +2,99 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.FrameLayout;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class mp8 extends LinearLayout {
-    public int a;
-    public final TextView b;
-    public final t96 c;
-    public LinearLayout d;
-    public final dz7 e;
-    public final ViewGroup f;
-    public boolean h;
-    public final /* synthetic */ np8 n;
+public final class mp8 extends FrameLayout {
+    private final Path a;
+    public final /* synthetic */ ScrollView b;
+    public final /* synthetic */ Drawable c;
+    public final /* synthetic */ op8 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v0, types: [android.view.View, android.view.ViewGroup, android.widget.LinearLayout, mp8] */
-    /* JADX WARN: Type inference failed for: r15v10, types: [uq8] */
-    /* JADX WARN: Type inference failed for: r15v9, types: [bp8] */
-    /* JADX WARN: Type inference failed for: r3v5, types: [clc] */
-    public mp8(np8 np8Var, Context context, int i) {
+    public mp8(op8 op8Var, Context context, ScrollView scrollView, Drawable drawable) {
         super(context);
-        wg0 wg0Var;
-        this.n = np8Var;
-        byte b = 1;
-        setOrientation(1);
-        jq8 jq8Var = (jq8) np8Var.j1.get(i);
-        byte b2 = jq8Var.a;
-        byte b3 = 0;
-        if (b2 == 0) {
-            wg0 zq3Var = new zq3(context, np8Var.H0);
-            zq3Var.b.setOnScrollListener(new gp8(np8Var, b));
-            wg0Var = zq3Var;
-        } else if (b2 == 14 || b2 == 28) {
-            wg0 ta4Var = new ta4(b2 == 28 ? 1 : 0, np8Var.H0, context);
-            ta4Var.b.setOnScrollListener(new gp8(np8Var, b3));
-            wg0Var = ta4Var;
-        } else {
-            wg0Var = b2 == 5 ? new hp8(context, np8Var.a) : b2 == 10 ? new bp8(context, np8Var.H0) : new clc(context, np8Var.s1, np8Var.a, jq8Var.a, np8Var.H0);
+        this.d = op8Var;
+        this.b = scrollView;
+        this.c = drawable;
+        this.a = new Path();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        op8 op8Var = this.d;
+        op8Var.q0.setBounds(0, m00.A(2.0f, op8Var.C1 + op8Var.r0, 1), getMeasuredWidth(), getMeasuredHeight());
+        op8Var.q0.draw(canvas);
+        super.dispatchDraw(canvas);
+        h20 h20Var = op8Var.D1;
+        if (h20Var == null || h20Var.getVisibility() != 0 || op8Var.D1.getAlpha() == 0.0f) {
+            return;
         }
-        this.f = wg0Var;
-        addView(wg0Var);
-        this.e = wg0Var;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setGravity(1);
-        int i2 = ctb.j5;
-        of4.x(textView, i2, np8Var.H0, 1, 20.0f);
-        addView(textView, uxe.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
-        t96 t96Var = new t96(context, null);
-        this.c = t96Var;
-        t96Var.setGravity(1);
-        t96Var.setTextSize(1, 15.0f);
-        aub.X(t96Var, i2, np8Var.H0);
-        if (!np8Var.u1) {
-            t96Var.setLines(2);
+        int bottom = op8Var.D1.getBottom();
+        int measuredWidth = getMeasuredWidth();
+        int bottom2 = op8Var.D1.getBottom();
+        Drawable drawable = this.c;
+        drawable.setBounds(0, bottom, measuredWidth, drawable.getIntrinsicHeight() + bottom2);
+        drawable.setAlpha((int) (op8Var.D1.getAlpha() * 255.0f));
+        drawable.draw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            op8 op8Var = this.d;
+            if (y < gl.M(2.0f) + (op8Var.C1 - op8Var.r0)) {
+                op8Var.dismiss();
+            }
         }
-        addView(t96Var, uxe.t(-1, -2, 1, 21, 10, 21, 16));
-        setImportantForAccessibility(2);
-        setClipChildren(false);
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override // android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.f) {
+        if (view != this.b) {
             return super.drawChild(canvas, view, j);
         }
-        if (view instanceof wg0) {
-            setTranslationY(0.0f);
-            return super.drawChild(canvas, view, j);
-        }
-        setTranslationY(this.n.B1);
         canvas.save();
-        canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
+        this.a.rewind();
+        RectF rectF = gl.P;
+        rectF.set(getPaddingLeft(), gl.M(18.0f) + this.d.C1, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
+        this.a.addRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.drawChild(canvas, view, j);
         canvas.restore();
-        return drawChild;
+        return true;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        TextView textView = this.b;
-        textView.setVisibility(0);
-        ViewGroup viewGroup = this.f;
-        boolean z = viewGroup instanceof wg0;
-        np8 np8Var = this.n;
-        if (z) {
-            ((wg0) viewGroup).setTopOffset(np8Var.B1);
-        }
-        viewGroup.getLayoutParams().height = np8Var.p1;
-        t96 t96Var = this.c;
-        t96Var.setVisibility(0);
-        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        op8 op8Var = this.d;
+        op8Var.B1 = 0;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_31);
+        ScrollView scrollView = this.b;
+        scrollView.measure(i, makeMeasureSpec);
+        op8Var.B1 = (View.MeasureSpec.getSize(i2) - scrollView.getMeasuredHeight()) + op8Var.r0;
         super.onMeasure(i, i2);
-        if (this.h) {
-            viewGroup.getLayoutParams().height = getMeasuredHeight() - gl.M(16.0f);
-            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = gl.M(16.0f);
-            textView.setVisibility(8);
-            t96Var.setVisibility(8);
-            super.onMeasure(i, i2);
-        }
+        op8Var.y0();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.a0(f);
     }
 }

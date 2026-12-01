@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class vj2 extends c4 {
     public static final Parcelable.Creator<vj2> CREATOR = new s31((byte) 7);
@@ -11,6 +11,6 @@ public final class vj2 extends c4 {
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        x3f.s(parcel, x3f.r(parcel, 20293));
+        y3f.s(parcel, y3f.r(parcel, 20293));
     }
 }

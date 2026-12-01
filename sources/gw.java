@@ -16,9 +16,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class gw extends tb9 {
+public final class gw extends ub9 {
     public final /* synthetic */ byte f3 = 1;
     public final Object g3;
     public final /* synthetic */ KeyEvent.Callback h3;
@@ -27,7 +27,7 @@ public final class gw extends tb9 {
     public gw(hm2 hm2Var, Activity activity) {
         super(activity, null);
         this.h3 = hm2Var;
-        this.g3 = new vn3((byte) 8);
+        this.g3 = new un3((byte) 8);
     }
 
     public final void F1(boolean z, int i, int i2, int i3, int i4) {
@@ -43,7 +43,7 @@ public final class gw extends tb9 {
         }
     }
 
-    @Override // tb9, android.view.ViewGroup, android.view.View
+    @Override // ub9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         byte b = this.f3;
         KeyEvent.Callback callback = this.h3;
@@ -67,18 +67,18 @@ public final class gw extends tb9 {
                 canvas.save();
                 RectF rectF = gl.P;
                 rectF.set(paddingLeft, 0.0f, gl.M(12.0f) + paddingLeft, getHeight());
-                vn3 vn3Var = (vn3) obj;
-                vn3Var.s(canvas, rectF, 0, hm2Var.d);
+                un3 un3Var = (un3) obj;
+                un3Var.s(canvas, rectF, 0, hm2Var.d);
                 rectF.set(width - gl.M(12.0f), 0.0f, width, getHeight());
-                vn3Var.s(canvas, rectF, 2, hm2Var.d);
+                un3Var.s(canvas, rectF, 2, hm2Var.d);
                 canvas.restore();
                 canvas.restore();
                 break;
             default:
                 Paint paint = (Paint) obj;
-                uz3 uz3Var = (uz3) callback;
-                lm lmVar = uz3Var.C1;
-                if (lmVar != null && uz3Var.A1 >= 0 && uz3Var.B1 >= 0 && uz3Var.n1 != null && this.H) {
+                tz3 tz3Var = (tz3) callback;
+                lm lmVar = tz3Var.C1;
+                if (lmVar != null && tz3Var.A1 >= 0 && tz3Var.B1 >= 0 && tz3Var.n1 != null && this.H) {
                     float e = lmVar.e(false, 0.0f);
                     if (e > 0.0f) {
                         int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
@@ -86,13 +86,13 @@ public final class gw extends tb9 {
                         for (int i3 = 0; i3 < getChildCount(); i3++) {
                             View childAt = getChildAt(i3);
                             int S = RecyclerView.S(childAt);
-                            if (S != -1 && S >= uz3Var.A1 && S <= uz3Var.B1) {
+                            if (S != -1 && S >= tz3Var.A1 && S <= tz3Var.B1) {
                                 i = Math.min(i, childAt.getTop() + ((int) childAt.getTranslationY()));
                                 i2 = Math.max(i2, childAt.getBottom() + ((int) childAt.getTranslationY()));
                             }
                         }
                         if (i < i2) {
-                            paint.setColor(ctb.p1(e, ctb.v0(ctb.Ce, this.o2)));
+                            paint.setColor(etb.p1(e, etb.v0(etb.Ce, this.o2)));
                             canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
                         }
                         invalidate();
@@ -103,7 +103,7 @@ public final class gw extends tb9 {
         }
     }
 
-    @Override // tb9, android.view.ViewGroup, android.view.View
+    @Override // ub9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.f3) {
             case 1:
@@ -115,7 +115,7 @@ public final class gw extends tb9 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.f3) {
             case 2:
@@ -137,20 +137,20 @@ public final class gw extends tb9 {
                 }
                 break;
             case 2:
-                uz3 uz3Var = (uz3) this.h3;
-                uz3Var.l1.a();
-                uz3Var.b.invalidate();
+                tz3 tz3Var = (tz3) this.h3;
+                tz3Var.l1.a();
+                tz3Var.b.invalidate();
                 break;
         }
     }
 
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.f3) {
             case 2:
                 super.onDetachedFromWindow();
-                uz3 uz3Var = (uz3) this.h3;
-                gm.release(uz3Var.b, (LongSparseArray<vl>) uz3Var.h1);
+                tz3 tz3Var = (tz3) this.h3;
+                gm.release(tz3Var.b, (LongSparseArray<vl>) tz3Var.h1);
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -158,7 +158,7 @@ public final class gw extends tb9 {
         }
     }
 
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         MotionEvent motionEvent2;
         m8 m8Var;
@@ -184,12 +184,12 @@ public final class gw extends tb9 {
                 return super.onInterceptTouchEvent(motionEvent);
             default:
                 vx2 e = vx2.e();
-                uz3 uz3Var = (uz3) this.h3;
-                return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, uz3Var.m1, uz3Var.D1, this.o2);
+                tz3 tz3Var = (tz3) this.h3;
+                return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, tz3Var.m1, tz3Var.D1, this.o2);
         }
     }
 
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.f3;
         KeyEvent.Callback callback = this.h3;
@@ -204,17 +204,17 @@ public final class gw extends tb9 {
                 break;
             case 2:
                 super.onLayout(z, i, i2, i3, i4);
-                ((uz3) callback).l1.a();
+                ((tz3) callback).l1.a();
                 break;
         }
     }
 
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.f3) {
             case 2:
                 View.MeasureSpec.getSize(i);
-                ((uz3) this.h3).t1.x1(40);
+                ((tz3) this.h3).t1.x1(40);
                 super.onMeasure(i, i2);
                 break;
             default:
@@ -223,7 +223,7 @@ public final class gw extends tb9 {
         }
     }
 
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         m8 m8Var;
         switch (this.f3) {
@@ -240,9 +240,9 @@ public final class gw extends tb9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gw(uz3 uz3Var, Context context, ysb ysbVar) {
-        super(context, ysbVar);
-        this.h3 = uz3Var;
+    public gw(tz3 tz3Var, Context context, atb atbVar) {
+        super(context, atbVar);
+        this.h3 = tz3Var;
         this.g3 = new Paint(1);
     }
 

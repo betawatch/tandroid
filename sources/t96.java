@@ -15,7 +15,7 @@ import android.widget.TextView;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public class t96 extends TextView {
     public static Field J;
@@ -28,7 +28,7 @@ public class t96 extends TextView {
     public int I;
     public final boolean a;
     public final q96 b;
-    public final ysb c;
+    public final atb c;
     public cm d;
     public u96 e;
     public s96 f;
@@ -40,13 +40,13 @@ public class t96 extends TextView {
     public int x;
     public boolean y;
 
-    public t96(Context context, ysb ysbVar) {
+    public t96(Context context, atb atbVar) {
         super(context);
         this.F = false;
         this.G = true;
         this.a = false;
         this.b = new q96(this);
-        this.c = ysbVar;
+        this.c = atbVar;
     }
 
     public int a() {
@@ -74,7 +74,7 @@ public class t96 extends TextView {
     }
 
     public int c() {
-        return ctb.v0(ctb.Ce, this.c);
+        return etb.v0(etb.Ce, this.c);
     }
 
     public int getTextPaddingTop() {
@@ -101,7 +101,7 @@ public class t96 extends TextView {
                     }
                 }
             } catch (Throwable th) {
-                ae4.g(th, true);
+                zd4.g(th, true);
             }
         }
         super.invalidate();
@@ -173,7 +173,7 @@ public class t96 extends TextView {
                     canvas2 = canvas;
                     z2 = true;
                     if (!this.F) {
-                        ae4.g(e, true);
+                        zd4.g(e, true);
                     }
                     this.F = true;
                     z = z2;
@@ -242,7 +242,7 @@ public class t96 extends TextView {
                 j96 b2 = this.e.b();
                 b2.d(layout, spanStart, getPaddingTop());
                 layout.getSelectionPath(spanStart, spanEnd, b2);
-                gl.e3(new vv5(this, u96Var, b, (byte) 13), ViewConfiguration.getLongPressTimeout());
+                gl.e3(new uv5(this, u96Var, b, (byte) 13), ViewConfiguration.getLongPressTimeout());
                 return true;
             }
             if (motionEvent.getAction() == 1) {
@@ -291,10 +291,10 @@ public class t96 extends TextView {
             q96 q96Var = this.b;
             q96Var.f();
             this.w = characterStyle;
-            be6 j = q96.j(getLayout(), characterStyle, getPaddingTop());
+            ae6 j = q96.j(getLayout(), characterStyle, getPaddingTop());
             if (j != null) {
-                int d = d(ctb.v0(ctb.Ce, this.c));
-                j.g(ctb.p1(0.8f, d), ctb.p1(1.3f, d), ctb.p1(1.0f, d), ctb.p1(4.0f, d));
+                int d = d(etb.v0(etb.Ce, this.c));
+                j.g(etb.p1(0.8f, d), etb.p1(1.3f, d), etb.p1(1.0f, d), etb.p1(4.0f, d));
                 j.x.setStrokeWidth(gl.O(1.25f));
                 q96Var.b(j, null);
             }
@@ -324,13 +324,13 @@ public class t96 extends TextView {
         this(context, null);
     }
 
-    public t96(Context context, q96 q96Var, ysb ysbVar) {
+    public t96(Context context, q96 q96Var, atb atbVar) {
         super(context);
         this.F = false;
         this.G = true;
         this.a = true;
         this.b = q96Var;
-        this.c = ysbVar;
+        this.c = atbVar;
     }
 
     public int d(int i) {

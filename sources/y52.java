@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y52 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -19,8 +19,8 @@ public final /* synthetic */ class y52 implements Runnable {
     public final /* synthetic */ Object h;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ y52(sp5 sp5Var, File file, String str, int i, Object obj, int i2) {
-        this.d = sp5Var;
+    public /* synthetic */ y52(rp5 rp5Var, File file, String str, int i, Object obj, int i2) {
+        this.d = rp5Var;
         this.e = file;
         this.f = str;
         this.b = i;
@@ -31,7 +31,7 @@ public final /* synthetic */ class y52 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         byte b;
-        fe4 F;
+        ee4 F;
         byte b2 = this.a;
         Object obj = this.h;
         Object obj2 = this.f;
@@ -79,21 +79,21 @@ public final /* synthetic */ class y52 implements Runnable {
                 }
                 break;
             default:
-                sp5 sp5Var = (sp5) obj4;
+                rp5 rp5Var = (rp5) obj4;
                 File file = (File) obj3;
                 String str = (String) obj2;
-                sp5Var.getClass();
+                rp5Var.getClass();
                 int i = this.b;
-                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = vd4.F(obj)) != null)) {
-                    a87 a87Var = obj instanceof a87 ? (a87) obj : null;
+                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = ud4.F(obj)) != null)) {
+                    z77 z77Var = obj instanceof z77 ? (z77) obj : null;
                     long j = F.a;
-                    if (b4f.d(j >= 0 ? 1 : ae2.V(fg7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, F, a87Var, i)) {
+                    if (c4f.d(j >= 0 ? 1 : ae2.V(fg7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, F, z77Var, i)) {
                         gl.e(file.toString());
                     }
                 }
-                nr7.f(i).k(nr7.Y1, str, file);
-                iq5 iq5Var = sp5Var.b;
-                iq5Var.s.c(new ew2((byte) 1, this.c, file, iq5Var, str));
+                or7.f(i).k(or7.Y1, str, file);
+                hq5 hq5Var = rp5Var.b;
+                hq5Var.s.c(new ew2(hq5Var, str, this.c, file, (byte) 1));
                 break;
         }
     }

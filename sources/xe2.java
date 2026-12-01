@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xe2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,17 +29,17 @@ public final /* synthetic */ class xe2 implements Runnable {
                     ye2Var.n1 = 1.0f;
                     ye2Var.setWillNotDraw(false);
                     ze2Var.b = ye2Var;
-                    int M = gl.M(4.0f) + (ve6.a0 ? (byte) 0 : b3);
+                    int M = gl.M(4.0f) + (ue6.a0 ? (byte) 0 : b3);
                     int M2 = gl.M(4.0f);
                     int M3 = gl.M(4.0f);
-                    if (!ve6.a0) {
+                    if (!ue6.a0) {
                         b3 = 0;
                     }
                     ye2Var.setPadding(M, M2, M3 + b3, gl.M(b2));
-                    ze2Var.b.setDelegate(new tr9(ze2Var, (byte) 21));
+                    ze2Var.b.setDelegate(new vr9(ze2Var, (byte) 21));
                     ze2Var.b.setClipChildren(false);
                     ze2Var.b.setClipToPadding(false);
-                    ze2Var.addView(ze2Var.b, uxe.e(-2, b2 + 70, 5));
+                    ze2Var.addView(ze2Var.b, vxe.e(-2, b2 + 70, 5));
                 }
                 ze2Var.c(false);
                 if (!ze2Var.b.isEnabled()) {

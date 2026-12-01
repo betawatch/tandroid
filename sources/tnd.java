@@ -1,124 +1,65 @@
 // default package
 
-import android.os.Parcel;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class tnd extends m9d {
-    public final zea b;
-    public final Class c;
+public final class tnd {
+    public final ykd a;
+    public boolean b;
+    public long c;
+    public long d;
 
-    public tnd(zea zeaVar) {
-        super("com.google.android.gms.cast.framework.ISessionManagerListener", (byte) 4);
-        this.b = zeaVar;
-        this.c = ae1.class;
+    public tnd(ykd ykdVar) {
+        if (ykdVar != null) {
+            this.a = ykdVar;
+        } else {
+            u5d.j("ticker");
+            throw null;
+        }
     }
 
-    @Override // m9d
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        Class cls = this.c;
-        zea zeaVar = this.b;
-        switch (i) {
-            case 1:
-                iv7 iv7Var = new iv7(zeaVar);
-                parcel2.writeNoException();
-                sqd.d(parcel2, iv7Var);
-                return true;
-            case 2:
-                bo5 T = iv7.T(parcel.readStrongBinder());
-                sqd.b(parcel);
-                sda sdaVar = (sda) iv7.U(T);
-                if (cls.isInstance(sdaVar) && zeaVar != null) {
-                    zeaVar.q((sda) cls.cast(sdaVar));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                bo5 T2 = iv7.T(parcel.readStrongBinder());
-                String readString = parcel.readString();
-                sqd.b(parcel);
-                sda sdaVar2 = (sda) iv7.U(T2);
-                if (cls.isInstance(sdaVar2) && zeaVar != null) {
-                    zeaVar.S((sda) cls.cast(sdaVar2), readString);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                bo5 T3 = iv7.T(parcel.readStrongBinder());
-                int readInt = parcel.readInt();
-                sqd.b(parcel);
-                sda sdaVar3 = (sda) iv7.U(T3);
-                if (cls.isInstance(sdaVar3) && zeaVar != null) {
-                    zeaVar.L((sda) cls.cast(sdaVar3), readInt);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 5:
-                bo5 T4 = iv7.T(parcel.readStrongBinder());
-                sqd.b(parcel);
-                sda sdaVar4 = (sda) iv7.U(T4);
-                if (cls.isInstance(sdaVar4) && zeaVar != null) {
-                    zeaVar.C((sda) cls.cast(sdaVar4));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                bo5 T5 = iv7.T(parcel.readStrongBinder());
-                int readInt2 = parcel.readInt();
-                sqd.b(parcel);
-                sda sdaVar5 = (sda) iv7.U(T5);
-                if (cls.isInstance(sdaVar5) && zeaVar != null) {
-                    zeaVar.o((sda) cls.cast(sdaVar5), readInt2);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 7:
-                bo5 T6 = iv7.T(parcel.readStrongBinder());
-                String readString2 = parcel.readString();
-                sqd.b(parcel);
-                sda sdaVar6 = (sda) iv7.U(T6);
-                if (cls.isInstance(sdaVar6) && zeaVar != null) {
-                    zeaVar.Q((sda) cls.cast(sdaVar6), readString2);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 8:
-                bo5 T7 = iv7.T(parcel.readStrongBinder());
-                int i2 = sqd.a;
-                boolean z = parcel.readInt() != 0;
-                sqd.b(parcel);
-                sda sdaVar7 = (sda) iv7.U(T7);
-                if (cls.isInstance(sdaVar7) && zeaVar != null) {
-                    zeaVar.E((sda) cls.cast(sdaVar7), z);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 9:
-                bo5 T8 = iv7.T(parcel.readStrongBinder());
-                int readInt3 = parcel.readInt();
-                sqd.b(parcel);
-                sda sdaVar8 = (sda) iv7.U(T8);
-                if (cls.isInstance(sdaVar8) && zeaVar != null) {
-                    zeaVar.F((sda) cls.cast(sdaVar8), readInt3);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 10:
-                bo5 T9 = iv7.T(parcel.readStrongBinder());
-                int readInt4 = parcel.readInt();
-                sqd.b(parcel);
-                sda sdaVar9 = (sda) iv7.U(T9);
-                if (cls.isInstance(sdaVar9) && zeaVar != null) {
-                    zeaVar.r((sda) cls.cast(sdaVar9), readInt4);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 11:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
-            default:
-                return false;
+    public final void a() {
+        if (this.b) {
+            rmb.g("This stopwatch is already running.");
+        } else {
+            this.b = true;
+            this.d = this.a.a();
         }
+    }
+
+    public final String toString() {
+        String str;
+        long a = this.b ? (this.a.a() - this.d) + this.c : this.c;
+        TimeUnit timeUnit = a / 86400000000000L > 0 ? TimeUnit.DAYS : a / 3600000000000L > 0 ? TimeUnit.HOURS : a / 60000000000L > 0 ? TimeUnit.MINUTES : a / 1000000000 > 0 ? TimeUnit.SECONDS : a / 1000000 > 0 ? TimeUnit.MILLISECONDS : a / 1000 > 0 ? TimeUnit.MICROSECONDS : TimeUnit.NANOSECONDS;
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(a / r2.convert(1L, timeUnit)));
+        switch (ond.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                a95.g();
+                return null;
+        }
+        return rw6.o(format, " ", str);
     }
 }

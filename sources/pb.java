@@ -4,7 +4,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class pb implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -35,10 +35,10 @@ public final /* synthetic */ class pb implements RequestDelegate {
                         bc bcVar2 = bcVar;
                         switch (b2) {
                             case 0:
-                                bcVar2.E0(hdVar2, tLObject2, tL_error2);
+                                bcVar2.F0(hdVar2, tLObject2, tL_error2);
                                 break;
                             default:
-                                bcVar2.H0(hdVar2, tLObject2, tL_error2);
+                                bcVar2.I0(hdVar2, tLObject2, tL_error2);
                                 break;
                         }
                     }
@@ -58,10 +58,10 @@ public final /* synthetic */ class pb implements RequestDelegate {
                         bc bcVar22 = bcVar2;
                         switch (b22) {
                             case 0:
-                                bcVar22.E0(hdVar22, tLObject2, tL_error2);
+                                bcVar22.F0(hdVar22, tLObject2, tL_error2);
                                 break;
                             default:
-                                bcVar22.H0(hdVar22, tLObject2, tL_error2);
+                                bcVar22.I0(hdVar22, tLObject2, tL_error2);
                                 break;
                         }
                     }

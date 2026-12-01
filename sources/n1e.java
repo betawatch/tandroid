@@ -1,80 +1,30 @@
 // default package
 
-import java.util.ListIterator;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class n1e extends yec implements ListIterator {
-    public final int b;
-    public int c;
-    public final v1e d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n1e(v1e v1eVar, int i) {
-        super((byte) 11);
-        int size = v1eVar.size();
-        if (i < 0 || i > size) {
-            et3.g(vbf.c(i, size, "index"));
-            throw null;
+public abstract class n1e {
+    public static l11 a(int i, j11 j11Var, int i2) {
+        int i3 = i2 & 2;
+        j11 j11Var2 = j11.a;
+        if (i3 != 0) {
+            j11Var = j11Var2;
         }
-        this.b = size;
-        this.c = i;
-        this.d = v1eVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            b95.m();
-            return null;
+        if (i == -2) {
+            if (j11Var != j11Var2) {
+                return new st2(1, j11Var);
+            }
+            lf1.p.getClass();
+            return new l11(kf1.b);
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            b95.m();
-            return null;
+        if (i != -1) {
+            return i != 0 ? i != Integer.MAX_VALUE ? j11Var == j11Var2 ? new l11(i) : new st2(i, j11Var) : new l11(ConnectionsManager.DEFAULT_DATACENTER_ID) : j11Var == j11Var2 ? new l11(0) : new st2(1, j11Var);
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        if (j11Var == j11Var2) {
+            return new st2(1, j11.b);
+        }
+        te6.i("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+        return null;
     }
 }

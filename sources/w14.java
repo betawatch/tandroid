@@ -1,16 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class w14 extends ov1 {
-    @Override // ov1, org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        as1 as1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || (as1Var = this.a0) == null) {
-            return;
+public final class w14 extends FrameLayout {
+    public final /* synthetic */ w34 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w14(w34 w34Var, Context context) {
+        super(context);
+        this.a = w34Var;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        w34 w34Var = this.a;
+        b24 b24Var = w34Var.J;
+        w04 w04Var = w34Var.W;
+        j24 j24Var = w34Var.Q;
+        if (view != j24Var && view != w04Var) {
+            return super.drawChild(canvas, view, j);
         }
-        as1Var.h2();
-        this.a0.postDelayed(new px3(this, (byte) 5), 100L);
+        canvas.save();
+        float y = b24Var.getY() + b24Var.getMeasuredHeight() + 1.0f;
+        if (view == j24Var && w04Var != null) {
+            y = Math.max(y, w04Var.getY() + w04Var.getMeasuredHeight() + 1.0f);
+        }
+        canvas.clipRect(0.0f, y - (gl.M(16.0f) * w34Var.b.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

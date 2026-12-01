@@ -1,35 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class i98 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ long c;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ i98(Runnable runnable, long j, byte b) {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class i98 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ya8 b;
+
+    public /* synthetic */ i98(ya8 ya8Var, byte b) {
         this.a = b;
-        this.b = runnable;
-        this.c = j;
+        this.b = ya8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ya8 ya8Var = this.b;
+        switch (b) {
             case 0:
-                Runnable runnable = this.b;
-                gl.r(runnable);
-                gl.e3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                ya8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ya8Var.invalidate();
                 break;
             case 1:
-                Runnable runnable2 = this.b;
-                gl.r(runnable2);
-                gl.e3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ya8Var.j3 = floatValue;
+                ya8Var.h3.setTransitionProgress(floatValue);
                 break;
             default:
-                Runnable runnable3 = this.b;
-                gl.r(runnable3);
-                gl.e3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                ya8Var.D0(valueAnimator);
                 break;
         }
     }

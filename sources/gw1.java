@@ -5,7 +5,7 @@ import android.view.animation.AnimationUtils;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gw1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a = 1;
@@ -14,9 +14,9 @@ public final /* synthetic */ class gw1 implements ValueAnimator.AnimatorUpdateLi
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ gw1(bt5 bt5Var, kl8 kl8Var, h11 h11Var, float f) {
-        this.c = bt5Var;
-        this.d = kl8Var;
+    public /* synthetic */ gw1(at5 at5Var, ll8 ll8Var, h11 h11Var, float f) {
+        this.c = at5Var;
+        this.d = ll8Var;
         this.e = h11Var;
         this.b = f;
     }
@@ -60,17 +60,17 @@ public final /* synthetic */ class gw1 implements ValueAnimator.AnimatorUpdateLi
                 break;
             default:
                 h11 h11Var = (h11) obj;
-                if9 if9Var = ((bt5) obj3).a;
+                jf9 jf9Var = ((at5) obj3).a;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r58 r58Var = new r58(new kl8[]{(kl8) obj2});
+                t58 t58Var = new t58(new ll8[]{(ll8) obj2});
                 h11Var.getClass();
-                r58Var.c = h11Var instanceof d11 ? -1 : if9Var.getCurrentColor();
-                r58Var.d = floatValue2 * f;
-                r58Var.e = h11Var;
-                v18 painting = if9Var.getPainting();
+                t58Var.c = h11Var instanceof d11 ? -1 : jf9Var.getCurrentColor();
+                t58Var.d = floatValue2 * f;
+                t58Var.e = h11Var;
+                w18 painting = jf9Var.getPainting();
                 if (painting.L == null) {
                     boolean z = true;
-                    painting.f.f(new q17(painting, r58Var, z, z, null, (byte) 1));
+                    painting.f.f(new p17(painting, t58Var, z, z, null, (byte) 1));
                     break;
                 }
                 break;

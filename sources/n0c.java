@@ -1,65 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum n0c extends v1c {
+public enum n0c extends x1c {
     public n0c() {
-        super("AttributeValue_unquoted", 39);
+        super("AttributeValue_singleQuoted", 38);
     }
 
-    @Override // v1c
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        String h = wk1Var.h(v1c.I0);
-        if (h.length() > 0) {
-            fzbVar.i.w(h);
+    @Override // x1c
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        String g = wk1Var.g(x1c.F0);
+        int length = g.length();
+        czb czbVar = hzbVar.i;
+        if (length > 0) {
+            czbVar.w(g);
+        } else {
+            czbVar.j = true;
         }
         char d = wk1Var.d();
         if (d == 0) {
-            fzbVar.m(this);
-            fzbVar.i.v((char) 65533);
+            hzbVar.m(this);
+            hzbVar.i.v((char) 65533);
             return;
         }
-        if (d != ' ') {
-            if (d != '\"' && d != '`') {
-                qzb qzbVar = v1c.a;
-                if (d == 65535) {
-                    fzbVar.l(this);
-                    fzbVar.c = qzbVar;
-                    return;
-                }
-                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                    if (d == '&') {
-                        int[] c = fzbVar.c('>', true);
-                        azb azbVar = fzbVar.i;
-                        if (c != null) {
-                            azbVar.x(c);
-                            return;
-                        } else {
-                            azbVar.v('&');
-                            return;
-                        }
-                    }
-                    if (d != '\'') {
-                        switch (d) {
-                            case nr7.w0 /* 60 */:
-                            case nr7.x0 /* 61 */:
-                                break;
-                            case nr7.y0 /* 62 */:
-                                fzbVar.k();
-                                fzbVar.c = qzbVar;
-                                break;
-                            default:
-                                fzbVar.i.v(d);
-                                break;
-                        }
-                        return;
-                    }
-                }
+        if (d == 65535) {
+            hzbVar.l(this);
+            hzbVar.c = x1c.a;
+            return;
+        }
+        if (d != '&') {
+            if (d != '\'') {
+                hzbVar.i.v(d);
+                return;
+            } else {
+                hzbVar.c = x1c.e0;
+                return;
             }
-            fzbVar.m(this);
-            fzbVar.i.v(d);
-            return;
         }
-        fzbVar.c = v1c.X;
+        int[] c = hzbVar.c('\'', true);
+        czb czbVar2 = hzbVar.i;
+        if (c != null) {
+            czbVar2.x(c);
+        } else {
+            czbVar2.v('&');
+        }
     }
 }

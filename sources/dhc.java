@@ -1,181 +1,284 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dhc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ehc b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+public abstract class dhc extends yx0 {
+    public int A1;
+    public int B1;
+    public int C1;
+    public int D1;
+    public int E1;
+    public int F1;
+    public int G1;
+    public final qf4 H1;
+    public final boolean I1;
+    public TextView h1;
+    public final FrameLayout i1;
+    public final c1a j1;
+    public tb9 k1;
+    public tb9 l1;
+    public final Drawable m1;
+    public final View n1;
+    public AnimatorSet o1;
+    public final a8b p1;
+    public final rm4 q1;
+    public final chc r1;
+    public final RectF s1;
+    public int t1;
+    public float u1;
+    public int v1;
+    public boolean w1;
+    public boolean x1;
+    public int y1;
+    public int z1;
 
-    public /* synthetic */ dhc(ehc ehcVar, String str, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = ehcVar;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
+    static {
+        new pm("colorProgress", (byte) 20);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:77:0x00c2, code lost:
-    
-        if (r3 == false) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x00d2, code lost:
-    
-        if (r0 == false) goto L37;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0176 A[LOOP:1: B:29:0x00f7->B:47:0x0176, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0136 A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r8v20 */
-    /* JADX WARN: Type inference failed for: r8v21 */
-    /* JADX WARN: Type inference failed for: r8v8, types: [int] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        String str;
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                ehc ehcVar = this.b;
-                String str2 = this.c;
-                boolean z3 = this.d;
-                boolean z4 = this.e;
-                ehcVar.getClass();
-                gl.d3(new dhc(ehcVar, str2, z3, z4, (byte) 1));
-                break;
-            case 1:
-                ehc ehcVar2 = this.b;
-                String str3 = this.c;
-                boolean z5 = this.d;
-                boolean z6 = this.e;
-                ehcVar2.f.g(str3, true, z5, z6, ehcVar2.w.H, 0L, false, 0, 0);
-                aq3 aq3Var = Utilities.g;
-                dhc dhcVar = new dhc(ehcVar2, str3, z6, z5, (byte) 2);
-                ehcVar2.h = dhcVar;
-                aq3Var.c(dhcVar);
-                break;
-            default:
-                ehc ehcVar3 = this.b;
-                String str4 = this.c;
-                boolean z7 = this.d;
-                boolean z8 = this.e;
-                ArrayList arrayList = ehcVar3.r;
-                String lowerCase = str4.trim().toLowerCase();
-                if (lowerCase.length() == 0) {
-                    gl.d3(new jyb(ehcVar3, new ArrayList(), new ArrayList(), (byte) 6));
-                    break;
-                } else {
-                    boolean z9 = false;
-                    String S0 = ve6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.length() == 0) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < arrayList.size()) {
-                        TLObject tLObject = (TLObject) arrayList.get(i2);
-                        String[] strArr2 = new String[3];
-                        boolean z10 = tLObject instanceof TLRPC.User;
-                        if (!z10) {
-                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                            strArr2[z9 ? 1 : 0] = chat.title.toLowerCase();
-                            str = chat.username;
-                            break;
-                        } else {
-                            TLRPC.User user = (TLRPC.User) tLObject;
-                            strArr2[z9 ? 1 : 0] = pw2.m(z9 ? 1 : 0, user.first_name, user.last_name).toLowerCase();
-                            str = ogc.p(user);
-                            if (ogc.B(user)) {
-                                strArr2[2] = ve6.M0(2131745985, null).toLowerCase();
-                            } else if (ogc.D(user)) {
-                                if (ehcVar3.w.H) {
-                                    strArr2[2] = ve6.M0(2131745621, null).toLowerCase();
-                                }
-                                z = z8;
-                                z2 = z7;
-                            } else if (user.bot) {
-                            }
-                            z = z8;
-                            String S02 = ve6.D0().S0(strArr2[z9 ? 1 : 0], true, z9);
-                            strArr2[1] = S02;
-                            if (strArr2[z9 ? 1 : 0].equals(S02)) {
-                                strArr2[1] = null;
-                            }
-                            int i3 = z9 ? 1 : 0;
-                            int i4 = i3;
-                            boolean z11 = z9;
-                            while (i4 < i) {
-                                String str5 = strArr[i4];
-                                int i5 = i3;
-                                for (?? r8 = z11; r8 < 3; r8++) {
-                                    String str6 = strArr2[r8];
-                                    if (str6 != null) {
-                                        if (str6.startsWith(str5)) {
-                                            z2 = z7;
-                                        } else {
-                                            z2 = z7;
-                                            if (mm9.s(" ", str5, str6)) {
-                                            }
-                                        }
-                                        i3 = 1;
-                                        if (i3 == 0 && str != null && str.toLowerCase().startsWith(str5)) {
-                                            i3 = 2;
-                                        }
-                                        if (i3 == 0) {
-                                            if (i3 != 1) {
-                                                arrayList3.add(gl.s0(m00.i("@", str), null, "@" + str5));
-                                            } else if (z10) {
-                                                TLRPC.User user2 = (TLRPC.User) tLObject;
-                                                arrayList3.add(gl.s0(user2.first_name, user2.last_name, str5));
-                                            } else {
-                                                arrayList3.add(gl.s0(((TLRPC.Chat) tLObject).title, null, str5));
-                                            }
-                                            arrayList2.add(tLObject);
-                                        } else {
-                                            i4++;
-                                            z7 = z2;
-                                            z11 = false;
-                                        }
-                                    } else {
-                                        z2 = z7;
-                                    }
-                                    z7 = z2;
-                                }
-                                z2 = z7;
-                                i3 = i5;
-                                if (i3 == 0) {
-                                    i3 = 2;
-                                }
-                                if (i3 == 0) {
-                                }
-                            }
-                            z2 = z7;
-                        }
-                        i2++;
-                        z8 = z;
-                        z7 = z2;
-                        z9 = false;
-                    }
-                    gl.d3(new jyb(ehcVar3, arrayList2, arrayList3, (byte) 6));
-                    break;
-                }
+    public dhc(int i, atb atbVar, Context context) {
+        super(1, atbVar, context, false);
+        this.s1 = new RectF();
+        this.w1 = true;
+        this.x1 = true;
+        this.y1 = etb.zj;
+        this.z1 = etb.i6;
+        int i2 = etb.d6;
+        this.A1 = i2;
+        this.B1 = i2;
+        this.C1 = etb.G6;
+        int i3 = etb.y6;
+        this.D1 = i3;
+        this.E1 = i3;
+        int i4 = etb.Q5;
+        this.F1 = i4;
+        this.G1 = i4;
+        this.I1 = true;
+        this.H0 = atbVar;
+        F0();
+        this.o0 = (byte) 75;
+        this.a = i;
+        this.m1 = m00.e(context, R.drawable.sheet_shadow_round);
+        bhc y0 = y0(context);
+        this.b = y0;
+        y0.setWillNotDraw(false);
+        this.b.setClipChildren(false);
+        ViewGroup viewGroup = this.b;
+        int i5 = this.s0;
+        viewGroup.setPadding(i5, 0, i5, 0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.i1 = frameLayout;
+        chc chcVar = new chc(this, context, atbVar);
+        this.r1 = chcVar;
+        chcVar.y = true;
+        chcVar.updateColors();
+        chcVar.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
+        frameLayout.addView(chcVar, vxe.d(-1, 48.0f, 51, 7.0f, 7.0f, 7.0f, 7.0f));
+        rm4 rm4Var = new rm4(context, null);
+        this.q1 = rm4Var;
+        rm4Var.setViewType(6);
+        rm4Var.x = false;
+        rm4Var.setUseHeaderOffset(true);
+        a8b a8bVar = new a8b(context, rm4Var, 1, null);
+        this.p1 = a8bVar;
+        a8bVar.addView(rm4Var, 0, vxe.d(-1, -1.0f, 0, 0.0f, 2.0f, 0.0f, 0.0f));
+        String M0 = ue6.M0(2131747888, null);
+        sua suaVar = a8bVar.d;
+        suaVar.setText(M0);
+        String M02 = ue6.M0(2131745525, null);
+        t96 t96Var = a8bVar.e;
+        t96Var.setText(M02);
+        a8bVar.setVisibility(8);
+        a8bVar.setAnimateLayoutChange(true);
+        a8bVar.e(true, false);
+        int i6 = this.C1;
+        int i7 = this.D1;
+        int i8 = this.A1;
+        suaVar.setTag(Integer.valueOf(i6));
+        atb atbVar2 = a8bVar.n;
+        cub.X(suaVar, i6, atbVar2);
+        t96Var.setTag(Integer.valueOf(i7));
+        cub.X(t96Var, i7, atbVar2);
+        a8bVar.H = i8;
+        this.b.addView(a8bVar, vxe.d(-1, -1.0f, 51, 0.0f, 62.0f, 0.0f, 0.0f));
+        c1a c1aVar = new c1a(this, context, atbVar, (byte) 6);
+        this.j1 = c1aVar;
+        c1aVar.setOverScrollMode(2);
+        c1aVar.setTag(13);
+        c1aVar.setPadding(0, 0, 0, gl.M(48.0f));
+        c1aVar.setClipToPadding(false);
+        c1aVar.setHideIfEmpty(false);
+        cub.l(c1aVar, 20, this.z1, atbVar);
+        getContext();
+        qf4 qf4Var = new qf4(gl.M(8.0f), 0, c1aVar);
+        this.H1 = qf4Var;
+        qf4Var.P = false;
+        c1aVar.setLayoutManager(qf4Var);
+        c1aVar.setHorizontalScrollBarEnabled(false);
+        c1aVar.setVerticalScrollBarEnabled(false);
+        this.b.addView(c1aVar, vxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        c1aVar.setOnScrollListener(new x5b(this, (byte) 8));
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, gl.f1(), 51);
+        layoutParams.topMargin = gl.M(58.0f);
+        View view = new View(context);
+        this.n1 = view;
+        view.setAlpha(0.0f);
+        view.setTag(1);
+        this.b.addView(view, layoutParams);
+        this.b.addView(frameLayout, vxe.e(-1, 58, 51));
+        C0(0.0f);
+        c1aVar.setEmptyView(a8bVar);
+        c1aVar.X1 = true;
+        c1aVar.Y1 = false;
+    }
+
+    @Override // yx0
+    public final boolean A() {
+        return false;
+    }
+
+    public final void A0(boolean z) {
+        Integer num;
+        View view = this.n1;
+        Object tag = view.getTag();
+        if (z) {
+            if (tag == null) {
+                return;
+            } else {
+                num = null;
+            }
+        } else if (tag != null) {
+            return;
+        } else {
+            num = 1;
         }
+        view.setTag(num);
+        if (z) {
+            view.setVisibility(0);
+        }
+        AnimatorSet animatorSet = this.o1;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.o1 = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, z ? 1.0f : 0.0f));
+        this.o1.setDuration(150L);
+        this.o1.addListener(new d6a((byte) 14, this, z));
+        this.o1.start();
+    }
+
+    public abstract void B0(String str);
+
+    public final void C0(float f) {
+        this.u1 = f;
+        this.v1 = gl.S0(f, 1.0f, etb.v0(this.A1, this.H0), etb.v0(this.B1, this.H0));
+        this.m1.setColorFilter(new PorterDuffColorFilter(this.v1, PorterDuff.Mode.MULTIPLY));
+        H(this.v1);
+        int i = this.v1;
+        this.F0 = i;
+        c1a c1aVar = this.j1;
+        c1aVar.setGlowColor(i);
+        int S0 = gl.S0(f, 1.0f, etb.w0(null, this.E1, false), etb.w0(null, this.D1, false));
+        int S02 = gl.S0(f, 1.0f, etb.w0(null, this.G1, false), etb.w0(null, this.F1, false));
+        int childCount = c1aVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = c1aVar.getChildAt(i2);
+            if (childAt instanceof te5) {
+                ((te5) childAt).a(S0, S0);
+            } else if (childAt instanceof ze5) {
+                ((ze5) childAt).f(this.n1.getTag() != null ? this.F1 : this.G1, S02);
+            }
+        }
+        this.b.invalidate();
+        c1aVar.invalidate();
+        this.c.invalidate();
+    }
+
+    public void D0(int i) {
+        this.j1.setTopGlowOffset(i);
+        float f = i;
+        this.i1.setTranslationY(f);
+        this.p1.setTranslationY(f);
+        this.b.invalidate();
+    }
+
+    public final void E0(int i) {
+        if (isShowing()) {
+            this.j1.getViewTreeObserver().addOnPreDrawListener(new hma(this, i, (byte) 1));
+        }
+    }
+
+    public void G0() {
+        c1a c1aVar = this.j1;
+        if (c1aVar.getChildCount() > 0) {
+            zc9 L = c1aVar.L(0);
+            int top = L != null ? L.a.getTop() - gl.M(8.0f) : 0;
+            int i = (top <= 0 || L == null || L.b() != 0) ? 0 : top;
+            if (top < 0 || L == null || L.b() != 0) {
+                A0(true);
+                top = i;
+            } else {
+                A0(false);
+            }
+            if (this.t1 != top) {
+                this.t1 = top;
+                D0(top);
+            }
+        }
+    }
+
+    @Override // yx0, android.app.Dialog, android.content.DialogInterface, kg0
+    public void dismiss() {
+        gl.u1(this.r1.L);
+        super.dismiss();
+    }
+
+    @Override // yx0, android.app.Dialog
+    public final void setTitle(CharSequence charSequence) {
+        if (this.h1 == null) {
+            TextView textView = new TextView(getContext());
+            this.h1 = textView;
+            cub.X(textView, etb.j5, this.H0);
+            this.h1.setTextSize(1, 20.0f);
+            this.h1.setTypeface(gl.o());
+            this.h1.setLines(1);
+            this.h1.setMaxLines(1);
+            this.h1.setSingleLine(true);
+            this.h1.setGravity((ue6.a0 ? 5 : 3) | 16);
+            this.h1.setEllipsize(TextUtils.TruncateAt.END);
+            TextView textView2 = this.h1;
+            FrameLayout.LayoutParams d = vxe.d(-1, 36.0f, 51, 16.0f, 0.0f, 0.0f, 0.0f);
+            FrameLayout frameLayout = this.i1;
+            frameLayout.addView(textView2, d);
+            ((FrameLayout.LayoutParams) this.r1.getLayoutParams()).topMargin = gl.M(30.0f);
+            frameLayout.getLayoutParams().height = gl.M(94.0f);
+        }
+        this.h1.setText(charSequence);
+    }
+
+    public bhc y0(Context context) {
+        return new bhc(this, context);
+    }
+
+    public abstract void z0(MotionEvent motionEvent, l7 l7Var);
+
+    public void F0() {
     }
 }

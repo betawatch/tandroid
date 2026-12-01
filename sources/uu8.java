@@ -1,35 +1,54 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uu8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wu8 b;
+public final class uu8 extends a86 {
+    public final /* synthetic */ ProfileActivity I;
 
-    public /* synthetic */ uu8(wu8 wu8Var, byte b) {
-        this.a = b;
-        this.b = wu8Var;
+    public uu8(ProfileActivity profileActivity) {
+        this.I = profileActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        wu8 wu8Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                wu8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new uu8(wu8Var, b2));
-                break;
-            default:
-                wu8Var.c.getMessagesController().a3(true);
-                break;
+    @Override // a86, kc9
+    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
+        ProfileActivity profileActivity = this.I;
+        View m = profileActivity.c.m(0);
+        if (m != null && !profileActivity.G0) {
+            int top = m.getTop() - profileActivity.d2();
+            if (profileActivity.p2) {
+                if (i >= top) {
+                    profileActivity.p2 = false;
+                    i = top;
+                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
+                    i /= 2;
+                }
+            } else if (top > i) {
+                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !gl.B1() && ((!profileActivity.o2 && !gl.P1()) || profileActivity.J0)) {
+                    profileActivity.p2 = profileActivity.K2 == null;
+                }
+                i = top;
+            }
         }
+        if (!profileActivity.O1 || profileActivity.a.Q0) {
+            return super.n0(i, qi2Var, wc9Var);
+        }
+        return 0;
+    }
+
+    @Override // a86, kc9
+    public final boolean x0() {
+        return this.I.r0 != null;
+    }
+
+    @Override // a86
+    public final void y0(wc9 wc9Var, int[] iArr) {
+        super.y0(wc9Var, iArr);
+        int i = iArr[0];
+        RectF rectF = ProfileActivity.Z6;
+        iArr[0] = Math.max(i, this.I.c2());
     }
 }

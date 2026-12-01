@@ -1,42 +1,51 @@
 // default package
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class a64 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+public final class a64 implements qs3 {
+    public final ps3 a;
 
-    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    public a64(ps3 ps3Var) {
+        this.a = ps3Var;
     }
 
-    @Override // android.app.DialogFragment
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog != null) {
-            return alertDialog;
-        }
-        setShowsDialog(false);
-        AlertDialog alertDialog2 = this.c;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Activity activity = getActivity();
-        w1f.h(activity);
-        AlertDialog create = new AlertDialog.Builder(activity).create();
-        this.c = create;
-        return create;
+    @Override // qs3
+    public final UUID a() {
+        return a61.b;
+    }
+
+    @Override // qs3
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // qs3
+    public final int e() {
+        return 1;
+    }
+
+    @Override // qs3
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override // qs3
+    public final ps3 g() {
+        return this.a;
+    }
+
+    @Override // qs3
+    public final mt4 h() {
+        return null;
+    }
+
+    @Override // qs3
+    public final void c(ts3 ts3Var) {
+    }
+
+    @Override // qs3
+    public final void d(ts3 ts3Var) {
     }
 }

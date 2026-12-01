@@ -1,16 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class r6a extends fd3 {
-    public final /* synthetic */ w6a F;
-
-    public r6a(w6a w6aVar) {
-        this.F = w6aVar;
-    }
-
-    @Override // fd3
-    public final void P(yc9 yc9Var) {
-        this.F.V0();
+public final class r6a extends FrameLayout {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(240.0f), TLObject.FLAG_30));
     }
 }

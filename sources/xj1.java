@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xj1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -31,14 +31,14 @@ public final /* synthetic */ class xj1 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        ksb ksbVar;
+        msb msbVar;
         TLRPC.Message message;
         TLRPC.MessageMedia messageMedia;
         TLRPC.WebPage webPage;
         TLRPC.Chat M0;
         gx1 gx1Var;
         byte b = this.a;
-        a87 a87Var = null;
+        z77 z77Var = null;
         Object obj = this.c;
         Object obj2 = this.b;
         switch (b) {
@@ -88,13 +88,13 @@ public final /* synthetic */ class xj1 implements Runnable {
                 break;
             case 4:
                 ov1 ov1Var = (ov1) obj2;
-                ksb[] ksbVarArr = (ksb[]) obj;
-                if (!ov1Var.dc && (ksbVar = ksbVarArr[0]) != null) {
-                    ksbVarArr[0] = null;
-                    if (ov1Var.y0 == ksbVar) {
+                msb[] msbVarArr = (msb[]) obj;
+                if (!ov1Var.dc && (msbVar = msbVarArr[0]) != null) {
+                    msbVarArr[0] = null;
+                    if (ov1Var.y0 == msbVar) {
                         ov1Var.y0 = null;
                     }
-                    gl.C2(ksbVar);
+                    gl.C2(msbVar);
                     break;
                 }
                 break;
@@ -109,10 +109,10 @@ public final /* synthetic */ class xj1 implements Runnable {
             case 6:
                 ov1 ov1Var3 = (ov1) obj2;
                 ov1Var3.getClass();
-                ov1Var3.presentFragment(ProfileActivity.P2(((TLRPC.User[]) obj)[0].id));
+                ov1Var3.presentFragment(ProfileActivity.Q2(((TLRPC.User[]) obj)[0].id));
                 break;
             case 7:
-                ((ov1) obj2).p9((TLRPC.TL_inlineBotWebView) obj);
+                ((ov1) obj2).q9((TLRPC.TL_inlineBotWebView) obj);
                 break;
             case 8:
                 ((tu0) obj2).a((TLRPC.User) obj);
@@ -122,27 +122,27 @@ public final /* synthetic */ class xj1 implements Runnable {
                 y01.r(ov1Var4.getParentActivity(), Uri.parse(((TLRPC.TL_bankCardOpenUrl) obj).url), ov1Var4.y8 == 0, false);
                 break;
             case 10:
-                ((ov1) obj2).Ca((ix5) obj);
+                ((ov1) obj2).Da((hx5) obj);
                 break;
             case 11:
-                ((ov1) obj2).u9((TLRPC.TL_messages_sendScheduledMessages) obj);
+                ((ov1) obj2).v9((TLRPC.TL_messages_sendScheduledMessages) obj);
                 break;
             case 12:
                 ov1 ov1Var5 = (ov1) obj2;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 ov1Var5.getClass();
                 if (tL_error.text.startsWith("SLOWMODE_WAIT_")) {
-                    ij.t0(ve6.M0(2131745022, null), ov1Var5);
+                    ij.t0(ue6.M0(2131745020, null), ov1Var5);
                     break;
                 } else if (tL_error.text.equals("CHAT_SEND_MEDIA_FORBIDDEN")) {
-                    ij.t0(ve6.M0(2131753940, null), ov1Var5);
+                    ij.t0(ue6.M0(2131753940, null), ov1Var5);
                     break;
                 } else {
                     ij.t0(tL_error.text, ov1Var5);
                     break;
                 }
             case 13:
-                ((ov1) obj2).y6((wo1) obj);
+                ((ov1) obj2).z6((wo1) obj);
                 break;
             case 14:
                 ov1 ov1Var6 = (ov1) obj2;
@@ -154,19 +154,19 @@ public final /* synthetic */ class xj1 implements Runnable {
                 }
                 break;
             case 15:
-                ((ov1) obj2).za((TLRPC.Chat) obj);
+                ((ov1) obj2).Aa((TLRPC.Chat) obj);
                 break;
             case 16:
-                gl6 gl6Var = (gl6) obj2;
+                fl6 fl6Var = (fl6) obj2;
                 p pVar = (p) obj;
-                if (gl6Var.m() == 1 && gl6Var.n(0) != null && ((ArrayList) gl6Var.n(0)).size() == 1) {
-                    a87Var = (a87) ((ArrayList) gl6Var.n(0)).get(0);
+                if (fl6Var.m() == 1 && fl6Var.n(0) != null && ((ArrayList) fl6Var.n(0)).size() == 1) {
+                    z77Var = (z77) ((ArrayList) fl6Var.n(0)).get(0);
                 }
-                if (a87Var != null && (message = a87Var.k) != null && (messageMedia = message.media) != null && (webPage = messageMedia.webpage) != null && webPage.attributes != null) {
-                    for (int i = 0; i < a87Var.k.media.webpage.attributes.size(); i++) {
-                        TLRPC.WebPageAttribute webPageAttribute = a87Var.k.media.webpage.attributes.get(i);
+                if (z77Var != null && (message = z77Var.k) != null && (messageMedia = message.media) != null && (webPage = messageMedia.webpage) != null && webPage.attributes != null) {
+                    for (int i = 0; i < z77Var.k.media.webpage.attributes.size(); i++) {
+                        TLRPC.WebPageAttribute webPageAttribute = z77Var.k.media.webpage.attributes.get(i);
                         if ((webPageAttribute instanceof TLRPC.TL_webPageAttributeStory) && ((TLRPC.TL_webPageAttributeStory) webPageAttribute).storyItem != null) {
-                            gl.d3(new xj1(pVar, a87Var.k.media.webpage, (byte) 17));
+                            gl.d3(new xj1(pVar, z77Var.k.media.webpage, (byte) 17));
                             break;
                         }
                     }
@@ -184,14 +184,14 @@ public final /* synthetic */ class xj1 implements Runnable {
                     ov1Var7.Z0.l(ov1Var7.L);
                     ov1Var7.Z0.r(16.0f);
                     ov1Var7.Z0.q(true);
-                    ov1Var7.Z0.u(ve6.M0(2131753087, null));
+                    ov1Var7.Z0.u(ue6.M0(2131753087, null));
                     ov1Var7.Z0.o(0.0f, 96.0f);
                     ov1Var7.Z0.setTranslationY(gl.M(10.0f) + ((view.getTop() - ov1Var7.Za) - ov1Var7.m1.getHeight()));
-                    ov1Var7.m1.addView(ov1Var7.Z0, uxe.e(-1, 100, 87));
-                    lj5 lj5Var = ov1Var7.Z0;
-                    lj5Var.r0 = new yy(ov1Var7, (byte) 28);
-                    lj5Var.w();
-                    nj5.x.b();
+                    ov1Var7.m1.addView(ov1Var7.Z0, vxe.e(-1, 100, 87));
+                    kj5 kj5Var = ov1Var7.Z0;
+                    kj5Var.r0 = new yy(ov1Var7, (byte) 28);
+                    kj5Var.w();
+                    mj5.x.b();
                     break;
                 }
                 break;
@@ -199,31 +199,31 @@ public final /* synthetic */ class xj1 implements Runnable {
                 ((ov1) obj2).m1.removeView((us1) obj);
                 break;
             case 20:
-                a87 a87Var2 = (a87) obj;
+                z77 z77Var2 = (z77) obj;
                 ov1 ov1Var8 = ((mq1) obj2).s;
                 SparseArray[] sparseArrayArr = ov1Var8.G6;
-                a87 a87Var3 = (a87) sparseArrayArr[0].get(a87Var2.e1());
-                if (a87Var3 != null && a87Var3 != a87Var2) {
-                    a87 a87Var4 = (a87) sparseArrayArr[0].get(a87Var2.e1());
-                    a87Var4.k.reactions = a87Var2.k.reactions;
-                    a87Var2 = a87Var4;
+                z77 z77Var3 = (z77) sparseArrayArr[0].get(z77Var2.e1());
+                if (z77Var3 != null && z77Var3 != z77Var2) {
+                    z77 z77Var4 = (z77) sparseArrayArr[0].get(z77Var2.e1());
+                    z77Var4.k.reactions = z77Var2.k.reactions;
+                    z77Var2 = z77Var4;
                 }
-                ov1Var8.Wc(a87Var2, true);
-                i99.f();
+                ov1Var8.Xc(z77Var2, true);
+                k99.f();
                 break;
             case 21:
                 rl1 rl1Var3 = (rl1) obj;
                 ov1 ov1Var9 = ((st1) ((pt1) obj2).f).a.R;
                 int i2 = ov1.Ed;
-                ov1Var9.gb();
+                ov1Var9.hb();
                 rl1Var3.getMessageObject().r = false;
                 rl1Var3.invalidate();
                 break;
             case 22:
-                lj5 lj5Var2 = (lj5) obj;
+                kj5 kj5Var2 = (kj5) obj;
                 ov1 ov1Var10 = ((yu1) obj2).a;
-                ov1Var10.m1.removeView(lj5Var2);
-                if (lj5Var2 == ov1Var10.P1) {
+                ov1Var10.m1.removeView(kj5Var2);
+                if (kj5Var2 == ov1Var10.P1) {
                     ov1Var10.P1 = null;
                     break;
                 }
@@ -232,13 +232,13 @@ public final /* synthetic */ class xj1 implements Runnable {
                 Long l = (Long) obj;
                 ov1 ov1Var11 = ((su1) obj2).R2.a;
                 String str = (l.longValue() >= 0 || (M0 = ov1Var11.getMessagesController().M0(Long.valueOf(-l.longValue()))) == null) ? "" : M0.title;
-                m00.v(TextUtils.isEmpty(str) ? ve6.M0(2131745901, null) : ve6.a0(null, null, 2131745902, str), p31.b0(ov1Var11), R.raw.contact_check, 36);
+                m00.v(TextUtils.isEmpty(str) ? ue6.M0(2131745899, null) : ue6.a0(null, null, 2131745900, str), p31.b0(ov1Var11), R.raw.contact_check, 36);
                 break;
             case 24:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
                 int i3 = ChatActivityEnterView.X7;
                 ((bw1) obj).run();
-                r4f.c(chatActivityEnterView.R, chatActivityEnterView.F3);
+                s4f.c(chatActivityEnterView.R, chatActivityEnterView.F3);
                 break;
             case 25:
                 ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) obj2;
@@ -254,13 +254,13 @@ public final /* synthetic */ class xj1 implements Runnable {
             case 26:
                 ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) obj2;
                 int i5 = ChatActivityEnterView.X7;
-                ij.I(chatActivityEnterView3.D3, chatActivityEnterView3.E3.a(), new red((qw1) obj), chatActivityEnterView3.K4);
+                ij.I(chatActivityEnterView3.D3, chatActivityEnterView3.E3.a(), new sed((qw1) obj), chatActivityEnterView3.K4);
                 break;
             case 27:
                 ChatActivityEnterView chatActivityEnterView4 = (ChatActivityEnterView) obj2;
-                ix5 ix5Var = (ix5) obj;
+                hx5 hx5Var = (hx5) obj;
                 int i6 = ChatActivityEnterView.X7;
-                if (chatActivityEnterView4.x7 == ix5Var) {
+                if (chatActivityEnterView4.x7 == hx5Var) {
                     chatActivityEnterView4.x7 = null;
                     break;
                 }
@@ -272,7 +272,7 @@ public final /* synthetic */ class xj1 implements Runnable {
                 chatActivityEnterView5.a0 = null;
                 break;
             default:
-                ((rsc) obj2).setPillAlpha(1.0f);
+                ((tsc) obj2).setPillAlpha(1.0f);
                 gl.C2((FrameLayout) obj);
                 break;
         }

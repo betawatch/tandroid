@@ -2,77 +2,78 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class p0a extends soe {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ArrayList f;
-    public final /* synthetic */ int g;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ ArrayList i;
-    public final /* synthetic */ t0a j;
+public final /* synthetic */ class p0a implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ v0a b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ArrayList e;
 
-    public p0a(t0a t0aVar, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
-        this.j = t0aVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = arrayList;
-        this.g = i6;
-        this.h = i7;
-        this.i = arrayList2;
+    public /* synthetic */ p0a(v0a v0aVar, String str, ArrayList arrayList, ArrayList arrayList2) {
+        this.b = v0aVar;
+        this.c = str;
+        this.d = arrayList;
+        this.e = arrayList2;
     }
 
-    @Override // soe
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // soe
-    public final boolean b(int i, int i2) {
-        a87 a87Var;
-        t0a t0aVar = this.j;
-        if (i >= 0 && i2 >= 0) {
-            if (i == this.b && i2 == t0aVar.s) {
-                return true;
-            }
-            if (i == this.c && i2 == t0aVar.y) {
-                return true;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        String str = this.c;
+        v0a v0aVar = this.b;
+        switch (b) {
+            case 0:
+                int i = v0aVar.d;
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    String C = ud4.C(((z77) arrayList2.get(i2)).F0());
+                    if (C != null && C.toLowerCase().contains(str)) {
+                        z77 z77Var = new z77(i, ((z77) arrayList2.get(i2)).k, false, false);
+                        z77Var.z0 = ((z77) arrayList2.get(i2)).z0;
+                        z77Var.J5(v0aVar.L, true);
+                        arrayList3.add(z77Var);
+                    }
+                }
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    String C2 = ud4.C(((z77) arrayList.get(i3)).F0());
+                    if (C2 != null && C2.toLowerCase().contains(str)) {
+                        z77 z77Var2 = new z77(i, ((z77) arrayList.get(i3)).k, false, false);
+                        z77Var2.z0 = ((z77) arrayList.get(i3)).z0;
+                        z77Var2.J5(v0aVar.L, true);
+                        arrayList4.add(z77Var2);
+                    }
+                }
+                gl.d3(new p0a(v0aVar, str, arrayList3, arrayList4));
+                break;
+            default:
+                a8b a8bVar = v0aVar.a;
+                if (str.equals(v0aVar.M)) {
+                    if (v0aVar.r == 0) {
+                        v0aVar.O.b(0);
+                    }
+                    v0aVar.e(arrayList2, arrayList, true);
+                    if (v0aVar.r == 0) {
+                        a8bVar.e(false, true);
+                        t96 t96Var = a8bVar.e;
+                        a8bVar.d.setText(ue6.M0(2131745518, null));
+                        t96Var.setVisibility(0);
+                        t96Var.setText(ue6.M0(2131745525, null));
+                        break;
+                    }
+                }
+                break;
         }
-        a87 a87Var2 = null;
-        int i3 = this.d;
-        if (i < i3 || i >= this.e) {
-            int i4 = this.g;
-            a87Var = (i < i4 || i >= this.h) ? null : (a87) this.i.get(i - i4);
-        } else {
-            a87Var = (a87) this.f.get(i - i3);
-        }
-        int i5 = t0aVar.w;
-        if (i2 < i5 || i2 >= t0aVar.x) {
-            int i6 = t0aVar.E;
-            if (i2 >= i6 && i2 < t0aVar.F) {
-                a87Var2 = (a87) t0aVar.f.get(i2 - i6);
-            }
-        } else {
-            a87Var2 = (a87) t0aVar.e.get(i2 - i5);
-        }
-        return (a87Var2 == null || a87Var == null || a87Var2.F0() == null || a87Var.F0() == null || a87Var2.F0().id != a87Var.F0().id) ? false : true;
     }
 
-    @Override // soe
-    public final int c() {
-        return this.j.r;
-    }
-
-    @Override // soe
-    public final int d() {
-        return this.a;
+    public /* synthetic */ p0a(v0a v0aVar, ArrayList arrayList, String str, ArrayList arrayList2) {
+        this.b = v0aVar;
+        this.d = arrayList;
+        this.c = str;
+        this.e = arrayList2;
     }
 }

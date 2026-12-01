@@ -1,59 +1,70 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ote extends hfd {
-    public zae b;
+public final class ote extends mce {
+    private static final ote zzb;
+    private int zzd;
+    private int zze;
+    private int zzg;
+    private int zzi;
+    private String zzf = "";
+    private String zzh = "";
 
-    @Override // hfd
-    public final void T(mne mneVar) {
-        String str;
-        int i = mneVar.a;
-        switch (i) {
-            case 4000:
-                str = "TARGET_NODE_NOT_CONNECTED";
-                break;
-            case 4001:
-                str = "DUPLICATE_LISTENER";
-                break;
-            case 4002:
-                str = "UNKNOWN_LISTENER";
-                break;
-            case 4003:
-                str = "DATA_ITEM_TOO_LARGE";
-                break;
-            case 4004:
-                str = "INVALID_TARGET_NODE";
-                break;
-            case 4005:
-                str = "ASSET_UNAVAILABLE";
-                break;
-            case 4006:
-                str = "DUPLICATE_CAPABILITY";
-                break;
-            case 4007:
-                str = "UNKNOWN_CAPABILITY";
-                break;
-            case 4008:
-                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
-                break;
-            case 4009:
-                str = "UNSUPPORTED_BY_TARGET";
-                break;
-            case 4010:
-                str = "ACCOUNT_KEY_CREATION_FAILED";
-                break;
-            default:
-                str = h3e.a(i);
-                break;
+    static {
+        ote oteVar = new ote();
+        zzb = oteVar;
+        mce.k(ote.class, oteVar);
+    }
+
+    public static /* synthetic */ void n(ote oteVar, String str) {
+        oteVar.zzd |= 8;
+        oteVar.zzh = str;
+    }
+
+    public static /* synthetic */ void o(ote oteVar, String str) {
+        str.getClass();
+        oteVar.zzd |= 2;
+        oteVar.zzf = str;
+    }
+
+    public static /* synthetic */ void p(ote oteVar, int i) {
+        oteVar.zzd |= 16;
+        oteVar.zzi = i;
+    }
+
+    public static void q(ote oteVar, int i) {
+        oteVar.zzg = psb.e(i);
+        oteVar.zzd |= 4;
+    }
+
+    public static /* synthetic */ void r(ote oteVar, int i) {
+        oteVar.zzd |= 1;
+        oteVar.zze = i;
+    }
+
+    public static vse s() {
+        return (vse) zzb.f();
+    }
+
+    @Override // mce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        vce vceVar = new vce(new Status(i, str, null, null), mneVar.b);
-        zae zaeVar = this.b;
-        if (zaeVar != null) {
-            zaeVar.a(vceVar);
-            this.b = null;
+        if (i2 == 2) {
+            return new ele(zzb, "\u0004\u0005\u0000\u0001\u0001\u0007\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001\u0004᠌\u0002\u0005ဈ\u0003\u0007င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", h1e.d, "zzh", "zzi"});
         }
+        if (i2 == 3) {
+            return new ote();
+        }
+        if (i2 == 4) {
+            return new vse(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

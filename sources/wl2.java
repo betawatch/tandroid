@@ -3,7 +3,7 @@
 import java.util.Arrays;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class wl2 extends yl2 {
     public final byte[] c;
@@ -24,7 +24,7 @@ public final class wl2 extends yl2 {
     public final long A() {
         int i = this.f;
         if (this.d - i < 8) {
-            throw cv5.e();
+            throw bv5.e();
         }
         this.f = i + 8;
         byte[] bArr = this.c;
@@ -184,7 +184,7 @@ public final class wl2 extends yl2 {
         for (int i = 0; i < 64; i += 7) {
             int i2 = this.f;
             if (i2 == this.d) {
-                throw cv5.e();
+                throw bv5.e();
             }
             this.f = i2 + 1;
             j |= (r3 & Byte.MAX_VALUE) << i;
@@ -192,7 +192,7 @@ public final class wl2 extends yl2 {
                 return j;
             }
         }
-        throw cv5.c();
+        throw bv5.c();
     }
 
     public final void E() {
@@ -211,12 +211,12 @@ public final class wl2 extends yl2 {
 
     public final void F(int i) {
         if (i < 0) {
-            throw cv5.d();
+            throw bv5.d();
         }
         int i2 = this.d;
         int i3 = this.f;
         if (i > i2 - i3) {
-            throw cv5.e();
+            throw bv5.e();
         }
         this.f = i3 + i;
     }
@@ -224,7 +224,7 @@ public final class wl2 extends yl2 {
     @Override // yl2
     public final void a(int i) {
         if (this.h != i) {
-            throw new cv5("Protocol message end-group tag did not match expected tag.");
+            throw new bv5("Protocol message end-group tag did not match expected tag.");
         }
     }
 
@@ -247,15 +247,15 @@ public final class wl2 extends yl2 {
     @Override // yl2
     public final int e(int i) {
         if (i < 0) {
-            throw cv5.d();
+            throw bv5.d();
         }
         int b = b() + i;
         if (b < 0) {
-            throw new cv5("Failed to parse the message.");
+            throw new bv5("Failed to parse the message.");
         }
         int i2 = this.i;
         if (b > i2) {
-            throw cv5.e();
+            throw bv5.e();
         }
         this.i = b;
         E();
@@ -288,16 +288,16 @@ public final class wl2 extends yl2 {
             int i3 = this.d;
             int i4 = this.f;
             if (B > i3 - i4) {
-                throw cv5.e();
+                throw bv5.e();
             }
             int i5 = B + i4;
             this.f = i5;
             bArr = Arrays.copyOfRange(bArr2, i4, i5);
         } else {
             if (B != 0) {
-                throw cv5.d();
+                throw bv5.d();
             }
-            bArr = qu5.b;
+            bArr = pu5.b;
         }
         z51 z51Var = z51.c;
         return new z51(bArr);
@@ -367,7 +367,7 @@ public final class wl2 extends yl2 {
             int i = this.d;
             int i2 = this.f;
             if (B <= i - i2) {
-                String str = new String(this.c, i2, B, qu5.a);
+                String str = new String(this.c, i2, B, pu5.a);
                 this.f += B;
                 return str;
             }
@@ -376,9 +376,9 @@ public final class wl2 extends yl2 {
             return "";
         }
         if (B < 0) {
-            throw cv5.d();
+            throw bv5.d();
         }
-        throw cv5.e();
+        throw bv5.e();
     }
 
     @Override // yl2
@@ -388,7 +388,7 @@ public final class wl2 extends yl2 {
             int i = this.d;
             int i2 = this.f;
             if (B <= i - i2) {
-                String a = ihc.a.a(i2, B, this.c);
+                String a = lhc.a.a(i2, B, this.c);
                 this.f += B;
                 return a;
             }
@@ -397,9 +397,9 @@ public final class wl2 extends yl2 {
             return "";
         }
         if (B <= 0) {
-            throw cv5.d();
+            throw bv5.d();
         }
-        throw cv5.e();
+        throw bv5.e();
     }
 
     @Override // yl2
@@ -413,7 +413,7 @@ public final class wl2 extends yl2 {
         if ((B >>> 3) != 0) {
             return B;
         }
-        throw new cv5("Protocol message contained an invalid tag (zero).");
+        throw new bv5("Protocol message contained an invalid tag (zero).");
     }
 
     @Override // yl2
@@ -448,7 +448,7 @@ public final class wl2 extends yl2 {
                 return false;
             }
             if (i2 != 5) {
-                throw cv5.b();
+                throw bv5.b();
             }
             F(4);
             return true;
@@ -463,26 +463,26 @@ public final class wl2 extends yl2 {
                     i3++;
                 }
             }
-            throw cv5.c();
+            throw bv5.c();
         }
         while (i3 < 10) {
             int i6 = this.f;
             if (i6 == this.d) {
-                throw cv5.e();
+                throw bv5.e();
             }
             this.f = i6 + 1;
             if (bArr[i6] < 0) {
                 i3++;
             }
         }
-        throw cv5.c();
+        throw bv5.c();
         return true;
     }
 
     public final int z() {
         int i = this.f;
         if (this.d - i < 4) {
-            throw cv5.e();
+            throw bv5.e();
         }
         this.f = i + 4;
         byte[] bArr = this.c;

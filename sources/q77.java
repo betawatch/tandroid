@@ -1,32 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q77 implements sl {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ q77(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // sl
-    public final void a(TLRPC.Document document) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new tq6(obj, (Object) document, (byte) 17));
-                break;
-            case 1:
-                gl.d3(new k39((u39) obj, document));
-                break;
-            default:
-                gl.d3(new y1b((q8b) obj, document, (byte) 5));
-                break;
-        }
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class q77 extends CharacterStyle {
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(etb.o2.linkColor);
     }
 }

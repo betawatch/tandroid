@@ -1,21 +1,46 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class jdb extends l96 {
-    public final /* synthetic */ ldb u0;
+public final class jdb extends FrameLayout {
+    private final Path a;
+    public final RectF b;
+    public final /* synthetic */ mdb c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jdb(ldb ldbVar, Context context, float f) {
-        super(context, f);
-        this.u0 = ldbVar;
+    public jdb(mdb mdbVar, Context context) {
+        super(context);
+        this.c = mdbVar;
+        this.a = new Path();
+        this.b = new RectF();
     }
 
     @Override // android.view.View
-    public final void invalidate() {
-        this.u0.d.invalidate();
-        super.invalidate();
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        this.a.addRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), Path.Direction.CW);
+        kdb kdbVar = this.c.f;
+        if (kdbVar != null) {
+            kdbVar.setMaxWidth(getMeasuredWidth() - gl.M(32.0f));
+        }
     }
 }

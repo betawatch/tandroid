@@ -6,7 +6,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lb7 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -46,14 +46,14 @@ public final /* synthetic */ class lb7 implements RequestDelegate {
         int size;
         int i2;
         TLRPC.Chat chat;
-        gl6 gl6Var;
+        fl6 fl6Var;
         ArrayList arrayList;
         TLRPC.Message message;
         int i3;
         TLRPC.Chat chat2;
         int i4;
-        gl6 gl6Var2;
-        gl6 gl6Var3;
+        fl6 fl6Var2;
+        fl6 fl6Var3;
         ArrayList arrayList2;
         byte b = this.a;
         int i5 = this.c;
@@ -74,16 +74,16 @@ public final /* synthetic */ class lb7 implements RequestDelegate {
                     tL_messages_dialogs.chats.addAll(tL_messages_peerDialogs.chats);
                     tL_messages_dialogs.dialogs.addAll(tL_messages_peerDialogs.dialogs);
                     tL_messages_dialogs.messages.addAll(tL_messages_peerDialogs.messages);
-                    gl6 gl6Var4 = new gl6();
-                    gl6 gl6Var5 = new gl6();
-                    gl6 gl6Var6 = new gl6();
+                    fl6 fl6Var4 = new fl6();
+                    fl6 fl6Var5 = new fl6();
+                    fl6 fl6Var6 = new fl6();
                     for (int i6 = 0; i6 < tL_messages_peerDialogs.users.size(); i6++) {
                         TLRPC.User user = tL_messages_peerDialogs.users.get(i6);
-                        gl6Var5.k(user.id, user);
+                        fl6Var5.k(user.id, user);
                     }
                     for (int i7 = 0; i7 < tL_messages_peerDialogs.chats.size(); i7++) {
                         TLRPC.Chat chat3 = tL_messages_peerDialogs.chats.get(i7);
-                        gl6Var6.k(chat3.id, chat3);
+                        fl6Var6.k(chat3.id, chat3);
                     }
                     ArrayList arrayList4 = new ArrayList();
                     int i8 = 0;
@@ -93,51 +93,51 @@ public final /* synthetic */ class lb7 implements RequestDelegate {
                         Integer num2 = num;
                         long j = peer.channel_id;
                         if (j != 0) {
-                            TLRPC.Chat chat4 = (TLRPC.Chat) gl6Var6.f(j);
+                            TLRPC.Chat chat4 = (TLRPC.Chat) fl6Var6.f(j);
                             if (chat4 != null) {
                                 break;
                             }
                             i4 = i8;
-                            gl6Var2 = gl6Var5;
-                            gl6 gl6Var7 = gl6Var6;
-                            a87 a87Var = new a87(fg7Var2.currentAccount, message2, gl6Var2, gl6Var7, false, false);
-                            gl6Var3 = gl6Var7;
-                            arrayList4.add(a87Var);
-                            long B0 = a87.B0(a87Var.k);
-                            arrayList2 = (ArrayList) gl6Var4.f(B0);
+                            fl6Var2 = fl6Var5;
+                            fl6 fl6Var7 = fl6Var6;
+                            z77 z77Var = new z77(fg7Var2.currentAccount, message2, fl6Var2, fl6Var7, false, false);
+                            fl6Var3 = fl6Var7;
+                            arrayList4.add(z77Var);
+                            long B0 = z77.B0(z77Var.k);
+                            arrayList2 = (ArrayList) fl6Var4.f(B0);
                             if (arrayList2 == null) {
                                 arrayList2 = new ArrayList();
                             }
-                            arrayList2.add(a87Var);
-                            gl6Var4.k(B0, arrayList2);
+                            arrayList2.add(z77Var);
+                            fl6Var4.k(B0, arrayList2);
                         } else {
                             long j2 = peer.chat_id;
                             if (j2 != 0) {
-                                TLRPC.Chat chat5 = (TLRPC.Chat) gl6Var6.f(j2);
+                                TLRPC.Chat chat5 = (TLRPC.Chat) fl6Var6.f(j2);
                                 if (chat5 != null) {
                                     break;
                                 }
                             }
                             i4 = i8;
-                            gl6Var2 = gl6Var5;
-                            gl6 gl6Var72 = gl6Var6;
-                            a87 a87Var2 = new a87(fg7Var2.currentAccount, message2, gl6Var2, gl6Var72, false, false);
-                            gl6Var3 = gl6Var72;
-                            arrayList4.add(a87Var2);
-                            long B02 = a87.B0(a87Var2.k);
-                            arrayList2 = (ArrayList) gl6Var4.f(B02);
+                            fl6Var2 = fl6Var5;
+                            fl6 fl6Var72 = fl6Var6;
+                            z77 z77Var2 = new z77(fg7Var2.currentAccount, message2, fl6Var2, fl6Var72, false, false);
+                            fl6Var3 = fl6Var72;
+                            arrayList4.add(z77Var2);
+                            long B02 = z77.B0(z77Var2.k);
+                            arrayList2 = (ArrayList) fl6Var4.f(B02);
                             if (arrayList2 == null) {
                             }
-                            arrayList2.add(a87Var2);
-                            gl6Var4.k(B02, arrayList2);
+                            arrayList2.add(z77Var2);
+                            fl6Var4.k(B02, arrayList2);
                         }
                         i8 = i4 + 1;
-                        gl6Var6 = gl6Var3;
-                        gl6Var5 = gl6Var2;
+                        fl6Var6 = fl6Var3;
+                        fl6Var5 = fl6Var2;
                         num = num2;
                     }
                     Integer num3 = num;
-                    gl6 gl6Var8 = gl6Var6;
+                    fl6 fl6Var8 = fl6Var6;
                     boolean z2 = true;
                     if (!arrayList3.isEmpty()) {
                         i = 0;
@@ -151,15 +151,15 @@ public final /* synthetic */ class lb7 implements RequestDelegate {
                                 bh3.w(dialog);
                                 boolean x = bh3.x(dialog);
                                 long j3 = dialog.id;
-                                if (!x ? !bh3.y(j3) || (chat = (TLRPC.Chat) gl6Var8.f(-dialog.id)) == null || chat.migrated_to == null : (chat2 = (TLRPC.Chat) gl6Var8.f(-j3)) == null || !chat2.left) {
-                                    if (dialog.last_message_date != 0 || (arrayList = (ArrayList) gl6Var4.f(dialog.id)) == null) {
-                                        gl6Var = gl6Var8;
+                                if (!x ? !bh3.y(j3) || (chat = (TLRPC.Chat) fl6Var8.f(-dialog.id)) == null || chat.migrated_to == null : (chat2 = (TLRPC.Chat) fl6Var8.f(-j3)) == null || !chat2.left) {
+                                    if (dialog.last_message_date != 0 || (arrayList = (ArrayList) fl6Var4.f(dialog.id)) == null) {
+                                        fl6Var = fl6Var8;
                                     } else {
-                                        gl6Var = gl6Var8;
+                                        fl6Var = fl6Var8;
                                         int i9 = TLObject.FLAG_31;
                                         for (int i10 = 0; i10 < arrayList.size(); i10++) {
-                                            a87 a87Var3 = (a87) arrayList.get(i10);
-                                            if (a87Var3 != null && (message = a87Var3.k) != null && (i3 = message.date) > i9) {
+                                            z77 z77Var3 = (z77) arrayList.get(i10);
+                                            if (z77Var3 != null && (message = z77Var3.k) != null && (i3 = message.date) > i9) {
                                                 i9 = i3;
                                             }
                                         }
@@ -178,13 +178,13 @@ public final /* synthetic */ class lb7 implements RequestDelegate {
                                     }
                                     concurrentHashMap.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(num5.intValue(), dialog.read_outbox_max_id)));
                                 } else {
-                                    gl6Var = gl6Var8;
+                                    fl6Var = fl6Var8;
                                 }
                                 i2++;
-                                gl6Var8 = gl6Var;
+                                fl6Var8 = fl6Var;
                                 z2 = true;
                             }
-                            fg7Var2.getMessagesStorage().a.c(new ic7(fg7Var2, this.c, arrayList3, z, tL_messages_peerDialogs, gl6Var4, tL_messages_dialogs, (byte) 0));
+                            fg7Var2.getMessagesStorage().a.c(new ic7(fg7Var2, this.c, arrayList3, z, tL_messages_peerDialogs, fl6Var4, tL_messages_dialogs, (byte) 0));
                             break;
                         }
                     } else {
@@ -195,15 +195,15 @@ public final /* synthetic */ class lb7 implements RequestDelegate {
                     i2 = i;
                     while (i2 < size) {
                     }
-                    fg7Var2.getMessagesStorage().a.c(new ic7(fg7Var2, this.c, arrayList3, z, tL_messages_peerDialogs, gl6Var4, tL_messages_dialogs, (byte) 0));
+                    fg7Var2.getMessagesStorage().a.c(new ic7(fg7Var2, this.c, arrayList3, z, tL_messages_peerDialogs, fl6Var4, tL_messages_dialogs, (byte) 0));
                 }
                 break;
             case 1:
-                gl.d3(new k95(fg7Var, tLObject, i5, (byte) 10));
+                gl.d3(new j95(fg7Var, tLObject, i5, (byte) 10));
                 break;
             default:
                 if (tL_error == null) {
-                    fg7Var.getMessagesStorage().a.c(new k95(fg7Var, (TLRPC.messages_Dialogs) tLObject, i5, (byte) 11));
+                    fg7Var.getMessagesStorage().a.c(new j95(fg7Var, (TLRPC.messages_Dialogs) tLObject, i5, (byte) 11));
                     break;
                 } else {
                     gl.d3(new ae7(fg7Var, (byte) 4));

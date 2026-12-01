@@ -18,24 +18,24 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class ak4 extends yg3 {
     public final Handler B0 = new Handler(Looper.getMainLooper());
-    public final mv3 C0 = new mv3(this, 6);
+    public final lv3 C0 = new lv3(this, 6);
     public xj0 D0;
     public int E0;
     public int F0;
     public ImageView G0;
     public TextView H0;
 
-    @Override // gr4
+    @Override // fr4
     public final void E() {
         this.V = true;
         this.B0.removeCallbacksAndMessages(null);
     }
 
-    @Override // gr4
+    @Override // fr4
     public final void F() {
         this.V = true;
         xj0 xj0Var = this.D0;
@@ -78,7 +78,7 @@ public class ak4 extends yg3 {
         }
         this.G0 = (ImageView) inflate.findViewById(R.id.fingerprint_icon);
         this.H0 = (TextView) inflate.findViewById(R.id.fingerprint_error);
-        if (dyd.b(this.D0.c())) {
+        if (eyd.b(this.D0.c())) {
             str = q(R.string.confirm_device_credential_password);
         } else {
             xj0 xj0Var = this.D0;
@@ -103,7 +103,7 @@ public class ak4 extends yg3 {
 
     public final int Q(int i) {
         Context n = n();
-        jr4 k = k();
+        ir4 k = k();
         if (n == null || k == null) {
             Log.w("FingerprintFragment", "Unable to get themed color. Context or activity is null.");
             return 0;
@@ -127,26 +127,26 @@ public class ak4 extends yg3 {
         xj0.f(cn7Var, Boolean.TRUE);
     }
 
-    @Override // yg3, gr4
+    @Override // yg3, fr4
     public final void z(Bundle bundle) {
         super.z(bundle);
-        jr4 k = k();
+        ir4 k = k();
         if (k != null) {
-            xj0 xj0Var = (xj0) new wm8(k).r(xj0.class);
+            xj0 xj0Var = (xj0) new xm8(k).r(xj0.class);
             this.D0 = xj0Var;
             cn7 cn7Var = xj0Var.x;
             if (cn7Var == null) {
                 cn7Var = new cn7();
                 xj0Var.x = cn7Var;
             }
-            cn7Var.d(this, new tq3(this));
+            cn7Var.d(this, new sq3(this));
             xj0 xj0Var2 = this.D0;
             cn7 cn7Var2 = xj0Var2.y;
             if (cn7Var2 == null) {
                 cn7Var2 = new cn7();
                 xj0Var2.y = cn7Var2;
             }
-            cn7Var2.d(this, new uh4((Object) this, (byte) 1));
+            cn7Var2.d(this, new th4((Object) this, (byte) 1));
         }
         if (Build.VERSION.SDK_INT >= 26) {
             this.E0 = Q(zj4.a());

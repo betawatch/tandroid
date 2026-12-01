@@ -1,25 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class a24 extends z2f {
-    public final /* synthetic */ x34 a;
+public final class a24 extends v34 {
+    public final /* synthetic */ w34 d;
 
-    public a24(x34 x34Var) {
-        this.a = x34Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a24(w34 w34Var) {
+        super(w34Var, 1);
+        this.d = w34Var;
     }
 
-    @Override // z2f
-    public final void a() {
-        x34 x34Var = this.a;
-        x34Var.g0 = false;
-        x34Var.Q.H1();
+    @Override // v34, pc9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 0) {
+            this.d.g0 = false;
+        }
+        super.a(recyclerView, i);
     }
 
-    @Override // z2f
-    public final void b() {
-        x34 x34Var = this.a;
-        x34Var.Q.H1();
-        x34Var.g0 = true;
+    @Override // v34, pc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        w34 w34Var = this.d;
+        x14 x14Var = w34Var.R;
+        w34Var.V(x14Var.H0());
+        super.b(recyclerView, i, i2);
+        w24 w24Var = w34Var.T;
+        if (w24Var == null || w34Var.Q.getAdapter() != w24Var) {
+            return;
+        }
+        w24 w24Var2 = w24Var.y.a;
+        if (w24Var2.G.W.G || w24Var2.F) {
+            return;
+        }
+        if (x14Var.M0() + 20 > w24Var.b()) {
+            v24 v24Var = w24Var.y;
+            Objects.requireNonNull(v24Var);
+            gl.d3(new zw3(v24Var, (byte) 8));
+        }
     }
 }

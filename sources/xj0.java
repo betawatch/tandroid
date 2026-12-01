@@ -3,11 +3,11 @@
 import android.os.Looper;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class xj0 extends qmc {
+public class xj0 extends umc {
     public Executor b;
-    public vyd c;
+    public wyd c;
     public tj0 d;
     public sj0 e;
     public f50 f;
@@ -42,7 +42,7 @@ public class xj0 extends qmc {
     public final int c() {
         tj0 tj0Var = this.d;
         if (tj0Var != null) {
-            return dyd.a(tj0Var, this.e);
+            return eyd.a(tj0Var, this.e);
         }
         return 0;
     }

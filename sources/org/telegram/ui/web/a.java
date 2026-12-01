@@ -11,38 +11,38 @@ import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class a implements shc {
-    public final /* synthetic */ sxb a;
+public final /* synthetic */ class a implements vhc {
+    public final /* synthetic */ uxb a;
     public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ txb c;
-    public final /* synthetic */ j3d d;
-    public final /* synthetic */ shc e;
+    public final /* synthetic */ vxb c;
+    public final /* synthetic */ k3d d;
+    public final /* synthetic */ vhc e;
 
-    public /* synthetic */ a(sxb sxbVar, boolean[] zArr, txb txbVar, j3d j3dVar, shc shcVar) {
-        this.a = sxbVar;
+    public /* synthetic */ a(uxb uxbVar, boolean[] zArr, vxb vxbVar, k3d k3dVar, vhc vhcVar) {
+        this.a = uxbVar;
         this.b = zArr;
-        this.c = txbVar;
-        this.d = j3dVar;
-        this.e = shcVar;
+        this.c = vxbVar;
+        this.d = k3dVar;
+        this.e = vhcVar;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
-        sxb sxbVar = this.a;
+        uxb uxbVar = this.a;
         boolean[] zArr = this.b;
-        txb txbVar = this.c;
-        j3d j3dVar = this.d;
-        shc shcVar = this.e;
+        vxb vxbVar = this.c;
+        k3d k3dVar = this.d;
+        vhc vhcVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        txb.a(sxbVar);
+        vxb.a(uxbVar);
         if (zArr[0]) {
             return;
         }
-        sxb d = txb.d(txbVar, "readHTML");
-        String str = j3dVar.a;
-        final tu0 tu0Var = new tu0(d, zArr, txbVar, j3dVar, shcVar, (byte) 9);
+        uxb d = vxb.d(vxbVar, "readHTML");
+        String str = k3dVar.a;
+        final tu0 tu0Var = new tu0(d, zArr, vxbVar, k3dVar, vhcVar, (byte) 9);
         if (inputStream == null) {
             tu0Var.a(null);
             return;
@@ -61,8 +61,8 @@ public final /* synthetic */ class a implements shc {
             tu0Var.a(null);
             return;
         }
-        final aw8 aw8Var = new aw8(context, (byte) 23);
-        ((ViewGroup) rootView).addView(aw8Var);
+        final bw8 bw8Var = new bw8(context, (byte) 23);
+        ((ViewGroup) rootView).addView(bw8Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -74,14 +74,14 @@ public final /* synthetic */ class a implements shc {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new e3d(j3dVar, inputStream));
-        webView.setWebChromeClient(new f3d());
-        aw8Var.addView(webView, uxe.c(-1.0f, -1));
+        webView.setWebViewClient(new f3d(k3dVar, inputStream));
+        webView.setWebChromeClient(new g3d());
+        bw8Var.addView(webView, vxe.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() { // from class: org.telegram.ui.web.WebInstantView$4
             @JavascriptInterface
             public void done(String str2) {
-                gl.d3(new s1b(zArr2, webView, aw8Var, str2, tu0Var, (byte) 11));
+                gl.d3(new t1b(zArr2, webView, bw8Var, str2, tu0Var, (byte) 11));
             }
         }, "Instant");
         webView.loadUrl(str);

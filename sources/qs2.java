@@ -2,7 +2,7 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class qs2 {
     public static final /* synthetic */ long a;
@@ -17,8 +17,8 @@ public abstract class qs2 {
         b = unsafe.objectFieldOffset(qs2.class.getDeclaredField("_prev$volatile"));
     }
 
-    public qs2(b4a b4aVar) {
-        this._prev$volatile = b4aVar;
+    public qs2(c4a c4aVar) {
+        this._prev$volatile = c4aVar;
     }
 
     public final void b() {

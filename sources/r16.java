@@ -1,192 +1,30 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class r16 implements y24 {
-    public final /* synthetic */ z16 a;
+public final class r16 extends jf9 {
+    public final /* synthetic */ Bitmap F;
+    public final /* synthetic */ ug8 G;
 
-    public r16(z16 z16Var) {
-        this.a = z16Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r16(ug8 ug8Var, Context context, w18 w18Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, w18Var, bitmap, null, null);
+        this.G = ug8Var;
+        this.F = bitmap2;
     }
 
-    @Override // y24
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // y24
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // y24
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // y24
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // y24
-    public final int f() {
-        return 0;
-    }
-
-    @Override // y24
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // y24
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // y24
-    public final boolean l() {
-        vv3 editText = ((vqb) this.a.I0).getEditText();
-        if (editText == null || editText.length() == 0) {
-            return false;
+    @Override // jf9
+    public final void g(h11 h11Var) {
+        int indexOf = h11.a.indexOf(h11Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.F != null) {
+            indexOf = i;
         }
-        editText.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // y24
-    public final void m(String str) {
-        vqb vqbVar;
-        vv3 editText;
-        ww3[] ww3VarArr;
-        p54 p54Var = this.a.I0;
-        if (!(p54Var instanceof vqb) || (editText = (vqbVar = (vqb) p54Var).getEditText()) == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = zw3.m(str, vqbVar.getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (ww3VarArr = (ww3[]) ((Spanned) m).getSpans(0, m.length(), ww3.class)) != null) {
-                for (ww3 ww3Var : ww3VarArr) {
-                    ww3Var.b = 0.85f;
-                }
-            }
-            editText.setText(editText.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            ae4.g(e, true);
-        }
-    }
-
-    @Override // y24
-    public final void n() {
-        z16 z16Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, z16Var.G1, z16Var.getContext());
-        String M0 = ve6.M0(2131752025, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = ve6.M0(2131752026, null);
-        alertDialog$Builder.j(ve6.M0(2131752056, null), new u25((Object) this, (byte) 19));
-        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override // y24
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // y24
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        vv3 editText = ((vqb) this.a.I0).getEditText();
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            spannableString.setSpan(document != null ? new gm(document, editText.getPaint().getFontMetricsInt()) : new gm(j, editText.getPaint().getFontMetricsInt()), 0, spannableString.length(), 33);
-            editText.setText(editText.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            ae4.g(e, true);
-        }
-    }
-
-    @Override // y24
-    public final boolean z() {
-        return false;
-    }
-
-    @Override // y24
-    public final void g(fbc fbcVar) {
-    }
-
-    @Override // y24
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // y24
-    public final void j(int i) {
-    }
-
-    @Override // y24
-    public final void p() {
-    }
-
-    @Override // y24
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // y24
-    public final void r(int i) {
-    }
-
-    @Override // y24
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // y24
-    public final void t() {
-    }
-
-    @Override // y24
-    public final void v() {
-    }
-
-    @Override // y24
-    public final void y(long j) {
-    }
-
-    @Override // y24
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // y24
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // y24
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // y24
-    public final void x(View view, TLRPC.Document document, String str, Object obj, w77 w77Var, boolean z, int i) {
+        ug8 ug8Var = this.G;
+        ug8Var.j1.b(indexOf);
+        ug8Var.s(h11Var);
     }
 }

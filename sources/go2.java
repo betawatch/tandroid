@@ -2,9 +2,9 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class go2 extends xo5 {
+public final class go2 extends wo5 {
     public final String b;
     public final String c;
     public final String d;
@@ -33,7 +33,7 @@ public final class go2 extends xo5 {
         return j + (str != null ? str.hashCode() : 0);
     }
 
-    @Override // xo5
+    @Override // wo5
     public final String toString() {
         return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
     }

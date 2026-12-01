@@ -5,21 +5,21 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class bd3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yc9 b;
+    public final /* synthetic */ zc9 b;
     public final /* synthetic */ int c;
     public final /* synthetic */ View d;
     public final /* synthetic */ int e;
     public final /* synthetic */ ViewPropertyAnimator f;
-    public final /* synthetic */ bra h;
+    public final /* synthetic */ cra h;
 
-    public /* synthetic */ bd3(bra braVar, yc9 yc9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+    public /* synthetic */ bd3(cra craVar, zc9 zc9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
         this.a = b;
-        this.h = braVar;
-        this.b = yc9Var;
+        this.h = craVar;
+        this.b = zc9Var;
         this.c = i;
         this.d = view;
         this.e = i2;
@@ -66,26 +66,26 @@ public final class bd3 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        yc9 yc9Var = this.b;
-        bra braVar = this.h;
+        zc9 zc9Var = this.b;
+        cra craVar = this.h;
         ViewPropertyAnimator viewPropertyAnimator = this.f;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
-                fd3 fd3Var = (fd3) braVar;
-                fd3Var.P(yc9Var);
-                fd3Var.v(yc9Var);
-                fd3Var.z.remove(yc9Var);
+                fd3 fd3Var = (fd3) craVar;
+                fd3Var.P(zc9Var);
+                fd3Var.v(zc9Var);
+                fd3Var.z.remove(zc9Var);
                 fd3Var.G();
-                fd3Var.z(yc9Var);
+                fd3Var.z(zc9Var);
                 break;
             default:
                 viewPropertyAnimator.setListener(null);
-                xi3 xi3Var = (xi3) braVar;
-                xi3Var.v(yc9Var);
-                xi3Var.w.remove(yc9Var);
+                xi3 xi3Var = (xi3) craVar;
+                xi3Var.v(zc9Var);
+                xi3Var.w.remove(zc9Var);
                 xi3Var.A();
-                View view = yc9Var.a;
+                View view = zc9Var.a;
                 if (view instanceof tg3) {
                     ((tg3) view).setMoving(false);
                 } else if (view instanceof il3) {

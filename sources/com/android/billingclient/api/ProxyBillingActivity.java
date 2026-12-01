@@ -7,7 +7,7 @@ import android.content.IntentSender;
 import android.os.Bundle;
 import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class ProxyBillingActivity extends Activity {
     public ResultReceiver a;
@@ -25,8 +25,8 @@ public class ProxyBillingActivity extends Activity {
         a.a = 6;
         a.c = "An internal error occurred.";
         ri0 a2 = a.a();
-        int i2 = itd.a;
-        b.putExtra("FAILURE_LOGGING_PAYLOAD", itd.b(i, 2, a2, null, mue.b).a());
+        int i2 = jtd.a;
+        b.putExtra("FAILURE_LOGGING_PAYLOAD", jtd.b(i, 2, a2, null, nue.b).a());
         b.putExtra("INTENT_SOURCE", "LAUNCH_BILLING_FLOW");
         b.putExtra("billingClientTransactionId", j);
         b.putExtra("wasServiceAutoReconnected", this.f);
@@ -54,14 +54,14 @@ public class ProxyBillingActivity extends Activity {
         ResultReceiver resultReceiver;
         super.onActivityResult(i, i2, intent);
         if (i == 100 || i == 110) {
-            int i4 = grd.e("ProxyBillingActivity", intent).a;
+            int i4 = hrd.e("ProxyBillingActivity", intent).a;
             if (i2 == -1) {
                 i2 = -1;
             }
-            grd.h("ProxyBillingActivity", "Activity finished with resultCode " + i2 + " and billing's responseCode: " + i4);
+            hrd.h("ProxyBillingActivity", "Activity finished with resultCode " + i2 + " and billing's responseCode: " + i4);
             if (intent == null) {
-                grd.h("ProxyBillingActivity", "Got null data with resultCode " + i2 + "!");
-                a = a(i2 != -1 ? i2 != 0 ? i2 != 3 ? i2 != 4 ? i2 != 5 ? nr7.B1 : nr7.C1 : nr7.A1 : nr7.z1 : nr7.y1 : nr7.x1, this.e);
+                hrd.h("ProxyBillingActivity", "Got null data with resultCode " + i2 + "!");
+                a = a(i2 != -1 ? i2 != 0 ? i2 != 3 ? i2 != 4 ? i2 != 5 ? or7.B1 : or7.C1 : or7.A1 : or7.z1 : or7.y1 : or7.x1, this.e);
             } else if (intent.getExtras() != null) {
                 String string = intent.getExtras().getString("ALTERNATIVE_BILLING_USER_CHOICE_DATA");
                 if (string != null) {
@@ -78,7 +78,7 @@ public class ProxyBillingActivity extends Activity {
                 a.putExtra("billingClientTransactionId", this.e);
                 a.putExtra("wasServiceAutoReconnected", this.f);
             } else {
-                grd.h("ProxyBillingActivity", "Got null bundle!");
+                hrd.h("ProxyBillingActivity", "Got null bundle!");
                 a = a(22, this.e);
             }
             if (i == 110) {
@@ -87,12 +87,12 @@ public class ProxyBillingActivity extends Activity {
             sendBroadcast(a);
         } else if (i == 101) {
             if (intent == null) {
-                grd.h("ProxyBillingActivity", "Got null intent!");
+                hrd.h("ProxyBillingActivity", "Got null intent!");
             } else {
-                int i5 = grd.a;
+                int i5 = hrd.a;
                 Bundle extras = intent.getExtras();
                 if (extras == null) {
-                    grd.h("ProxyBillingActivity", "Unexpected null bundle received!");
+                    hrd.h("ProxyBillingActivity", "Unexpected null bundle received!");
                 } else {
                     i3 = extras.getInt("IN_APP_MESSAGE_RESPONSE_CODE", 0);
                     resultReceiver = this.a;
@@ -106,7 +106,7 @@ public class ProxyBillingActivity extends Activity {
             if (resultReceiver != null) {
             }
         } else {
-            grd.h("ProxyBillingActivity", "Got onActivityResult with wrong requestCode: " + i + "; skipping...");
+            hrd.h("ProxyBillingActivity", "Got onActivityResult with wrong requestCode: " + i + "; skipping...");
         }
         this.b = false;
         finish();
@@ -117,7 +117,7 @@ public class ProxyBillingActivity extends Activity {
         PendingIntent pendingIntent;
         super.onCreate(bundle);
         if (bundle != null) {
-            grd.g("ProxyBillingActivity", "Launching Play Store billing flow from savedInstanceState");
+            hrd.g("ProxyBillingActivity", "Launching Play Store billing flow from savedInstanceState");
             this.b = bundle.getBoolean("send_cancelled_broadcast_if_finished", false);
             if (bundle.containsKey("in_app_message_result_receiver")) {
                 this.a = (ResultReceiver) bundle.getParcelable("in_app_message_result_receiver");
@@ -133,13 +133,13 @@ public class ProxyBillingActivity extends Activity {
             }
             return;
         }
-        grd.g("ProxyBillingActivity", "Launching Play Store billing flow");
+        hrd.g("ProxyBillingActivity", "Launching Play Store billing flow");
         this.d = 100;
         if (getIntent().hasExtra("BUY_INTENT")) {
             pendingIntent = (PendingIntent) getIntent().getParcelableExtra("BUY_INTENT");
             if (getIntent().hasExtra("IS_FLOW_FROM_FIRST_PARTY_CLIENT") && getIntent().getBooleanExtra("IS_FLOW_FROM_FIRST_PARTY_CLIENT", false)) {
                 this.c = true;
-                this.d = nr7.u1;
+                this.d = or7.u1;
             }
         } else if (getIntent().hasExtra("IN_APP_MESSAGE_INTENT")) {
             pendingIntent = (PendingIntent) getIntent().getParcelableExtra("IN_APP_MESSAGE_INTENT");
@@ -158,12 +158,12 @@ public class ProxyBillingActivity extends Activity {
             this.b = true;
             startIntentSenderForResult(pendingIntent.getIntentSender(), this.d, new Intent(), 0, 0, 0);
         } catch (IntentSender.SendIntentException e) {
-            grd.i("ProxyBillingActivity", "Got exception while trying to start a purchase flow.", e);
+            hrd.i("ProxyBillingActivity", "Got exception while trying to start a purchase flow.", e);
             ResultReceiver resultReceiver = this.a;
             if (resultReceiver != null) {
                 resultReceiver.send(0, null);
             } else {
-                Intent a = a(nr7.S1, this.e);
+                Intent a = a(or7.S1, this.e);
                 if (this.c) {
                     a.putExtra("IS_FIRST_PARTY_PURCHASE", true);
                 }

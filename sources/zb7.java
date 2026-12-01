@@ -14,7 +14,7 @@ import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zb7 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -22,9 +22,9 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
     public final /* synthetic */ long c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ zb7(g2b g2bVar, fg7 fg7Var, long j) {
+    public /* synthetic */ zb7(h2b h2bVar, fg7 fg7Var, long j) {
         this.a = (byte) 18;
-        this.d = g2bVar;
+        this.d = h2bVar;
         this.b = fg7Var;
         this.c = j;
     }
@@ -60,19 +60,19 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                         }
                         ArrayList arrayList = new ArrayList();
                         gl.d3(new dc7(fg7Var, messages_sponsoredmessages, b2));
-                        gl6 gl6Var = new gl6();
-                        gl6 gl6Var2 = new gl6();
+                        fl6 fl6Var = new fl6();
+                        fl6 fl6Var2 = new fl6();
                         for (int i2 = 0; i2 < messages_sponsoredmessages.users.size(); i2++) {
                             TLRPC.User user = messages_sponsoredmessages.users.get(i2);
-                            gl6Var.k(user.id, user);
+                            fl6Var.k(user.id, user);
                         }
                         for (int i3 = 0; i3 < messages_sponsoredmessages.chats.size(); i3++) {
                             TLRPC.Chat chat = messages_sponsoredmessages.chats.get(i3);
-                            gl6Var2.k(chat.id, chat);
+                            fl6Var2.k(chat.id, chat);
                         }
                         int size = messages_sponsoredmessages.messages.size();
                         int i4 = -10000000;
-                        gl6 gl6Var3 = gl6Var;
+                        fl6 fl6Var3 = fl6Var;
                         while (i < size) {
                             TLRPC.TL_sponsoredMessage tL_sponsoredMessage = messages_sponsoredmessages.messages.get(i);
                             TLRPC.TL_message tL_message = new TLRPC.TL_message();
@@ -91,25 +91,25 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                                 tL_message.flags |= 512;
                             }
                             tL_message.media = messageMedia;
-                            gl6 gl6Var4 = gl6Var3;
-                            a87 a87Var = new a87(fg7Var.currentAccount, (TLRPC.Message) tL_message, gl6Var4, gl6Var2, true, true);
-                            a87Var.R0 = tL_sponsoredMessage.random_id;
-                            a87Var.S0 = tL_sponsoredMessage.title;
-                            a87Var.T0 = tL_sponsoredMessage.url;
-                            a87Var.U0 = tL_sponsoredMessage.recommended;
-                            a87Var.V0 = tL_sponsoredMessage.photo;
-                            a87Var.W0 = tL_sponsoredMessage.sponsor_info;
-                            a87Var.X0 = tL_sponsoredMessage.additional_info;
-                            a87Var.Y0 = tL_sponsoredMessage.button_text;
-                            a87Var.b1 = tL_sponsoredMessage.can_report;
-                            a87Var.Z0 = tL_sponsoredMessage.color;
-                            a87Var.a1 = tL_sponsoredMessage.media;
-                            a87Var.K5();
-                            a87Var.B2 = new ArrayList();
-                            a87Var.r0(true);
-                            arrayList.add(a87Var);
+                            fl6 fl6Var4 = fl6Var3;
+                            z77 z77Var = new z77(fg7Var.currentAccount, (TLRPC.Message) tL_message, fl6Var4, fl6Var2, true, true);
+                            z77Var.R0 = tL_sponsoredMessage.random_id;
+                            z77Var.S0 = tL_sponsoredMessage.title;
+                            z77Var.T0 = tL_sponsoredMessage.url;
+                            z77Var.U0 = tL_sponsoredMessage.recommended;
+                            z77Var.V0 = tL_sponsoredMessage.photo;
+                            z77Var.W0 = tL_sponsoredMessage.sponsor_info;
+                            z77Var.X0 = tL_sponsoredMessage.additional_info;
+                            z77Var.Y0 = tL_sponsoredMessage.button_text;
+                            z77Var.b1 = tL_sponsoredMessage.can_report;
+                            z77Var.Z0 = tL_sponsoredMessage.color;
+                            z77Var.a1 = tL_sponsoredMessage.media;
+                            z77Var.K5();
+                            z77Var.B2 = new ArrayList();
+                            z77Var.r0(true);
+                            arrayList.add(z77Var);
                             i++;
-                            gl6Var3 = gl6Var4;
+                            fl6Var3 = fl6Var4;
                             i4 = i5;
                         }
                         num3 = num4;
@@ -126,7 +126,7 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
             case 1:
                 fg7 fg7Var2 = (fg7) this.b;
                 long j3 = this.c;
-                l7a l7aVar = (l7a) this.d;
+                m7a m7aVar = (m7a) this.d;
                 if (tLObject instanceof TLRPC.TL_contacts_found) {
                     TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject;
                     fg7Var2.c4(tL_contacts_found.chats, false);
@@ -138,7 +138,7 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                             arrayList2.add(l1);
                         }
                     }
-                    gl.d3(new j30(l7aVar, arrayList2, (byte) 9));
+                    gl.d3(new j30(m7aVar, arrayList2, (byte) 9));
                     break;
                 }
                 break;
@@ -148,29 +148,29 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
             case 3:
                 fg7 fg7Var3 = (fg7) this.b;
                 long j4 = this.c;
-                vv5 vv5Var = (vv5) this.d;
+                uv5 uv5Var = (uv5) this.d;
                 String str = LaunchActivity.C1;
-                gl.d3(new md7(tLObject, fg7Var3, j4, vv5Var));
+                gl.d3(new md7(tLObject, fg7Var3, j4, uv5Var));
                 break;
             case 4:
-                ov6 ov6Var = (ov6) this.b;
+                nv6 nv6Var = (nv6) this.b;
                 long j5 = this.c;
                 TLRPC.TL_messages_getMessages tL_messages_getMessages = (TLRPC.TL_messages_getMessages) this.d;
                 if (tL_error == null) {
                     TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    ov6.O1(messages_messages.messages);
+                    nv6.O1(messages_messages.messages);
                     if (!messages_messages.messages.isEmpty()) {
-                        iq5.S(messages_messages.messages);
-                        ov6Var.m(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
-                        ov6Var.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
+                        hq5.S(messages_messages.messages);
+                        nv6Var.m(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
+                        nv6Var.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
                         ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
                         if (!arrayList3.isEmpty()) {
-                            ov6Var.getMessagesStorage().a.c(new gt6((Object) ov6Var, (Object) arrayList3, j5, (byte) 1));
+                            nv6Var.getMessagesStorage().a.c(new ft6((Object) nv6Var, (Object) arrayList3, j5, (byte) 1));
                             break;
                         }
                     }
                 }
-                ov6Var.getMessagesStorage().e2(j5, tL_messages_getMessages.id, false, -1, 0, false, null);
+                nv6Var.getMessagesStorage().e2(j5, tL_messages_getMessages.id, false, -1, 0, false, null);
                 break;
             case 5:
                 fg7 fg7Var4 = (fg7) this.b;
@@ -199,39 +199,39 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                 TLRPC.TL_messages_getMessagesViews tL_messages_getMessagesViews = (TLRPC.TL_messages_getMessagesViews) this.d;
                 if (tLObject != null) {
                     TLRPC.TL_messages_messageViews tL_messages_messageViews = (TLRPC.TL_messages_messageViews) tLObject;
-                    gl6 gl6Var5 = new gl6();
-                    gl6 gl6Var6 = new gl6();
-                    gl6 gl6Var7 = new gl6();
-                    SparseIntArray sparseIntArray = (SparseIntArray) gl6Var5.f(j7);
-                    SparseIntArray sparseIntArray2 = (SparseIntArray) gl6Var6.f(j7);
-                    SparseArray sparseArray = (SparseArray) gl6Var7.f(j7);
+                    fl6 fl6Var5 = new fl6();
+                    fl6 fl6Var6 = new fl6();
+                    fl6 fl6Var7 = new fl6();
+                    SparseIntArray sparseIntArray = (SparseIntArray) fl6Var5.f(j7);
+                    SparseIntArray sparseIntArray2 = (SparseIntArray) fl6Var6.f(j7);
+                    SparseArray sparseArray = (SparseArray) fl6Var7.f(j7);
                     for (int i7 = 0; i7 < tL_messages_getMessagesViews.id.size() && i7 < tL_messages_messageViews.views.size(); i7++) {
                         TLRPC.TL_messageViews tL_messageViews = tL_messages_messageViews.views.get(i7);
                         if ((tL_messageViews.flags & 1) != 0) {
                             if (sparseIntArray == null) {
                                 sparseIntArray = new SparseIntArray();
-                                gl6Var5.k(j7, sparseIntArray);
+                                fl6Var5.k(j7, sparseIntArray);
                             }
                             sparseIntArray.put(tL_messages_getMessagesViews.id.get(i7).intValue(), tL_messageViews.views);
                         }
                         if ((tL_messageViews.flags & 2) != 0) {
                             if (sparseIntArray2 == null) {
                                 sparseIntArray2 = new SparseIntArray();
-                                gl6Var6.k(j7, sparseIntArray2);
+                                fl6Var6.k(j7, sparseIntArray2);
                             }
                             sparseIntArray2.put(tL_messages_getMessagesViews.id.get(i7).intValue(), tL_messageViews.forwards);
                         }
                         if ((tL_messageViews.flags & 4) != 0) {
                             if (sparseArray == null) {
                                 sparseArray = new SparseArray();
-                                gl6Var7.k(j7, sparseArray);
+                                fl6Var7.k(j7, sparseArray);
                             }
                             sparseArray.put(tL_messages_getMessagesViews.id.get(i7).intValue(), tL_messageViews.replies);
                         }
                     }
                     fg7Var5.getMessagesStorage().n1(tL_messages_messageViews.users, tL_messages_messageViews.chats, true, true);
-                    fg7Var5.getMessagesStorage().b1(gl6Var5, gl6Var6, gl6Var7, false);
-                    gl.d3(new iz4((Object) fg7Var5, (Object) tL_messages_messageViews, (Object) gl6Var5, (Object) gl6Var6, (Object) gl6Var7, (byte) 25));
+                    fg7Var5.getMessagesStorage().b1(fl6Var5, fl6Var6, fl6Var7, false);
+                    gl.d3(new hz4((Object) fg7Var5, (Object) tL_messages_messageViews, (Object) fl6Var5, (Object) fl6Var6, (Object) fl6Var7, (byte) 25));
                     break;
                 }
                 break;
@@ -240,7 +240,7 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                 TLRPC.TL_channels_inviteToChannel tL_channels_inviteToChannel = (TLRPC.TL_channels_inviteToChannel) this.d;
                 long j8 = this.c;
                 if (tL_error != null) {
-                    gl.d3(new hv6(fg7Var6, tL_error, tL_channels_inviteToChannel, b));
+                    gl.d3(new gv6(fg7Var6, tL_error, tL_channels_inviteToChannel, b));
                     break;
                 } else if (tLObject instanceof TLRPC.TL_messages_invitedUsers) {
                     TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) tLObject;
@@ -297,7 +297,7 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                         gl.d3(new je7(fg7Var9, dialog, false ? 1 : 0));
                     } else {
                         if (r11.a) {
-                            ae4.b("checkLastDialogMessage for " + dialog.id + " has message");
+                            zd4.b("checkLastDialogMessage for " + dialog.id + " has message");
                         }
                         TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
                         TLRPC.Message message = messages_messages3.messages.get(0);
@@ -363,10 +363,10 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                 fg7Var10.S0.e(chat3.id);
                 break;
             case 14:
-                final s79 s79Var = (s79) this.b;
+                final t79 t79Var = (t79) this.b;
                 long j14 = this.c;
                 TLRPC.Chat chat4 = (TLRPC.Chat) this.d;
-                int i10 = s79Var.f;
+                int i10 = t79Var.f;
                 if (tLObject instanceof Vector) {
                     final ArrayList arrayList4 = new ArrayList();
                     final ArrayList arrayList5 = new ArrayList();
@@ -395,7 +395,7 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                     arrayList4.add(Long.valueOf(j14));
                     arrayList5.add(0);
                     final ArrayList arrayList7 = new ArrayList();
-                    final f49 f49Var = new f49(s79Var, arrayList7, (byte) 11);
+                    final b49 b49Var = new b49(t79Var, arrayList7, (byte) 12);
                     if (ae2.T(chat4)) {
                         TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
                         tL_channels_getParticipants.limit = fg7.s1(i10).l4.W0.f();
@@ -403,55 +403,55 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                         tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsRecent();
                         tL_channels_getParticipants.channel = fg7.s1(i10).h1(chat4.id);
                         final byte b3 = 0;
-                        ConnectionsManager.getInstance(i10).sendRequest(tL_channels_getParticipants, new RequestDelegate() { // from class: o79
+                        ConnectionsManager.getInstance(i10).sendRequest(tL_channels_getParticipants, new RequestDelegate() { // from class: q79
                             @Override // org.telegram.tgnet.RequestDelegate
                             public final void run(final TLObject tLObject2, TLRPC.TL_error tL_error2) {
                                 switch (b3) {
                                     case 0:
                                         final byte b4 = 0;
-                                        final s79 s79Var2 = s79Var;
+                                        final t79 t79Var2 = t79Var;
                                         final ArrayList arrayList8 = arrayList4;
                                         final ArrayList arrayList9 = arrayList7;
                                         final ArrayList arrayList10 = arrayList5;
-                                        final f49 f49Var2 = f49Var;
-                                        gl.d3(new Runnable() { // from class: p79
+                                        final b49 b49Var2 = b49Var;
+                                        gl.d3(new Runnable() { // from class: r79
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 byte b5 = b4;
-                                                f49 f49Var3 = f49Var2;
+                                                b49 b49Var3 = b49Var2;
                                                 ArrayList arrayList11 = arrayList10;
                                                 ArrayList arrayList12 = arrayList9;
                                                 ArrayList arrayList13 = arrayList8;
                                                 TLObject tLObject3 = tLObject2;
-                                                s79 s79Var3 = s79Var2;
+                                                t79 t79Var3 = t79Var2;
                                                 switch (b5) {
                                                     case 0:
                                                         if (tLObject3 != null) {
                                                             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject3;
                                                             for (int i13 = 0; i13 < tL_channels_channelParticipants.users.size(); i13++) {
                                                                 TLRPC.User user2 = tL_channels_channelParticipants.users.get(i13);
-                                                                fg7.s1(s79Var3.f).i4(user2, false, false);
+                                                                fg7.s1(t79Var3.f).i4(user2, false, false);
                                                                 int indexOf = arrayList13.indexOf(Long.valueOf(user2.id));
                                                                 if (!user2.self && indexOf >= 0) {
-                                                                    arrayList12.add(new r79(((Integer) arrayList11.get(indexOf)).intValue(), user2));
+                                                                    arrayList12.add(new s79(((Integer) arrayList11.get(indexOf)).intValue(), user2));
                                                                 }
                                                             }
                                                         }
-                                                        f49Var3.run();
+                                                        b49Var3.run();
                                                         break;
                                                     default:
                                                         if (tLObject3 != null) {
                                                             TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject3;
                                                             for (int i14 = 0; i14 < tL_messages_chatFull.users.size(); i14++) {
                                                                 TLRPC.User user3 = tL_messages_chatFull.users.get(i14);
-                                                                fg7.s1(s79Var3.f).i4(user3, false, false);
+                                                                fg7.s1(t79Var3.f).i4(user3, false, false);
                                                                 int indexOf2 = arrayList13.indexOf(Long.valueOf(user3.id));
                                                                 if (!user3.self && indexOf2 >= 0) {
-                                                                    arrayList12.add(new r79(((Integer) arrayList11.get(indexOf2)).intValue(), user3));
+                                                                    arrayList12.add(new s79(((Integer) arrayList11.get(indexOf2)).intValue(), user3));
                                                                 }
                                                             }
                                                         }
-                                                        f49Var3.run();
+                                                        b49Var3.run();
                                                         break;
                                                 }
                                             }
@@ -459,49 +459,49 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                                         break;
                                     default:
                                         final byte b5 = 1;
-                                        final s79 s79Var3 = s79Var;
+                                        final t79 t79Var3 = t79Var;
                                         final ArrayList arrayList11 = arrayList4;
                                         final ArrayList arrayList12 = arrayList7;
                                         final ArrayList arrayList13 = arrayList5;
-                                        final f49 f49Var3 = f49Var;
-                                        gl.d3(new Runnable() { // from class: p79
+                                        final b49 b49Var3 = b49Var;
+                                        gl.d3(new Runnable() { // from class: r79
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 byte b52 = b5;
-                                                f49 f49Var32 = f49Var3;
+                                                b49 b49Var32 = b49Var3;
                                                 ArrayList arrayList112 = arrayList13;
                                                 ArrayList arrayList122 = arrayList12;
                                                 ArrayList arrayList132 = arrayList11;
                                                 TLObject tLObject3 = tLObject2;
-                                                s79 s79Var32 = s79Var3;
+                                                t79 t79Var32 = t79Var3;
                                                 switch (b52) {
                                                     case 0:
                                                         if (tLObject3 != null) {
                                                             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject3;
                                                             for (int i13 = 0; i13 < tL_channels_channelParticipants.users.size(); i13++) {
                                                                 TLRPC.User user2 = tL_channels_channelParticipants.users.get(i13);
-                                                                fg7.s1(s79Var32.f).i4(user2, false, false);
+                                                                fg7.s1(t79Var32.f).i4(user2, false, false);
                                                                 int indexOf = arrayList132.indexOf(Long.valueOf(user2.id));
                                                                 if (!user2.self && indexOf >= 0) {
-                                                                    arrayList122.add(new r79(((Integer) arrayList112.get(indexOf)).intValue(), user2));
+                                                                    arrayList122.add(new s79(((Integer) arrayList112.get(indexOf)).intValue(), user2));
                                                                 }
                                                             }
                                                         }
-                                                        f49Var32.run();
+                                                        b49Var32.run();
                                                         break;
                                                     default:
                                                         if (tLObject3 != null) {
                                                             TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject3;
                                                             for (int i14 = 0; i14 < tL_messages_chatFull.users.size(); i14++) {
                                                                 TLRPC.User user3 = tL_messages_chatFull.users.get(i14);
-                                                                fg7.s1(s79Var32.f).i4(user3, false, false);
+                                                                fg7.s1(t79Var32.f).i4(user3, false, false);
                                                                 int indexOf2 = arrayList132.indexOf(Long.valueOf(user3.id));
                                                                 if (!user3.self && indexOf2 >= 0) {
-                                                                    arrayList122.add(new r79(((Integer) arrayList112.get(indexOf2)).intValue(), user3));
+                                                                    arrayList122.add(new s79(((Integer) arrayList112.get(indexOf2)).intValue(), user3));
                                                                 }
                                                             }
                                                         }
-                                                        f49Var32.run();
+                                                        b49Var32.run();
                                                         break;
                                                 }
                                             }
@@ -515,55 +515,55 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                         TLRPC.TL_messages_getFullChat tL_messages_getFullChat = new TLRPC.TL_messages_getFullChat();
                         tL_messages_getFullChat.chat_id = chat4.id;
                         final byte b4 = 1;
-                        ConnectionsManager.getInstance(i10).sendRequest(tL_messages_getFullChat, new RequestDelegate() { // from class: o79
+                        ConnectionsManager.getInstance(i10).sendRequest(tL_messages_getFullChat, new RequestDelegate() { // from class: q79
                             @Override // org.telegram.tgnet.RequestDelegate
                             public final void run(final TLObject tLObject2, TLRPC.TL_error tL_error2) {
                                 switch (b4) {
                                     case 0:
                                         final byte b42 = 0;
-                                        final s79 s79Var2 = s79Var;
+                                        final t79 t79Var2 = t79Var;
                                         final ArrayList arrayList8 = arrayList4;
                                         final ArrayList arrayList9 = arrayList7;
                                         final ArrayList arrayList10 = arrayList5;
-                                        final f49 f49Var2 = f49Var;
-                                        gl.d3(new Runnable() { // from class: p79
+                                        final b49 b49Var2 = b49Var;
+                                        gl.d3(new Runnable() { // from class: r79
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 byte b52 = b42;
-                                                f49 f49Var32 = f49Var2;
+                                                b49 b49Var32 = b49Var2;
                                                 ArrayList arrayList112 = arrayList10;
                                                 ArrayList arrayList122 = arrayList9;
                                                 ArrayList arrayList132 = arrayList8;
                                                 TLObject tLObject3 = tLObject2;
-                                                s79 s79Var32 = s79Var2;
+                                                t79 t79Var32 = t79Var2;
                                                 switch (b52) {
                                                     case 0:
                                                         if (tLObject3 != null) {
                                                             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject3;
                                                             for (int i13 = 0; i13 < tL_channels_channelParticipants.users.size(); i13++) {
                                                                 TLRPC.User user2 = tL_channels_channelParticipants.users.get(i13);
-                                                                fg7.s1(s79Var32.f).i4(user2, false, false);
+                                                                fg7.s1(t79Var32.f).i4(user2, false, false);
                                                                 int indexOf = arrayList132.indexOf(Long.valueOf(user2.id));
                                                                 if (!user2.self && indexOf >= 0) {
-                                                                    arrayList122.add(new r79(((Integer) arrayList112.get(indexOf)).intValue(), user2));
+                                                                    arrayList122.add(new s79(((Integer) arrayList112.get(indexOf)).intValue(), user2));
                                                                 }
                                                             }
                                                         }
-                                                        f49Var32.run();
+                                                        b49Var32.run();
                                                         break;
                                                     default:
                                                         if (tLObject3 != null) {
                                                             TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject3;
                                                             for (int i14 = 0; i14 < tL_messages_chatFull.users.size(); i14++) {
                                                                 TLRPC.User user3 = tL_messages_chatFull.users.get(i14);
-                                                                fg7.s1(s79Var32.f).i4(user3, false, false);
+                                                                fg7.s1(t79Var32.f).i4(user3, false, false);
                                                                 int indexOf2 = arrayList132.indexOf(Long.valueOf(user3.id));
                                                                 if (!user3.self && indexOf2 >= 0) {
-                                                                    arrayList122.add(new r79(((Integer) arrayList112.get(indexOf2)).intValue(), user3));
+                                                                    arrayList122.add(new s79(((Integer) arrayList112.get(indexOf2)).intValue(), user3));
                                                                 }
                                                             }
                                                         }
-                                                        f49Var32.run();
+                                                        b49Var32.run();
                                                         break;
                                                 }
                                             }
@@ -571,49 +571,49 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                                         break;
                                     default:
                                         final byte b5 = 1;
-                                        final s79 s79Var3 = s79Var;
+                                        final t79 t79Var3 = t79Var;
                                         final ArrayList arrayList11 = arrayList4;
                                         final ArrayList arrayList12 = arrayList7;
                                         final ArrayList arrayList13 = arrayList5;
-                                        final f49 f49Var3 = f49Var;
-                                        gl.d3(new Runnable() { // from class: p79
+                                        final b49 b49Var3 = b49Var;
+                                        gl.d3(new Runnable() { // from class: r79
                                             @Override // java.lang.Runnable
                                             public final void run() {
                                                 byte b52 = b5;
-                                                f49 f49Var32 = f49Var3;
+                                                b49 b49Var32 = b49Var3;
                                                 ArrayList arrayList112 = arrayList13;
                                                 ArrayList arrayList122 = arrayList12;
                                                 ArrayList arrayList132 = arrayList11;
                                                 TLObject tLObject3 = tLObject2;
-                                                s79 s79Var32 = s79Var3;
+                                                t79 t79Var32 = t79Var3;
                                                 switch (b52) {
                                                     case 0:
                                                         if (tLObject3 != null) {
                                                             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject3;
                                                             for (int i13 = 0; i13 < tL_channels_channelParticipants.users.size(); i13++) {
                                                                 TLRPC.User user2 = tL_channels_channelParticipants.users.get(i13);
-                                                                fg7.s1(s79Var32.f).i4(user2, false, false);
+                                                                fg7.s1(t79Var32.f).i4(user2, false, false);
                                                                 int indexOf = arrayList132.indexOf(Long.valueOf(user2.id));
                                                                 if (!user2.self && indexOf >= 0) {
-                                                                    arrayList122.add(new r79(((Integer) arrayList112.get(indexOf)).intValue(), user2));
+                                                                    arrayList122.add(new s79(((Integer) arrayList112.get(indexOf)).intValue(), user2));
                                                                 }
                                                             }
                                                         }
-                                                        f49Var32.run();
+                                                        b49Var32.run();
                                                         break;
                                                     default:
                                                         if (tLObject3 != null) {
                                                             TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject3;
                                                             for (int i14 = 0; i14 < tL_messages_chatFull.users.size(); i14++) {
                                                                 TLRPC.User user3 = tL_messages_chatFull.users.get(i14);
-                                                                fg7.s1(s79Var32.f).i4(user3, false, false);
+                                                                fg7.s1(t79Var32.f).i4(user3, false, false);
                                                                 int indexOf2 = arrayList132.indexOf(Long.valueOf(user3.id));
                                                                 if (!user3.self && indexOf2 >= 0) {
-                                                                    arrayList122.add(new r79(((Integer) arrayList112.get(indexOf2)).intValue(), user3));
+                                                                    arrayList122.add(new s79(((Integer) arrayList112.get(indexOf2)).intValue(), user3));
                                                                 }
                                                             }
                                                         }
-                                                        f49Var32.run();
+                                                        b49Var32.run();
                                                         break;
                                                 }
                                             }
@@ -627,16 +627,16 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                 }
                 break;
             case 15:
-                wu9 wu9Var = (wu9) this.b;
+                xu9 xu9Var = (xu9) this.b;
                 int[] iArr = (int[]) this.d;
                 long j16 = this.c;
-                int i13 = wu9Var.e;
+                int i13 = xu9Var.e;
                 if (tLObject instanceof TL_phone.groupParticipants) {
                     TL_phone.groupParticipants groupparticipants = (TL_phone.groupParticipants) tLObject;
                     fg7.s1(i13).j4(groupparticipants.users, false);
                     fg7.s1(i13).c4(groupparticipants.chats, false);
-                    if (wu9Var.P != null) {
-                        bgc.h(i13).e();
+                    if (xu9Var.P != null) {
+                        dgc.h(i13).e();
                         ArrayList arrayList8 = new ArrayList();
                         for (int i14 : iArr) {
                             ArrayList<TLRPC.GroupCallParticipant> arrayList9 = groupparticipants.participants;
@@ -653,7 +653,7 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                                 }
                             }
                         }
-                        wu9Var.P.onMediaDescriptionAvailable(j16, (VoIPService.RequestedParticipant[]) arrayList8.toArray(new VoIPService.RequestedParticipant[0]));
+                        xu9Var.P.onMediaDescriptionAvailable(j16, (VoIPService.RequestedParticipant[]) arrayList8.toArray(new VoIPService.RequestedParticipant[0]));
                         break;
                     }
                 }
@@ -662,21 +662,21 @@ public final /* synthetic */ class zb7 implements RequestDelegate {
                 gl.d3(new od7(this.b, this.d, (Object) tLObject, this.c, (Object) tL_error, (byte) 16));
                 break;
             case 17:
-                gl.d3(new p59(this.b, (Object) tLObject, this.c, this.d, (byte) 9));
+                gl.d3(new r59(this.b, (Object) tLObject, this.c, this.d, (byte) 9));
                 break;
             case 18:
-                g2b g2bVar = (g2b) this.d;
+                h2b h2bVar = (h2b) this.d;
                 fg7 fg7Var11 = (fg7) this.b;
                 long j17 = this.c;
-                g2bVar.getClass();
-                gl.d3(new od7(g2bVar, tLObject, fg7Var11, tL_error, j17));
+                h2bVar.getClass();
+                gl.d3(new od7(h2bVar, tLObject, fg7Var11, tL_error, j17));
                 break;
             case 19:
-                v3c v3cVar = (v3c) this.b;
+                x3c x3cVar = (x3c) this.b;
                 long j18 = this.c;
-                g5c g5cVar = (g5c) this.d;
-                v3cVar.getClass();
-                gl.d3(new p59((Object) v3cVar, (Object) tLObject, j18, (Object) g5cVar, (byte) 15));
+                i5c i5cVar = (i5c) this.d;
+                x3cVar.getClass();
+                gl.d3(new r59((Object) x3cVar, (Object) tLObject, j18, (Object) i5cVar, (byte) 15));
                 break;
             case 20:
                 gl.d3(new od7(this.b, this.d, (Object) tLObject, (Object) tL_error, this.c, (byte) 23));

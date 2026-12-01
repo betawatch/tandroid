@@ -1,52 +1,89 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class g6c extends Drawable {
-    public final Drawable a;
-    public final Paint b = new Paint(1);
-    public final RectF c = new RectF();
+public final class g6c extends vec {
+    public final un3 n3;
+    public final lm o3;
+    public Drawable p3;
+    public int q3;
+    public final Paint r3;
 
-    public g6c(Context context) {
-        this.a = m00.e(context, R.drawable.menu_topic_add);
+    public g6c(Activity activity, int i, d6c d6cVar, y5c y5cVar, y5c y5cVar2, atb atbVar) {
+        super(activity, i, 0, false, d6cVar, y5cVar, y5cVar2, atbVar);
+        this.n3 = new un3((byte) 8);
+        this.o3 = new lm(320L, this, q53.h);
+        this.r3 = new Paint(1);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawRoundRect(this.c, gl.M(10.0f), gl.M(10.0f), this.b);
-        this.a.draw(canvas);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.c.set(rect);
-        int centerX = rect.centerX() - gl.M(12.0f);
-        int centerY = rect.centerY() - gl.M(12.0f);
-        this.a.setBounds(centerX, centerY, gl.M(24.0f) + centerX, gl.M(24.0f) + centerY);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // vec, ub9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.o3.d(canScrollVertically(-1));
+        if (d > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), or7.d4, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float height = getHeight();
+        float f = 0.0f;
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof p6c) {
+                p6c p6cVar = (p6c) childAt;
+                if (p6cVar.F) {
+                    if (height > p6cVar.getY()) {
+                        height = p6cVar.getY();
+                        RecyclerView.S(p6cVar);
+                    }
+                    if (f < p6cVar.getY() + p6cVar.getHeight()) {
+                        f = p6cVar.getY() + p6cVar.getHeight();
+                        RecyclerView.S(p6cVar);
+                    }
+                }
+            }
+        }
+        if (f > height) {
+            int i2 = etb.s9;
+            atb atbVar = this.o2;
+            int v0 = etb.v0(i2, atbVar);
+            Paint paint = this.r3;
+            paint.setColor(v0);
+            RectF rectF = gl.P;
+            rectF.set((getWidth() - gl.M(56.0f)) / 2.0f, height, (gl.M(56.0f) + getWidth()) / 2.0f, f);
+            canvas2.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), paint);
+            if (this.p3 == null) {
+                this.p3 = getContext().getResources().getDrawable(R.drawable.msg_limit_pin).mutate();
+            }
+            int v02 = etb.v0(etb.b9, atbVar);
+            if (this.q3 != v02) {
+                Drawable drawable = this.p3;
+                this.q3 = v02;
+                drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+            }
+            this.p3.setBounds((int) (rectF.left + gl.M(4.0f)), (int) (rectF.top + gl.M(2.66f)), (int) (rectF.left + gl.M(13.66f)), (int) (rectF.top + gl.M(12.32f)));
+            this.p3.draw(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        if (d > 0.0f) {
+            canvas2.save();
+            RectF rectF2 = gl.P;
+            rectF2.set(0.0f, 0.0f, getWidth(), gl.M(12.0f));
+            this.n3.s(canvas2, rectF2, 1, d);
+            canvas2.restore();
+            canvas2.restore();
+        }
     }
 }

@@ -1,90 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class s39 extends View {
-    public final vl a;
-    public final Drawable b;
-    public float c;
-    public boolean d;
+public final class s39 {
+    public final byte a;
+    public final String b;
+    public final ArrayList c;
+    public int d;
 
-    public s39(h49 h49Var, Context context, int i, TLRPC.Document document) {
-        super(context);
-        if (document != null) {
-            this.a = vl.l(h49Var.a, 5, document);
-            this.b = null;
-        } else {
-            this.a = null;
-            Drawable mutate = context.getDrawable(i == 0 ? R.drawable.emoji_tabs_faves : R.drawable.msg_emoji_recent).mutate();
-            this.b = mutate;
-            mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        vl vlVar = this.a;
-        if (vlVar != null) {
-            vlVar.b(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        vl vlVar = this.a;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f = this.d ? 1.0f : 0.0f;
-        float f2 = this.c;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.c;
-                f = of4.A(f, f3, 0.35f, f3);
-            }
-            this.c = f;
-            invalidate();
-        }
-        float interpolation = (1.0f - (q53.g.getInterpolation(this.c) * 0.15f)) * gl.M(26.0f);
-        float f4 = interpolation / 2.0f;
-        int width = (int) ((getWidth() / 2.0f) - f4);
-        int height = (int) ((getHeight() / 2.0f) - f4);
-        Drawable drawable = this.a;
-        if (drawable == null) {
-            drawable = this.b;
-        }
-        if (drawable != null) {
-            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
-            u39.b(canvas, drawable);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.d = true;
-            invalidate();
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.d = false;
-            invalidate();
-        }
-        return super.onTouchEvent(motionEvent);
+    /* JADX WARN: Multi-variable type inference failed */
+    public s39(int i, String str, ArrayList arrayList) {
+        this.a = i;
+        this.b = str;
+        this.c = arrayList;
     }
 }

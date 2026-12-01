@@ -2,7 +2,7 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class vk1 implements Iterable {
     public final char a;
@@ -14,7 +14,7 @@ public final class vk1 implements Iterable {
 
     public vk1(char c, char c2) {
         this.a = c;
-        this.b = (char) d2f.a(c, c2, 1);
+        this.b = (char) e2f.a(c, c2, 1);
     }
 
     public final boolean equals(Object obj) {
@@ -23,9 +23,9 @@ public final class vk1 implements Iterable {
         }
         char c = this.a;
         char c2 = this.b;
-        if (vu5.b(c, c2) > 0) {
+        if (uu5.b(c, c2) > 0) {
             vk1 vk1Var = (vk1) obj;
-            if (vu5.b(vk1Var.a, vk1Var.b) > 0) {
+            if (uu5.b(vk1Var.a, vk1Var.b) > 0) {
                 return true;
             }
         }
@@ -36,7 +36,7 @@ public final class vk1 implements Iterable {
     public final int hashCode() {
         char c = this.a;
         char c2 = this.b;
-        if (vu5.b(c, c2) > 0) {
+        if (uu5.b(c, c2) > 0) {
             return -1;
         }
         return (c * 31) + c2;

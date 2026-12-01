@@ -1,35 +1,12 @@
 // default package
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class e5f {
-    public static HashMap a(nd1 nd1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", h5f.e((String) nd1Var.a));
-        hashMap2.put("cvc", h5f.e((String) nd1Var.b));
-        hashMap2.put("exp_month", (Integer) nd1Var.m);
-        hashMap2.put("exp_year", (Integer) nd1Var.n);
-        hashMap2.put("name", h5f.e((String) nd1Var.c));
-        hashMap2.put("currency", h5f.e((String) nd1Var.l));
-        hashMap2.put("address_line1", h5f.e((String) nd1Var.d));
-        hashMap2.put("address_line2", h5f.e((String) nd1Var.e));
-        hashMap2.put("address_city", h5f.e((String) nd1Var.f));
-        hashMap2.put("address_zip", h5f.e((String) nd1Var.h));
-        hashMap2.put("address_state", h5f.e((String) nd1Var.g));
-        hashMap2.put("address_country", h5f.e((String) nd1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
-            }
+    public static String a(String str) {
+        if ("null".equals(str) || "".equals(str)) {
+            return null;
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+        return str;
     }
 }

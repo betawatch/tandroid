@@ -1,242 +1,304 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
+import android.widget.ImageView;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class w69 {
-    public static DecelerateInterpolator y;
-    public final View i;
-    public boolean k;
-    public boolean l;
-    public Drawable m;
-    public Drawable n;
-    public final Paint p;
-    public boolean s;
-    public long a = 0;
-    public float b = 0.0f;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public long e = 0;
-    public float f = 0.0f;
-    public final RectF g = new RectF();
-    public final RectF h = new RectF();
-    public float j = 1.0f;
-    public int o = -1;
-    public int q = gl.M(4.0f);
-    public Paint r = null;
-    public float t = 3000.0f;
-    private final Path u = new Path();
-    public final Matrix v = new Matrix();
-    public final PathMeasure w = new PathMeasure();
-    private final Path x = new Path();
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public class w69 extends ImageView {
+    public HashMap a;
+    public t69 b;
+    public u69 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public Integer h;
+    public boolean n;
 
-    public w69(View view) {
-        if (y == null) {
-            y = new DecelerateInterpolator();
+    public final void a() {
+        t69 t69Var = this.b;
+        if (t69Var != null) {
+            t69Var.stop();
         }
-        Paint paint = new Paint(1);
-        this.p = paint;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeWidth(gl.M(3.0f));
-        Paint paint2 = new Paint(1);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeWidth(gl.M(2.0f));
-        new Paint(1);
-        this.i = view;
+        u69 u69Var = this.c;
+        if (u69Var != null) {
+            u69Var.K();
+            this.c = null;
+        }
+        this.b = null;
+        setImageDrawable(null);
     }
 
-    public final void a(Canvas canvas) {
-        Paint paint;
-        Drawable drawable = this.n;
-        RectF rectF = this.g;
-        if (drawable != null) {
-            drawable.setAlpha((int) (this.j * 255.0f * 1.0f));
-            this.n.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            this.n.draw(canvas);
-        }
-        Drawable drawable2 = this.m;
-        if (drawable2 != null) {
-            if (this.n != null) {
-                drawable2.setAlpha((int) of4.z(1.0f, this.j, 255.0f, 1.0f));
-            } else {
-                drawable2.setAlpha(nr7.d4);
-            }
-            this.m.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            this.m.draw(canvas);
-        }
-        if (!this.k && !this.l) {
-            g(false);
+    public final boolean b() {
+        t69 t69Var = this.b;
+        return t69Var != null && t69Var.l0;
+    }
+
+    public final void d() {
+        t69 t69Var = this.b;
+        if (t69Var == null && this.c == null) {
             return;
         }
-        Paint paint2 = this.r;
-        if (paint2 != null) {
-            paint = paint2;
-        } else {
-            int i = this.o;
-            Paint paint3 = this.p;
-            paint3.setColor(i);
-            if (this.l) {
-                paint3.setAlpha((int) (this.j * 255.0f * 1.0f));
-            } else {
-                paint3.setAlpha(nr7.d4);
+        this.f = true;
+        if (this.e) {
+            if (t69Var != null) {
+                t69Var.start();
             }
-            paint = paint3;
+            u69 u69Var = this.c;
+            if (u69Var != null) {
+                u69Var.w0(false);
+            }
         }
-        float f = rectF.left;
-        float f2 = this.q;
-        float f3 = rectF.top + f2;
-        float f4 = rectF.right - f2;
-        float f5 = rectF.bottom - f2;
-        RectF rectF2 = this.h;
-        rectF2.set(f + f2, f3, f4, f5);
-        b(this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), canvas, paint, rectF2);
-        g(true);
     }
 
-    public final void b(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        if (!this.s) {
-            canvas.drawArc(rectF, f, f2, false, paint);
+    public final void e(int i, int i2, int i3) {
+        f(i, i2, i3, null);
+    }
+
+    public final void f(int i, int i2, int i3, int[] iArr) {
+        setAnimation(new t69(i, gl.M(i2), gl.M(i3), false, iArr));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0109  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x011c  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0137  */
+    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0121  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0113  */
+    /* JADX WARN: Type inference failed for: r1v2 */
+    /* JADX WARN: Type inference failed for: r1v3, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r1v6 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(int i, int i2, TLRPC.Document document) {
+        iq5 iq5Var;
+        String str;
+        ?? r1;
+        boolean z;
+        u69 u69Var = this.c;
+        if (u69Var != null) {
+            u69Var.K();
+            this.c = null;
+        }
+        if (document == null) {
             return;
         }
-        float height = rectF.height() * 0.32f;
-        if (Math.abs(f2) == 360.0f) {
-            canvas.drawRoundRect(rectF, height, height, paint);
-            return;
-        }
-        float f3 = ((((int) f) / 90) * 90) + 90;
-        float f4 = (-199.0f) + f3;
-        float f5 = ((f + f2) - f4) / 360.0f;
-        this.u.rewind();
-        this.u.addRoundRect(rectF, height, height, Path.Direction.CW);
-        Matrix matrix = this.v;
-        matrix.reset();
-        matrix.postRotate(f3, rectF.centerX(), rectF.centerY());
-        this.u.transform(matrix);
-        Path path = this.u;
-        PathMeasure pathMeasure = this.w;
-        pathMeasure.setPath(path, false);
-        float length = pathMeasure.getLength();
-        this.x.reset();
-        pathMeasure.getSegment(((f - f4) / 360.0f) * length, length * f5, this.x, true);
-        this.x.rLineTo(0.0f, 0.0f);
-        canvas.drawPath(this.x, paint);
-        if (f5 > 1.0f) {
-            b(f + 90.0f, f2 - 90.0f, canvas, paint, rectF);
-        }
-    }
-
-    public final void c() {
-        int M = gl.M(2.0f);
-        RectF rectF = this.g;
-        int i = ((int) rectF.left) - M;
-        int i2 = ((int) rectF.top) - M;
-        int i3 = M << 1;
-        this.i.invalidate(i, i2, ((int) rectF.right) + i3, ((int) rectF.bottom) + i3);
-    }
-
-    public final void d(Drawable drawable, boolean z, boolean z2) {
-        Drawable drawable2;
-        this.a = System.currentTimeMillis();
-        if (!z2 || (drawable2 = this.m) == drawable) {
-            this.n = null;
-            this.l = false;
+        u69 u69Var2 = new u69(this);
+        this.c = u69Var2;
+        u69Var2.A1 = true;
+        String str2 = document.localThumbPath;
+        if (str2 != null) {
+            iq5Var = iq5.g(str2);
+            str = nf4.n(i, i2, "_");
         } else {
-            this.n = drawable2;
-            this.l = this.k;
-            this.j = 1.0f;
-            e(z2, 1.0f);
+            iq5Var = null;
+            str = null;
         }
-        this.k = z;
-        this.m = drawable;
-        if (z2) {
-            c();
+        TLRPC.PhotoSize x = ud4.x(document.thumbs, 90, false, null, false);
+        if (this.n) {
+            this.c.Y(iq5.b(document), i + "_" + i2 + "_lastframe", iq5.c(x, document), nf4.n(i, i2, "_"), iq5Var, str, null, 0L, null, document, 1);
         } else {
-            this.i.invalidate();
-        }
-    }
-
-    public final void e(boolean z, float f) {
-        if (f != 1.0f && this.j != 0.0f && this.n != null) {
-            this.j = 0.0f;
-            this.n = null;
-        }
-        if (z) {
-            float f2 = this.f;
-            if (f2 > f) {
-                this.f = f;
-                f2 = f;
-            }
-            this.d = f2;
-        } else {
-            this.f = f;
-            this.d = f;
-        }
-        this.c = f;
-        this.e = 0L;
-        c();
-    }
-
-    public final void f(int i, int i2, int i3, int i4) {
-        this.g.set(i, i2, i3, i4);
-    }
-
-    public final void g(boolean z) {
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        this.a = currentTimeMillis;
-        if (!z) {
-            if (this.n != null) {
-                float f = this.j - (j / 200.0f);
-                this.j = f;
-                if (f <= 0.0f) {
-                    this.j = 0.0f;
-                    this.n = null;
+            if (!"video/webm".equals(document.mime_type)) {
+                jlb d = rq3.d(document.thumbs, etb.m6, 0.2f, false);
+                if (d != null) {
+                    d.e = 512;
+                    d.f = 512;
                 }
-                c();
+                r1 = 0;
+                this.c.Y(iq5.b(document), i + "_" + i2 + "", iq5.c(x, document), nf4.n(i, i2, "_"), iq5Var, str, d, 0L, null, document, 1);
+                u69 u69Var3 = this.c;
+                u69Var3.S0 = true;
+                u69Var3.p0(this);
+                z = this.d;
+                u69 u69Var4 = this.c;
+                if (z) {
+                    u69Var4.M(r1);
+                } else {
+                    u69Var4.M(1);
+                    u69 u69Var5 = this.c;
+                    u69Var5.v0 = true;
+                    u69Var5.u0 = true;
+                }
+                u69 u69Var6 = this.c;
+                Integer num = this.h;
+                u69Var6.m0(num == null ? num.intValue() : 7);
+                this.c.C1 = r1;
+                setImageDrawable(new v69(this, i, i2));
+                if (this.e) {
+                    return;
+                }
+                this.c.I();
                 return;
             }
-            return;
-        }
-        if (this.f != 1.0f) {
-            this.b = ((360 * j) / this.t) + this.b;
-            float f2 = this.c;
-            float f3 = this.d;
-            float f4 = f2 - f3;
-            if (f4 > 0.0f) {
-                long j2 = this.e + j;
-                this.e = j2;
-                if (j2 >= 300) {
-                    this.f = f2;
-                    this.d = f2;
-                    this.e = 0L;
-                } else {
-                    this.f = (y.getInterpolation(j2 / 300.0f) * f4) + f3;
-                }
+            u69 u69Var7 = this.c;
+            iq5 b = iq5.b(document);
+            String str3 = i + "_" + i2 + "_g";
+            if (iq5Var == null) {
+                iq5Var = iq5.c(x, document);
             }
-            c();
+            u69Var7.Z(b, str3, iq5Var, str, null, document.size, null, document, 1);
         }
-        if (this.f < 1.0f || this.n == null) {
+        r1 = 0;
+        u69 u69Var32 = this.c;
+        u69Var32.S0 = true;
+        u69Var32.p0(this);
+        z = this.d;
+        u69 u69Var42 = this.c;
+        if (z) {
+        }
+        u69 u69Var62 = this.c;
+        Integer num2 = this.h;
+        u69Var62.m0(num2 == null ? num2.intValue() : 7);
+        this.c.C1 = r1;
+        setImageDrawable(new v69(this, i, i2));
+        if (this.e) {
+        }
+    }
+
+    public t69 getAnimatedDrawable() {
+        return this.b;
+    }
+
+    public ImageReceiver getImageReceiver() {
+        return this.c;
+    }
+
+    public final void h(int i, String str) {
+        HashMap hashMap = this.a;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            this.a = hashMap;
+        }
+        hashMap.put(str, Integer.valueOf(i));
+        t69 t69Var = this.b;
+        if (t69Var != null) {
+            t69Var.L(i, str);
+        }
+    }
+
+    public final void i() {
+        t69 t69Var = this.b;
+        if (t69Var == null && this.c == null) {
             return;
         }
-        float f5 = this.j - (j / 200.0f);
-        this.j = f5;
-        if (f5 <= 0.0f) {
-            this.j = 0.0f;
-            this.n = null;
+        this.f = false;
+        if (this.e) {
+            if (t69Var != null) {
+                t69Var.stop();
+            }
+            u69 u69Var = this.c;
+            if (u69Var != null) {
+                u69Var.x0();
+            }
         }
-        c();
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+        u69 u69Var = this.c;
+        if (u69Var != null) {
+            u69Var.I();
+            if (this.f) {
+                this.c.w0(false);
+            }
+        }
+        t69 t69Var = this.b;
+        if (t69Var != null) {
+            t69Var.setCallback(this);
+            if (this.f) {
+                this.b.start();
+            }
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+        t69 t69Var = this.b;
+        if (t69Var != null) {
+            t69Var.stop();
+        }
+        u69 u69Var = this.c;
+        if (u69Var != null) {
+            u69Var.K();
+        }
+    }
+
+    public void setAnimation(t69 t69Var) {
+        if (this.b == t69Var) {
+            return;
+        }
+        u69 u69Var = this.c;
+        if (u69Var != null) {
+            u69Var.K();
+            this.c = null;
+        }
+        this.b = t69Var;
+        t69Var.M(this);
+        if (this.d) {
+            this.b.F(1);
+        }
+        HashMap hashMap = this.a;
+        if (hashMap != null) {
+            this.b.a0 = true;
+            for (Map.Entry entry : hashMap.entrySet()) {
+                t69 t69Var2 = this.b;
+                String str = (String) entry.getKey();
+                Integer num = (Integer) entry.getValue();
+                num.getClass();
+                t69Var2.s.put(str, num);
+                t69Var2.B();
+            }
+            this.b.j();
+        }
+        this.b.E(true);
+        setImageDrawable(this.b);
+    }
+
+    public void setAutoRepeat(boolean z) {
+        this.d = z;
+    }
+
+    @Override // android.widget.ImageView
+    public void setImageResource(int i) {
+        super.setImageResource(i);
+        this.b = null;
+    }
+
+    public void setLayerNum(Integer num) {
+        this.h = num;
+        u69 u69Var = this.c;
+        if (u69Var != null) {
+            u69Var.m0(num.intValue());
+        }
+    }
+
+    public void setOnAnimationEndListener(Runnable runnable) {
+        t69 t69Var = this.b;
+        if (t69Var != null) {
+            t69Var.u0 = runnable;
+        }
+    }
+
+    public void setOnlyLastFrame(boolean z) {
+        this.n = z;
+    }
+
+    public void setProgress(float f) {
+        t69 t69Var = this.b;
+        if (t69Var != null) {
+            t69Var.O(true, f);
+        }
+    }
+
+    public void c() {
     }
 }

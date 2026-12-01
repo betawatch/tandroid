@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class z3f implements gv7 {
-    public static final z3f a = new z3f();
+public final class z3f {
+    public final mbf a;
+    public final o3f b;
+    public final d3f c;
+    public final k7f d;
+    public final z6f e;
+    public final xzd f;
 
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ z3f(dp dpVar) {
+        this.a = (mbf) dpVar.a;
+        this.b = (o3f) dpVar.b;
+        this.c = (d3f) dpVar.c;
+        this.d = (k7f) dpVar.d;
+        this.e = (z6f) dpVar.e;
+        this.f = (xzd) dpVar.f;
     }
 }

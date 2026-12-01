@@ -13,14 +13,14 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class b {
     public boolean i;
     public boolean j;
     public boolean l;
     public final /* synthetic */ c n;
-    public final n7c a = new n7c();
+    public final p7c a = new p7c();
     public final ArrayList b = new ArrayList();
     public final ArrayList c = new ArrayList();
     public final HashSet d = new HashSet();
@@ -50,7 +50,7 @@ public final class b {
         if (TextUtils.isEmpty(optString) || TextUtils.isEmpty(optString2)) {
             return null;
         }
-        return of4.q(optString, ":", optString2);
+        return nf4.q(optString, ":", optString2);
     }
 
     public final void a() {
@@ -281,7 +281,7 @@ public final class b {
         gettransactions.limit = 10;
         gettransactions.offset = "";
         this.j = true;
-        this.k = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new hc((byte) 0), new t55(this, gettransactions, (byte) 1));
+        this.k = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new hc((byte) 0), new s55(this, gettransactions, (byte) 1));
     }
 
     public final void i() {
@@ -295,21 +295,21 @@ public final class b {
         gettransactions.offset = this.h;
         this.l = true;
         byte b = 0;
-        this.m = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new hc(b), new t55(this, gettransactions, b));
+        this.m = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new hc(b), new s55(this, gettransactions, b));
     }
 
     public final void j() {
         c cVar = this.n;
-        nr7.f(cVar.a).k(nr7.d4, this, cVar);
+        or7.f(cVar.a).k(or7.d4, this, cVar);
     }
 
     public final void l() {
         int i;
         TL_wallet.WalletTransactionPeer walletTransactionPeer;
         String str;
-        n7c n7cVar = this.a;
-        HashMap hashMap = n7cVar.b;
-        HashSet hashSet = n7cVar.a;
+        p7c p7cVar = this.a;
+        HashMap hashMap = p7cVar.b;
+        HashSet hashSet = p7cVar.a;
         c cVar = this.n;
         ArrayList arrayList = cVar.p;
         cVar.v0(arrayList);
@@ -337,9 +337,9 @@ public final class b {
                             wallettransaction2.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
                         }
                         arrayList.remove(size);
-                        w55 w55Var = (w55) cVar.u.remove(wallettransaction);
-                        if (w55Var != null) {
-                            w55Var.c();
+                        v55 v55Var = (v55) cVar.u.remove(wallettransaction);
+                        if (v55Var != null) {
+                            v55Var.c();
                         }
                     }
                 }
@@ -372,6 +372,6 @@ public final class b {
             }
         }
         hashMap.clear();
-        n7cVar.b(4, new ArrayList(hashSet));
+        p7cVar.b(4, new ArrayList(hashSet));
     }
 }

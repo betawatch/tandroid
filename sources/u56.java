@@ -1,97 +1,152 @@
 // default package
 
-import java.io.OutputStream;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class u56 extends OutputStream {
-    public final /* synthetic */ byte a;
-    public long b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class u56 extends Drawable {
+    public static final Paint k = new Paint();
+    public static TextPaint l;
+    public static TextPaint m;
+    public static TextPaint n;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
+    public final boolean g;
+    public final TextPaint h;
+    public final atb j;
+    public final RectF a = new RectF();
+    public final StringBuilder f = new StringBuilder(5);
+    public float i = 1.0f;
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        int i3;
-        int length;
-        int i4;
-        int length2;
-        int i5;
-        int length3;
-        int i6;
-        int length4;
-        int i7;
-        switch (this.a) {
-            case 0:
-                if (i < 0 || i > bArr.length || i2 < 0 || (i3 = i + i2) > bArr.length || i3 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 1:
-                if (i < 0 || i > (length = bArr.length) || i2 < 0 || (i4 = i + i2) > length || i4 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 2:
-                if (i < 0 || i > (length2 = bArr.length) || i2 < 0 || (i5 = i + i2) > length2 || i5 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            case 3:
-                if (i < 0 || i > (length3 = bArr.length) || i2 < 0 || (i6 = i + i2) > length3 || i6 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
-            default:
-                if (i < 0 || i > (length4 = bArr.length) || i2 < 0 || (i7 = i + i2) > length4 || i7 < 0) {
-                    throw new IndexOutOfBoundsException();
-                }
-                this.b += i2;
-                return;
+    /* JADX WARN: Multi-variable type inference failed */
+    public u56(int i, atb atbVar) {
+        this.g = i;
+        this.j = atbVar;
+        if (i == 0) {
+            TextPaint textPaint = l;
+            if (textPaint == null) {
+                textPaint = new TextPaint(1);
+                l = textPaint;
+            }
+            textPaint.setTextSize(gl.M(28.0f));
+            k.setColor(etb.v0(etb.Ai, atbVar));
+            l.setColor(etb.v0(etb.Bi, atbVar));
+            this.h = l;
+            return;
+        }
+        if (i == 1) {
+            TextPaint textPaint2 = m;
+            if (textPaint2 == null) {
+                textPaint2 = new TextPaint(1);
+                m = textPaint2;
+            }
+            textPaint2.setColor(-1);
+            m.setTextSize(gl.M(13.0f));
+            m.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
+            this.h = m;
+            return;
+        }
+        TextPaint textPaint3 = n;
+        if (textPaint3 == null) {
+            textPaint3 = new TextPaint(1);
+            n = textPaint3;
+        }
+        textPaint3.setColor(-1);
+        n.setTextSize(etb.d3.getTextSize() * 0.75f);
+        n.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
+        this.h = n;
+    }
+
+    public final void a(String str) {
+        StringBuilder sb = this.f;
+        sb.setLength(0);
+        if (str != null && str.length() > 0) {
+            sb.append(str.substring(0, 1));
+        }
+        if (sb.length() <= 0) {
+            this.b = null;
+            return;
+        }
+        try {
+            StaticLayout staticLayout = new StaticLayout(sb.toString().toUpperCase(), this.h, gl.M(100.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.b = staticLayout;
+            if (staticLayout.getLineCount() > 0) {
+                this.e = this.b.getLineLeft(0);
+                this.c = this.b.getLineWidth(0);
+                this.d = this.b.getLineBottom(0);
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
     }
 
-    @Override // java.io.OutputStream
-    public final void write(byte[] bArr) {
-        switch (this.a) {
-            case 0:
-                this.b += bArr.length;
-                break;
-            case 1:
-                this.b += bArr.length;
-                break;
-            case 2:
-                this.b += bArr.length;
-                break;
-            case 3:
-                this.b += bArr.length;
-                break;
-            default:
-                this.b += bArr.length;
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds == null) {
+            return;
         }
+        if (!this.g) {
+            int i = etb.Ai;
+            atb atbVar = this.j;
+            int v0 = etb.v0(i, atbVar);
+            Paint paint = k;
+            paint.setColor(v0);
+            this.h.setColor(etb.v0(etb.Bi, atbVar));
+            float f = bounds.left;
+            float f2 = bounds.top;
+            float f3 = bounds.right;
+            float f4 = bounds.bottom;
+            RectF rectF = this.a;
+            rectF.set(f, f2, f3, f4);
+            canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), paint);
+        }
+        canvas.save();
+        float f5 = this.i;
+        if (f5 != 1.0f) {
+            canvas.scale(f5, f5, bounds.centerX(), bounds.centerY());
+        }
+        if (this.b != null) {
+            float width = bounds.width();
+            canvas.translate(pp1.z(width, this.c, 2.0f, bounds.left) - this.e, pp1.z(width, this.d, 2.0f, bounds.top));
+            this.b.draw(canvas);
+        }
+        canvas.restore();
     }
 
-    @Override // java.io.OutputStream
-    public final void write(int i) {
-        switch (this.a) {
-            case 0:
-                this.b++;
-                break;
-            case 1:
-                this.b++;
-                break;
-            case 2:
-                this.b++;
-                break;
-            case 3:
-                this.b++;
-                break;
-            default:
-                this.b++;
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h.setAlpha(i);
+        k.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

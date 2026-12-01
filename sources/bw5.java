@@ -1,27 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class bw5 extends yfc {
-    public final TextView c0;
-    public final TextView d0;
+public final class bw5 extends nqb {
+    public final /* synthetic */ cw5 E;
+    public final lv3 x;
+    public boolean y;
 
-    public bw5(Context context) {
-        super(context, 6, 0, true);
-        LinearLayout i = mm9.i(context, 1);
-        TextView textView = new TextView(context);
-        this.c0 = textView;
-        of4.x(textView, ctb.G6, null, 1, 16.0f);
-        i.addView(textView, uxe.r(-2, -2, 5));
-        TextView textView2 = new TextView(context);
-        this.d0 = textView2;
-        aub.X(textView2, ctb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        i.addView(textView2, uxe.t(-2, -2, 5, 0, 1, 0, 0));
-        addView(i, uxe.d(-2, -2.0f, (ve6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bw5(cw5 cw5Var, Context context) {
+        super(context);
+        this.E = cw5Var;
+        this.x = new lv3(this, (byte) 18);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        lv3 lv3Var = this.x;
+        gl.r(lv3Var);
+        if (this.y) {
+            gl.e3(lv3Var, 500L);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        gl.r(this.x);
     }
 }

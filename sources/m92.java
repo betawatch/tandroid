@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class m92 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,10 +28,10 @@ public final /* synthetic */ class m92 implements Runnable {
             case 3:
                 if (u92Var.Q && !u92Var.P) {
                     u92Var.P = true;
-                    nr7.e().k(99, 512);
+                    or7.e().k(99, 512);
                     u92Var.c.setVisibility(0);
                     u92Var.c.setLayerType(2, null);
-                    u92Var.i0(u92Var.R.e);
+                    u92Var.j0(u92Var.R.e);
                     u92Var.R.a(true, true);
                     break;
                 }
@@ -40,10 +40,10 @@ public final /* synthetic */ class m92 implements Runnable {
                 y01.u(u92Var.getParentActivity(), "https://t.me/stickers");
                 break;
             case 5:
-                y01.u(u92Var.getParentActivity(), ve6.M0(2131752373, null));
+                y01.u(u92Var.getParentActivity(), ue6.M0(2131752373, null));
                 break;
             default:
-                u92Var.d0(false);
+                u92Var.e0(false);
                 break;
         }
     }

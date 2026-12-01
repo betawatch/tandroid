@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ia extends soe {
+public final class ia extends toe {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ia extends soe {
         this.c = arrayList2;
     }
 
-    @Override // soe
+    @Override // toe
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ia extends soe {
         }
     }
 
-    @Override // soe
+    @Override // toe
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ia extends soe {
                 }
                 return false;
             default:
-                n5c n5cVar = (n5c) this.b.get(i);
-                n5c n5cVar2 = (n5c) this.c.get(i2);
-                return n5cVar.a == n5cVar2.a && Objects.equals(n5cVar.b, n5cVar2.b);
+                p5c p5cVar = (p5c) this.b.get(i);
+                p5c p5cVar2 = (p5c) this.c.get(i2);
+                return p5cVar.a == p5cVar2.a && Objects.equals(p5cVar.b, p5cVar2.b);
         }
     }
 
-    @Override // soe
+    @Override // toe
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // soe
+    @Override // toe
     public final int d() {
         switch (this.a) {
         }

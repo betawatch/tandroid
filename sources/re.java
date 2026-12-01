@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class re implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,7 +26,7 @@ public final /* synthetic */ class re implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         e Q;
-        bq3 bq3Var;
+        aq3 aq3Var;
         byte b = this.a;
         byte b2 = 1;
         int i = 0;
@@ -54,40 +54,40 @@ public final /* synthetic */ class re implements Runnable {
                 }
                 return;
             case 4:
-                cq3 cq3Var = cq3.k;
-                cq3Var.getClass();
+                bq3 bq3Var = bq3.k;
+                bq3Var.getClass();
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
                     Runnable runnable = (Runnable) arrayList.get(i2);
                     if (runnable != null) {
-                        if (!cq3Var.c.isEmpty() && (cq3Var.g / 2 <= cq3Var.c.size() || (cq3Var.a.isEmpty() && cq3Var.e >= cq3Var.d))) {
-                            bq3Var = (bq3) cq3Var.c.remove(0);
-                        } else if (cq3Var.a.isEmpty()) {
-                            bq3Var = new bq3("DispatchQueuePoolThreadSafety_" + cq3Var.f + "_" + Utilities.b.nextInt(), true);
-                            bq3Var.setPriority(10);
-                            cq3Var.e = cq3Var.e + 1;
+                        if (!bq3Var.c.isEmpty() && (bq3Var.g / 2 <= bq3Var.c.size() || (bq3Var.a.isEmpty() && bq3Var.e >= bq3Var.d))) {
+                            aq3Var = (aq3) bq3Var.c.remove(0);
+                        } else if (bq3Var.a.isEmpty()) {
+                            aq3Var = new aq3("DispatchQueuePoolThreadSafety_" + bq3Var.f + "_" + Utilities.b.nextInt(), true);
+                            aq3Var.setPriority(10);
+                            bq3Var.e = bq3Var.e + 1;
                         } else {
-                            bq3Var = (bq3) cq3Var.a.remove(0);
+                            aq3Var = (aq3) bq3Var.a.remove(0);
                         }
-                        if (!cq3Var.h) {
-                            Utilities.e.d(cq3Var.i, 30000L);
-                            cq3Var.h = true;
+                        if (!bq3Var.h) {
+                            Utilities.e.d(bq3Var.i, 30000L);
+                            bq3Var.h = true;
                         }
-                        cq3Var.g++;
-                        cq3Var.c.add(bq3Var);
-                        cq3Var.b.put(bq3Var.index, cq3Var.b.get(bq3Var.index, 0) + 1);
-                        if (sl5.b) {
-                            bq3Var.setPriority(1);
-                        } else if (bq3Var.getPriority() != 10) {
-                            bq3Var.setPriority(10);
+                        bq3Var.g++;
+                        bq3Var.c.add(aq3Var);
+                        bq3Var.b.put(aq3Var.index, bq3Var.b.get(aq3Var.index, 0) + 1);
+                        if (rl5.b) {
+                            aq3Var.setPriority(1);
+                        } else if (aq3Var.getPriority() != 10) {
+                            aq3Var.setPriority(10);
                         }
-                        bq3Var.postRunnable(new kw2(cq3Var, runnable, bq3Var, (byte) 12));
+                        aq3Var.postRunnable(new kw2(bq3Var, runnable, aq3Var, (byte) 12));
                     }
                 }
                 arrayList.clear();
                 gl.d3(new re(arrayList, (byte) 5));
                 return;
             case 5:
-                cq3.l.add(arrayList);
+                bq3.l.add(arrayList);
                 return;
             case 6:
                 AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(a.b);
@@ -97,12 +97,12 @@ public final /* synthetic */ class re implements Runnable {
                 }
                 return;
             case 7:
-                nr7.e().k(nr7.h4, arrayList);
+                or7.e().k(or7.h4, arrayList);
                 return;
             case 8:
-                d08.h = arrayList;
-                d08.i = false;
-                nr7.e().k(nr7.F5, new Object[0]);
+                e08.h = arrayList;
+                e08.i = false;
+                or7.e().k(or7.F5, new Object[0]);
                 return;
             default:
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
@@ -121,7 +121,7 @@ public final /* synthetic */ class re implements Runnable {
                 try {
                     bitmap.recycle();
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                 }
             }
             i++;

@@ -12,7 +12,7 @@ import android.view.Choreographer;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class gm7 implements Choreographer.FrameCallback {
     public static final LinearGradient E;
@@ -46,7 +46,7 @@ public final class gm7 implements Choreographer.FrameCallback {
             if (i < 0 || i >= lineCount) {
                 return;
             }
-            fm7 hp6Var = fm7Var != null ? fm7Var : new hp6(layout, (byte) 13);
+            fm7 gp6Var = fm7Var != null ? fm7Var : new gp6(layout, (byte) 13);
             int width = layout.getWidth();
             layout.getHeight();
             int lineTop = layout.getLineTop(i);
@@ -54,7 +54,7 @@ public final class gm7 implements Choreographer.FrameCallback {
             if (lineTop > 0) {
                 canvas.save();
                 canvas.clipRect(0.0f, 0.0f, width, lineTop);
-                hp6Var.b(canvas);
+                gp6Var.a(canvas);
                 canvas.restore();
             }
             float lineLeft = layout.getLineLeft(i);
@@ -64,13 +64,13 @@ public final class gm7 implements Choreographer.FrameCallback {
             if (max > min) {
                 int paragraphDirection = layout.getParagraphDirection(i);
                 float f2 = max - min;
-                float a = aze.a(f, 0.0f, f2);
+                float a = bze.a(f, 0.0f, f2);
                 float f3 = a / f2;
                 if (a > 0.0f) {
                     if (a >= f2) {
                         canvas.save();
                         canvas.clipRect(0.0f, lineTop, width, lineBottom);
-                        hp6Var.b(canvas);
+                        gp6Var.a(canvas);
                         canvas.restore();
                         return;
                     }
@@ -80,7 +80,7 @@ public final class gm7 implements Choreographer.FrameCallback {
                     int saveLayer = canvas.saveLayer(min, f4, max, f5, null);
                     canvas.save();
                     canvas.clipRect(min, f4, max, f5);
-                    hp6Var.b(canvas);
+                    gp6Var.a(canvas);
                     canvas.restore();
                     Matrix matrix = F;
                     matrix.reset();
@@ -431,7 +431,7 @@ public final class gm7 implements Choreographer.FrameCallback {
                     if (arrayList2.size() > this.b.size()) {
                         break;
                     } else {
-                        of4.w(1, arrayList2);
+                        nf4.w(1, arrayList2);
                     }
                 }
                 size = arrayList2.size();
@@ -472,7 +472,7 @@ public final class gm7 implements Choreographer.FrameCallback {
             arrayList2 = this.c;
             if (arrayList2.size() > this.b.size()) {
             }
-            of4.w(1, arrayList2);
+            nf4.w(1, arrayList2);
         }
         size = arrayList2.size();
         while (true) {

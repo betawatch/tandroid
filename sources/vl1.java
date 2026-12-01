@@ -3,7 +3,7 @@
 import android.net.Uri;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vl1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,24 +27,24 @@ public final /* synthetic */ class vl1 implements Runnable {
                     ov1Var.getMessagesController().M4(str, ov1Var.f);
                     break;
                 } else {
-                    ov1Var.getSendMessagesHelper().q0(lca.b("/start", ov1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    ov1Var.getSendMessagesHelper().q0(mca.b("/start", ov1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
                     break;
                 }
                 break;
             case 1:
-                this.b.Aa(this.c);
+                this.b.Ba(this.c);
                 break;
             case 2:
-                this.b.U8(this.c);
+                this.b.V8(this.c);
                 break;
             case 3:
-                this.b.ra(this.c, false);
+                this.b.sa(this.c, false);
                 break;
             case 4:
                 ov1 ov1Var2 = this.b;
                 String str2 = this.c;
                 ov1Var2.getClass();
-                ov1Var2.presentFragment(new nzc(str2));
+                ov1Var2.presentFragment(new pzc(str2));
                 break;
             case 5:
                 ov1 ov1Var3 = this.b;
@@ -63,10 +63,10 @@ public final /* synthetic */ class vl1 implements Runnable {
             case 7:
                 ov1 ov1Var4 = this.b;
                 gl.g(this.c);
-                p31.b0(ov1Var4).i(ve6.M0(2131747014, null)).j();
+                p31.b0(ov1Var4).i(ue6.M0(2131747012, null)).j();
                 break;
             case 8:
-                this.b.V8(this.c);
+                this.b.W8(this.c);
                 break;
             case 9:
                 y01.u(this.b.getParentActivity(), "tel:".concat(this.c));
@@ -74,7 +74,7 @@ public final /* synthetic */ class vl1 implements Runnable {
             case 10:
                 ov1 ov1Var5 = this.b;
                 gl.g(this.c);
-                p31.b0(ov1Var5).i(ve6.M0(2131747014, null)).j();
+                p31.b0(ov1Var5).i(ue6.M0(2131747012, null)).j();
                 break;
             default:
                 y01.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));

@@ -1,27 +1,31 @@
 // default package
 
-import android.media.VolumeProvider;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class ntc extends VolumeProvider {
-    public final /* synthetic */ xz3 a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class ntc extends AnimatorListenerAdapter {
+    public final /* synthetic */ otc a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ntc(xz3 xz3Var, int i, int i2, int i3, String str) {
-        super(i, i2, i3, str);
-        this.a = xz3Var;
+    public ntc(otc otcVar) {
+        this.a = otcVar;
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onAdjustVolume(int i) {
-        xz3 xz3Var = this.a;
-        ((q25) ((vn3) xz3Var.f).d).a.post(new o25(xz3Var, i, (byte) 1));
-    }
-
-    @Override // android.media.VolumeProvider
-    public final void onSetVolumeTo(int i) {
-        xz3 xz3Var = this.a;
-        ((q25) ((vn3) xz3Var.f).d).a.post(new o25(xz3Var, i, (byte) 0));
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator, boolean z) {
+        otc otcVar = this.a;
+        otcVar.e = otcVar.c;
+        otcVar.f = otcVar.d;
+        SecureRandom secureRandom = Utilities.b;
+        otcVar.c = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
+        otcVar.d = gl.M(12.0f) + secureRandom.nextInt(gl.M(16.0f));
+        ValueAnimator valueAnimator = otcVar.b;
+        if (valueAnimator != null) {
+            valueAnimator.start();
+        }
     }
 }

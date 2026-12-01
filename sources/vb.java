@@ -7,48 +7,48 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class vb extends oec {
+public final class vb extends qec {
     public final /* synthetic */ byte Q;
     public final /* synthetic */ Object R;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vb(KeyEvent.Callback callback, tb9 tb9Var, Context context, int i, lhc lhcVar, ysb ysbVar, byte b) {
-        super(tb9Var, context, i, 0, false, lhcVar, ysbVar);
+    public /* synthetic */ vb(KeyEvent.Callback callback, ub9 ub9Var, Context context, int i, ohc ohcVar, atb atbVar, byte b) {
+        super(ub9Var, context, i, 0, false, ohcVar, atbVar);
         this.Q = b;
         this.R = callback;
     }
 
-    @Override // oec, bc9
-    public final void t(yc9 yc9Var, int i) {
-        oc6 oc6Var;
-        tc6 tc6Var;
+    @Override // qec, cc9
+    public final void t(zc9 zc9Var, int i) {
+        nc6 nc6Var;
+        sc6 sc6Var;
         switch (this.Q) {
             case 2:
-                super.t(yc9Var, i);
-                k98 k98Var = (k98) this.R;
-                if (k98Var.E) {
-                    View view = yc9Var.a;
-                    if ((view instanceof oc6) && (tc6Var = (oc6Var = (oc6) view).L) != null && tc6Var.a == k98Var.y) {
-                        oc6Var.a();
-                        k98Var.E = false;
+                super.t(zc9Var, i);
+                l98 l98Var = (l98) this.R;
+                if (l98Var.E) {
+                    View view = zc9Var.a;
+                    if ((view instanceof nc6) && (sc6Var = (nc6Var = (nc6) view).L) != null && sc6Var.a == l98Var.y) {
+                        nc6Var.a();
+                        l98Var.E = false;
                         break;
                     }
                 }
                 break;
             default:
-                super.t(yc9Var, i);
+                super.t(zc9Var, i);
                 break;
         }
     }
 
-    @Override // oec, bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        ysb ysbVar;
-        ysb ysbVar2;
-        ysb ysbVar3;
-        ysb ysbVar4;
+    @Override // qec, cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        atb atbVar;
+        atb atbVar2;
+        atb atbVar3;
+        atb atbVar4;
         byte b = this.Q;
         Object obj = this.R;
         switch (b) {
@@ -58,10 +58,10 @@ public final class vb extends oec {
                     break;
                 } else {
                     Activity parentActivity = bcVar.getParentActivity();
-                    int i2 = ctb.L6;
-                    ysbVar = ((e) bcVar).resourceProvider;
-                    mi5 mi5Var = new mi5(parentActivity, i2, 21, 0, false, ysbVar);
-                    mi5Var.setHeight(25);
+                    int i2 = etb.L6;
+                    atbVar = ((e) bcVar).resourceProvider;
+                    li5 li5Var = new li5(parentActivity, i2, 21, 0, false, atbVar);
+                    li5Var.setHeight(25);
                     break;
                 }
             case 1:
@@ -70,10 +70,10 @@ public final class vb extends oec {
                     break;
                 } else {
                     Activity parentActivity2 = bh1Var.getParentActivity();
-                    int i3 = ctb.L6;
-                    ysbVar2 = ((e) bh1Var).resourceProvider;
-                    mi5 mi5Var2 = new mi5(parentActivity2, i3, 21, 0, false, ysbVar2);
-                    mi5Var2.setHeight(25);
+                    int i3 = etb.L6;
+                    atbVar2 = ((e) bh1Var).resourceProvider;
+                    li5 li5Var2 = new li5(parentActivity2, i3, 21, 0, false, atbVar2);
+                    li5Var2.setHeight(25);
                     break;
                 }
             case 3:
@@ -88,60 +88,60 @@ public final class vb extends oec {
                     break;
                 }
             case 4:
-                l4b l4bVar = (l4b) obj;
+                m4b m4bVar = (m4b) obj;
                 if (i != 42) {
                     break;
                 } else {
-                    Activity parentActivity3 = l4bVar.getParentActivity();
-                    int i4 = ctb.L6;
-                    ysbVar3 = ((e) l4bVar).resourceProvider;
-                    mi5 mi5Var3 = new mi5(parentActivity3, i4, 21, 0, false, ysbVar3);
-                    mi5Var3.setHeight(25);
+                    Activity parentActivity3 = m4bVar.getParentActivity();
+                    int i4 = etb.L6;
+                    atbVar3 = ((e) m4bVar).resourceProvider;
+                    li5 li5Var3 = new li5(parentActivity3, i4, 21, 0, false, atbVar3);
+                    li5Var3.setHeight(25);
                     break;
                 }
             case 5:
-                vmb vmbVar = (vmb) obj;
+                wmb wmbVar = (wmb) obj;
                 if (i != 42) {
                     break;
                 } else {
-                    Activity parentActivity4 = vmbVar.getParentActivity();
-                    int i5 = ctb.L6;
-                    ysbVar4 = ((e) vmbVar).resourceProvider;
-                    mi5 mi5Var4 = new mi5(parentActivity4, i5, 21, 0, false, ysbVar4);
-                    mi5Var4.setHeight(25);
+                    Activity parentActivity4 = wmbVar.getParentActivity();
+                    int i5 = etb.L6;
+                    atbVar4 = ((e) wmbVar).resourceProvider;
+                    li5 li5Var4 = new li5(parentActivity4, i5, 21, 0, false, atbVar4);
+                    li5Var4.setHeight(25);
                     break;
                 }
         }
         return super.x(viewGroup, i);
     }
 
-    @Override // oec, bc9
-    public final void y(yc9 yc9Var) {
-        oc6 oc6Var;
-        tc6 tc6Var;
+    @Override // qec, cc9
+    public final void y(zc9 zc9Var) {
+        nc6 nc6Var;
+        sc6 sc6Var;
         switch (this.Q) {
             case 2:
-                super.y(yc9Var);
-                k98 k98Var = (k98) this.R;
-                if (k98Var.E) {
-                    View view = yc9Var.a;
-                    if ((view instanceof oc6) && (tc6Var = (oc6Var = (oc6) view).L) != null && tc6Var.a == k98Var.y) {
-                        oc6Var.a();
-                        k98Var.E = false;
+                super.y(zc9Var);
+                l98 l98Var = (l98) this.R;
+                if (l98Var.E) {
+                    View view = zc9Var.a;
+                    if ((view instanceof nc6) && (sc6Var = (nc6Var = (nc6) view).L) != null && sc6Var.a == l98Var.y) {
+                        nc6Var.a();
+                        l98Var.E = false;
                         break;
                     }
                 }
                 break;
             default:
-                super.y(yc9Var);
+                super.y(zc9Var);
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vb(c45 c45Var, tb9 tb9Var, Activity activity, int i, int i2, lhc lhcVar, ysb ysbVar, byte b) {
-        super(tb9Var, activity, i, i2, true, lhcVar, ysbVar);
+    public /* synthetic */ vb(b45 b45Var, ub9 ub9Var, Activity activity, int i, int i2, ohc ohcVar, atb atbVar, byte b) {
+        super(ub9Var, activity, i, i2, true, ohcVar, atbVar);
         this.Q = b;
-        this.R = c45Var;
+        this.R = b45Var;
     }
 }

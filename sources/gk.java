@@ -6,7 +6,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gk implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,10 +24,10 @@ public final /* synthetic */ class gk implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = bgc.t0;
+                    int i = dgc.t0;
                     a.v();
                     byte b2 = 0;
-                    if (!gl.o2(false) && !vja.B) {
+                    if (!gl.o2(false) && !wja.B) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
@@ -41,13 +41,13 @@ public final /* synthetic */ class gk implements Runnable {
                                 if (stringExtra2 != null) {
                                     Utilities.h.c(new uv2(stringExtra2, b2));
                                 }
-                                nca.B(i).q0(lca.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                oca.B(i).q0(mca.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 break;
                             }
                         }
                     }
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
                 break;

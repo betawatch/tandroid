@@ -1,26 +1,15 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ry8 extends wza {
-    public final /* synthetic */ byte u3;
-    public final /* synthetic */ sy8 v3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ry8(sy8 sy8Var, Context context, int i, long j, ysb ysbVar, byte b) {
-        super(context, i, j, ysbVar, null);
-        this.u3 = b;
-        this.v3 = sy8Var;
+public final class ry8 extends vl {
+    @Override // vl, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
     }
 
-    @Override // wza, yx0, kg0
-    public final p31 j() {
-        byte b = this.u3;
-        sy8 sy8Var = this.v3;
-        switch (b) {
-        }
-        return p31.b0(sy8Var.a.a);
+    @Override // vl, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
     }
 }

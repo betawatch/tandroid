@@ -1,76 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class nyc implements lhc {
+public final /* synthetic */ class nyc implements vhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ryc b;
-    public final /* synthetic */ x01 c;
-    public final /* synthetic */ c d;
+    public final /* synthetic */ syc b;
 
-    public /* synthetic */ nyc(ryc rycVar, x01 x01Var, c cVar, byte b) {
+    public /* synthetic */ nyc(syc sycVar, byte b) {
         this.a = b;
-        this.b = rycVar;
-        this.c = x01Var;
-        this.d = cVar;
+        this.b = sycVar;
     }
 
-    @Override // lhc
-    public final void a(Object obj, Object obj2) {
+    @Override // vhc
+    public final void a(Object obj) {
         byte b = this.a;
-        c cVar = this.d;
-        x01 x01Var = this.c;
-        ryc rycVar = this.b;
+        syc sycVar = this.b;
         switch (b) {
             case 0:
-                s55 s55Var = (s55) obj;
-                String str = (String) obj2;
-                x01Var.c(false);
-                if (s55Var != null) {
-                    yyc yycVar = new yyc();
-                    yycVar.h = true;
-                    ArrayList arrayList = yycVar.a;
-                    arrayList.clear();
-                    if (!s55Var.d()) {
-                        arrayList.addAll(s55Var.f());
-                    }
-                    yycVar.Z();
-                    yycVar.f = new roc(rycVar, cVar, (byte) 28);
-                    rycVar.presentFragment(yycVar);
+                sycVar.h0((vhc) obj);
+                break;
+            case 1:
+                String str = (String) obj;
+                if (str == null) {
+                    h31 I = p31.b0(sycVar).I(R.raw.contact_check, ue6.M0(2131742829, null), ue6.M0(2131742827, null));
+                    I.j = 5000;
+                    I.j();
+                    sycVar.a.g3.O(true);
                     break;
                 } else {
-                    p31.b0(rycVar).f0(str != null ? str : "NULL_ERROR", false);
+                    p31.b0(sycVar).f0(str, false);
                     break;
                 }
             default:
-                p55 p55Var = (p55) obj;
-                String str2 = (String) obj2;
-                x01Var.c(false);
-                if (p55Var != null) {
-                    if (!rycVar.f) {
-                        rycVar.e.add(p55Var);
-                        yyc yycVar2 = new yyc();
-                        s55 s55Var2 = p55Var.b;
-                        ArrayList arrayList2 = yycVar2.a;
-                        arrayList2.clear();
-                        if (!s55Var2.d()) {
-                            arrayList2.addAll(s55Var2.f());
-                        }
-                        yycVar2.Z();
-                        yycVar2.f = new pxc(rycVar, cVar, p55Var, (byte) 3);
-                        rycVar.presentFragment(yycVar2);
-                        break;
-                    } else {
-                        p55Var.close();
-                        break;
-                    }
-                } else {
-                    p31.b0(rycVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
-                    break;
-                }
+                sycVar.e0((Boolean) obj);
+                break;
         }
     }
 }

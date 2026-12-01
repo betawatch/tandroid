@@ -1,36 +1,36 @@
 // default package
 
-import android.content.DialogInterface;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o36 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class o36 implements vhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ n9a b;
 
-    public /* synthetic */ o36(LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ o36(n9a n9aVar, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = n9aVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // vhc
+    public final void a(Object obj) {
         byte b = this.a;
-        byte b2 = 0;
-        LaunchActivity launchActivity = this.b;
+        n9a n9aVar = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                String str = LaunchActivity.C1;
-                launchActivity.w1 = false;
-                break;
-            case 1:
                 String str2 = LaunchActivity.C1;
-                gl.e3(new v26(launchActivity, (byte) 10), 30000L);
+                if (n9aVar != null && "paid".equals(str)) {
+                    n9aVar.run();
+                    break;
+                }
                 break;
             default:
-                String str3 = LaunchActivity.C1;
-                gl.e3(new v26(launchActivity, b2), 30000L);
+                if (n9aVar != null && "paid".equals(str)) {
+                    n9aVar.run();
+                    break;
+                }
                 break;
         }
     }

@@ -1,43 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class xg6 extends c4 {
-    public static final Parcelable.Creator<xg6> CREATOR = new efd((byte) 8);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
+public final /* synthetic */ class xg6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LocationSharingService b;
 
-    public xg6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
-        this.f = z6;
+    public /* synthetic */ xg6(LocationSharingService locationSharingService, byte b) {
+        this.a = b;
+        this.b = locationSharingService;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        x3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        x3f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        x3f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        x3f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        x3f.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        LocationSharingService locationSharingService = this.b;
+        switch (b) {
+            case 0:
+                int i = LocationSharingService.d;
+                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
+                Utilities.d.c(new on3((byte) 27));
+                break;
+            default:
+                if (!LocationSharingService.a().isEmpty()) {
+                    locationSharingService.c(true);
+                    break;
+                } else {
+                    locationSharingService.stopSelf();
+                    break;
+                }
+        }
     }
 }

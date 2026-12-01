@@ -1,148 +1,40 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class y0f extends woe implements n1f, RandomAccess {
-    public final ArrayList b;
+public final class y0f extends mce {
+    private static final y0f zzb;
+    private int zzd;
+    private int zze;
 
     static {
-        new y0f(10).a = false;
+        y0f y0fVar = new y0f();
+        zzb = y0fVar;
+        mce.k(y0f.class, y0fVar);
     }
 
-    public y0f(int i) {
-        this(new ArrayList(i));
+    public static y0f n() {
+        return zzb;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ void add(int i, Object obj) {
-        h();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // woe, java.util.AbstractList, java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        h();
-        if (collection instanceof n1f) {
-            collection = ((n1f) collection).zzd();
-        }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
-    }
-
-    @Override // woe, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final void clear() {
-        h();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // n1f
+    @Override // mce
     public final Object d(int i) {
-        return this.b.get(i);
-    }
-
-    @Override // n1f
-    public final void e(ate ateVar) {
-        h();
-        this.b.add(ateVar);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        ArrayList arrayList = this.b;
-        Object obj = arrayList.get(i);
-        if (obj instanceof String) {
-            return (String) obj;
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (!(obj instanceof ate)) {
-            byte[] bArr = (byte[]) obj;
-            String str = new String(bArr, pye.a);
-            if (yaf.a.c(0, bArr.length, bArr)) {
-                arrayList.set(i, str);
-            }
-            return str;
+        if (i2 == 2) {
+            return new ele(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", h1e.i});
         }
-        ate ateVar = (ate) obj;
-        String str2 = ateVar.i() == 0 ? "" : new String(ateVar.b, ateVar.m(), ateVar.i(), pye.a);
-        int m = ateVar.m();
-        if (yaf.a.c(m, ateVar.i() + m, ateVar.b)) {
-            arrayList.set(i, str2);
+        if (i2 == 3) {
+            return new y0f();
         }
-        return str2;
-    }
-
-    @Override // woe, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
+        if (i2 == 4) {
+            return new nzd(zzb);
         }
-        if (!(remove instanceof ate)) {
-            return new String((byte[]) remove, pye.a);
+        if (i2 == 5) {
+            return zzb;
         }
-        ate ateVar = (ate) remove;
-        return ateVar.i() == 0 ? "" : new String(ateVar.b, ateVar.m(), ateVar.i(), pye.a);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
-        }
-        if (!(obj2 instanceof ate)) {
-            return new String((byte[]) obj2, pye.a);
-        }
-        ate ateVar = (ate) obj2;
-        return ateVar.i() == 0 ? "" : new String(ateVar.b, ateVar.m(), ateVar.i(), pye.a);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.b.size();
-    }
-
-    @Override // tze
-    public final tze zza(int i) {
-        ArrayList arrayList = this.b;
-        if (i < arrayList.size()) {
-            ze8.d();
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList(i);
-        arrayList2.addAll(arrayList);
-        return new y0f(arrayList2);
-    }
-
-    @Override // n1f
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    @Override // n1f
-    public final n1f zze() {
-        return this.a ? new caf(this) : this;
-    }
-
-    public y0f(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override // woe, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
+        throw null;
     }
 }

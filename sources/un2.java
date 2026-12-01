@@ -5,7 +5,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class un2 extends LinearLayout {
     public final tn2 a;
@@ -24,40 +24,40 @@ public final class un2 extends LinearLayout {
         tn2 tn2Var = new tn2(vn2Var, context);
         this.a = tn2Var;
         tn2Var.a(0);
-        addView(tn2Var, uxe.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        addView(tn2Var, vxe.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
         tn2 tn2Var2 = new tn2(vn2Var, context);
         this.b = tn2Var2;
         tn2Var2.a(1);
-        addView(tn2Var2, uxe.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        addView(tn2Var2, vxe.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
         tn2 tn2Var3 = new tn2(vn2Var, context);
         this.c = tn2Var3;
         tn2Var3.a(2);
-        addView(tn2Var3, uxe.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        addView(tn2Var3, vxe.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(0);
         linearLayout.setGravity(21);
-        addView(linearLayout, uxe.c(64.0f, -1));
+        addView(linearLayout, vxe.c(64.0f, -1));
         TextView textView = new TextView(context);
         textView.setTextColor(-1711276033);
         textView.setTextSize(1, 16.0f);
-        textView.setText(ve6.M0(2131747384, null).toUpperCase());
+        textView.setText(ue6.M0(2131747382, null).toUpperCase());
         textView.setTypeface(gl.o());
-        linearLayout.addView(textView, uxe.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
+        linearLayout.addView(textView, vxe.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.d = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(ctb.b0(gl.M(10.0f), 436207615));
+        editTextBoldCursor.setBackground(etb.b0(gl.M(10.0f), 436207615));
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setTextColor(-1);
         editTextBoldCursor.setGravity(17);
         editTextBoldCursor.setSingleLine();
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(ve6.M0(2131751311, null), 6);
+        editTextBoldCursor.setImeActionLabel(ue6.M0(2131751311, null), 6);
         editTextBoldCursor.setTypeface(gl.o());
-        editTextBoldCursor.addTextChangedListener(new l48(this));
+        editTextBoldCursor.addTextChangedListener(new m48(this));
         byte b = 3;
         editTextBoldCursor.setOnFocusChangeListener(new ft0(this, b));
         editTextBoldCursor.setOnEditorActionListener(new lh(b));
-        linearLayout.addView(editTextBoldCursor, uxe.o(72, 36));
+        linearLayout.addView(editTextBoldCursor, vxe.o(72, 36));
     }
 }

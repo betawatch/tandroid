@@ -19,7 +19,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class hc5 extends FrameLayout {
     public final RectF E;
@@ -30,10 +30,10 @@ public final class hc5 extends FrameLayout {
     public final float[] J;
     public boolean K;
     public final /* synthetic */ jc5 L;
-    public final u69 a;
+    public final w69 a;
     public final TextView b;
     public final TLRPC.GroupCallParticipant c;
-    public final r69 d;
+    public final t69 d;
     public boolean e;
     public float f;
     public float h;
@@ -60,29 +60,29 @@ public final class hc5 extends FrameLayout {
         this.r = ae2.H(groupCallParticipant) / 20000.0f;
         this.H = 1.0f;
         setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
-        r69 r69Var = new r69(R.raw.speaker, gl.M(24.0f), gl.M(24.0f), true, null);
-        this.d = r69Var;
-        u69 u69Var = new u69(context);
-        this.a = u69Var;
-        u69Var.setScaleType(ImageView.ScaleType.CENTER);
-        u69Var.setAnimation(r69Var);
-        u69Var.setTag(this.r == 0.0d ? 1 : null);
-        addView(u69Var, uxe.d(-2, 40.0f, (ve6.a0 ? 5 : 3) | 16, 0.0f, 0.0f, 0.0f, 0.0f));
-        r69Var.K(this.r == 0.0d ? 17 : 34);
-        r69Var.I(r69Var.f - 1, false, true);
+        t69 t69Var = new t69(R.raw.speaker, gl.M(24.0f), gl.M(24.0f), true, null);
+        this.d = t69Var;
+        w69 w69Var = new w69(context);
+        this.a = w69Var;
+        w69Var.setScaleType(ImageView.ScaleType.CENTER);
+        w69Var.setAnimation(t69Var);
+        w69Var.setTag(this.r == 0.0d ? 1 : null);
+        addView(w69Var, vxe.d(-2, 40.0f, (ue6.a0 ? 5 : 3) | 16, 0.0f, 0.0f, 0.0f, 0.0f));
+        t69Var.K(this.r == 0.0d ? 17 : 34);
+        t69Var.I(t69Var.f - 1, false, true);
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setLines(1);
         textView.setSingleLine(true);
         textView.setGravity(3);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        aub.X(textView, ctb.Yg, null);
+        cub.X(textView, etb.Yg, null);
         textView.setTextSize(1, 16.0f);
         double H = ae2.H(groupCallParticipant) / 100.0d;
         Locale locale = Locale.US;
         textView.setText(((int) (H > 0.0d ? Math.max(H, 1.0d) : 0.0d)) + "%");
-        textView.setPadding(ve6.a0 ? 0 : gl.M(43.0f), 0, ve6.a0 ? gl.M(43.0f) : 0, 0);
-        addView(textView, uxe.e(-2, -2, (ve6.a0 ? 5 : 3) | 16));
+        textView.setPadding(ue6.a0 ? 0 : gl.M(43.0f), 0, ue6.a0 ? gl.M(43.0f) : 0, 0);
+        addView(textView, vxe.e(-2, -2, (ue6.a0 ? 5 : 3) | 16));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(gl.M(1.5f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -94,7 +94,7 @@ public final class hc5 extends FrameLayout {
             if (i >= fArr.length) {
                 return;
             }
-            if (H2 > (i == 0 ? 0 : i == 1 ? 50 : nr7.f2)) {
+            if (H2 > (i == 0 ? 0 : i == 1 ? 50 : or7.f2)) {
                 fArr[i] = 1.0f;
             } else {
                 fArr[i] = 0.0f;
@@ -115,14 +115,14 @@ public final class hc5 extends FrameLayout {
             this.b.setText(((int) (H > 0.0d ? Math.max(H, 1.0d) : 0.0d)) + "%");
             VoIPService.getSharedInstance().setParticipantVolume(groupCallParticipant, groupCallParticipant.volume);
             if (z) {
-                long B1 = a87.B1(groupCallParticipant.peer);
+                long B1 = z77.B1(groupCallParticipant.peer);
                 jc5 jc5Var = this.L;
                 k5 k5Var = jc5Var.j1;
                 TLObject X1 = B1 > 0 ? fg7.s1(k5Var.a).X1(Long.valueOf(B1)) : fg7.s1(k5Var.a).M0(Long.valueOf(-B1));
                 if (groupCallParticipant.volume == 0) {
-                    nb5 nb5Var = jc5Var.Q4;
-                    if (nb5Var != null) {
-                        nb5Var.dismiss();
+                    mb5 mb5Var = jc5Var.Q4;
+                    if (mb5Var != null) {
+                        mb5Var.dismiss();
                         jc5Var.Q4 = null;
                     }
                     jc5Var.O0(true);
@@ -132,16 +132,16 @@ public final class hc5 extends FrameLayout {
                 }
             }
             Integer num = this.r == 0.0d ? 1 : null;
-            u69 u69Var = this.a;
-            if ((u69Var.getTag() != null || num == null) && (u69Var.getTag() == null || num != null)) {
+            w69 w69Var = this.a;
+            if ((w69Var.getTag() != null || num == null) && (w69Var.getTag() == null || num != null)) {
                 return;
             }
             int i = this.r == 0.0d ? 17 : 34;
-            r69 r69Var = this.d;
-            r69Var.K(i);
-            r69Var.H(this.r != 0.0d ? 17 : 0);
-            r69Var.start();
-            u69Var.setTag(num);
+            t69 t69Var = this.d;
+            t69Var.K(i);
+            t69Var.H(this.r != 0.0d ? 17 : 0);
+            t69Var.start();
+            w69Var.setTag(num);
         }
     }
 
@@ -283,9 +283,9 @@ public final class hc5 extends FrameLayout {
         Canvas canvas2 = canvas;
         canvas2.drawPath(hc5Var.x, paint);
         int H = (int) (ae2.H(hc5Var.c) / 100.0d);
-        u69 u69Var = hc5Var.a;
-        int M4 = gl.M(5.0f) + (u69Var.getMeasuredWidth() / 2) + u69Var.getLeft();
-        int measuredHeight2 = (u69Var.getMeasuredHeight() / 2) + u69Var.getTop();
+        w69 w69Var = hc5Var.a;
+        int M4 = gl.M(5.0f) + (w69Var.getMeasuredWidth() / 2) + w69Var.getLeft();
+        int measuredHeight2 = (w69Var.getMeasuredHeight() / 2) + w69Var.getTop();
         int i7 = 0;
         while (true) {
             float[] fArr2 = hc5Var.J;
@@ -301,7 +301,7 @@ public final class hc5 extends FrameLayout {
                     i2 = 50;
                 } else {
                     M = gl.M(14.0f);
-                    i2 = nr7.f2;
+                    i2 = or7.f2;
                 }
                 i3 = i2;
             }

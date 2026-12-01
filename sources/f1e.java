@@ -1,75 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public abstract class f1e {
-    public static void a(long j, m28 m28Var, a7c[] a7cVarArr) {
-        int i;
-        while (true) {
-            if (m28Var.a() <= 1) {
-                return;
-            }
-            int i2 = 0;
-            while (true) {
-                if (m28Var.a() == 0) {
-                    i = -1;
-                    break;
-                }
-                int A = m28Var.A();
-                i2 += A;
-                if (A != 255) {
-                    i = i2;
-                    break;
-                }
-            }
-            int i3 = 0;
-            while (true) {
-                if (m28Var.a() == 0) {
-                    i3 = -1;
-                    break;
-                }
-                int A2 = m28Var.A();
-                i3 += A2;
-                if (A2 != 255) {
-                    break;
-                }
-            }
-            int i4 = m28Var.b + i3;
-            if (i3 == -1 || i3 > m28Var.a()) {
-                ald.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
-                i4 = m28Var.c;
-            } else if (i == 4 && i3 >= 8) {
-                int A3 = m28Var.A();
-                int H = m28Var.H();
-                int m = H == 49 ? m28Var.m() : 0;
-                int A4 = m28Var.A();
-                if (H == 47) {
-                    m28Var.O(1);
-                }
-                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
-                if (H == 49) {
-                    z &= m == 1195456820;
-                }
-                if (z) {
-                    b(j, m28Var, a7cVarArr);
-                }
-            }
-            m28Var.N(i4);
+    public static int a(long j) {
+        if (j <= 2147483647L && j >= -2147483648L) {
+            return (int) j;
         }
-    }
-
-    public static void b(long j, m28 m28Var, a7c[] a7cVarArr) {
-        int A = m28Var.A();
-        if ((A & 64) != 0) {
-            m28Var.O(1);
-            int i = (A & 31) * 3;
-            int i2 = m28Var.b;
-            for (a7c a7cVar : a7cVarArr) {
-                m28Var.N(i2);
-                a7cVar.e(i, m28Var);
-                x1f.p(j != -9223372036854775807L);
-                a7cVar.a(j, 1, i, 0, null);
-            }
-        }
+        kk4.i(zo8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
+        return 0;
     }
 }

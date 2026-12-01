@@ -1,37 +1,29 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class txa implements ed {
+public final /* synthetic */ class txa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wza b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+    public final /* synthetic */ xza b;
 
-    public /* synthetic */ txa(wza wzaVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public /* synthetic */ txa(xza xzaVar, byte b) {
         this.a = b;
-        this.b = wzaVar;
-        this.c = tL_starGiftUnique;
+        this.b = xzaVar;
     }
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        wza wzaVar = this.b;
+        xza xzaVar = this.b;
         switch (b) {
             case 0:
-                x01 g = hdVar.g(-1, true, true);
-                g.d();
-                TL_stars.updateStarGiftPrice updatestargiftprice = new TL_stars.updateStarGiftPrice();
-                updatestargiftprice.stargift = wzaVar.p1();
-                updatestargiftprice.resell_amount = TL_stars.StarsAmount.ofStars(0L);
-                ConnectionsManager.getInstance(wzaVar.a).sendRequest(updatestargiftprice, new cs8(wzaVar, g, tL_starGiftUnique, (byte) 16));
+                xzaVar.V1();
+                break;
+            case 1:
+                xzaVar.onBackPressed();
                 break;
             default:
-                y01.w(wzaVar.getContext(), "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
+                new wg5(xzaVar.getContext()).show();
                 break;
         }
     }

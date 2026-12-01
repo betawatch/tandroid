@@ -1,17 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public abstract class gpd {
-    public static final ha4 a;
-    public static final ha4 b;
-    public static final ha4[] c;
+import java.io.Serializable;
+import java.util.Arrays;
 
-    static {
-        ha4 ha4Var = new ha4("EXECUTE", 1L);
-        a = ha4Var;
-        ha4 ha4Var2 = new ha4("INIT", 1L);
-        b = ha4Var2;
-        c = new ha4[]{ha4Var, ha4Var2};
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class gpd implements Serializable {
+    public final Object a;
+
+    public gpd(Object obj) {
+        this.a = obj;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof gpd) {
+            return vaf.a(this.a, ((gpd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return rw6.o("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

@@ -1,127 +1,205 @@
 // default package
 
+import android.app.Activity;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
 import j$.util.Objects;
-import java.util.Arrays;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class wsd extends t9d implements Set, j$.util.Set {
-    public static final /* synthetic */ int r = 0;
-    public transient gsd n;
+public final class wsd extends fi0 {
+    public final Context C;
+    public volatile byte D;
+    public volatile lkd E;
+    public volatile rda F;
+    public volatile ScheduledExecutorService G;
 
-    public static wsd y(int i, Object... objArr) {
-        if (i == 0) {
-            return ewd.G;
-        }
-        if (i == 1) {
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            return new ixd(obj);
-        }
-        int z = z(i);
-        Object[] objArr2 = new Object[z];
-        int i2 = z - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                s5d.j(mm9.j(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int rotateLeft = (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
-            while (true) {
-                int i6 = rotateLeft & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
-                }
-                if (!obj3.equals(obj2)) {
-                    rotateLeft++;
-                }
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new ixd(obj4);
-        }
-        if (z(i4) < z / 2) {
-            return y(i4, objArr);
-        }
-        if (i4 <= 0) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new ewd(i3, i2, i4, objArr, objArr2);
+    public wsd(nge ngeVar, Context context, sj sjVar) {
+        super(ngeVar, context, sjVar);
+        this.D = (byte) 0;
+        this.C = context;
     }
 
-    public static int z(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final ixd E(int i) {
+        if (!J()) {
+            hrd.h("BillingClientTesting", "Billing Override Service is not ready.");
+            F(94, 28, bud.a(-1, "Billing Override Service connection is disconnected."));
+            return new xwd(0);
         }
-        if (max < 1073741824) {
-            return TLObject.FLAG_30;
-        }
-        ue6.j("collection too large");
-        return 0;
-    }
-
-    public gsd A() {
-        gsd gsdVar = this.n;
-        if (gsdVar != null) {
-            return gsdVar;
-        }
-        gsd B = B();
-        this.n = B;
-        return B;
-    }
-
-    public gsd B() {
-        Object[] array = toArray(t9d.f);
-        mqd mqdVar = gsd.n;
-        return gsd.A(array.length, array);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof wsd) && (this instanceof ewd) && (((wsd) obj) instanceof ewd) && ((ewd) this).w != obj.hashCode()) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Set)) {
-            return false;
-        }
-        Set set = (Set) obj;
+        pi0 pi0Var = new pi0();
+        pi0Var.b = this;
+        pi0Var.a = i;
+        qhf qhfVar = new qhf();
+        qhfVar.c = new nqf();
+        qof qofVar = new qof(qhfVar);
+        qhfVar.b = qofVar;
+        qhfVar.a = pi0Var.getClass();
         try {
-            if (size() == set.size()) {
-                return containsAll(set);
+            qhfVar.a = pi0Var.a(qhfVar);
+        } catch (Exception e) {
+            jge jgeVar = new jge(e);
+            sbf sbfVar = hff.f;
+            cnf cnfVar = qofVar.b;
+            if (sbfVar.d(cnfVar, null, jgeVar)) {
+                hff.d(cnfVar);
             }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+        }
+        return qofVar;
+    }
+
+    public final void F(int i, int i2, ri0 ri0Var) {
+        int i3 = jtd.a;
+        ore b = jtd.b(i, i2, ri0Var, null, nue.b);
+        Objects.requireNonNull(b, "ApiFailure should not be null");
+        this.h.p(b);
+    }
+
+    public final void G(int i, su2 su2Var, Runnable runnable) {
+        ScheduledExecutorService scheduledExecutorService;
+        ixd E = E(i);
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        synchronized (this) {
+            if (this.G == null) {
+                this.G = Executors.newSingleThreadScheduledExecutor();
+            }
+            scheduledExecutorService = this.G;
+        }
+        if (!E.isDone()) {
+            czd czdVar = new czd();
+            czdVar.n = E;
+            and andVar = new and();
+            andVar.b = czdVar;
+            czdVar.r = scheduledExecutorService.schedule(andVar, 28500L, timeUnit);
+            E.c(andVar, lvd.a);
+            E = czdVar;
+        }
+        d28 d28Var = new d28(this, i, su2Var, runnable);
+        E.c(new ewd(E, d28Var, (byte) 0), e());
+    }
+
+    public final synchronized boolean J() {
+        if (this.D == 2 && this.E != null) {
+            if (this.F != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // fi0
+    public final void a(pu2 pu2Var, qu2 qu2Var) {
+        G(4, new xp4(pu2Var, qu2Var), new jz1(this, pu2Var, qu2Var, false, (byte) 7));
+    }
+
+    @Override // fi0
+    public final ri0 b(Activity activity, qi0 qi0Var) {
+        int i = 0;
+        try {
+            i = ((Integer) E(2).get(28500L, TimeUnit.MILLISECONDS)).intValue();
+        } catch (TimeoutException e) {
+            F(or7.m1, 28, bud.p);
+            hrd.i("BillingClientTesting", "Asynchronous call to Billing Override Service timed out.", e);
+        } catch (Exception e2) {
+            if (e2 instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+            F(95, 28, bud.p);
+            hrd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e2);
+        }
+        if (i > 0) {
+            ri0 a = bud.a(i, "Billing override value was set by a license tester.");
+            F(93, 2, a);
+            D(a);
+            return a;
+        }
+        try {
+            return super.b(activity, qi0Var);
+        } catch (Exception e3) {
+            ri0 ri0Var = bud.f;
+            F(or7.n1, 2, ri0Var);
+            hrd.i("BillingClientTesting", "An internal error occurred.", e3);
+            return ri0Var;
         }
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        return pbf.a(this);
+    @Override // fi0
+    public final void c(ru8 ru8Var, ng0 ng0Var) {
+        G(7, new xp4((Object) ng0Var, (byte) 2), new jz1(this, ru8Var, ng0Var, false, (byte) 6));
+    }
+
+    @Override // fi0
+    public final void d(ni0 ni0Var) {
+        synchronized (this) {
+            if (J()) {
+                hrd.g("BillingClientTesting", "Billing Override Service connection is valid. No need to re-initialize.");
+                int i = jtd.a;
+                ose c = jtd.c(26, nue.b);
+                Objects.requireNonNull(c, "ApiSuccess should not be null");
+                qob qobVar = this.h;
+                qobVar.getClass();
+                try {
+                    qobVar.V(c, (vve) qobVar.b);
+                } catch (Throwable th) {
+                    hrd.i("BillingLogger", "Unable to log.", th);
+                }
+            } else {
+                int i2 = 1;
+                if (this.D == 1) {
+                    hrd.h("BillingClientTesting", "Client is already in the process of connecting to Billing Override Service.");
+                } else if (this.D == 3) {
+                    hrd.h("BillingClientTesting", "Billing Override Service Client was already closed and can't be reused. Please create another instance.");
+                    F(38, 26, bud.a(-1, "Billing Override Service connection is disconnected."));
+                } else {
+                    this.D = (byte) 1;
+                    hrd.g("BillingClientTesting", "Starting Billing Override Service setup.");
+                    this.F = new rda(this, (byte) 2);
+                    Intent intent = new Intent("com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND");
+                    intent.setPackage("com.google.android.apps.play.billingtestcompanion");
+                    Context context = this.C;
+                    List<ResolveInfo> queryIntentServices = context.getPackageManager().queryIntentServices(intent, 0);
+                    if (queryIntentServices == null || queryIntentServices.isEmpty()) {
+                        i2 = 41;
+                    } else {
+                        ServiceInfo serviceInfo = queryIntentServices.get(0).serviceInfo;
+                        if (serviceInfo != null) {
+                            String str = serviceInfo.packageName;
+                            String str2 = serviceInfo.name;
+                            if (!Objects.equals(str, "com.google.android.apps.play.billingtestcompanion") || str2 == null) {
+                                hrd.h("BillingClientTesting", "The device doesn't have valid Play Billing Lab.");
+                            } else {
+                                ComponentName componentName = new ComponentName(str, str2);
+                                Intent intent2 = new Intent(intent);
+                                intent2.setComponent(componentName);
+                                if (context.bindService(intent2, this.F, 1)) {
+                                    hrd.g("BillingClientTesting", "Billing Override Service was bonded successfully.");
+                                } else {
+                                    hrd.h("BillingClientTesting", "Connection to Billing Override Service is blocked.");
+                                }
+                            }
+                            i2 = 39;
+                        }
+                    }
+                    this.D = (byte) 0;
+                    hrd.g("BillingClientTesting", "Billing Override Service unavailable on device.");
+                    F(i2, 26, bud.a(2, "Billing Override Service unavailable on device."));
+                }
+            }
+        }
+        l(ni0Var, 0);
+    }
+
+    public wsd(nge ngeVar, Context context, ni0 ni0Var, sj sjVar) {
+        super(ngeVar, context, ni0Var, sjVar);
+        this.D = (byte) 0;
+        this.C = context;
     }
 }

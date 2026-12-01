@@ -1,40 +1,46 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ay9 extends hn {
-    public boolean s;
-    public final lm w;
-    public final /* synthetic */ SaveToGallerySettingsActivity x;
+public final class ay9 extends ja {
+    public final cy9 c;
+    public final String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ay9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new lm(this);
-        getDrawable().K = true;
+    public ay9(int i, String str) {
+        super(i, false);
+        this.d = str;
+        this.c = null;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.s ? 1.0f : 0.0f;
-        lm lmVar = this.w;
-        lmVar.e(false, f);
-        int i = ctb.y6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(yn2.f(lmVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(ctb.n6)));
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        if (this.s != z) {
-            this.s = z;
-            this.w.e(z2, z ? 1.0f : 0.0f);
-            invalidate();
+    public final boolean equals(Object obj) {
+        cy9 cy9Var;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || ay9.class != obj.getClass()) {
+            return false;
+        }
+        ay9 ay9Var = (ay9) obj;
+        if (this.a != ay9Var.a) {
+            return false;
+        }
+        String str = this.d;
+        if (str != null) {
+            return Objects.equals(str, ay9Var.d);
+        }
+        cy9 cy9Var2 = this.c;
+        return cy9Var2 == null || (cy9Var = ay9Var.c) == null || cy9Var2.d == cy9Var.d;
+    }
+
+    public ay9(cy9 cy9Var) {
+        super(2, false);
+        this.c = cy9Var;
+    }
+
+    public ay9(int i) {
+        super(i, false);
+        this.c = null;
     }
 }

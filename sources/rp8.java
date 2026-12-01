@@ -1,108 +1,113 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import android.graphics.RectF;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rp8 {
-    public static rp8 j;
-    public final qp8 a;
-    public final Paint b;
-    public Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public pp8 f;
-    public pp8 g;
-    public final pp8 h;
-    public int i;
+public class rp8 {
+    public final atb a;
+    public LinearGradient d;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public boolean m;
+    public boolean n;
+    public float b = 0.5f;
+    public float c = 0.5f;
+    public final Matrix e = new Matrix();
+    public final Paint f = new Paint(1);
+    public final int[] l = new int[5];
+    public float o = 1.0f;
+    public float p = 1.5f;
+    public float q = 0.0f;
+    public final int k = -1;
 
-    public rp8() {
-        qp8 qp8Var = new qp8(ctb.Ck, ctb.Dk, ctb.Ek, ctb.Fk, null);
-        this.a = qp8Var;
-        qp8 qp8Var2 = new qp8(ctb.Wk, ctb.Xk, -1, -1, null);
-        this.b = qp8Var.f;
-        this.e = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        this.f = c(a.b.getDrawable(R.drawable.msg_settings_premium), qp8Var);
-        this.h = c(a.b.getDrawable(R.drawable.msg_settings_premium), qp8Var2);
-        this.g = c(a.b.getDrawable(R.drawable.msg_premium_normal), qp8Var);
-        this.d = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        qp8Var.a();
-        b();
+    public rp8(int i, int i2, int i3, int i4, atb atbVar) {
+        this.a = atbVar;
+        this.g = i;
+        this.h = i2;
+        this.i = i3;
+        this.j = i4;
     }
 
-    public static pp8 c(Drawable drawable, qp8 qp8Var) {
-        if (drawable == null) {
-            return null;
+    public final void a() {
+        LinearGradient linearGradient;
+        int b = b(this.g);
+        int b2 = b(this.h);
+        int i = this.i;
+        int b3 = i < 0 ? 0 : b(i);
+        int i2 = this.j;
+        int b4 = i2 < 0 ? 0 : b(i2);
+        int i3 = this.k;
+        int b5 = i3 < 0 ? 0 : b(i3);
+        LinearGradient linearGradient2 = this.d;
+        int[] iArr = this.l;
+        if (linearGradient2 != null && iArr[0] == b && iArr[1] == b2 && iArr[2] == b3 && iArr[3] == b4 && iArr[4] == b5) {
+            return;
         }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int minimumHeight = drawable.getMinimumHeight();
-        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
-        drawable.draw(canvas);
-        qp8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        qp8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
-        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, qp8Var.f);
-        qp8Var.f.setXfermode(null);
-        int[] iArr = qp8Var.l;
-        pp8 pp8Var = new pp8(a.b.getResources(), createBitmap);
-        pp8Var.b = drawable;
-        int[] iArr2 = new int[iArr.length];
-        pp8Var.a = iArr2;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-        return pp8Var;
-    }
-
-    public static rp8 d() {
-        rp8 rp8Var = j;
-        if (rp8Var != null) {
-            return rp8Var;
+        iArr[0] = b;
+        iArr[1] = b2;
+        iArr[2] = b3;
+        iArr[3] = b4;
+        iArr[4] = b5;
+        if (b3 == 0) {
+            linearGradient = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1]}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient;
+        } else if (b4 == 0) {
+            LinearGradient linearGradient3 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2]}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient3;
+            linearGradient = linearGradient3;
+        } else if (b5 == 0) {
+            LinearGradient linearGradient4 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3]}, new float[]{0.0f, 0.5f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient4;
+            linearGradient = linearGradient4;
+        } else {
+            LinearGradient linearGradient5 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3], iArr[4]}, new float[]{0.0f, 0.425f, 0.655f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient5;
+            linearGradient = linearGradient5;
         }
-        rp8 rp8Var2 = new rp8();
-        j = rp8Var2;
-        return rp8Var2;
+        linearGradient.setLocalMatrix(this.e);
+        this.f.setShader(this.d);
     }
 
-    public final pp8 a(pp8 pp8Var) {
-        qp8 qp8Var = this.a;
-        int[] iArr = qp8Var.l;
-        int i = iArr[0];
-        int[] iArr2 = pp8Var.a;
-        return (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) ? pp8Var : c(pp8Var.b, qp8Var);
-    }
-
-    public final void b() {
-        int i = ctb.z9;
-        if (ctb.w0(null, i, false) != this.i) {
-            this.i = ctb.w0(null, i, false);
-            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
+    public final int b(int i) {
+        int c = c(i);
+        if (!this.n) {
+            return c;
         }
-        this.f = a(this.f);
-        this.g = a(this.g);
+        return Color.argb(Color.alpha(c), Color.red(c) - 15, Color.green(c) - 15, Color.blue(c) - 15);
     }
 
-    public final Paint e() {
-        if (!fg7.s1(bgc.t0).M3()) {
-            return this.b;
-        }
-        Paint paint = this.c;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.c = paint;
-        }
-        paint.setColor(ctb.w0(null, ctb.Fi, false));
-        return this.c;
+    public int c(int i) {
+        return etb.v0(i, this.a);
     }
 
-    public final void f(float f, float f2, int i, int i2) {
-        this.a.d(0, f, 0, i, f2, i2);
+    public final void d(int i, float f, int i2, int i3, float f2, int i4) {
+        a();
+        boolean z = this.m;
+        Matrix matrix = this.e;
+        int i5 = i4 - i2;
+        if (z) {
+            matrix.reset();
+            matrix.postScale((i3 - i) / 100.0f, i5 / 100.0f, this.b * 100.0f, this.c * 100.0f);
+            matrix.postTranslate(f, f2);
+            this.d.setLocalMatrix(matrix);
+            return;
+        }
+        a();
+        matrix.reset();
+        matrix.postScale((i3 - i) / 100.0f, (i5 << 1) / 100.0f, 75.0f, 50.0f);
+        matrix.postTranslate(f, (-r9) + f2);
+        this.d.setLocalMatrix(matrix);
+    }
+
+    public final void e(RectF rectF) {
+        d((int) rectF.left, 0.0f, (int) rectF.top, (int) rectF.right, 0.0f, (int) rectF.bottom);
     }
 }

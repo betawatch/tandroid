@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class zb2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -71,10 +71,10 @@ public final class zb2 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                yc9 yc9Var = this.b.a;
+                zc9 zc9Var = this.b.a;
                 break;
             default:
-                yc9 yc9Var2 = this.b.b;
+                zc9 zc9Var2 = this.b.b;
                 break;
         }
     }

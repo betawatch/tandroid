@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zzja {
     private final Map zza = new LinkedHashMap();
@@ -40,27 +40,27 @@ public final class zzja {
                 if (zzo.length == 1) {
                     return Byte.valueOf(zzo[0]);
                 }
-                s5d.e(4, 6, null);
+                u5d.e(4, 6, null);
                 return null;
             case 3:
                 String zzO = zzztVar.zzO();
                 if (zzO.length() == 1) {
                     return Character.valueOf(zzO.charAt(0));
                 }
-                s5d.e(4, 6, null);
+                u5d.e(4, 6, null);
                 return null;
             case 4:
                 int zzj = zzztVar.zzj();
                 if (zzj >= -32768 && zzj <= 32767) {
                     return Short.valueOf((short) zzj);
                 }
-                s5d.e(4, 6, null);
+                u5d.e(4, 6, null);
                 return null;
             case 5:
                 return Integer.valueOf(zzztVar.zzk());
             case 6:
             case 8:
-                s5d.e(4, 6, null);
+                u5d.e(4, 6, null);
                 return null;
             case 7:
                 return Long.valueOf(zzztVar.zzl());
@@ -71,7 +71,7 @@ public final class zzja {
             case 11:
                 return zzztVar.zzP();
             default:
-                s5d.e(4, 5, null);
+                u5d.e(4, 5, null);
             case 12:
                 return null;
         }
@@ -86,8 +86,8 @@ public final class zzja {
     }
 
     public final void zzd(int i, Object obj) {
-        zze(nr7.C2, obj);
-        this.zzb.add(Integer.valueOf(nr7.C2));
+        zze(or7.C2, obj);
+        this.zzb.add(Integer.valueOf(or7.C2));
     }
 
     public final void zze(int i, Object obj) {

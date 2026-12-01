@@ -1,19 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import j$.util.DesugarCollections;
+import java.util.Map;
+import java.util.WeakHashMap;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ajc {
-    public final byte a;
-    public final byte b;
-
-    public ajc(int i) {
-        this.a = (byte) (i & nr7.A3);
-        this.b = (byte) (i & 31);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public ajc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+public abstract class ajc {
+    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
 }

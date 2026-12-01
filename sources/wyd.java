@@ -1,45 +1,14 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class wyd {
-    public static xre a;
-
-    public static tr9 a(Bitmap bitmap) {
-        try {
-            xre xreVar = a;
-            w1f.i(xreVar, "IBitmapDescriptorFactory is not initialized");
-            gge ggeVar = (gge) xreVar;
-            Parcel R = ggeVar.R();
-            brd.b(R, bitmap);
-            Parcel Q = ggeVar.Q(R, 6);
-            bo5 T = iv7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new tr9(T);
-        } catch (RemoteException e) {
-            s5d.k(e);
-            return null;
-        }
+    public void b() {
     }
 
-    public static tr9 b(int i) {
-        try {
-            xre xreVar = a;
-            w1f.i(xreVar, "IBitmapDescriptorFactory is not initialized");
-            gge ggeVar = (gge) xreVar;
-            Parcel R = ggeVar.R();
-            R.writeInt(i);
-            Parcel Q = ggeVar.Q(R, 1);
-            bo5 T = iv7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new tr9(T);
-        } catch (RemoteException e) {
-            s5d.k(e);
-            return null;
-        }
+    public void c(rj0 rj0Var) {
+    }
+
+    public void a(int i, CharSequence charSequence) {
     }
 }

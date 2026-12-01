@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class da0 extends m84 {
+public final class da0 extends l84 {
     public final byte[] a;
     public final byte[] b;
 
@@ -17,11 +17,11 @@ public final class da0 extends m84 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof m84) {
-            m84 m84Var = (m84) obj;
-            boolean z = m84Var instanceof da0;
-            if (Arrays.equals(this.a, ((da0) m84Var).a)) {
-                if (Arrays.equals(this.b, ((da0) m84Var).b)) {
+        if (obj instanceof l84) {
+            l84 l84Var = (l84) obj;
+            boolean z = l84Var instanceof da0;
+            if (Arrays.equals(this.a, ((da0) l84Var).a)) {
+                if (Arrays.equals(this.b, ((da0) l84Var).b)) {
                     return true;
                 }
             }

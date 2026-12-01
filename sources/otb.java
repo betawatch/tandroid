@@ -1,59 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import android.widget.TextView;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class otb extends View {
-    public static final /* synthetic */ int c = 0;
-    public final Paint a;
-    public int[] b;
+public final class otb extends d6 {
+    public final /* synthetic */ ThemeActivity a;
 
-    public otb(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new int[7];
+    public otb(ThemeActivity themeActivity) {
+        this.a = themeActivity;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() * 0.5f;
-        float measuredHeight = getMeasuredHeight() * 0.5f;
-        float M = gl.M(5.0f);
-        float M2 = gl.M(20.0f) - M;
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.a;
-        paint.setStyle(style);
-        int i = 0;
-        paint.setColor(this.b[0]);
-        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
-        double d = 0.0d;
-        while (i < 6) {
-            float sin = (((float) Math.sin(d)) * M2) + measuredWidth;
-            float cos = measuredHeight - (((float) Math.cos(d)) * M2);
-            i++;
-            paint.setColor(this.b[i]);
-            canvas.drawCircle(sin, cos, M, paint);
-            d += 1.0471975511965976d;
+    /* JADX WARN: Removed duplicated region for block: B:53:0x014c  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0151  */
+    @Override // d6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(int i) {
+        if (i == -1) {
+            this.a.finishFragment();
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(ve6.M0(2131751972, "ColorPickerMainColor"));
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), TLObject.FLAG_30));
+        if (i == 1) {
+            this.a.v0();
+            return;
+        }
+        if (i == 2) {
+            ctb i2 = etb.B0().i(false);
+            TLRPC.TL_theme tL_theme = i2.r;
+            ThemeActivity themeActivity = this.a;
+            if (tL_theme == null) {
+                themeActivity.getMessagesController().J4(i2.b, i2);
+                or7.e().k(or7.v4, i2.b, i2);
+                return;
+            }
+            String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + i2.r.slug;
+            this.a.showDialog(new jja(this.a.getParentActivity(), null, str, false, str, false, null));
+            return;
+        }
+        if (i == 3) {
+            this.a.w0();
+            return;
+        }
+        if (i == 4) {
+            if (this.a.getParentActivity() != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
+                alertDialog$Builder.a.S = ue6.M0(2131743789, "ThemeResetToDefaultsTitle");
+                alertDialog$Builder.a.U = ue6.M0(2131743790, "ThemeResetToDefaultsText");
+                alertDialog$Builder.j(ue6.M0(2131745835, "Reset"), new ioa(this, (byte) 27));
+                alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
+                hd hdVar = alertDialog$Builder.a;
+                this.a.showDialog(hdVar);
+                TextView textView = (TextView) hdVar.c(-1);
+                if (textView != null) {
+                    cub.X(textView, etb.q7, null);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == 5) {
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+            String str2 = "Blue";
+            String string = sharedPreferences.getString("lastDayTheme", "Blue");
+            if (etb.O0(string) == null || etb.O0(string).o()) {
+                string = "Blue";
+            }
+            String str3 = "Dark Blue";
+            String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+            if (etb.O0(string2) == null || !etb.O0(string2).o()) {
+                string2 = "Dark Blue";
+            }
+            dtb dtbVar = etb.I;
+            if (!string.equals(string2)) {
+                str3 = string2;
+            } else if (dtbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                str3 = string2;
+                boolean equals = str2.equals(dtbVar.k());
+                dtb O0 = !equals ? etb.O0(str3) : etb.O0(str2);
+                int[] iArr = {(this.a.s.getIconView().getMeasuredWidth() / 2) + r9, (this.a.s.getIconView().getMeasuredHeight() / 2) + r9};
+                this.a.s.getIconView().getLocationInWindow(iArr);
+                int i3 = iArr[0];
+                int i4 = iArr[1];
+                or7.e().k(or7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
+                this.a.F0(true);
+                etb.K1(this.a);
+            }
+            str2 = string;
+            boolean equals2 = str2.equals(dtbVar.k());
+            if (!equals2) {
+            }
+            int[] iArr2 = {(this.a.s.getIconView().getMeasuredWidth() / 2) + i3, (this.a.s.getIconView().getMeasuredHeight() / 2) + i4};
+            this.a.s.getIconView().getLocationInWindow(iArr2);
+            int i32 = iArr2[0];
+            int i42 = iArr2[1];
+            or7.e().k(or7.w4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
+            this.a.F0(true);
+            etb.K1(this.a);
+        }
     }
 }

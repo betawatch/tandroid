@@ -1,79 +1,132 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class q76 extends ty2 implements cf3 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(q76.class, "runningWorkers$volatile");
-    public static final /* synthetic */ long r = dx.a.objectFieldOffset(q76.class.getDeclaredField("runningWorkers$volatile"));
-    public final /* synthetic */ cf3 c;
-    public final ty2 d;
-    public final int e;
-    public final dh6 f;
-    public final Object h;
-    private volatile /* synthetic */ int runningWorkers$volatile;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class q76 extends View {
+    public static DecelerateInterpolator w;
+    public static Paint x;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public te1 s;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public q76(ty2 ty2Var, int i) {
-        cf3 cf3Var = ty2Var instanceof cf3 ? (cf3) ty2Var : null;
-        this.c = cf3Var == null ? hc3.a : cf3Var;
-        this.d = ty2Var;
-        this.e = i;
-        this.f = new dh6();
-        this.h = new Object();
-    }
-
-    @Override // cf3
-    public final lq3 a(long j, qxb qxbVar, qy2 qy2Var) {
-        return this.c.a(j, qxbVar, qy2Var);
-    }
-
-    @Override // cf3
-    public final void b(long j, jb1 jb1Var) {
-        this.c.b(j, jb1Var);
-    }
-
-    @Override // ty2
-    public final void c(qy2 qy2Var, Runnable runnable) {
-        this.f.a(runnable);
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-        Unsafe unsafe = dx.a;
-        long j = r;
-        if (unsafe.getIntVolatile(this, j) < this.e) {
-            synchronized (this.h) {
-                if (unsafe.getIntVolatile(this, j) >= this.e) {
-                    return;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-                Runnable f = f();
-                if (f != null) {
-                    this.d.c(this, new dwd((Object) this, (Object) f, false, (byte) 6));
-                }
-            }
+    public q76(Context context) {
+        super(context);
+        this.f = 1.0f;
+        this.r = new RectF();
+        if (w == null) {
+            w = new DecelerateInterpolator();
+            Paint paint = new Paint(1);
+            x = paint;
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            x.setStrokeWidth(gl.M(2.0f));
         }
     }
 
-    public final Runnable f() {
-        while (true) {
-            Runnable runnable = (Runnable) this.f.d();
-            if (runnable != null) {
-                return runnable;
+    public final void a(boolean z, float f) {
+        if (z) {
+            this.c = this.e;
+        } else {
+            this.e = f;
+            this.c = f;
+        }
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        invalidate();
+    }
+
+    public float getCurrentProgress() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = this.h;
+        RectF rectF = this.r;
+        if (i != 0 && this.e != 1.0f) {
+            x.setColor(i);
+            x.setAlpha((int) (this.f * 255.0f));
+            getWidth();
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        }
+        x.setColor(this.n);
+        x.setAlpha((int) (this.f * 255.0f));
+        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
+        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        if (this.f > 0.0f) {
+            te1 te1Var = this.s;
+            if (te1Var == null) {
+                te1Var = new te1(or7.p2, 0);
+                this.s = te1Var;
+                te1Var.k = false;
+                te1Var.n = 0.8f;
+                te1Var.m = 1.2f;
             }
-            synchronized (this.h) {
-                AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-                atomicIntegerFieldUpdater.decrementAndGet(this);
-                if (this.f.c() == 0) {
-                    return null;
+            te1Var.f = getMeasuredWidth();
+            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
+            invalidate();
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        float f = this.e;
+        if (f != 1.0f) {
+            float f2 = this.b;
+            if (f != f2) {
+                float f3 = this.c;
+                float f4 = f2 - f3;
+                if (f4 > 0.0f) {
+                    long j2 = this.d + j;
+                    this.d = j2;
+                    if (j2 >= 300) {
+                        this.e = f2;
+                        this.c = f2;
+                        this.d = 0L;
+                    } else {
+                        this.e = (w.getInterpolation(j2 / 300.0f) * f4) + f3;
+                    }
                 }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
+                invalidate();
             }
+        }
+        float f5 = this.e;
+        if (f5 < 1.0f || f5 != 1.0f) {
+            return;
+        }
+        float f6 = this.f;
+        if (f6 != 0.0f) {
+            float f7 = f6 - (j / 200.0f);
+            this.f = f7;
+            if (f7 <= 0.0f) {
+                this.f = 0.0f;
+            }
+            invalidate();
         }
     }
 
-    @Override // ty2
-    public final String toString() {
-        return this.d + ".limitedParallelism(" + this.e + ')';
+    public void setBackColor(int i) {
+        this.h = i;
+    }
+
+    public void setProgressColor(int i) {
+        this.n = i;
     }
 }

@@ -1,15 +1,118 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class vtb {
-    public final utb[] a = new utb[6];
-    public ArrayList b;
-    public ArrayList c;
-    public Drawable d;
-    public utb e;
-    public utb f;
+public final class vtb extends FrameLayout implements xsb {
+    public final xvb a;
+    public final p3a b;
+    public final bqb c;
+    public final byte d;
+    public final byte e;
+    public final TextPaint f;
+    public int h;
+    public int n;
+    public final /* synthetic */ ThemeActivity r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vtb(ThemeActivity themeActivity, Context context) {
+        super(context);
+        wn5 wn5Var;
+        this.r = themeActivity;
+        this.d = (byte) 12;
+        this.e = (byte) 30;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        textPaint.setTextSize(gl.M(16.0f));
+        p3a p3aVar = new p3a(context);
+        this.b = p3aVar;
+        p3aVar.setReportChanges(true);
+        p3aVar.setSeparatorsCount(19);
+        p3aVar.setDelegate(new xm8(this, (byte) 21));
+        p3aVar.setImportantForAccessibility(2);
+        addView(p3aVar, vxe.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        boolean z = r11.a;
+        bqb bqbVar = new bqb(context);
+        this.c = bqbVar;
+        bqbVar.setBackground(etb.L0(false));
+        bqbVar.f(ue6.M0(2131751789, null), wja.D0, false);
+        bqbVar.setOnClickListener(new nxa(this, (byte) 16));
+        wn5Var = ((e) themeActivity).parentLayout;
+        xvb xvbVar = new xvb(context, wn5Var, 0);
+        this.a = xvbVar;
+        xvbVar.setImportantForAccessibility(4);
+        addView(xvbVar, vxe.d(-1, -2.0f, 51, 0.0f, 53.0f, 0.0f, 0.0f));
+    }
+
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(etb.Mj));
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int w0 = etb.w0(null, etb.I6, false);
+        TextPaint textPaint = this.f;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(wja.S0), getMeasuredWidth() - gl.M(39.0f), gl.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.b.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.h != size) {
+            int i3 = wja.S0;
+            byte b = this.d;
+            this.b.setProgress((i3 - b) / (this.e - b));
+            this.h = size;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.b.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // xsb
+    public final void updateColors() {
+        p3a p3aVar = this.b;
+        if (p3aVar == null) {
+            return;
+        }
+        try {
+            int w0 = etb.w0(null, etb.Mj, false);
+            if (w0 != this.n) {
+                this.n = w0;
+                p3aVar.setOuterColor(w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
 }

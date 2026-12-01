@@ -1,35 +1,59 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
+import android.location.Address;
+import android.location.Geocoder;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class df6 {
-    public final Uri a;
-    public final String b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class df6 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ zf6 b;
+    public final /* synthetic */ ag6 c;
+    public final /* synthetic */ hd d;
 
-    public df6(Uri uri) {
-        this(uri, uri.toString());
+    public /* synthetic */ df6(zf6 zf6Var, hd hdVar, ag6 ag6Var) {
+        this.b = zf6Var;
+        this.d = hdVar;
+        this.c = ag6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hd hdVar = this.d;
+        ag6 ag6Var = this.c;
+        zf6 zf6Var = this.b;
+        switch (b) {
+            case 0:
+                hdVar.dismiss();
+                zf6Var.presentFragment(ag6Var);
+                break;
+            default:
+                try {
+                    List<Address> fromLocationName = new Geocoder(zf6Var.getParentActivity(), ue6.D0().y).getFromLocationName(zf6Var.y, 1);
+                    if (!fromLocationName.isEmpty()) {
+                        Address address = fromLocationName.get(0);
+                        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+                        tL_channelLocation.address = zf6Var.y;
+                        TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
+                        tL_channelLocation.geo_point = tL_geoPoint;
+                        tL_geoPoint.lat = address.getLatitude();
+                        tL_channelLocation.geo_point._long = address.getLongitude();
+                        ag6Var.I0 = tL_channelLocation;
+                    }
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                }
+                gl.d3(new df6(zf6Var, hdVar, ag6Var));
+                break;
         }
-        if (!(obj instanceof df6)) {
-            return false;
-        }
-        df6 df6Var = (df6) obj;
-        return Objects.equals(this.a, df6Var.a) && Objects.equals(this.b, df6Var.b);
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
-    }
-
-    public df6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
+    public /* synthetic */ df6(zf6 zf6Var, ag6 ag6Var, hd hdVar) {
+        this.b = zf6Var;
+        this.c = ag6Var;
+        this.d = hdVar;
     }
 }

@@ -1,62 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ms5 implements y3a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final ls5 d;
+public final class ms5 extends or5 {
+    public final /* synthetic */ xr5 c;
 
-    public ms5(long j, long j2, long j3) {
-        this.d = new ls5(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = a0f.a(j3 - j2, j);
+    public ms5(xr5 xr5Var) {
+        this.c = xr5Var;
     }
 
-    @Override // y3a
-    public final long a() {
-        return this.b;
-    }
-
-    @Override // y3a
-    public final long b() {
-        return this.a;
-    }
-
-    @Override // t3a
-    public final boolean c() {
-        return this.d.c();
-    }
-
-    @Override // t3a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // t3a
-    public final s3a e(long j) {
-        return this.d.e(j);
-    }
-
-    @Override // y3a
-    public final long f(long j) {
-        ls5 ls5Var = this.d;
-        dd ddVar = ls5Var.b;
-        if (ddVar.b == 0) {
-            return -9223372036854775807L;
+    @Override // java.util.List
+    public final Object get(int i) {
+        xr5 xr5Var = this.c;
+        switch (xr5Var.d) {
+            case 0:
+                ev7 ev7Var = ((je9) xr5Var.e).e;
+                y1f.j(i, ev7Var.c);
+                return new dv7(ev7Var, i);
+            default:
+                ev7 ev7Var2 = ((je9) xr5Var.e).e;
+                y1f.j(i, ev7Var2.c);
+                return ev7Var2.a[i];
         }
-        return ddVar.h0(jhc.c(ls5Var.a, j));
     }
 
-    @Override // y3a
-    public final int g() {
-        return this.c;
+    @Override // ir5
+    public final boolean m() {
+        return this.c.m();
     }
 
-    @Override // t3a
-    public final long h() {
-        return this.d.c;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.size();
     }
 }

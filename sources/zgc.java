@@ -1,29 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class zgc extends qs4 {
-    public final l7 L;
-    public final /* synthetic */ ahc M;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class zgc extends c4 {
+    public static final Parcelable.Creator<zgc> CREATOR = new vjd((byte) 20);
+    public final boolean a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zgc(ahc ahcVar, Context context, ysb ysbVar) {
-        super(context, ysbVar);
-        this.M = ahcVar;
-        l7 l7Var = this.r;
-        this.L = l7Var;
-        l7Var.setImeOptions(268435459);
-        l7Var.setHint(ve6.M0(2131742983, null));
-        l7Var.addTextChangedListener(new vk6(this, (byte) 22));
-        l7Var.setOnEditorActionListener(new j(this, (byte) 28));
+    public zgc(boolean z) {
+        this.a = z;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.M.z0(motionEvent, this.L);
-        return super.onInterceptTouchEvent(motionEvent);
+    public final boolean equals(Object obj) {
+        return (obj instanceof zgc) && this.a == ((zgc) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        y3f.s(parcel, r);
     }
 }

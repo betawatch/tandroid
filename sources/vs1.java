@@ -9,9 +9,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class vs1 implements x89 {
+public final class vs1 implements z89 {
     public final /* synthetic */ ov1 a;
 
     public vs1(ov1 ov1Var) {
@@ -22,27 +22,27 @@ public final class vs1 implements x89 {
     
         if (r4 == null) goto L24;
      */
-    @Override // x89
+    @Override // z89
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void j(View view, m99 m99Var, boolean z, boolean z2) {
+    public final void j(View view, o99 o99Var, boolean z, boolean z2) {
         TLRPC.Document e;
         HashSet hashSet;
         int i;
         int i2;
-        a87 a87Var;
+        z77 z77Var;
         TLRPC.Message message;
         ov1 ov1Var = this.a;
         us1 us1Var = ov1Var.Qb;
         SparseArray[] sparseArrayArr = ov1Var.o6;
         if (us1Var != null) {
             if (ov1Var.a() == ov1Var.getUserConfig().e() && !ov1Var.getUserConfig().p()) {
-                new np8((e) ov1Var, 24, true).show();
-                ov1Var.K5(false);
+                new op8((e) ov1Var, 24, true).show();
+                ov1Var.L5(false);
                 return;
             }
-            boolean contains = ov1Var.Qb.getSelectedReactions().contains(m99Var);
+            boolean contains = ov1Var.Qb.getSelectedReactions().contains(o99Var);
             HashSet hashSet2 = new HashSet();
             int i3 = 0;
             boolean z3 = false;
@@ -54,12 +54,12 @@ public final class vs1 implements x89 {
                 int i5 = i4;
                 int i6 = 0;
                 while (i6 < sparseArrayArr[i3].size()) {
-                    a87 a87Var2 = (a87) sparseArrayArr[i3].valueAt(i6);
-                    if (a87Var2.z2()) {
-                        v77 t7 = ov1Var.t7(a87Var2);
-                        if (t7 != null && !hashSet2.contains(Long.valueOf(t7.a))) {
-                            hashSet2.add(Long.valueOf(t7.a));
-                            a87Var2 = t7.c();
+                    z77 z77Var2 = (z77) sparseArrayArr[i3].valueAt(i6);
+                    if (z77Var2.z2()) {
+                        u77 u7 = ov1Var.u7(z77Var2);
+                        if (u7 != null && !hashSet2.contains(Long.valueOf(u7.a))) {
+                            hashSet2.add(Long.valueOf(u7.a));
+                            z77Var2 = u7.c();
                         }
                         hashSet = hashSet2;
                         i = i3;
@@ -68,13 +68,13 @@ public final class vs1 implements x89 {
                         i3 = i;
                         hashSet2 = hashSet;
                     }
-                    if (a87Var2.v2(m99Var) == contains) {
+                    if (z77Var2.v2(o99Var) == contains) {
                         int i7 = i3;
-                        a87Var = a87Var2;
+                        z77Var = z77Var2;
                         i2 = i6;
                         i = i7;
                         hashSet = hashSet2;
-                        ov1Var.vb(ov1Var.K6(a87Var2.e1(), false), a87Var, null, null, 0.0f, 0.0f, m99Var, false, false, false, true);
+                        ov1Var.wb(ov1Var.L6(z77Var2.e1(), false), z77Var, null, null, 0.0f, 0.0f, o99Var, false, false, false, true);
                         if (!contains) {
                             i5++;
                         }
@@ -82,32 +82,32 @@ public final class vs1 implements x89 {
                         hashSet = hashSet2;
                         i = i3;
                         i2 = i6;
-                        a87Var = a87Var2;
+                        z77Var = z77Var2;
                     }
-                    if (a87Var.k != null) {
+                    if (z77Var.k != null) {
                         boolean z7 = ov1Var.D0.O;
                         if (z7) {
-                            a87 a87Var3 = (a87) ov1Var.G6[0].get(a87Var.e1());
-                            if (a87Var3 != null && (message = a87Var3.k) != null) {
-                                message.reactions = a87Var.k.reactions;
+                            z77 z77Var3 = (z77) ov1Var.G6[0].get(z77Var.e1());
+                            if (z77Var3 != null && (message = z77Var3.k) != null) {
+                                message.reactions = z77Var.k.reactions;
                             }
                         } else if (!z7 && ov1Var.F3 != null) {
                             z5 = true;
                         }
                     }
-                    if (ov1Var.D0.O && !a87Var.v2(ov1Var.F3)) {
-                        v77 t72 = ov1Var.t7(a87Var);
-                        if (t72 != null) {
-                            ArrayList arrayList = t72.d;
+                    if (ov1Var.D0.O && !z77Var.v2(ov1Var.F3)) {
+                        u77 u72 = ov1Var.u7(z77Var);
+                        if (u72 != null) {
+                            ArrayList arrayList = u72.d;
                             for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                                ov1Var.getMediaDataController().Q1(((a87) arrayList.get(i8)).e1());
+                                ov1Var.getMediaDataController().Q1(((z77) arrayList.get(i8)).e1());
                             }
                         } else {
-                            ov1Var.getMediaDataController().Q1(a87Var.e1());
+                            ov1Var.getMediaDataController().Q1(z77Var.e1());
                         }
-                        kg7 kg7Var = ov1Var.b4;
-                        if (kg7Var != null) {
-                            kg7Var.f();
+                        jg7 jg7Var = ov1Var.b4;
+                        if (jg7Var != null) {
+                            jg7Var.f();
                         }
                         z5 = true;
                         z6 = true;
@@ -122,14 +122,14 @@ public final class vs1 implements x89 {
                 i4 = i5;
             }
             if (z3) {
-                ov1Var.Qc(z4);
+                ov1Var.Rc(z4);
             }
-            ov1Var.K5(true);
+            ov1Var.L5(true);
             if (i4 > 0) {
-                long j = m99Var.g;
-                int i9 = bgc.t0;
+                long j = o99Var.g;
+                int i9 = dgc.t0;
                 if (j == 0) {
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ov6.d0(i9).r.get(m99Var.f);
+                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) nv6.d0(i9).r.get(o99Var.f);
                     if (tL_availableReaction == null) {
                         return;
                     } else {
@@ -145,26 +145,26 @@ public final class vs1 implements x89 {
         }
     }
 
-    @Override // x89
+    @Override // z89
     public final boolean k() {
         return true;
     }
 
-    @Override // x89
+    @Override // z89
     public final boolean l() {
         return false;
     }
 
-    @Override // x89
+    @Override // z89
     public final boolean t() {
         return false;
     }
 
-    @Override // x89
+    @Override // z89
     public final void r() {
     }
 
-    @Override // x89
+    @Override // z89
     public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

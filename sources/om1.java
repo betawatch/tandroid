@@ -18,7 +18,7 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class om1 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -38,7 +38,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
     /* JADX WARN: Can't wrap try/catch for region: R(7:(4:244|245|246|(14:248|249|250|251|252|253|254|255|256|257|258|259|260|(2:262|263)))(1:332)|256|257|258|259|260|(0)) */
     /* JADX WARN: Code restructure failed: missing block: B:109:0x0713, code lost:
     
-        r5 = 2131745579;
+        r5 = 2131745577;
      */
     /* JADX WARN: Code restructure failed: missing block: B:111:0x070b, code lost:
     
@@ -51,11 +51,11 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
     /* JADX WARN: Code restructure failed: missing block: B:269:0x047c, code lost:
     
         r2 = true;
-        ae4.g(r0, true);
+        zd4.g(r0, true);
      */
     /* JADX WARN: Code restructure failed: missing block: B:63:0x0703, code lost:
     
-        if (r7.L4() == false) goto L265;
+        if (r7.M4() == false) goto L265;
      */
     /* JADX WARN: Code restructure failed: missing block: B:64:0x070d, code lost:
     
@@ -63,13 +63,13 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
      */
     /* JADX WARN: Code restructure failed: missing block: B:65:0x070f, code lost:
     
-        r5 = 2131745234;
+        r5 = 2131745232;
      */
     /* JADX WARN: Code restructure failed: missing block: B:66:0x0716, code lost:
     
         r13 = r7;
         r9 = r26;
-        r1.b(org.telegram.messenger.beta.R.drawable.msg_calendar2, ve6.M0(r5, r4), new xf2((java.lang.Object) r8, r9, (java.lang.Object) r15, (byte) 17), false);
+        r1.b(org.telegram.messenger.beta.R.drawable.msg_calendar2, ue6.M0(r5, r4), new xf2((java.lang.Object) r8, r9, (java.lang.Object) r15, (byte) 17), false);
      */
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:157:0x0300  */
@@ -102,12 +102,12 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
     public final boolean onLongClick(View view) {
         TLRPC.User X1;
         ov1 ov1Var;
-        a87 a87Var;
-        a87 a87Var2;
+        z77 z77Var;
+        z77 z77Var2;
         e eVar;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout;
         Context context;
-        a87 a87Var3;
+        z77 z77Var3;
         boolean z;
         boolean z2;
         boolean z3;
@@ -119,7 +119,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
         int i4;
         long j;
         String charSequence;
-        a87 a87Var4;
+        z77 z77Var4;
         ArrayList arrayList2;
         Throwable th;
         MediaMetadataRetriever mediaMetadataRetriever;
@@ -131,7 +131,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
         MediaMetadataRetriever mediaMetadataRetriever3;
         Throwable th2;
         String str;
-        ysb ysbVar;
+        atb atbVar;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2;
         ?? r4;
         long j2;
@@ -152,13 +152,13 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
             case 0:
                 ov1 ov1Var3 = (ov1) obj4;
                 TL_keyboard.KeyboardInlineButton keyboardInlineButton = (TL_keyboard.KeyboardInlineButton) obj3;
-                a87 a87Var5 = (a87) obj2;
+                z77 z77Var5 = (z77) obj2;
                 cv1 cv1Var = (cv1) obj;
-                TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = (TL_keyboard.TL_inlineButtonTypeUrl) gmb.a(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeUrl.class);
-                if (ov1Var3.getParentActivity() == null || (!(ov1Var3.d1.getVisibility() != 0 || tL_inlineButtonTypeUrl != null || gmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeSwitchInline.class) || gmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeCallback.class) || gmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeGame.class) || gmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeBuy.class) || gmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeUrlAuth.class) || gmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeUserProfile.class)) || tL_inlineButtonTypeUrl == null)) {
+                TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = (TL_keyboard.TL_inlineButtonTypeUrl) hmb.a(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeUrl.class);
+                if (ov1Var3.getParentActivity() == null || (!(ov1Var3.d1.getVisibility() != 0 || tL_inlineButtonTypeUrl != null || hmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeSwitchInline.class) || hmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeCallback.class) || hmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeGame.class) || hmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeBuy.class) || hmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeUrlAuth.class) || hmb.c(keyboardInlineButton, TL_keyboard.TL_inlineButtonTypeUserProfile.class)) || tL_inlineButtonTypeUrl == null)) {
                     return false;
                 }
-                ov1Var3.na(null, tL_inlineButtonTypeUrl.url, true, null, a87Var5);
+                ov1Var3.oa(null, tL_inlineButtonTypeUrl.url, true, null, z77Var5);
                 try {
                     cv1Var.performHapticFeedback(0, 1);
                 } catch (Exception unused) {
@@ -167,7 +167,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
             default:
                 j22 j22Var = (j22) obj4;
                 Context context2 = (Context) obj3;
-                ysb ysbVar2 = (ysb) obj2;
+                atb atbVar2 = (atb) obj2;
                 e eVar2 = (e) obj;
                 l12 l12Var = j22Var.R1;
                 e eVar3 = j22Var.k1;
@@ -178,28 +178,28 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                     if (eVar3 instanceof ov1) {
                         ov1 ov1Var4 = (ov1) eVar3;
                         TLRPC.User i8 = ov1Var4.i();
-                        a87 a87Var6 = ov1Var4.F5;
-                        a87 a87Var7 = ov1Var4.C5;
-                        if (!ov1Var4.V7() && ov1Var4.g4 != 5) {
+                        z77 z77Var6 = ov1Var4.F5;
+                        z77 z77Var7 = ov1Var4.C5;
+                        if (!ov1Var4.W7() && ov1Var4.g4 != 5) {
                             X1 = i8;
                             ov1Var = ov1Var4;
-                            a87Var = a87Var6;
-                            a87Var2 = a87Var7;
+                            z77Var = z77Var6;
+                            z77Var2 = z77Var7;
                             j4 = ov1Var4.a();
                         }
                     } else {
                         X1 = fg7.s1(i7).X1(Long.valueOf(j4));
                         ov1Var = null;
-                        a87Var = null;
-                        a87Var2 = null;
+                        z77Var = null;
+                        z77Var2 = null;
                     }
                     dy1 dy1Var = j22Var.m1;
                     if (dy1Var != null) {
                         dy1Var.dismiss();
                     }
-                    dy1 dy1Var2 = new dy1(j22Var, context2, ysbVar2, b2);
+                    dy1 dy1Var2 = new dy1(j22Var, context2, atbVar2, b2);
                     j22Var.m1 = dy1Var2;
-                    dy1Var2.s(l12Var, false, new c0(j22Var, eVar2, ysbVar2, (byte) 20));
+                    dy1Var2.s(l12Var, false, new c0(j22Var, eVar2, atbVar2, (byte) 20));
                     ArrayList arrayList3 = new ArrayList();
                     x12 x12Var = j22Var.H1;
                     if (x12Var == chatAttachAlertPhotoLayout3 || x12Var == j22Var.w1) {
@@ -209,7 +209,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                         HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
                         ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
                         if (selectedPhotos.isEmpty()) {
-                            a87Var3 = null;
+                            z77Var3 = null;
                             z = false;
                             z2 = false;
                         } else {
@@ -219,7 +219,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                             int i10 = 0;
                             z = false;
                             z2 = false;
-                            a87 a87Var8 = null;
+                            z77 z77Var8 = null;
                             while (i10 < ceil) {
                                 int i11 = i10 * 10;
                                 String str3 = str2;
@@ -240,18 +240,18 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                         j = nextLong;
                                         arrayList2 = arrayList4;
                                     } else {
-                                        sr6 sr6Var = (sr6) selectedPhotos.get(selectedPhotosOrder.get(i16));
+                                        rr6 rr6Var = (rr6) selectedPhotos.get(selectedPhotosOrder.get(i16));
                                         TLRPC.TL_message tL_message = new TLRPC.TL_message();
                                         int i18 = i9 + 1;
                                         tL_message.id = i9;
                                         hashMap = selectedPhotos;
                                         tL_message.out = true;
                                         arrayList = selectedPhotosOrder;
-                                        tL_message.from_id = fg7.s1(i7).y1(bgc.h(i7).e());
+                                        tL_message.from_id = fg7.s1(i7).y1(dgc.h(i7).e());
                                         tL_message.peer_id = fg7.s1(i7).y1(j4);
-                                        boolean z8 = sr6Var.b;
-                                        if (z8 || (str = sr6Var.h) == null) {
-                                            String str4 = sr6Var.I;
+                                        boolean z8 = rr6Var.b;
+                                        if (z8 || (str = rr6Var.h) == null) {
+                                            String str4 = rr6Var.I;
                                             if (str4 != null) {
                                                 tL_message.attachPath = str4;
                                             }
@@ -261,12 +261,12 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                         if (i15 > 0) {
                                             tL_message.grouped_id = nextLong;
                                         }
-                                        int i19 = sr6Var.F;
-                                        int i20 = sr6Var.G;
-                                        int i21 = sr6Var.J;
+                                        int i19 = rr6Var.F;
+                                        int i20 = rr6Var.G;
+                                        int i21 = rr6Var.J;
                                         if (z8) {
                                             i = i19;
-                                            if (sr6Var.Q == -1) {
+                                            if (rr6Var.Q == -1) {
                                                 try {
                                                     mediaMetadataRetriever2 = new MediaMetadataRetriever();
                                                     try {
@@ -291,25 +291,25 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                 }
                                                 try {
                                                     try {
-                                                        if (sr6Var.d()) {
+                                                        if (rr6Var.d()) {
                                                             i2 = i20;
                                                             try {
-                                                                if (sr6Var.m > 0) {
-                                                                    File file = new File(sr6Var.I);
+                                                                if (rr6Var.m > 0) {
+                                                                    File file = new File(rr6Var.I);
                                                                     ParcelFileDescriptor open = ParcelFileDescriptor.open(file, TLObject.FLAG_28);
                                                                     try {
                                                                         parcelFileDescriptor2 = open;
                                                                         try {
-                                                                            mediaMetadataRetriever2.setDataSource(open.getFileDescriptor(), sr6Var.m, file.length() - sr6Var.m);
+                                                                            mediaMetadataRetriever2.setDataSource(open.getFileDescriptor(), rr6Var.m, file.length() - rr6Var.m);
                                                                             mediaMetadataRetriever3 = mediaMetadataRetriever2;
-                                                                            sr6Var.Q = Integer.parseInt(mediaMetadataRetriever3.extractMetadata(24));
+                                                                            rr6Var.Q = Integer.parseInt(mediaMetadataRetriever3.extractMetadata(24));
                                                                             mediaMetadataRetriever3.release();
                                                                             boolean z9 = true;
                                                                             if (parcelFileDescriptor2 != null) {
                                                                                 try {
                                                                                     parcelFileDescriptor2.close();
                                                                                 } catch (IOException e3) {
-                                                                                    ae4.g(e3, z9);
+                                                                                    zd4.g(e3, z9);
                                                                                 }
                                                                             }
                                                                         } catch (Exception e4) {
@@ -317,19 +317,19 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                                             parcelFileDescriptor = parcelFileDescriptor2;
                                                                             i5 = 0;
                                                                             try {
-                                                                                sr6Var.Q = i5;
-                                                                                ae4.g(e, true);
+                                                                                rr6Var.Q = i5;
+                                                                                zd4.g(e, true);
                                                                                 if (mediaMetadataRetriever2 != null) {
                                                                                 }
                                                                                 if (parcelFileDescriptor != null) {
                                                                                 }
-                                                                                i21 = sr6Var.Q;
+                                                                                i21 = rr6Var.Q;
                                                                                 if ((i21 / 90) % 2 != 0) {
                                                                                 }
-                                                                                if (sr6Var.d()) {
+                                                                                if (rr6Var.d()) {
                                                                                 }
-                                                                                tL_message.media.spoiler = sr6Var.M;
-                                                                                CharSequence charSequence2 = sr6Var.a;
+                                                                                tL_message.media.spoiler = rr6Var.M;
+                                                                                CharSequence charSequence2 = rr6Var.a;
                                                                                 if (charSequence2 == null) {
                                                                                 }
                                                                                 tL_message.message = charSequence;
@@ -337,16 +337,16 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                                                 }
                                                                                 if (i13 == 0) {
                                                                                 }
-                                                                                a87Var4 = new a87(i7, tL_message, true, false);
+                                                                                z77Var4 = new z77(i7, tL_message, true, false);
                                                                                 if (i13 == 0) {
                                                                                 }
-                                                                                a87Var4.A0 = sr6Var;
-                                                                                a87Var4.B0 = true;
-                                                                                a87Var4.w1 = true;
-                                                                                a87Var4.W2 = Boolean.TRUE;
+                                                                                z77Var4.A0 = rr6Var;
+                                                                                z77Var4.B0 = true;
+                                                                                z77Var4.w1 = true;
+                                                                                z77Var4.W2 = Boolean.TRUE;
                                                                                 arrayList2 = arrayList4;
-                                                                                arrayList2.add(a87Var4);
-                                                                                if (a87Var8 == null) {
+                                                                                arrayList2.add(z77Var4);
+                                                                                if (z77Var8 == null) {
                                                                                 }
                                                                                 i9 = i18;
                                                                                 z = true;
@@ -366,7 +366,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                                                         mediaMetadataRetriever.release();
                                                                                     } catch (IOException e5) {
                                                                                         z4 = true;
-                                                                                        ae4.g(e5, true);
+                                                                                        zd4.g(e5, true);
                                                                                         if (parcelFileDescriptor2 == null) {
                                                                                             throw th;
                                                                                         }
@@ -374,7 +374,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                                                             parcelFileDescriptor2.close();
                                                                                             throw th;
                                                                                         } catch (IOException e6) {
-                                                                                            ae4.g(e6, z4);
+                                                                                            zd4.g(e6, z4);
                                                                                             throw th;
                                                                                         }
                                                                                     }
@@ -406,58 +406,58 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                                 e = e8;
                                                                 parcelFileDescriptor = null;
                                                                 i5 = 0;
-                                                                sr6Var.Q = i5;
-                                                                ae4.g(e, true);
+                                                                rr6Var.Q = i5;
+                                                                zd4.g(e, true);
                                                                 if (mediaMetadataRetriever2 != null) {
                                                                     try {
                                                                         mediaMetadataRetriever2.release();
                                                                     } catch (IOException e9) {
-                                                                        ae4.g(e9, true);
+                                                                        zd4.g(e9, true);
                                                                     }
                                                                 }
                                                                 if (parcelFileDescriptor != null) {
                                                                     try {
                                                                         parcelFileDescriptor.close();
                                                                     } catch (IOException e10) {
-                                                                        ae4.g(e10, true);
+                                                                        zd4.g(e10, true);
                                                                     }
                                                                 }
-                                                                i21 = sr6Var.Q;
+                                                                i21 = rr6Var.Q;
                                                                 if ((i21 / 90) % 2 != 0) {
                                                                 }
-                                                                if (sr6Var.d()) {
+                                                                if (rr6Var.d()) {
                                                                 }
-                                                                tL_message.media.spoiler = sr6Var.M;
-                                                                CharSequence charSequence22 = sr6Var.a;
+                                                                tL_message.media.spoiler = rr6Var.M;
+                                                                CharSequence charSequence22 = rr6Var.a;
                                                                 if (charSequence22 == null) {
                                                                 }
                                                                 tL_message.message = charSequence;
                                                                 if (TextUtils.isEmpty(charSequence)) {
                                                                     CharSequence[] charSequenceArr = {j22Var.j0().getText()};
-                                                                    a87.d(charSequenceArr[0], true);
-                                                                    tL_message.entities = ov6.d0(i7).Y(charSequenceArr, true, true);
+                                                                    z77.d(charSequenceArr[0], true);
+                                                                    tL_message.entities = nv6.d0(i7).Y(charSequenceArr, true, true);
                                                                     tL_message.message = charSequenceArr[0].toString();
                                                                 }
                                                                 if (i13 == 0) {
                                                                     TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
-                                                                    if (a87Var2 != null) {
+                                                                    if (z77Var2 != null) {
                                                                     }
                                                                     tL_messageReplyHeader.flags |= 16;
-                                                                    tL_messageReplyHeader.reply_to_msg_id = a87Var.e1();
+                                                                    tL_messageReplyHeader.reply_to_msg_id = z77Var.e1();
                                                                     tL_message.reply_to = tL_messageReplyHeader;
                                                                 }
-                                                                a87Var4 = new a87(i7, tL_message, true, false);
+                                                                z77Var4 = new z77(i7, tL_message, true, false);
                                                                 if (i13 == 0) {
-                                                                    a87Var4.C = a87Var;
+                                                                    z77Var4.C = z77Var;
                                                                 }
-                                                                a87Var4.A0 = sr6Var;
-                                                                a87Var4.B0 = true;
-                                                                a87Var4.w1 = true;
-                                                                a87Var4.W2 = Boolean.TRUE;
+                                                                z77Var4.A0 = rr6Var;
+                                                                z77Var4.B0 = true;
+                                                                z77Var4.w1 = true;
+                                                                z77Var4.W2 = Boolean.TRUE;
                                                                 arrayList2 = arrayList4;
-                                                                arrayList2.add(a87Var4);
-                                                                if (a87Var8 == null) {
-                                                                    a87Var8 = a87Var4;
+                                                                arrayList2.add(z77Var4);
+                                                                if (z77Var8 == null) {
+                                                                    z77Var8 = z77Var4;
                                                                 }
                                                                 i9 = i18;
                                                                 z = true;
@@ -472,7 +472,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                         } else {
                                                             i2 = i20;
                                                         }
-                                                        sr6Var.Q = Integer.parseInt(mediaMetadataRetriever3.extractMetadata(24));
+                                                        rr6Var.Q = Integer.parseInt(mediaMetadataRetriever3.extractMetadata(24));
                                                         mediaMetadataRetriever3.release();
                                                         boolean z92 = true;
                                                         if (parcelFileDescriptor2 != null) {
@@ -482,19 +482,19 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                         mediaMetadataRetriever2 = mediaMetadataRetriever3;
                                                         parcelFileDescriptor = parcelFileDescriptor2;
                                                         i5 = 0;
-                                                        sr6Var.Q = i5;
-                                                        ae4.g(e, true);
+                                                        rr6Var.Q = i5;
+                                                        zd4.g(e, true);
                                                         if (mediaMetadataRetriever2 != null) {
                                                         }
                                                         if (parcelFileDescriptor != null) {
                                                         }
-                                                        i21 = sr6Var.Q;
+                                                        i21 = rr6Var.Q;
                                                         if ((i21 / 90) % 2 != 0) {
                                                         }
-                                                        if (sr6Var.d()) {
+                                                        if (rr6Var.d()) {
                                                         }
-                                                        tL_message.media.spoiler = sr6Var.M;
-                                                        CharSequence charSequence222 = sr6Var.a;
+                                                        tL_message.media.spoiler = rr6Var.M;
+                                                        CharSequence charSequence222 = rr6Var.a;
                                                         if (charSequence222 == null) {
                                                         }
                                                         tL_message.message = charSequence;
@@ -502,16 +502,16 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                         }
                                                         if (i13 == 0) {
                                                         }
-                                                        a87Var4 = new a87(i7, tL_message, true, false);
+                                                        z77Var4 = new z77(i7, tL_message, true, false);
                                                         if (i13 == 0) {
                                                         }
-                                                        a87Var4.A0 = sr6Var;
-                                                        a87Var4.B0 = true;
-                                                        a87Var4.w1 = true;
-                                                        a87Var4.W2 = Boolean.TRUE;
+                                                        z77Var4.A0 = rr6Var;
+                                                        z77Var4.B0 = true;
+                                                        z77Var4.w1 = true;
+                                                        z77Var4.W2 = Boolean.TRUE;
                                                         arrayList2 = arrayList4;
-                                                        arrayList2.add(a87Var4);
-                                                        if (a87Var8 == null) {
+                                                        arrayList2.add(z77Var4);
+                                                        if (z77Var8 == null) {
                                                         }
                                                         i9 = i18;
                                                         z = true;
@@ -532,26 +532,26 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                         if (parcelFileDescriptor2 == null) {
                                                         }
                                                     }
-                                                    mediaMetadataRetriever3.setDataSource(sr6Var.I);
+                                                    mediaMetadataRetriever3.setDataSource(rr6Var.I);
                                                     parcelFileDescriptor2 = null;
                                                 } catch (Exception e12) {
                                                     e = e12;
                                                     mediaMetadataRetriever2 = mediaMetadataRetriever3;
                                                     parcelFileDescriptor = null;
                                                     i5 = 0;
-                                                    sr6Var.Q = i5;
-                                                    ae4.g(e, true);
+                                                    rr6Var.Q = i5;
+                                                    zd4.g(e, true);
                                                     if (mediaMetadataRetriever2 != null) {
                                                     }
                                                     if (parcelFileDescriptor != null) {
                                                     }
-                                                    i21 = sr6Var.Q;
+                                                    i21 = rr6Var.Q;
                                                     if ((i21 / 90) % 2 != 0) {
                                                     }
-                                                    if (sr6Var.d()) {
+                                                    if (rr6Var.d()) {
                                                     }
-                                                    tL_message.media.spoiler = sr6Var.M;
-                                                    CharSequence charSequence2222 = sr6Var.a;
+                                                    tL_message.media.spoiler = rr6Var.M;
+                                                    CharSequence charSequence2222 = rr6Var.a;
                                                     if (charSequence2222 == null) {
                                                     }
                                                     tL_message.message = charSequence;
@@ -559,16 +559,16 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                     }
                                                     if (i13 == 0) {
                                                     }
-                                                    a87Var4 = new a87(i7, tL_message, true, false);
+                                                    z77Var4 = new z77(i7, tL_message, true, false);
                                                     if (i13 == 0) {
                                                     }
-                                                    a87Var4.A0 = sr6Var;
-                                                    a87Var4.B0 = true;
-                                                    a87Var4.w1 = true;
-                                                    a87Var4.W2 = Boolean.TRUE;
+                                                    z77Var4.A0 = rr6Var;
+                                                    z77Var4.B0 = true;
+                                                    z77Var4.w1 = true;
+                                                    z77Var4.W2 = Boolean.TRUE;
                                                     arrayList2 = arrayList4;
-                                                    arrayList2.add(a87Var4);
-                                                    if (a87Var8 == null) {
+                                                    arrayList2.add(z77Var4);
+                                                    if (z77Var8 == null) {
                                                     }
                                                     i9 = i18;
                                                     z = true;
@@ -594,7 +594,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                             } else {
                                                 i2 = i20;
                                             }
-                                            i21 = sr6Var.Q;
+                                            i21 = rr6Var.Q;
                                         } else {
                                             i = i19;
                                             i2 = i20;
@@ -606,7 +606,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                             i3 = i;
                                             i4 = i2;
                                         }
-                                        if (sr6Var.d()) {
+                                        if (rr6Var.d()) {
                                             TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto = new TLRPC.TL_messageMediaPhoto();
                                             tL_message.media = tL_messageMediaPhoto;
                                             j = nextLong;
@@ -622,11 +622,11 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                             TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
                                             tL_documentAttributeVideo.w = i3;
                                             tL_documentAttributeVideo.h = i4;
-                                            tL_documentAttributeVideo.duration = sr6Var.E;
+                                            tL_documentAttributeVideo.duration = rr6Var.E;
                                             tL_message.media.document.attributes.add(tL_documentAttributeVideo);
                                         } else {
                                             j = nextLong;
-                                            if (sr6Var.b) {
+                                            if (rr6Var.b) {
                                                 TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
                                                 tL_message.media = tL_messageMediaDocument;
                                                 tL_messageMediaDocument.document = new TLRPC.TL_document();
@@ -634,7 +634,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                 TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo2 = new TLRPC.TL_documentAttributeVideo();
                                                 tL_documentAttributeVideo2.w = i3;
                                                 tL_documentAttributeVideo2.h = i4;
-                                                tL_documentAttributeVideo2.duration = sr6Var.E;
+                                                tL_documentAttributeVideo2.duration = rr6Var.E;
                                                 tL_message.media.document.attributes.add(tL_documentAttributeVideo2);
                                             } else {
                                                 TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto2 = new TLRPC.TL_messageMediaPhoto();
@@ -647,38 +647,38 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                 tL_message.media.photo.sizes.add(tL_photoSize2);
                                             }
                                         }
-                                        tL_message.media.spoiler = sr6Var.M;
-                                        CharSequence charSequence22222 = sr6Var.a;
+                                        tL_message.media.spoiler = rr6Var.M;
+                                        CharSequence charSequence22222 = rr6Var.a;
                                         charSequence = charSequence22222 == null ? str3 : charSequence22222.toString();
                                         tL_message.message = charSequence;
                                         if (TextUtils.isEmpty(charSequence) && i13 == 0 && i17 == 0) {
                                             CharSequence[] charSequenceArr2 = {j22Var.j0().getText()};
-                                            a87.d(charSequenceArr2[0], true);
-                                            tL_message.entities = ov6.d0(i7).Y(charSequenceArr2, true, true);
+                                            z77.d(charSequenceArr2[0], true);
+                                            tL_message.entities = nv6.d0(i7).Y(charSequenceArr2, true, true);
                                             tL_message.message = charSequenceArr2[0].toString();
                                         }
-                                        if (i13 == 0 && a87Var != null && !a87Var.p) {
+                                        if (i13 == 0 && z77Var != null && !z77Var.p) {
                                             TLRPC.TL_messageReplyHeader tL_messageReplyHeader2 = new TLRPC.TL_messageReplyHeader();
-                                            if (a87Var2 != null) {
+                                            if (z77Var2 != null) {
                                                 tL_messageReplyHeader2.flags |= 2;
-                                                tL_messageReplyHeader2.reply_to_top_id = a87Var2.e1();
+                                                tL_messageReplyHeader2.reply_to_top_id = z77Var2.e1();
                                             }
                                             tL_messageReplyHeader2.flags |= 16;
-                                            tL_messageReplyHeader2.reply_to_msg_id = a87Var.e1();
+                                            tL_messageReplyHeader2.reply_to_msg_id = z77Var.e1();
                                             tL_message.reply_to = tL_messageReplyHeader2;
                                         }
-                                        a87Var4 = new a87(i7, tL_message, true, false);
-                                        if (i13 == 0 && a87Var != null && !a87Var.p) {
-                                            a87Var4.C = a87Var;
+                                        z77Var4 = new z77(i7, tL_message, true, false);
+                                        if (i13 == 0 && z77Var != null && !z77Var.p) {
+                                            z77Var4.C = z77Var;
                                         }
-                                        a87Var4.A0 = sr6Var;
-                                        a87Var4.B0 = true;
-                                        a87Var4.w1 = true;
-                                        a87Var4.W2 = Boolean.TRUE;
+                                        z77Var4.A0 = rr6Var;
+                                        z77Var4.B0 = true;
+                                        z77Var4.w1 = true;
+                                        z77Var4.W2 = Boolean.TRUE;
                                         arrayList2 = arrayList4;
-                                        arrayList2.add(a87Var4);
-                                        if (a87Var8 == null && !TextUtils.isEmpty(tL_message.message)) {
-                                            a87Var8 = a87Var4;
+                                        arrayList2.add(z77Var4);
+                                        if (z77Var8 == null && !TextUtils.isEmpty(tL_message.message)) {
+                                            z77Var8 = z77Var4;
                                         }
                                         i9 = i18;
                                         z = true;
@@ -696,7 +696,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                 ceil = i12;
                                 str2 = str3;
                             }
-                            a87Var3 = a87Var8;
+                            z77Var3 = z77Var8;
                         }
                         z3 = z2;
                     } else {
@@ -708,18 +708,18 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                 TLRPC.TL_message tL_message2 = new TLRPC.TL_message();
                                 tL_message2.id = 0;
                                 tL_message2.out = true;
-                                tL_message2.from_id = fg7.s1(i7).y1(bgc.h(i7).e());
+                                tL_message2.from_id = fg7.s1(i7).y1(dgc.h(i7).e());
                                 tL_message2.peer_id = fg7.s1(i7).y1(j4);
                                 CharSequence[] charSequenceArr3 = {j22Var.j0().getText()};
-                                a87.d(charSequenceArr3[0], true);
-                                tL_message2.entities = ov6.d0(i7).Y(charSequenceArr3, true, true);
+                                z77.d(charSequenceArr3[0], true);
+                                tL_message2.entities = nv6.d0(i7).Y(charSequenceArr3, true, true);
                                 tL_message2.message = charSequenceArr3[0].toString();
-                                a87 a87Var9 = new a87(i7, tL_message2, true, false);
-                                a87Var9.B0 = true;
-                                a87Var9.w1 = true;
-                                a87Var9.W2 = Boolean.TRUE;
+                                z77 z77Var9 = new z77(i7, tL_message2, true, false);
+                                z77Var9.B0 = true;
+                                z77Var9.w1 = true;
+                                z77Var9.W2 = Boolean.TRUE;
                                 arrayList3 = arrayList3;
-                                arrayList3.add(a87Var9);
+                                arrayList3.add(z77Var9);
                                 i6 = 1;
                                 z7 = true;
                             }
@@ -736,7 +736,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                 tL_message3.out = true;
                                 e eVar4 = eVar2;
                                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout4 = chatAttachAlertPhotoLayout3;
-                                tL_message3.from_id = fg7.s1(i7).y1(bgc.h(i7).e());
+                                tL_message3.from_id = fg7.s1(i7).y1(dgc.h(i7).e());
                                 tL_message3.peer_id = fg7.s1(i7).y1(j4);
                                 TLRPC.TL_messageMediaContact tL_messageMediaContact = new TLRPC.TL_messageMediaContact();
                                 tL_message3.media = tL_messageMediaContact;
@@ -749,11 +749,11 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                     tL_message3.media.vcard = user.restriction_reason.get(0).text;
                                 }
                                 tL_message3.media.user_id = user.id;
-                                a87 a87Var10 = new a87(i7, tL_message3, true, false);
-                                a87Var10.B0 = true;
-                                a87Var10.w1 = true;
-                                a87Var10.W2 = Boolean.TRUE;
-                                arrayList3.add(a87Var10);
+                                z77 z77Var10 = new z77(i7, tL_message3, true, false);
+                                z77Var10.B0 = true;
+                                z77Var10.w1 = true;
+                                z77Var10.W2 = Boolean.TRUE;
+                                arrayList3.add(z77Var10);
                                 i22++;
                                 selected = arrayList5;
                                 i6 = i23;
@@ -773,7 +773,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                             if (x12Var == j22Var.v1) {
                                 z3 = false;
                                 int i24 = 0;
-                                a87Var3 = null;
+                                z77Var3 = null;
                                 for (int i25 = 0; i25 < j22Var.v1.h0.size(); i25++) {
                                     String str5 = (String) j22Var.v1.h0.get(i25);
                                     if (str5 != null) {
@@ -784,7 +784,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                             int i26 = i24 + 1;
                                             tL_message4.id = i24;
                                             tL_message4.out = true;
-                                            tL_message4.from_id = fg7.s1(i7).y1(bgc.h(i7).e());
+                                            tL_message4.from_id = fg7.s1(i7).y1(dgc.h(i7).e());
                                             tL_message4.peer_id = fg7.s1(i7).y1(j4);
                                             TLRPC.TL_messageMediaDocument tL_messageMediaDocument2 = new TLRPC.TL_messageMediaDocument();
                                             tL_message4.media = tL_messageMediaDocument2;
@@ -797,20 +797,20 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                 z5 = true;
                                                 z6 = false;
                                                 CharSequence[] charSequenceArr4 = {j22Var.j0().getText()};
-                                                tL_message4.entities = ov6.d0(i7).Y(charSequenceArr4, true, true);
+                                                tL_message4.entities = nv6.d0(i7).Y(charSequenceArr4, true, true);
                                                 tL_message4.message = charSequenceArr4[0].toString();
                                             } else {
                                                 z5 = true;
                                                 z6 = false;
                                             }
-                                            a87 a87Var11 = new a87(i7, tL_message4, z5, z6);
-                                            a87Var11.y0 = z5;
-                                            a87Var11.B0 = z5;
-                                            a87Var11.w1 = z5;
-                                            a87Var11.W2 = Boolean.TRUE;
-                                            arrayList3.add(a87Var11);
-                                            if (i25 == 0 && a87Var3 == null && !TextUtils.isEmpty(tL_message4.message)) {
-                                                a87Var3 = a87Var11;
+                                            z77 z77Var11 = new z77(i7, tL_message4, z5, z6);
+                                            z77Var11.y0 = z5;
+                                            z77Var11.B0 = z5;
+                                            z77Var11.w1 = z5;
+                                            z77Var11.W2 = Boolean.TRUE;
+                                            arrayList3.add(z77Var11);
+                                            if (i25 == 0 && z77Var3 == null && !TextUtils.isEmpty(tL_message4.message)) {
+                                                z77Var3 = z77Var11;
                                             }
                                             i24 = i26;
                                             z3 = true;
@@ -822,14 +822,14 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                 if (x12Var == t22Var) {
                                     arrayList3.addAll(t22Var.getSelected());
                                     if (!arrayList3.isEmpty()) {
-                                        a87 a87Var12 = (a87) arrayList3.get(0);
+                                        z77 z77Var12 = (z77) arrayList3.get(0);
                                         CharSequence[] charSequenceArr5 = {j22Var.j0().getText()};
-                                        a87.d(charSequenceArr5[0], true);
-                                        a87Var12.k.entities = ov6.d0(i7).Y(charSequenceArr5, true, true);
-                                        a87Var12.k.message = charSequenceArr5[0].toString();
-                                        if (!TextUtils.isEmpty(a87Var12.k.message)) {
-                                            a87Var12.k0();
-                                            a87Var3 = a87Var12;
+                                        z77.d(charSequenceArr5[0], true);
+                                        z77Var12.k.entities = nv6.d0(i7).Y(charSequenceArr5, true, true);
+                                        z77Var12.k.message = charSequenceArr5[0].toString();
+                                        if (!TextUtils.isEmpty(z77Var12.k.message)) {
+                                            z77Var12.k0();
+                                            z77Var3 = z77Var12;
                                             if (arrayList3.size() > 1) {
                                                 for (int i27 = 0; i27 < Math.ceil(arrayList3.size() / 10.0f); i27++) {
                                                     int i28 = i27 * 10;
@@ -838,7 +838,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                                     for (int i29 = 0; i29 < min2; i29++) {
                                                         int i30 = i28 + i29;
                                                         if (i30 < arrayList3.size()) {
-                                                            ((a87) arrayList3.get(i30)).k.grouped_id = nextLong2;
+                                                            ((z77) arrayList3.get(i30)).k.grouped_id = nextLong2;
                                                         }
                                                     }
                                                 }
@@ -846,7 +846,7 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                                             z3 = true;
                                         }
                                     }
-                                    a87Var3 = null;
+                                    z77Var3 = null;
                                     if (arrayList3.size() > 1) {
                                     }
                                     z3 = true;
@@ -856,41 +856,41 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                             }
                             z = false;
                         }
-                        a87Var3 = null;
+                        z77Var3 = null;
                         z = false;
                     }
                     if (!arrayList3.isEmpty()) {
-                        ix5 I = ix5.I(j22Var.d, ysbVar2, l12Var);
-                        if (a87Var3 != null) {
+                        hx5 I = hx5.I(j22Var.d, atbVar2, l12Var);
+                        if (z77Var3 != null) {
                             x12 x12Var2 = j22Var.H1;
                             chatAttachAlertPhotoLayout2 = chatAttachAlertPhotoLayout;
                             if (x12Var2 == chatAttachAlertPhotoLayout2 || x12Var2 == j22Var.w1) {
                                 r4 = 0;
                                 r4 = 0;
-                                ysbVar = ysbVar2;
+                                atbVar = atbVar2;
                                 j2 = j4;
-                                b97 b97Var = new b97(context, R.raw.position_below, ve6.M0(2131752533, null), R.raw.position_above, ve6.M0(2131752532, null), ysbVar);
-                                TLRPC.Message message = a87Var3.k;
+                                a97 a97Var = new a97(context, R.raw.position_below, ue6.M0(2131752533, null), R.raw.position_above, ue6.M0(2131752532, null), atbVar);
+                                TLRPC.Message message = z77Var3.k;
                                 boolean z11 = j22Var.h1;
                                 message.invert_media = z11;
-                                b97Var.a(!z11, false);
-                                b97Var.setOnClickListener(new c0(j22Var, a87Var3, b97Var, (byte) 21));
-                                I.q(b97Var);
+                                a97Var.a(!z11, false);
+                                a97Var.setOnClickListener(new c0(j22Var, z77Var3, a97Var, (byte) 21));
+                                I.q(a97Var);
                                 if (j22Var.L2 == null) {
                                     I.k();
                                 }
                             } else {
-                                ysbVar = ysbVar2;
+                                atbVar = atbVar2;
                                 j2 = j4;
                                 r4 = 0;
                             }
                         } else {
-                            ysbVar = ysbVar2;
+                            atbVar = atbVar2;
                             chatAttachAlertPhotoLayout2 = chatAttachAlertPhotoLayout;
                             r4 = 0;
                             j2 = j4;
                         }
-                        boolean D = ogc.D(X1);
+                        boolean D = rgc.D(X1);
                         if (j22Var.L2 == null) {
                             if (ov1Var != null) {
                                 if (!ae2.p0(ov1Var.e)) {
@@ -905,24 +905,24 @@ public final /* synthetic */ class om1 implements View.OnLongClickListener {
                         if ((x12Var3 == chatAttachAlertPhotoLayout2 || x12Var3 == j22Var.w1) && x12Var3.getSelectedItemsCount() == 1 && ov1Var5 != null && ae2.p0(ov1Var5.e)) {
                             ov1Var2 = ov1Var5;
                             j3 = j5;
-                            I.b(R.drawable.input_suggest_paid_24, ve6.M0(2131746790, r4), new md7((Object) j22Var, j5, (Object) ov1Var2, (Object) ysbVar, (byte) 5), false);
+                            I.b(R.drawable.input_suggest_paid_24, ue6.M0(2131746788, r4), new md7((Object) j22Var, j5, (Object) ov1Var2, (Object) atbVar, (byte) 5), false);
                         } else {
                             j3 = j5;
                             ov1Var2 = ov1Var5;
                         }
                         if (j22Var.L2 == null && !D) {
-                            I.b(R.drawable.input_notify_off, ve6.M0(2131745303, r4), new gr0(j22Var, (byte) 6), false);
+                            I.b(R.drawable.input_notify_off, ue6.M0(2131745301, r4), new gr0(j22Var, (byte) 6), false);
                         }
                         if (j22Var.L2 == null && z && ov1Var2 != null && ae2.V(ov1Var2.e) && (chatFull = ov1Var2.s8) != null && chatFull.paid_media_allowed) {
-                            I.b(R.drawable.menu_feature_paid, ve6.M0(2131747449, r4), r4, false);
+                            I.b(R.drawable.menu_feature_paid, ue6.M0(2131747447, r4), r4, false);
                             a8 B = I.B();
-                            B.setOnClickListener(new bg((Object) j22Var, (Object) context, (Object) B, (Object) ysbVar, (byte) 10));
+                            B.setOnClickListener(new bg((Object) j22Var, (Object) context, (Object) B, (Object) atbVar, (byte) 10));
                             long starsPrice = chatAttachAlertPhotoLayout2.getStarsPrice();
                             if (starsPrice > 0) {
-                                B.setText(ve6.M0(2131747447, r4));
-                                B.setSubtext(ve6.G((int) starsPrice, "Stars", new Object[0]));
+                                B.setText(ue6.M0(2131747445, r4));
+                                B.setSubtext(ue6.G((int) starsPrice, "Stars", new Object[0]));
                             } else {
-                                B.setText(ve6.M0(2131747449, r4));
+                                B.setText(ue6.M0(2131747447, r4));
                                 B.setSubtext(r4);
                             }
                             j22Var.m1.t(starsPrice);

@@ -1,38 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class eec implements oy2, py2 {
+    public static final eec a = new eec();
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class eec {
-    public dec a;
-    public final HashMap b = new HashMap();
-    public final ArrayList c = new ArrayList();
-
-    public final boolean a() {
-        return !this.c.isEmpty();
+    @Override // qy2
+    public final Object fold(Object obj, gu4 gu4Var) {
+        return gu4Var.invoke(obj, this);
     }
 
-    public final void b(UUID uuid, Runnable runnable) {
-        this.b.put(uuid, runnable);
-        this.c.add(uuid);
-        gl.d3(new ixb(this, (byte) 12));
+    @Override // qy2
+    public final oy2 get(py2 py2Var) {
+        return lje.a(this, py2Var);
     }
 
-    public final void c() {
-        ArrayList arrayList = this.c;
-        if (arrayList.size() == 0) {
-            return;
-        }
-        int size = arrayList.size() - 1;
-        UUID uuid = (UUID) arrayList.get(size);
-        HashMap hashMap = this.b;
-        Runnable runnable = (Runnable) hashMap.get(uuid);
-        hashMap.remove(uuid);
-        arrayList.remove(size);
-        runnable.run();
-        gl.d3(new ixb(this, (byte) 12));
+    @Override // qy2
+    public final qy2 minusKey(py2 py2Var) {
+        return lje.b(this, py2Var);
+    }
+
+    @Override // qy2
+    public final qy2 plus(qy2 qy2Var) {
+        return lje.c(this, qy2Var);
+    }
+
+    @Override // oy2
+    public final py2 getKey() {
+        return this;
     }
 }

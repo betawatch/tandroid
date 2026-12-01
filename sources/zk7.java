@@ -10,7 +10,7 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class zk7 extends Drawable {
     private final Path a;
@@ -29,7 +29,7 @@ public final class zk7 extends Drawable {
         this.c = paint2;
         Paint paint3 = new Paint(1);
         this.d = paint3;
-        this.f = new lm(new gg7(this, (byte) 2), 320L, q53.h, 0);
+        this.f = new lm(new ja7(this, (byte) 4), 320L, q53.h, 0);
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
         paint.setColor(-1);
@@ -60,7 +60,7 @@ public final class zk7 extends Drawable {
         rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
         canvas.drawRoundRect(rectF, gl.O(8.33f), gl.O(8.33f), paint);
         if (d > 0.0f) {
-            canvas.saveLayerAlpha(rectF, nr7.d4, 31);
+            canvas.saveLayerAlpha(rectF, or7.d4, 31);
         } else {
             canvas.save();
         }

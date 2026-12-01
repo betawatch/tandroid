@@ -1,60 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.view.View;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class s87 extends cc2 {
-    public int W;
-    public Runnable X;
-    public final /* synthetic */ w87 Y;
+public final class s87 implements ib9 {
+    public final /* synthetic */ v87 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s87(w87 w87Var, eu euVar, ysb ysbVar) {
-        super(null, euVar, ysbVar);
-        this.Y = w87Var;
-        this.W = -1;
+    public s87(v87 v87Var) {
+        this.a = v87Var;
     }
 
-    @Override // cc2, fd3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            gl.r(runnable);
+    @Override // ib9
+    public final void c(int i, View view) {
+        v87 v87Var = this.a;
+        if (v87Var.a != 1 || v87Var.r.f.size() <= 1) {
+            return;
         }
-        r87 r87Var = new r87(this, (byte) 0);
-        this.X = r87Var;
-        gl.d3(r87Var);
-        w87 w87Var = this.Y;
-        if (w87Var.W) {
-            w87Var.W = false;
-            gl.d3(new r87(this, (byte) 1));
+        int e1 = ((z77) v87Var.r.f.get(i)).e1();
+        boolean z = v87Var.r.g.get(e1, false);
+        boolean z2 = !z;
+        if (v87Var.r.g.size() == 1 && z) {
+            return;
         }
-    }
-
-    @Override // cc2
-    public final void V() {
-        c97 c97Var = this.Y.d0;
-        gl.r(c97Var.E);
-        c97Var.E.run();
-        if (this.W == -1) {
-            this.W = nr7.f(c97Var.x).p(null, this.W, false);
+        b87 b87Var = v87Var.r;
+        if (z) {
+            b87Var.g.delete(e1);
+        } else {
+            b87Var.g.put(e1, z2);
         }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            gl.r(runnable);
-            this.X = null;
+        if (view instanceof yc2) {
+            ((yc2) view).o3(z2, z2, true);
         }
-    }
-
-    @Override // cc2, fd3, gc9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            gl.r(runnable);
-        }
-        r87 r87Var = new r87(this, (byte) 2);
-        this.X = r87Var;
-        gl.d3(r87Var);
+        v87Var.l(true);
     }
 }

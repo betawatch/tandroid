@@ -11,29 +11,29 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class i9 extends FrameLayout implements vsb {
+public final class i9 extends FrameLayout implements xsb {
     public final o51 a;
     public final hn b;
     public final hn c;
-    public final zx4 d;
+    public final yx4 d;
     public final Paint e;
     public final fz2 f;
     public final zn2 h;
     public final zn2[] n;
 
-    public i9(Context context, zx4 zx4Var) {
+    public i9(Context context, yx4 yx4Var) {
         super(context);
         Paint paint = new Paint(1);
         this.e = paint;
         this.f = new fz2(new m0(this, (byte) 3));
         this.h = new zn2(R.drawable.filled_gift_sell_24, 0);
         this.n = new zn2[1];
-        this.d = zx4Var;
+        this.d = yx4Var;
         setPadding(gl.M(14.0f), gl.M(9.0f), gl.M(14.0f), gl.M(9.0f));
         paint.setShadowLayer(gl.M(1.0f), 0.0f, 0.0f, TLObject.FLAG_29);
-        paint.setColor(ctb.w0(null, ctb.d6, false));
+        paint.setColor(etb.w0(null, etb.d6, false));
         o51 o51Var = new o51(null, context, true);
         this.a = o51Var;
         gn gnVar = o51Var.d;
@@ -42,23 +42,23 @@ public final class i9 extends FrameLayout implements vsb {
         gnVar.G = true;
         gnVar.H = true;
         gnVar.I = false;
-        u69 u69Var = new u69(context);
+        w69 w69Var = new w69(context);
         hn hnVar = new hn(context, false, false, false);
         this.b = hnVar;
         hnVar.setTextSize(gl.M(14.0f));
         hnVar.setTypeface(gl.o());
-        aub.U(hnVar, ctb.G6, null);
+        cub.U(hnVar, etb.G6, null);
         hn hnVar2 = new hn(context, false, false, false);
         this.c = hnVar2;
         hnVar2.setTextSize(gl.M(12.0f));
-        TLRPC.Document document = zx4Var.d.sticker;
+        TLRPC.Document document = yx4Var.d.sticker;
         if (document != null) {
-            u69Var.g(44, 44, document);
+            w69Var.g(44, 44, document);
         }
-        addView(hnVar, uxe.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
-        addView(hnVar2, uxe.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
-        addView(u69Var, uxe.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
-        addView(o51Var, uxe.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
+        addView(hnVar, vxe.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
+        addView(hnVar2, vxe.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
+        addView(w69Var, vxe.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
+        addView(o51Var, vxe.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
         b(false);
     }
 
@@ -67,27 +67,27 @@ public final class i9 extends FrameLayout implements vsb {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
         spannableStringBuilder.setSpan(this.h, 0, spannableStringBuilder.length(), 33);
         spannableStringBuilder.append((CharSequence) "  ");
-        spannableStringBuilder.append((CharSequence) ve6.M0(2131750368, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131750368, null));
         spannableStringBuilder.append((CharSequence) "  ");
         spannableStringBuilder.append((CharSequence) i0);
         this.a.i(spannableStringBuilder, z, true);
     }
 
     public final void b(boolean z) {
-        zx4 zx4Var = this.d;
-        if (zx4Var.f != null) {
-            this.b.c(ve6.a0(null, null, 2131750367, ve6.E(r1.current_round, ','), ve6.E(zx4Var.f.total_rounds, ',')), z, true);
+        yx4 yx4Var = this.d;
+        if (yx4Var.f != null) {
+            this.b.c(ue6.a0(null, null, 2131750367, ue6.E(r1.current_round, ','), ue6.E(yx4Var.f.total_rounds, ',')), z, true);
         }
-        String concat = "⭐️".concat(ve6.E(zx4Var.e.bid_amount, ','));
-        int d = zx4Var.d();
+        String concat = "⭐️".concat(ue6.E(yx4Var.e.bid_amount, ','));
+        int d = yx4Var.d();
         zn2[] zn2VarArr = this.n;
         hn hnVar = this.c;
         if (d == 2 || d == 3) {
-            hnVar.c(l4b.a1(false, gl.T2(ve6.a0(null, null, 2131750369, concat)), 0.66f, zn2VarArr), z, true);
-            aub.U(hnVar, ctb.q7, null);
+            hnVar.c(m4b.b1(false, gl.T2(ue6.a0(null, null, 2131750369, concat)), 0.66f, zn2VarArr), z, true);
+            cub.U(hnVar, etb.q7, null);
         } else {
-            hnVar.c(l4b.a1(false, gl.T2(ve6.a0(null, null, 2131750370, concat, Integer.valueOf(zx4Var.i))), 0.66f, zn2VarArr), z, true);
-            aub.U(hnVar, ctb.G6, null);
+            hnVar.c(m4b.b1(false, gl.T2(ue6.a0(null, null, 2131750370, concat, Integer.valueOf(yx4Var.i))), 0.66f, zn2VarArr), z, true);
+            cub.U(hnVar, etb.G6, null);
         }
     }
 
@@ -108,17 +108,17 @@ public final class i9 extends FrameLayout implements vsb {
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(146.0f), TLObject.FLAG_30));
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         try {
-            this.e.setColor(ctb.w0(null, ctb.d6, false));
+            this.e.setColor(etb.w0(null, etb.d6, false));
             invalidate();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

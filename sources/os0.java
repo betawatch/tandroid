@@ -6,7 +6,7 @@ import com.google.android.gms.tasks.CancellationTokenSource;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class os0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final /* synthetic */ class os0 implements DialogInterface.OnCancelListen
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((mi7) obj).run();
+                ((li7) obj).run();
                 break;
             case 1:
                 ((HttpGetFileTask) obj).cancel(true);
@@ -34,8 +34,8 @@ public final /* synthetic */ class os0 implements DialogInterface.OnCancelListen
                 ov1Var.t9 = 0;
                 ov1Var.jc = 0;
                 ov1Var.b5 = 0;
-                ov1Var.O7();
-                ov1Var.nc(false);
+                ov1Var.P7();
+                ov1Var.oc(false);
                 break;
             case 3:
                 ((j22) obj).D0();
@@ -65,7 +65,7 @@ public final /* synthetic */ class os0 implements DialogInterface.OnCancelListen
                 ((h53) obj).J = false;
                 break;
             case 10:
-                ((o65) obj).c("AUTH_CANCELED");
+                ((n65) obj).c("AUTH_CANCELED");
                 break;
             case 11:
                 ((i96) obj).b();
@@ -74,10 +74,10 @@ public final /* synthetic */ class os0 implements DialogInterface.OnCancelListen
                 ((CancellationTokenSource) obj).cancel();
                 break;
             case 13:
-                ((or6) obj).f = true;
+                ((nr6) obj).f = true;
                 break;
             default:
-                ((xzc) obj).run();
+                ((vyc) obj).run();
                 break;
         }
     }

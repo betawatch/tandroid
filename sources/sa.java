@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sa implements Comparator {
     public final /* synthetic */ byte a;
@@ -57,7 +57,7 @@ public final /* synthetic */ class sa implements Comparator {
             case 6:
                 return ((od0) obj2).b - ((od0) obj).b;
             case 7:
-                return Integer.compare(((kq4) obj2).k, ((kq4) obj).k);
+                return Integer.compare(((jq4) obj2).k, ((jq4) obj).k);
             case 8:
                 hh0 hh0Var = (hh0) obj;
                 hh0 hh0Var2 = (hh0) obj2;
@@ -97,13 +97,13 @@ public final /* synthetic */ class sa implements Comparator {
             case 19:
                 return ((Integer) obj2).compareTo((Integer) obj);
             case 20:
-                return ((a87) obj).e1() - ((a87) obj2).e1();
+                return ((z77) obj).e1() - ((z77) obj2).e1();
             case 21:
-                return ((a87) obj2).e1() - ((a87) obj).e1();
+                return ((z77) obj2).e1() - ((z77) obj).e1();
             case 22:
-                return ((a87) obj2).e1() - ((a87) obj).e1();
+                return ((z77) obj2).e1() - ((z77) obj).e1();
             case 23:
-                return ((yc9) obj2).a.getTop() - ((yc9) obj).a.getTop();
+                return ((zc9) obj2).a.getTop() - ((zc9) obj).a.getTop();
             case 24:
                 xc2 xc2Var = (xc2) obj;
                 xc2 xc2Var2 = (xc2) obj2;
@@ -123,25 +123,25 @@ public final /* synthetic */ class sa implements Comparator {
             case 26:
                 TLObject tLObject = (TLObject) obj;
                 TLObject tLObject2 = (TLObject) obj2;
-                int j0 = eh2.j0(tLObject);
-                int j02 = eh2.j0(tLObject2);
-                if (j0 > j02) {
+                int k0 = eh2.k0(tLObject);
+                int k02 = eh2.k0(tLObject2);
+                if (k0 > k02) {
                     return 1;
                 }
-                if (j0 < j02) {
+                if (k0 < k02) {
                     return -1;
                 }
                 if ((tLObject instanceof TLRPC.ChannelParticipant) && (tLObject2 instanceof TLRPC.ChannelParticipant)) {
-                    return (int) (a87.B1(((TLRPC.ChannelParticipant) tLObject).peer) - a87.B1(((TLRPC.ChannelParticipant) tLObject2).peer));
+                    return (int) (z77.B1(((TLRPC.ChannelParticipant) tLObject).peer) - z77.B1(((TLRPC.ChannelParticipant) tLObject2).peer));
                 }
                 return 0;
             case 27:
-                int j03 = eh2.j0((TLObject) obj);
-                int j04 = eh2.j0((TLObject) obj2);
-                if (j03 > j04) {
+                int k03 = eh2.k0((TLObject) obj);
+                int k04 = eh2.k0((TLObject) obj2);
+                if (k03 > k04) {
                     return 1;
                 }
-                return j03 < j04 ? -1 : 0;
+                return k03 < k04 ? -1 : 0;
             case 28:
                 long j7 = ((TLRPC.TL_contact) obj).user_id;
                 long j8 = ((TLRPC.TL_contact) obj2).user_id;

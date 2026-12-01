@@ -2,7 +2,7 @@
 
 import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h83 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final /* synthetic */ class h83 implements Runnable {
             case 1:
                 dataSettingsActivity.X = true;
                 if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.r0(r9 == true ? 1 : 0);
+                    dataSettingsActivity.s0(r9 == true ? 1 : 0);
                     break;
                 }
                 break;
@@ -36,7 +36,7 @@ public final /* synthetic */ class h83 implements Runnable {
                 DataSettingsActivity dataSettingsActivity2 = this.b;
                 h83 h83Var = new h83(dataSettingsActivity2, b2);
                 gl.e3(h83Var, 100L);
-                l71.c0(new s9c((Object) dataSettingsActivity2, (Object) h83Var, System.currentTimeMillis(), (byte) 1));
+                l71.d0(new v9c((Object) dataSettingsActivity2, (Object) h83Var, System.currentTimeMillis(), (byte) 1));
                 break;
         }
     }

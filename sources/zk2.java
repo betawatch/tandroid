@@ -7,9 +7,9 @@ import java.util.EnumMap;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class zk2 implements e9d {
+public final class zk2 implements f9d {
     static {
         Pattern.compile("[0-9]+");
     }
@@ -31,9 +31,9 @@ public final class zk2 implements e9d {
     }
 
     public static boolean[] b(int i, ArrayList arrayList) {
-        int i2 = i % nr7.n1;
+        int i2 = i % or7.n1;
         if (i2 < 0) {
-            ue6.j("Unable to compute a valid input checksum");
+            te6.i("Unable to compute a valid input checksum");
             return null;
         }
         int[][] iArr = x73.a;
@@ -95,7 +95,7 @@ public final class zk2 implements e9d {
     
         if (r6 == 3) goto L170;
      */
-    @Override // e9d
+    @Override // f9d
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -113,7 +113,7 @@ public final class zk2 implements e9d {
         boolean z;
         Object obj = null;
         if (str.isEmpty()) {
-            ue6.j("Found empty contents");
+            te6.i("Found empty contents");
             return null;
         }
         Set singleton = Collections.singleton(lf0.b);
@@ -121,14 +121,14 @@ public final class zk2 implements e9d {
             x22.h("Can only encode ", singleton, ", but got ", lf0Var);
             return null;
         }
-        r44 r44Var = r44.c;
-        int parseInt = enumMap.containsKey(r44Var) ? Integer.parseInt(enumMap.get(r44Var).toString()) : 10;
-        r44 r44Var2 = r44.y;
+        q44 q44Var = q44.c;
+        int parseInt = enumMap.containsKey(q44Var) ? Integer.parseInt(enumMap.get(q44Var).toString()) : 10;
+        q44 q44Var2 = q44.y;
         int i9 = -1;
         int i10 = 0;
         int i11 = 2;
-        if (enumMap.containsKey(r44Var2)) {
-            String obj2 = enumMap.get(r44Var2).toString();
+        if (enumMap.containsKey(q44Var2)) {
+            String obj2 = enumMap.get(q44Var2).toString();
             obj2.getClass();
             switch (obj2.hashCode()) {
                 case 65:
@@ -138,14 +138,14 @@ public final class zk2 implements e9d {
                     }
                     z = -1;
                     break;
-                case nr7.C0 /* 66 */:
+                case or7.C0 /* 66 */:
                     if (obj2.equals("B")) {
                         z = true;
                         break;
                     }
                     z = -1;
                     break;
-                case nr7.D0 /* 67 */:
+                case or7.D0 /* 67 */:
                     if (obj2.equals("C")) {
                         z = 2;
                         break;
@@ -167,7 +167,7 @@ public final class zk2 implements e9d {
                     i = 99;
                     break;
                 default:
-                    ue6.j("Unsupported code set hint: ".concat(obj2));
+                    te6.i("Unsupported code set hint: ".concat(obj2));
                     return null;
             }
         } else {
@@ -177,44 +177,44 @@ public final class zk2 implements e9d {
         for (int i12 = 0; i12 < length; i12++) {
             char charAt = str.charAt(i12);
             switch (charAt) {
-                case nr7.P3 /* 241 */:
-                case nr7.Q3 /* 242 */:
-                case nr7.R3 /* 243 */:
-                case nr7.S3 /* 244 */:
+                case or7.P3 /* 241 */:
+                case or7.Q3 /* 242 */:
+                case or7.R3 /* 243 */:
+                case or7.S3 /* 244 */:
                     break;
                 default:
                     if (charAt > 127) {
-                        ue6.j(mm9.j(charAt, "Bad character in input: ASCII value="));
+                        te6.i(nm9.j(charAt, "Bad character in input: ASCII value="));
                         return null;
                     }
                     break;
             }
             switch (i) {
-                case nr7.j1 /* 99 */:
+                case or7.j1 /* 99 */:
                     if (charAt < '0' || ((charAt > '9' && charAt <= 127) || charAt == 242 || charAt == 243 || charAt == 244)) {
-                        ue6.j(mm9.j(charAt, "Bad character in input for forced code set C: ASCII value="));
+                        te6.i(nm9.j(charAt, "Bad character in input for forced code set C: ASCII value="));
                         return null;
                     }
                     break;
                     break;
-                case nr7.k1 /* 100 */:
+                case or7.k1 /* 100 */:
                     if (charAt < ' ') {
-                        ue6.j(mm9.j(charAt, "Bad character in input for forced code set B: ASCII value="));
+                        te6.i(nm9.j(charAt, "Bad character in input for forced code set B: ASCII value="));
                         return null;
                     }
                     break;
                 case 101:
                     if (charAt > '_' && charAt <= 127) {
-                        ue6.j(mm9.j(charAt, "Bad character in input for forced code set A: ASCII value="));
+                        te6.i(nm9.j(charAt, "Bad character in input for forced code set A: ASCII value="));
                         return null;
                     }
                     break;
             }
         }
-        r44 r44Var3 = r44.E;
+        q44 q44Var3 = q44.E;
         char c = 241;
         char c2 = ' ';
-        if (enumMap.containsKey(r44Var3) && Boolean.parseBoolean(enumMap.get(r44Var3).toString())) {
+        if (enumMap.containsKey(q44Var3) && Boolean.parseBoolean(enumMap.get(q44Var3).toString())) {
             ni2 ni2Var = new ni2((byte) 16, false);
             int[] iArr = {4, str.length()};
             Class cls = Integer.TYPE;
@@ -228,8 +228,8 @@ public final class zk2 implements e9d {
             i2 = 0;
             int i13 = 4;
             while (i10 < length2) {
-                int i14 = ((int[][]) ni2Var.c)[yo8.F(i13)][i10];
-                int F = yo8.F(i14);
+                int i14 = ((int[][]) ni2Var.c)[zo8.F(i13)][i10];
+                int F = zo8.F(i14);
                 if (F == 0) {
                     ni2.b(arrayList, i10 == 0 ? 103 : 101, iArr2, iArr3, i10);
                     i7 = 1;
@@ -247,16 +247,16 @@ public final class zk2 implements e9d {
                 }
                 if (i7 != 3) {
                     switch (str.charAt(i10)) {
-                        case nr7.P3 /* 241 */:
+                        case or7.P3 /* 241 */:
                             i8 = 102;
                             break;
-                        case nr7.Q3 /* 242 */:
+                        case or7.Q3 /* 242 */:
                             i8 = 97;
                             break;
-                        case nr7.R3 /* 243 */:
+                        case or7.R3 /* 243 */:
                             i8 = 96;
                             break;
-                        case nr7.S3 /* 244 */:
+                        case or7.S3 /* 244 */:
                             if ((i7 != 1 || i14 == 4) && (i7 != 2 || i14 != 4)) {
                                 i8 = 100;
                                 break;
@@ -273,7 +273,7 @@ public final class zk2 implements e9d {
                     }
                     ni2.b(arrayList, i8, iArr2, iArr3, i10);
                 } else if (str.charAt(i10) == 241) {
-                    ni2.b(arrayList, nr7.m1, iArr2, iArr3, i10);
+                    ni2.b(arrayList, or7.m1, iArr2, iArr3, i10);
                 } else {
                     ni2.b(arrayList, Integer.parseInt(str.substring(i10, i10 + 2)), iArr2, iArr3, i10);
                     int i15 = i10 + 1;
@@ -351,19 +351,19 @@ public final class zk2 implements e9d {
                 }
                 if (i4 == i19) {
                     switch (str.charAt(i17)) {
-                        case nr7.P3 /* 241 */:
+                        case or7.P3 /* 241 */:
                             c2 = ' ';
-                            i6 = nr7.m1;
+                            i6 = or7.m1;
                             break;
-                        case nr7.Q3 /* 242 */:
+                        case or7.Q3 /* 242 */:
                             c2 = ' ';
                             i6 = 97;
                             break;
-                        case nr7.R3 /* 243 */:
+                        case or7.R3 /* 243 */:
                             c2 = ' ';
                             i6 = i3;
                             break;
-                        case nr7.S3 /* 244 */:
+                        case or7.S3 /* 244 */:
                             c2 = ' ';
                             if (i19 == 101) {
                                 i6 = 101;
@@ -377,7 +377,7 @@ public final class zk2 implements e9d {
                                 if (i19 != 101) {
                                     int i22 = i17 + 1;
                                     if (i22 == length3) {
-                                        ue6.j("Bad number of characters for digit only encoding.");
+                                        te6.i("Bad number of characters for digit only encoding.");
                                         return null;
                                     }
                                     i6 = Integer.parseInt(str.substring(i17, i17 + 2));

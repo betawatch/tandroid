@@ -3,7 +3,7 @@
 import android.content.DialogInterface;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h5 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -21,7 +21,7 @@ public final /* synthetic */ class h5 implements DialogInterface.OnDismissListen
             case 1:
                 break;
             case 2:
-                q4f.a.edit().putInt("dismissed_count", q4f.a.getInt("dismissed_count", 0) + 1).apply();
+                r4f.a.edit().putInt("dismissed_count", r4f.a.getInt("dismissed_count", 0) + 1).apply();
                 break;
             case 3:
             case 4:
@@ -32,7 +32,7 @@ public final /* synthetic */ class h5 implements DialogInterface.OnDismissListen
             case 6:
                 break;
             default:
-                d6d.i = false;
+                e6d.i = false;
                 break;
         }
     }

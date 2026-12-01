@@ -5,7 +5,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nt0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -42,7 +42,7 @@ public final /* synthetic */ class nt0 implements RequestDelegate {
                                     hashMap.put(Long.valueOf(j2), null);
                                 }
                                 wt0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                nr7.f(wt0Var2.a).k(nr7.D3, Long.valueOf(j2));
+                                or7.f(wt0Var2.a).k(or7.D3, Long.valueOf(j2));
                                 break;
                             default:
                                 boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
@@ -53,7 +53,7 @@ public final /* synthetic */ class nt0 implements RequestDelegate {
                                     hashMap2.put(Long.valueOf(j2), null);
                                 }
                                 wt0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                nr7.f(wt0Var2.a).k(nr7.D3, Long.valueOf(j2));
+                                or7.f(wt0Var2.a).k(or7.D3, Long.valueOf(j2));
                                 break;
                         }
                     }
@@ -80,7 +80,7 @@ public final /* synthetic */ class nt0 implements RequestDelegate {
                                     hashMap.put(Long.valueOf(j22), null);
                                 }
                                 wt0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                nr7.f(wt0Var22.a).k(nr7.D3, Long.valueOf(j22));
+                                or7.f(wt0Var22.a).k(or7.D3, Long.valueOf(j22));
                                 break;
                             default:
                                 boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
@@ -91,7 +91,7 @@ public final /* synthetic */ class nt0 implements RequestDelegate {
                                     hashMap2.put(Long.valueOf(j22), null);
                                 }
                                 wt0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                nr7.f(wt0Var22.a).k(nr7.D3, Long.valueOf(j22));
+                                or7.f(wt0Var22.a).k(or7.D3, Long.valueOf(j22));
                                 break;
                         }
                     }

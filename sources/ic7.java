@@ -4,7 +4,7 @@ import android.util.SparseIntArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ic7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -13,17 +13,17 @@ public final /* synthetic */ class ic7 implements Runnable {
     public final /* synthetic */ ArrayList d;
     public final /* synthetic */ boolean e;
     public final /* synthetic */ TLRPC.TL_messages_peerDialogs f;
-    public final /* synthetic */ gl6 h;
+    public final /* synthetic */ fl6 h;
     public final /* synthetic */ TLRPC.TL_messages_dialogs n;
 
-    public /* synthetic */ ic7(fg7 fg7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, gl6 gl6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
+    public /* synthetic */ ic7(fg7 fg7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, fl6 fl6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
         this.a = b;
         this.b = fg7Var;
         this.c = i;
         this.d = arrayList;
         this.e = z;
         this.f = tL_messages_peerDialogs;
-        this.h = gl6Var;
+        this.h = fl6Var;
         this.n = tL_messages_dialogs;
     }
 
@@ -49,7 +49,7 @@ public final /* synthetic */ class ic7 implements Runnable {
             default:
                 fg7 fg7Var = this.b;
                 ArrayList arrayList3 = fg7Var.y;
-                gl6 gl6Var = fg7Var.R;
+                fl6 fl6Var = fg7Var.R;
                 SparseIntArray sparseIntArray = fg7Var.h2;
                 int i4 = this.c;
                 sparseIntArray.delete(i4);
@@ -93,7 +93,7 @@ public final /* synthetic */ class ic7 implements Runnable {
                                     dialog2.pinnedNum = (size - i8) + i6;
                                     ArrayList arrayList9 = arrayList7;
                                     arrayList5.add(Long.valueOf(dialog2.id));
-                                    TLRPC.Dialog dialog3 = (TLRPC.Dialog) gl6Var.f(dialog2.id);
+                                    TLRPC.Dialog dialog3 = (TLRPC.Dialog) fl6Var.f(dialog2.id);
                                     if (dialog3 != null) {
                                         dialog3.pinned = true;
                                         dialog3.pinnedNum = dialog2.pinnedNum;
@@ -107,23 +107,23 @@ public final /* synthetic */ class ic7 implements Runnable {
                                         i = size;
                                         arrayList7 = arrayList9;
                                         i2 = i8;
-                                        gl6Var.k(dialog2.id, dialog2);
+                                        fl6Var.k(dialog2.id, dialog2);
                                         ArrayList arrayList10 = (ArrayList) this.h.f(dialog2.id);
                                         fg7Var.S.k(dialog2.id, arrayList10);
                                         if (arrayList10 != null) {
                                             int i9 = 0;
                                             arrayList8 = arrayList8;
                                             while (i9 < arrayList10.size()) {
-                                                a87 a87Var = (a87) arrayList10.get(i9);
-                                                if (a87Var != null) {
+                                                z77 z77Var = (z77) arrayList10.get(i9);
+                                                if (z77Var != null) {
                                                     i3 = i9;
-                                                    if (a87Var.k.peer_id.channel_id == 0) {
-                                                        fg7Var.V.put(a87Var.e1(), a87Var);
-                                                        fg7Var.O = Math.min(fg7Var.O, a87Var.k.date);
-                                                        long j = a87Var.k.random_id;
+                                                    if (z77Var.k.peer_id.channel_id == 0) {
+                                                        fg7Var.V.put(z77Var.e1(), z77Var);
+                                                        fg7Var.O = Math.min(fg7Var.O, z77Var.k.date);
+                                                        long j = z77Var.k.random_id;
                                                         if (j != 0) {
                                                             arrayList2 = arrayList8;
-                                                            fg7Var.T.k(j, a87Var);
+                                                            fg7Var.T.k(j, z77Var);
                                                         }
                                                     }
                                                     arrayList2 = arrayList8;
@@ -145,16 +145,16 @@ public final /* synthetic */ class ic7 implements Runnable {
                                     z2 = true;
                                 }
                                 vi7 messagesStorage = fg7Var.getMessagesStorage();
-                                messagesStorage.a.c(new qh7(messagesStorage, arrayList6, arrayList7, (byte) 1));
+                                messagesStorage.a.c(new oh7(messagesStorage, arrayList6, arrayList7, (byte) 1));
                             } else {
                                 z = false;
                             }
                             if (z2) {
                                 if (z) {
                                     arrayList3.clear();
-                                    int m = gl6Var.m();
+                                    int m = fl6Var.m();
                                     for (int i10 = 0; i10 < m; i10++) {
-                                        TLRPC.Dialog dialog4 = (TLRPC.Dialog) gl6Var.n(i10);
+                                        TLRPC.Dialog dialog4 = (TLRPC.Dialog) fl6Var.n(i10);
                                         if (fg7Var.u0.h(dialog4.id) < 0) {
                                             arrayList3.add(dialog4);
                                         }
@@ -164,7 +164,7 @@ public final /* synthetic */ class ic7 implements Runnable {
                                 fg7Var.getNotificationCenter().k(3, new Object[0]);
                             }
                             vi7 messagesStorage2 = fg7Var.getMessagesStorage();
-                            messagesStorage2.a.c(new oh7(messagesStorage2, arrayList5, i4));
+                            messagesStorage2.a.c(new ph7(messagesStorage2, arrayList5, i4));
                             fg7Var.getMessagesStorage().e1(this.n, 1);
                             fg7Var.getUserConfig().x(i4, true);
                             fg7Var.getUserConfig().u(false);
@@ -180,7 +180,7 @@ public final /* synthetic */ class ic7 implements Runnable {
                 if (z2) {
                 }
                 vi7 messagesStorage22 = fg7Var.getMessagesStorage();
-                messagesStorage22.a.c(new oh7(messagesStorage22, arrayList52, i4));
+                messagesStorage22.a.c(new ph7(messagesStorage22, arrayList52, i4));
                 fg7Var.getMessagesStorage().e1(this.n, 1);
                 fg7Var.getUserConfig().x(i4, true);
                 fg7Var.getUserConfig().u(false);

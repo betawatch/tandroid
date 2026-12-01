@@ -1,52 +1,57 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vh5 implements qhc, rhc {
-    public final /* synthetic */ wh5 a;
+public final class vh5 extends FrameLayout {
+    public final int a;
+    public final atb b;
+    public ArrayList c;
+    public final FrameLayout d;
+    public final vec e;
+    public final qec f;
+    public vhc h;
 
-    public /* synthetic */ vh5(wh5 wh5Var) {
-        this.a = wh5Var;
+    public vh5(int i, atb atbVar, Activity activity) {
+        super(activity);
+        this.a = i;
+        this.b = atbVar;
+        vec vecVar = new vec(activity, i, 0, false, new ew4((Object) this, (byte) 11), new uh5(this), new uh5(this), atbVar);
+        this.e = vecVar;
+        vecVar.setClipToPadding(false);
+        qec qecVar = (qec) vecVar.getAdapter();
+        this.f = qecVar;
+        qecVar.r = false;
+        addView(vecVar, -1, -1);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.d = frameLayout;
+        ImageView imageView = new ImageView(activity);
+        int i2 = etb.m6;
+        cub.s(imageView, i2, atbVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.large_hashtags);
+        frameLayout.addView(imageView, vxe.e(56, 56, 49));
+        TextView textView = new TextView(activity);
+        cub.X(textView, i2, atbVar);
+        textView.setText(ue6.M0(2131749099, null));
+        textView.setGravity(17);
+        frameLayout.addView(textView, vxe.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
+        addView(frameLayout, vxe.e(210, -2, 17));
+        vecVar.setEmptyView(frameLayout);
     }
 
-    @Override // rhc
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
-        int i = fdcVar.d;
-        boolean z = false;
-        if (i != 0) {
-            wh5 wh5Var = this.a;
-            String str = (String) wh5Var.c.get(i - 1);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wh5Var.b, wh5Var.getContext());
-            String M0 = ve6.M0(2131752011, null);
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.S = M0;
-            hdVar.U = ve6.a0(null, null, 2131752009, str);
-            alertDialog$Builder.j(ve6.M0(2131752012, null), new d54(wh5Var, str, (byte) 8));
-            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-            hdVar.show();
-            z = true;
-        }
-        return Boolean.valueOf(z);
+    public void setOnHashtagClickListener(vhc vhcVar) {
+        this.h = vhcVar;
     }
 
-    @Override // qhc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        int i = ((fdc) obj).d;
-        wh5 wh5Var = this.a;
-        if (i == 0) {
-            di5 a = di5.a(wh5Var.a);
-            a.f.clear();
-            a.d();
-            wh5Var.f.O(true);
-            return;
-        }
-        shc shcVar = wh5Var.h;
-        if (shcVar != null) {
-            shcVar.a((String) wh5Var.c.get(i - 1));
-        }
+    public void setOnScrollListener(pc9 pc9Var) {
+        this.e.j(pc9Var);
     }
 }

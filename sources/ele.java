@@ -1,26 +1,44 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ele extends c4 {
-    public static final Parcelable.Creator<ele> CREATOR = new z8e((byte) 17);
-    public final int a;
-    public final szd b;
+public final class ele {
+    public final b2e a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    public ele(int i, szd szdVar) {
-        this.a = i;
-        this.b = szdVar;
+    public ele(b2e b2eVar, String str, Object[] objArr) {
+        this.a = b2eVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i3);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
+            }
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        x3f.k(parcel, 3, this.b, i);
-        x3f.s(parcel, r);
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
+        }
+        return (i & 4) == 4 ? 3 : 2;
     }
 }

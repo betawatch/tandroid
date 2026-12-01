@@ -1,21 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class c0f {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public abstract class c0f {
+    public static int a(ne1 ne1Var, int i, int i2, int i3) {
+        y1f.f(Math.max(Math.max(i, i2), i3) <= 31);
+        int i4 = (1 << i) - 1;
+        int i5 = (1 << i2) - 1;
+        sve.a(sve.a(i4, i5), 1 << i3);
+        if (ne1Var.b() < i) {
+            return -1;
+        }
+        int f = ne1Var.f(i);
+        if (f == i4) {
+            if (ne1Var.b() < i2) {
+                return -1;
+            }
+            int f2 = ne1Var.f(i2);
+            f += f2;
+            if (f2 == i5) {
+                if (ne1Var.b() < i3) {
+                    return -1;
+                }
+                return ne1Var.f(i3) + f;
+            }
+        }
+        return f;
+    }
 
-    public /* synthetic */ c0f(qze qzeVar) {
-        this.a = qzeVar.a;
-        this.b = qzeVar.b;
-        this.c = qzeVar.c;
-        this.d = qzeVar.d;
-        this.e = qzeVar.e;
-        this.f = qzeVar.f;
+    public static void b(ne1 ne1Var) {
+        ne1Var.n(3);
+        ne1Var.n(8);
+        boolean e = ne1Var.e();
+        boolean e2 = ne1Var.e();
+        if (e) {
+            ne1Var.n(5);
+        }
+        if (e2) {
+            ne1Var.n(6);
+        }
+    }
+
+    public static void c(ne1 ne1Var) {
+        int i;
+        int f;
+        int f2 = ne1Var.f(2);
+        int i2 = 6;
+        if (f2 == 0) {
+            ne1Var.n(6);
+            return;
+        }
+        int i3 = 5;
+        int a = a(ne1Var, 5, 8, 16) + 1;
+        if (f2 == 1) {
+            ne1Var.n(a * 7);
+            return;
+        }
+        if (f2 == 2) {
+            if (ne1Var.e()) {
+                i2 = 8;
+                i = 1;
+                i3 = 7;
+            } else {
+                i = 5;
+            }
+            int i4 = 0;
+            while (i4 < a) {
+                if (ne1Var.e()) {
+                    ne1Var.n(7);
+                    f = 0;
+                } else {
+                    if (ne1Var.f(2) == 3 && ne1Var.f(i3) * i != 0) {
+                        ne1Var.m();
+                    }
+                    f = ne1Var.f(i2) * i;
+                    if (f != 0 && f != 180) {
+                        ne1Var.m();
+                    }
+                    ne1Var.m();
+                }
+                if (f != 0 && f != 180 && ne1Var.e()) {
+                    i4++;
+                }
+                i4++;
+            }
+        }
     }
 }

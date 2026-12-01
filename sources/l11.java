@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class l11 implements lf1 {
     public static final /* synthetic */ long E;
@@ -58,7 +58,7 @@ public class l11 implements lf1 {
     public l11(int i) {
         this.a = i;
         if (i < 0) {
-            vka.i(of4.o(i, "Invalid channel capacity: ", ", should be >=0"));
+            wka.h(nf4.o(i, "Invalid channel capacity: ", ", should be >=0"));
             throw null;
         }
         ek1 ek1Var = n11.a;
@@ -77,12 +77,12 @@ public class l11 implements lf1 {
 
     public static boolean B(Object obj) {
         if (!(obj instanceof hb1)) {
-            b95.h(obj, "Unexpected waiter: ");
+            a95.h(obj, "Unexpected waiter: ");
             return false;
         }
         hb1 hb1Var = (hb1) obj;
         ek1 ek1Var = n11.a;
-        yd3 b2 = hb1Var.b(jec.a, null);
+        yd3 b2 = hb1Var.b(lec.a, null);
         if (b2 == null) {
             return false;
         }
@@ -93,7 +93,7 @@ public class l11 implements lf1 {
     public final boolean A(Object obj, Object obj2) {
         if (!(obj instanceof k11)) {
             if (!(obj instanceof hb1)) {
-                b95.h(obj, "Unexpected receiver type: ");
+                a95.h(obj, "Unexpected receiver type: ");
                 return false;
             }
             hb1 hb1Var = (hb1) obj;
@@ -170,9 +170,9 @@ public class l11 implements lf1 {
                     return n11.o;
                 }
                 if (l2 != n11.g && ek1Var.k(i, l2, n11.f)) {
-                    boolean z = l2 instanceof vtc;
+                    boolean z = l2 instanceof xtc;
                     if (z) {
-                        l2 = ((vtc) l2).a;
+                        l2 = ((xtc) l2).a;
                     }
                     if (B(l2)) {
                         ek1Var.o(i, n11.i);
@@ -216,7 +216,7 @@ public class l11 implements lf1 {
                     return 2;
                 }
             }
-        } else if (l instanceof utc) {
+        } else if (l instanceof wtc) {
             ek1Var.n(i, null);
             if (A(l, obj)) {
                 ek1Var.o(i, n11.i);
@@ -270,8 +270,8 @@ public class l11 implements lf1 {
                         return 4;
                     }
                     ek1Var.n(i, null);
-                    if (l instanceof vtc) {
-                        l = ((vtc) l).a;
+                    if (l instanceof xtc) {
+                        l = ((xtc) l).a;
                     }
                     if (A(l, obj)) {
                         ek1Var.o(i, n11.i);
@@ -350,7 +350,7 @@ public class l11 implements lf1 {
 
     /* JADX WARN: Removed duplicated region for block: B:51:0x014f  */
     /* JADX WARN: Removed duplicated region for block: B:53:0x0152 A[RETURN] */
-    @Override // j9a
+    @Override // k9a
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -376,7 +376,7 @@ public class l11 implements lf1 {
             int i3 = (int) (j2 % j3);
             long j5 = ek1Var.d;
             Object obj5 = zy2.a;
-            obj2 = jec.a;
+            obj2 = lec.a;
             if (j5 != j4) {
                 ek1 i4 = l11Var.i(j4, ek1Var);
                 if (i4 != null) {
@@ -398,7 +398,7 @@ public class l11 implements lf1 {
             }
             if (D != 2) {
                 if (D == 3) {
-                    jb1 a = a1e.a(sve.a(dy2Var));
+                    jb1 a = b1e.a(tve.a(dy2Var));
                     try {
                         int D2 = D(ek1Var, i3, obj, j2, a, false);
                         if (D2 != 0) {
@@ -609,8 +609,8 @@ public class l11 implements lf1 {
                 } while (unsafe2.getObjectVolatile(this, j6) == objectVolatile);
             }
             if (objectVolatile != null) {
-                ucc.a(1, objectVolatile);
-                ((tt4) objectVolatile).invoke(k());
+                wcc.a(1, objectVolatile);
+                ((st4) objectVolatile).invoke(k());
                 return z2;
             }
         }
@@ -625,7 +625,7 @@ public class l11 implements lf1 {
         c(cancellationException, true);
     }
 
-    @Override // j9a
+    @Override // k9a
     public Object d(Object obj) {
         l11 l11Var = this;
         Unsafe unsafe = dx.a;
@@ -657,28 +657,28 @@ public class l11 implements lf1 {
                 }
             }
             int D = l11Var.D(ek1Var, i2, obj, j2, obj2, r2);
-            jec jecVar = jec.a;
+            lec lecVar = lec.a;
             if (D == 0) {
                 ek1Var.b();
-                return jecVar;
+                return lecVar;
             }
             if (D == 1) {
-                return jecVar;
+                return lecVar;
             }
             if (D == 2) {
                 if (r2) {
                     ek1Var.i();
                     return new bk1(n());
                 }
-                utc utcVar = obj2 instanceof utc ? (utc) obj2 : null;
-                if (utcVar != null) {
-                    utcVar.a(ek1Var, i2 + i);
+                wtc wtcVar = obj2 instanceof wtc ? (wtc) obj2 : null;
+                if (wtcVar != null) {
+                    wtcVar.a(ek1Var, i2 + i);
                 }
                 ek1Var.i();
                 return ck1Var;
             }
             if (D == 3) {
-                qmb.g("unexpected");
+                rmb.g("unexpected");
                 return null;
             }
             if (D == 4) {
@@ -783,18 +783,18 @@ public class l11 implements lf1 {
                 while (true) {
                     Object l2 = ek1Var5.l(i3);
                     if (l2 != null && l2 != n11.e) {
-                        if (!(l2 instanceof vtc)) {
-                            if (!(l2 instanceof utc)) {
+                        if (!(l2 instanceof xtc)) {
+                            if (!(l2 instanceof wtc)) {
                                 break;
                             }
                             if (ek1Var5.k(i3, l2, n11.l)) {
-                                obj = mve.a(obj, l2);
+                                obj = nve.a(obj, l2);
                                 ek1Var5.m(i3, true);
                                 break;
                             }
                         } else {
                             if (ek1Var5.k(i3, l2, n11.l)) {
-                                obj = mve.a(obj, ((vtc) l2).a);
+                                obj = nve.a(obj, ((xtc) l2).a);
                                 ek1Var5.m(i3, true);
                                 break;
                             }
@@ -810,12 +810,12 @@ public class l11 implements lf1 {
         }
         if (obj != null) {
             if (!(obj instanceof ArrayList)) {
-                z((utc) obj, true);
+                z((wtc) obj, true);
                 return ek1Var3;
             }
             ArrayList arrayList = (ArrayList) obj;
             for (int size = arrayList.size() - 1; -1 < size; size--) {
-                z((utc) arrayList.get(size), true);
+                z((wtc) arrayList.get(size), true);
             }
         }
         return ek1Var3;
@@ -877,24 +877,24 @@ public class l11 implements lf1 {
                 m11 m11Var = m11.a;
                 while (true) {
                     b2 = af3.b(ek1Var, j2, m11Var);
-                    if (i4f.b(b2)) {
+                    if (j4f.b(b2)) {
                         break;
                     }
-                    b4a a = i4f.a(b2);
+                    c4a a = j4f.a(b2);
                     while (true) {
-                        b4a b4aVar = (b4a) dx.a.getObjectVolatile(this, j);
-                        if (b4aVar.d >= a.d) {
+                        c4a c4aVar = (c4a) dx.a.getObjectVolatile(this, j);
+                        if (c4aVar.d >= a.d) {
                             break;
                         }
                         if (a.j()) {
                             do {
                                 unsafe = dx.a;
-                                if (unsafe.compareAndSwapObject(this, r, b4aVar, a)) {
-                                    if (b4aVar.f()) {
-                                        b4aVar.e();
+                                if (unsafe.compareAndSwapObject(this, r, c4aVar, a)) {
+                                    if (c4aVar.f()) {
+                                        c4aVar.e();
                                     }
                                 }
-                            } while (unsafe.getObjectVolatile(this, j) == b4aVar);
+                            } while (unsafe.getObjectVolatile(this, j) == c4aVar);
                             if (a.f()) {
                                 a.e();
                             }
@@ -902,12 +902,12 @@ public class l11 implements lf1 {
                     }
                 }
                 ek1 ek1Var2 = null;
-                if (i4f.b(b2)) {
+                if (j4f.b(b2)) {
                     t();
                     w(j2, ek1Var);
                     p(1L);
                 } else {
-                    ek1 ek1Var3 = (ek1) i4f.a(b2);
+                    ek1 ek1Var3 = (ek1) j4f.a(b2);
                     long j3 = ek1Var3.d;
                     if (j3 > j2) {
                         long j4 = n11.b * j3;
@@ -928,18 +928,18 @@ public class l11 implements lf1 {
             }
             int i = (int) (andIncrement % n11.b);
             Object l = ek1Var.l(i);
-            boolean z = l instanceof utc;
+            boolean z = l instanceof wtc;
             long j5 = y;
             if (!z || andIncrement < dx.a.getLongVolatile(this, j5) || !ek1Var.k(i, l, n11.g)) {
                 while (true) {
                     Object l2 = ek1Var.l(i);
-                    if (!(l2 instanceof utc)) {
+                    if (!(l2 instanceof wtc)) {
                         if (l2 != n11.j) {
                             if (l2 != null) {
                                 if (l2 == n11.d || l2 == n11.h || l2 == n11.i || l2 == n11.k || l2 == n11.l) {
                                     break loop0;
                                 } else if (l2 != n11.f) {
-                                    b95.h(l2, "Unexpected cell state: ");
+                                    a95.h(l2, "Unexpected cell state: ");
                                     return;
                                 }
                             } else if (ek1Var.k(i, l2, n11.e)) {
@@ -949,7 +949,7 @@ public class l11 implements lf1 {
                             break;
                         }
                     } else if (andIncrement < dx.a.getLongVolatile(this, j5)) {
-                        if (ek1Var.k(i, l2, new vtc((utc) l2))) {
+                        if (ek1Var.k(i, l2, new xtc((wtc) l2))) {
                             break loop0;
                         }
                     } else if (ek1Var.k(i, l2, n11.g)) {
@@ -997,58 +997,58 @@ public class l11 implements lf1 {
         m11 m11Var = m11.a;
         loop0: while (true) {
             b2 = af3.b(ek1Var, j, m11Var);
-            if (i4f.b(b2)) {
+            if (j4f.b(b2)) {
                 break;
             }
-            b4a a = i4f.a(b2);
+            c4a a = j4f.a(b2);
             while (true) {
                 Unsafe unsafe3 = dx.a;
                 long j3 = x;
-                b4a b4aVar = (b4a) unsafe3.getObjectVolatile(this, j3);
-                if (b4aVar.d >= a.d) {
+                c4a c4aVar = (c4a) unsafe3.getObjectVolatile(this, j3);
+                if (c4aVar.d >= a.d) {
                     break loop0;
                 }
                 if (a.j()) {
                     do {
                         unsafe2 = dx.a;
-                        if (unsafe2.compareAndSwapObject(this, x, b4aVar, a)) {
-                            if (b4aVar.f()) {
-                                b4aVar.e();
+                        if (unsafe2.compareAndSwapObject(this, x, c4aVar, a)) {
+                            if (c4aVar.f()) {
+                                c4aVar.e();
                             }
                         }
-                    } while (unsafe2.getObjectVolatile(this, j3) == b4aVar);
+                    } while (unsafe2.getObjectVolatile(this, j3) == c4aVar);
                     if (a.f()) {
                         a.e();
                     }
                 }
             }
         }
-        if (i4f.b(b2)) {
+        if (j4f.b(b2)) {
             t();
             if (ek1Var.d * n11.b < o()) {
                 ek1Var.b();
                 return null;
             }
         } else {
-            ek1 ek1Var4 = (ek1) i4f.a(b2);
+            ek1 ek1Var4 = (ek1) j4f.a(b2);
             long j4 = ek1Var4.d;
             if (!v() && j <= j() / n11.b) {
                 while (true) {
                     Unsafe unsafe4 = dx.a;
                     long j5 = r;
-                    b4a b4aVar2 = (b4a) unsafe4.getObjectVolatile(this, j5);
-                    if (b4aVar2.d >= j4 || !ek1Var4.j()) {
+                    c4a c4aVar2 = (c4a) unsafe4.getObjectVolatile(this, j5);
+                    if (c4aVar2.d >= j4 || !ek1Var4.j()) {
                         break;
                     }
                     while (true) {
                         Unsafe unsafe5 = dx.a;
                         ek1Var2 = ek1Var4;
-                        if (unsafe5.compareAndSwapObject(this, r, b4aVar2, ek1Var4)) {
-                            if (b4aVar2.f()) {
-                                b4aVar2.e();
+                        if (unsafe5.compareAndSwapObject(this, r, c4aVar2, ek1Var4)) {
+                            if (c4aVar2.f()) {
+                                c4aVar2.e();
                             }
                         } else {
-                            if (unsafe5.getObjectVolatile(this, j5) != b4aVar2) {
+                            if (unsafe5.getObjectVolatile(this, j5) != c4aVar2) {
                                 break;
                             }
                             ek1Var4 = ek1Var2;
@@ -1087,26 +1087,26 @@ public class l11 implements lf1 {
         m11 m11Var = m11.a;
         loop0: while (true) {
             b2 = af3.b(ek1Var, j, m11Var);
-            if (i4f.b(b2)) {
+            if (j4f.b(b2)) {
                 break;
             }
-            b4a a = i4f.a(b2);
+            c4a a = j4f.a(b2);
             while (true) {
                 Unsafe unsafe2 = dx.a;
                 long j3 = E;
-                b4a b4aVar = (b4a) unsafe2.getObjectVolatile(l11Var, j3);
-                if (b4aVar.d >= a.d) {
+                c4a c4aVar = (c4a) unsafe2.getObjectVolatile(l11Var, j3);
+                if (c4aVar.d >= a.d) {
                     break loop0;
                 }
                 if (a.j()) {
                     do {
                         unsafe = dx.a;
-                        if (unsafe.compareAndSwapObject(l11Var, E, b4aVar, a)) {
-                            if (b4aVar.f()) {
-                                b4aVar.e();
+                        if (unsafe.compareAndSwapObject(l11Var, E, c4aVar, a)) {
+                            if (c4aVar.f()) {
+                                c4aVar.e();
                             }
                         }
-                    } while (unsafe.getObjectVolatile(l11Var, j3) == b4aVar);
+                    } while (unsafe.getObjectVolatile(l11Var, j3) == c4aVar);
                     if (a.f()) {
                         a.e();
                     }
@@ -1114,7 +1114,7 @@ public class l11 implements lf1 {
             }
         }
         ek1 ek1Var4 = null;
-        if (i4f.b(b2)) {
+        if (j4f.b(b2)) {
             l11Var.t();
             if (ek1Var.d * n11.b >= l11Var.m()) {
                 return null;
@@ -1122,7 +1122,7 @@ public class l11 implements lf1 {
             ek1Var.b();
             return null;
         }
-        ek1 ek1Var5 = (ek1) i4f.a(b2);
+        ek1 ek1Var5 = (ek1) j4f.a(b2);
         long j4 = ek1Var5.d;
         if (j4 <= j) {
             return ek1Var5;
@@ -1253,7 +1253,7 @@ public class l11 implements lf1 {
                 }
             } else {
                 if (i != 3) {
-                    throw new IllegalStateException(mm9.j(i, "unexpected close status: ").toString());
+                    throw new IllegalStateException(nm9.j(i, "unexpected close status: ").toString());
                 }
                 ek1 e2 = e(j & 1152921504606846975L);
                 Object obj = null;
@@ -1279,7 +1279,7 @@ public class l11 implements lf1 {
                                     break;
                                 }
                             } else if (l2 != n11.e && l2 != null) {
-                                if (!(l2 instanceof utc) && !(l2 instanceof vtc)) {
+                                if (!(l2 instanceof wtc) && !(l2 instanceof xtc)) {
                                     yd3 yd3Var = n11.g;
                                     if (l2 == yd3Var || l2 == n11.f) {
                                         break loop0;
@@ -1291,9 +1291,9 @@ public class l11 implements lf1 {
                                     if (j5 < m()) {
                                         break loop0;
                                     }
-                                    utc utcVar = l2 instanceof vtc ? ((vtc) l2).a : (utc) l2;
+                                    wtc wtcVar = l2 instanceof xtc ? ((xtc) l2).a : (wtc) l2;
                                     if (e2.k(i3, l2, n11.l)) {
-                                        obj = mve.a(obj, utcVar);
+                                        obj = nve.a(obj, wtcVar);
                                         e2.n(i3, null);
                                         e2.i();
                                         break;
@@ -1311,10 +1311,10 @@ public class l11 implements lf1 {
                     if (obj instanceof ArrayList) {
                         ArrayList arrayList = (ArrayList) obj;
                         for (int size = arrayList.size() - 1; -1 < size; size--) {
-                            z((utc) arrayList.get(size), false);
+                            z((wtc) arrayList.get(size), false);
                         }
                     } else {
-                        z((utc) obj, false);
+                        z((wtc) obj, false);
                     }
                 }
             }
@@ -1365,7 +1365,7 @@ public class l11 implements lf1 {
         }
         Iterator it = arrayList.iterator();
         if (!it.hasNext()) {
-            b95.m();
+            a95.m();
             return null;
         }
         Object next = it.next();
@@ -1398,9 +1398,9 @@ public class l11 implements lf1 {
                 Object obj2 = ek1Var.h.get(i3 << 1);
                 if (l instanceof hb1) {
                     str = (j3 >= m || j3 < o) ? (j3 >= o || j3 < m) ? "cont" : "send" : "receive";
-                } else if (l instanceof vtc) {
+                } else if (l instanceof xtc) {
                     str = "EB(" + l + ')';
-                } else if (vu5.a(l, n11.f) || vu5.a(l, n11.g)) {
+                } else if (uu5.a(l, n11.f) || uu5.a(l, n11.g)) {
                     str = "resuming_sender";
                 } else {
                     if (l != null && !l.equals(n11.e) && !l.equals(n11.i) && !l.equals(n11.h) && !l.equals(n11.k) && !l.equals(n11.j) && !l.equals(n11.l)) {
@@ -1462,8 +1462,8 @@ public class l11 implements lf1 {
             while (true) {
                 Unsafe unsafe = dx.a;
                 long j2 = r;
-                b4a b4aVar = (b4a) unsafe.getObjectVolatile(this, j2);
-                if (b4aVar.d >= ek1Var4.d) {
+                c4a c4aVar = (c4a) unsafe.getObjectVolatile(this, j2);
+                if (c4aVar.d >= ek1Var4.d) {
                     return;
                 }
                 if (!ek1Var4.j()) {
@@ -1472,13 +1472,13 @@ public class l11 implements lf1 {
                 while (true) {
                     Unsafe unsafe2 = dx.a;
                     l11Var = this;
-                    if (unsafe2.compareAndSwapObject(l11Var, r, b4aVar, ek1Var4)) {
-                        if (b4aVar.f()) {
-                            b4aVar.e();
+                    if (unsafe2.compareAndSwapObject(l11Var, r, c4aVar, ek1Var4)) {
+                        if (c4aVar.f()) {
+                            c4aVar.e();
                             return;
                         }
                         return;
-                    } else if (unsafe2.getObjectVolatile(l11Var, j2) != b4aVar) {
+                    } else if (unsafe2.getObjectVolatile(l11Var, j2) != c4aVar) {
                         break;
                     } else {
                         this = l11Var;
@@ -1491,27 +1491,27 @@ public class l11 implements lf1 {
     }
 
     public final Object x(dy2 dy2Var, Object obj) {
-        jb1 jb1Var = new jb1(1, sve.a(dy2Var));
+        jb1 jb1Var = new jb1(1, tve.a(dy2Var));
         jb1Var.s();
         jb1Var.resumeWith(new bj9(n()));
         Object q = jb1Var.q();
-        return q == zy2.a ? q : jec.a;
+        return q == zy2.a ? q : lec.a;
     }
 
     public final void y(Object obj, jb1 jb1Var) {
         jb1Var.resumeWith(new bj9(n()));
     }
 
-    public final void z(utc utcVar, boolean z) {
-        if (utcVar instanceof hb1) {
-            ((dy2) utcVar).resumeWith(new bj9(z ? l() : n()));
+    public final void z(wtc wtcVar, boolean z) {
+        if (wtcVar instanceof hb1) {
+            ((dy2) wtcVar).resumeWith(new bj9(z ? l() : n()));
             return;
         }
-        if (!(utcVar instanceof k11)) {
-            b95.h(utcVar, "Unexpected waiter: ");
+        if (!(wtcVar instanceof k11)) {
+            a95.h(wtcVar, "Unexpected waiter: ");
             return;
         }
-        k11 k11Var = (k11) utcVar;
+        k11 k11Var = (k11) wtcVar;
         jb1 jb1Var = k11Var.b;
         jb1Var.getClass();
         k11Var.b = null;

@@ -1,27 +1,29 @@
 // default package
 
-import java.security.SecureRandom;
-import java.util.List;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class tw9 {
-    public static final /* synthetic */ int a = 0;
+public final class tw9 extends dg0 {
+    public int d;
 
-    static {
-        try {
-            Class<?>[] clsArr = {String.class};
-            SecureRandom secureRandom = tj7.a;
-            try {
-                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
-            } catch (Exception unused) {
-            }
-            try {
-                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
-            } catch (Exception unused2) {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+    @Override // dg0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = xve.a(byteBuffer.get());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return obj != null && tw9.class == obj.getClass() && this.d == ((tw9) obj).d;
+    }
+
+    public final int hashCode() {
+        return this.d;
+    }
+
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

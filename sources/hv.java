@@ -14,10 +14,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hv extends View implements drb {
-    public final yl5 a;
+public final class hv extends View implements frb {
+    public final xl5 a;
     public final cx b;
     public aw c;
     public aw d;
@@ -30,18 +30,18 @@ public final class hv extends View implements drb {
     public final int w;
     public int x;
 
-    public hv(Activity activity, yl5 yl5Var, cx cxVar) {
+    public hv(Activity activity, xl5 xl5Var, cx cxVar) {
         super(activity);
         this.s = gl.M(18.0f);
         this.w = gl.M(10.0f);
-        this.a = yl5Var;
+        this.a = xl5Var;
         this.b = cxVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.h = imageReceiver;
         imageReceiver.q0(gl.M(6.0f));
     }
 
-    @Override // drb
+    @Override // frb
     public final void k(ArrayList arrayList) {
         aw awVar = this.c;
         if (awVar != null) {
@@ -89,10 +89,10 @@ public final class hv extends View implements drb {
             canvas.save();
             canvas.translate(this.s, gl.M(10.0f));
             aw awVar = this.c;
-            yl5 yl5Var = this.a;
+            xl5 xl5Var = this.a;
             int i2 = 0;
             if (awVar != null) {
-                o.s(yl5Var, canvas, this, 0);
+                o.s(xl5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 i = 1;
             } else {
@@ -100,7 +100,7 @@ public final class hv extends View implements drb {
             }
             if (this.d != null) {
                 canvas.translate(0.0f, this.x);
-                o.s(yl5Var, canvas, this, i);
+                o.s(xl5Var, canvas, this, i);
                 this.d.d(canvas, this);
             }
             canvas.restore();
@@ -127,12 +127,12 @@ public final class hv extends View implements drb {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         aw awVar = this.c;
         cx cxVar = this.b;
-        yl5 yl5Var = this.a;
-        if (awVar != null && (g2 = o.g(yl5Var, cxVar, awVar)) != null) {
+        xl5 xl5Var = this.a;
+        if (awVar != null && (g2 = o.g(xl5Var, cxVar, awVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         aw awVar2 = this.d;
-        if (awVar2 != null && (g = o.g(yl5Var, cxVar, awVar2)) != null) {
+        if (awVar2 != null && (g = o.g(xl5Var, cxVar, awVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -141,7 +141,7 @@ public final class hv extends View implements drb {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ve6.M0(2131754853, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ue6.M0(2131754853, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -160,19 +160,19 @@ public final class hv extends View implements drb {
         this.e = ywVar.b != ywVar.a.articles.size() - 1;
         yw ywVar2 = this.n;
         TL_iv.pageRelatedArticle pagerelatedarticle = ywVar2.a.articles.get(ywVar2.b);
-        int M = gl.M(vja.V0 - 16);
+        int M = gl.M(wja.V0 - 16);
         long j = pagerelatedarticle.photo_id;
         cx cxVar = this.b;
         TLRPC.Photo e = j != 0 ? cxVar != null ? bx.e(cxVar.F, j) : bx.d(j, this.r) : null;
         ImageReceiver imageReceiver2 = this.h;
         if (e != null) {
             this.f = true;
-            TLRPC.PhotoSize x = vd4.x(e.sizes, gl.Z0(false), false, null, false);
-            TLRPC.PhotoSize x2 = vd4.x(e.sizes, 80, true, null, false);
+            TLRPC.PhotoSize x = ud4.x(e.sizes, gl.Z0(false), false, null, false);
+            TLRPC.PhotoSize x2 = ud4.x(e.sizes, 80, true, null, false);
             if (x == x2) {
                 x2 = null;
             }
-            imageReceiver2.Z(jq5.i(x, e), "64_64", jq5.i(x2, e), "64_64_b", null, x.size, null, this.r, 1);
+            imageReceiver2.Z(iq5.i(x, e), "64_64", iq5.i(x2, e), "64_64_b", null, x.size, null, this.r, 1);
             imageReceiver = imageReceiver2;
         } else {
             imageReceiver = imageReceiver2;
@@ -205,7 +205,7 @@ public final class hv extends View implements drb {
         if (awVar != null) {
             int lineCount = awVar.d.getLineCount();
             i6 = 4 - lineCount;
-            this.x = mm9.v(f, this.c.d.getHeight(), M);
+            this.x = nm9.v(f, this.c.d.getHeight(), M);
             M5 = this.c.d.getHeight() + M5;
             int i10 = 0;
             while (true) {
@@ -230,25 +230,25 @@ public final class hv extends View implements drb {
         }
         int i11 = i6;
         if (pagerelatedarticle.published_date != 0 && !TextUtils.isEmpty(pagerelatedarticle.author)) {
-            String format2 = ve6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            String format2 = ue6.D0().h0().format(pagerelatedarticle.published_date * 1000);
             String str2 = pagerelatedarticle.author;
             Object[] objArr = new Object[2];
             objArr[0] = format2;
             objArr[i5] = str2;
-            format = ve6.a0(null, null, 2131754025, objArr);
+            format = ue6.a0(null, null, 2131754025, objArr);
         } else if (TextUtils.isEmpty(pagerelatedarticle.author)) {
-            format = pagerelatedarticle.published_date != 0 ? ve6.D0().h0().format(pagerelatedarticle.published_date * 1000) : !TextUtils.isEmpty(pagerelatedarticle.description) ? pagerelatedarticle.description : pagerelatedarticle.url;
+            format = pagerelatedarticle.published_date != 0 ? ue6.D0().h0().format(pagerelatedarticle.published_date * 1000) : !TextUtils.isEmpty(pagerelatedarticle.description) ? pagerelatedarticle.description : pagerelatedarticle.url;
         } else {
             Object[] objArr2 = new Object[i5];
             objArr2[0] = pagerelatedarticle.author;
-            format = ve6.a0(null, null, 2131754041, objArr2);
+            format = ue6.a0(null, null, 2131754041, objArr2);
         }
-        aw n = o.n(this.a, this, format, null, i4, this.x + i9, this.n, ((cxVar == null || !cxVar.H) && i7 == 0) ? Layout.Alignment.ALIGN_NORMAL : m5b.a(), i11, this.b);
+        aw n = o.n(this.a, this, format, null, i4, this.x + i9, this.n, ((cxVar == null || !cxVar.H) && i7 == 0) ? Layout.Alignment.ALIGN_NORMAL : n5b.a(), i11, this.b);
         this.d = n;
         if (n != null) {
             int height = n.d.getHeight() + M5;
             if (this.c != null) {
-                height = mm9.v(f, M, height);
+                height = nm9.v(f, M, height);
             }
             M5 = height;
             aw awVar3 = this.d;

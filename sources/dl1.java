@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dl1 implements View.OnLayoutChangeListener {
     public final /* synthetic */ byte a;
@@ -39,62 +39,62 @@ public final /* synthetic */ class dl1 implements View.OnLayoutChangeListener {
                 }
                 break;
             case 3:
-                qz4 qz4Var = (qz4) obj;
+                pz4 pz4Var = (pz4) obj;
                 if (i4 - i2 != i8 - i6) {
-                    gl.d3(new fz4(qz4Var, (byte) 2));
+                    gl.d3(new ez4(pz4Var, (byte) 2));
                     break;
                 }
                 break;
             case 4:
-                ix5 ix5Var = (ix5) obj;
-                if (ix5Var.G()) {
-                    ix5Var.R();
+                hx5 hx5Var = (hx5) obj;
+                if (hx5Var.G()) {
+                    hx5Var.R();
                     break;
                 }
                 break;
             case 5:
-                ((t06) obj).d();
+                ((s06) obj).d();
                 break;
             case 6:
-                ((pa8) obj).run();
+                ((la8) obj).run();
                 break;
             case 7:
-                ((is9) obj).a0();
+                ((ks9) obj).a0();
                 break;
             case 8:
-                ((qga) obj).o0();
+                ((rga) obj).p0();
                 break;
             case 9:
-                v8b v8bVar = (v8b) obj;
-                s59 s59Var = v8bVar.h;
-                if (s59Var != null && s59Var.getLayout() != null) {
-                    v8bVar.G = s59Var.getLayout().getLineWidth(0);
+                w8b w8bVar = (w8b) obj;
+                u59 u59Var = w8bVar.h;
+                if (u59Var != null && u59Var.getLayout() != null) {
+                    w8bVar.G = u59Var.getLayout().getLineWidth(0);
                     break;
                 }
                 break;
             case 10:
-                hyc hycVar = (hyc) obj;
+                iyc iycVar = (iyc) obj;
                 if (i3 - i != i7 - i5 || i4 - i2 != i8 - i6) {
-                    Iterator it = hycVar.f.values().iterator();
+                    Iterator it = iycVar.f.values().iterator();
                     while (it.hasNext()) {
-                        ((gyc) it.next()).K = false;
+                        ((hyc) it.next()).K = false;
                     }
-                    hycVar.h0();
+                    iycVar.h0();
                     break;
                 }
                 break;
             default:
-                lyc lycVar = (lyc) obj;
+                myc mycVar = (myc) obj;
                 if (i4 - i2 < i8 - i6) {
-                    ArrayList arrayList = lycVar.w;
+                    ArrayList arrayList = mycVar.w;
                     int size = arrayList.size();
                     int i9 = 0;
                     while (i9 < size) {
                         Object obj2 = arrayList.get(i9);
                         i9++;
-                        p0d p0dVar = (p0d) obj2;
-                        if (p0dVar.hasFocus()) {
-                            p0dVar.requestRectangleOnScreen(new Rect(0, 0, p0dVar.getWidth(), p0dVar.getHeight()), true);
+                        q0d q0dVar = (q0d) obj2;
+                        if (q0dVar.hasFocus()) {
+                            q0dVar.requestRectangleOnScreen(new Rect(0, 0, q0dVar.getWidth(), q0dVar.getHeight()), true);
                             break;
                         }
                     }

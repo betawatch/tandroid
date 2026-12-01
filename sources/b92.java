@@ -4,19 +4,19 @@ import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class b92 extends qbb {
-    public final /* synthetic */ byte S = 0;
+public final class b92 extends sbb {
+    public final /* synthetic */ byte S = 2;
     public final /* synthetic */ View T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b92(yfc yfcVar) {
+    public b92(agc agcVar) {
         super(null, false);
-        this.T = yfcVar;
+        this.T = agcVar;
     }
 
-    @Override // qbb
+    @Override // sbb
     public final void f(long j) {
         byte b = this.S;
         View view = this.T;
@@ -26,14 +26,14 @@ public final class b92 extends qbb {
                 c92Var.I.getOrCreateStoryViewer().H(c92Var.getContext(), j, new fe1(this, (byte) 21));
                 break;
             case 1:
-                ((u79) view).b(j);
+                ((v79) view).b(j);
                 break;
             default:
-                yfc yfcVar = (yfc) view;
+                agc agcVar = (agc) view;
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     Q.getOrCreateStoryViewer().getClass();
-                    Q.getOrCreateStoryViewer().H(yfcVar.getContext(), j, lbb.a((tb9) yfcVar.getParent()));
+                    Q.getOrCreateStoryViewer().H(agcVar.getContext(), j, mbb.a((ub9) agcVar.getParent()));
                     break;
                 }
                 break;
@@ -41,9 +41,9 @@ public final class b92 extends qbb {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b92(u79 u79Var, ysb ysbVar) {
-        super(ysbVar, false);
-        this.T = u79Var;
+    public b92(v79 v79Var, atb atbVar) {
+        super(atbVar, false);
+        this.T = v79Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

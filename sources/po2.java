@@ -2,9 +2,9 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class po2 implements qhc, ti7 {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class po2 implements thc, ti7 {
     public final /* synthetic */ to2 a;
 
     @Override // ti7
@@ -14,8 +14,8 @@ public final /* synthetic */ class po2 implements qhc, ti7 {
         to2Var.showDialog(new mo2(to2Var.getParentActivity(), null, to2Var.b, new gy1(to2Var, str, (byte) 9)));
     }
 
-    @Override // qhc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.a0((fdc) obj);
+    @Override // thc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.b0((hdc) obj);
     }
 }

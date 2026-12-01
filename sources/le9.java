@@ -1,7 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface le9 {
-    void accept(Object obj, Object obj2);
+public final class le9 implements Executor {
+    public final /* synthetic */ ExecutorService a;
+    public final /* synthetic */ a95 b;
+
+    public le9(ExecutorService executorService, a95 a95Var) {
+        this.a = executorService;
+        this.b = a95Var;
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
 }

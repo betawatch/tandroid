@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class rx2 implements Runnable {
     public final /* synthetic */ vx2 a;
@@ -46,9 +46,9 @@ public final class rx2 implements Runnable {
         String str;
         boolean z2;
         int i6;
-        stb stbVar;
+        utb utbVar;
         byte b;
-        ix5 J;
+        hx5 J;
         Integer valueOf = Integer.valueOf(R.drawable.msg_smile_status);
         Integer valueOf2 = Integer.valueOf(R.drawable.msg_autodelete);
         Integer valueOf3 = Integer.valueOf(R.drawable.input_notify_off);
@@ -62,7 +62,7 @@ public final class rx2 implements Runnable {
         vx2Var.R = true;
         tx2 tx2Var3 = vx2Var.l;
         if (tx2Var3 != null && (J = tx2Var3.J(vx2Var.z)) != null) {
-            J.T(wl0Var, hzd.k(vx2Var.c0), true);
+            J.T(wl0Var, izd.k(vx2Var.c0), true);
             J.t = false;
             J.b0();
             J.p = new od2(this, (byte) 18);
@@ -79,8 +79,8 @@ public final class rx2 implements Runnable {
             viewGroup.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31));
             vx2Var.k.setInputMethodMode(2);
             vx2Var.k.getContentView().setFocusableInTouchMode(true);
-            lt5 lt5Var = vx2Var.q;
-            int min2 = (Math.min(vx2Var.z.getWidth(), vx2Var.z.getHeight() - (lt5Var.d + lt5Var.b)) - gl.M(40.0f)) / 2;
+            kt5 kt5Var = vx2Var.q;
+            int min2 = (Math.min(vx2Var.z.getWidth(), vx2Var.z.getHeight() - (kt5Var.d + kt5Var.b)) - gl.M(40.0f)) / 2;
             int M = (int) ((gl.M(24.0f) - vx2Var.e) + ((int) (vx2Var.e + Math.max(r2 + min2 + (vx2Var.G != null ? gl.M(40.0f) : 0), ((vx2Var.z.getHeight() - r3) - vx2Var.I) / 2) + min2)));
             vx2Var.k.showAtLocation(vx2Var.z, 0, (int) ((r4.getMeasuredWidth() - viewGroup.getMeasuredWidth()) / 2.0f), M);
             try {
@@ -109,7 +109,7 @@ public final class rx2 implements Runnable {
                                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                 vx2Var2.g = floatValue;
                                 float f2 = vx2Var2.f;
-                                vx2Var2.e = of4.A(0.0f, f2, floatValue, f2);
+                                vx2Var2.e = nf4.A(0.0f, f2, floatValue, f2);
                                 vx2Var2.z.invalidate();
                                 break;
                             case 1:
@@ -117,7 +117,7 @@ public final class rx2 implements Runnable {
                                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                 vx2Var3.g = floatValue2;
                                 float f3 = vx2Var3.f;
-                                vx2Var3.e = of4.A(0.0f, f3, floatValue2, f3);
+                                vx2Var3.e = nf4.A(0.0f, f3, floatValue2, f3);
                                 vx2Var3.z.invalidate();
                                 break;
                             default:
@@ -125,7 +125,7 @@ public final class rx2 implements Runnable {
                                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                 vx2Var4.g = floatValue3;
                                 float f4 = vx2Var4.f;
-                                vx2Var4.e = of4.A(0.0f, f4, floatValue3, f4);
+                                vx2Var4.e = nf4.A(0.0f, f4, floatValue3, f4);
                                 vx2Var4.z.invalidate();
                                 break;
                         }
@@ -145,18 +145,18 @@ public final class rx2 implements Runnable {
                 TLRPC.TL_messageMediaPoll d = tx2Var4.d();
                 TLRPC.PollAnswer g = vx2Var.l.g();
                 if (d != null && d.poll != null && g != null) {
-                    TLRPC.PollAnswerVoters E1 = a87.E1(d, g.option);
+                    TLRPC.PollAnswerVoters E1 = z77.E1(d, g.option);
                     if (E1 != null && E1.voters > 0) {
-                        a87.A(d);
+                        z77.A(d);
                     }
                 }
             }
             i = 0;
             ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout3 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert4, i, vx2Var.c0, vx2Var.z.getContext());
-            ysb ysbVar = null;
+            atb atbVar = null;
             ul0 c = wl0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout3, null, true);
-            c.q(hzd.k(vx2Var.c0));
-            yo8.r(c, gl.M(12.0f), 8.0f);
+            c.q(izd.k(vx2Var.c0));
+            zo8.r(c, gl.M(12.0f), 8.0f);
             c.S.e = true;
             actionBarPopupWindow$ActionBarPopupWindowLayout3.setBackground(c);
             i2 = vx2Var.V;
@@ -170,20 +170,20 @@ public final class rx2 implements Runnable {
                     tx2 tx2Var5 = vx2Var.l;
                     if (tx2Var5 == null || !tx2Var5.y()) {
                         if (vx2Var.l.t()) {
-                            m00.t(null, 2131745308, arrayList, arrayList3, valueOf4);
+                            m00.t(null, 2131745306, arrayList, arrayList3, valueOf4);
                             arrayList2.add(0);
                         }
                         m00.s(null, 2131754367, arrayList, R.drawable.msg_fave, arrayList3);
                         arrayList2.add(1);
                     } else {
-                        m00.s(null, 2131745244, arrayList, R.drawable.menu_sticker_add, arrayList3);
+                        m00.s(null, 2131745242, arrayList, R.drawable.menu_sticker_add, arrayList3);
                         arrayList2.add(0);
                     }
                 }
                 tx2 tx2Var6 = vx2Var.l;
                 if (tx2Var6 == null || !tx2Var6.y()) {
                     tx2 tx2Var7 = vx2Var.l;
-                    arrayList.add(ve6.M0((tx2Var7 == null || !tx2Var7.M()) ? 2131754363 : 2131744498, null));
+                    arrayList.add(ue6.M0((tx2Var7 == null || !tx2Var7.M()) ? 2131754363 : 2131744496, null));
                     tx2 tx2Var8 = vx2Var.l;
                     if (tx2Var8 != null && tx2Var8.M()) {
                         i7 = R.drawable.msg_replace;
@@ -193,14 +193,14 @@ public final class rx2 implements Runnable {
                 }
                 a8 a8Var = new a8(0, vx2Var.c0, vx2Var.w, true, false);
                 a8Var.setItemHeight(44);
-                a8Var.j(ve6.M0(2131753741, null), R.drawable.msg_arrow_back, null);
-                a8Var.getTextView().setPadding(ve6.a0 ? 0 : gl.M(40.0f), 0, ve6.a0 ? gl.M(40.0f) : 0, 0);
+                a8Var.j(ue6.M0(2131753741, null), R.drawable.msg_arrow_back, null);
+                a8Var.getTextView().setPadding(ue6.a0 ? 0 : gl.M(40.0f), 0, ue6.a0 ? gl.M(40.0f) : 0, 0);
                 FrameLayout frameLayout = new FrameLayout(vx2Var.z.getContext());
                 LinearLayout linearLayout = new LinearLayout(vx2Var.z.getContext());
-                aub.h(ctb.G8, vx2Var.c0, linearLayout);
+                cub.h(etb.G8, vx2Var.c0, linearLayout);
                 linearLayout.setOrientation(1);
                 if (vx2Var.w == null) {
-                    stbVar = null;
+                    utbVar = null;
                     b = 1;
                 } else {
                     ArrayList arrayList4 = new ArrayList();
@@ -208,31 +208,31 @@ public final class rx2 implements Runnable {
                     TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers = new TLRPC.TL_messages_getMyStickers();
                     tL_messages_getMyStickers.limit = 100;
                     ConnectionsManager.getInstance(vx2Var.r).sendRequest(tL_messages_getMyStickers, new qn0((Object) vx2Var, (Object) arrayList4, (Object) tL_messages_getMyStickers, (byte) 20));
-                    stbVar = new stb(vx2Var.w, ysbVar, (byte) 4);
-                    stbVar.setLayoutManager(new b86());
+                    utbVar = new utb(vx2Var.w, atbVar, (byte) 4);
+                    utbVar.setLayoutManager(new a86());
                     b = 1;
-                    stbVar.i(new jr(arrayList4, b));
-                    stbVar.setAdapter(new sx2(vx2Var, arrayList4));
+                    utbVar.i(new jr(arrayList4, b));
+                    utbVar.setAdapter(new sx2(vx2Var, arrayList4));
                 }
-                stbVar.setOnItemClickListener(new u(this, (byte) 16));
+                utbVar.setOnItemClickListener(new u(this, (byte) 16));
                 frameLayout.addView(a8Var);
                 linearLayout.addView(frameLayout);
-                linearLayout.addView(new j8(vx2Var.z.getContext(), vx2Var.c0), uxe.o(-1, 8));
+                linearLayout.addView(new j8(vx2Var.z.getContext(), vx2Var.c0), vxe.o(-1, 8));
                 boolean z3 = b;
-                mh mhVar = new mh(this, arrayList2, stbVar, linearLayout, actionBarPopupWindow$ActionBarPopupWindowLayout3, (byte) 7);
+                mh mhVar = new mh(this, arrayList2, utbVar, linearLayout, actionBarPopupWindow$ActionBarPopupWindowLayout3, (byte) 7);
                 for (int i8 = 0; i8 < arrayList.size(); i8++) {
                     a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout3, ((Integer) arrayList3.get(i8)).intValue(), (CharSequence) arrayList.get(i8), false, vx2Var.c0);
                     c2.setTag(Integer.valueOf(i8));
                     c2.setOnClickListener(mhVar);
                 }
                 actionBarPopupWindow$ActionBarPopupWindowLayout3.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31));
-                linearLayout.addView(stbVar, new LinearLayout.LayoutParams(actionBarPopupWindow$ActionBarPopupWindowLayout3.getMeasuredWidth() - gl.M(16.0f), (int) (actionBarPopupWindow$ActionBarPopupWindowLayout3.getMeasuredHeight() * 1.5f)));
+                linearLayout.addView(utbVar, new LinearLayout.LayoutParams(actionBarPopupWindow$ActionBarPopupWindowLayout3.getMeasuredWidth() - gl.M(16.0f), (int) (actionBarPopupWindow$ActionBarPopupWindowLayout3.getMeasuredHeight() * 1.5f)));
                 actionBarPopupWindow$ActionBarPopupWindowLayout3.b(linearLayout);
                 frameLayout.setOnClickListener(new ro1(actionBarPopupWindow$ActionBarPopupWindowLayout3, (byte) 2));
-                lt5 lt5Var2 = vx2Var.q;
-                int i9 = lt5Var2.d + lt5Var2.b;
+                kt5 kt5Var2 = vx2Var.q;
+                int i9 = kt5Var2.d + kt5Var2.b;
                 int min3 = ((int) (Math.min(vx2Var.z.getWidth(), vx2Var.z.getHeight() - i9) / 1.8f)) / 2;
-                vx2Var.z.addView(actionBarPopupWindow$ActionBarPopupWindowLayout3, uxe.d(-2, -2.0f, 49, 0.0f, (gl.M(84.0f) + ((int) ((vx2Var.e + Math.max(r0 + min3, ((vx2Var.z.getHeight() - i9) - vx2Var.I) / 2)) + min3))) / gl.p, 0.0f, 0.0f));
+                vx2Var.z.addView(actionBarPopupWindow$ActionBarPopupWindowLayout3, vxe.d(-2, -2.0f, 49, 0.0f, (gl.M(84.0f) + ((int) ((vx2Var.e + Math.max(r0 + min3, ((vx2Var.z.getHeight() - i9) - vx2Var.I) / 2)) + min3))) / gl.p, 0.0f, 0.0f));
                 vx2Var.L = actionBarPopupWindow$ActionBarPopupWindowLayout3;
                 actionBarPopupWindow$ActionBarPopupWindowLayout3.setTranslationY(-gl.M(12.0f));
                 vx2Var.L.setAlpha(0.0f);
@@ -242,20 +242,20 @@ public final class rx2 implements Runnable {
                 vx2Var.L.setPivotX(r0.getMeasuredWidth() / 2.0f);
                 vx2Var.L.animate().translationY(0.0f).alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(q53.h).start();
                 if (vx2Var.P == null) {
-                    p21 p21Var = new p21(vx2Var, vx2Var.z.getContext(), bgc.t0, vx2Var.c0);
+                    p21 p21Var = new p21(vx2Var, vx2Var.z.getContext(), dgc.t0, vx2Var.c0);
                     vx2Var.P = p21Var;
                     p21Var.O0 = z3;
                     p21Var.setPadding(0, gl.M(22.0f), 0, gl.M(22.0f));
                     vx2Var.P.setClipChildren(false);
                     vx2Var.P.setClipToPadding(false);
                     vx2Var.P.setVisibility(0);
-                    vx2Var.P.setHint(ve6.M0(2131744497, null));
+                    vx2Var.P.setHint(ue6.M0(2131744495, null));
                     vx2Var.P.setBubbleOffset(-gl.M(105.0f));
                     vx2Var.P.setMiniBubblesOffset(-gl.M(14.0f));
                     FrameLayout frameLayout2 = new FrameLayout(vx2Var.z.getContext());
                     vx2Var.Q = frameLayout2;
-                    frameLayout2.addView(vx2Var.P, uxe.d(-2, 116.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
-                    vx2Var.z.addView(vx2Var.Q, uxe.d(-2, -2.0f, 1, 0.0f, 100.0f, 0.0f, 0.0f));
+                    frameLayout2.addView(vx2Var.P, vxe.d(-2, 116.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
+                    vx2Var.z.addView(vx2Var.Q, vxe.d(-2, -2.0f, 1, 0.0f, 100.0f, 0.0f, 0.0f));
                 }
                 vx2Var.P.setSelectedEmojis(vx2Var.o);
                 vx2Var.P.setDelegate(new hx2(vx2Var));
@@ -280,15 +280,15 @@ public final class rx2 implements Runnable {
                             ArrayList arrayList7 = new ArrayList();
                             ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout5 = actionBarPopupWindow$ActionBarPopupWindowLayout;
                             if (vx2Var.l.j(vx2Var.V) && !vx2Var.l.c()) {
-                                pp1.p(2131745343, arrayList5, arrayList7, valueOf4);
+                                pp1.p(2131745341, arrayList5, arrayList7, valueOf4);
                                 arrayList6.add(0);
                             }
                             if (vx2Var.l.j(vx2Var.V) && !vx2Var.l.c()) {
-                                pp1.p(2131745303, arrayList5, arrayList7, valueOf3);
+                                pp1.p(2131745301, arrayList5, arrayList7, valueOf3);
                                 arrayList6.add(4);
                             }
                             if (vx2Var.l.b()) {
-                                pp1.p(2131745580, arrayList5, arrayList7, valueOf2);
+                                pp1.p(2131745578, arrayList5, arrayList7, valueOf2);
                                 arrayList6.add(3);
                             }
                             TLRPC.Document document = vx2Var.W;
@@ -296,7 +296,7 @@ public final class rx2 implements Runnable {
                                 arrayList6.add(pp1.l(2131754478, arrayList5, R.drawable.outline_caption_24, arrayList7, 11));
                             }
                             if (vx2Var.W != null) {
-                                ov6 d0 = ov6.d0(vx2Var.r);
+                                nv6 d0 = nv6.d0(vx2Var.r);
                                 TLRPC.Document document2 = vx2Var.W;
                                 int i10 = 0;
                                 while (true) {
@@ -314,11 +314,11 @@ public final class rx2 implements Runnable {
                                     i10++;
                                 }
                                 if (z) {
-                                    arrayList5.add(ve6.Y(2131751555, "Delete", new Object[0]));
+                                    arrayList5.add(ue6.Y(2131751555, "Delete", new Object[0]));
                                     arrayList7.add(valueOf5);
                                     arrayList6.add(1);
                                 } else {
-                                    arrayList5.add(ve6.Y(2131745650, "SaveToGIFs", new Object[0]));
+                                    arrayList5.add(ue6.Y(2131745648, "SaveToGIFs", new Object[0]));
                                     arrayList7.add(Integer.valueOf(R.drawable.msg_gif_add));
                                     arrayList6.add(2);
                                 }
@@ -342,7 +342,7 @@ public final class rx2 implements Runnable {
                                 c3.setTag(Integer.valueOf(i12));
                                 c3.setOnClickListener(fc1Var);
                                 if (z && i12 == arrayList5.size() - 1) {
-                                    c3.c(ctb.q7, ctb.p7);
+                                    c3.c(etb.q7, etb.p7);
                                 }
                                 i12++;
                                 actionBarPopupWindow$ActionBarPopupWindowLayout5 = actionBarPopupWindow$ActionBarPopupWindowLayout6;
@@ -360,8 +360,8 @@ public final class rx2 implements Runnable {
                             actionBarPopupWindow$ActionBarPopupWindowLayout2.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31));
                             vx2Var.k.setInputMethodMode(2);
                             vx2Var.k.getContentView().setFocusableInTouchMode(true);
-                            lt5 lt5Var3 = vx2Var.q;
-                            int min4 = (Math.min(vx2Var.z.getWidth(), vx2Var.z.getHeight() - (lt5Var3.d + lt5Var3.b)) - gl.M(40.0f)) / 2;
+                            kt5 kt5Var3 = vx2Var.q;
+                            int min4 = (Math.min(vx2Var.z.getWidth(), vx2Var.z.getHeight() - (kt5Var3.d + kt5Var3.b)) - gl.M(40.0f)) / 2;
                             int M2 = (int) ((gl.M(24.0f) - vx2Var.e) + ((int) (vx2Var.e + Math.max(r0 + min4 + (vx2Var.G != null ? gl.M(40.0f) : 0), ((vx2Var.z.getHeight() - r2) - vx2Var.I) / 2) + min4)));
                             i4 = 0;
                             vx2Var.k.showAtLocation(vx2Var.z, 0, (int) ((r3.getMeasuredWidth() - actionBarPopupWindow$ActionBarPopupWindowLayout2.getMeasuredWidth()) / 2.0f), M2);
@@ -391,7 +391,7 @@ public final class rx2 implements Runnable {
                                                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                                 vx2Var2.g = floatValue;
                                                 float f22 = vx2Var2.f;
-                                                vx2Var2.e = of4.A(0.0f, f22, floatValue, f22);
+                                                vx2Var2.e = nf4.A(0.0f, f22, floatValue, f22);
                                                 vx2Var2.z.invalidate();
                                                 break;
                                             case 1:
@@ -399,7 +399,7 @@ public final class rx2 implements Runnable {
                                                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                                 vx2Var3.g = floatValue2;
                                                 float f3 = vx2Var3.f;
-                                                vx2Var3.e = of4.A(0.0f, f3, floatValue2, f3);
+                                                vx2Var3.e = nf4.A(0.0f, f3, floatValue2, f3);
                                                 vx2Var3.z.invalidate();
                                                 break;
                                             default:
@@ -407,7 +407,7 @@ public final class rx2 implements Runnable {
                                                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                                 vx2Var4.g = floatValue3;
                                                 float f4 = vx2Var4.f;
-                                                vx2Var4.e = of4.A(0.0f, f4, floatValue3, f4);
+                                                vx2Var4.e = nf4.A(0.0f, f4, floatValue3, f4);
                                                 vx2Var4.z.invalidate();
                                                 break;
                                         }
@@ -423,34 +423,34 @@ public final class rx2 implements Runnable {
                         ArrayList arrayList9 = new ArrayList();
                         ArrayList arrayList10 = new ArrayList();
                         if (vx2Var.l.j(vx2Var.V)) {
-                            pp1.p(2131745346, arrayList8, arrayList10, valueOf4);
+                            pp1.p(2131745344, arrayList8, arrayList10, valueOf4);
                             arrayList9.add(0);
                         }
                         Boolean T = vx2Var.l.T(vx2Var.W);
                         if (T != null) {
                             if (T.booleanValue()) {
-                                pp1.p(2131745266, arrayList8, arrayList10, valueOf);
+                                pp1.p(2131745264, arrayList8, arrayList10, valueOf);
                                 arrayList9.add(1);
                             } else {
-                                pp1.p(2131746007, arrayList8, arrayList10, valueOf);
+                                pp1.p(2131746005, arrayList8, arrayList10, valueOf);
                                 arrayList9.add(2);
                             }
                         }
                         if (vx2Var.l.B(vx2Var.W)) {
-                            arrayList8.add(ve6.L0(2131751721));
+                            arrayList8.add(ue6.L0(2131751721));
                             arrayList10.add(Integer.valueOf(R.drawable.msg_copy));
                             arrayList9.add(3);
                         }
                         if (vx2Var.l.R(vx2Var.W)) {
-                            pp1.p(2131746030, arrayList8, arrayList10, valueOf5);
+                            pp1.p(2131746028, arrayList8, arrayList10, valueOf5);
                             arrayList9.add(4);
                         }
-                        boolean C0 = ov6.d0(vx2Var.r).C0(vx2Var.W);
-                        if (!a87.H2(vx2Var.W) && !a87.E3(vx2Var.W)) {
+                        boolean C0 = nv6.d0(vx2Var.r).C0(vx2Var.W);
+                        if (!z77.H2(vx2Var.W) && !z77.E3(vx2Var.W)) {
                             if (C0) {
-                                L0 = ve6.L0(2131751495);
-                            } else if (ov6.d0(vx2Var.r).u() && a87.u4(vx2Var.W)) {
-                                L0 = ve6.L0(2131754367);
+                                L0 = ue6.L0(2131751495);
+                            } else if (nv6.d0(vx2Var.r).u() && z77.u4(vx2Var.W)) {
+                                L0 = ue6.L0(2131754367);
                             }
                             arrayList8.add(L0);
                             arrayList10.add(Integer.valueOf(C0 ? R.drawable.msg_unfave : R.drawable.msg_fave));
@@ -472,7 +472,7 @@ public final class rx2 implements Runnable {
                             ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout7 = actionBarPopupWindow$ActionBarPopupWindowLayout4;
                             a8 c4 = r7.c(!a && i14 == 0, i14 == arrayList8.size() + (-1), actionBarPopupWindow$ActionBarPopupWindowLayout7, ((Integer) arrayList10.get(i14)).intValue(), (CharSequence) arrayList8.get(i14), false, vx2Var.c0);
                             if (((Integer) arrayList9.get(i14)).intValue() == 4) {
-                                c4.c(ctb.q7, ctb.p7);
+                                c4.c(etb.q7, etb.p7);
                             }
                             c4.setTag(Integer.valueOf(i14));
                             c4.setOnClickListener(lx2Var);
@@ -492,8 +492,8 @@ public final class rx2 implements Runnable {
                         actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31));
                         vx2Var.k.setInputMethodMode(2);
                         vx2Var.k.getContentView().setFocusableInTouchMode(true);
-                        lt5 lt5Var4 = vx2Var.q;
-                        int min5 = (Math.min(vx2Var.z.getWidth(), vx2Var.z.getHeight() - (lt5Var4.d + lt5Var4.b)) - gl.M(40.0f)) / 2;
+                        kt5 kt5Var4 = vx2Var.q;
+                        int min5 = (Math.min(vx2Var.z.getWidth(), vx2Var.z.getHeight() - (kt5Var4.d + kt5Var4.b)) - gl.M(40.0f)) / 2;
                         int M3 = (int) ((gl.M(24.0f) - vx2Var.e) + ((int) (vx2Var.e + Math.max(r0 + min5 + (vx2Var.G != null ? gl.M(40.0f) : 0), ((vx2Var.z.getHeight() - r2) - vx2Var.I) / 2) + min5)));
                         m8 m8Var = vx2Var.k;
                         rt rtVar = vx2Var.z;
@@ -526,7 +526,7 @@ public final class rx2 implements Runnable {
                                             float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                             vx2Var2.g = floatValue;
                                             float f22 = vx2Var2.f;
-                                            vx2Var2.e = of4.A(0.0f, f22, floatValue, f22);
+                                            vx2Var2.e = nf4.A(0.0f, f22, floatValue, f22);
                                             vx2Var2.z.invalidate();
                                             break;
                                         case 1:
@@ -534,7 +534,7 @@ public final class rx2 implements Runnable {
                                             float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                             vx2Var3.g = floatValue2;
                                             float f32 = vx2Var3.f;
-                                            vx2Var3.e = of4.A(0.0f, f32, floatValue2, f32);
+                                            vx2Var3.e = nf4.A(0.0f, f32, floatValue2, f32);
                                             vx2Var3.z.invalidate();
                                             break;
                                         default:
@@ -542,7 +542,7 @@ public final class rx2 implements Runnable {
                                             float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                                             vx2Var4.g = floatValue3;
                                             float f4 = vx2Var4.f;
-                                            vx2Var4.e = of4.A(0.0f, f4, floatValue3, f4);
+                                            vx2Var4.e = nf4.A(0.0f, f4, floatValue3, f4);
                                             vx2Var4.z.invalidate();
                                             break;
                                     }
@@ -556,11 +556,11 @@ public final class rx2 implements Runnable {
                     i4 = i3;
                     actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
                 } else {
-                    if (a87.W3(vx2Var.W) && !bgc.h(k5.a(vx2Var.r).a).p()) {
+                    if (z77.W3(vx2Var.W) && !dgc.h(k5.a(vx2Var.r).a).p()) {
                         if (vx2Var.O == null) {
-                            dp8 dp8Var = new dp8(vx2Var.z.getContext(), vx2Var.c0);
-                            vx2Var.O = dp8Var;
-                            vx2Var.z.addView(dp8Var, uxe.c(-1.0f, -1));
+                            ep8 ep8Var = new ep8(vx2Var.z.getContext(), vx2Var.c0);
+                            vx2Var.O = ep8Var;
+                            vx2Var.z.addView(ep8Var, vxe.c(-1.0f, -1));
                             vx2Var.O.setOnClickListener(new ix2(vx2Var, b3));
                             z2 = true;
                             vx2Var.O.b.w.setOnClickListener(new ix2(vx2Var, 1 == true ? 1 : 0));
@@ -579,25 +579,25 @@ public final class rx2 implements Runnable {
                             return;
                         }
                     }
-                    boolean C02 = ov6.d0(vx2Var.r).C0(vx2Var.W);
+                    boolean C02 = nv6.d0(vx2Var.r).C0(vx2Var.W);
                     ArrayList arrayList11 = new ArrayList();
                     ArrayList arrayList12 = new ArrayList();
                     ArrayList arrayList13 = new ArrayList();
                     tx2 tx2Var9 = vx2Var.l;
                     if (tx2Var9 != null) {
                         if (tx2Var9.j(vx2Var.V) && !vx2Var.l.c()) {
-                            m00.t(null, 2131745308, arrayList11, arrayList13, valueOf4);
+                            m00.t(null, 2131745306, arrayList11, arrayList13, valueOf4);
                             arrayList12.add(0);
                         }
                         if (!vx2Var.l.j(vx2Var.V) || vx2Var.l.c()) {
                             str = null;
                         } else {
                             str = null;
-                            m00.t(null, 2131745303, arrayList11, arrayList13, valueOf3);
+                            m00.t(null, 2131745301, arrayList11, arrayList13, valueOf3);
                             arrayList12.add(6);
                         }
                         if (vx2Var.l.b()) {
-                            m00.t(str, 2131745580, arrayList11, arrayList13, valueOf2);
+                            m00.t(str, 2131745578, arrayList11, arrayList13, valueOf2);
                             arrayList12.add(3);
                         }
                         if (vx2Var.l.f()) {
@@ -605,17 +605,17 @@ public final class rx2 implements Runnable {
                             arrayList12.add(5);
                         }
                     }
-                    if (!a87.E3(vx2Var.W)) {
+                    if (!z77.E3(vx2Var.W)) {
                         if (!C02) {
-                            i5 = (ov6.d0(vx2Var.r).u() && a87.u4(vx2Var.W)) ? 2131754367 : 2131751495;
+                            i5 = (nv6.d0(vx2Var.r).u() && z77.u4(vx2Var.W)) ? 2131754367 : 2131751495;
                         }
-                        arrayList11.add(ve6.M0(i5, null));
+                        arrayList11.add(ue6.M0(i5, null));
                         arrayList13.add(Integer.valueOf(C02 ? R.drawable.msg_unfave : R.drawable.msg_fave));
                         arrayList12.add(2);
                     }
                     tx2 tx2Var10 = vx2Var.l;
                     if (tx2Var10 != null && (inputStickerSet = vx2Var.a0) != null && !(inputStickerSet instanceof TLRPC.TL_inputStickerSetEmpty) && tx2Var10.U()) {
-                        arrayList11.add(ve6.a0(null, null, 2131743192, new Object[0]));
+                        arrayList11.add(ue6.a0(null, null, 2131743190, new Object[0]));
                         arrayList13.add(Integer.valueOf(R.drawable.msg_media));
                         arrayList12.add(1);
                     }
@@ -624,7 +624,7 @@ public final class rx2 implements Runnable {
                         arrayList12.add(4);
                     }
                     if (vx2Var.a0 != null && vx2Var.W != null) {
-                        TLRPC.TL_messages_stickerSet n0 = ov6.d0(vx2Var.r).n0(vx2Var.a0, true);
+                        TLRPC.TL_messages_stickerSet n0 = nv6.d0(vx2Var.r).n0(vx2Var.a0, true);
                         if (n0 != null && (tx2Var2 = vx2Var.l) != null && tx2Var2.A()) {
                             TLRPC.StickerSet stickerSet = n0.set;
                             if (!stickerSet.emojis && !stickerSet.masks) {
@@ -652,7 +652,7 @@ public final class rx2 implements Runnable {
                         c5.setTag(Integer.valueOf(i15));
                         c5.setOnClickListener(nx2Var);
                         if (((Integer) arrayList12.get(i15)).intValue() == 8) {
-                            int i16 = ctb.q7;
+                            int i16 = etb.q7;
                             c5.c(i16, i16);
                             c5.h(0.1f, i16);
                         }
@@ -672,8 +672,8 @@ public final class rx2 implements Runnable {
                     actionBarPopupWindow$ActionBarPopupWindowLayout10.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), TLObject.FLAG_31));
                     vx2Var.k.setInputMethodMode(2);
                     vx2Var.k.getContentView().setFocusableInTouchMode(true);
-                    lt5 lt5Var5 = vx2Var.q;
-                    int i17 = lt5Var5.d + lt5Var5.b;
+                    kt5 kt5Var5 = vx2Var.q;
+                    int i17 = kt5Var5.d + kt5Var5.b;
                     if (vx2Var.V == 1) {
                         min = Math.min(vx2Var.z.getWidth(), vx2Var.z.getHeight() - i17) - gl.M(40.0f);
                     } else {
@@ -705,10 +705,10 @@ public final class rx2 implements Runnable {
         }
         i = 1;
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout32 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert4, i, vx2Var.c0, vx2Var.z.getContext());
-        ysb ysbVar2 = null;
+        atb atbVar2 = null;
         ul0 c6 = wl0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout32, null, true);
-        c6.q(hzd.k(vx2Var.c0));
-        yo8.r(c6, gl.M(12.0f), 8.0f);
+        c6.q(izd.k(vx2Var.c0));
+        zo8.r(c6, gl.M(12.0f), 8.0f);
         c6.S.e = true;
         actionBarPopupWindow$ActionBarPopupWindowLayout32.setBackground(c6);
         i2 = vx2Var.V;

@@ -1,32 +1,82 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.util.Log;
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i59 implements qhc, rhc {
-    public final /* synthetic */ n59 a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class i59 implements ae4 {
+    public static final Charset c = Charset.forName("UTF-8");
+    public final File a;
+    public h59 b;
 
-    public /* synthetic */ i59(n59 n59Var) {
-        this.a = n59Var;
+    public i59(File file) {
+        this.a = file;
     }
 
-    @Override // rhc
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
-        boolean z = false;
-        if (fdcVar.a == 16) {
-            Object obj = fdcVar.H;
-            if (!(obj instanceof q59) || !((q59) obj).g) {
-                this.a.h0(fdcVar, view);
-                z = true;
+    @Override // ae4
+    public final void a() {
+        lo2.b(this.b, "There was a problem closing the Crashlytics log file.");
+        this.b = null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
+    @Override // ae4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String b() {
+        nf0 nf0Var;
+        byte[] bArr;
+        File file = this.a;
+        if (file.exists()) {
+            if (this.b == null) {
+                try {
+                    this.b = new h59(file);
+                } catch (IOException e) {
+                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
+                }
+            }
+            h59 h59Var = this.b;
+            if (h59Var != null) {
+                int[] iArr = {0};
+                int i = 16;
+                if (h59Var.c != 0) {
+                    e59 e59Var = h59Var.e;
+                    int i2 = e59Var.b;
+                    int i3 = h59Var.d.b;
+                    int i4 = e59Var.c;
+                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + h59Var.b) - i3;
+                }
+                byte[] bArr2 = new byte[i];
+                try {
+                    h59Var.a(new jl4(bArr2, iArr, (byte) 20));
+                } catch (IOException e2) {
+                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
+                }
+                nf0Var = new nf0(iArr[0], bArr2);
+                if (nf0Var != null) {
+                    bArr = null;
+                } else {
+                    int i5 = nf0Var.b;
+                    bArr = new byte[i5];
+                    System.arraycopy(nf0Var.a, 0, bArr, 0, i5);
+                }
+                if (bArr == null) {
+                    return new String(bArr, c);
+                }
+                return null;
             }
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // qhc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.f0((fdc) obj, (View) obj2);
+        nf0Var = null;
+        if (nf0Var != null) {
+        }
+        if (bArr == null) {
+        }
     }
 }

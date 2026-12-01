@@ -3,33 +3,33 @@
 import android.util.Base64;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class db0 {
     public final String a;
     public final byte[] b;
-    public final gr8 c;
+    public final hr8 c;
 
-    public db0(String str, byte[] bArr, gr8 gr8Var) {
+    public db0(String str, byte[] bArr, hr8 hr8Var) {
         this.a = str;
         this.b = bArr;
-        this.c = gr8Var;
+        this.c = hr8Var;
     }
 
-    public static v07 a() {
-        v07 v07Var = new v07((byte) 8);
-        v07Var.d = gr8.a;
-        return v07Var;
+    public static u07 a() {
+        u07 u07Var = new u07((byte) 8);
+        u07Var.d = hr8.a;
+        return u07Var;
     }
 
-    public final db0 b(gr8 gr8Var) {
-        v07 a = a();
+    public final db0 b(hr8 hr8Var) {
+        u07 a = a();
         a.o0(this.a);
-        if (gr8Var == null) {
-            s5d.j("Null priority");
+        if (hr8Var == null) {
+            u5d.j("Null priority");
             return null;
         }
-        a.d = gr8Var;
+        a.d = hr8Var;
         a.c = this.b;
         return a.v();
     }

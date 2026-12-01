@@ -1,6 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class yhb extends m63 {
+public abstract class yhb {
+    public c7c b;
+    public m94 c;
+    public tv7 d;
+    public long e;
+    public long f;
+    public long g;
+    public byte h;
+    public int i;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public final rv7 a = new rv7();
+    public xhb j = new xhb((byte) 0, false);
+
+    public void a(long j) {
+        this.g = j;
+    }
+
+    public long b(n28 n28Var) {
+        byte[] bArr = n28Var.a;
+        if (bArr[0] != -1) {
+            return -1L;
+        }
+        int i = (bArr[2] & 255) >> 4;
+        if (i == 6 || i == 7) {
+            n28Var.O(4);
+            n28Var.I();
+        }
+        int b = lre.b(i, n28Var);
+        n28Var.N(0);
+        return b;
+    }
+
+    public abstract boolean c(n28 n28Var, long j, xhb xhbVar);
+
+    public void d(boolean z) {
+        if (z) {
+            this.j = new xhb((byte) 0, false);
+            this.f = 0L;
+            this.h = (byte) 0;
+        } else {
+            this.h = (byte) 1;
+        }
+        this.e = -1L;
+        this.g = 0L;
+    }
 }

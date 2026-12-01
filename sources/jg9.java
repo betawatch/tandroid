@@ -4,16 +4,16 @@ import android.app.Activity;
 import android.app.FragmentManager;
 import android.os.Build;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class jg9 {
     /* JADX WARN: Multi-variable type inference failed */
-    public static void a(Activity activity, b66 b66Var) {
-        b66Var.getClass();
-        if (activity instanceof l66) {
-            n66 m = ((l66) activity).m();
-            if (yo8.A(m)) {
-                m.e(b66Var);
+    public static void a(Activity activity, a66 a66Var) {
+        a66Var.getClass();
+        if (activity instanceof k66) {
+            m66 m = ((k66) activity).m();
+            if (zo8.A(m)) {
+                m.e(a66Var);
             }
         }
     }

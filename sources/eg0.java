@@ -3,7 +3,7 @@
 import java.math.RoundingMode;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class eg0 {
     public final String a;
@@ -29,9 +29,9 @@ public final class eg0 {
             RoundingMode roundingMode = RoundingMode.UNNECESSARY;
             RoundingMode roundingMode2 = RoundingMode.UNNECESSARY;
             if (length > 0) {
-                switch (hu5.a[roundingMode2.ordinal()]) {
+                switch (gu5.a[roundingMode2.ordinal()]) {
                     case 1:
-                        xye.b((length > 0) & (((length + (-1)) & length) == 0));
+                        yye.b((length > 0) & (((length + (-1)) & length) == 0));
                     case 2:
                     case 3:
                         i = 31 - Integer.numberOfLeadingZeros(length);
@@ -47,7 +47,7 @@ public final class eg0 {
                         i = (31 - numberOfLeadingZeros) + ((~(~(((-1257966797) >>> numberOfLeadingZeros) - length))) >>> 31);
                         break;
                     default:
-                        b95.g();
+                        a95.g();
                         break;
                 }
                 this.d = i;
@@ -61,11 +61,11 @@ public final class eg0 {
                 for (int i3 = 0; i3 < this.f; i3++) {
                     int i4 = this.d;
                     RoundingMode roundingMode3 = RoundingMode.CEILING;
-                    zArr[rve.b(i3 << 3, i4)] = true;
+                    zArr[sve.b(i3 << 3, i4)] = true;
                 }
                 this.h = z;
             }
-            ue6.j(of4.o(length, "x (", ") must be > 0"));
+            te6.i(nf4.o(length, "x (", ") must be > 0"));
             i = 0;
             this.d = i;
             int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(i);
@@ -110,11 +110,11 @@ public final class eg0 {
         for (int i = 0; i < cArr.length; i++) {
             char c = cArr[i];
             if (!(c < 128)) {
-                ue6.j(b5f.a("Non-ASCII character: %s", Character.valueOf(c)));
+                te6.i(c5f.a("Non-ASCII character: %s", Character.valueOf(c)));
                 throw null;
             }
             if (!(bArr[c] == -1)) {
-                ue6.j(b5f.a("Duplicate character: %s", Character.valueOf(c)));
+                te6.i(c5f.a("Duplicate character: %s", Character.valueOf(c)));
                 throw null;
             }
             bArr[c] = (byte) i;

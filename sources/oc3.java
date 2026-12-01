@@ -3,9 +3,9 @@
 import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class oc3 implements foc {
+public final class oc3 implements joc {
     public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
     public boolean a;
     public byte b;
@@ -29,18 +29,18 @@ public final class oc3 implements foc {
         arrayList.add(Integer.valueOf(i));
     }
 
-    @Override // foc
+    @Override // joc
     public final void a() {
         this.a = true;
     }
 
-    @Override // foc
+    @Override // joc
     public final void b() {
         super/*android.view.ViewGroup*/.setVisibility(0);
         this.a = false;
     }
 
-    @Override // foc
+    @Override // joc
     public final void c() {
         if (this.a) {
             return;
@@ -50,19 +50,19 @@ public final class oc3 implements foc {
         super/*android.view.ViewGroup*/.setVisibility(this.b);
     }
 
-    public final kq4 e(kq4 kq4Var) {
-        if (!this.a || !((lof) this.c).i(kq4Var)) {
-            return kq4Var;
+    public final jq4 e(jq4 jq4Var) {
+        if (!this.a || !((mof) this.c).i(jq4Var)) {
+            return jq4Var;
         }
-        jq4 a = kq4Var.a();
-        String str = kq4Var.l;
+        iq4 a = jq4Var.a();
+        String str = jq4Var.l;
         a.s = pj7.n("application/x-media3-cues");
-        a.T = ((lof) this.c).B(kq4Var);
+        a.T = ((mof) this.c).B(jq4Var);
         StringBuilder sb = new StringBuilder();
-        sb.append(kq4Var.t);
+        sb.append(jq4Var.t);
         sb.append(str != null ? " ".concat(str) : "");
         a.k = sb.toString();
         a.x = Long.MAX_VALUE;
-        return new kq4(a);
+        return new jq4(a);
     }
 }

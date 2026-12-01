@@ -4,28 +4,28 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class pma extends lx5 {
+public final class pma extends kx5 {
     public jla e;
-    public final /* synthetic */ eoa f;
+    public final /* synthetic */ foa f;
 
-    public pma(eoa eoaVar) {
-        this.f = eoaVar;
+    public pma(foa foaVar) {
+        this.f = foaVar;
     }
 
-    @Override // lx5
-    public final void a(RecyclerView recyclerView, yc9 yc9Var) {
-        super.a(recyclerView, yc9Var);
-        yc9Var.a.setPressed(false);
+    @Override // kx5
+    public final void a(RecyclerView recyclerView, zc9 zc9Var) {
+        super.a(recyclerView, zc9Var);
+        zc9Var.a.setPressed(false);
     }
 
-    @Override // lx5
-    public final int f(RecyclerView recyclerView, yc9 yc9Var) {
-        bc9 adapter = recyclerView.getAdapter();
-        boa boaVar = adapter instanceof boa ? (boa) adapter : null;
-        if (!l() || boaVar == null || !boaVar.M(yc9Var.b())) {
-            return lx5.m(0, 0);
+    @Override // kx5
+    public final int f(RecyclerView recyclerView, zc9 zc9Var) {
+        cc9 adapter = recyclerView.getAdapter();
+        coa coaVar = adapter instanceof coa ? (coa) adapter : null;
+        if (!l() || coaVar == null || !coaVar.M(zc9Var.b())) {
+            return kx5.m(0, 0);
         }
         zma zmaVar = this.f.n0[0];
         jla jlaVar = zmaVar != null ? zmaVar.h : null;
@@ -33,60 +33,60 @@ public final class pma extends lx5 {
         if (jlaVar != null) {
             jlaVar.setItemAnimator(zmaVar.d);
         }
-        return lx5.m(15, 0);
+        return kx5.m(15, 0);
     }
 
-    @Override // lx5
+    @Override // kx5
     public final boolean l() {
-        eoa eoaVar = this.f;
-        if (eoaVar.F1) {
+        foa foaVar = this.f;
+        if (foaVar.F1) {
             return true;
         }
-        fla flaVar = eoaVar.c0;
+        fla flaVar = foaVar.c0;
         return flaVar != null && flaVar.f;
     }
 
-    @Override // lx5
-    public final boolean o(RecyclerView recyclerView, yc9 yc9Var, yc9 yc9Var2) {
-        wab wabVar;
+    @Override // kx5
+    public final boolean o(RecyclerView recyclerView, zc9 zc9Var, zc9 zc9Var2) {
+        xab xabVar;
         ArrayList arrayList;
-        bc9 adapter = recyclerView.getAdapter();
-        boa boaVar = adapter instanceof boa ? (boa) adapter : null;
-        if (boaVar == null || !boaVar.M(yc9Var.b()) || !boaVar.M(yc9Var2.b())) {
+        cc9 adapter = recyclerView.getAdapter();
+        coa coaVar = adapter instanceof coa ? (coa) adapter : null;
+        if (coaVar == null || !coaVar.M(zc9Var.b()) || !coaVar.M(zc9Var2.b())) {
             return false;
         }
-        int b = yc9Var.b();
-        int b2 = yc9Var2.b();
-        ArrayList arrayList2 = boaVar.E;
-        if (!boaVar.h && (wabVar = boaVar.s) != null && b >= 0 && b < wabVar.i.size() && b2 >= 0 && b2 < boaVar.s.i.size()) {
-            if ((boaVar.s instanceof qab) || boaVar.n > 0) {
+        int b = zc9Var.b();
+        int b2 = zc9Var2.b();
+        ArrayList arrayList2 = coaVar.E;
+        if (!coaVar.h && (xabVar = coaVar.s) != null && b >= 0 && b < xabVar.i.size() && b2 >= 0 && b2 < coaVar.s.i.size()) {
+            if ((coaVar.s instanceof rab) || coaVar.n > 0) {
                 arrayList = new ArrayList();
-                for (int i = 0; i < boaVar.s.i.size(); i++) {
-                    arrayList.add(Integer.valueOf(((a87) boaVar.s.i.get(i)).e1()));
+                for (int i = 0; i < coaVar.s.i.size(); i++) {
+                    arrayList.add(Integer.valueOf(((z77) coaVar.s.i.get(i)).e1()));
                 }
             } else {
-                arrayList = new ArrayList(boaVar.s.g);
+                arrayList = new ArrayList(coaVar.s.g);
             }
-            if (!boaVar.F) {
+            if (!coaVar.F) {
                 arrayList2.clear();
                 arrayList2.addAll(arrayList);
-                boaVar.F = true;
+                coaVar.F = true;
             }
-            a87 a87Var = (a87) boaVar.s.i.get(b);
-            arrayList.remove(Integer.valueOf(a87Var.e1()));
-            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(a87Var.e1()));
-            boaVar.s.C(arrayList, false);
-            boaVar.j(b, b2);
+            z77 z77Var = (z77) coaVar.s.i.get(b);
+            arrayList.remove(Integer.valueOf(z77Var.e1()));
+            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(z77Var.e1()));
+            coaVar.s.C(arrayList, false);
+            coaVar.j(b, b2);
         }
         return true;
     }
 
-    @Override // lx5
-    public final void q(yc9 yc9Var, int i) {
-        wab wabVar;
+    @Override // kx5
+    public final void q(zc9 zc9Var, int i) {
+        xab xabVar;
         ArrayList arrayList;
         jla jlaVar = this.e;
-        if (jlaVar != null && yc9Var != null) {
+        if (jlaVar != null && zc9Var != null) {
             jlaVar.i1(false);
         }
         jla jlaVar2 = this.e;
@@ -94,23 +94,23 @@ public final class pma extends lx5 {
             if (jlaVar2 != null) {
                 jlaVar2.M0(false);
             }
-            if (yc9Var != null) {
-                yc9Var.a.setPressed(true);
+            if (zc9Var != null) {
+                zc9Var.a.setPressed(true);
                 return;
             }
             return;
         }
-        if (jlaVar2 != null && (jlaVar2.getAdapter() instanceof boa)) {
-            boa boaVar = (boa) this.e.getAdapter();
-            ArrayList arrayList2 = boaVar.E;
-            if (!boaVar.h && (wabVar = boaVar.s) != null && boaVar.F) {
-                if ((wabVar instanceof qab) || boaVar.n > 0) {
+        if (jlaVar2 != null && (jlaVar2.getAdapter() instanceof coa)) {
+            coa coaVar = (coa) this.e.getAdapter();
+            ArrayList arrayList2 = coaVar.E;
+            if (!coaVar.h && (xabVar = coaVar.s) != null && coaVar.F) {
+                if ((xabVar instanceof rab) || coaVar.n > 0) {
                     arrayList = new ArrayList();
-                    for (int i2 = 0; i2 < boaVar.s.i.size(); i2++) {
-                        arrayList.add(Integer.valueOf(((a87) boaVar.s.i.get(i2)).e1()));
+                    for (int i2 = 0; i2 < coaVar.s.i.size(); i2++) {
+                        arrayList.add(Integer.valueOf(((z77) coaVar.s.i.get(i2)).e1()));
                     }
                 } else {
-                    arrayList = wabVar.g;
+                    arrayList = xabVar.g;
                 }
                 boolean z = arrayList2.size() != arrayList.size();
                 if (!z) {
@@ -127,9 +127,9 @@ public final class pma extends lx5 {
                     }
                 }
                 if (z) {
-                    boaVar.s.C(arrayList, true);
+                    coaVar.s.C(arrayList, true);
                 }
-                boaVar.F = false;
+                coaVar.F = false;
             }
         }
         jla jlaVar3 = this.e;
@@ -138,7 +138,7 @@ public final class pma extends lx5 {
         }
     }
 
-    @Override // lx5
-    public final void r(yc9 yc9Var) {
+    @Override // kx5
+    public final void r(zc9 zc9Var) {
     }
 }

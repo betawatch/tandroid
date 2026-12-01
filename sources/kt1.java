@@ -2,64 +2,64 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class kt1 extends kh8 {
-    public final /* synthetic */ a87 a;
-    public final /* synthetic */ sr6 b;
+public final class kt1 extends lh8 {
+    public final /* synthetic */ z77 a;
+    public final /* synthetic */ rr6 b;
     public final /* synthetic */ ov1 c;
 
-    public kt1(ov1 ov1Var, a87 a87Var, sr6 sr6Var) {
+    public kt1(ov1 ov1Var, z77 z77Var, rr6 rr6Var) {
         this.c = ov1Var;
-        this.a = a87Var;
-        this.b = sr6Var;
+        this.a = z77Var;
+        this.b = rr6Var;
     }
 
-    @Override // kh8, qh8
-    public final void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2) {
+    @Override // lh8, rh8
+    public final void L(int i, vjc vjcVar, boolean z, int i2, int i3, boolean z2) {
         ov1 ov1Var = this.c;
         if (ov1Var.H5 != this.a) {
             return;
         }
-        sr6 sr6Var = this.b;
-        if (sr6Var.w || sr6Var.v || sr6Var.u || sjcVar != null) {
-            ov1Var.G(sr6Var, sjcVar, z, i2, z2, 0L);
+        rr6 rr6Var = this.b;
+        if (rr6Var.w || rr6Var.v || rr6Var.u || vjcVar != null) {
+            ov1Var.H(rr6Var, vjcVar, z, i2, z2, 0L);
         } else {
             ov1Var.a0.w0();
         }
     }
 
-    @Override // kh8, qh8
-    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.b7(this.a, null, i, z, true);
+    @Override // lh8, rh8
+    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.c7(this.a, null, i, z, true);
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final boolean P() {
         ov1 ov1Var = this.c;
-        if (ov1Var.a0 == null || !ov1Var.W7()) {
+        if (ov1Var.a0 == null || !ov1Var.X7()) {
             return false;
         }
         ov1Var.a0.V();
         return true;
     }
 
-    @Override // kh8, qh8
-    public final a87 V() {
-        a87 a87Var = this.c.H5;
-        a87 a87Var2 = this.a;
-        if (a87Var == a87Var2) {
-            return a87Var2;
+    @Override // lh8, rh8
+    public final z77 V() {
+        z77 z77Var = this.c.H5;
+        z77 z77Var2 = this.a;
+        if (z77Var == z77Var2) {
+            return z77Var2;
         }
         return null;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void f(CharSequence charSequence) {
         this.c.a0.Q1(charSequence, false);
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final boolean h() {
         return false;
     }

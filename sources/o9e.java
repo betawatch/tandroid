@@ -1,92 +1,51 @@
 // default package
 
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
+import java.util.RandomAccess;
 
 /* loaded from: classes.dex */
-public final class o9e implements ListIterator {
-    public final /* synthetic */ byte a;
-    public ListIterator b;
+public final class o9e extends AbstractList implements ywd, RandomAccess {
+    public final nwd a;
 
-    public o9e(lrf lrfVar, int i) {
-        this.a = (byte) 2;
-        this.b = lrfVar.a.listIterator(i);
+    public o9e(nwd nwdVar) {
+        this.a = nwdVar;
     }
 
-    @Override // java.util.ListIterator
-    public final /* synthetic */ void add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    @Override // ywd
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.a.b);
     }
 
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-        }
-        return this.b.hasNext();
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        return (String) this.a.get(i);
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        switch (this.a) {
-        }
-        return this.b.hasPrevious();
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        pmd pmdVar = new pmd((byte) 2);
+        pmdVar.b = this.a.iterator();
+        return pmdVar;
     }
 
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final /* synthetic */ Object next() {
-        switch (this.a) {
-        }
-        return (String) this.b.next();
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        p9e p9eVar = new p9e((byte) 0);
+        p9eVar.b = this.a.listIterator(i);
+        return p9eVar;
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        switch (this.a) {
-        }
-        return this.b.nextIndex();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
     }
 
-    @Override // java.util.ListIterator
-    public final /* synthetic */ Object previous() {
-        switch (this.a) {
-        }
-        return (String) this.b.previous();
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        switch (this.a) {
-        }
-        return this.b.previousIndex();
-    }
-
-    @Override // java.util.ListIterator, java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.ListIterator
-    public final /* synthetic */ void set(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    @Override // ywd
+    public final ywd g() {
+        return this;
     }
 }

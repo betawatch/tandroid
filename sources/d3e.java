@@ -1,17 +1,31 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class d3e {
-    public static final w2e a;
-    public static final w2e b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        w2e w2eVar = null;
-        try {
-            w2eVar = (w2e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = w2eVar;
-        b = new w2e();
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class d3e extends c4 {
+    public static final Parcelable.Creator<d3e> CREATOR = new a0e((byte) 11);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+
+    public d3e(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        y3f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        y3f.s(parcel, r);
     }
 }

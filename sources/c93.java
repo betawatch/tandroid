@@ -6,9 +6,9 @@ import java.util.Set;
 import java.util.concurrent.CancellationException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class c93 extends alb implements hu4 {
+public final class c93 extends blb implements gu4 {
     public final /* synthetic */ byte a;
     public /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -26,7 +26,7 @@ public final class c93 extends alb implements hu4 {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                c93 c93Var = new c93((g5b) obj2, dy2Var, (byte) 0);
+                c93 c93Var = new c93((h5b) obj2, dy2Var, (byte) 0);
                 c93Var.b = obj;
                 return c93Var;
             case 1:
@@ -34,7 +34,7 @@ public final class c93 extends alb implements hu4 {
                 c93Var2.b = obj;
                 return c93Var2;
             case 2:
-                c93 c93Var3 = new c93((tt4) obj2, dy2Var, (byte) 2);
+                c93 c93Var3 = new c93((st4) obj2, dy2Var, (byte) 2);
                 c93Var3.b = obj;
                 return c93Var3;
             default:
@@ -44,21 +44,21 @@ public final class c93 extends alb implements hu4 {
         }
     }
 
-    @Override // hu4
+    @Override // gu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         switch (b) {
             case 0:
-                return ((c93) create((g5b) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((c93) create((h5b) obj, (dy2) obj2)).invokeSuspend(lecVar);
             case 1:
-                ((c93) create((yy2) obj, (dy2) obj2)).invokeSuspend(jecVar);
-                return jecVar;
+                ((c93) create((yy2) obj, (dy2) obj2)).invokeSuspend(lecVar);
+                return lecVar;
             case 2:
-                ((c93) create((dn7) obj, (dy2) obj2)).invokeSuspend(jecVar);
-                return jecVar;
+                ((c93) create((dn7) obj, (dy2) obj2)).invokeSuspend(lecVar);
+                return lecVar;
             default:
-                return ((c93) create((dn7) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return ((c93) create((dn7) obj, (dy2) obj2)).invokeSuspend(lecVar);
         }
     }
 
@@ -68,60 +68,60 @@ public final class c93 extends alb implements hu4 {
         long j;
         int intVolatile;
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         boolean z = false;
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                l3f.b(obj);
-                g5b g5bVar = (g5b) this.b;
-                if ((g5bVar instanceof q73) && g5bVar.a <= ((g5b) obj2).a) {
+                m3f.b(obj);
+                h5b h5bVar = (h5b) this.b;
+                if ((h5bVar instanceof q73) && h5bVar.a <= ((h5b) obj2).a) {
                     z = true;
                 }
                 return Boolean.valueOf(z);
             case 1:
-                l3f.b(obj);
+                m3f.b(obj);
                 qy2 c = ((yy2) this.b).c();
                 jr2 jr2Var = (jr2) obj2;
                 try {
-                    iwb iwbVar = new iwb();
-                    iwbVar.f = ewe.c(ewe.b(c), true, iwbVar);
+                    kwb kwbVar = new kwb();
+                    kwbVar.f = fwe.c(fwe.b(c), true, kwbVar);
                     try {
                         do {
                             unsafe = dx.a;
-                            j = iwb.h;
-                            intVolatile = unsafe.getIntVolatile(iwbVar, j);
+                            j = kwb.h;
+                            intVolatile = unsafe.getIntVolatile(kwbVar, j);
                             if (intVolatile != 0) {
                                 if (intVolatile != 2 && intVolatile != 3) {
-                                    iwb.n(intVolatile);
+                                    kwb.n(intVolatile);
                                     throw null;
                                 }
                             }
                             jr2Var.invoke();
-                            return jecVar;
-                        } while (!unsafe.compareAndSwapInt(iwbVar, j, intVolatile, 0));
+                            return lecVar;
+                        } while (!unsafe.compareAndSwapInt(kwbVar, j, intVolatile, 0));
                         jr2Var.invoke();
-                        return jecVar;
+                        return lecVar;
                     } finally {
-                        iwbVar.m();
+                        kwbVar.m();
                     }
                 } catch (InterruptedException e) {
                     throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
                 }
             case 2:
-                l3f.b(obj);
-                ((tt4) obj2).invoke((dn7) this.b);
-                return jecVar;
+                m3f.b(obj);
+                ((st4) obj2).invoke((dn7) this.b);
+                return lecVar;
             default:
-                l3f.b(obj);
+                m3f.b(obj);
                 Set keySet = ((dn7) this.b).a().keySet();
                 ArrayList arrayList = new ArrayList(xm2.c(keySet, 10));
                 Iterator it = keySet.iterator();
                 while (it.hasNext()) {
-                    arrayList.add(((po8) it.next()).a);
+                    arrayList.add(((qo8) it.next()).a);
                 }
                 Set set = (Set) obj2;
-                if (set != poa.a) {
+                if (set != qoa.a) {
                     if (!set.isEmpty()) {
                         Iterator it2 = set.iterator();
                         while (it2.hasNext()) {

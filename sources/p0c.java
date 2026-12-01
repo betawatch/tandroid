@@ -1,27 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum p0c extends v1c {
+public enum p0c extends x1c {
     public p0c() {
-        super("SelfClosingStartTag", 41);
+        super("AttributeValue_unquoted", 39);
     }
 
-    @Override // v1c
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        qzb qzbVar = v1c.a;
-        if (d == '>') {
-            fzbVar.i.l = true;
-            fzbVar.k();
-            fzbVar.c = qzbVar;
-        } else if (d == 65535) {
-            fzbVar.l(this);
-            fzbVar.c = qzbVar;
-        } else {
-            fzbVar.m(this);
-            wk1Var.q();
-            fzbVar.c = v1c.X;
+    @Override // x1c
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        String h = wk1Var.h(x1c.I0);
+        if (h.length() > 0) {
+            hzbVar.i.w(h);
         }
+        char d = wk1Var.d();
+        if (d == 0) {
+            hzbVar.m(this);
+            hzbVar.i.v((char) 65533);
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '`') {
+                szb szbVar = x1c.a;
+                if (d == 65535) {
+                    hzbVar.l(this);
+                    hzbVar.c = szbVar;
+                    return;
+                }
+                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                    if (d == '&') {
+                        int[] c = hzbVar.c('>', true);
+                        czb czbVar = hzbVar.i;
+                        if (c != null) {
+                            czbVar.x(c);
+                            return;
+                        } else {
+                            czbVar.v('&');
+                            return;
+                        }
+                    }
+                    if (d != '\'') {
+                        switch (d) {
+                            case or7.w0 /* 60 */:
+                            case or7.x0 /* 61 */:
+                                break;
+                            case or7.y0 /* 62 */:
+                                hzbVar.k();
+                                hzbVar.c = szbVar;
+                                break;
+                            default:
+                                hzbVar.i.v(d);
+                                break;
+                        }
+                        return;
+                    }
+                }
+            }
+            hzbVar.m(this);
+            hzbVar.i.v(d);
+            return;
+        }
+        hzbVar.c = x1c.X;
     }
 }

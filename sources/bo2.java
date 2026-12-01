@@ -2,7 +2,7 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class bo2 implements qy2, Serializable {
     public final qy2 a;
@@ -44,7 +44,7 @@ public final class bo2 implements qy2, Serializable {
             if (i2 == i) {
                 while (true) {
                     oy2 oy2Var = this.b;
-                    if (!vu5.a(bo2Var.get(oy2Var.getKey()), oy2Var)) {
+                    if (!uu5.a(bo2Var.get(oy2Var.getKey()), oy2Var)) {
                         z = false;
                         break;
                     }
@@ -52,7 +52,7 @@ public final class bo2 implements qy2, Serializable {
                     if (!(qy2Var3 instanceof bo2)) {
                         qy2Var3.getClass();
                         oy2 oy2Var2 = (oy2) qy2Var3;
-                        z = vu5.a(bo2Var.get(oy2Var2.getKey()), oy2Var2);
+                        z = uu5.a(bo2Var.get(oy2Var2.getKey()), oy2Var2);
                         break;
                     }
                     this = (bo2) qy2Var3;
@@ -66,8 +66,8 @@ public final class bo2 implements qy2, Serializable {
     }
 
     @Override // qy2
-    public final Object fold(Object obj, hu4 hu4Var) {
-        return hu4Var.invoke(this.a.fold(obj, hu4Var), this.b);
+    public final Object fold(Object obj, gu4 gu4Var) {
+        return gu4Var.invoke(this.a.fold(obj, gu4Var), this.b);
     }
 
     @Override // qy2
@@ -100,13 +100,13 @@ public final class bo2 implements qy2, Serializable {
             return qy2Var;
         }
         qy2 minusKey = qy2Var.minusKey(py2Var);
-        return minusKey == qy2Var ? this : minusKey == d44.a ? oy2Var : new bo2(oy2Var, minusKey);
+        return minusKey == qy2Var ? this : minusKey == c44.a ? oy2Var : new bo2(oy2Var, minusKey);
     }
 
     @Override // qy2
     public final qy2 plus(qy2 qy2Var) {
         qy2Var.getClass();
-        return qy2Var == d44.a ? this : (qy2) qy2Var.fold(this, new ao2((byte) 1));
+        return qy2Var == c44.a ? this : (qy2) qy2Var.fold(this, new ao2((byte) 1));
     }
 
     public final String toString() {

@@ -1,24 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class bu9 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public enum bu9 {
+    b(480),
+    c(360);
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
-    public bu9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    bu9(int i) {
         this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
     }
 }

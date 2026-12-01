@@ -1,38 +1,96 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class z08 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l18 b;
+public final class z08 implements z89 {
+    public im0 a;
+    private final Path b = new Path();
+    public final /* synthetic */ im0 c;
+    public final /* synthetic */ Paint d;
+    public final /* synthetic */ m18 e;
 
-    public /* synthetic */ z08(l18 l18Var, byte b) {
-        this.a = b;
-        this.b = l18Var;
+    public z08(m18 m18Var, im0 im0Var, Paint paint) {
+        this.e = m18Var;
+        this.c = im0Var;
+        this.d = paint;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l18 l18Var = this.b;
-        switch (b) {
-            case 0:
-                l18Var.R1 = 0.0f;
-                l18Var.P1.setAlpha(1.0f);
-                l18Var.P1.setVisibility(8);
-                l18Var.P1.k();
-                break;
-            case 1:
-                l18Var.j2.setTranslationY(0.0f);
-                break;
-            default:
-                l18Var.m2 = false;
-                l18Var.j2.setTranslationY(0.0f);
-                l18Var.t0();
-                break;
+    @Override // z89
+    public final void j(View view, o99 o99Var, boolean z, boolean z2) {
+        m18 m18Var = this.e;
+        k89 k89Var = m18Var.Q1;
+        if (k89Var == null) {
+            return;
         }
+        k89Var.s(o99Var, true);
+        m18Var.N0(false);
+    }
+
+    @Override // z89
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // z89
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // z89
+    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint;
+        em0 em0Var;
+        im0 im0Var = this.c;
+        Paint paint2 = this.d;
+        m18 m18Var = this.e;
+        if (!z && (em0Var = m18Var.U1) != null && em0Var.c()) {
+            if (z) {
+                im0Var = this.a;
+            }
+            this.b.rewind();
+            this.b.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            im0Var.b(canvas, true);
+            paint2.setAlpha((int) (i * 0.4f));
+            canvas.drawPaint(paint2);
+            canvas.restore();
+            return;
+        }
+        if (z) {
+            im0 im0Var2 = this.a;
+            if (im0Var2 == null) {
+                im0Var2 = new im0(m18Var.U1, m18Var.P1.getReactionsWindow().c, 0, false);
+                this.a = im0Var2;
+            }
+            float f4 = -f2;
+            float f5 = -f3;
+            im0Var2.e(f4, f5, m18Var.getMeasuredWidth() + f4, m18Var.getMeasuredHeight() + f5);
+            paint = this.a.h;
+        } else {
+            float f6 = -f2;
+            float f7 = -f3;
+            im0Var.e(f6, f7, m18Var.getMeasuredWidth() + f6, m18Var.getMeasuredHeight() + f7);
+            paint = im0Var.h;
+        }
+        paint.setAlpha(i);
+        paint2.setAlpha((int) (i * 0.4f));
+        canvas.drawRoundRect(rectF, f, f, paint);
+        canvas.drawRoundRect(rectF, f, f, paint2);
+    }
+
+    @Override // z89
+    public final boolean t() {
+        return true;
+    }
+
+    @Override // z89
+    public final void r() {
     }
 }

@@ -1,80 +1,65 @@
 // default package
 
-import java.util.ListIterator;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class zmf extends yec implements ListIterator {
-    public final int b;
-    public int c;
-    public final qpf d;
+public final class zmf extends c4 {
+    public static final Parcelable.Creator<zmf> CREATOR = new laf(26);
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final int d;
+    public final boolean e;
+    public final String f;
+    public final faf[] h;
+    public final String n;
+    public final qpf r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zmf(qpf qpfVar, int i) {
-        super((byte) 4);
-        int size = qpfVar.size();
-        if (i < 0 || i > size) {
-            et3.g(ndf.c(i, size, "index"));
-            throw null;
+    public zmf(String str, String str2, boolean z, int i, boolean z2, String str3, faf[] fafVarArr, String str4, qpf qpfVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = z;
+        this.d = i;
+        this.e = z2;
+        this.f = str3;
+        this.h = fafVarArr;
+        this.n = str4;
+        this.r = qpfVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.b = size;
-        this.c = i;
-        this.d = qpfVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            b95.m();
-            return null;
+        if (!(obj instanceof zmf)) {
+            return false;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+        zmf zmfVar = (zmf) obj;
+        return this.c == zmfVar.c && this.d == zmfVar.d && this.e == zmfVar.e && s0f.a(this.a, zmfVar.a) && s0f.a(this.b, zmfVar.b) && s0f.a(this.f, zmfVar.f) && s0f.a(this.n, zmfVar.n) && s0f.a(this.r, zmfVar.r) && Arrays.equals(this.h, zmfVar.h);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Boolean.valueOf(this.c), Integer.valueOf(this.d), Boolean.valueOf(this.e), this.f, Integer.valueOf(Arrays.hashCode(this.h)), this.n, this.r});
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            b95.m();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 1, this.a);
+        y3f.l(parcel, 2, this.b);
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        y3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        y3f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        y3f.l(parcel, 6, this.f);
+        y3f.o(parcel, 7, this.h, i);
+        y3f.l(parcel, 11, this.n);
+        y3f.k(parcel, 12, this.r, i);
+        y3f.s(parcel, r);
     }
 }

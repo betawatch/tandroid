@@ -3,9 +3,9 @@
 import android.graphics.Canvas;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ye2 extends y89 {
+public final class ye2 extends a99 {
     public float n1;
     public long o1;
 
@@ -33,7 +33,7 @@ public final class ye2 extends y89 {
         if (isEnabled()) {
             float f2 = this.n1;
             if (f2 != 1.0f) {
-                this.n1 = sw6.A(min, 150.0f, f2, 1.0f);
+                this.n1 = rw6.A(min, 150.0f, f2, 1.0f);
                 invalidate();
             }
         }

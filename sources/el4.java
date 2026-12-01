@@ -8,9 +8,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLongFieldUpdater;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class el4 extends alb implements hu4 {
+public final class el4 extends blb implements gu4 {
     public final /* synthetic */ byte a;
     public byte b;
     public Object c;
@@ -30,23 +30,23 @@ public final class el4 extends alb implements hu4 {
         Object obj2 = this.d;
         switch (b) {
             case 0:
-                return new el4((fl4) this.c, (wfa) obj2, dy2Var, (byte) 0);
+                return new el4((fl4) this.c, (xfa) obj2, dy2Var, (byte) 0);
             case 1:
-                return new el4((xoa) this.c, (lea) obj2, dy2Var, (byte) 1);
+                return new el4((yoa) this.c, (mea) obj2, dy2Var, (byte) 1);
             default:
-                return new el4((d4d) obj2, dy2Var);
+                return new el4((e4d) obj2, dy2Var);
         }
     }
 
-    @Override // hu4
+    @Override // gu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         yy2 yy2Var = (yy2) obj;
         dy2 dy2Var = (dy2) obj2;
         switch (b) {
         }
-        return ((el4) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+        return ((el4) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:131:0x01d9, code lost:
@@ -59,7 +59,7 @@ public final class el4 extends alb implements hu4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:138:0x0222, code lost:
     
-        if (r5.e(r0, uoa.b, r20) == r7) goto L112;
+        if (r5.e(r0, voa.b, r20) == r7) goto L112;
      */
     /* JADX WARN: Code restructure failed: missing block: B:171:0x028d, code lost:
     
@@ -85,7 +85,7 @@ public final class el4 extends alb implements hu4 {
     */
     public final Object invokeSuspend(Object obj) {
         Object b;
-        jec jecVar;
+        lec lecVar;
         wi1 wi1Var;
         Object obj2;
         l11 l11Var;
@@ -94,16 +94,16 @@ public final class el4 extends alb implements hu4 {
         ek1 ek1Var;
         byte b2 = this.a;
         Object obj3 = this.d;
-        jec jecVar2 = jec.a;
+        lec lecVar2 = lec.a;
         zy2 zy2Var = zy2.a;
         byte b3 = 1;
         switch (b2) {
             case 0:
                 fl4 fl4Var = (fl4) this.c;
-                yfa yfaVar = fl4Var.b;
+                zfa zfaVar = fl4Var.b;
                 byte b4 = this.b;
                 if (b4 == 0) {
-                    l3f.b(obj);
+                    m3f.b(obj);
                     ml4 ml4Var = ml4.a;
                     this.b = (byte) 1;
                     b = ml4Var.b(this);
@@ -111,22 +111,22 @@ public final class el4 extends alb implements hu4 {
                 } else {
                     if (b4 != 1) {
                         if (b4 != 2) {
-                            qmb.g("call to 'resume' before 'invoke' with coroutine");
+                            rmb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        l3f.b(obj);
-                        Boolean b5 = yfaVar.a.b();
-                        if ((b5 == null && (b5 = yfaVar.b.b()) == null) ? true : b5.booleanValue()) {
+                        m3f.b(obj);
+                        Boolean b5 = zfaVar.a.b();
+                        if ((b5 == null && (b5 = zfaVar.b.b()) == null) ? true : b5.booleanValue()) {
                             ik4 ik4Var = fl4Var.a;
                             kk4 kk4Var = new kk4((byte) 4);
                             ik4Var.a();
                             ik4Var.j.add(kk4Var);
                         } else {
-                            qzd.a(Log.d("FirebaseSessions", "Sessions SDK disabled. Not listening to lifecycle events."));
+                            rzd.a(Log.d("FirebaseSessions", "Sessions SDK disabled. Not listening to lifecycle events."));
                         }
-                        return jecVar2;
+                        return lecVar2;
                     }
-                    l3f.b(obj);
+                    m3f.b(obj);
                     b = obj;
                 }
                 Collection values = ((Map) b).values();
@@ -139,54 +139,54 @@ public final class el4 extends alb implements hu4 {
                         }
                     }
                 }
-                qzd.a(Log.d("FirebaseSessions", "No Sessions subscribers. Not listening to lifecycle events."));
-                return jecVar2;
+                rzd.a(Log.d("FirebaseSessions", "No Sessions subscribers. Not listening to lifecycle events."));
+                return lecVar2;
             case 1:
-                lea leaVar = (lea) obj3;
-                xoa xoaVar = (xoa) this.c;
+                mea meaVar = (mea) obj3;
+                yoa yoaVar = (yoa) this.c;
                 byte b6 = this.b;
                 try {
                 } catch (Exception e) {
                     Log.d("FirebaseSessions", "App foregrounded, failed to update data. Message: " + e.getMessage());
-                    if (xoaVar.d(leaVar)) {
-                        pea a = xoaVar.b.a(leaVar.a);
-                        xoaVar.h = lea.a(leaVar, a, null, null, 4);
-                        vea veaVar = xoaVar.c;
-                        j0e.b(ike.a(veaVar.e), new tea(veaVar, a, null));
+                    if (yoaVar.d(meaVar)) {
+                        qea a = yoaVar.b.a(meaVar.a);
+                        yoaVar.h = mea.a(meaVar, a, null, null, 4);
+                        wea weaVar = yoaVar.c;
+                        k0e.b(jke.a(weaVar.e), new uea(weaVar, a, null));
                         String str = a.a;
                         this.b = (byte) 2;
                         break;
                     }
                 }
                 if (b6 == 0) {
-                    l3f.b(obj);
-                    u83 u83Var = xoaVar.e;
-                    voa voaVar = new voa(xoaVar, null, (byte) 1);
+                    m3f.b(obj);
+                    u83 u83Var = yoaVar.e;
+                    woa woaVar = new woa(yoaVar, null, (byte) 1);
                     this.b = (byte) 1;
                     break;
                 } else {
                     if (b6 != 1) {
                         if (b6 == 2) {
-                            l3f.b(obj);
-                            return jecVar2;
+                            m3f.b(obj);
+                            return lecVar2;
                         }
-                        qmb.g("call to 'resume' before 'invoke' with coroutine");
+                        rmb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    l3f.b(obj);
+                    m3f.b(obj);
                 }
-                return jecVar2;
+                return lecVar2;
             default:
-                d4d d4dVar = (d4d) obj3;
+                e4d e4dVar = (e4d) obj3;
                 byte b7 = this.b;
                 if (b7 == 0) {
-                    l3f.b(obj);
-                    if (((AtomicInteger) ((red) d4dVar.e).a).get() <= 0) {
-                        qmb.g("Check failed.");
+                    m3f.b(obj);
+                    if (((AtomicInteger) ((sed) e4dVar.e).a).get() <= 0) {
+                        rmb.g("Check failed.");
                     }
-                    ewe.a(((yy2) d4dVar.b).c());
-                    wi1 wi1Var2 = (wi1) d4dVar.c;
-                    l11Var = (l11) d4dVar.d;
+                    fwe.a(((yy2) e4dVar.b).c());
+                    wi1 wi1Var2 = (wi1) e4dVar.c;
+                    l11Var = (l11) e4dVar.d;
                     this.c = wi1Var2;
                     this.b = b3;
                     l11Var.getClass();
@@ -197,29 +197,29 @@ public final class el4 extends alb implements hu4 {
                     while (!l11Var.s()) {
                     }
                     Throwable l = l11Var.l();
-                    int i = jva.a;
+                    int i = kva.a;
                     throw l;
                 }
                 if (b7 == 1) {
                     wi1 wi1Var3 = (wi1) this.c;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     wi1Var = wi1Var3;
-                    jecVar = jecVar2;
+                    lecVar = lecVar2;
                     obj2 = obj;
                     this.c = null;
                     this.b = (byte) 2;
                 } else {
                     if (b7 == 2) {
-                        l3f.b(obj);
-                        jecVar = jecVar2;
-                        jecVar2 = jecVar;
-                        if (((AtomicInteger) ((red) d4dVar.e).a).decrementAndGet() == 0) {
-                            return jecVar2;
+                        m3f.b(obj);
+                        lecVar = lecVar2;
+                        lecVar2 = lecVar;
+                        if (((AtomicInteger) ((sed) e4dVar.e).a).decrementAndGet() == 0) {
+                            return lecVar2;
                         }
                         b3 = 1;
-                        ewe.a(((yy2) d4dVar.b).c());
-                        wi1 wi1Var22 = (wi1) d4dVar.c;
-                        l11Var = (l11) d4dVar.d;
+                        fwe.a(((yy2) e4dVar.b).c());
+                        wi1 wi1Var22 = (wi1) e4dVar.c;
+                        l11Var = (l11) e4dVar.d;
                         this.c = wi1Var22;
                         this.b = b3;
                         l11Var.getClass();
@@ -253,9 +253,9 @@ public final class el4 extends alb implements hu4 {
                                 wi1 wi1Var4 = wi1Var22;
                                 yd3 yd3Var2 = n11.o;
                                 if (C != yd3Var2) {
-                                    jecVar = jecVar2;
+                                    lecVar = lecVar2;
                                     if (C == n11.n) {
-                                        jb1 a2 = a1e.a(sve.a(this));
+                                        jb1 a2 = b1e.a(tve.a(this));
                                         try {
                                             Object C2 = l11Var.C(ek1Var3, i2, andIncrement, a2);
                                             jb1Var = a2;
@@ -341,23 +341,23 @@ public final class el4 extends alb implements hu4 {
                                 ek1Var22 = ek1Var3;
                                 j2 = j5;
                             } else {
-                                qmb.g("unexpected");
+                                rmb.g("unexpected");
                             }
                         }
                         Throwable l2 = l11Var.l();
-                        int i4 = jva.a;
+                        int i4 = kva.a;
                         throw l2;
                     }
-                    qmb.g("call to 'resume' before 'invoke' with coroutine");
+                    rmb.g("call to 'resume' before 'invoke' with coroutine");
                 }
                 return null;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public el4(d4d d4dVar, dy2 dy2Var) {
+    public el4(e4d e4dVar, dy2 dy2Var) {
         super(2, dy2Var);
         this.a = (byte) 2;
-        this.d = d4dVar;
+        this.d = e4dVar;
     }
 }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.WearReplyReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class rd7 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -18,14 +18,14 @@ public final /* synthetic */ class rd7 implements Runnable {
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object n;
 
-    public /* synthetic */ rd7(ix5 ix5Var, int i, long j, long j2, ix5 ix5Var2, ov1 ov1Var, ysb ysbVar) {
-        this.e = ix5Var;
+    public /* synthetic */ rd7(hx5 hx5Var, int i, long j, long j2, hx5 hx5Var2, ov1 ov1Var, atb atbVar) {
+        this.e = hx5Var;
         this.b = i;
         this.c = j;
         this.d = j2;
-        this.f = ix5Var2;
+        this.f = hx5Var2;
         this.h = ov1Var;
-        this.n = ysbVar;
+        this.n = atbVar;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:92:0x0299  */
@@ -43,7 +43,7 @@ public final /* synthetic */ class rd7 implements Runnable {
         Integer num;
         boolean z2;
         ArrayList arrayList;
-        a87 a87Var;
+        z77 z77Var;
         long j3;
         int i;
         long j4;
@@ -61,7 +61,7 @@ public final /* synthetic */ class rd7 implements Runnable {
                 fg7 fg7Var2 = (fg7) obj4;
                 TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) obj2;
                 TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                gl6 gl6Var = (gl6) obj;
+                fl6 fl6Var = (fl6) obj;
                 ConcurrentHashMap concurrentHashMap = fg7Var2.Q;
                 ConcurrentHashMap concurrentHashMap2 = fg7Var2.P;
                 boolean z4 = updates_channeldifference instanceof TLRPC.TL_updates_channelDifference;
@@ -72,8 +72,8 @@ public final /* synthetic */ class rd7 implements Runnable {
                         j2 = j5;
                         b = 2;
                     } else {
-                        gl6 gl6Var2 = new gl6();
-                        iq5.S(updates_channeldifference.new_messages);
+                        fl6 fl6Var2 = new fl6();
+                        hq5.S(updates_channeldifference.new_messages);
                         ArrayList arrayList3 = new ArrayList();
                         long j7 = -j;
                         Integer num2 = (Integer) concurrentHashMap2.get(Long.valueOf(j7));
@@ -109,16 +109,16 @@ public final /* synthetic */ class rd7 implements Runnable {
                                         j3 = j5;
                                         i = i2;
                                         j4 = j7;
-                                        a87Var = new a87(fg7Var2.currentAccount, message2, gl6Var, (gl6) null, contains, contains);
-                                        message = a87Var.k;
-                                        if ((message.out || message.from_scheduled) && a87Var.E4()) {
-                                            arrayList.add(a87Var);
+                                        z77Var = new z77(fg7Var2.currentAccount, message2, fl6Var, (fl6) null, contains, contains);
+                                        message = z77Var.k;
+                                        if ((message.out || message.from_scheduled) && z77Var.E4()) {
+                                            arrayList.add(z77Var);
                                         }
-                                        arrayList2 = (ArrayList) gl6Var2.f(j4);
+                                        arrayList2 = (ArrayList) fl6Var2.f(j4);
                                         if (arrayList2 == null) {
-                                            arrayList2 = of4.t(gl6Var2, j4);
+                                            arrayList2 = nf4.t(fl6Var2, j4);
                                         }
-                                        arrayList2.add(a87Var);
+                                        arrayList2.add(z77Var);
                                     }
                                 } else {
                                     num = num3;
@@ -130,15 +130,15 @@ public final /* synthetic */ class rd7 implements Runnable {
                                 j3 = j5;
                                 i = i2;
                                 j4 = j7;
-                                a87Var = new a87(fg7Var2.currentAccount, message2, gl6Var, (gl6) null, contains2, contains2);
-                                message = a87Var.k;
+                                z77Var = new z77(fg7Var2.currentAccount, message2, fl6Var, (fl6) null, contains2, contains2);
+                                message = z77Var.k;
                                 if (message.out) {
                                 }
-                                arrayList.add(a87Var);
-                                arrayList2 = (ArrayList) gl6Var2.f(j4);
+                                arrayList.add(z77Var);
+                                arrayList2 = (ArrayList) fl6Var2.f(j4);
                                 if (arrayList2 == null) {
                                 }
-                                arrayList2.add(a87Var);
+                                arrayList2.add(z77Var);
                             }
                             i2 = i + 1;
                             num5 = num6;
@@ -149,8 +149,8 @@ public final /* synthetic */ class rd7 implements Runnable {
                         }
                         j2 = j5;
                         b = 2;
-                        gl.d3(new ac7(fg7Var2, gl6Var2, b));
-                        fg7Var2.getMessagesStorage().a.c(new pk6(fg7Var2, arrayList3, updates_channeldifference, (byte) 25));
+                        gl.d3(new ac7(fg7Var2, fl6Var2, b));
+                        fg7Var2.getMessagesStorage().a.c(new ok6(fg7Var2, arrayList3, updates_channeldifference, (byte) 25));
                     }
                     if (updates_channeldifference.other_updates.isEmpty()) {
                         b2 = b;
@@ -163,7 +163,7 @@ public final /* synthetic */ class rd7 implements Runnable {
                     z = true;
                     fg7Var.P3(1, j);
                     vi7 messagesStorage = fg7Var.getMessagesStorage();
-                    messagesStorage.a.c(new tg7(messagesStorage, updates_channeldifference.pts, j, (byte) 5));
+                    messagesStorage.a.c(new sg7(messagesStorage, updates_channeldifference.pts, j, (byte) 5));
                 } else if (updates_channeldifference instanceof TLRPC.TL_updates_channelDifferenceTooLong) {
                     long j8 = -j6;
                     Integer num7 = (Integer) concurrentHashMap2.get(Long.valueOf(j8));
@@ -190,10 +190,10 @@ public final /* synthetic */ class rd7 implements Runnable {
                     }
                     vi7 messagesStorage2 = fg7Var2.getMessagesStorage();
                     db7 db7Var = new db7(fg7Var2, j6, (byte) 15);
-                    aq3 aq3Var = messagesStorage2.a;
+                    zp3 zp3Var = messagesStorage2.a;
                     hz hzVar = new hz((Object) messagesStorage2, j6, this.b, updates_channeldifference, (Object) db7Var, (byte) 7);
                     j = j6;
-                    aq3Var.c(hzVar);
+                    zp3Var.c(hzVar);
                     j2 = j5;
                     fg7Var = fg7Var2;
                     b2 = 2;
@@ -214,8 +214,8 @@ public final /* synthetic */ class rd7 implements Runnable {
                     fg7Var.I0(j);
                 }
                 if (r11.a) {
-                    ae4.b("received channel difference with pts = " + updates_channeldifference.pts + " channelId = " + j);
-                    ae4.b("new_messages = " + updates_channeldifference.new_messages.size() + " messages = " + updates_channeldifference.messages.size() + " users = " + updates_channeldifference.users.size() + " chats = " + updates_channeldifference.chats.size() + " other updates = " + updates_channeldifference.other_updates.size());
+                    zd4.b("received channel difference with pts = " + updates_channeldifference.pts + " channelId = " + j);
+                    zd4.b("new_messages = " + updates_channeldifference.new_messages.size() + " messages = " + updates_channeldifference.messages.size() + " users = " + updates_channeldifference.users.size() + " chats = " + updates_channeldifference.chats.size() + " other updates = " + updates_channeldifference.other_updates.size());
                 }
                 if (j2 != 0) {
                     fg7Var.getMessagesStorage().r1(j2);
@@ -227,26 +227,26 @@ public final /* synthetic */ class rd7 implements Runnable {
                 break;
             case 1:
                 ov1 ov1Var = (ov1) obj3;
-                ysb ysbVar = (ysb) obj;
-                ((ix5) obj4).v();
+                atb atbVar = (atb) obj;
+                ((hx5) obj4).v();
                 SharedPreferences sharedPreferences = fg7.s1(this.b).X3;
                 StringBuilder sb = new StringBuilder("sound_enabled_");
                 long j9 = this.c;
-                sb.append(ot7.p(j9, j5, false));
+                sb.append(pt7.p(j9, j5, false));
                 boolean z5 = sharedPreferences.getBoolean(sb.toString(), true);
                 boolean z6 = !z5;
-                sharedPreferences.edit().putBoolean("sound_enabled_" + ot7.p(j9, j5, false), z6).apply();
-                ((ix5) obj2).v();
+                sharedPreferences.edit().putBoolean("sound_enabled_" + pt7.p(j9, j5, false), z6).apply();
+                ((hx5) obj2).v();
                 if (p31.a(ov1Var)) {
-                    p31.S(z5 ? 1 : 0, ysbVar, ov1Var).j();
+                    p31.S(z5 ? 1 : 0, atbVar, ov1Var).j();
                     break;
                 }
                 break;
             case 2:
-                nca ncaVar = (nca) obj4;
+                oca ocaVar = (oca) obj4;
                 TLRPC.Message message4 = (TLRPC.Message) obj2;
-                a87 a87Var2 = (a87) obj;
-                vi7 messagesStorage3 = ncaVar.getMessagesStorage();
+                z77 z77Var2 = (z77) obj;
+                vi7 messagesStorage3 = ocaVar.getMessagesStorage();
                 int i4 = this.b;
                 Integer valueOf = Integer.valueOf(i4);
                 int i5 = message4.id;
@@ -254,8 +254,8 @@ public final /* synthetic */ class rd7 implements Runnable {
                 long j10 = this.c;
                 long j11 = this.d;
                 messagesStorage3.c2(j10, j11, valueOf, i5, i6, 0, 0);
-                ncaVar.getMessagesStorage().k1((ArrayList) obj3, true, false, false, 0, false, 0, 0L);
-                gl.d3(new hz(ncaVar, a87Var2, message4, j11, i4));
+                ocaVar.getMessagesStorage().k1((ArrayList) obj3, true, false, false, 0, false, 0, 0L);
+                gl.d3(new hz(ocaVar, z77Var2, message4, j11, i4));
                 break;
             case 3:
                 k5 k5Var = (k5) obj4;
@@ -272,24 +272,24 @@ public final /* synthetic */ class rd7 implements Runnable {
         }
     }
 
-    public /* synthetic */ rd7(fg7 fg7Var, TLRPC.updates_ChannelDifference updates_channeldifference, long j, TLRPC.Chat chat, gl6 gl6Var, int i, long j2) {
+    public /* synthetic */ rd7(fg7 fg7Var, TLRPC.updates_ChannelDifference updates_channeldifference, long j, TLRPC.Chat chat, fl6 fl6Var, int i, long j2) {
         this.e = fg7Var;
         this.f = updates_channeldifference;
         this.c = j;
         this.h = chat;
-        this.n = gl6Var;
+        this.n = fl6Var;
         this.b = i;
         this.d = j2;
     }
 
-    public /* synthetic */ rd7(nca ncaVar, long j, long j2, int i, TLRPC.Message message, ArrayList arrayList, a87 a87Var) {
-        this.e = ncaVar;
+    public /* synthetic */ rd7(oca ocaVar, long j, long j2, int i, TLRPC.Message message, ArrayList arrayList, z77 z77Var) {
+        this.e = ocaVar;
         this.c = j;
         this.d = j2;
         this.b = i;
         this.f = message;
         this.h = arrayList;
-        this.n = a87Var;
+        this.n = z77Var;
     }
 
     public /* synthetic */ rd7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.Chat chat, CharSequence charSequence, long j, long j2, int i, int[] iArr) {

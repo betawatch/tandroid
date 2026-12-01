@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class dw2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final /* synthetic */ class dw2 implements Runnable {
      */
     /* JADX WARN: Code restructure failed: missing block: B:54:0x01a8, code lost:
     
-        ae4.b("performWriteContactsToPhoneBookInternal " + (java.lang.System.currentTimeMillis() - r17));
+        zd4.b("performWriteContactsToPhoneBookInternal " + (java.lang.System.currentTimeMillis() - r17));
      */
     /* JADX WARN: Code restructure failed: missing block: B:55:0x01bf, code lost:
     
@@ -75,13 +75,13 @@ public final /* synthetic */ class dw2 implements Runnable {
                         Cursor query = contentResolver.query(ContactsContract.RawContacts.CONTENT_URI, new String[]{"_id", "sync2", "account_name"}, "account_type=?", new String[]{account.type}, "deleted ASC");
                         try {
                             try {
-                                gl6 gl6Var = new gl6();
+                                fl6 fl6Var = new fl6();
                                 if (query == null) {
                                     j = currentTimeMillis;
                                     cursor = query;
                                     break;
                                 } else {
-                                    gl6 gl6Var2 = new gl6();
+                                    fl6 fl6Var2 = new fl6();
                                     ArrayList arrayList2 = new ArrayList();
                                     while (query.moveToNext()) {
                                         long j2 = query.getLong(i);
@@ -90,13 +90,13 @@ public final /* synthetic */ class dw2 implements Runnable {
                                             long j3 = query.getLong(1);
                                             if (j3 != 0) {
                                                 if (account.name.equals(query.getString(2))) {
-                                                    if (!z || gl6Var2.h(j3) >= 0) {
+                                                    if (!z || fl6Var2.h(j3) >= 0) {
                                                         arrayList2.add(Long.valueOf(j2));
                                                     } else {
-                                                        gl6Var2.k(j3, Long.valueOf(j2));
+                                                        fl6Var2.k(j3, Long.valueOf(j2));
                                                     }
                                                 }
-                                                gl6Var.k(j3, Long.valueOf(j2));
+                                                fl6Var.k(j3, Long.valueOf(j2));
                                             }
                                             currentTimeMillis = j;
                                             i = 0;
@@ -104,7 +104,7 @@ public final /* synthetic */ class dw2 implements Runnable {
                                             e = e;
                                             cursor = query;
                                             try {
-                                                ae4.g(e, true);
+                                                zd4.g(e, true);
                                                 break;
                                             } catch (Throwable th) {
                                                 th = th;
@@ -118,14 +118,14 @@ public final /* synthetic */ class dw2 implements Runnable {
                                     j = currentTimeMillis;
                                     query.close();
                                     try {
-                                        ae4.b("performWriteContactsToPhoneBookInternal contacts array " + arrayList.size() + " " + z2 + " bookContactsSize=" + gl6Var.m() + " toDelete=" + arrayList2.size() + " currentAccount=" + pw2Var.currentAccount);
+                                        zd4.b("performWriteContactsToPhoneBookInternal contacts array " + arrayList.size() + " " + z2 + " bookContactsSize=" + fl6Var.m() + " toDelete=" + arrayList2.size() + " currentAccount=" + pw2Var.currentAccount);
                                         if (!arrayList2.isEmpty()) {
-                                            pw2Var.k(contentResolver, account, arrayList2, gl6Var2, gl6Var);
+                                            pw2Var.k(contentResolver, account, arrayList2, fl6Var2, fl6Var);
                                         }
                                         ArrayList arrayList3 = null;
                                         for (int i2 = 0; i2 < arrayList.size(); i2++) {
                                             TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i2);
-                                            if (!z || gl6Var.h(tL_contact.user_id) < 0) {
+                                            if (!z || fl6Var.h(tL_contact.user_id) < 0) {
                                                 if (arrayList3 == null) {
                                                     arrayList3 = new ArrayList();
                                                 }
@@ -145,7 +145,7 @@ public final /* synthetic */ class dw2 implements Runnable {
                                     } catch (Exception e2) {
                                         e = e2;
                                         cursor = null;
-                                        ae4.g(e, true);
+                                        zd4.g(e, true);
                                     }
                                 }
                             } catch (Throwable th2) {

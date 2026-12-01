@@ -3,18 +3,18 @@
 import android.content.Context;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class nz0 extends o3a {
+public final class nz0 extends p3a {
     public final /* synthetic */ byte n0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nz0(Context context, tub tubVar) {
-        super(tubVar, context, false);
+    public nz0(Context context, vub vubVar) {
+        super(vubVar, context, false);
         this.n0 = (byte) 3;
     }
 
-    @Override // o3a, android.view.View
+    @Override // p3a, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.n0) {
             case 0:
@@ -42,8 +42,8 @@ public final class nz0 extends o3a {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nz0(Context context, boolean z, ysb ysbVar, byte b) {
-        super(ysbVar, context, z);
+    public /* synthetic */ nz0(Context context, boolean z, atb atbVar, byte b) {
+        super(atbVar, context, z);
         this.n0 = b;
     }
 

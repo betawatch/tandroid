@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ui2 implements t3a {
+public final class ui2 implements u3a {
     public final int a;
     public final int[] b;
     public final long[] c;
@@ -27,31 +27,31 @@ public final class ui2 implements t3a {
         }
     }
 
-    @Override // t3a
+    @Override // u3a
     public final boolean c() {
         return true;
     }
 
-    @Override // t3a
+    @Override // u3a
     public final boolean d() {
         return false;
     }
 
-    @Override // t3a
-    public final s3a e(long j) {
+    @Override // u3a
+    public final t3a e(long j) {
         long[] jArr = this.e;
-        int f = jhc.f(jArr, j, true);
+        int f = mhc.f(jArr, j, true);
         long j2 = jArr[f];
         long[] jArr2 = this.c;
-        v3a v3aVar = new v3a(j2, jArr2[f]);
+        w3a w3aVar = new w3a(j2, jArr2[f]);
         if (j2 >= j || f == this.a - 1) {
-            return new s3a(v3aVar, v3aVar);
+            return new t3a(w3aVar, w3aVar);
         }
         int i = f + 1;
-        return new s3a(v3aVar, new v3a(jArr[i], jArr2[i]));
+        return new t3a(w3aVar, new w3a(jArr[i], jArr2[i]));
     }
 
-    @Override // t3a
+    @Override // u3a
     public final long h() {
         return this.f;
     }

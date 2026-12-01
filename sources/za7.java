@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class za7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,9 +36,9 @@ public final /* synthetic */ class za7 implements Runnable {
                 if (j == 0) {
                     int size = arrayList.size();
                     for (int i = 0; i < size; i++) {
-                        a87 a87Var = (a87) fg7Var.V.get(((Integer) arrayList.get(i)).intValue());
-                        if (a87Var != null) {
-                            a87Var.Z = true;
+                        z77 z77Var = (z77) fg7Var.V.get(((Integer) arrayList.get(i)).intValue());
+                        if (z77Var != null) {
+                            z77Var.Z = true;
                         }
                     }
                     break;
@@ -46,14 +46,14 @@ public final /* synthetic */ class za7 implements Runnable {
                     ArrayList arrayList3 = (ArrayList) fg7Var.S.f(-j);
                     if (arrayList3 != null) {
                         for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                            a87 a87Var2 = (a87) arrayList3.get(i2);
+                            z77 z77Var2 = (z77) arrayList3.get(i2);
                             int size2 = arrayList.size();
                             int i3 = 0;
                             while (true) {
                                 if (i3 >= size2) {
                                     break;
-                                } else if (a87Var2.e1() == ((Integer) arrayList.get(i3)).intValue()) {
-                                    a87Var2.Z = true;
+                                } else if (z77Var2.e1() == ((Integer) arrayList.get(i3)).intValue()) {
+                                    z77Var2.Z = true;
                                 } else {
                                     i3++;
                                 }

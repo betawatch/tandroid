@@ -2,18 +2,18 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class x83 {
     public final /* synthetic */ hn7 a;
-    public final /* synthetic */ fd9 b;
-    public final /* synthetic */ id9 c;
+    public final /* synthetic */ gd9 b;
+    public final /* synthetic */ jd9 c;
     public final /* synthetic */ u93 d;
 
-    public x83(hn7 hn7Var, fd9 fd9Var, id9 id9Var, u93 u93Var) {
+    public x83(hn7 hn7Var, gd9 gd9Var, jd9 jd9Var, u93 u93Var) {
         this.a = hn7Var;
-        this.b = fd9Var;
-        this.c = id9Var;
+        this.b = gd9Var;
+        this.c = jd9Var;
         this.d = u93Var;
     }
 
@@ -35,14 +35,14 @@ public final class x83 {
     public final Object a(e83 e83Var, ey2 ey2Var) {
         w83 w83Var;
         int i;
-        fd9 fd9Var;
-        id9 id9Var;
+        gd9 gd9Var;
+        jd9 jd9Var;
         u93 u93Var;
         jn7 jn7Var;
-        hu4 hu4Var;
+        gu4 gu4Var;
         hn7 hn7Var;
         hn7 hn7Var2;
-        id9 id9Var2;
+        jd9 jd9Var2;
         Object obj;
         try {
             if (ey2Var instanceof w83) {
@@ -54,33 +54,33 @@ public final class x83 {
                     i = w83Var.n;
                     zy2 zy2Var = zy2.a;
                     if (i != 0) {
-                        l3f.b(obj2);
+                        m3f.b(obj2);
                         w83Var.a = e83Var;
                         hn7 hn7Var3 = this.a;
                         w83Var.b = hn7Var3;
-                        fd9Var = this.b;
-                        w83Var.c = fd9Var;
-                        id9Var = this.c;
-                        w83Var.d = id9Var;
+                        gd9Var = this.b;
+                        w83Var.c = gd9Var;
+                        jd9Var = this.c;
+                        w83Var.d = jd9Var;
                         u93Var = this.d;
                         w83Var.e = u93Var;
                         w83Var.n = 1;
                         jn7Var = (jn7) hn7Var3;
-                        hu4Var = e83Var;
+                        gu4Var = e83Var;
                     } else {
                         if (i != 1) {
                             if (i != 2) {
                                 if (i != 3) {
-                                    qmb.g("call to 'resume' before 'invoke' with coroutine");
+                                    rmb.g("call to 'resume' before 'invoke' with coroutine");
                                     return null;
                                 }
                                 obj = w83Var.c;
-                                id9Var2 = (id9) w83Var.b;
+                                jd9Var2 = (jd9) w83Var.b;
                                 hn7Var = (hn7) w83Var.a;
                                 try {
-                                    l3f.b(obj2);
-                                    id9Var2.a = obj;
-                                    Object obj3 = id9Var2.a;
+                                    m3f.b(obj2);
+                                    jd9Var2.a = obj;
+                                    Object obj3 = jd9Var2.a;
                                     ((jn7) hn7Var).f(null);
                                     return obj3;
                                 } catch (Throwable th) {
@@ -90,25 +90,25 @@ public final class x83 {
                                 }
                             }
                             u93Var = (u93) w83Var.c;
-                            id9Var2 = (id9) w83Var.b;
+                            jd9Var2 = (jd9) w83Var.b;
                             hn7Var2 = (hn7) w83Var.a;
                             try {
-                                l3f.b(obj2);
-                                if (!vu5.a(obj2, id9Var2.a)) {
+                                m3f.b(obj2);
+                                if (!uu5.a(obj2, jd9Var2.a)) {
                                     hn7Var = hn7Var2;
-                                    Object obj32 = id9Var2.a;
+                                    Object obj32 = jd9Var2.a;
                                     ((jn7) hn7Var).f(null);
                                     return obj32;
                                 }
                                 w83Var.a = hn7Var2;
-                                w83Var.b = id9Var2;
+                                w83Var.b = jd9Var2;
                                 w83Var.c = obj2;
                                 w83Var.n = 3;
                                 if (u93Var.i(obj2, false, w83Var) != zy2Var) {
                                     obj = obj2;
                                     hn7Var = hn7Var2;
-                                    id9Var2.a = obj;
-                                    Object obj322 = id9Var2.a;
+                                    jd9Var2.a = obj;
+                                    Object obj322 = jd9Var2.a;
                                     ((jn7) hn7Var).f(null);
                                     return obj322;
                                 }
@@ -121,37 +121,37 @@ public final class x83 {
                             }
                         }
                         u93Var = w83Var.e;
-                        id9 id9Var3 = w83Var.d;
-                        fd9Var = (fd9) w83Var.c;
+                        jd9 jd9Var3 = w83Var.d;
+                        gd9Var = (gd9) w83Var.c;
                         ?? r4 = (hn7) w83Var.b;
-                        hu4 hu4Var2 = (hu4) w83Var.a;
-                        l3f.b(obj2);
-                        id9Var = id9Var3;
-                        hu4Var = hu4Var2;
+                        gu4 gu4Var2 = (gu4) w83Var.a;
+                        m3f.b(obj2);
+                        jd9Var = jd9Var3;
+                        gu4Var = gu4Var2;
                         jn7Var = r4;
                     }
-                    if (!fd9Var.a) {
+                    if (!gd9Var.a) {
                         throw new IllegalStateException("InitializerApi.updateData should not be called after initialization is complete.");
                     }
-                    Object obj4 = id9Var.a;
+                    Object obj4 = jd9Var.a;
                     w83Var.a = jn7Var;
-                    w83Var.b = id9Var;
+                    w83Var.b = jd9Var;
                     w83Var.c = u93Var;
                     w83Var.d = null;
                     w83Var.e = null;
                     w83Var.n = 2;
-                    Object invoke = hu4Var.invoke(obj4, w83Var);
+                    Object invoke = gu4Var.invoke(obj4, w83Var);
                     if (invoke != zy2Var) {
                         hn7Var2 = jn7Var;
                         obj2 = invoke;
-                        id9Var2 = id9Var;
-                        if (!vu5.a(obj2, id9Var2.a)) {
+                        jd9Var2 = jd9Var;
+                        if (!uu5.a(obj2, jd9Var2.a)) {
                         }
                     }
                     return zy2Var;
                 }
             }
-            if (!fd9Var.a) {
+            if (!gd9Var.a) {
             }
         } catch (Throwable th3) {
             th = th3;

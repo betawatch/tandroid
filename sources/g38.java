@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class g38 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -32,11 +32,11 @@ public final class g38 extends AnimatorListenerAdapter {
             default:
                 o38 o38Var2 = h38Var.d;
                 if (!o38Var2.Q) {
-                    uj5 uj5Var = h38Var.c;
-                    if (uj5Var != null) {
-                        uj5Var.run();
+                    tj5 tj5Var = h38Var.c;
+                    if (tj5Var != null) {
+                        tj5Var.run();
                     }
-                    if (vja.q == 1 && o38Var2.y.getVisibility() != 0 && (editTextBoldCursor = o38Var2.r) != null) {
+                    if (wja.q == 1 && o38Var2.y.getVisibility() != 0 && (editTextBoldCursor = o38Var2.r) != null) {
                         editTextBoldCursor.requestFocus();
                         gl.F3(o38Var2.r);
                         break;

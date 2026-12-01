@@ -1,37 +1,73 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ke5 implements ValueAnimator.AnimatorUpdateListener {
+public final class ke5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ne5 b;
+    public final /* synthetic */ kd5 b;
+    public final /* synthetic */ me5 c;
 
-    public /* synthetic */ ke5(ne5 ne5Var, byte b) {
+    public /* synthetic */ ke5(me5 me5Var, kd5 kd5Var, byte b) {
         this.a = b;
-        this.b = ne5Var;
+        this.c = me5Var;
+        this.b = kd5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ne5 ne5Var = this.b;
+        me5 me5Var = this.c;
+        kd5 kd5Var = this.b;
         switch (b) {
             case 0:
-                ne5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ne5Var.invalidate();
+                me5Var.O0 = null;
+                kd5Var.F = false;
+                kd5 kd5Var2 = me5Var.F;
+                if (kd5Var2 != null) {
+                    if (kd5Var2.getParent() != null) {
+                        me5Var.removeView(me5Var.F);
+                        me5Var.F.e();
+                    }
+                    me5Var.F = null;
+                    break;
+                }
+                break;
+            case 1:
+                me5Var.y.e();
+                me5Var.r = null;
+                kd5Var.r = false;
+                if (!me5Var.b) {
+                    me5Var.d();
+                    me5Var.E = null;
+                    me5Var.d = 0L;
+                }
+                me5Var.c = me5Var.b ? 1.0f : 0.0f;
+                me5Var.j();
+                me5Var.g(false);
+                if (!me5Var.b) {
+                    me5Var.l0.setVisibility(8);
+                    me5Var.m0.setVisibility(8);
+                    me5Var.f0.setVisibility(8);
+                    me5Var.g0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 2:
+                if (kd5Var.getParent() != null) {
+                    me5Var.removeView(kd5Var);
+                    kd5Var.e();
+                    break;
+                }
                 break;
             default:
-                ne5Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ne5Var.c = floatValue;
-                jc5 jc5Var = ne5Var.k0;
-                jc5Var.q3.setAlpha(1.0f - floatValue);
-                db5 db5Var = jc5Var.D1;
-                db5Var.setAlpha((1.0f - jc5Var.P3.c) * (db5Var.getTag() != null ? 1.0f : 0.0f));
-                jc5Var.t1(jc5Var.o2);
-                ne5Var.j();
+                if (kd5Var.getParent() != null) {
+                    me5Var.removeView(kd5Var);
+                    kd5Var.e();
+                    break;
+                }
                 break;
         }
     }

@@ -1,18 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class g1a {
-    public m99 a;
-    public int b;
-    public String c;
-    public int d;
+public final class g1a extends toe {
+    public final /* synthetic */ k1a a;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof g1a)) {
-            return false;
-        }
-        g1a g1aVar = (g1a) obj;
-        return this.b == g1aVar.b && this.a.h == g1aVar.a.h && this.d == g1aVar.d;
+    public g1a(k1a k1aVar) {
+        this.a = k1aVar;
+    }
+
+    @Override // toe
+    public final boolean a(int i, int i2) {
+        k1a k1aVar = this.a;
+        return ((h1a) k1aVar.n.get(i)).equals(k1aVar.r.get(i2));
+    }
+
+    @Override // toe
+    public final boolean b(int i, int i2) {
+        k1a k1aVar = this.a;
+        return ((h1a) k1aVar.n.get(i)).a.h == ((h1a) k1aVar.r.get(i2)).a.h;
+    }
+
+    @Override // toe
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override // toe
+    public final int d() {
+        return this.a.n.size();
     }
 }

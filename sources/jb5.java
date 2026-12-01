@@ -1,33 +1,29 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class jb5 implements jr7 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ k5 c;
+public final class jb5 extends jja {
+    public final /* synthetic */ jc5 Q2;
 
-    public jb5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jb5(jc5 jc5Var, Context context, String str, String str2, String str3, String str4) {
+        super(context, null, str, str2, false, str3, str4, true);
+        this.Q2 = jc5Var;
     }
 
-    @Override // jr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        yd2 yd2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            nr7.e().n(this, nr7.u2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance == null || (yd2Var = sharedInstance.groupCall) == null || (groupCall = yd2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
-                return;
+    @Override // jja
+    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = fl6Var.m();
+            jc5 jc5Var = this.Q2;
+            if (m == 1) {
+                jc5Var.X0().m(((TLRPC.Dialog) fl6Var.n(0)).id, Integer.valueOf(i), 41);
+            } else {
+                jc5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(fl6Var.m()), null, null);
             }
-            jc5.N0(this.b, this.c, null, null, false, null);
         }
     }
 }

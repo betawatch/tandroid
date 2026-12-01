@@ -1,18 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class p09 extends wq4 {
-    public final /* synthetic */ u09 b;
+public final /* synthetic */ class p09 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v09 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p09(u09 u09Var, t3a t3aVar) {
-        super(t3aVar);
-        this.b = u09Var;
+    public /* synthetic */ p09(v09 v09Var, byte b) {
+        this.a = b;
+        this.b = v09Var;
     }
 
-    @Override // wq4, t3a
-    public final long h() {
-        return this.b.U;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        v09 v09Var = this.b;
+        switch (b) {
+            case 0:
+                v09Var.e0 = true;
+                break;
+            case 1:
+                v09Var.u();
+                break;
+            default:
+                if (!v09Var.k0) {
+                    ax6 ax6Var = v09Var.J;
+                    ax6Var.getClass();
+                    ax6Var.z(v09Var);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -3,26 +3,26 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class kt0 extends pnc {
+public final class kt0 extends tnc {
     public final lt0[] a = new lt0[3];
     public final /* synthetic */ Context b;
-    public final /* synthetic */ yb9 c;
+    public final /* synthetic */ zb9 c;
     public final /* synthetic */ mt0 d;
 
-    public kt0(mt0 mt0Var, Context context, yb9 yb9Var) {
+    public kt0(mt0 mt0Var, Context context, zb9 zb9Var) {
         this.d = mt0Var;
         this.b = context;
-        this.c = yb9Var;
+        this.c = zb9Var;
     }
 
-    @Override // pnc
+    @Override // tnc
     public final void b(View view, int i, int i2) {
         this.c.L(view);
     }
 
-    @Override // pnc
+    @Override // tnc
     public final View d(int i) {
         lt0[] lt0VarArr = this.a;
         if (lt0VarArr[i] == null) {
@@ -31,17 +31,17 @@ public final class kt0 extends pnc {
         return lt0VarArr[i];
     }
 
-    @Override // pnc
+    @Override // tnc
     public final int e() {
         return this.a.length;
     }
 
-    @Override // pnc
+    @Override // tnc
     public final CharSequence g(int i) {
-        return ve6.M0(i == 1 ? 2131744568 : i == 2 ? 2131744567 : 2131744569, null);
+        return ue6.M0(i == 1 ? 2131744566 : i == 2 ? 2131744565 : 2131744567, null);
     }
 
-    @Override // pnc
+    @Override // tnc
     public final int h(int i) {
         return i;
     }

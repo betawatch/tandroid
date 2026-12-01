@@ -1,122 +1,82 @@
 // default package
 
 import java.util.Arrays;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class p75 implements lhc {
+public final /* synthetic */ class p75 implements vhc {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
 
-    public /* synthetic */ p75(y75 y75Var, byte[] bArr, u75 u75Var, a65 a65Var, boolean z, s55 s55Var) {
-        this.d = y75Var;
-        this.c = bArr;
-        this.e = u75Var;
-        this.f = a65Var;
+    public /* synthetic */ p75(x75 x75Var, t75 t75Var, z55 z55Var, boolean z, r55 r55Var) {
+        this.c = x75Var;
+        this.d = t75Var;
+        this.e = z55Var;
         this.b = z;
-        this.g = s55Var;
+        this.f = r55Var;
     }
 
-    @Override // lhc
-    public final void a(Object obj, Object obj2) {
-        int i;
-        String str;
-        String str2;
-        switch (this.a) {
+    @Override // vhc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
+        Object obj5 = this.c;
+        switch (b) {
             case 0:
-                y75 y75Var = (y75) this.d;
-                byte[] bArr = this.c;
-                u75 u75Var = (u75) this.e;
-                a65 a65Var = (a65) this.f;
-                boolean z = this.b;
-                s55 s55Var = (s55) this.g;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (bArr != null) {
-                    Arrays.fill(bArr, (byte) 0);
-                }
-                if (tL_error == null) {
-                    if (bool instanceof TLRPC.TL_boolTrue) {
-                        u75Var.o = true;
-                        if (!z && u75Var.l < 0) {
-                            if (!"disconnect".equals(u75Var.e)) {
-                                if (!"signData".equals(u75Var.e)) {
-                                    if (!"signMessage".equals(u75Var.e)) {
-                                        y75Var.B(u75Var, s55Var, a65Var);
-                                        break;
-                                    } else {
-                                        WalletEngine2 walletEngine2 = y75Var.b.b;
-                                        if (walletEngine2 != null && y75Var.A(u75Var) && !y75Var.i(u75Var)) {
-                                            walletEngine2.signMessage(s55Var, u75Var.f, "ton-connect:" + u75Var.a.id + ":" + u75Var.b, new zu0((Object) y75Var, (Object) u75Var, (Object) s55Var, (Object) a65Var, (byte) 8));
-                                            break;
-                                        } else {
-                                            y75Var.y(u75Var, s55Var, null, 0, "Wallet unavailable or request expired", a65Var);
-                                            break;
-                                        }
-                                    }
-                                } else if (y75Var.A(u75Var) && !y75Var.i(u75Var)) {
-                                    Utilities.e.c(new po1(y75Var, s55Var, u75Var, a65Var, (byte) 26));
-                                    break;
-                                } else {
-                                    y75Var.y(u75Var, s55Var, null, 0, "Request expired or wallet changed", a65Var);
-                                    break;
-                                }
-                            } else {
-                                y75Var.y(u75Var, s55Var, new JSONObject(), -1, null, a65Var);
-                                break;
-                            }
-                        } else {
-                            if (z) {
-                                i = nr7.W4;
-                                str = "User declined the request";
-                            } else {
-                                i = u75Var.l;
-                                str = u75Var.j;
-                            }
-                            y75Var.y(u75Var, s55Var, null, i, str, a65Var);
-                            break;
-                        }
-                    }
-                } else if ("TONCONNECT_REQUEST_ALREADY_CLAIMED".equals(tL_error.text) || "TONCONNECT_REQUEST_EXPIRED".equals(tL_error.text) || "TONCONNECT_REQUEST_NOT_FOUND".equals(tL_error.text)) {
-                    u75Var.n = true;
-                }
-                a65Var.a(y75.z(tL_error, "claimRequest"));
-                break;
-            default:
-                boolean z2 = this.b;
-                z5d z5dVar = (z5d) this.d;
-                TLRPC.WidgetQueryType widgetQueryType = (TLRPC.WidgetQueryType) this.e;
-                byte[] bArr2 = this.c;
-                int[] iArr = (int[]) this.f;
-                fn3 fn3Var = (fn3) this.g;
-                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (!z2 && tL_error2 != null && (str2 = tL_error2.text) != null && (str2.startsWith("INPUT_METHOD_INVALID") || tL_error2.text.startsWith("INPUT_CONSTRUCTOR_INVALID"))) {
-                    d6d.k[z5dVar.b] = true;
-                    d6d.z(z5dVar, widgetQueryType, bArr2, iArr, fn3Var);
+                x75 x75Var = (x75) obj5;
+                t75 t75Var = (t75) obj4;
+                z55 z55Var = (z55) obj3;
+                r55 r55Var = (r55) obj2;
+                byte[] bArr = (byte[]) obj;
+                if (!x75Var.i(t75Var) && x75Var.A(t75Var)) {
+                    TL_wallet.tonConnectClaimRequest tonconnectclaimrequest = new TL_wallet.tonConnectClaimRequest();
+                    tonconnectclaimrequest.session_id = t75Var.a.id;
+                    tonconnectclaimrequest.msg_id = t75Var.b;
+                    tonconnectclaimrequest.app_request_id = t75Var.d;
+                    boolean z = this.b;
+                    tonconnectclaimrequest.declined = z;
+                    tonconnectclaimrequest.challenge_answer = bArr;
+                    x75Var.f.sendRequestTyped(tonconnectclaimrequest, new hc((byte) 0), new o75(x75Var, bArr, t75Var, z55Var, z, r55Var));
                     break;
                 } else {
-                    fn3Var.a(tL_messages_botWidgetQueryAnswer, tL_error2);
+                    if (bArr != null) {
+                        Arrays.fill(bArr, (byte) 0);
+                    }
+                    z55Var.a("Request expired or wallet changed");
+                    break;
+                }
+            default:
+                xza xzaVar = (xza) obj5;
+                x01 x01Var = (x01) obj4;
+                Runnable runnable = (Runnable) obj3;
+                hd hdVar = (hd) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    x01Var.c(false);
+                    hdVar.dismiss();
+                    runnable.run();
+                    break;
+                } else {
+                    dgc h = dgc.h(xzaVar.a);
+                    h.y = null;
+                    h.u(false);
+                    xzaVar.U1(this.b, x01Var, runnable);
                     break;
                 }
         }
     }
 
-    public /* synthetic */ p75(boolean z, z5d z5dVar, TLRPC.WidgetQueryType widgetQueryType, byte[] bArr, int[] iArr, fn3 fn3Var) {
+    public /* synthetic */ p75(xza xzaVar, boolean z, x01 x01Var, Runnable runnable, hd hdVar) {
+        this.c = xzaVar;
         this.b = z;
-        this.d = z5dVar;
-        this.e = widgetQueryType;
-        this.c = bArr;
-        this.f = iArr;
-        this.g = fn3Var;
+        this.d = x01Var;
+        this.e = runnable;
+        this.f = hdVar;
     }
 }

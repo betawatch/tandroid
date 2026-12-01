@@ -1,39 +1,73 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e48 implements RequestDelegate {
+public final /* synthetic */ class e48 implements ed, nz2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j58 b;
+    public final /* synthetic */ l58 b;
 
-    public /* synthetic */ e48(j58 j58Var, byte b) {
+    public /* synthetic */ e48(l58 l58Var, byte b) {
         this.a = b;
-        this.b = j58Var;
+        this.b = l58Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // nz2
+    public final void l(kz2 kz2Var) {
         byte b = this.a;
-        j58 j58Var = this.b;
+        l58 l58Var = this.b;
         switch (b) {
-            case 0:
-                j58Var.getClass();
-                gl.d3(new zg7(j58Var, tL_error, tLObject, (byte) 21));
-                break;
-            case 1:
-                j58Var.getClass();
-                gl.d3(new cp7(j58Var, tL_error, (byte) 26));
-                break;
             case 2:
-                j58Var.getClass();
-                gl.d3(new a48(j58Var, (byte) 5));
+                l58Var.Z[5].setText(kz2Var.a);
+                l58Var.s = kz2Var.d;
                 break;
             default:
-                gl.d3(new cp7(j58Var, tLObject, (byte) 25));
+                l58Var.Z[0].setText(kz2Var.a);
+                if (l58Var.V0.indexOf(kz2Var.a) != -1) {
+                    l58Var.a1 = true;
+                    String str = (String) l58Var.W0.get(kz2Var.a);
+                    l58Var.Z[1].setText(str);
+                    String str2 = (String) l58Var.Y0.get(str);
+                    l58Var.Z[2].setHintText(str2 != null ? str2.replace('X', (char) 8211) : null);
+                    l58Var.a1 = false;
+                }
+                gl.e3(new b48(l58Var, (byte) 3), 300L);
+                l58Var.Z[2].requestFocus();
+                EditTextBoldCursor editTextBoldCursor = l58Var.Z[2];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                break;
+        }
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        l58 l58Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    l58Var.getParentActivity().startActivity(intent);
+                    break;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    return;
+                }
+            case 1:
+                l58Var.finishFragment();
+                break;
+            case 2:
+            case 3:
+            default:
+                l58Var.q1();
+                break;
+            case 4:
+                l58Var.r1();
                 break;
         }
     }

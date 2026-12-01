@@ -6,9 +6,9 @@ import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class fd implements ysb {
+public final class fd implements atb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,7 +17,7 @@ public final class fd implements ysb {
         this.b = obj;
     }
 
-    @Override // ysb
+    @Override // atb
     public final boolean b() {
         byte b = this.a;
         Object obj = this.b;
@@ -26,15 +26,15 @@ public final class fd implements ysb {
             case 1:
             case 2:
             default:
-                return ctb.I.o();
+                return etb.I.o();
             case 3:
-                return ((q88) obj).T;
+                return ((r88) obj).T;
             case 4:
-                return ((ovb) obj).f.a.b();
+                return ((qvb) obj).f.a.b();
         }
     }
 
-    @Override // ysb
+    @Override // atb
     public final void c(float f, float f2, int i, int i2) {
         switch (this.a) {
             case 0:
@@ -42,48 +42,48 @@ public final class fd implements ysb {
             case 2:
             case 3:
             default:
-                ctb.q(f, f2, i, i2);
+                etb.q(f, f2, i, i2);
                 break;
             case 4:
-                tub tubVar = ((ovb) this.b).f.a;
-                if (tubVar == null) {
-                    ctb.q(f, f2, i, i2);
+                vub vubVar = ((qvb) this.b).f.a;
+                if (vubVar == null) {
+                    etb.q(f, f2, i, i2);
                     break;
                 } else {
-                    tubVar.c(f, f2, i, i2);
+                    vubVar.c(f, f2, i, i2);
                     break;
                 }
         }
     }
 
-    @Override // ysb
+    @Override // atb
     public final ColorFilter d() {
         byte b = this.a;
-        return ctb.v3;
+        return etb.v3;
     }
 
-    @Override // ysb
+    @Override // atb
     public final Paint e(String str) {
         switch (this.a) {
             case 0:
             case 1:
             case 2:
             default:
-                return ctb.T0(str);
+                return etb.T0(str);
             case 3:
-                return ctb.T0(str);
+                return etb.T0(str);
             case 4:
-                return ((ovb) this.b).f.a.e(str);
+                return ((qvb) this.b).f.a.e(str);
         }
     }
 
-    @Override // ysb
+    @Override // atb
     public final boolean f() {
         byte b = this.a;
-        return vja.D0;
+        return wja.D0;
     }
 
-    @Override // ysb
+    @Override // atb
     public final int g(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -97,13 +97,13 @@ public final class fd implements ysb {
             case 3:
                 return i(i);
             case 4:
-                return ((ovb) obj).f.a.i(i);
+                return ((qvb) obj).f.a.i(i);
             default:
-                return ((oec) obj).I(i);
+                return ((qec) obj).I(i);
         }
     }
 
-    @Override // ysb
+    @Override // atb
     public final Drawable getDrawable(String str) {
         byte b = this.a;
         Object obj = this.b;
@@ -113,37 +113,37 @@ public final class fd implements ysb {
             case 2:
                 return null;
             case 3:
-                q88 q88Var = (q88) obj;
+                r88 r88Var = (r88) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return q88Var.x;
+                    return r88Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return q88Var.y;
+                    return r88Var.y;
                 }
-                ysb ysbVar = q88Var.s;
-                return ysbVar != null ? ysbVar.getDrawable(str) : ctb.P0(str);
+                atb atbVar = r88Var.s;
+                return atbVar != null ? atbVar.getDrawable(str) : etb.P0(str);
             case 4:
-                svb svbVar = ((ovb) obj).f;
+                uvb uvbVar = ((qvb) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return svbVar.T;
+                    return uvbVar.T;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return svbVar.U;
+                    return uvbVar.U;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return svbVar.V;
+                    return uvbVar.V;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return svbVar.W;
+                    return uvbVar.W;
                 }
-                tub tubVar = svbVar.a;
-                return tubVar != null ? tubVar.getDrawable(str) : ctb.P0(str);
+                vub vubVar = uvbVar.a;
+                return vubVar != null ? vubVar.getDrawable(str) : etb.P0(str);
             default:
                 return null;
         }
     }
 
-    @Override // ysb
+    @Override // atb
     public final boolean h() {
         switch (this.a) {
             case 0:
@@ -152,13 +152,13 @@ public final class fd implements ysb {
             case 3:
                 return false;
             case 4:
-                return ((ovb) this.b).f.a.h();
+                return ((qvb) this.b).f.a.h();
             default:
                 return false;
         }
     }
 
-    @Override // ysb
+    @Override // atb
     public final int i(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -170,27 +170,27 @@ public final class fd implements ysb {
             case 2:
                 return ((ov1) obj).getThemedColor(i);
             case 3:
-                q88 q88Var = (q88) obj;
-                SparseIntArray sparseIntArray = q88Var.w;
+                r88 r88Var = (r88) obj;
+                SparseIntArray sparseIntArray = r88Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                ysb ysbVar = q88Var.s;
-                return ysbVar != null ? ysbVar.i(i) : ctb.w0(null, i, false);
+                atb atbVar = r88Var.s;
+                return atbVar != null ? atbVar.i(i) : etb.w0(null, i, false);
             case 4:
-                return ((ovb) obj).f.a.i(i);
+                return ((qvb) obj).f.a.i(i);
             default:
-                return ((oec) obj).I(i);
+                return ((qec) obj).I(i);
         }
     }
 
-    @Override // ysb
+    @Override // atb
     public final void j(int i, int i2) {
         byte b = this.a;
     }
 
-    @Override // ysb
+    @Override // atb
     public final int k(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -204,9 +204,9 @@ public final class fd implements ysb {
             case 3:
                 return i(i);
             case 4:
-                return ((ovb) obj).f.a.k(i);
+                return ((qvb) obj).f.a.k(i);
             default:
-                return ((oec) obj).I(i);
+                return ((qec) obj).I(i);
         }
     }
 

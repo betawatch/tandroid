@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class kx3 extends d86 {
+public final class kx3 extends c86 {
     public final /* synthetic */ byte q;
     public final /* synthetic */ Object r;
 
@@ -15,7 +15,7 @@ public final class kx3 extends d86 {
         this.r = obj;
     }
 
-    @Override // d86, uc9
+    @Override // c86, vc9
     public final void e() {
         byte b = this.q;
         Object obj = this.r;
@@ -24,15 +24,15 @@ public final class kx3 extends d86 {
                 ((nx3) obj).j3 = true;
                 break;
             case 1:
-                ((x34) obj).g0 = true;
+                ((w34) obj).g0 = true;
                 break;
             case 4:
-                ((h6a) obj).y1 = true;
+                ((i6a) obj).y1 = true;
                 break;
         }
     }
 
-    @Override // d86
+    @Override // c86
     public final void i() {
         byte b = this.q;
         Object obj = this.r;
@@ -41,19 +41,19 @@ public final class kx3 extends d86 {
                 ((nx3) obj).j3 = false;
                 break;
             case 1:
-                ((x34) obj).g0 = false;
+                ((w34) obj).g0 = false;
                 break;
             case 2:
-                ((y14) obj).Q.g0 = false;
+                ((x14) obj).Q.g0 = false;
                 break;
             case 3:
-                ((v4a) obj).R.y1 = false;
+                ((w4a) obj).R.y1 = false;
                 break;
             case 4:
-                ((h6a) obj).y1 = false;
+                ((i6a) obj).y1 = false;
                 break;
             default:
-                ((v4a) obj).R.y1 = false;
+                ((w4a) obj).R.y1 = false;
                 break;
         }
     }

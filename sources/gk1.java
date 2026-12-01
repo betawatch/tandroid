@@ -2,47 +2,47 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class gk1 extends xo5 implements fk1 {
+public final class gk1 extends wo5 implements fk1 {
     public final String b;
     public final int c;
     public final int d;
     public final long e;
     public final long f;
-    public final xo5[] g;
+    public final wo5[] g;
 
-    public gk1(String str, int i, int i2, long j, long j2, xo5[] xo5VarArr) {
+    public gk1(String str, int i, int i2, long j, long j2, wo5[] wo5VarArr) {
         super("CHAP");
         String str2;
-        x1f.f(i <= i2);
+        y1f.f(i <= i2);
         this.b = str;
         this.c = i;
         this.d = i2;
-        int length = xo5VarArr.length;
+        int length = wo5VarArr.length;
         int i3 = 0;
         while (true) {
             if (i3 >= length) {
                 str2 = null;
                 break;
             }
-            xo5 xo5Var = xo5VarArr[i3];
-            if (xo5Var instanceof mqb) {
-                mqb mqbVar = (mqb) xo5Var;
-                pr5 pr5Var = mqbVar.c;
-                if (mqbVar.a.equals("TIT2") && !pr5Var.isEmpty()) {
-                    str2 = (String) pr5Var.get(0);
+            wo5 wo5Var = wo5VarArr[i3];
+            if (wo5Var instanceof oqb) {
+                oqb oqbVar = (oqb) wo5Var;
+                or5 or5Var = oqbVar.c;
+                if (oqbVar.a.equals("TIT2") && !or5Var.isEmpty()) {
+                    str2 = (String) or5Var.get(0);
                     break;
                 }
             }
             i3++;
         }
         if (str2 != null) {
-            new a26(null, str2);
+            new z16(null, str2);
         }
         this.e = j;
         this.f = j2;
-        this.g = xo5VarArr;
+        this.g = wo5VarArr;
     }
 
     public final boolean equals(Object obj) {

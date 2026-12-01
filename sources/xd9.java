@@ -1,123 +1,178 @@
 // default package
 
 import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class xd9 extends ez6 implements td9 {
-    public final String a;
-    public final String b;
-    public boolean c;
-    public int d = -1;
-    public int e;
-    public sd9 f;
-    public int g;
-    public final /* synthetic */ yd9 h;
+public final class xd9 extends cz6 implements ud9 {
+    public final String f;
+    public String g;
+    public String h;
+    public boolean i;
+    public int k;
+    public td9 l;
+    public final /* synthetic */ zd9 n;
+    public int j = -1;
+    public int m = -1;
 
-    public xd9(yd9 yd9Var, String str, String str2) {
-        this.h = yd9Var;
-        this.a = str;
-        this.b = str2;
+    public xd9(zd9 zd9Var, String str) {
+        this.n = zd9Var;
+        this.f = str;
     }
 
-    @Override // td9
+    @Override // ud9
     public final int a() {
-        return this.g;
+        return this.m;
     }
 
-    @Override // td9
-    public final void b(sd9 sd9Var) {
-        this.f = sd9Var;
-        int i = sd9Var.e;
-        sd9Var.e = i + 1;
+    @Override // ud9
+    public final void b(td9 td9Var) {
+        wd9 wd9Var = new wd9(this);
+        this.l = td9Var;
+        int i = td9Var.e;
+        td9Var.e = i + 1;
+        int i2 = td9Var.d;
+        td9Var.d = i2 + 1;
         Bundle bundle = new Bundle();
-        bundle.putString("routeId", this.a);
-        bundle.putString("routeGroupId", this.b);
-        int i2 = sd9Var.d;
-        sd9Var.d = i2 + 1;
-        sd9Var.b(3, i2, i, null, bundle);
-        this.g = i;
-        if (this.c) {
-            sd9Var.a(i);
-            int i3 = this.d;
+        bundle.putString("memberRouteId", this.f);
+        td9Var.b(11, i2, i, null, bundle);
+        td9Var.n.put(i2, wd9Var);
+        this.m = i;
+        if (this.i) {
+            td9Var.a(i);
+            int i3 = this.j;
             if (i3 >= 0) {
-                sd9Var.c(this.g, i3);
-                this.d = -1;
+                td9Var.c(this.m, i3);
+                this.j = -1;
             }
-            int i4 = this.e;
+            int i4 = this.k;
             if (i4 != 0) {
-                sd9Var.d(this.g, i4);
-                this.e = 0;
+                td9Var.d(this.m, i4);
+                this.k = 0;
             }
         }
     }
 
-    @Override // td9
+    @Override // ud9
     public final void c() {
-        sd9 sd9Var = this.f;
-        if (sd9Var != null) {
-            int i = this.g;
-            int i2 = sd9Var.d;
-            sd9Var.d = i2 + 1;
-            sd9Var.b(4, i2, i, null, null);
-            this.f = null;
-            this.g = 0;
+        td9 td9Var = this.l;
+        if (td9Var != null) {
+            int i = this.m;
+            int i2 = td9Var.d;
+            td9Var.d = i2 + 1;
+            td9Var.b(4, i2, i, null, null);
+            this.l = null;
+            this.m = 0;
         }
     }
 
-    @Override // ez6
+    @Override // dz6
     public final void d() {
-        yd9 yd9Var = this.h;
-        yd9Var.w.remove(this);
+        zd9 zd9Var = this.n;
+        zd9Var.w.remove(this);
         c();
-        yd9Var.r();
+        zd9Var.r();
     }
 
-    @Override // ez6
+    @Override // dz6
     public final void e() {
-        this.c = true;
-        sd9 sd9Var = this.f;
-        if (sd9Var != null) {
-            sd9Var.a(this.g);
+        this.i = true;
+        td9 td9Var = this.l;
+        if (td9Var != null) {
+            td9Var.a(this.m);
         }
     }
 
-    @Override // ez6
+    @Override // dz6
     public final void f(int i) {
-        sd9 sd9Var = this.f;
-        if (sd9Var != null) {
-            sd9Var.c(this.g, i);
+        td9 td9Var = this.l;
+        if (td9Var != null) {
+            td9Var.c(this.m, i);
         } else {
-            this.d = i;
-            this.e = 0;
+            this.j = i;
+            this.k = 0;
         }
     }
 
-    @Override // ez6
+    @Override // dz6
     public final void g() {
         h(0);
     }
 
-    @Override // ez6
+    @Override // dz6
     public final void h(int i) {
-        this.c = false;
-        sd9 sd9Var = this.f;
-        if (sd9Var != null) {
-            int i2 = this.g;
-            Bundle j = sw6.j(i, "unselectReason");
-            int i3 = sd9Var.d;
-            sd9Var.d = i3 + 1;
-            sd9Var.b(6, i3, i2, null, j);
+        this.i = false;
+        td9 td9Var = this.l;
+        if (td9Var != null) {
+            int i2 = this.m;
+            Bundle j = rw6.j(i, "unselectReason");
+            int i3 = td9Var.d;
+            td9Var.d = i3 + 1;
+            td9Var.b(6, i3, i2, null, j);
         }
     }
 
-    @Override // ez6
+    @Override // dz6
     public final void i(int i) {
-        sd9 sd9Var = this.f;
-        if (sd9Var != null) {
-            sd9Var.d(this.g, i);
+        td9 td9Var = this.l;
+        if (td9Var != null) {
+            td9Var.d(this.m, i);
         } else {
-            this.e += i;
+            this.k += i;
+        }
+    }
+
+    @Override // cz6
+    public final String j() {
+        return this.g;
+    }
+
+    @Override // cz6
+    public final String k() {
+        return this.h;
+    }
+
+    @Override // cz6
+    public final void m(String str) {
+        td9 td9Var = this.l;
+        if (td9Var != null) {
+            int i = this.m;
+            td9Var.getClass();
+            Bundle bundle = new Bundle();
+            bundle.putString("memberRouteId", str);
+            int i2 = td9Var.d;
+            td9Var.d = i2 + 1;
+            td9Var.b(12, i2, i, null, bundle);
+        }
+    }
+
+    @Override // cz6
+    public final void n(String str) {
+        td9 td9Var = this.l;
+        if (td9Var != null) {
+            int i = this.m;
+            td9Var.getClass();
+            Bundle bundle = new Bundle();
+            bundle.putString("memberRouteId", str);
+            int i2 = td9Var.d;
+            td9Var.d = i2 + 1;
+            td9Var.b(13, i2, i, null, bundle);
+        }
+    }
+
+    @Override // cz6
+    public final void o(List list) {
+        td9 td9Var = this.l;
+        if (td9Var != null) {
+            int i = this.m;
+            td9Var.getClass();
+            Bundle bundle = new Bundle();
+            bundle.putStringArrayList("memberRouteIds", new ArrayList<>(list));
+            int i2 = td9Var.d;
+            td9Var.d = i2 + 1;
+            td9Var.b(14, i2, i, null, bundle);
         }
     }
 }

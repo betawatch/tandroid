@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ts0 implements sc2 {
     @Override // sc2
@@ -37,7 +37,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override // sc2
-    public final ri8 M1() {
+    public final si8 M1() {
         return null;
     }
 
@@ -77,7 +77,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override // sc2
-    public final boolean U1(a87 a87Var) {
+    public final boolean U1(z77 z77Var) {
         return true;
     }
 
@@ -127,8 +127,8 @@ public final class ts0 implements sc2 {
     }
 
     @Override // sc2
-    public final /* synthetic */ boolean m1(a87 a87Var) {
-        return pp1.a(a87Var);
+    public final /* synthetic */ boolean m1(z77 z77Var) {
+        return pp1.a(z77Var);
     }
 
     @Override // sc2
@@ -142,7 +142,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override // sc2
-    public final boolean n2(yc2 yc2Var, a87 a87Var) {
+    public final boolean n2(yc2 yc2Var, z77 z77Var) {
         return false;
     }
 
@@ -152,7 +152,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override // sc2
-    public final frb p2() {
+    public final hrb p2() {
         return null;
     }
 
@@ -254,7 +254,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override // sc2
-    public final void T(a87 a87Var) {
+    public final void T(z77 z77Var) {
     }
 
     @Override // sc2
@@ -274,7 +274,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override // sc2
-    public final void e0(a87 a87Var) {
+    public final void e0(z77 z77Var) {
     }
 
     @Override // sc2
@@ -298,7 +298,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override // sc2
-    public final void q1(x77 x77Var) {
+    public final void q1(w77 w77Var) {
     }
 
     @Override // sc2
@@ -326,7 +326,7 @@ public final class ts0 implements sc2 {
     }
 
     @Override // sc2
-    public final void P1(yc2 yc2Var, a88 a88Var) {
+    public final void P1(yc2 yc2Var, b88 b88Var) {
     }
 
     @Override // sc2
@@ -430,6 +430,6 @@ public final class ts0 implements sc2 {
     }
 
     @Override // sc2
-    public final void w1(a87 a87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void w1(z77 z77Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

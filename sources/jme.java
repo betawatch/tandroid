@@ -1,44 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class jme extends ug0 {
-    public final v3e q;
+public enum jme implements lye {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6),
+    r(7),
+    s(8),
+    w(9),
+    x(10),
+    y(11),
+    E(12),
+    F(13),
+    G(14),
+    H(16);
 
-    public jme(v3e v3eVar, gcd gcdVar) {
-        super(dk2.j, gcdVar);
-        this.q = v3eVar;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    jme(int i) {
+        this.a = i;
     }
 
-    @Override // ug0
-    public final void n(t25 t25Var) {
-        v3e v3eVar = this.q;
-        ixe ixeVar = (ixe) t25Var;
-        cse cseVar = new cse(this);
-        try {
-            bne bneVar = v3eVar.r;
-            int c = bneVar.c();
-            byte[] bArr = new byte[c];
-            uee.b(bneVar, bArr, c);
-            v3eVar.b = bArr;
-            rff rffVar = (rff) ixeVar.k();
-            Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-            int i = tqd.a;
-            obtain.writeStrongBinder(cseVar);
-            obtain.writeInt(1);
-            v3eVar.writeToParcel(obtain, 0);
-            try {
-                rffVar.a.transact(1, obtain, null, 1);
-            } finally {
-                obtain.recycle();
-            }
-        } catch (RuntimeException e) {
-            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
-        }
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + jme.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

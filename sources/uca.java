@@ -1,42 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class uca extends FrameLayout {
-    public final /* synthetic */ xca a;
+public final class uca extends pc9 {
+    public final /* synthetic */ xx1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uca(xca xcaVar, Context context) {
-        super(context);
-        this.a = xcaVar;
+    public uca(xx1 xx1Var) {
+        this.a = xx1Var;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        xca xcaVar = this.a;
-        View contentView = xcaVar.getContentView();
-        int[] iArr = new int[2];
-        contentView.getLocationInWindow(iArr);
-        iArr[0] = iArr[0] + xcaVar.E;
-        iArr[1] = iArr[1] + xcaVar.F;
-        getLocationInWindow(new int[2]);
-        if (motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) {
-            if (motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1]) {
-                if (motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-                    motionEvent.offsetLocation(r2[0] - iArr[0], (gl.m + r2[1]) - iArr[1]);
-                    return contentView.dispatchTouchEvent(motionEvent);
-                }
-            }
+    @Override // pc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        xx1 xx1Var = this.a;
+        View view = xx1Var.u;
+        boolean z = xx1Var.w.H0() != 0;
+        Boolean bool = xx1Var.x;
+        if (bool == null || z != bool.booleanValue()) {
+            view.animate().cancel();
+            view.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).start();
+            xx1Var.x = Boolean.valueOf(z);
         }
-        if (!xcaVar.A && !xcaVar.D) {
-            xcaVar.D = true;
-            xcaVar.l(new tua[0]);
-        }
-        return true;
     }
 }

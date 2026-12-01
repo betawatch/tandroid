@@ -3,43 +3,43 @@
 import android.os.Bundle;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class pla extends ov1 {
     public boolean Nd;
     public final /* synthetic */ int Od;
-    public final /* synthetic */ eoa Pd;
+    public final /* synthetic */ foa Pd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pla(eoa eoaVar, Bundle bundle, int i) {
+    public pla(foa foaVar, Bundle bundle, int i) {
         super(bundle);
-        this.Pd = eoaVar;
+        this.Pd = foaVar;
         this.Od = i;
         this.Nd = true;
     }
 
     @Override // ov1, org.telegram.ui.ActionBar.e
     public final void onTransitionAnimationStart(boolean z, boolean z2) {
-        eoa eoaVar = this.Pd;
-        qna qnaVar = eoaVar.V;
+        foa foaVar = this.Pd;
+        rna rnaVar = foaVar.V;
         if (this.Nd) {
             if (this.k0 != null) {
-                Aa("");
-                this.k0.P(qnaVar.x, false);
+                Ba("");
+                this.k0.P(rnaVar.x, false);
             }
             ms1 ms1Var = this.D1;
             if (ms1Var != null) {
-                ms1Var.e(qnaVar.y, false);
+                ms1Var.e(rnaVar.y, false);
             }
-            ov6 mediaDataController = eoaVar.y1.getMediaDataController();
+            nv6 mediaDataController = foaVar.y1.getMediaDataController();
             int classGuid = getClassGuid();
-            m99 m99Var = qnaVar.y;
-            String str = qnaVar.x;
-            ArrayList arrayList = qnaVar.n;
-            ArrayList arrayList2 = qnaVar.h;
-            int i = qnaVar.w;
-            boolean z3 = qnaVar.s;
-            mediaDataController.R0 = m99Var;
+            o99 o99Var = rnaVar.y;
+            String str = rnaVar.x;
+            ArrayList arrayList = rnaVar.n;
+            ArrayList arrayList2 = rnaVar.h;
+            int i = rnaVar.w;
+            boolean z3 = rnaVar.s;
+            mediaDataController.R0 = o99Var;
             mediaDataController.e1 = str;
             boolean[] zArr = mediaDataController.Y0;
             zArr[0] = z3;
@@ -54,7 +54,7 @@ public final class pla extends ov1 {
             iArr[0] = i;
             iArr[1] = 0;
             mediaDataController.f1 = this.Od;
-            mediaDataController.getNotificationCenter().k(nr7.H0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
+            mediaDataController.getNotificationCenter().k(or7.H0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
             this.Nd = false;
         }
         super.onTransitionAnimationStart(z, z2);

@@ -1,340 +1,352 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import java.util.BitSet;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Map;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Set;
-import org.webrtc.MediaStreamTrack;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class lo6 {
-    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
-    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
-    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", MediaStreamTrack.VIDEO_TRACK_KIND)));
-    public final ArrayList a = new ArrayList(0);
-    public il5 b = new il5("", 0, Collections.EMPTY_MAP, null);
-    public boolean c;
-    public boolean d;
+public final class lo6 implements ss5 {
+    public static final Pattern j = Pattern.compile("^[!\"#\\$%&'\\(\\)\\*\\+,\\-\\./:;<=>\\?@\\[\\\\\\]\\^_`\\{\\|\\}~\\p{Pc}\\p{Pd}\\p{Pe}\\p{Pf}\\p{Pi}\\p{Po}\\p{Ps}]");
+    public static final Pattern k = Pattern.compile("^ *(?:\n *)?");
+    public static final Pattern l = Pattern.compile("^[\\p{Zs}\t\r\n\f]");
+    public static final Pattern m = Pattern.compile("^[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]");
+    public static final Pattern n = Pattern.compile("\\s+");
+    public final zo4 a;
+    public final BitSet b;
+    public final HashMap c;
+    public final HashMap d;
+    public em6 e;
+    public String f;
+    public int g;
+    public uf3 h;
+    public mz0 i;
 
-    public lo6(wff wffVar, tk2 tk2Var) {
-    }
-
-    public static Map a(zyb zybVar) {
-        ry ryVar = zybVar.m;
-        int i = ryVar.a;
-        if (i <= 0) {
-            return Collections.EMPTY_MAP;
-        }
-        HashMap hashMap = new HashMap(i);
+    public lo6(zo4 zo4Var, ArrayList arrayList, ArrayList arrayList2) {
+        nva nvaVar;
+        this.a = zo4Var;
+        HashMap hashMap = new HashMap(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
         int i2 = 0;
-        while (true) {
-            if (!(i2 < ryVar.a)) {
-                return DesugarCollections.unmodifiableMap(hashMap);
-            }
-            String str = ryVar.c[i2];
-            String str2 = ryVar.b[i2];
-            if (str == null) {
-                str = "";
-            }
-            qy qyVar = new qy();
-            if (str2 == null) {
-                ue6.j("Object must not be null");
-                return null;
-            }
-            qyVar.a = str2.trim();
-            if (str2.length() == 0) {
-                ue6.j("String must not be empty");
-                return null;
-            }
-            qyVar.b = str;
-            qyVar.c = ryVar;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
             i2++;
-            hashMap.put(qyVar.a.toLowerCase(Locale.US), qyVar.b);
+            vs5 vs5Var = (vs5) obj;
+            char c = vs5Var.c();
+            List list = (List) hashMap.get(Character.valueOf(c));
+            if (list == null) {
+                list = new ArrayList(1);
+                hashMap.put(Character.valueOf(c), list);
+            }
+            list.add(vs5Var);
+        }
+        this.c = hashMap;
+        HashMap hashMap2 = new HashMap();
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            vf3 vf3Var = (vf3) obj2;
+            char e = vf3Var.e();
+            char b = vf3Var.b();
+            if (e == b) {
+                vf3 vf3Var2 = (vf3) hashMap2.get(Character.valueOf(e));
+                if (vf3Var2 == null || vf3Var2.e() != vf3Var2.b()) {
+                    b(e, vf3Var, hashMap2);
+                } else {
+                    if (vf3Var2 instanceof nva) {
+                        nvaVar = (nva) vf3Var2;
+                    } else {
+                        nva nvaVar2 = new nva(e);
+                        nvaVar2.f(vf3Var2);
+                        nvaVar = nvaVar2;
+                    }
+                    nvaVar.f(vf3Var);
+                    hashMap2.put(Character.valueOf(e), nvaVar);
+                }
+            } else {
+                b(e, vf3Var, hashMap2);
+                b(b, vf3Var, hashMap2);
+            }
+        }
+        this.d = hashMap2;
+        Set keySet = this.c.keySet();
+        Set keySet2 = hashMap2.keySet();
+        BitSet bitSet = new BitSet();
+        Iterator it = keySet.iterator();
+        while (it.hasNext()) {
+            bitSet.set(((Character) it.next()).charValue());
+        }
+        Iterator it2 = keySet2.iterator();
+        while (it2.hasNext()) {
+            bitSet.set(((Character) it2.next()).charValue());
+        }
+        this.b = bitSet;
+    }
+
+    public static void b(char c, vf3 vf3Var, HashMap hashMap) {
+        if (((vf3) hashMap.put(Character.valueOf(c), vf3Var)) == null) {
+            return;
+        }
+        throw new IllegalArgumentException("Delimiter processor conflict with delimiter char '" + c + "'");
+    }
+
+    @Override // ss5
+    public final void a(String str, em6 em6Var) {
+        em6 vpbVar;
+        boolean z;
+        boolean z2;
+        i02 i02Var;
+        this.f = str.trim();
+        this.g = 0;
+        this.h = null;
+        this.i = null;
+        this.e = em6Var;
+        while (true) {
+            char d = d();
+            if (d == 0) {
+                vpbVar = null;
+            } else {
+                List list = (List) this.c.get(Character.valueOf(d));
+                if (list != null) {
+                    int i = this.g;
+                    Iterator it = list.iterator();
+                    vpbVar = null;
+                    while (true) {
+                        if (!it.hasNext()) {
+                            break;
+                        }
+                        vs5 vs5Var = (vs5) it.next();
+                        vs5Var.a = this;
+                        vs5Var.b = this.e;
+                        vs5Var.c = this.f;
+                        vs5Var.d = this.g;
+                        em6 b = vs5Var.b();
+                        this.g = vs5Var.d;
+                        if (b != null) {
+                            vpbVar = b;
+                            break;
+                        } else {
+                            this.g = i;
+                            vpbVar = b;
+                        }
+                    }
+                } else {
+                    vf3 vf3Var = (vf3) this.d.get(Character.valueOf(d));
+                    int i2 = this.g;
+                    if (vf3Var != null) {
+                        int i3 = 0;
+                        while (d() == d) {
+                            i3++;
+                            this.g++;
+                        }
+                        if (i3 < vf3Var.c()) {
+                            this.g = i2;
+                            i02Var = null;
+                        } else {
+                            String substring = i2 == 0 ? "\n" : this.f.substring(i2 - 1, i2);
+                            char d2 = d();
+                            String valueOf = d2 != 0 ? String.valueOf(d2) : "\n";
+                            Pattern pattern = j;
+                            boolean matches = pattern.matcher(substring).matches();
+                            Pattern pattern2 = l;
+                            boolean matches2 = pattern2.matcher(substring).matches();
+                            boolean matches3 = pattern.matcher(valueOf).matches();
+                            boolean matches4 = pattern2.matcher(valueOf).matches();
+                            boolean z3 = !matches4 && (!matches3 || matches2 || matches);
+                            boolean z4 = !matches2 && (!matches || matches4 || matches3);
+                            if (d == '_') {
+                                z2 = z3 && (!z4 || matches);
+                                z = z4 && (!z3 || matches3);
+                            } else {
+                                boolean z5 = z3 && d == vf3Var.e();
+                                z = z4 && d == vf3Var.b();
+                                z2 = z5;
+                            }
+                            this.g = i2;
+                            i02Var = new i02(i3, z2, z);
+                        }
+                        if (i02Var != null) {
+                            int i4 = i02Var.a;
+                            int i5 = i2 + i4;
+                            this.g = i5;
+                            vpb vpbVar2 = new vpb(this.f.substring(i2, i5));
+                            boolean z6 = i02Var.c;
+                            boolean z7 = i02Var.b;
+                            uf3 uf3Var = this.h;
+                            uf3 uf3Var2 = new uf3(vpbVar2, d, z6, z7, uf3Var);
+                            this.h = uf3Var2;
+                            uf3Var2.g = i4;
+                            uf3Var2.h = i4;
+                            if (uf3Var != null) {
+                                uf3Var.f = uf3Var2;
+                            }
+                            vpbVar = vpbVar2;
+                        }
+                        vpbVar = null;
+                    } else {
+                        int length = this.f.length();
+                        while (true) {
+                            int i6 = this.g;
+                            if (i6 == length) {
+                                break;
+                            }
+                            if (this.b.get(this.f.charAt(i6))) {
+                                break;
+                            } else {
+                                this.g++;
+                            }
+                        }
+                        int i7 = this.g;
+                        if (i2 != i7) {
+                            vpbVar = new vpb(this.f.substring(i2, i7));
+                        }
+                        vpbVar = null;
+                    }
+                }
+                if (vpbVar == null) {
+                    this.g++;
+                    vpbVar = new vpb(String.valueOf(d));
+                }
+            }
+            if (vpbVar == null) {
+                break;
+            } else {
+                em6Var.b(vpbVar);
+            }
+        }
+        e(null);
+        em6 em6Var2 = (em6) em6Var.c;
+        em6 em6Var3 = (em6) em6Var.d;
+        if (em6Var2 == em6Var3) {
+            return;
+        }
+        qve.b(em6Var2, em6Var3);
+    }
+
+    public final String c(Pattern pattern) {
+        if (this.g >= this.f.length()) {
+            return null;
+        }
+        Matcher matcher = pattern.matcher(this.f);
+        matcher.region(this.g, this.f.length());
+        if (!matcher.find()) {
+            return null;
+        }
+        this.g = matcher.end();
+        return matcher.group();
+    }
+
+    public final char d() {
+        if (this.g < this.f.length()) {
+            return this.f.charAt(this.g);
+        }
+        return (char) 0;
+    }
+
+    public final void e(uf3 uf3Var) {
+        boolean z;
+        em6 em6Var;
+        HashMap hashMap = new HashMap();
+        uf3 uf3Var2 = this.h;
+        while (uf3Var2 != null) {
+            uf3 uf3Var3 = uf3Var2.e;
+            if (uf3Var3 == uf3Var) {
+                break;
+            } else {
+                uf3Var2 = uf3Var3;
+            }
+        }
+        while (uf3Var2 != null) {
+            vpb vpbVar = uf3Var2.a;
+            char c = uf3Var2.b;
+            vf3 vf3Var = (vf3) this.d.get(Character.valueOf(c));
+            if (!uf3Var2.d || vf3Var == null) {
+                uf3Var2 = uf3Var2.f;
+            } else {
+                char e = vf3Var.e();
+                uf3 uf3Var4 = uf3Var2;
+                int i = 0;
+                boolean z2 = false;
+                while (true) {
+                    uf3Var4 = uf3Var4.e;
+                    if (uf3Var4 == null || uf3Var4 == uf3Var || uf3Var4 == hashMap.get(Character.valueOf(c))) {
+                        break;
+                    }
+                    if (uf3Var4.c && uf3Var4.b == e) {
+                        i = vf3Var.d(uf3Var4, uf3Var2);
+                        z2 = true;
+                        if (i > 0) {
+                            z = true;
+                            break;
+                        }
+                    }
+                }
+                z = z2;
+                z2 = false;
+                if (z2) {
+                    vpb vpbVar2 = uf3Var4.a;
+                    uf3Var4.g -= i;
+                    uf3Var2.g -= i;
+                    vpbVar2.g = et2.m(i, 0, vpbVar2.g);
+                    vpbVar.g = et2.m(i, 0, vpbVar.g);
+                    uf3 uf3Var5 = uf3Var2.e;
+                    while (uf3Var5 != null && uf3Var5 != uf3Var4) {
+                        uf3 uf3Var6 = uf3Var5.e;
+                        f(uf3Var5);
+                        uf3Var5 = uf3Var6;
+                    }
+                    if (vpbVar2 != vpbVar && (em6Var = (em6) vpbVar2.f) != vpbVar) {
+                        qve.b(em6Var, (em6) vpbVar.e);
+                    }
+                    vf3Var.a(vpbVar2, vpbVar, i);
+                    if (uf3Var4.g == 0) {
+                        uf3Var4.a.g();
+                        f(uf3Var4);
+                    }
+                    if (uf3Var2.g == 0) {
+                        uf3 uf3Var7 = uf3Var2.f;
+                        vpbVar.g();
+                        f(uf3Var2);
+                        uf3Var2 = uf3Var7;
+                    }
+                } else {
+                    if (!z) {
+                        hashMap.put(Character.valueOf(c), uf3Var2.e);
+                        if (!uf3Var2.c) {
+                            f(uf3Var2);
+                        }
+                    }
+                    uf3Var2 = uf3Var2.f;
+                }
+            }
+        }
+        while (true) {
+            uf3 uf3Var8 = this.h;
+            if (uf3Var8 == null || uf3Var8 == uf3Var) {
+                return;
+            } else {
+                f(uf3Var8);
+            }
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:100:0x0160, code lost:
-    
-        if (r12 == null) goto L98;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x0162, code lost:
-    
-        r17.append(r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:104:0x0166, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:105:0x0167, code lost:
-    
-        qmb.h(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:106:0x016a, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x016b, code lost:
-    
-        r6.b(r11.length());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x0174, code lost:
-    
-        if (r4 == r6.d) goto L101;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x0176, code lost:
-    
-        r16.d = r10.contains(r6.a);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:111:0x0182, code lost:
-    
-        if ("p".equals(r3) == false) goto L104;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:112:0x0184, code lost:
-    
-        axd.a(r17, '\n');
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x0187, code lost:
-    
-        r16.b = r6.e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x0149, code lost:
-    
-        r4 = r6.b;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:95:0x014f, code lost:
-    
-        if ("pre".equals(r3) == false) goto L89;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:96:0x0151, code lost:
-    
-        r16.c = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x0153, code lost:
-    
-        r11 = (java.lang.CharSequence) r17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x015a, code lost:
-    
-        if (r4 != r11.length()) goto L98;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x015c, code lost:
-    
-        r12 = wff.z0(r6);
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r17v0, types: [java.lang.Appendable] */
-    /* JADX WARN: Type inference failed for: r7v1, types: [lx5] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(Appendable appendable, String str) {
-        uyb uybVar;
-        String z0;
-        int length;
-        fzb fzbVar = new fzb(new wk1(str), new n28(0));
-        while (true) {
-            if (fzbVar.e) {
-                StringBuilder sb = fzbVar.g;
-                int length2 = sb.length();
-                jl5 jl5Var = null;
-                uyb uybVar2 = fzbVar.l;
-                if (length2 > 0) {
-                    String sb2 = sb.toString();
-                    sb.delete(0, sb.length());
-                    fzbVar.f = null;
-                    uybVar2.e = sb2;
-                    uybVar = uybVar2;
-                } else {
-                    String str2 = fzbVar.f;
-                    if (str2 != null) {
-                        uybVar2.e = str2;
-                        fzbVar.f = null;
-                        uybVar = uybVar2;
-                    } else {
-                        fzbVar.e = false;
-                        uybVar = fzbVar.d;
-                    }
-                }
-                int i = uybVar.b;
-                if (6 == i) {
-                    return;
-                }
-                int F = yo8.F(i);
-                Set set = g;
-                ArrayList arrayList = this.a;
-                Set set2 = e;
-                if (F == 1) {
-                    zyb zybVar = (zyb) uybVar;
-                    boolean contains = set2.contains(zybVar.f);
-                    String str3 = zybVar.f;
-                    Set set3 = f;
-                    if (contains) {
-                        CharSequence charSequence = (CharSequence) appendable;
-                        jl5 jl5Var2 = new jl5(charSequence.length(), str3, a(zybVar));
-                        if (this.d) {
-                            int length3 = charSequence.length();
-                            if (length3 > 0 && '\n' != charSequence.charAt(length3 - 1)) {
-                                axd.a(appendable, '\n');
-                            }
-                            this.d = false;
-                        }
-                        if (set3.contains(str3) || zybVar.l) {
-                            String z02 = wff.z0(jl5Var2);
-                            if (z02 != null && z02.length() > 0) {
-                                try {
-                                    appendable.append(z02);
-                                } catch (IOException e2) {
-                                    qmb.h(e2);
-                                    return;
-                                }
-                            }
-                            int length4 = charSequence.length();
-                            if (jl5Var2.d <= -1) {
-                                jl5Var2.d = length4;
-                            }
-                        }
-                        arrayList.add(jl5Var2);
-                    } else {
-                        if ("p".equals(this.b.a)) {
-                            this.b.b(((CharSequence) appendable).length());
-                            axd.a(appendable, '\n');
-                            this.b = this.b.e;
-                        } else if ("li".equals(str3) && "li".equals(this.b.a)) {
-                            this.b.b(((CharSequence) appendable).length());
-                            this.b = this.b.e;
-                        }
-                        if (set.contains(str3)) {
-                            this.c = "pre".equals(str3);
-                            CharSequence charSequence2 = (CharSequence) appendable;
-                            int length5 = charSequence2.length();
-                            if (length5 > 0 && '\n' != charSequence2.charAt(length5 - 1)) {
-                                axd.a(appendable, '\n');
-                            }
-                        } else if (this.d) {
-                            CharSequence charSequence3 = (CharSequence) appendable;
-                            int length6 = charSequence3.length();
-                            if (length6 > 0 && '\n' != charSequence3.charAt(length6 - 1)) {
-                                axd.a(appendable, '\n');
-                            }
-                            this.d = false;
-                        }
-                        CharSequence charSequence4 = (CharSequence) appendable;
-                        int length7 = charSequence4.length();
-                        Map a = a(zybVar);
-                        il5 il5Var = this.b;
-                        il5 il5Var2 = new il5(str3, length7, a, il5Var);
-                        boolean z = set3.contains(str3) || zybVar.l;
-                        if (z) {
-                            String z03 = wff.z0(il5Var2);
-                            if (z03 != null && z03.length() > 0) {
-                                try {
-                                    appendable.append(z03);
-                                } catch (IOException e3) {
-                                    qmb.h(e3);
-                                    return;
-                                }
-                            }
-                            il5Var2.b(charSequence4.length());
-                        }
-                        ArrayList arrayList2 = il5Var.f;
-                        if (arrayList2 == null) {
-                            arrayList2 = new ArrayList(2);
-                            il5Var.f = arrayList2;
-                        }
-                        arrayList2.add(il5Var2);
-                        if (!z) {
-                            this.b = il5Var2;
-                        }
-                    }
-                } else if (F == 2) {
-                    yyb yybVar = (yyb) uybVar;
-                    boolean contains2 = set2.contains(yybVar.f);
-                    String str4 = yybVar.f;
-                    if (contains2) {
-                        int size = arrayList.size() - 1;
-                        while (true) {
-                            if (size <= -1) {
-                                break;
-                            }
-                            jl5 jl5Var3 = (jl5) arrayList.get(size);
-                            if (str4.equals(jl5Var3.a) && jl5Var3.d < 0) {
-                                jl5Var = jl5Var3;
-                                break;
-                            }
-                            size--;
-                        }
-                        if (jl5Var != null) {
-                            CharSequence charSequence5 = (CharSequence) appendable;
-                            if (jl5Var.b == charSequence5.length() && (z0 = wff.z0(jl5Var)) != null) {
-                                try {
-                                    appendable.append(z0);
-                                } catch (IOException e4) {
-                                    qmb.h(e4);
-                                    return;
-                                }
-                            }
-                            int length8 = charSequence5.length();
-                            if (jl5Var.d <= -1) {
-                                jl5Var.d = length8;
-                            }
-                        }
-                    } else {
-                        il5 il5Var3 = this.b;
-                        while (il5Var3 != null && !str4.equals(il5Var3.a) && il5Var3.d <= -1) {
-                            il5Var3 = il5Var3.e;
-                        }
-                    }
-                } else if (F == 4) {
-                    uyb uybVar3 = uybVar;
-                    if (this.c) {
-                        try {
-                            appendable.append(uybVar3.e);
-                        } catch (IOException e5) {
-                            qmb.h(e5);
-                            return;
-                        }
-                    } else {
-                        if (this.d) {
-                            CharSequence charSequence6 = (CharSequence) appendable;
-                            int length9 = charSequence6.length();
-                            if (length9 > 0 && '\n' != charSequence6.charAt(length9 - 1)) {
-                                axd.a(appendable, '\n');
-                            }
-                            this.d = false;
-                        }
-                        String str5 = uybVar3.e;
-                        CharSequence charSequence7 = (CharSequence) appendable;
-                        int length10 = charSequence7.length();
-                        int length11 = str5.length();
-                        boolean z2 = false;
-                        for (int i2 = 0; i2 < length11; i2++) {
-                            char charAt = str5.charAt(i2);
-                            if (Character.isWhitespace(charAt)) {
-                                z2 = true;
-                            } else {
-                                if (z2 && (length = charSequence7.length()) > 0 && !Character.isWhitespace(charSequence7.charAt(length - 1))) {
-                                    axd.a(appendable, ' ');
-                                }
-                                axd.a(appendable, charAt);
-                                z2 = false;
-                            }
-                        }
-                        if (z2 && length10 < charSequence7.length()) {
-                            axd.a(appendable, ' ');
-                        }
-                    }
-                }
-                uybVar.s();
-            } else {
-                fzbVar.c.c(fzbVar, fzbVar.a);
-            }
+    public final void f(uf3 uf3Var) {
+        uf3 uf3Var2 = uf3Var.e;
+        if (uf3Var2 != null) {
+            uf3Var2.f = uf3Var.f;
+        }
+        uf3 uf3Var3 = uf3Var.f;
+        if (uf3Var3 == null) {
+            this.h = uf3Var2;
+        } else {
+            uf3Var3.e = uf3Var2;
         }
     }
 }

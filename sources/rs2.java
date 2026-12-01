@@ -2,14 +2,14 @@
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class rs2 {
-    public final xlb a;
+    public final ylb a;
     public boolean b;
 
     public rs2() {
-        this(xlb.a);
+        this(ylb.a);
     }
 
     public final synchronized void a() {
@@ -75,7 +75,7 @@ public final class rs2 {
         return true;
     }
 
-    public rs2(xlb xlbVar) {
-        this.a = xlbVar;
+    public rs2(ylb ylbVar) {
+        this.a = ylbVar;
     }
 }

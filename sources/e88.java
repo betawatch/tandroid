@@ -1,52 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class e88 extends vvb {
-    public final /* synthetic */ byte I = 1;
+public final class e88 extends pc9 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ k88 b;
 
-    public /* synthetic */ e88(Context context, xn5 xn5Var, int i) {
-        super(context, xn5Var, i);
+    /* JADX WARN: Multi-variable type inference failed */
+    public e88(k88 k88Var, int i) {
+        this.b = k88Var;
+        this.a = i;
     }
 
-    public final /* synthetic */ void b(Canvas canvas) {
-        super.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.I) {
-            case 0:
-                if (!canvas.isHardwareAccelerated()) {
-                    bnc.a(canvas, this, new vl7(this, (byte) 11));
-                    break;
-                } else {
-                    super.draw(canvas);
-                    break;
-                }
-            default:
-                super.draw(canvas);
-                break;
+    @Override // pc9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        k88 k88Var = this.b;
+        k88Var.h();
+        if (k88Var.L != null) {
+            if (k88Var.K == null || !k88Var.b()) {
+                return;
+            }
+            k88Var.K.o(false);
+            return;
         }
-    }
-
-    @Override // vvb, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.I) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
+        r88 r88Var = k88Var.q0;
+        a2b a2bVar = this.a ? r88Var.c : r88Var.b;
+        if (a2bVar == null || !k88Var.b()) {
+            return;
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    public /* synthetic */ e88(Context context, xn5 xn5Var, int i, long j, ysb ysbVar) {
-        super(context, xn5Var, i, j, ysbVar);
+        a2bVar.a();
     }
 }

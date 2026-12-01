@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class cb implements jr7 {
+public final class cb implements kr7 {
     public final int b;
     public final Runnable c;
     public final String d;
@@ -28,8 +28,8 @@ public final class cb implements jr7 {
         }
         this.h = true;
         int i = this.b;
-        nr7.f(i).b(this, nr7.V);
-        nr7.f(i).b(this, nr7.H1);
+        or7.f(i).b(this, or7.V);
+        or7.f(i).b(this, or7.H1);
         if (TextUtils.isEmpty(this.d)) {
             d();
         }
@@ -42,7 +42,7 @@ public final class cb implements jr7 {
             if (i >= arrayList2.size()) {
                 return;
             }
-            if (arrayList.contains(Integer.valueOf(((a87) arrayList2.get(i)).e1()))) {
+            if (arrayList.contains(Integer.valueOf(((z77) arrayList2.get(i)).e1()))) {
                 arrayList2.remove(i);
                 i--;
             }
@@ -54,8 +54,8 @@ public final class cb implements jr7 {
         if (this.h) {
             this.h = false;
             int i = this.b;
-            nr7.f(i).n(this, nr7.V);
-            nr7.f(i).n(this, nr7.H1);
+            or7.f(i).n(this, or7.V);
+            or7.f(i).n(this, or7.H1);
             ConnectionsManager.getInstance(i).cancelRequestsForGuid(this.e);
             this.n = false;
         }
@@ -68,7 +68,7 @@ public final class cb implements jr7 {
         }
         this.n = true;
         int i = this.b;
-        long e = bgc.h(i).e();
+        long e = dgc.h(i).e();
         int i2 = 0;
         int i3 = Integer.MAX_VALUE;
         while (true) {
@@ -76,10 +76,10 @@ public final class cb implements jr7 {
             if (i2 >= arrayList.size()) {
                 break;
             }
-            i3 = Math.min(i3, ((a87) arrayList.get(i2)).e1());
+            i3 = Math.min(i3, ((z77) arrayList.get(i2)).e1());
             i2++;
         }
-        ov6 d0 = ov6.d0(i);
+        nv6 d0 = nv6.d0(i);
         int i4 = arrayList.isEmpty() ? 30 : 50;
         if (i3 == Integer.MAX_VALUE) {
             i3 = 0;
@@ -87,13 +87,13 @@ public final class cb implements jr7 {
         d0.Q0(e, i4, i3, 0, 3, 0L, 1, this.e, 0, null, this.d);
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = nr7.V;
+        int i3 = or7.V;
         ArrayList arrayList = this.a;
         if (i != i3) {
-            if (i == nr7.H1) {
-                arrayList.add(0, (a87) objArr[0]);
+            if (i == or7.H1) {
+                arrayList.add(0, (z77) objArr[0]);
             }
         } else if (((Integer) objArr[3]).intValue() == this.e) {
             this.n = false;

@@ -3,22 +3,22 @@
 import android.util.Log;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a2 implements tt4 {
+public final /* synthetic */ class a2 implements st4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public /* synthetic */ a2(ui5 ui5Var, String str) {
+    public /* synthetic */ a2(ti5 ti5Var, String str) {
         this.a = (byte) 5;
         this.b = str;
     }
 
-    @Override // tt4
+    @Override // st4
     public final Object invoke(Object obj) {
         byte b = this.a;
         byte b2 = 2;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         Object obj2 = this.b;
         switch (b) {
             case 0:
@@ -30,16 +30,16 @@ public final /* synthetic */ class a2 implements tt4 {
                 Executor executor = v23Var.g;
                 if (executor != null) {
                     executor.execute(new r23(v23Var, z13Var, (byte) 0));
-                    return jecVar;
+                    return lecVar;
                 }
-                vu5.e("executor");
+                uu5.e("executor");
                 throw null;
             case 2:
                 t33 t33Var = (t33) obj2;
-                nx4 nx4Var = (nx4) obj;
-                nx4Var.getClass();
-                t33Var.f().execute(new s33(t33Var, nx4Var, b2));
-                return jecVar;
+                mx4 mx4Var = (mx4) obj;
+                mx4Var.getClass();
+                t33Var.f().execute(new s33(t33Var, mx4Var, b2));
+                return lecVar;
             case 3:
                 a43 a43Var = (a43) obj2;
                 z13 z13Var2 = (z13) obj;
@@ -47,28 +47,28 @@ public final /* synthetic */ class a2 implements tt4 {
                 Executor executor2 = a43Var.g;
                 if (executor2 != null) {
                     executor2.execute(new z33(a43Var, z13Var2, b2));
-                    return jecVar;
+                    return lecVar;
                 }
-                vu5.e("executor");
+                uu5.e("executor");
                 throw null;
             case 4:
                 dz2 dz2Var = (dz2) obj;
                 dz2Var.getClass();
                 Log.w("FirebaseSessions", "CorruptionException in session data DataStore", dz2Var);
-                return new lea(((mea) obj2).a.a(null), null, null);
+                return new mea(((nea) obj2).a.a(null), null, null);
             case 5:
                 String str = (String) obj2;
                 dn7 dn7Var = (dn7) obj;
-                dn7Var.c(ui5.d, str);
-                ui5.f(dn7Var, str);
+                dn7Var.c(ti5.d, str);
+                ti5.f(dn7Var, str);
                 return null;
             case 6:
                 ((jn7) obj2).f(null);
-                return jecVar;
+                return lecVar;
             default:
-                jl8 jl8Var = (jl8) obj2;
+                kl8 kl8Var = (kl8) obj2;
                 int intValue = ((Integer) obj).intValue();
-                return jl8Var.e[intValue] + ": " + jl8Var.i(intValue).a();
+                return kl8Var.e[intValue] + ": " + kl8Var.i(intValue).a();
         }
     }
 

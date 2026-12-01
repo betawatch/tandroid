@@ -1,88 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class ooc extends FrameLayout {
-    public int a;
-    public int b;
-    public int c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public class ooc {
+    public static long g;
+    public final ebb a;
+    public final int b;
+    public final long c;
     public int d;
     public boolean e;
+    public final hxb f = new hxb(this, (byte) 28);
 
-    public ooc(Context context) {
-        super(context);
-        this.d = 68;
-        this.e = true;
+    public ooc(int i, long j, ebb ebbVar) {
+        this.b = i;
+        this.a = ebbVar;
+        this.c = j;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.e) {
-            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
-            for (int i5 = 0; i5 < getChildCount(); i5++) {
-                View childAt = getChildAt(i5);
-                if (childAt.getVisibility() != 8) {
-                    int i6 = this.c;
-                    childAt.layout(childCount + i6, 0, childAt.getMeasuredWidth() + i6 + childCount, childAt.getMeasuredHeight());
-                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
-                }
-            }
+    public void a(ArrayList arrayList) {
+        TL_stories.PeerStories x = this.a.x(this.c);
+        if (x == null || x.stories == null) {
             return;
         }
-        int measuredWidth = this.a > 0 ? (getMeasuredWidth() - this.b) / (this.a - 1) : 0;
-        int i7 = 0;
-        for (int i8 = 0; i8 < getChildCount(); i8++) {
-            View childAt2 = getChildAt(i8);
-            if (childAt2.getVisibility() != 8) {
-                int i9 = i7 * measuredWidth;
-                childAt2.layout(i9, 0, childAt2.getMeasuredWidth() + i9, childAt2.getMeasuredHeight());
-                i7++;
-            }
+        int i = 0;
+        while (i < x.stories.size()) {
+            i = nf4.g(x.stories.get(i).id, i, 1, arrayList);
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = 0;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            if (getChildAt(i3).getVisibility() != 8) {
-                this.a++;
-            }
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
         }
-        this.b = gl.M(this.d);
-        this.c = ((size / getChildCount()) - this.b) / 2;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            if (getChildAt(i5).getVisibility() != 8) {
-                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, TLObject.FLAG_30), i2);
-                if (getChildAt(i5).getMeasuredHeight() > i4) {
-                    i4 = getChildAt(i5).getMeasuredHeight();
+        if (z) {
+            this.e = true;
+            c();
+        } else {
+            this.e = false;
+            gl.r(this.f);
+            ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+            this.d = 0;
+        }
+    }
+
+    public final void c() {
+        if (this.e) {
+            long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+            if (currentTimeMillis > 0) {
+                hxb hxbVar = this.f;
+                gl.r(hxbVar);
+                gl.e3(hxbVar, currentTimeMillis);
+                return;
+            }
+            if (this.d == 0) {
+                TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
+                a(tL_stories_getStoriesViews.id);
+                if (!tL_stories_getStoriesViews.id.isEmpty()) {
+                    int i = this.b;
+                    tL_stories_getStoriesViews.peer = fg7.s1(i).j1(this.c);
+                    this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new gxa(this, tL_stories_getStoriesViews, (byte) 22));
+                    return;
                 }
             }
+            this.d = 0;
+            this.e = false;
         }
-        setMeasuredDimension(size, Math.max(i4, gl.M(80.0f)));
     }
 
-    public void setChildSize(int i) {
-        this.d = i;
-    }
-
-    public void setUseStartPadding(boolean z) {
-        this.e = z;
+    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        byte b = 0;
+        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
+            long j = this.c;
+            ebb ebbVar = this.a;
+            TL_stories.PeerStories x = ebbVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
+                        }
+                    }
+                }
+                qbb qbbVar = ebbVar.k;
+                qbbVar.b.a.c(new obb(qbbVar, x, b));
+                return true;
+            }
+        }
+        return false;
     }
 }

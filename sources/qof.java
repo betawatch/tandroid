@@ -1,29 +1,58 @@
 // default package
 
-import android.content.Context;
 import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qof {
-    public static WeakReference b;
-    public final oc4 a;
+public final class qof implements ixd {
+    public final WeakReference a;
+    public final cnf b = new cnf(this);
 
-    public qof(Context context) {
-        this.a = new oc4(context, l3e.a, vn.g, new lof((byte) 19));
+    public qof(qhf qhfVar) {
+        this.a = new WeakReference(qhfVar);
     }
 
-    public static synchronized qof a(LaunchActivity launchActivity) {
-        qof qofVar;
-        synchronized (qof.class) {
-            WeakReference weakReference = b;
-            qofVar = weakReference == null ? null : (qof) weakReference.get();
-            if (qofVar == null) {
-                qofVar = new qof(launchActivity.getApplicationContext());
-                b = new WeakReference(qofVar);
-            }
+    @Override // ixd
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        qhf qhfVar = (qhf) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (!cancel || qhfVar == null) {
+            return cancel;
         }
-        return qofVar;
+        qhfVar.a = null;
+        qhfVar.b = null;
+        qhfVar.c.i(null);
+        return true;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof q3e;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

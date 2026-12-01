@@ -6,17 +6,17 @@ import android.text.TextUtils;
 import android.widget.FrameLayout;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class f6 extends FrameLayout implements pf9 {
-    public final ysb a;
+public abstract class f6 extends FrameLayout implements qf9 {
+    public final atb a;
     public final wj4 b;
-    public final qf9 c;
+    public final rf9 c;
 
-    public f6(Context context, ysb ysbVar, wj4 wj4Var) {
+    public f6(Context context, atb atbVar, wj4 wj4Var) {
         super(context);
-        this.c = new qf9(this, q53.h, 350L);
-        this.a = ysbVar;
+        this.c = new rf9(this, q53.h, 350L);
+        this.a = atbVar;
         this.b = wj4Var;
     }
 
@@ -24,9 +24,9 @@ public abstract class f6 extends FrameLayout implements pf9 {
         boolean z2;
         CharSequence charSequence2;
         boolean isEmpty = TextUtils.isEmpty(charSequence);
-        qf9 qf9Var = this.c;
+        rf9 rf9Var = this.c;
         if (isEmpty) {
-            qf9Var.a.m(null, true);
+            rf9Var.a.m(null, true);
             return;
         }
         int indexOf = TextUtils.indexOf(charSequence, "...");
@@ -41,18 +41,18 @@ public abstract class f6 extends FrameLayout implements pf9 {
             charSequence2 = charSequence;
         }
         e6 e6Var = new e6(this, getContext());
-        int i = ctb.Xl;
-        ysb ysbVar = this.a;
-        aub.X(e6Var, i, ysbVar);
-        aub.G(e6Var, i, ysbVar);
+        int i = etb.Xl;
+        atb atbVar = this.a;
+        cub.X(e6Var, i, atbVar);
+        cub.G(e6Var, i, atbVar);
         e6Var.setTextSize(1, 14.0f);
         e6Var.setAlpha(0.0f);
         e6Var.setText(charSequence2);
         if (z2) {
             wj4Var.e(e6Var);
         }
-        addView(e6Var, uxe.c(-2.0f, -2));
-        qf9Var.h(e6Var, true);
+        addView(e6Var, vxe.c(-2.0f, -2));
+        rf9Var.h(e6Var, true);
     }
 
     public final void b() {
@@ -60,14 +60,14 @@ public abstract class f6 extends FrameLayout implements pf9 {
         while (it.hasNext()) {
             ca6 ca6Var = (ca6) it.next();
             e6 e6Var = (e6) ca6Var.a;
-            int i = ctb.Xl;
-            ysb ysbVar = this.a;
-            e6Var.setTextColor(ctb.v0(i, ysbVar));
-            ((e6) ca6Var.a).setLinkTextColor(ctb.v0(i, ysbVar));
+            int i = etb.Xl;
+            atb atbVar = this.a;
+            e6Var.setTextColor(etb.v0(i, atbVar));
+            ((e6) ca6Var.a).setLinkTextColor(etb.v0(i, atbVar));
         }
     }
 
-    public void e(qf9 qf9Var) {
+    public void e(rf9 rf9Var) {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
             ca6 ca6Var = (ca6) it.next();
@@ -86,7 +86,7 @@ public abstract class f6 extends FrameLayout implements pf9 {
         return this.c.a.d.c.a;
     }
 
-    @Override // pf9
+    @Override // qf9
     public final void d() {
     }
 }

@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class fy1 extends lp0 {
     public boolean s;
@@ -18,7 +18,7 @@ public final class fy1 extends lp0 {
         Paint paint = new Paint(1);
         this.d = paint;
         this.f = true;
-        this.b = new c59((byte) 3);
+        this.b = new e59((byte) 3);
         eu euVar = new eu((byte) 1, context, (Object) this);
         this.c = euVar;
         euVar.setOverScrollMode(2);
@@ -26,7 +26,7 @@ public final class fy1 extends lp0 {
         euVar.setClipToOutline(true);
         euVar.j(new y(this, (byte) 7));
         addView(euVar);
-        paint.setColor(ctb.w0(null, ctb.zj, false));
+        paint.setColor(etb.w0(null, etb.zj, false));
         ul0 ul0Var = this.r;
         if (ul0Var != null) {
             ul0Var.updateColors();
@@ -43,6 +43,6 @@ public final class fy1 extends lp0 {
             return;
         }
         this.s = true;
-        this.w.u2();
+        this.w.v2();
     }
 }

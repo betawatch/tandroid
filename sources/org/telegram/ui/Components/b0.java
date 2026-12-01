@@ -26,7 +26,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class b0 extends FrameLayout {
     public LinearGradient E;
@@ -73,7 +73,7 @@ public final class b0 extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(context);
         this.a = linearLayout;
         linearLayout.setOrientation(0);
-        addView(linearLayout, uxe.e(-2, -2, 49));
+        addView(linearLayout, vxe.e(-2, -2, 49));
         int i = 0;
         while (i < 4) {
             this.n[i] = new EditTextBoldCursor(context);
@@ -84,7 +84,7 @@ public final class b0 extends FrameLayout {
             this.n[i].setCursorWidth(1.5f);
             this.n[i].setTextSize(1, 18.0f);
             this.n[i].setBackground(null);
-            aub.F(this.n[i], ctb.u5, ctb.v5, ctb.q7, null);
+            cub.F(this.n[i], etb.u5, etb.v5, etb.q7, null);
             this.n[i].setMaxLines(1);
             this.n[i].setTag(Integer.valueOf(i));
             this.n[i].setGravity(17);
@@ -100,7 +100,7 @@ public final class b0 extends FrameLayout {
             byte b = 5;
             this.n[i].setImeOptions((i == 3 ? 6 : 5) | TLObject.FLAG_28);
             this.n[i].setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
-            this.a.addView(this.n[i], uxe.k(0.0f, 0.0f, i != 3 ? 16.0f : 0.0f, 0.0f, 55, 36));
+            this.a.addView(this.n[i], vxe.k(0.0f, 0.0f, i != 3 ? 16.0f : 0.0f, 0.0f, 55, 36));
             this.n[i].addTextChangedListener(new a0(this, i));
             this.n[i].setOnEditorActionListener(new lh(b));
             i++;
@@ -220,7 +220,7 @@ public final class b0 extends FrameLayout {
         }
         paint.setShader(linearGradient2);
         canvas.drawRect(i10, f3, M + i10, f4, paint);
-        a(canvas, i10 + i9, (int) of4.A(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
+        a(canvas, i10 + i9, (int) nf4.A(1.0f, this.w, f5, f3), (Color.HSVToColor(fArr) & 16777215) | (((int) (this.w * 255.0f)) << 24));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -240,7 +240,7 @@ public final class b0 extends FrameLayout {
         int[] iArr = new int[13];
         float[] fArr = {0.0f, 1.0f, 1.0f};
         for (int i7 = 0; i7 < 13; i7++) {
-            fArr[0] = ((i7 * 30) + nr7.J2) % 360;
+            fArr[0] = ((i7 * 30) + or7.J2) % 360;
             iArr[i7] = Color.HSVToColor(fArr);
         }
         iArr[12] = iArr[0];
@@ -356,11 +356,11 @@ public final class b0 extends FrameLayout {
                             int b = b();
                             i3 = 0;
                             while (i3 < themeEditorView.e.size()) {
-                                int i13 = ((cub) themeEditorView.e.get(i3)).e;
-                                if ((i3 == 0 && i13 == ctb.Ee) || i13 == ctb.Fe || i13 == ctb.Ge || i13 == ctb.He || i13 == ctb.d6 || i13 == ctb.a7) {
+                                int i13 = ((eub) themeEditorView.e.get(i3)).e;
+                                if ((i3 == 0 && i13 == etb.Ee) || i13 == etb.Fe || i13 == etb.Ge || i13 == etb.He || i13 == etb.d6 || i13 == etb.a7) {
                                     b |= -16777216;
                                 }
-                                ((cub) themeEditorView.e.get(i3)).e(b, z6, true);
+                                ((eub) themeEditorView.e.get(i3)).e(b, z6, true);
                                 i3++;
                                 z6 = false;
                             }

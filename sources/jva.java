@@ -1,32 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public abstract class jva {
-    public static final /* synthetic */ int a = 0;
+import android.graphics.Paint;
 
-    static {
-        Object bj9Var;
-        Object bj9Var2;
-        Exception exc = new Exception();
-        String simpleName = k9d.class.getSimpleName();
-        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
-        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
-        try {
-            bj9Var = ag0.class.getCanonicalName();
-        } catch (Throwable th) {
-            bj9Var = new bj9(th);
-        }
-        if (cj9.a(bj9Var) != null) {
-            bj9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
-        }
-        try {
-            bj9Var2 = jva.class.getCanonicalName();
-        } catch (Throwable th2) {
-            bj9Var2 = new bj9(th2);
-        }
-        if (cj9.a(bj9Var2) != null) {
-            bj9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public class jva extends r76 {
+    public jva(bl1 bl1Var) {
+        super(bl1Var, false, null);
+        this.c.setStyle(Paint.Style.FILL);
+        if (zf0.B1) {
+            this.c.setAntiAlias(false);
         }
     }
 }

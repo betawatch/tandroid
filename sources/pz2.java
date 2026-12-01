@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pz2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -21,10 +21,10 @@ public final /* synthetic */ class pz2 implements View.OnClickListener {
         vz2 vz2Var = this.b;
         switch (b) {
             case 0:
-                red redVar = vz2Var.b2;
-                if (redVar != null) {
+                sed sedVar = vz2Var.b2;
+                if (sedVar != null) {
                     ArrayList arrayList = new ArrayList(vz2Var.a2.keySet());
-                    b82 b82Var = (b82) redVar.a;
+                    b82 b82Var = (b82) sedVar.a;
                     ArrayList arrayList2 = b82Var.b1;
                     arrayList2.clear();
                     arrayList2.addAll(arrayList);
@@ -36,10 +36,10 @@ public final /* synthetic */ class pz2 implements View.OnClickListener {
                 vz2Var.dismiss();
                 break;
             case 1:
-                red redVar2 = vz2Var.b2;
-                if (redVar2 != null) {
+                sed sedVar2 = vz2Var.b2;
+                if (sedVar2 != null) {
                     ArrayList arrayList3 = new ArrayList(vz2Var.a2.keySet());
-                    b82 b82Var2 = (b82) redVar2.a;
+                    b82 b82Var2 = (b82) sedVar2.a;
                     ArrayList arrayList4 = b82Var2.b1;
                     arrayList4.clear();
                     arrayList4.addAll(arrayList3);

@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class v50 implements gv7 {
+public final class v50 implements hv7 {
     public static final v50 a = new v50();
-    public static final qc4 b = qc4.c("originAssociatedProductId");
+    public static final pc4 b = pc4.c("originAssociatedProductId");
 
-    @Override // u44
+    @Override // t44
     public final void a(Object obj, Object obj2) {
-        ((hv7) obj2).a(b, ((ea0) ((j94) obj)).a);
+        ((iv7) obj2).a(b, ((ea0) ((i94) obj)).a);
     }
 }

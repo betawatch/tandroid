@@ -6,14 +6,14 @@ import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class FirebaseInstallationsRegistrar implements ComponentRegistrar {
     private static final String LIBRARY_NAME = "fire-installations";
 
     /* JADX INFO: Access modifiers changed from: private */
     public static rk4 lambda$getComponents$0(tr2 tr2Var) {
-        return new qk4((ik4) tr2Var.a(ik4.class), tr2Var.c(ri5.class), (ExecutorService) tr2Var.f(new a59(yd0.class, ExecutorService.class)), new kda((Executor) tr2Var.f(new a59(zk0.class, Executor.class))));
+        return new qk4((ik4) tr2Var.a(ik4.class), tr2Var.c(qi5.class), (ExecutorService) tr2Var.f(new c59(yd0.class, ExecutorService.class)), new lda((Executor) tr2Var.f(new c59(zk0.class, Executor.class))));
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
@@ -22,15 +22,15 @@ public class FirebaseInstallationsRegistrar implements ComponentRegistrar {
         b.a = LIBRARY_NAME;
         b.a(wf3.b(ik4.class));
         byte b2 = 1;
-        b.a(new wf3(0, 1, ri5.class));
-        b.a(new wf3(new a59(yd0.class, ExecutorService.class), 1, 0));
-        b.a(new wf3(new a59(zk0.class, Executor.class), 1, 0));
+        b.a(new wf3(0, 1, qi5.class));
+        b.a(new wf3(new c59(yd0.class, ExecutorService.class), 1, 0));
+        b.a(new wf3(new c59(zk0.class, Executor.class), 1, 0));
         b.f = new kk4(b2);
         ir2 b3 = b.b();
-        qi5 qi5Var = new qi5((byte) 0);
-        hr2 b4 = ir2.b(qi5.class);
+        pi5 pi5Var = new pi5((byte) 0);
+        hr2 b4 = ir2.b(pi5.class);
         b4.e = true;
-        b4.f = new gr2(qi5Var, b2);
-        return Arrays.asList(b3, b4.b(), gye.a(LIBRARY_NAME, "19.1.2"));
+        b4.f = new gr2(pi5Var, b2);
+        return Arrays.asList(b3, b4.b(), hye.a(LIBRARY_NAME, "19.1.2"));
     }
 }

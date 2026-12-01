@@ -5,9 +5,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class oo2 implements lhc {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oo2 implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ to2 b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class oo2 implements lhc {
         this.b = to2Var;
     }
 
-    @Override // lhc
+    @Override // ohc
     public final void a(Object obj, Object obj2) {
         String M0;
         byte b = this.a;
@@ -24,14 +24,14 @@ public final /* synthetic */ class oo2 implements lhc {
         switch (b) {
             case 0:
                 ArrayList arrayList = (ArrayList) obj;
-                arrayList.add(fdc.l(0, to2Var.h));
-                fdc c = fdc.c(1, R.drawable.msg_groups_create, ve6.M0(2131751896, null));
+                arrayList.add(hdc.l(0, to2Var.h));
+                hdc c = hdc.c(1, R.drawable.msg_groups_create, ue6.M0(2131751896, null));
                 c.r = true;
                 arrayList.add(c);
-                arrayList.add(fdc.F(2, gl.M(14.0f)));
+                arrayList.add(hdc.F(2, gl.M(14.0f)));
                 ArrayList arrayList2 = to2Var.n;
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(fdc.u(3, ve6.M0(2131751926, null)));
+                    arrayList.add(hdc.u(3, ue6.M0(2131751926, null)));
                     ArrayList arrayList3 = to2Var.n;
                     int size = arrayList3.size();
                     int i = 0;
@@ -40,14 +40,14 @@ public final /* synthetic */ class oo2 implements lhc {
                         i++;
                         TLRPC.Chat chat = (TLRPC.Chat) obj3;
                         TLRPC.ChatFull N0 = to2Var.getMessagesController().N0(chat.id);
-                        fdc x = fdc.x(chat);
+                        hdc x = hdc.x(chat);
                         long j = chat.id;
                         x.d = (int) (j ^ (j >>> 32));
                         if (N0 != null) {
                             ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
-                            M0 = ve6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
+                            M0 = ue6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
                         } else {
-                            M0 = ve6.M0(2131748525, null);
+                            M0 = ue6.M0(2131748525, null);
                         }
                         x.n = M0;
                         arrayList.add(x);

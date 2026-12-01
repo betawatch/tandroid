@@ -4,14 +4,14 @@ import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class er1 extends g92 {
     public final /* synthetic */ ov1 B0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public er1(ov1 ov1Var, Context context, ov1 ov1Var2, boolean z, ysb ysbVar) {
-        super(context, ov1Var2, z, ysbVar);
+    public er1(ov1 ov1Var, Context context, ov1 ov1Var2, boolean z, atb atbVar) {
+        super(context, ov1Var2, z, atbVar);
         this.B0 = ov1Var;
     }
 
@@ -26,7 +26,7 @@ public final class er1 extends g92 {
         if (z || ov1Var.k0 == null || ov1Var.H3) {
             return false;
         }
-        return !ov1Var.i8() || ov1Var.x4;
+        return !ov1Var.j8() || ov1Var.x4;
     }
 
     @Override // g92
@@ -48,7 +48,7 @@ public final class er1 extends g92 {
     @Override // g92
     public final void f() {
         ov1 ov1Var = this.B0;
-        ov1Var.Aa(ov1Var.h8() ? "" : null);
+        ov1Var.Ba(ov1Var.i8() ? "" : null);
     }
 
     @Override // g92

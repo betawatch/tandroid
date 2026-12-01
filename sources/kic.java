@@ -1,96 +1,70 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.media.AudioRecordingConfiguration;
-import java.io.InputStream;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kic implements Vector.TLDeserializer, ed, jk0, c1d {
-    public final /* synthetic */ byte a;
+public final class kic implements z3a {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
 
-    public /* synthetic */ kic(byte b) {
-        this.a = b;
+    public kic(long[] jArr, long[] jArr2, long j, long j2, long j3) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = b0f.a(j3 - j2, j);
     }
 
-    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration c(Object obj) {
-        return (AudioRecordingConfiguration) obj;
+    @Override // z3a
+    public final long a() {
+        return this.e;
     }
 
-    public static /* synthetic */ void d() {
-        throw new ClassCastException();
+    @Override // z3a
+    public final long b() {
+        return this.d;
     }
 
-    public static /* synthetic */ void e(Object obj, String str) {
-        throw new RuntimeException(str + obj);
+    @Override // u3a
+    public final boolean c() {
+        return true;
     }
 
-    public static /* synthetic */ void f(String str) {
-        throw new UnsupportedOperationException(str);
+    @Override // u3a
+    public final boolean d() {
+        return false;
     }
 
-    public static /* synthetic */ void g(String str, Throwable th) {
-        throw new RuntimeException(str, th);
-    }
-
-    public static /* synthetic */ void h(StringBuilder sb, Object obj) {
-        sb.append(obj);
-        throw new IllegalStateException(sb.toString());
-    }
-
-    @Override // jk0
-    public final Object a(Bitmap bitmap) {
-        int i = 0;
-        switch (this.a) {
-            case 6:
-                if (bitmap == null || bitmap.isRecycled()) {
-                    return null;
-                }
-                Bitmap E = Utilities.E(Math.max(bitmap.getWidth() / 90.0f, bitmap.getHeight() / 120.0f), bitmap);
-                E.setHasAlpha(false);
-                return E;
-            case 7:
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    int height = bitmap.getHeight();
-                    i = Utilities.averageBitmapColor(bitmap, 0, (height * 9) / 10, bitmap.getWidth(), height);
-                    break;
-                }
-                break;
-            default:
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    i = Utilities.averageBitmapColor(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight() / 10);
-                    break;
-                }
-                break;
+    @Override // u3a
+    public final t3a e(long j) {
+        long[] jArr = this.a;
+        int f = mhc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.b;
+        w3a w3aVar = new w3a(j2, jArr2[f]);
+        if (j2 >= j || f == jArr.length - 1) {
+            return new t3a(w3aVar, w3aVar);
         }
-        return Integer.valueOf(i);
+        int i = f + 1;
+        return new t3a(w3aVar, new w3a(jArr[i], jArr2[i]));
     }
 
-    @Override // c1d
-    public final InputStream b() {
-        return a.b.getResources().openRawResource(R.raw.default_pattern);
+    @Override // z3a
+    public final long f(long j) {
+        return this.a[mhc.f(this.b, j, true)];
     }
 
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+    @Override // z3a
+    public final int g() {
+        return this.f;
     }
 
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        switch (this.a) {
-            case 5:
-                hdVar.dismiss();
-                break;
-            default:
-                hdVar.dismiss();
-                break;
-        }
+    @Override // u3a
+    public final long h() {
+        return this.c;
     }
 }

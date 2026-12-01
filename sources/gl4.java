@@ -3,9 +3,9 @@
 import android.content.Context;
 import java.io.File;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gl4 implements rt4 {
+public final /* synthetic */ class gl4 implements qt4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
 
@@ -14,17 +14,17 @@ public final /* synthetic */ class gl4 implements rt4 {
         this.b = context;
     }
 
-    @Override // rt4
+    @Override // qt4
     public final Object invoke() {
         byte b = this.a;
         Context context = this.b;
         switch (b) {
             case 0:
-                File a = ine.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                File a = jne.a(context, "firebaseSessions/sessionConfigsDataStore.data");
                 hl4.b(a);
                 return a;
             default:
-                File a2 = ine.a(context, "firebaseSessions/sessionDataStore.data");
+                File a2 = jne.a(context, "firebaseSessions/sessionDataStore.data");
                 hl4.b(a2);
                 return a2;
         }

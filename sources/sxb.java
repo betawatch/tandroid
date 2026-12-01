@@ -1,24 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class sxb {
-    public final String c;
-    public int d;
-    public final /* synthetic */ txb e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
+public final class sxb extends dz9 implements Runnable {
+    public final long f;
 
-    public sxb(txb txbVar, String str) {
-        this.e = txbVar;
-        this.c = str;
-        txbVar.a++;
+    public sxb(long j, dy2 dy2Var) {
+        super(dy2Var, dy2Var.getContext());
+        this.f = j;
     }
 
-    public String toString() {
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        sb.append(this.b < 0 ? "not done" : sw6.q(new StringBuilder(), this.b - this.a, "ms"));
-        return sb.toString();
+    @Override // c2, uy5
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        aoe.b(this.d);
+        i(new rxb("Timed out waiting for " + this.f + " ms", this));
     }
 }

@@ -1,48 +1,6 @@
 // default package
 
-import android.util.SparseBooleanArray;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class mk8 {
-    public static final km4 b;
-    public static final km4 c;
-    public final z31 a;
-
-    static {
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            x1f.p(!false);
-            sparseBooleanArray.append(i, true);
-        }
-        x1f.p(!false);
-        b = new km4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            x1f.p(!false);
-            sparseBooleanArray2.append(i2, true);
-        }
-        x1f.p(!false);
-        c = new km4(sparseBooleanArray2);
-    }
-
-    public mk8(nk8 nk8Var) {
-        z31 z31Var = new z31();
-        this.a = z31Var;
-        z31Var.c(nk8Var.a);
-    }
-
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
-        }
-    }
-
-    public final nk8 b() {
-        return new nk8(this.a.f());
-    }
-
-    public mk8() {
-        this.a = new z31();
-    }
+public abstract class mk8 {
 }

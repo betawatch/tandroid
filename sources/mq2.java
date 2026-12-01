@@ -3,7 +3,7 @@
 import java.util.AbstractMap;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class mq2 implements Iterator {
     public final /* synthetic */ byte a = 0;
@@ -54,7 +54,7 @@ public abstract class mq2 implements Iterator {
                     ag.b();
                     break;
                 } else if (!hasNext()) {
-                    b95.m();
+                    a95.m();
                     break;
                 } else {
                     int i = this.c;
@@ -70,7 +70,7 @@ public abstract class mq2 implements Iterator {
                     ag.b();
                     break;
                 } else if (!hasNext()) {
-                    b95.m();
+                    a95.m();
                     break;
                 } else {
                     int i3 = this.c;
@@ -86,7 +86,7 @@ public abstract class mq2 implements Iterator {
                     ag.b();
                     break;
                 } else if (!hasNext()) {
-                    b95.m();
+                    a95.m();
                     break;
                 } else {
                     int i5 = this.c;
@@ -111,7 +111,7 @@ public abstract class mq2 implements Iterator {
                     ag.b();
                     break;
                 } else {
-                    x1f.o("no calls to next() since the last call to remove()", this.d >= 0);
+                    y1f.o("no calls to next() since the last call to remove()", this.d >= 0);
                     this.b += 32;
                     int i = this.d;
                     Object obj = oq2.w;
@@ -130,7 +130,7 @@ public abstract class mq2 implements Iterator {
                 } else {
                     int i4 = this.d;
                     if (!(i4 >= 0)) {
-                        qmb.g("no calls to next() since the last call to remove()");
+                        rmb.g("no calls to next() since the last call to remove()");
                         break;
                     } else {
                         this.b = i3 + 32;
@@ -152,7 +152,7 @@ public abstract class mq2 implements Iterator {
                 } else {
                     int i7 = this.d;
                     if (!(i7 >= 0)) {
-                        qmb.g("no calls to next() since the last call to remove()");
+                        rmb.g("no calls to next() since the last call to remove()");
                         break;
                     } else {
                         this.b = i6 + 32;

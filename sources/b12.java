@@ -8,7 +8,7 @@ import android.graphics.RectF;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class b12 extends View {
     public final /* synthetic */ byte a;
@@ -27,13 +27,13 @@ public final class b12 extends View {
             case 0:
                 super.draw(canvas);
                 j22 j22Var = this.b;
-                q15 q15Var = j22Var.c1;
-                if (q15Var != null) {
+                p15 p15Var = j22Var.c1;
+                if (p15Var != null) {
                     canvas.save();
                     canvas.translate(-getLeft(), -getTop());
                     j22Var.b4.a(canvas, j22Var.f3);
                     canvas.translate(getLeft(), getTop());
-                    q15Var.draw(canvas);
+                    p15Var.draw(canvas);
                     j22Var.d1.draw(canvas);
                     canvas.restore();
                     break;
@@ -64,16 +64,16 @@ public final class b12 extends View {
                 TextPaint textPaint = j22Var.S1;
                 int max = Math.max(gl.M(16.0f) + ((int) Math.ceil(textPaint.measureText(format))), gl.M(24.0f));
                 int measuredWidth = getMeasuredWidth() / 2;
-                int i = ctb.C5;
-                ysb ysbVar = j22Var.a;
-                textPaint.setColor(yn2.o(ctb.v0(i, ysbVar), (int) (((j22Var.e2 * 0.42d) + 0.58d) * Color.alpha(r6))));
+                int i = etb.C5;
+                atb atbVar = j22Var.a;
+                textPaint.setColor(yn2.o(etb.v0(i, atbVar), (int) (((j22Var.e2 * 0.42d) + 0.58d) * Color.alpha(r6))));
                 Paint paint = j22Var.U1;
-                paint.setColor(ctb.v0(ctb.h5, ysbVar));
+                paint.setColor(etb.v0(etb.h5, atbVar));
                 RectF rectF = j22Var.T1;
                 int i2 = max / 2;
                 rectF.set(measuredWidth - i2, 0.0f, i2 + measuredWidth, getMeasuredHeight());
                 canvas.drawRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), paint);
-                paint.setColor(ctb.v0(ctb.W9, ysbVar));
+                paint.setColor(etb.v0(etb.W9, atbVar));
                 rectF.set(gl.M(2.0f) + r8, gl.M(2.0f), r4 - gl.M(2.0f), getMeasuredHeight() - gl.M(2.0f));
                 canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), paint);
                 canvas.drawText(format, measuredWidth - (r3 / 2), gl.M(16.2f), textPaint);

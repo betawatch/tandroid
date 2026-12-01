@@ -11,22 +11,22 @@ import android.util.AttributeSet;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class ip extends ImageButton {
-    public final pw4 a;
+    public final ow4 a;
     public final jp b;
     public boolean c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ip(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        byb.a(context);
+        dyb.a(context);
         this.c = false;
-        ewb.a(getContext(), this);
-        pw4 pw4Var = new pw4(this);
-        this.a = pw4Var;
-        pw4Var.h(attributeSet, i);
+        gwb.a(getContext(), this);
+        ow4 ow4Var = new ow4(this);
+        this.a = ow4Var;
+        ow4Var.h(attributeSet, i);
         jp jpVar = new jp(this);
         this.b = jpVar;
         jpVar.t(attributeSet, i);
@@ -35,9 +35,9 @@ public class ip extends ImageButton {
     @Override // android.widget.ImageView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.b();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.b();
         }
         jp jpVar = this.b;
         if (jpVar != null) {
@@ -46,37 +46,37 @@ public class ip extends ImageButton {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            return pw4Var.f();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            return ow4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            return pw4Var.g();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            return ow4Var.g();
         }
         return null;
     }
 
     public ColorStateList getSupportImageTintList() {
-        l44 l44Var;
+        k44 k44Var;
         jp jpVar = this.b;
-        if (jpVar == null || (l44Var = (l44) jpVar.d) == null) {
+        if (jpVar == null || (k44Var = (k44) jpVar.d) == null) {
             return null;
         }
-        return (ColorStateList) l44Var.c;
+        return (ColorStateList) k44Var.c;
     }
 
     public PorterDuff.Mode getSupportImageTintMode() {
-        l44 l44Var;
+        k44 k44Var;
         jp jpVar = this.b;
-        if (jpVar == null || (l44Var = (l44) jpVar.d) == null) {
+        if (jpVar == null || (k44Var = (k44) jpVar.d) == null) {
             return null;
         }
-        return (PorterDuff.Mode) l44Var.d;
+        return (PorterDuff.Mode) k44Var.d;
     }
 
     @Override // android.widget.ImageView, android.view.View
@@ -87,18 +87,18 @@ public class ip extends ImageButton {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.i();
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.j(i);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.j(i);
         }
     }
 
@@ -141,9 +141,9 @@ public class ip extends ImageButton {
         jp jpVar = this.b;
         ImageView imageView = (ImageView) jpVar.c;
         if (i != 0) {
-            Drawable a = vwd.a(imageView.getContext(), i);
+            Drawable a = wwd.a(imageView.getContext(), i);
             if (a != null) {
-                ks3.a(a);
+                js3.a(a);
             }
             imageView.setImageDrawable(a);
         } else {
@@ -162,29 +162,29 @@ public class ip extends ImageButton {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.p(colorStateList);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        pw4 pw4Var = this.a;
-        if (pw4Var != null) {
-            pw4Var.q(mode);
+        ow4 ow4Var = this.a;
+        if (ow4Var != null) {
+            ow4Var.q(mode);
         }
     }
 
     public void setSupportImageTintList(ColorStateList colorStateList) {
         jp jpVar = this.b;
         if (jpVar != null) {
-            l44 l44Var = (l44) jpVar.d;
-            if (l44Var == null) {
-                l44Var = new l44();
-                jpVar.d = l44Var;
+            k44 k44Var = (k44) jpVar.d;
+            if (k44Var == null) {
+                k44Var = new k44();
+                jpVar.d = k44Var;
             }
-            l44Var.c = colorStateList;
-            l44Var.b = true;
+            k44Var.c = colorStateList;
+            k44Var.b = true;
             jpVar.d();
         }
     }
@@ -192,13 +192,13 @@ public class ip extends ImageButton {
     public void setSupportImageTintMode(PorterDuff.Mode mode) {
         jp jpVar = this.b;
         if (jpVar != null) {
-            l44 l44Var = (l44) jpVar.d;
-            if (l44Var == null) {
-                l44Var = new l44();
-                jpVar.d = l44Var;
+            k44 k44Var = (k44) jpVar.d;
+            if (k44Var == null) {
+                k44Var = new k44();
+                jpVar.d = k44Var;
             }
-            l44Var.d = mode;
-            l44Var.a = true;
+            k44Var.d = mode;
+            k44Var.a = true;
             jpVar.d();
         }
     }

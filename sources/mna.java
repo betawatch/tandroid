@@ -2,7 +2,7 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class mna extends yc2 {
     public final /* synthetic */ byte Md = 1;
@@ -36,7 +36,7 @@ public final class mna extends yc2 {
         return false;
     }
 
-    public /* synthetic */ mna(Context context, int i, boolean z, v07 v07Var, ysb ysbVar) {
-        super(context, i, z, v07Var, ysbVar);
+    public /* synthetic */ mna(Context context, int i, boolean z, u07 u07Var, atb atbVar) {
+        super(context, i, z, u07Var, atbVar);
     }
 }

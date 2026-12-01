@@ -1,23 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qxb extends cz9 implements Runnable {
-    public final long f;
+public final class qxb extends wq4 {
+    public final iw6 f;
 
-    public qxb(long j, dy2 dy2Var) {
-        super(dy2Var, dy2Var.getContext());
-        this.f = j;
+    public qxb(exb exbVar, iw6 iw6Var) {
+        super(exbVar);
+        this.f = iw6Var;
     }
 
-    @Override // c2, vy5
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        zne.b(this.d);
-        i(new pxb("Timed out waiting for " + this.f + " ms", this));
+    @Override // wq4, exb
+    public final dxb m(int i, dxb dxbVar, long j) {
+        super.m(i, dxbVar, j);
+        iw6 iw6Var = this.f;
+        dxbVar.b = iw6Var;
+        dw6 dw6Var = iw6Var.b;
+        return dxbVar;
     }
 }

@@ -1,0 +1,48 @@
+// default package
+
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class x2d {
+    public vh2 a;
+    public hd b;
+    public TextView c;
+
+    public static void a(Context context, vhc vhcVar, Runnable runnable) {
+        x2d x2dVar = new x2d();
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+        String M0 = ue6.M0(2131743838, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M0;
+        LinearLayout i = nm9.i(context, 1);
+        TextView textView = new TextView(context);
+        textView.setLetterSpacing(0.025f);
+        cub.X(textView, etb.j5, null);
+        textView.setTextSize(1, 14.0f);
+        i.addView(textView, vxe.t(-1, -2, 0, 24, 0, 24, 0));
+        vh2 vh2Var = new vh2(1, null, context);
+        x2dVar.a = vh2Var;
+        vh2Var.getTextView().getLayoutParams().width = -1;
+        x2dVar.a.getTextView().setTextSize(1, 14.0f);
+        i.addView(x2dVar.a, vxe.t(-1, 48, 3, 8, 0, 8, 0));
+        boolean[] zArr = new boolean[1];
+        textView.setText(gl.T2(ue6.M0(2131752892, null)));
+        x2dVar.a.e(gl.O2(ue6.M0(2131752893, null), -1, 0, new lg1(context, (byte) 28), null), "", false, false, false);
+        alertDialog$Builder.n(i);
+        alertDialog$Builder.j(ue6.M0(2131751728, null), new de((byte) 1, vhcVar, zArr));
+        alertDialog$Builder.g(ue6.M0(2131752562, null), new nic((byte) 10));
+        x2dVar.b = hdVar;
+        hdVar.show();
+        TextView textView2 = (TextView) x2dVar.b.c(-1);
+        x2dVar.c = textView2;
+        textView2.setEnabled(false);
+        x2dVar.c.setAlpha(0.5f);
+        x2dVar.a.setOnClickListener(new w2d(x2dVar, (byte) 0));
+        x2dVar.a.setBackground(etb.f0(etb.w0(null, etb.i6, false), 7, -1));
+        x2dVar.b.setOnDismissListener(new vf(zArr, runnable));
+    }
+}

@@ -1,38 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class bz6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fo3 b;
-    public final /* synthetic */ iy6 c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ dz6 e;
+public final class bz6 {
+    public final hy6 a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public /* synthetic */ bz6(dz6 dz6Var, fo3 fo3Var, iy6 iy6Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.e = dz6Var;
-        this.b = fo3Var;
-        this.c = iy6Var;
-        this.d = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        iy6 iy6Var = this.c;
-        dz6 dz6Var = this.e;
-        fo3 fo3Var = this.b;
-        switch (b) {
-            case 0:
-                fo3Var.N(dz6Var, iy6Var, arrayList);
-                break;
-            default:
-                fo3Var.N(dz6Var, iy6Var, arrayList);
-                break;
-        }
+    public bz6(hy6 hy6Var, int i, boolean z, boolean z2, boolean z3) {
+        this.a = hy6Var;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

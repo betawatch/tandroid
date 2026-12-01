@@ -14,9 +14,9 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class lo0 extends zy0 implements jr7 {
+public final class lo0 extends zy0 implements kr7 {
     public final ArrayList O1;
     public final List P1;
     public final List Q1;
@@ -37,7 +37,7 @@ public final class lo0 extends zy0 implements jr7 {
     public int f2;
     public long g2;
     public final n8 h2;
-    public u07 i2;
+    public t07 i2;
     public int j2;
     public kn0 k2;
     public final TL_stories.PrepaidGiveaway l2;
@@ -61,7 +61,7 @@ public final class lo0 extends zy0 implements jr7 {
         int i = ao0.w;
         this.Y1 = 2;
         this.Z1 = 0;
-        int i2 = s28.w;
+        int i2 = t28.w;
         this.a2 = 0;
         this.c2 = 12;
         long time = new Date().getTime() + 259200000;
@@ -99,22 +99,22 @@ public final class lo0 extends zy0 implements jr7 {
         fd3Var.C = false;
         fd3Var.m = false;
         this.j1.setItemAnimator(fd3Var);
-        tb9 tb9Var = this.j1;
+        ub9 ub9Var = this.j1;
         int i5 = this.s0;
-        tb9Var.setPadding(i5, 0, i5, gl.M(68.0f));
+        ub9Var.setPadding(i5, 0, i5, gl.M(68.0f));
         this.j1.setOnScrollListener(new ko0());
         this.j1.setOnItemClickListener(new l0(this, eVar, (byte) 1));
         TLRPC.Chat M0 = fg7.s1(this.a).M0(Long.valueOf(-j));
         this.S1 = M0;
         vm0 vm0Var = this.X1;
         ArrayList arrayList = this.O1;
-        tb9 tb9Var2 = this.j1;
+        ub9 ub9Var2 = this.j1;
         do0 do0Var = new do0(this);
         do0 do0Var2 = new do0(this);
         do0 do0Var3 = new do0(this);
         vm0Var.e = arrayList;
         vm0Var.w = M0;
-        vm0Var.f = tb9Var2;
+        vm0Var.f = ub9Var2;
         vm0Var.h = do0Var;
         vm0Var.n = do0Var2;
         vm0Var.s = do0Var3;
@@ -123,13 +123,13 @@ public final class lo0 extends zy0 implements jr7 {
         this.h2 = n8Var;
         n8Var.setOnClickListener(new jo0(this, prepaidGiveaway, j, eVar));
         Z0(false);
-        this.b.addView(n8Var, uxe.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(n8Var, vxe.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         zn0.l(this.a, M0, new eo0(this, b));
-        nr7.f(this.a).b(this, nr7.y3);
+        or7.f(this.a).b(this, or7.y3);
     }
 
     @Override // zy0
-    public final sb9 B0(tb9 tb9Var) {
+    public final tb9 B0(ub9 ub9Var) {
         vm0 vm0Var = new vm0(this.H0);
         this.X1 = vm0Var;
         return vm0Var;
@@ -139,7 +139,7 @@ public final class lo0 extends zy0 implements jr7 {
     public final CharSequence E0() {
         int i = this.Z1;
         int i2 = ao0.w;
-        return i == 1 ? ve6.M0(2131749461, null) : ve6.a0("BoostingStartGiveaway", null, 2131753178, new Object[0]);
+        return i == 1 ? ue6.M0(2131749461, null) : ue6.a0("BoostingStartGiveaway", null, 2131753178, new Object[0]);
     }
 
     @Override // zy0
@@ -200,7 +200,7 @@ public final class lo0 extends zy0 implements jr7 {
     }
 
     public final TL_stars.TL_starsGiveawayOption W0(long j) {
-        ArrayList s = i2b.v(this.a, false).s();
+        ArrayList s = j2b.v(this.a, false).s();
         if (s == null) {
             return null;
         }
@@ -264,8 +264,8 @@ public final class lo0 extends zy0 implements jr7 {
         o51Var.setShowZero(true);
         o51Var.setEnabled(z2);
         o51Var.c(h, z);
-        o51Var.i(ve6.M0(2131749461, null), z, true);
-        aub.h(ctb.h5, n8Var.c, n8Var.b);
+        o51Var.i(ue6.M0(2131749461, null), z, true);
+        cub.h(etb.h5, n8Var.c, n8Var.b);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:127:0x0524  */
@@ -338,13 +338,13 @@ public final class lo0 extends zy0 implements jr7 {
         ArrayList arrayList5 = this.T1;
         if (i6 == 3) {
             if (!Y0()) {
-                String M0 = ve6.M0(2131753185, null);
+                String M0 = ue6.M0(2131753185, null);
                 int V0 = V0();
                 um0 um0Var5 = new um0(13, false);
                 um0Var5.c = M0;
                 um0Var5.i = V0;
                 arrayList.add(um0Var5);
-                ArrayList s = i2b.v(this.a, false).s();
+                ArrayList s = j2b.v(this.a, false).s();
                 ArrayList arrayList6 = new ArrayList();
                 if (s != null) {
                     for (int i7 = 0; i7 < s.size(); i7++) {
@@ -396,26 +396,26 @@ public final class lo0 extends zy0 implements jr7 {
                     arrayList.add(um0.d(null, 2, 1L, false, false));
                 }
                 um0Var5.i = V0();
-                arrayList.add(um0.c(ve6.M0(2131753184, null), false));
+                arrayList.add(um0.c(ue6.M0(2131753184, null), false));
                 List X0 = X0();
                 int i13 = this.f2;
                 if (i13 < 0 || i13 >= X0.size()) {
                     this.f2 = 0;
                 }
                 if (X0.size() > 1) {
-                    arrayList.add(um0.f(ve6.M0(2131753180, null)));
+                    arrayList.add(um0.f(ue6.M0(2131753180, null)));
                     List X02 = X0();
                     int i14 = this.f2;
                     um0 um0Var6 = new um0(5, false);
                     um0Var6.k = X02;
                     um0Var6.i = i14;
                     arrayList.add(um0Var6);
-                    arrayList.add(um0.c(ve6.M0(2131753179, null), false));
+                    arrayList.add(um0.c(ue6.M0(2131753179, null), false));
                 }
             } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
                 this.g2 = ((TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway).stars;
             }
-            arrayList.add(um0.f(ve6.M0(2131753543, null)));
+            arrayList.add(um0.f(ue6.M0(2131753543, null)));
             if (!Y0()) {
                 arrayList.add(um0.b(V0(), chat, false));
             } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
@@ -448,17 +448,17 @@ public final class lo0 extends zy0 implements jr7 {
             } else {
                 r103 = 0;
             }
-            arrayList.add(um0.c(ve6.M0(2131753538, null), r103));
-            arrayList.add(um0.f(ve6.M0(2131753521, null)));
-            int i16 = s28.w;
+            arrayList.add(um0.c(ue6.M0(2131753538, null), r103));
+            arrayList.add(um0.f(ue6.M0(2131753521, null)));
+            int i16 = t28.w;
             arrayList.add(um0.e(r103, this.a2, arrayList4, true));
             arrayList.add(um0.e(1, this.a2, arrayList4, r103));
-            arrayList.add(um0.c(ve6.M0(V ? 2131753536 : 2131753535, null), r103));
+            arrayList.add(um0.c(ue6.M0(V ? 2131753536 : 2131753535, null), r103));
         } else {
             String str2 = null;
             if (this.Z1 == 0) {
                 if (!Y0()) {
-                    String M02 = ve6.M0(2131753308, null);
+                    String M02 = ue6.M0(2131753308, null);
                     int V03 = V0();
                     um0 um0Var8 = new um0(13, false);
                     um0Var8.c = M02;
@@ -470,9 +470,9 @@ public final class lo0 extends zy0 implements jr7 {
                     um0Var9.i = i17;
                     arrayList.add(um0Var9);
                     str2 = null;
-                    arrayList.add(um0.c(ve6.M0(2131753537, null), false));
+                    arrayList.add(um0.c(ue6.M0(2131753537, null), false));
                 }
-                arrayList.add(um0.f(ve6.M0(2131753543, str2)));
+                arrayList.add(um0.f(ue6.M0(2131753543, str2)));
                 if (!Y0()) {
                     arrayList.add(um0.b(V0(), chat, false));
                 } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
@@ -505,16 +505,16 @@ public final class lo0 extends zy0 implements jr7 {
                 } else {
                     r10 = 0;
                 }
-                arrayList.add(um0.c(ve6.M0(2131753538, null), r10));
-                arrayList.add(um0.f(ve6.M0(2131753521, null)));
-                int i19 = s28.w;
+                arrayList.add(um0.c(ue6.M0(2131753538, null), r10));
+                arrayList.add(um0.f(ue6.M0(2131753521, null)));
+                int i19 = t28.w;
                 arrayList.add(um0.e(r10, this.a2, arrayList4, true));
                 arrayList.add(um0.e(1, this.a2, arrayList4, r10));
                 str2 = null;
-                arrayList.add(um0.c(ve6.M0(V ? 2131753536 : 2131753535, null), r10));
+                arrayList.add(um0.c(ue6.M0(V ? 2131753536 : 2131753535, null), r10));
             }
             if (!Y0()) {
-                arrayList.add(um0.f(ve6.M0(2131753522, str2)));
+                arrayList.add(um0.f(ue6.M0(2131753522, str2)));
                 int i20 = this.Z1;
                 int i21 = ao0.w;
                 ArrayList c = zn0.c(i20 == 0 ? U0() : arrayList3.size(), this.W1);
@@ -545,13 +545,13 @@ public final class lo0 extends zy0 implements jr7 {
             }
             if (!Y0()) {
                 b = 3;
-                arrayList.add(um0.c(gl.O2(ve6.M0(2131753172, null), ctb.Xc, 0, new co0(this, b), this.H0), true));
+                arrayList.add(um0.c(gl.O2(ue6.M0(2131753172, null), etb.Xc, 0, new co0(this, b), this.H0), true));
                 i = this.Y1;
                 int i28 = ao0.w;
                 if (i != b || this.Z1 == 0) {
-                    String M03 = ve6.M0(2131753469, null);
+                    String M03 = ue6.M0(2131753469, null);
                     boolean z6 = this.n2;
-                    int i29 = qlb.M;
+                    int i29 = rlb.M;
                     um0 um0Var12 = new um0(15, z6);
                     um0Var12.c = M03;
                     um0Var12.g = z6;
@@ -560,32 +560,32 @@ public final class lo0 extends zy0 implements jr7 {
                     if (this.n2) {
                         z3 = false;
                         str = null;
-                        arrayList.add(um0.c(ve6.M0(this.Y1 == 3 ? 2131753222 : 2131753470, null), false));
+                        arrayList.add(um0.c(ue6.M0(this.Y1 == 3 ? 2131753222 : 2131753470, null), false));
                     } else {
                         int U02 = Y0() ? prepaidGiveaway.quantity : U0();
                         z3 = false;
                         um0 um0Var13 = new um0(16, false);
                         um0Var13.i = U02;
                         arrayList.add(um0Var13);
-                        String G = ve6.G(this.c2, "BoldMonths", new Object[0]);
+                        String G = ue6.G(this.c2, "BoldMonths", new Object[0]);
                         int i30 = this.Y1;
                         String str4 = this.m2;
                         if (i30 == 3) {
                             boolean isEmpty = str4.isEmpty();
                             long j3 = this.g2;
                             if (isEmpty) {
-                                arrayList.add(um0.c(gl.T2(ve6.G((int) j3, "BoostingStarsGiveawayAdditionPrizeCountHint", new Object[0])), false));
+                                arrayList.add(um0.c(gl.T2(ue6.G((int) j3, "BoostingStarsGiveawayAdditionPrizeCountHint", new Object[0])), false));
                             } else {
-                                arrayList.add(um0.c(gl.T2(ve6.G((int) j3, "BoostingStarsGiveawayAdditionPrizeCountNameHint", Integer.valueOf(U02), this.m2)), false));
+                                arrayList.add(um0.c(gl.T2(ue6.G((int) j3, "BoostingStarsGiveawayAdditionPrizeCountNameHint", Integer.valueOf(U02), this.m2)), false));
                             }
                         } else if (str4.isEmpty()) {
-                            arrayList.add(um0.c(gl.T2(ve6.G(U02, "BoostingGiveawayAdditionPrizeCountHint", G)), false));
+                            arrayList.add(um0.c(gl.T2(ue6.G(U02, "BoostingGiveawayAdditionPrizeCountHint", G)), false));
                         } else {
-                            arrayList.add(um0.c(gl.T2(ve6.G(U02, "BoostingGiveawayAdditionPrizeCountNameHint", this.m2, G)), false));
+                            arrayList.add(um0.c(gl.T2(ue6.G(U02, "BoostingGiveawayAdditionPrizeCountNameHint", this.m2, G)), false));
                         }
                         str = null;
                     }
-                    arrayList.add(um0.f(ve6.M0(2131753523, str)));
+                    arrayList.add(um0.f(ue6.M0(2131753523, str)));
                     long j4 = this.d2;
                     um0 um0Var14 = new um0(10, z3);
                     um0Var14.h = j4;
@@ -593,30 +593,30 @@ public final class lo0 extends zy0 implements jr7 {
                     if (this.Y1 != 3) {
                         if (Y0()) {
                             r102 = 0;
-                            arrayList.add(um0.c(ve6.G(prepaidGiveaway.quantity, V ? "BoostingStarsChooseRandom" : "BoostingStarsChooseRandomGroup", ve6.G((int) this.g2, "BoostingStarsChooseRandomStars", new Object[0])), false));
+                            arrayList.add(um0.c(ue6.G(prepaidGiveaway.quantity, V ? "BoostingStarsChooseRandom" : "BoostingStarsChooseRandomGroup", ue6.G((int) this.g2, "BoostingStarsChooseRandomStars", new Object[0])), false));
                         } else {
                             r102 = 0;
-                            arrayList.add(um0.c(ve6.G(U0(), V ? "BoostingStarsChooseRandom" : "BoostingStarsChooseRandomGroup", ve6.G((int) this.g2, "BoostingStarsChooseRandomStars", new Object[0])), false));
+                            arrayList.add(um0.c(ue6.G(U0(), V ? "BoostingStarsChooseRandom" : "BoostingStarsChooseRandomGroup", ue6.G((int) this.g2, "BoostingStarsChooseRandomStars", new Object[0])), false));
                         }
                     } else {
                         r102 = 0;
                         r102 = 0;
                         if (Y0()) {
-                            arrayList.add(um0.c(ve6.G(prepaidGiveaway.quantity, V ? "BoostingChooseRandom" : "BoostingChooseRandomGroup", new Object[0]), false));
+                            arrayList.add(um0.c(ue6.G(prepaidGiveaway.quantity, V ? "BoostingChooseRandom" : "BoostingChooseRandomGroup", new Object[0]), false));
                         } else {
-                            arrayList.add(um0.c(ve6.G(U0(), V ? "BoostingChooseRandom" : "BoostingChooseRandomGroup", new Object[0]), false));
+                            arrayList.add(um0.c(ue6.G(U0(), V ? "BoostingChooseRandom" : "BoostingChooseRandomGroup", new Object[0]), false));
                         }
                     }
-                    String M04 = ve6.M0(2131753353, null);
+                    String M04 = ue6.M0(2131753353, null);
                     um0 um0Var15 = new um0(15, this.o2);
                     um0Var15.c = M04;
                     um0Var15.g = r102;
                     um0Var15.l = r102;
                     arrayList.add(um0Var15);
                     if (Y0()) {
-                        arrayList.add(um0.c(ve6.M0(2131753352, null), r102));
+                        arrayList.add(um0.c(ue6.M0(2131753352, null), r102));
                     } else {
-                        arrayList.add(um0.c(gl.O2(ve6.M0(2131753352, null).concat(this.Y1 != 3 ? "\n\n".concat(ve6.M0(2131753172, null)) : ""), ctb.Xc, 0, new co0(this, (byte) 4), this.H0), true));
+                        arrayList.add(um0.c(gl.O2(ue6.M0(2131753352, null).concat(this.Y1 != 3 ? "\n\n".concat(ue6.M0(2131753172, null)) : ""), etb.Xc, 0, new co0(this, (byte) 4), this.H0), true));
                     }
                 }
                 vm0Var = this.X1;
@@ -636,9 +636,9 @@ public final class lo0 extends zy0 implements jr7 {
         int i282 = ao0.w;
         if (i != b) {
         }
-        String M032 = ve6.M0(2131753469, null);
+        String M032 = ue6.M0(2131753469, null);
         boolean z62 = this.n2;
-        int i292 = qlb.M;
+        int i292 = rlb.M;
         um0 um0Var122 = new um0(15, z62);
         um0Var122.c = M032;
         um0Var122.g = z62;
@@ -646,14 +646,14 @@ public final class lo0 extends zy0 implements jr7 {
         arrayList.add(um0Var122);
         if (this.n2) {
         }
-        arrayList.add(um0.f(ve6.M0(2131753523, str)));
+        arrayList.add(um0.f(ue6.M0(2131753523, str)));
         long j42 = this.d2;
         um0 um0Var142 = new um0(10, z3);
         um0Var142.h = j42;
         arrayList.add(um0Var142);
         if (this.Y1 != 3) {
         }
-        String M042 = ve6.M0(2131753353, null);
+        String M042 = ue6.M0(2131753353, null);
         um0 um0Var152 = new um0(15, this.o2);
         um0Var152.c = M042;
         um0Var152.g = r102;
@@ -666,10 +666,10 @@ public final class lo0 extends zy0 implements jr7 {
         }
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        tb9 tb9Var;
-        if (i == nr7.y3 && (tb9Var = this.j1) != null && tb9Var.H) {
+        ub9 ub9Var;
+        if (i == or7.y3 && (ub9Var = this.j1) != null && ub9Var.H) {
             a1(true, true);
         }
     }
@@ -680,6 +680,6 @@ public final class lo0 extends zy0 implements jr7 {
         if (kn0Var != null) {
             kn0Var.run();
         }
-        nr7.f(this.a).n(this, nr7.y3);
+        or7.f(this.a).n(this, or7.y3);
     }
 }

@@ -2,18 +2,18 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ng9 extends pg9 implements p73 {
-    public final c4a f;
+    public final d4a f;
 
-    public ng9(kq4 kq4Var, pr5 pr5Var, c4a c4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(kq4Var, pr5Var, c4aVar, arrayList, arrayList2, arrayList3);
-        this.f = c4aVar;
+    public ng9(jq4 jq4Var, or5 or5Var, d4a d4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(jq4Var, or5Var, d4aVar, arrayList, arrayList2, arrayList3);
+        this.f = d4aVar;
     }
 
     @Override // p73
-    public final d79 A(long j) {
+    public final f79 A(long j) {
         return this.f.i(this, j);
     }
 
@@ -59,12 +59,12 @@ public final class ng9 extends pg9 implements p73 {
 
     @Override // p73
     public final long v(long j, long j2) {
-        c4a c4aVar = this.f;
-        if (c4aVar.f != null) {
+        d4a d4aVar = this.f;
+        if (d4aVar.f != null) {
             return -9223372036854775807L;
         }
-        long c = c4aVar.c(j, j2) + c4aVar.d(j, j2);
-        return (c4aVar.f(c, j) + c4aVar.h(c)) - c4aVar.i;
+        long c = d4aVar.c(j, j2) + d4aVar.d(j, j2);
+        return (d4aVar.f(c, j) + d4aVar.h(c)) - d4aVar.i;
     }
 
     @Override // pg9

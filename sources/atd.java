@@ -1,355 +1,270 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class atd extends qhd {
-    public static final atd n = new atd(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class atd implements iv7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final pc4 f = new pc4("key", m00.n(psb.q(rsd.class, new lqd(1))));
+    public static final pc4 g = new pc4("value", m00.n(psb.q(rsd.class, new lqd(2))));
+    public static final eid h = eid.f;
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final l19 d = new l19(this, (byte) 3);
 
-    public atd(Object obj, Object[] objArr, int i) {
-        super((byte) 3);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
+    public atd(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x01bc  */
-    /* JADX WARN: Type inference failed for: r16v10 */
-    /* JADX WARN: Type inference failed for: r16v11 */
-    /* JADX WARN: Type inference failed for: r16v12 */
-    /* JADX WARN: Type inference failed for: r16v13 */
-    /* JADX WARN: Type inference failed for: r16v4 */
-    /* JADX WARN: Type inference failed for: r4v6 */
-    /* JADX WARN: Type inference failed for: r4v8, types: [java.lang.Object[]] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static atd c(int i, Object[] objArr, jp jpVar) {
-        int i2;
-        boolean z;
-        int i3;
-        char c;
-        Object obj;
-        char c2;
-        short[] sArr;
-        boolean z2;
-        int i4;
-        ?? r16;
-        boolean z3;
-        boolean z4;
-        int i5 = i;
-        Object[] objArr2 = objArr;
-        if (i5 == 0) {
-            return n;
+    public static int j(pc4 pc4Var) {
+        rsd rsdVar = (rsd) pc4Var.b(rsd.class);
+        if (rsdVar != null) {
+            return rsdVar.zza();
         }
-        Object obj2 = null;
-        boolean z5 = false;
-        int i6 = 1;
-        if (i5 == 1) {
-            Objects.requireNonNull(objArr2[0]);
-            Objects.requireNonNull(objArr2[1]);
-            return new atd(null, objArr2, 1);
-        }
-        qaf.b(i5, objArr2.length >> 1);
-        char c3 = 2;
-        int max = Math.max(i5, 2);
-        if (max < 751619276) {
-            i2 = Integer.highestOneBit(max - 1) << 1;
-            while (i2 * 0.7d < max) {
-                i2 <<= 1;
-            }
-        } else {
-            i2 = TLObject.FLAG_30;
-            if (max >= 1073741824) {
-                ue6.j("collection too large");
-                return null;
-            }
-        }
-        if (i5 == 1) {
-            Objects.requireNonNull(objArr2[0]);
-            Objects.requireNonNull(objArr2[1]);
-            z4 = false;
-            i5 = 1;
-            i3 = 1;
-        } else {
-            int i7 = i2 - 1;
-            if (i2 <= 128) {
-                byte[] bArr = new byte[i2];
-                Arrays.fill(bArr, (byte) -1);
-                int i8 = 0;
-                int i9 = 0;
-                while (i8 < i5) {
-                    int i10 = i9 << 1;
-                    int i11 = i8 << 1;
-                    Object obj3 = objArr2[i11];
-                    Objects.requireNonNull(obj3);
-                    Object obj4 = objArr2[i11 ^ i6];
-                    Objects.requireNonNull(obj4);
-                    int a = abf.a(obj3.hashCode());
-                    while (true) {
-                        int i12 = a & i7;
-                        z2 = z5;
-                        i4 = i6;
-                        int i13 = bArr[i12] & 255;
-                        if (i13 == 255) {
-                            bArr[i12] = (byte) i10;
-                            if (i9 < i8) {
-                                objArr2[i10] = obj3;
-                                objArr2[i10 ^ 1] = obj4;
-                            }
-                            i9++;
-                        } else {
-                            if (obj3.equals(objArr2[i13])) {
-                                int i14 = i13 ^ 1;
-                                Object obj5 = objArr2[i14];
-                                Objects.requireNonNull(obj5);
-                                obj2 = new spd(obj3, obj4, obj5);
-                                objArr2[i14] = obj4;
-                                break;
-                            }
-                            a = i12 + 1;
-                            z5 = z2;
-                            i6 = i4;
-                        }
-                    }
-                    i8++;
-                    z5 = z2;
-                    i6 = i4;
-                }
-                z = z5;
-                i3 = i6;
-                if (i9 == i5) {
-                    c = 2;
-                    obj = bArr;
-                    r16 = z;
-                    z3 = obj instanceof Object[];
-                    Object obj6 = obj;
-                    if (z3) {
-                        Object[] objArr3 = (Object[]) obj;
-                        spd spdVar = (spd) objArr3[c];
-                        if (jpVar == null) {
-                            throw spdVar.a();
-                        }
-                        jpVar.d = spdVar;
-                        Object obj7 = objArr3[r16];
-                        int intValue = ((Integer) objArr3[i3]).intValue();
-                        objArr2 = Arrays.copyOf(objArr2, intValue << 1);
-                        obj6 = obj7;
-                        i5 = intValue;
-                    }
-                    return new atd(obj6, objArr2, i5);
-                }
-                sArr = new Object[3];
-                sArr[z ? 1 : 0] = bArr;
-                sArr[i3] = Integer.valueOf(i9);
-                sArr[2] = obj2;
-                obj2 = sArr;
-                z4 = z;
-            } else {
-                z = false;
-                i3 = 1;
-                if (i2 > 32768) {
-                    int[] iArr = new int[i2];
-                    Arrays.fill(iArr, -1);
-                    int i15 = 0;
-                    int i16 = 0;
-                    while (i15 < i5) {
-                        int i17 = i16 << 1;
-                        int i18 = i15 << 1;
-                        Object obj8 = objArr2[i18];
-                        Objects.requireNonNull(obj8);
-                        Object obj9 = objArr2[i18 ^ 1];
-                        Objects.requireNonNull(obj9);
-                        int a2 = abf.a(obj8.hashCode());
-                        while (true) {
-                            int i19 = a2 & i7;
-                            int i20 = iArr[i19];
-                            if (i20 == -1) {
-                                iArr[i19] = i17;
-                                if (i16 < i15) {
-                                    objArr2[i17] = obj8;
-                                    objArr2[i17 ^ 1] = obj9;
-                                }
-                                i16++;
-                                c2 = c3;
-                            } else {
-                                c2 = c3;
-                                if (obj8.equals(objArr2[i20])) {
-                                    int i21 = i20 ^ 1;
-                                    Object obj10 = objArr2[i21];
-                                    Objects.requireNonNull(obj10);
-                                    obj2 = new spd(obj8, obj9, obj10);
-                                    objArr2[i21] = obj9;
-                                    break;
-                                }
-                                a2 = i19 + 1;
-                                c3 = c2;
-                            }
-                        }
-                        i15++;
-                        c3 = c2;
-                    }
-                    c = c3;
-                    if (i16 == i5) {
-                        obj = iArr;
-                        r16 = z;
-                    } else {
-                        Object[] objArr4 = new Object[3];
-                        objArr4[0] = iArr;
-                        objArr4[1] = Integer.valueOf(i16);
-                        objArr4[c] = obj2;
-                        obj = objArr4;
-                        r16 = z;
-                    }
-                    z3 = obj instanceof Object[];
-                    Object obj62 = obj;
-                    if (z3) {
-                    }
-                    return new atd(obj62, objArr2, i5);
-                }
-                sArr = new short[i2];
-                Arrays.fill(sArr, (short) -1);
-                int i22 = 0;
-                for (int i23 = 0; i23 < i5; i23++) {
-                    int i24 = i22 << 1;
-                    int i25 = i23 << 1;
-                    Object obj11 = objArr2[i25];
-                    Objects.requireNonNull(obj11);
-                    Object obj12 = objArr2[i25 ^ 1];
-                    Objects.requireNonNull(obj12);
-                    int a3 = abf.a(obj11.hashCode());
-                    while (true) {
-                        int i26 = a3 & i7;
-                        char c4 = (char) sArr[i26];
-                        if (c4 == 65535) {
-                            sArr[i26] = (short) i24;
-                            if (i22 < i23) {
-                                objArr2[i24] = obj11;
-                                objArr2[i24 ^ 1] = obj12;
-                            }
-                            i22++;
-                        } else {
-                            if (obj11.equals(objArr2[c4])) {
-                                int i27 = c4 ^ 1;
-                                Object obj13 = objArr2[i27];
-                                Objects.requireNonNull(obj13);
-                                obj2 = new spd(obj11, obj12, obj13);
-                                objArr2[i27] = obj12;
-                                break;
-                            }
-                            a3 = i26 + 1;
-                        }
-                    }
-                }
-                if (i22 != i5) {
-                    obj2 = new Object[]{sArr, Integer.valueOf(i22), obj2};
-                    z4 = z;
-                }
-                obj2 = sArr;
-                z4 = z;
-            }
-        }
-        c = 2;
-        obj = obj2;
-        r16 = z4;
-        z3 = obj instanceof Object[];
-        Object obj622 = obj;
-        if (z3) {
-        }
-        return new atd(obj622, objArr2, i5);
+        throw new w44("Field has no @Protobuf config");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0096 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0095 A[RETURN] */
-    @Override // qhd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
+    @Override // iv7
+    public final iv7 a(pc4 pc4Var, Object obj) {
+        c(pc4Var, obj, true);
+        return this;
+    }
+
+    public final void b(pc4 pc4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
+            return;
+        }
+        l((j(pc4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
+    }
+
+    public final void c(pc4 pc4Var, Object obj, boolean z) {
         if (obj != null) {
-            int i = this.h;
-            Object[] objArr = this.f;
-            if (i == 1) {
-                Object obj3 = objArr[0];
-                Objects.requireNonNull(obj3);
-                if (obj3.equals(obj)) {
-                    obj2 = objArr[1];
-                    Objects.requireNonNull(obj2);
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (z && charSequence.length() == 0) {
+                    return;
                 }
+                l((j(pc4Var) << 3) | 2);
+                byte[] bytes = charSequence.toString().getBytes(e);
+                l(bytes.length);
+                this.a.write(bytes);
+                return;
+            }
+            if (obj instanceof Collection) {
+                Iterator it = ((Collection) obj).iterator();
+                while (it.hasNext()) {
+                    c(pc4Var, it.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Map) {
+                Iterator it2 = ((Map) obj).entrySet().iterator();
+                while (it2.hasNext()) {
+                    k(h, pc4Var, (Map.Entry) it2.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Double) {
+                b(pc4Var, ((Double) obj).doubleValue(), z);
+                return;
+            }
+            if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (z && floatValue == 0.0f) {
+                    return;
+                }
+                l((j(pc4Var) << 3) | 5);
+                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                return;
+            }
+            if (obj instanceof Number) {
+                i(pc4Var, ((Number) obj).longValue(), z);
+                return;
+            }
+            if (obj instanceof Boolean) {
+                h(pc4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+                return;
+            }
+            if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((j(pc4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+                return;
+            }
+            hv7 hv7Var = (hv7) this.b.get(obj.getClass());
+            if (hv7Var != null) {
+                k(hv7Var, pc4Var, obj, z);
+                return;
+            }
+            eic eicVar = (eic) this.c.get(obj.getClass());
+            if (eicVar != null) {
+                l19 l19Var = this.d;
+                l19Var.b = false;
+                l19Var.d = pc4Var;
+                l19Var.c = z;
+                eicVar.a(obj, l19Var);
+                return;
+            }
+            if (obj instanceof dsd) {
+                h(pc4Var, ((dsd) obj).zza(), true);
+            } else if (obj instanceof Enum) {
+                h(pc4Var, ((Enum) obj).ordinal(), true);
             } else {
-                Object obj4 = this.e;
-                if (obj4 != null) {
-                    if (obj4 instanceof byte[]) {
-                        byte[] bArr = (byte[]) obj4;
-                        int length = bArr.length - 1;
-                        int a = abf.a(obj.hashCode());
-                        while (true) {
-                            int i2 = a & length;
-                            int i3 = bArr[i2] & 255;
-                            if (i3 == 255) {
-                                break;
-                            }
-                            if (obj.equals(objArr[i3])) {
-                                obj2 = objArr[i3 ^ 1];
-                                break;
-                            }
-                            a = i2 + 1;
-                        }
-                    } else if (obj4 instanceof short[]) {
-                        short[] sArr = (short[]) obj4;
-                        int length2 = sArr.length - 1;
-                        int a2 = abf.a(obj.hashCode());
-                        while (true) {
-                            int i4 = a2 & length2;
-                            char c = (char) sArr[i4];
-                            if (c == 65535) {
-                                break;
-                            }
-                            if (obj.equals(objArr[c])) {
-                                obj2 = objArr[c ^ 1];
-                                break;
-                            }
-                            a2 = i4 + 1;
-                        }
-                    } else {
-                        int[] iArr = (int[]) obj4;
-                        int length3 = iArr.length - 1;
-                        int a3 = abf.a(obj.hashCode());
-                        while (true) {
-                            int i5 = a3 & length3;
-                            int i6 = iArr[i5];
-                            if (i6 == -1) {
-                                break;
-                            }
-                            if (obj.equals(objArr[i6])) {
-                                obj2 = objArr[i6 ^ 1];
-                                break;
-                            }
-                            a3 = i5 + 1;
-                        }
-                    }
-                }
+                k(eid.g, pc4Var, obj, z);
             }
-            if (obj2 != null) {
-                return null;
-            }
-            return obj2;
-        }
-        obj2 = null;
-        if (obj2 != null) {
         }
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return this.h;
+    @Override // iv7
+    public final /* synthetic */ iv7 d(pc4 pc4Var, boolean z) {
+        h(pc4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override // iv7
+    public final /* synthetic */ iv7 e(pc4 pc4Var, int i) {
+        h(pc4Var, i, true);
+        return this;
+    }
+
+    @Override // iv7
+    public final iv7 f(pc4 pc4Var, double d) {
+        b(pc4Var, d, true);
+        return this;
+    }
+
+    @Override // iv7
+    public final /* synthetic */ iv7 g(pc4 pc4Var, long j) {
+        i(pc4Var, j, true);
+        return this;
+    }
+
+    public final void h(pc4 pc4Var, int i, boolean z) {
+        if (z && i == 0) {
+            return;
+        }
+        rsd rsdVar = (rsd) pc4Var.b(rsd.class);
+        if (rsdVar == null) {
+            throw new w44("Field has no @Protobuf config");
+        }
+        int ordinal = rsdVar.zzb().ordinal();
+        if (ordinal == 0) {
+            l(rsdVar.zza() << 3);
+            l(i);
+        } else if (ordinal == 1) {
+            l(rsdVar.zza() << 3);
+            l((i << 1) ^ (i >> 31));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((rsdVar.zza() << 3) | 5);
+            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+        }
+    }
+
+    public final void i(pc4 pc4Var, long j, boolean z) {
+        if (z && j == 0) {
+            return;
+        }
+        rsd rsdVar = (rsd) pc4Var.b(rsd.class);
+        if (rsdVar == null) {
+            throw new w44("Field has no @Protobuf config");
+        }
+        int ordinal = rsdVar.zzb().ordinal();
+        if (ordinal == 0) {
+            l(rsdVar.zza() << 3);
+            m(j);
+        } else if (ordinal == 1) {
+            l(rsdVar.zza() << 3);
+            m((j << 1) ^ (j >> 63));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((rsdVar.zza() << 3) | 1);
+            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+        }
+    }
+
+    public final void k(hv7 hv7Var, pc4 pc4Var, Object obj, boolean z) {
+        t56 t56Var = new t56((byte) 3);
+        t56Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = t56Var;
+            try {
+                hv7Var.a(obj, this);
+                this.a = outputStream;
+                long j = t56Var.b;
+                t56Var.close();
+                if (z && j == 0) {
+                    return;
+                }
+                l((j(pc4Var) << 3) | 2);
+                m(j);
+                hv7Var.a(obj, this);
+            } catch (Throwable th) {
+                this.a = outputStream;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            try {
+                t56Var.close();
+            } catch (Throwable th3) {
+                try {
+                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th2, th3);
+                } catch (Exception unused) {
+                }
+            }
+            throw th2;
+        }
+    }
+
+    public final void l(int i) {
+        while (true) {
+            long j = i & (-128);
+            int i2 = i & or7.K1;
+            OutputStream outputStream = this.a;
+            if (j == 0) {
+                outputStream.write(i2);
+                return;
+            } else {
+                outputStream.write(i2 | 128);
+                i >>>= 7;
+            }
+        }
+    }
+
+    public final void m(long j) {
+        while (true) {
+            long j2 = (-128) & j;
+            int i = ((int) j) & or7.K1;
+            OutputStream outputStream = this.a;
+            if (j2 == 0) {
+                outputStream.write(i);
+                return;
+            } else {
+                outputStream.write(i | 128);
+                j >>>= 7;
+            }
+        }
     }
 }

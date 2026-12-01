@@ -1,121 +1,299 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.common.api.Scope;
-import j$.util.Objects;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.util.Comparator;
-import java.util.Map;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.hardware.SensorManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.text.method.LinkMovementMethod;
+import android.view.ContextThemeWrapper;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class sx6 implements Comparator {
-    public static final sx6 b = new sx6(0);
-    public static final sx6 c = new sx6(1);
-    public static final sx6 d = new sx6(2);
-    public static final /* synthetic */ sx6 e = new sx6(3);
-    public static final /* synthetic */ sx6 f = new sx6(12);
-    public static final /* synthetic */ sx6 h = new sx6(13);
-    public final /* synthetic */ byte a;
+public final class sx6 extends cp {
+    public TextView E;
+    public LinearLayout F;
+    public Button G;
+    public ProgressBar H;
+    public ListView I;
+    public qx6 J;
+    public final zj K;
+    public boolean L;
+    public long M;
+    public final d1 N;
+    public final oz6 f;
+    public final px6 h;
+    public gz6 n;
+    public ArrayList r;
+    public TextView s;
+    public TextView w;
+    public RelativeLayout x;
+    public TextView y;
 
-    public /* synthetic */ sx6(byte b2) {
-        this.a = b2;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00c6, code lost:
-    
-        if (r5 == null) goto L47;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:?, code lost:
-    
-        return -1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:?, code lost:
-    
-        return 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x00cf, code lost:
-    
-        if (r5 != false) goto L46;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.Comparator
+    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return ((nz6) obj).d.compareToIgnoreCase(((nz6) obj2).d);
-            case 1:
-                return ((nz6) obj).d.compareToIgnoreCase(((nz6) obj2).d);
-            case 2:
-                return ((nz6) obj).d.compareToIgnoreCase(((nz6) obj2).d);
-            case 3:
-                ((ded) obj2).getClass();
-                ((ded) obj).getClass();
-                return 0;
-            case 4:
-                return ((cn2) obj2).b() - ((cn2) obj).b();
-            case 5:
-                sp3 sp3Var = (sp3) obj;
-                sp3 sp3Var2 = (sp3) obj2;
-                int i = sp3Var.a - sp3Var2.a;
-                return i == 0 ? sp3Var.b - sp3Var2.b : i;
-            case 6:
-                Runnable runnable = (Runnable) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                return (runnable2 instanceof eq3 ? ((eq3) runnable2).a : 1) - (runnable instanceof eq3 ? ((eq3) runnable).a : 1);
-            case 7:
-                qw4 qw4Var = (qw4) obj;
-                qw4 qw4Var2 = (qw4) obj2;
-                RecyclerView recyclerView = qw4Var.d;
-                if ((recyclerView == null) == (qw4Var2.d == null)) {
-                    boolean z = qw4Var.a;
-                    if (z == qw4Var2.a) {
-                        int i2 = qw4Var2.b - qw4Var.b;
-                        if (i2 == 0 && (i2 = qw4Var.c - qw4Var2.c) == 0) {
-                            return 0;
-                        }
-                        return i2;
-                    }
-                }
-                break;
-            case 8:
-                return ((f5b) obj).d - ((f5b) obj2).d;
-            case 9:
-                InetAddress inetAddress = (InetAddress) obj;
-                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
-                    return inetAddress instanceof Inet6Address ? -1 : 1;
-                }
-                return 0;
-            case 10:
-                return ((dnc) obj).b - ((dnc) obj2).b;
-            case 11:
-                enc encVar = (enc) ((View) obj).getLayoutParams();
-                enc encVar2 = (enc) ((View) obj2).getLayoutParams();
-                boolean z2 = encVar.a;
-                return z2 != encVar2.a ? z2 ? 1 : -1 : encVar.e - encVar2.e;
-            case 12:
-                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
-            case 13:
-                ha4 ha4Var = (ha4) obj2;
-                ha4 ha4Var2 = (ha4) obj;
-                return !ha4Var2.a.equals(ha4Var.a) ? ha4Var2.a.compareTo(ha4Var.a) : Long.compare(ha4Var2.b(), ha4Var.b());
-            case 14:
-                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
-            default:
-                Map.Entry entry = (Map.Entry) obj;
-                Map.Entry entry2 = (Map.Entry) obj2;
-                Objects.requireNonNull(entry);
-                Objects.requireNonNull(entry2);
-                Comparable comparable = (Comparable) entry.getKey();
-                Comparable comparable2 = (Comparable) entry2.getKey();
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
+    public sx6(Context context) {
+        super(r3, r1 == 0 ? lze.e(r3) : r1);
+        byte b = 0;
+        ContextThemeWrapper a = lze.a(context, false);
+        int g = lze.g(a, R.attr.mediaRouteTheme);
+        this.n = gz6.c;
+        this.N = new d1(this, (byte) 7);
+        this.f = oz6.d(getContext());
+        this.h = new px6(this, b);
+        this.K = new zj(this, (byte) 8);
+    }
+
+    @Override // cp, android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        try {
+            getContext().unregisterReceiver(this.K);
+        } catch (IllegalArgumentException unused) {
         }
+        super.dismiss();
+    }
+
+    public final void e(List list) {
+        this.M = SystemClock.uptimeMillis();
+        this.r.clear();
+        this.r.addAll(list);
+        this.J.notifyDataSetChanged();
+        d1 d1Var = this.N;
+        d1Var.removeMessages(3);
+        d1Var.removeMessages(2);
+        if (!list.isEmpty()) {
+            i(1);
+        } else {
+            i(0);
+            d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
+        }
+    }
+
+    public final void f() {
+        if (this.L) {
+            this.f.getClass();
+            oz6.b();
+            ArrayList arrayList = new ArrayList(oz6.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
+                }
+                mz6 mz6Var = (mz6) arrayList.get(i);
+                if (mz6Var.d() || !mz6Var.g || !mz6Var.h(this.n)) {
+                    arrayList.remove(i);
+                }
+                size = i;
+            }
+            Collections.sort(arrayList, rx6.b);
+            if (SystemClock.uptimeMillis() - this.M >= 300) {
+                e(arrayList);
+                return;
+            }
+            d1 d1Var = this.N;
+            d1Var.removeMessages(1);
+            d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.M + 300);
+        }
+    }
+
+    public final void h(gz6 gz6Var) {
+        if (gz6Var == null) {
+            te6.i("selector must not be null");
+            return;
+        }
+        if (this.n.equals(gz6Var)) {
+            return;
+        }
+        this.n = gz6Var;
+        if (this.L) {
+            oz6 oz6Var = this.f;
+            px6 px6Var = this.h;
+            oz6Var.h(px6Var);
+            oz6Var.a(gz6Var, px6Var, 1);
+        }
+        f();
+    }
+
+    public final void i(int i) {
+        if (i == 0) {
+            setTitle(R.string.mr_chooser_title);
+            this.I.setVisibility(8);
+            this.w.setVisibility(0);
+            this.H.setVisibility(0);
+            this.F.setVisibility(8);
+            this.G.setVisibility(8);
+            this.E.setVisibility(8);
+            this.x.setVisibility(8);
+            return;
+        }
+        if (i == 1) {
+            setTitle(R.string.mr_chooser_title);
+            this.I.setVisibility(0);
+            this.w.setVisibility(8);
+            this.H.setVisibility(8);
+            this.F.setVisibility(8);
+            this.G.setVisibility(8);
+            this.E.setVisibility(8);
+            this.x.setVisibility(8);
+            return;
+        }
+        if (i == 2) {
+            setTitle(R.string.mr_chooser_title);
+            this.I.setVisibility(8);
+            this.w.setVisibility(8);
+            this.H.setVisibility(0);
+            this.F.setVisibility(8);
+            this.G.setVisibility(8);
+            this.E.setVisibility(4);
+            this.x.setVisibility(0);
+            return;
+        }
+        if (i != 3) {
+            return;
+        }
+        setTitle(R.string.mr_chooser_zero_routes_found_title);
+        this.I.setVisibility(8);
+        this.w.setVisibility(8);
+        this.H.setVisibility(8);
+        this.F.setVisibility(0);
+        this.G.setVisibility(0);
+        this.E.setVisibility(0);
+        this.x.setVisibility(0);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.L = true;
+        this.f.a(this.n, this.h, 1);
+        f();
+        d1 d1Var = this.N;
+        d1Var.removeMessages(2);
+        d1Var.removeMessages(3);
+        d1Var.removeMessages(1);
+        d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
+    }
+
+    @Override // cp, ur2, android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        String string;
+        boolean z;
+        super.onCreate(bundle);
+        setContentView(R.layout.mr_chooser_dialog);
+        this.r = new ArrayList();
+        this.J = new qx6(getContext(), this.r);
+        this.s = (TextView) findViewById(R.id.mr_chooser_title);
+        this.w = (TextView) findViewById(R.id.mr_chooser_searching);
+        this.x = (RelativeLayout) findViewById(R.id.mr_chooser_wifi_warning_container);
+        this.y = (TextView) findViewById(R.id.mr_chooser_wifi_warning_description);
+        this.E = (TextView) findViewById(R.id.mr_chooser_wifi_learn_more);
+        this.F = (LinearLayout) findViewById(R.id.mr_chooser_ok_button_container);
+        this.G = (Button) findViewById(R.id.mr_chooser_ok_button);
+        this.H = (ProgressBar) findViewById(R.id.mr_chooser_search_progress_bar);
+        Context context = getContext();
+        Boolean bool = ioe.a;
+        boolean z2 = false;
+        if (bool == null) {
+            if (!ioe.c(context)) {
+                PackageManager packageManager = context.getPackageManager();
+                Boolean bool2 = ioe.e;
+                if (bool2 == null) {
+                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+                    ioe.e = bool2;
+                }
+                if (!bool2.booleanValue() && !ioe.a(context) && !ioe.d(context)) {
+                    z = true;
+                    bool = Boolean.valueOf(z);
+                    ioe.a = bool;
+                }
+            }
+            z = false;
+            bool = Boolean.valueOf(z);
+            ioe.a = bool;
+        }
+        if (!bool.booleanValue()) {
+            Boolean bool3 = ioe.c;
+            if (bool3 == null) {
+                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
+                    z2 = true;
+                }
+                bool3 = Boolean.valueOf(z2);
+                ioe.c = bool3;
+            }
+            if (!bool3.booleanValue()) {
+                if (ioe.c(context) || ioe.b(context.getResources())) {
+                    string = context.getString(R.string.mr_chooser_wifi_warning_description_tablet);
+                } else if (ioe.d(context)) {
+                    string = context.getString(R.string.mr_chooser_wifi_warning_description_tv);
+                } else {
+                    PackageManager packageManager2 = context.getPackageManager();
+                    Boolean bool4 = ioe.e;
+                    if (bool4 == null) {
+                        bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
+                        ioe.e = bool4;
+                    }
+                    string = bool4.booleanValue() ? context.getString(R.string.mr_chooser_wifi_warning_description_watch) : ioe.a(context) ? context.getString(R.string.mr_chooser_wifi_warning_description_car) : context.getString(R.string.mr_chooser_wifi_warning_description_unknown);
+                }
+                this.y.setText(string);
+                this.E.setMovementMethod(LinkMovementMethod.getInstance());
+                this.G.setOnClickListener(new sd5(this, (byte) 26));
+                ListView listView = (ListView) findViewById(R.id.mr_chooser_list);
+                this.I = listView;
+                listView.setAdapter((ListAdapter) this.J);
+                this.I.setOnItemClickListener(this.J);
+                this.I.setEmptyView(findViewById(android.R.id.empty));
+                getWindow().setLayout(kze.a(getContext()), -2);
+                getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+            }
+        }
+        string = context.getString(R.string.mr_chooser_wifi_warning_description_phone);
+        this.y.setText(string);
+        this.E.setMovementMethod(LinkMovementMethod.getInstance());
+        this.G.setOnClickListener(new sd5(this, (byte) 26));
+        ListView listView2 = (ListView) findViewById(R.id.mr_chooser_list);
+        this.I = listView2;
+        listView2.setAdapter((ListAdapter) this.J);
+        this.I.setOnItemClickListener(this.J);
+        this.I.setEmptyView(findViewById(android.R.id.empty));
+        getWindow().setLayout(kze.a(getContext()), -2);
+        getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        this.L = false;
+        this.f.h(this.h);
+        d1 d1Var = this.N;
+        d1Var.removeMessages(1);
+        d1Var.removeMessages(2);
+        d1Var.removeMessages(3);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // cp, android.app.Dialog
+    public final void setTitle(CharSequence charSequence) {
+        this.s.setText(charSequence);
+    }
+
+    @Override // cp, android.app.Dialog
+    public final void setTitle(int i) {
+        this.s.setText(i);
     }
 }

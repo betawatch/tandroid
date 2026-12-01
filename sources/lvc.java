@@ -1,18 +1,41 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class lvc {
-    public final /* synthetic */ TL_stars.TL_starGiftUnique a;
-    public final /* synthetic */ TL_wallet.nftItem b;
-    public final /* synthetic */ cwc c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class lvc extends TextView {
+    public final lpc a;
+    public final /* synthetic */ e65 b;
 
-    public lvc(cwc cwcVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
-        this.c = cwcVar;
-        this.a = tL_starGiftUnique;
-        this.b = nftitem;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lvc(Context context, e65 e65Var) {
+        super(context);
+        this.b = e65Var;
+        this.a = new lpc(this, (byte) 14);
+    }
+
+    public final void a() {
+        lpc lpcVar = this.a;
+        removeCallbacks(lpcVar);
+        int k = this.b.k();
+        setText(k > 0 ? ue6.a0(null, null, 2131742581, e65.a(k)) : ue6.M0(2131742580, null));
+        if (k <= 0 || !isAttachedToWindow()) {
+            return;
+        }
+        postDelayed(lpcVar, 1000L);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
     }
 }

@@ -2,34 +2,89 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class v08 extends nz7 {
-    private Path o3;
-    public final /* synthetic */ yfb p3;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class v08 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zfb b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v08(yfb yfbVar, Context context) {
+    public v08(zfb zfbVar, Context context, byte b) {
         super(context);
-        this.p3 = yfbVar;
-        this.o3 = new Path();
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = zfbVar;
+                super(context);
+                break;
+            default:
+                this.b = zfbVar;
+                setWillNotDraw(false);
+                break;
+        }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.p3.getBarView();
-        RectF rectF = gl.P;
-        rectF.set(gl.V1(r0.t1, barView.getLeft() - getLeft(), 0), gl.V1(r0.t1, barView.getTop() - getTop(), 0), gl.V1(r0.t1, barView.getRight() - getLeft(), getWidth()), gl.V1(r0.t1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, gl.M(32.0f), gl.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
-        super.draw(canvas);
-        canvas.restore();
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                if (this.b.g2) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.onDraw(canvas);
+                zfb zfbVar = this.b;
+                Paint paint = zfbVar.h1;
+                vz7 vz7Var = zfbVar.b1;
+                paint.setAlpha((int) ((1.0f - zfbVar.j1) * vz7Var.getAlpha() * 20.0f));
+                RectF rectF = gl.P;
+                vz7Var.b(rectF);
+                float translationY = vz7Var.getTranslationY() + zfbVar.J0.getTranslationY() + vz7Var.getTop() + r3.getTop();
+                float f = rectF.left;
+                g08 g08Var = zfbVar.c1;
+                rectF.set(gl.S1(f, g08Var.getLeft(), zfbVar.j1), gl.S1(rectF.top + translationY, g08Var.getTop() - g08Var.getTranslationY(), zfbVar.j1), gl.S1(rectF.right, g08Var.getRight(), zfbVar.j1), gl.S1(translationY + rectF.bottom, g08Var.getBottom() - g08Var.getTranslationY(), zfbVar.j1));
+                float M = gl.M(gl.V1(zfbVar.j1, 32, 16));
+                Paint paint2 = zfbVar.i1;
+                int alpha = paint2.getAlpha();
+                paint2.setAlpha((int) (alpha * zfbVar.j1));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                paint2.setAlpha(alpha);
+                canvas.drawRoundRect(rectF, M, M, paint);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0) {
+                    zfb zfbVar = this.b;
+                    if (zfbVar.k1) {
+                        zfbVar.O0(false);
+                        return true;
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return false;
+        }
     }
 }

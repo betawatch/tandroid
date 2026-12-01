@@ -7,9 +7,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.Arrays;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class s62 extends hc9 {
+public final class s62 extends ic9 {
     public int d;
     public int n;
     public final /* synthetic */ ChatAttachAlertPhotoLayout r;
@@ -24,7 +24,7 @@ public final class s62 extends hc9 {
         this.r = chatAttachAlertPhotoLayout;
     }
 
-    @Override // hc9
+    @Override // ic9
     public final void f(Canvas canvas, RecyclerView recyclerView) {
         float[] fArr;
         int h;
@@ -36,8 +36,8 @@ public final class s62 extends hc9 {
             int childCount = recyclerView.getChildCount();
             for (int i = 0; i < childCount; i++) {
                 View childAt = recyclerView.getChildAt(i);
-                if (childAt instanceof mc8) {
-                    ((mc8) childAt).setSquareFilledByGrid(false);
+                if (childAt instanceof nc8) {
+                    ((nc8) childAt).setSquareFilledByGrid(false);
                 }
             }
             return;
@@ -49,17 +49,17 @@ public final class s62 extends hc9 {
         int childCount2 = recyclerView.getChildCount();
         for (int i3 = 0; i3 < childCount2; i3++) {
             View childAt2 = recyclerView.getChildAt(i3);
-            if (childAt2 instanceof mc8) {
-                mc8 mc8Var = (mc8) childAt2;
+            if (childAt2 instanceof nc8) {
+                nc8 nc8Var = (nc8) childAt2;
                 float x = childAt2.getX();
                 float y = childAt2.getY();
                 float width2 = x + childAt2.getWidth();
                 float width3 = childAt2.getWidth() + y;
-                ic8 ic8Var = mc8Var.a;
-                g56 g56Var = mc8Var.b;
-                boolean z = mc8Var.E && mc8Var.getVisibility() == 0 && mc8Var.getAlpha() == 1.0f && mc8Var.getScaleX() == 1.0f && mc8Var.getScaleY() == 1.0f && g56Var.getVisibility() == 0 && g56Var.getAlpha() == 1.0f && g56Var.getScaleX() == 1.0f && g56Var.getScaleY() == 1.0f && g56Var.getTranslationX() == 0.0f && g56Var.getTranslationY() == 0.0f && ic8Var.getVisibility() == 0 && ic8Var.getAlpha() == 1.0f && ic8Var.getLeft() == 0 && ic8Var.getTop() == 0 && ic8Var.getWidth() >= mc8Var.getWidth() && ic8Var.getHeight() >= mc8Var.getWidth();
-                int gridSquareColor = z ? 0 : mc8Var.getGridSquareColor();
-                mc8Var.setSquareFilledByGrid(gridSquareColor != 0);
+                jc8 jc8Var = nc8Var.a;
+                f56 f56Var = nc8Var.b;
+                boolean z = nc8Var.E && nc8Var.getVisibility() == 0 && nc8Var.getAlpha() == 1.0f && nc8Var.getScaleX() == 1.0f && nc8Var.getScaleY() == 1.0f && f56Var.getVisibility() == 0 && f56Var.getAlpha() == 1.0f && f56Var.getScaleX() == 1.0f && f56Var.getScaleY() == 1.0f && f56Var.getTranslationX() == 0.0f && f56Var.getTranslationY() == 0.0f && jc8Var.getVisibility() == 0 && jc8Var.getAlpha() == 1.0f && jc8Var.getLeft() == 0 && jc8Var.getTop() == 0 && jc8Var.getWidth() >= nc8Var.getWidth() && jc8Var.getHeight() >= nc8Var.getWidth();
+                int gridSquareColor = z ? 0 : nc8Var.getGridSquareColor();
+                nc8Var.setSquareFilledByGrid(gridSquareColor != 0);
                 if (z || gridSquareColor != 0) {
                     if (childAt2.getClipToOutline()) {
                         y += gl.M(16.0f);

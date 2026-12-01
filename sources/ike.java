@@ -1,17 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class ike {
-    public static final by2 a(qy2 qy2Var) {
-        if (qy2Var.get(qi5.c) == null) {
-            qy2Var = qy2Var.plus(new jy5());
-        }
-        return new by2(qy2Var);
+public final class ike extends zke {
+    public final int d;
+    public final int e;
+
+    public ike(byte[] bArr, int i, int i2) {
+        super(bArr);
+        zke.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
     }
 
-    public static final Object b(hu4 hu4Var, dy2 dy2Var) {
-        cz9 cz9Var = new cz9(dy2Var, dy2Var.getContext());
-        return v7f.a(cz9Var, cz9Var, hu4Var);
+    @Override // zke
+    public final byte h(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.d + i];
+        }
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(nm9.j(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(m00.h(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // zke
+    public final byte i(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override // zke
+    public final int j() {
+        return this.d;
+    }
+
+    @Override // zke
+    public final int k() {
+        return this.e;
+    }
+
+    @Override // zke
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

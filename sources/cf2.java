@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cf2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -29,21 +29,21 @@ public final /* synthetic */ class cf2 implements View.OnClickListener {
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = j22Var.p1;
                 hn hnVar = rf2Var.P1;
                 if (x12Var != chatAttachAlertPhotoLayout) {
-                    hnVar.setText(ve6.M0(2131745257, null));
+                    hnVar.setText(ue6.M0(2131745255, null));
                     j22 j22Var2 = rf2Var.N1;
                     j22Var2.d1(j22Var2.p1);
                     break;
                 } else {
-                    hnVar.setText(ve6.M0(2131752095, null));
+                    hnVar.setText(ue6.M0(2131752095, null));
                     j22 j22Var3 = rf2Var.N1;
                     if (j22Var3.x1 == null) {
                         x12[] x12VarArr = j22Var3.F1;
                         Context context = j22Var3.getContext();
-                        ysb ysbVar = j22Var3.a;
-                        h32 h32Var = new h32(j22Var3, ysbVar, context);
+                        atb atbVar = j22Var3.a;
+                        h32 h32Var = new h32(j22Var3, atbVar, context);
                         h32Var.K = gl.M(80.0f);
                         h32Var.N = (byte) 3;
-                        eu euVar = new eu(h32Var, context, ysbVar, (byte) 7);
+                        eu euVar = new eu(h32Var, context, atbVar, (byte) 7);
                         h32Var.J = euVar;
                         xy0 xy0Var = new xy0(h32Var, context);
                         h32Var.M = xy0Var;
@@ -52,8 +52,8 @@ public final /* synthetic */ class cf2 implements View.OnClickListener {
                         euVar.setItemAnimator(null);
                         euVar.setLayoutAnimation(null);
                         euVar.setVerticalScrollBarEnabled(false);
-                        aub.l(euVar, 21, ctb.A5, ysbVar);
-                        h32Var.addView(euVar, uxe.c(-1.0f, -1));
+                        cub.l(euVar, 21, etb.A5, atbVar);
+                        h32Var.addView(euVar, vxe.c(-1.0f, -1));
                         h32Var.a(euVar);
                         euVar.setOnScrollListener(new y(h32Var, (byte) 18));
                         lr0 lr0Var = new lr0(h32Var, h32Var.K, b2);
@@ -69,7 +69,7 @@ public final /* synthetic */ class cf2 implements View.OnClickListener {
                     boolean z = rf2Var.C1;
                     xy0 xy0Var2 = h32Var2.M;
                     ((ArrayList) xy0Var2.e).clear();
-                    WallpapersListActivity.z0((ArrayList) xy0Var2.e, z);
+                    WallpapersListActivity.A0((ArrayList) xy0Var2.e, z);
                     xy0Var2.f();
                     break;
                 }

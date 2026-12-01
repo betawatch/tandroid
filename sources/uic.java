@@ -1,46 +1,48 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class uic extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+public abstract class uic extends tic {
+    public a68[] a;
+    public String b;
+    public int c;
 
-    public uic(Drawable.ConstantState constantState) {
-        this.a = constantState;
+    public uic(uic uicVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = uicVar.b;
+        this.a = g1f.e(uicVar.a);
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
+    public a68[] getPathData() {
+        return this.a;
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
+    public String getPathName() {
+        return this.b;
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        vic vicVar = new vic();
-        vicVar.b = (VectorDrawable) this.a.newDrawable();
-        return vicVar;
+    public void setPathData(a68[] a68VarArr) {
+        if (!g1f.a(this.a, a68VarArr)) {
+            this.a = g1f.e(a68VarArr);
+            return;
+        }
+        a68[] a68VarArr2 = this.a;
+        for (int i = 0; i < a68VarArr.length; i++) {
+            a68VarArr2[i].a = a68VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = a68VarArr[i].b;
+                if (i2 < fArr.length) {
+                    a68VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        vic vicVar = new vic();
-        vicVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return vicVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        vic vicVar = new vic();
-        vicVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return vicVar;
+    public uic() {
+        this.a = null;
+        this.c = 0;
     }
 }

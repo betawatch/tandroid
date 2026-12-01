@@ -1,38 +1,31 @@
 // default package
 
 import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class p84 extends oec {
-    public final /* synthetic */ byte Q;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ p84(tb9 tb9Var, Context context, int i, int i2, boolean z, lhc lhcVar, ysb ysbVar, byte b) {
-        super(tb9Var, context, i, i2, z, lhcVar, ysbVar);
-        this.Q = b;
+public final class p84 extends gdc {
+    static {
+        gdc.h(new p84());
     }
 
-    @Override // oec, sb9
-    public final boolean D(yc9 yc9Var) {
-        switch (this.Q) {
-            case 0:
-                return false;
-            default:
-                return super.D(yc9Var);
-        }
+    public static hdc i(String str, CharSequence charSequence, int i) {
+        hdc L = hdc.L(p84.class);
+        L.b = false;
+        L.A = i;
+        L.m = str;
+        L.n = charSequence;
+        return L;
     }
 
-    @Override // oec
-    public final int I(int i) {
-        switch (this.Q) {
-            case 1:
-                if (i == ctb.i5) {
-                    return -15921907;
-                }
-                return ctb.v0(i, this.x);
-            default:
-                return super.I(i);
-        }
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        ((q84) view).a(hdcVar.A, hdcVar.m, hdcVar.n);
+    }
+
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new q84(0, atbVar, context);
     }
 }

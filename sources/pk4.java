@@ -2,7 +2,7 @@
 
 import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class pk4 implements Runnable {
     public final /* synthetic */ byte a;
@@ -37,12 +37,12 @@ public final /* synthetic */ class pk4 implements Runnable {
                 synchronized (qk4.l) {
                     ik4 ik4Var = qk4Var.a;
                     ik4Var.a();
-                    u07 s = u07.s(ik4Var.a);
+                    t07 e = t07.e(ik4Var.a);
                     try {
                         y = qk4Var.c.y();
                     } finally {
-                        if (s != null) {
-                            s.Q();
+                        if (e != null) {
+                            e.Q();
                         }
                     }
                 }
@@ -80,8 +80,8 @@ public final /* synthetic */ class pk4 implements Runnable {
                     i = j.b;
                     if (i != 5) {
                     }
-                } catch (sk4 e) {
-                    qk4Var.k(e);
+                } catch (sk4 e2) {
+                    qk4Var.k(e2);
                     return;
                 }
         }

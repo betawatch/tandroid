@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class g4a extends h4a {
-    public final long d;
-    public final long e;
+public final class g4a {
+    public final long a;
+    public final long b;
 
-    public g4a(d79 d79Var, long j, long j2, long j3, long j4) {
-        super(d79Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+    public g4a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // h4a
-    public final h4a a() {
-        return new g4a(this.a, this.b, 0L, this.d, this.e);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && g4a.class == obj.getClass()) {
+            g4a g4aVar = (g4a) obj;
+            if (this.a == g4aVar.a && this.b == g4aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

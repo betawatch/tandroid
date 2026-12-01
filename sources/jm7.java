@@ -5,9 +5,9 @@ import androidx.datastore.core.NativeSharedCounter;
 import java.io.File;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class jm7 extends d26 implements rt4 {
+public final class jm7 extends c26 implements qt4 {
     public final /* synthetic */ byte b;
     public final /* synthetic */ mm7 c;
 
@@ -18,7 +18,7 @@ public final class jm7 extends d26 implements rt4 {
         this.c = mm7Var;
     }
 
-    @Override // rt4
+    @Override // qt4
     public final Object invoke() {
         ParcelFileDescriptor parcelFileDescriptor;
         byte b = this.b;
@@ -32,7 +32,7 @@ public final class jm7 extends d26 implements rt4 {
                     parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
                     try {
                         int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = wja.b;
+                        NativeSharedCounter nativeSharedCounter = xja.b;
                         if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
                             throw new IOException("Failed to truncate counter file");
                         }
@@ -40,9 +40,9 @@ public final class jm7 extends d26 implements rt4 {
                         if (nativeCreateSharedCounter < 0) {
                             throw new IOException("Failed to mmap counter file");
                         }
-                        wja wjaVar = new wja(nativeCreateSharedCounter);
+                        xja xjaVar = new xja(nativeCreateSharedCounter);
                         parcelFileDescriptor.close();
-                        return wjaVar;
+                        return xjaVar;
                     } catch (Throwable th) {
                         th = th;
                         if (parcelFileDescriptor != null) {

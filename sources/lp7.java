@@ -1,33 +1,43 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lp7 implements RequestDelegate {
+public final /* synthetic */ class lp7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gq7 b;
+    public final /* synthetic */ hq7 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ lp7(gq7 gq7Var, byte b) {
+    public /* synthetic */ lp7(hq7 hq7Var, int i, byte b) {
         this.a = b;
-        this.b = gq7Var;
+        this.b = hq7Var;
+        this.c = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        dq7 dq7Var;
         byte b = this.a;
-        gq7 gq7Var = this.b;
+        int i = this.c;
+        hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new cp7(gq7Var, tLObject, (byte) 2));
-                break;
-            default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    gq7Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                if (!hq7Var.h && (dq7Var = hq7Var.b[i].g) != null) {
+                    dq7Var.post(new lp7(hq7Var, i, (byte) 2));
                     break;
                 }
+                break;
+            case 1:
+                hq7Var.Z0(i);
+                hq7Var.X0(i);
+                break;
+            case 2:
+                hq7Var.X0(i);
+                break;
+            default:
+                hq7Var.Z0(i);
+                hq7Var.X0(i);
+                hq7Var.v1();
+                hq7Var.s1(i, false);
                 break;
         }
     }

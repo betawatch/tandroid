@@ -2,11 +2,11 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ql7 implements kw3 {
+public final class ql7 implements jw3 {
     public String e;
-    public a7c f;
+    public c7c f;
     public boolean i;
     public int k;
     public int l;
@@ -15,9 +15,9 @@ public final class ql7 implements kw3 {
     public int s;
     public boolean u;
     public byte d = 0;
-    public final m28 a = new m28(2, new byte[15]);
+    public final n28 a = new n28(2, new byte[15]);
     public final ne1 b = new ne1();
-    public final m28 c = new m28();
+    public final n28 c = new n28();
     public final c01 p = new c01();
     public int q = -2147483647;
     public int r = -1;
@@ -29,11 +29,11 @@ public final class ql7 implements kw3 {
 
     /* JADX WARN: Removed duplicated region for block: B:53:0x0402  */
     /* JADX WARN: Removed duplicated region for block: B:86:0x045e A[SYNTHETIC] */
-    @Override // kw3
+    @Override // jw3
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(m28 m28Var) {
+    public final void b(n28 n28Var) {
         int i;
         byte b;
         int i2;
@@ -45,30 +45,30 @@ public final class ql7 implements kw3 {
         int i5;
         long j;
         this.f.getClass();
-        while (m28Var.a() > 0) {
+        while (n28Var.a() > 0) {
             byte b2 = this.d;
             int i6 = 8;
             int i7 = 3;
             int i8 = 1;
             if (b2 != 0) {
-                m28 m28Var2 = this.c;
+                n28 n28Var2 = this.c;
                 c01 c01Var = this.p;
                 if (b2 == 1) {
-                    int a = m28Var.a();
-                    m28 m28Var3 = this.a;
-                    int min = Math.min(a, m28Var3.a());
-                    m28Var.k(m28Var3.b, min, m28Var3.a);
-                    m28Var3.O(min);
-                    if (m28Var3.a() == 0) {
-                        int i9 = m28Var3.c;
-                        byte[] bArr2 = m28Var3.a;
+                    int a = n28Var.a();
+                    n28 n28Var3 = this.a;
+                    int min = Math.min(a, n28Var3.a());
+                    n28Var.k(n28Var3.b, min, n28Var3.a);
+                    n28Var3.O(min);
+                    if (n28Var3.a() == 0) {
+                        int i9 = n28Var3.c;
+                        byte[] bArr2 = n28Var3.a;
                         ne1 ne1Var = this.b;
                         ne1Var.j(i9, bArr2);
                         ne1Var.d();
-                        int a2 = b0f.a(ne1Var, 3, 8, 8);
+                        int a2 = c0f.a(ne1Var, 3, 8, 8);
                         c01Var.b = a2;
                         if (a2 != -1) {
-                            rye.a(rye.a(3L, 255L), 4294967296L);
+                            sye.a(sye.a(3L, 255L), 4294967296L);
                             if (ne1Var.b() >= 2) {
                                 long h = ne1Var.h(2);
                                 if (h == 3) {
@@ -86,29 +86,29 @@ public final class ql7 implements kw3 {
                                 c01Var.c = j;
                                 if (j != -1) {
                                     if (j > 16) {
-                                        throw p28.d("Contains sub-stream with an invalid packet label " + c01Var.c);
+                                        throw q28.d("Contains sub-stream with an invalid packet label " + c01Var.c);
                                     }
                                     if (j == 0) {
                                         int i10 = c01Var.b;
                                         if (i10 == 1) {
-                                            throw p28.a("Mpegh3daConfig packet with invalid packet label 0", null);
+                                            throw q28.a("Mpegh3daConfig packet with invalid packet label 0", null);
                                         }
                                         if (i10 == 2) {
-                                            throw p28.a("Mpegh3daFrame packet with invalid packet label 0", null);
+                                            throw q28.a("Mpegh3daFrame packet with invalid packet label 0", null);
                                         }
                                         if (i10 == 17) {
-                                            throw p28.a("AudioTruncation packet with invalid packet label 0", null);
+                                            throw q28.a("AudioTruncation packet with invalid packet label 0", null);
                                         }
                                     }
-                                    int a3 = b0f.a(ne1Var, 11, 24, 24);
+                                    int a3 = c0f.a(ne1Var, 11, 24, 24);
                                     c01Var.d = a3;
                                     if (a3 != -1) {
                                         this.n = 0;
                                         this.o = a3 + i9 + this.o;
-                                        m28Var3.N(0);
-                                        this.f.e(m28Var3.c, m28Var3);
-                                        m28Var3.K(2);
-                                        m28Var2.K(c01Var.d);
+                                        n28Var3.N(0);
+                                        this.f.e(n28Var3.c, n28Var3);
+                                        n28Var3.K(2);
+                                        n28Var2.K(c01Var.d);
                                         this.m = true;
                                         this.d = (byte) 2;
                                     }
@@ -119,9 +119,9 @@ public final class ql7 implements kw3 {
                             if (j != -1) {
                             }
                         }
-                        int i11 = m28Var3.c;
+                        int i11 = n28Var3.c;
                         if (i11 < 15) {
-                            m28Var3.M(i11 + 1);
+                            n28Var3.M(i11 + 1);
                             this.m = false;
                         }
                     } else {
@@ -129,19 +129,19 @@ public final class ql7 implements kw3 {
                     }
                 } else {
                     if (b2 != 2) {
-                        qmb.c();
+                        rmb.c();
                         return;
                     }
                     int i12 = c01Var.b;
                     if (i12 == 1 || i12 == 17) {
-                        int i13 = m28Var.b;
-                        int min2 = Math.min(m28Var.a(), m28Var2.a());
-                        m28Var.k(m28Var2.b, min2, m28Var2.a);
-                        m28Var2.O(min2);
-                        m28Var.N(i13);
+                        int i13 = n28Var.b;
+                        int min2 = Math.min(n28Var.a(), n28Var2.a());
+                        n28Var.k(n28Var2.b, min2, n28Var2.a);
+                        n28Var2.O(min2);
+                        n28Var.N(i13);
                     }
-                    int min3 = Math.min(m28Var.a(), c01Var.d - this.n);
-                    this.f.e(min3, m28Var);
+                    int min3 = Math.min(n28Var.a(), c01Var.d - this.n);
+                    this.f.e(min3, n28Var);
                     int i14 = this.n + min3;
                     this.n = i14;
                     if (i14 != c01Var.d) {
@@ -149,7 +149,7 @@ public final class ql7 implements kw3 {
                     } else {
                         int i15 = c01Var.b;
                         if (i15 == 1) {
-                            byte[] bArr3 = m28Var2.a;
+                            byte[] bArr3 = n28Var2.a;
                             ne1 ne1Var2 = new ne1(bArr3.length, bArr3);
                             int f = ne1Var2.f(8);
                             int f2 = ne1Var2.f(5);
@@ -197,7 +197,7 @@ public final class ql7 implements kw3 {
                                     case 13:
                                     case 14:
                                     default:
-                                        throw p28.d("Unsupported sampling rate index " + f2);
+                                        throw q28.d("Unsupported sampling rate index " + f2);
                                     case 15:
                                         i3 = 57600;
                                         break;
@@ -250,7 +250,7 @@ public final class ql7 implements kw3 {
                                 i4 = 2048;
                             } else {
                                 if (f3 != 4) {
-                                    throw p28.d("Unsupported coreSbrFrameLengthIndex " + f3);
+                                    throw q28.d("Unsupported coreSbrFrameLengthIndex " + f3);
                                 }
                                 i4 = TLObject.FLAG_12;
                             }
@@ -263,12 +263,12 @@ public final class ql7 implements kw3 {
                                 c = 3;
                             } else {
                                 if (f3 != 4) {
-                                    throw p28.d("Unsupported coreSbrFrameLengthIndex " + f3);
+                                    throw q28.d("Unsupported coreSbrFrameLengthIndex " + f3);
                                 }
                                 c = 1;
                             }
                             ne1Var2.n(2);
-                            b0f.c(ne1Var2);
+                            c0f.c(ne1Var2);
                             int f4 = ne1Var2.f(5);
                             int i17 = 0;
                             int i18 = 0;
@@ -277,14 +277,14 @@ public final class ql7 implements kw3 {
                                 int i20 = 16;
                                 if (i17 < f4 + 1) {
                                     int f5 = ne1Var2.f(3);
-                                    i18 = b0f.a(ne1Var2, 5, 8, 16) + 1 + i18;
+                                    i18 = c0f.a(ne1Var2, 5, 8, 16) + 1 + i18;
                                     if ((f5 == 0 || f5 == 2) && ne1Var2.e()) {
-                                        b0f.c(ne1Var2);
+                                        c0f.c(ne1Var2);
                                     }
                                     i17++;
                                     i8 = i19;
                                 } else {
-                                    int a4 = b0f.a(ne1Var2, 4, 8, 16) + 1;
+                                    int a4 = c0f.a(ne1Var2, 4, 8, 16) + 1;
                                     ne1Var2.m();
                                     int i21 = 0;
                                     while (i21 < a4) {
@@ -295,7 +295,7 @@ public final class ql7 implements kw3 {
                                                 ne1Var2.n(13);
                                             }
                                             if (c > 0) {
-                                                b0f.b(ne1Var2);
+                                                c0f.b(ne1Var2);
                                             }
                                         } else if (f6 == i19) {
                                             ne1Var2.n(i7);
@@ -304,7 +304,7 @@ public final class ql7 implements kw3 {
                                                 ne1Var2.m();
                                             }
                                             if (c > 0) {
-                                                b0f.b(ne1Var2);
+                                                c0f.b(ne1Var2);
                                                 i5 = ne1Var2.f(2);
                                             } else {
                                                 i5 = 0;
@@ -335,10 +335,10 @@ public final class ql7 implements kw3 {
                                                 ne1Var2.m();
                                             }
                                         } else if (f6 == i7) {
-                                            b0f.a(ne1Var2, 4, i6, i20);
-                                            int a5 = b0f.a(ne1Var2, 4, i6, i20);
+                                            c0f.a(ne1Var2, 4, i6, i20);
+                                            int a5 = c0f.a(ne1Var2, 4, i6, i20);
                                             if (ne1Var2.e()) {
-                                                b0f.a(ne1Var2, i6, i20, 0);
+                                                c0f.a(ne1Var2, i6, i20, 0);
                                             }
                                             ne1Var2.m();
                                             if (a5 > 0) {
@@ -353,12 +353,12 @@ public final class ql7 implements kw3 {
                                     }
                                     if (ne1Var2.e()) {
                                         int i22 = 8;
-                                        int a6 = b0f.a(ne1Var2, 2, 4, 8) + 1;
+                                        int a6 = c0f.a(ne1Var2, 2, 4, 8) + 1;
                                         int i23 = 0;
                                         bArr = null;
                                         while (i23 < a6) {
-                                            int a7 = b0f.a(ne1Var2, 4, i22, 16);
-                                            int a8 = b0f.a(ne1Var2, 4, i22, 16);
+                                            int a7 = c0f.a(ne1Var2, 4, i22, 16);
+                                            int a8 = c0f.a(ne1Var2, 4, i22, 16);
                                             if (a7 == 7) {
                                                 int f9 = ne1Var2.f(4) + 1;
                                                 ne1Var2.n(4);
@@ -401,7 +401,7 @@ public final class ql7 implements kw3 {
                                             d = 1.0d;
                                             break;
                                         default:
-                                            throw p28.d("Unsupported sampling rate " + i3);
+                                            throw q28.d("Unsupported sampling rate " + i3);
                                     }
                                     this.q = (int) (i3 * d);
                                     this.r = (int) (i16 * d);
@@ -410,15 +410,15 @@ public final class ql7 implements kw3 {
                                     if (j2 != j3) {
                                         this.t = j3;
                                         String concat = f != -1 ? "mhm1".concat(String.format(".%02X", Integer.valueOf(f))) : "mhm1";
-                                        ce9 v = (bArr == null || bArr.length <= 0) ? null : pr5.v(jhc.b, bArr);
-                                        jq4 jq4Var = new jq4();
-                                        jq4Var.a = this.e;
-                                        jq4Var.r = pj7.n("video/mp2t");
-                                        jq4Var.s = pj7.n("audio/mhm1");
-                                        jq4Var.O = this.q;
-                                        jq4Var.k = concat;
-                                        jq4Var.v = v;
-                                        this.f.g(new kq4(jq4Var));
+                                        de9 v = (bArr == null || bArr.length <= 0) ? null : or5.v(mhc.b, bArr);
+                                        iq4 iq4Var = new iq4();
+                                        iq4Var.a = this.e;
+                                        iq4Var.r = pj7.n("video/mp2t");
+                                        iq4Var.s = pj7.n("audio/mhm1");
+                                        iq4Var.O = this.q;
+                                        iq4Var.k = concat;
+                                        iq4Var.v = v;
+                                        this.f.g(new jq4(iq4Var));
                                     }
                                     b = 1;
                                     this.u = true;
@@ -426,7 +426,7 @@ public final class ql7 implements kw3 {
                             }
                         } else {
                             if (i15 == 17) {
-                                byte[] bArr5 = m28Var2.a;
+                                byte[] bArr5 = n28Var2.a;
                                 ne1 ne1Var3 = new ne1(bArr5.length, bArr5);
                                 if (ne1Var3.e()) {
                                     ne1Var3.n(2);
@@ -463,16 +463,16 @@ public final class ql7 implements kw3 {
             } else {
                 int i25 = this.k;
                 if ((i25 & 2) == 0) {
-                    m28Var.N(m28Var.c);
+                    n28Var.N(n28Var.c);
                 } else {
                     if ((i25 & 4) == 0) {
-                        while (m28Var.a() > 0) {
+                        while (n28Var.a() > 0) {
                             int i26 = this.l << 8;
                             this.l = i26;
-                            int A = i26 | m28Var.A();
+                            int A = i26 | n28Var.A();
                             this.l = A;
                             if ((A & 16777215) == 12583333) {
-                                m28Var.N(m28Var.b - 3);
+                                n28Var.N(n28Var.b - 3);
                                 this.l = 0;
                             }
                         }
@@ -483,7 +483,7 @@ public final class ql7 implements kw3 {
         }
     }
 
-    @Override // kw3
+    @Override // jw3
     public final void d() {
         this.d = (byte) 0;
         this.l = 0;
@@ -502,7 +502,7 @@ public final class ql7 implements kw3 {
         this.h = -9.223372036854776E18d;
     }
 
-    @Override // kw3
+    @Override // jw3
     public final void g(int i, long j) {
         this.k = i;
         if (!this.j && (this.o != 0 || !this.m)) {
@@ -517,20 +517,20 @@ public final class ql7 implements kw3 {
         }
     }
 
-    @Override // kw3
-    public final void h(n94 n94Var, nbc nbcVar) {
-        nbcVar.a();
-        nbcVar.b();
-        this.e = nbcVar.e;
-        nbcVar.b();
-        this.f = n94Var.c0(nbcVar.d, 1);
+    @Override // jw3
+    public final void h(m94 m94Var, qbc qbcVar) {
+        qbcVar.a();
+        qbcVar.b();
+        this.e = qbcVar.e;
+        qbcVar.b();
+        this.f = m94Var.c0(qbcVar.d, 1);
     }
 
-    @Override // kw3
+    @Override // jw3
     public final void e() {
     }
 
-    @Override // kw3
+    @Override // jw3
     public final void f() {
     }
 }

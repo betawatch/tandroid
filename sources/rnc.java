@@ -1,42 +1,21 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rnc extends c86 {
-    public final /* synthetic */ rg2 r;
+public final class rnc extends aoc {
+    public final /* synthetic */ boc u0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rnc(rg2 rg2Var, Context context) {
-        super(context);
-        this.r = rg2Var;
+    public rnc(boc bocVar, Context context, boolean z, int i, atb atbVar) {
+        super(i, atbVar, context, z);
+        this.u0 = bocVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((gl.M(21.0f) + r6.getRight()) > ((wnc) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // c86, uc9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, tc9 tc9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - gl.M(21.0f) < 0)) {
-            j += gl.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
-                }
-            }
-            j -= gl.M(60.0f);
-        }
-        int k = k(p(), view);
-        int max = Math.max(nr7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            tc9Var.b(-j, -k, max, this.j);
-        }
+    @Override // aoc
+    public final void f(float f, int i, int i2) {
+        super.f(f, i, i2);
+        this.u0.z(f <= 0.5f ? i : i2, i < i2);
     }
 }

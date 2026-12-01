@@ -2,26 +2,26 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hb3 implements fb6, jb9 {
+public final /* synthetic */ class hb3 implements fb6, kb9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ hb3(tj tjVar, int i, qk8 qk8Var, qk8 qk8Var2) {
+    public /* synthetic */ hb3(tj tjVar, int i, sk8 sk8Var, sk8 sk8Var2) {
         this.b = tjVar;
         this.a = i;
     }
 
-    @Override // jb9
+    @Override // kb9
     public final boolean c(int i, View view) {
-        x89 x89Var;
-        y89 y89Var = (y89) this.b;
-        if (this.a == 5 || (x89Var = y89Var.h0) == null || !(view instanceof w89)) {
+        z89 z89Var;
+        a99 a99Var = (a99) this.b;
+        if (this.a == 5 || (z89Var = a99Var.h0) == null || !(view instanceof y89)) {
             return false;
         }
-        x89Var.j(y89Var, ((w89) view).e, true, false);
+        z89Var.j(a99Var, ((y89) view).e, true, false);
         return true;
     }
 
@@ -34,8 +34,8 @@ public final /* synthetic */ class hb3 implements fb6, jb9 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ hb3(y89 y89Var, int i) {
-        this.b = y89Var;
+    public /* synthetic */ hb3(a99 a99Var, int i) {
+        this.b = a99Var;
         this.a = i;
     }
 }

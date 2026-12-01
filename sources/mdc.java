@@ -2,36 +2,17 @@
 
 import android.text.TextPaint;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class mdc extends jdc {
-    public final int e;
-    public final urb f;
-
-    public mdc(String str, int i, urb urbVar) {
-        super(str, (urb) null);
-        this.e = i;
-        this.f = urbVar;
+public final class mdc extends ldc {
+    public mdc(String str) {
+        super(str.replace((char) 8238, ' '), (wrb) null);
     }
 
-    @Override // jdc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    @Override // ldc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
         super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(ctb.w0(null, ctb.J6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(ctb.w0(null, ctb.Yc, false));
-        } else {
-            textPaint.setColor(ctb.w0(null, ctb.Xc, false));
-        }
-        urb urbVar = this.f;
-        if (urbVar != null) {
-            urbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+        textPaint.setTypeface(gl.o());
+        textPaint.setUnderlineText(false);
     }
 }

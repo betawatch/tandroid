@@ -6,26 +6,26 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.attribute.FileAttribute;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class hl4 {
-    public static u93 a(pda pdaVar, ac9 ac9Var, by2 by2Var, rt4 rt4Var) {
-        g44 g44Var = g44.a;
+    public static u93 a(qda qdaVar, bc9 bc9Var, by2 by2Var, qt4 qt4Var) {
+        f44 f44Var = f44.a;
         byte b = 3;
         dy2 dy2Var = null;
         try {
             System.loadLibrary("datastore_shared_counter");
-            return new u93(new ze4(pdaVar, new r93(by2Var, (byte) 1), rt4Var), wm2.a(new wi1(g44Var, dy2Var, b)), ac9Var, by2Var);
+            return new u93(new ye4(qdaVar, new r93(by2Var, (byte) 1), qt4Var), wm2.a(new wi1(f44Var, dy2Var, b)), bc9Var, by2Var);
         } catch (SecurityException | UnsatisfiedLinkError unused) {
-            return new u93(new ze4(pdaVar, xe4.c, rt4Var), wm2.a(new wi1(g44Var, dy2Var, b)), ac9Var, by2Var);
+            return new u93(new ye4(qdaVar, we4.c, qt4Var), wm2.a(new wi1(f44Var, dy2Var, b)), bc9Var, by2Var);
         }
     }
 
     public static void b(File file) {
         File parentFile = file.getParentFile();
         if (parentFile != null) {
-            if (parentFile.exists() && !parentFile.isDirectory() && vu5.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
-                ag.g(parentFile, "Failed to delete conflicting file: ");
+            if (parentFile.exists() && !parentFile.isDirectory() && uu5.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
+                ag.f(parentFile, "Failed to delete conflicting file: ");
                 return;
             }
             if (parentFile.isDirectory()) {
@@ -35,7 +35,7 @@ public final class hl4 {
                 if (parentFile.mkdirs() || parentFile.isDirectory()) {
                     return;
                 }
-                ag.g(parentFile, "Failed to create directory: ");
+                ag.f(parentFile, "Failed to create directory: ");
                 return;
             }
             try {

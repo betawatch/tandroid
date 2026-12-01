@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class d63 extends i33 {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -15,7 +15,7 @@ public class d63 extends i33 {
                 if (str.length() > 0) {
                     return;
                 }
-                ue6.j("password should not be empty");
+                te6.i("password should not be empty");
                 throw null;
             case 3:
                 super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
@@ -26,14 +26,14 @@ public class d63 extends i33 {
                     } catch (Exception unused) {
                     }
                 }
-                ue6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
+                te6.i("authenticationResponseJson must not be empty, and must be a valid JSON");
                 throw null;
             default:
                 bundle.getClass();
                 if (str.length() > 0) {
                     return;
                 }
-                ue6.j("type should not be empty");
+                te6.i("type should not be empty");
                 throw null;
         }
     }

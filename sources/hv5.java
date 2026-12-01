@@ -1,77 +1,143 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.util.Property;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hv5 extends FrameLayout {
-    public final ul0 a;
-    private final Path b;
-    public final RectF c;
-    public float d;
-    public final /* synthetic */ jv5 e;
+public final class hv5 extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
+    public final ArrayList c;
+    public zf5 d;
+    public int e;
+    public final /* synthetic */ iv5 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hv5(jv5 jv5Var, Context context) {
+    public hv5(iv5 iv5Var, Context context) {
         super(context);
-        this.e = jv5Var;
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = -1.0f;
-        ul0 c = jv5Var.getBaseSimpleGlass().c.c(this, null, false);
-        c.q(hzd.l(jv5Var.getResourceProvider()));
-        c.r(gl.M(6.0f));
-        this.a = c;
-        setWillNotDraw(false);
-        addView(jv5Var.e, uxe.c(-1.0f, -1));
+        this.f = iv5Var;
+        this.c = new ArrayList();
+    }
+
+    public final void a(zf5 zf5Var) {
+        iv5 iv5Var = this.f;
+        iv5Var.E.remove(zf5Var.getKey());
+        iv5Var.F.remove(zf5Var);
+        zf5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            this.a.setupEndValues();
+            this.a.cancel();
+        }
+        this.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.a = animatorSet2;
+        animatorSet2.addListener(new v5(this, zf5Var, (byte) 26));
+        this.a.setInterpolator(q53.h);
+        this.a.setDuration(320L);
+        this.d = zf5Var;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<zf5, Float>) View.SCALE_X, 1.0f, 0.75f));
+        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<zf5, Float>) View.SCALE_Y, 1.0f, 0.75f));
+        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<zf5, Float>) View.ALPHA, 1.0f, 0.0f));
+        requestLayout();
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.e.a.f;
-        if (f < 1.0f) {
-            return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
         }
-        float min = Math.min(1.0f, f / gl.M(44.0f));
-        float M = (1.0f - min) * gl.M(24.0f);
-        RectF rectF = this.c;
-        rectF.set(M, 0.0f, getWidth() - M, f);
-        float min2 = Math.min(f / 2.0f, gl.M(22.0f));
-        float abs = Math.abs(min2 - this.d);
-        ul0 ul0Var = this.a;
-        if (abs > 0.5f) {
-            this.d = min2;
-            ul0Var.s(min2);
-        }
-        int M2 = gl.M(6.0f);
-        ul0Var.setBounds(((int) rectF.left) - M2, ((int) rectF.top) - M2, ((int) rectF.right) + M2, ((int) rectF.bottom) + M2);
-        ul0Var.setAlpha((int) (min * 255.0f));
-        ul0Var.draw(canvas);
-        canvas.save();
-        this.b.rewind();
-        this.b.addRoundRect(rectF, min2, min2, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() <= this.e.a.f) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.e.x, TLObject.FLAG_30));
+        ArrayList arrayList;
+        int i3;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = gl.M(8.0f);
+        int i4 = size - (M << 1);
+        int i5 = M;
+        int i6 = i5;
+        int i7 = 0;
+        int i8 = 0;
+        int i9 = 0;
+        int i10 = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i7 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i7);
+            if (childAt instanceof zf5) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(gl.M(28.0f), TLObject.FLAG_30));
+                if (childAt != this.d && childAt.getMeasuredWidth() + i9 > i4) {
+                    i6 += gl.M(34.0f);
+                    i9 = 0;
+                }
+                if (childAt.getMeasuredWidth() + i10 > i4) {
+                    i5 += gl.M(34.0f);
+                    i10 = 0;
+                }
+                int i11 = M + i9;
+                if (!this.b) {
+                    zf5 zf5Var = this.d;
+                    if (childAt == zf5Var) {
+                        childAt.setTranslationX(M + i10);
+                        childAt.setTranslationY(i5);
+                    } else if (zf5Var != null) {
+                        float f = i11;
+                        if (childAt.getTranslationX() != f) {
+                            i3 = 1;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, f));
+                        } else {
+                            i3 = 1;
+                        }
+                        float f2 = i6;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr = new float[i3];
+                            fArr[0] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr));
+                        }
+                    } else {
+                        childAt.setTranslationX(i11);
+                        childAt.setTranslationY(i6);
+                    }
+                }
+                if (childAt != this.d) {
+                    int v = nm9.v(6.0f, childAt.getMeasuredWidth(), i9);
+                    i8 = Math.max(i8, i6);
+                    i9 = v;
+                }
+                i10 = nm9.v(6.0f, childAt.getMeasuredWidth(), i10);
+            }
+            i7++;
+        }
+        int v2 = nm9.v(28.0f, i8, M);
+        if (!this.b) {
+            AnimatorSet animatorSet = this.a;
+            if (animatorSet != null) {
+                this.e = v2;
+                animatorSet.playTogether(arrayList);
+                this.a.start();
+                this.b = true;
+            } else {
+                this.e = Math.max(v2, gl.M(28.0f) + i5 + M);
+            }
+        }
+        iv5 iv5Var = this.f;
+        iv5Var.a.a(iv5Var.F.isEmpty() ? 0.0f : Math.min(v2, iv5Var.x));
+        setMeasuredDimension(size, this.e);
     }
 }

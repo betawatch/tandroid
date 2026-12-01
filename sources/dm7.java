@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class dm7 {
     public final HashMap a = new HashMap();
@@ -15,14 +15,14 @@ public final class dm7 {
         while (it.hasNext()) {
             cm7 cm7Var = (cm7) it.next();
             cm7Var.getClass();
-            if (this.a.containsKey(lp5.class)) {
-                Integer num = (Integer) hashMap.get(lp5.class);
-                w1f.h(num);
+            if (this.a.containsKey(kp5.class)) {
+                Integer num = (Integer) hashMap.get(kp5.class);
+                x1f.h(num);
                 if (num.intValue() <= 0) {
                 }
             }
-            this.a.put(lp5.class, cm7Var.a);
-            hashMap.put(lp5.class, 0);
+            this.a.put(kp5.class, cm7Var.a);
+            hashMap.put(kp5.class, 0);
         }
     }
 }

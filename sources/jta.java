@@ -1,142 +1,290 @@
 // default package
 
-import java.util.Arrays;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class jta implements Cloneable {
-    public /* synthetic */ int[] a;
-    public /* synthetic */ Object[] b;
-    public /* synthetic */ int c;
+public final class jta extends SpannableStringBuilder {
+    public final Class a;
+    public final ArrayList b;
 
-    public jta() {
-        int i;
-        int i2 = 4;
+    public jta(Class cls, CharSequence charSequence) {
+        super(charSequence);
+        this.b = new ArrayList();
+        c2f.a(cls, "watcherClass cannot be null");
+        this.a = cls;
+    }
+
+    public final void a() {
+        int i = 0;
         while (true) {
-            i = 40;
-            if (i2 >= 32) {
-                break;
-            }
-            int i3 = (1 << i2) - 12;
-            if (40 <= i3) {
-                i = i3;
-                break;
-            }
-            i2++;
-        }
-        int i4 = i / 4;
-        this.a = new int[i4];
-        this.b = new Object[i4];
-    }
-
-    public final void a(int i, Object obj) {
-        int i2 = this.c;
-        if (i2 != 0 && i <= this.a[i2 - 1]) {
-            c(i, obj);
-            return;
-        }
-        if (i2 >= this.a.length) {
-            int i3 = (i2 + 1) << 2;
-            int i4 = 4;
-            while (true) {
-                if (i4 >= 32) {
-                    break;
-                }
-                int i5 = (1 << i4) - 12;
-                if (i3 <= i5) {
-                    i3 = i5;
-                    break;
-                }
-                i4++;
-            }
-            int i6 = i3 / 4;
-            this.a = Arrays.copyOf(this.a, i6);
-            this.b = Arrays.copyOf(this.b, i6);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c = i2 + 1;
-    }
-
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final jta clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        jta jtaVar = (jta) clone;
-        jtaVar.a = (int[]) this.a.clone();
-        jtaVar.b = (Object[]) this.b.clone();
-        return jtaVar;
-    }
-
-    public final void c(int i, Object obj) {
-        int a = xr3.a(this.c, i, this.a);
-        if (a >= 0) {
-            this.b[a] = obj;
-            return;
-        }
-        int i2 = ~a;
-        int i3 = this.c;
-        if (i2 < i3) {
-            Object[] objArr = this.b;
-            if (objArr[i2] == qnd.a) {
-                this.a[i2] = i;
-                objArr[i2] = obj;
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
                 return;
             }
+            ((ita) arrayList.get(i)).b.incrementAndGet();
+            i++;
         }
-        if (i3 >= this.a.length) {
-            int i4 = (i3 + 1) << 2;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 4;
-            this.a = Arrays.copyOf(this.a, i7);
-            this.b = Arrays.copyOf(this.b, i7);
-        }
-        int i8 = this.c;
-        if (i8 - i2 != 0) {
-            int[] iArr = this.a;
-            int i9 = i2 + 1;
-            rs.b(i9, i2, i8, iArr, iArr);
-            Object[] objArr2 = this.b;
-            rs.c(i9, i2, this.c, objArr2, objArr2);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c++;
     }
 
-    public final String toString() {
-        int i = this.c;
-        if (i <= 0) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(i * 28);
-        sb.append('{');
-        int i2 = this.c;
-        for (int i3 = 0; i3 < i2; i3++) {
-            if (i3 > 0) {
-                sb.append(", ");
+    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    public final Editable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    public final void b() {
+        e();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return;
             }
-            sb.append(this.a[i3]);
-            sb.append('=');
-            Object obj = this.b[i3];
-            if (obj != this) {
-                sb.append(obj);
-            } else {
-                sb.append("(this Map)");
-            }
+            ((ita) arrayList.get(i)).onTextChanged(this, 0, length(), length());
+            i++;
         }
-        sb.append('}');
-        return sb.toString();
+    }
+
+    public final ita c(Object obj) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return null;
+            }
+            ita itaVar = (ita) arrayList.get(i);
+            if (itaVar.a == obj) {
+                return itaVar;
+            }
+            i++;
+        }
+    }
+
+    public final boolean d(Object obj) {
+        if (obj != null) {
+            return this.a == obj.getClass();
+        }
+        return false;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    public final Editable delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    public final void e() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ((ita) arrayList.get(i)).b.decrementAndGet();
+            i++;
+        }
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Spanned
+    public final int getSpanEnd(Object obj) {
+        ita c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanEnd(obj);
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Spanned
+    public final int getSpanFlags(Object obj) {
+        ita c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanFlags(obj);
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Spanned
+    public final int getSpanStart(Object obj) {
+        ita c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanStart(obj);
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Spanned
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        if (this.a != cls) {
+            return super.getSpans(i, i2, cls);
+        }
+        ita[] itaVarArr = (ita[]) super.getSpans(i, i2, ita.class);
+        Object[] objArr = (Object[]) Array.newInstance((Class<?>) cls, itaVarArr.length);
+        for (int i3 = 0; i3 < itaVarArr.length; i3++) {
+            objArr[i3] = itaVarArr[i3].a;
+        }
+        return objArr;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    public final Editable insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Spanned
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        if (cls == null || this.a == cls) {
+            cls = ita.class;
+        }
+        return super.nextSpanTransition(i, i2, cls);
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Spannable
+    public final void removeSpan(Object obj) {
+        ita itaVar;
+        if (d(obj)) {
+            itaVar = c(obj);
+            if (itaVar != null) {
+                obj = itaVar;
+            }
+        } else {
+            itaVar = null;
+        }
+        super.removeSpan(obj);
+        if (itaVar != null) {
+            this.b.remove(itaVar);
+        }
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
+        a();
+        super.replace(i, i2, charSequence);
+        e();
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Spannable
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        if (d(obj)) {
+            ita itaVar = new ita(obj);
+            this.b.add(itaVar);
+            obj = itaVar;
+        }
+        super.setSpan(obj, i, i2, i3);
+    }
+
+    @Override // android.text.SpannableStringBuilder, java.lang.CharSequence
+    public final CharSequence subSequence(int i, int i2) {
+        return new jta(this.a, this, i, i2);
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    public final SpannableStringBuilder append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    public final SpannableStringBuilder delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    public final Appendable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    public final Editable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    public final SpannableStringBuilder append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    public final Appendable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    public final Editable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    public final /* bridge */ /* synthetic */ Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        replace(i, i2, charSequence, i3, i4);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    public final Appendable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    public final /* bridge */ /* synthetic */ Editable replace(int i, int i2, CharSequence charSequence) {
+        replace(i, i2, charSequence);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder
+    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
+        super.append(charSequence, obj, i);
+        return this;
+    }
+
+    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        a();
+        super.replace(i, i2, charSequence, i3, i4);
+        e();
+        return this;
+    }
+
+    public jta(Class cls, jta jtaVar, int i, int i2) {
+        super(jtaVar, i, i2);
+        this.b = new ArrayList();
+        c2f.a(cls, "watcherClass cannot be null");
+        this.a = cls;
     }
 }

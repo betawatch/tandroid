@@ -1,40 +1,33 @@
 // default package
 
-import android.provider.Settings;
-import org.telegram.ui.LaunchActivity;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class fd6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hd6 b;
+public final class fd6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final f96 d = new f96(this, (byte) 4);
+    public final /* synthetic */ gd6 e;
 
-    public /* synthetic */ fd6(hd6 hd6Var, byte b) {
-        this.a = b;
-        this.b = hd6Var;
+    public fd6(gd6 gd6Var) {
+        this.e = gd6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        aj8 aj8Var;
-        LaunchActivity launchActivity;
-        byte b = this.a;
-        hd6 hd6Var = this.b;
-        switch (b) {
-            case 0:
-                aj8 aj8Var2 = hd6Var.a;
-                if (aj8Var2 != null) {
-                    aj8Var2.e();
-                    break;
-                }
-                break;
-            default:
-                nhb nhbVar = hd6Var.c;
-                if (nhbVar != null && hd6Var.M() && (aj8Var = hd6Var.a) != null && aj8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
-                    nhbVar.S();
-                    break;
-                }
-                break;
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            gl.d3(this.d);
+        }
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
         }
     }
 }

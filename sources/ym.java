@@ -10,7 +10,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ym extends View {
     public final byte a;
@@ -30,16 +30,16 @@ public final class ym extends View {
         this.c = (byte) 60;
     }
 
-    public final void a(m99 m99Var) {
+    public final void a(o99 o99Var) {
         TLRPC.TL_availableReaction tL_availableReaction;
         TLRPC.Document document;
         vl l;
         String V;
-        TLRPC.TL_availableReaction tL_availableReaction2 = m99Var.f != null ? (TLRPC.TL_availableReaction) ov6.d0(bgc.t0).r.get(m99Var.f) : null;
+        TLRPC.TL_availableReaction tL_availableReaction2 = o99Var.f != null ? (TLRPC.TL_availableReaction) nv6.d0(dgc.t0).r.get(o99Var.f) : null;
         if (tL_availableReaction2 == null) {
-            document = vl.e(bgc.t0, m99Var.g);
-            if (document != null && (V = a87.V(document, null, null)) != null) {
-                tL_availableReaction2 = (TLRPC.TL_availableReaction) ov6.d0(bgc.t0).r.get(V);
+            document = vl.e(dgc.t0, o99Var.g);
+            if (document != null && (V = z77.V(document, null, null)) != null) {
+                tL_availableReaction2 = (TLRPC.TL_availableReaction) nv6.d0(dgc.t0).r.get(V);
             }
             tL_availableReaction = tL_availableReaction2;
         } else {
@@ -48,7 +48,7 @@ public final class ym extends View {
         }
         ArrayList arrayList = this.e;
         if (document != null) {
-            l = vl.l(2, bgc.t0, document);
+            l = vl.l(2, dgc.t0, document);
         } else {
             if (tL_availableReaction != null) {
                 ImageReceiver imageReceiver = new ImageReceiver(null);
@@ -56,7 +56,7 @@ public final class ym extends View {
                 int i = this.d;
                 this.d = i + 1;
                 imageReceiver.w1 = Integer.toString(i);
-                jq5 b = jq5.b(tL_availableReaction.around_animation);
+                iq5 b = iq5.b(tL_availableReaction.around_animation);
                 StringBuilder sb = new StringBuilder();
                 byte b2 = this.b;
                 sb.append((int) b2);
@@ -70,7 +70,7 @@ public final class ym extends View {
                 invalidate();
                 return;
             }
-            l = vl.m(2, m99Var.g, null, bgc.t0);
+            l = vl.m(2, o99Var.g, null, dgc.t0);
         }
         if (this.n != null) {
             l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));

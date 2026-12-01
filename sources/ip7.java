@@ -1,38 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ip7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gq7 b;
-    public final /* synthetic */ int c;
+import android.view.View;
 
-    public /* synthetic */ ip7(gq7 gq7Var, int i, byte b) {
-        this.a = b;
-        this.b = gq7Var;
-        this.c = i;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ip7 implements xa9, vv7 {
+    public final /* synthetic */ hq7 a;
+
+    public /* synthetic */ ip7(hq7 hq7Var) {
+        this.a = hq7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        cq7 cq7Var;
-        byte b = this.a;
-        int i = this.c;
-        gq7 gq7Var = this.b;
-        switch (b) {
-            case 0:
-                if (!gq7Var.h && (cq7Var = gq7Var.b[i].f) != null) {
-                    cq7Var.post(new ip7(gq7Var, i, (byte) 2));
-                    break;
-                }
-                break;
-            case 1:
-                gq7Var.Q0(i);
-                gq7Var.O0(i);
-                break;
-            default:
-                gq7Var.O0(i);
-                break;
-        }
+    @Override // xa9
+    public final void e() {
+        this.a.v1();
+    }
+
+    @Override // vv7
+    public final f8d q0(View view, f8d f8dVar) {
+        kt5 I0 = gl.I0(f8dVar, false);
+        int i = I0.d;
+        hq7 hq7Var = this.a;
+        hq7Var.G = i;
+        hq7Var.P = f8dVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        hq7Var.q1(false);
+        view.post(new kp7(hq7Var, (byte) 2));
+        return f8d.b;
     }
 }

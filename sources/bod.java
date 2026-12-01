@@ -1,15 +1,45 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class bod implements Serializable {
-    public Object a() {
-        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
+public abstract class bod {
+    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
+    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
+
+    public static boolean a(ic3 ic3Var) {
+        n28 n28Var = new n28(8);
+        int i = y1d.a(ic3Var, n28Var).a;
+        if (i != 1380533830 && i != 1380333108) {
+            return false;
+        }
+        ic3Var.d(n28Var.a, 0, 4, false);
+        n28Var.N(0);
+        int m = n28Var.m();
+        if (m == 1463899717) {
+            return true;
+        }
+        bld.c("WavHeaderReader", "Unsupported form type: " + m);
+        return false;
     }
 
-    public boolean b() {
-        return false;
+    public static y1d b(int i, ic3 ic3Var, n28 n28Var) {
+        y1d a2 = y1d.a(ic3Var, n28Var);
+        while (true) {
+            int i2 = a2.a;
+            if (i2 == i) {
+                return a2;
+            }
+            m00.p(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
+            long j = a2.b;
+            long j2 = 8 + j;
+            if (j % 2 != 0) {
+                j2 = 9 + j;
+            }
+            if (j2 > 2147483647L) {
+                throw q28.d("Chunk is too large (~2GB+) to skip; id: " + i2);
+            }
+            ic3Var.l((int) j2, false);
+            a2 = y1d.a(ic3Var, n28Var);
+        }
     }
 }

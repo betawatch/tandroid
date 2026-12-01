@@ -16,9 +16,9 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class dw extends kh8 {
+public final class dw extends lh8 {
     public final int[] a = new int[2];
     public final List b;
     public final /* synthetic */ o c;
@@ -28,13 +28,13 @@ public final class dw extends kh8 {
         this.b = list;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void C() {
         this.c.k();
     }
 
-    @Override // kh8, qh8
-    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    @Override // lh8, rh8
+    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         if (i < 0) {
             return null;
         }
@@ -50,30 +50,30 @@ public final class dw extends kh8 {
         if (e0 == null) {
             return null;
         }
-        rh8 rh8Var = new rh8();
-        rh8Var.b = iArr[0];
-        rh8Var.c = iArr[1];
-        rh8Var.d = oVar.v0[0].b;
-        rh8Var.a = e0;
-        rh8Var.e = e0.p();
-        rh8Var.h = e0.z();
-        rh8Var.j = oVar.K0;
-        return rh8Var;
+        sh8 sh8Var = new sh8();
+        sh8Var.b = iArr[0];
+        sh8Var.c = iArr[1];
+        sh8Var.d = oVar.v0[0].b;
+        sh8Var.a = e0;
+        sh8Var.e = e0.p();
+        sh8Var.h = e0.z();
+        sh8Var.j = oVar.K0;
+        return sh8Var;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:20:0x0067  */
     /* JADX WARN: Removed duplicated region for block: B:34:0x00c2  */
     /* JADX WARN: Removed duplicated region for block: B:46:0x0049 A[EDGE_INSN: B:46:0x0049->B:14:0x0049 BREAK  A[LOOP:0: B:7:0x0034->B:44:0x0046], SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:8:0x0036  */
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void Z(int i) {
         TL_iv.PageBlock pageBlock;
-        okc okcVar;
+        rkc rkcVar;
         TextureView textureView;
-        gl6 gl6Var;
+        fl6 fl6Var;
         int i2;
         int childCount;
         xv xvVar;
@@ -85,12 +85,12 @@ public final class dw extends kh8 {
             List list = this.b;
             if (i < list.size()) {
                 pageBlock = (TL_iv.PageBlock) list.get(i);
-                okcVar = PhotoViewer.r0().G2;
+                rkcVar = PhotoViewer.r0().G2;
                 textureView = PhotoViewer.r0().C2;
                 SurfaceView surfaceView = PhotoViewer.r0().D2;
                 o oVar = this.c;
                 m[] mVarArr = oVar.v0;
-                gl6Var = oVar.E;
+                fl6Var = oVar.E;
                 i2 = 0;
                 gw gwVar = mVarArr[0].b;
                 childCount = gwVar.getChildCount();
@@ -108,10 +108,10 @@ public final class dw extends kh8 {
                     }
                     i2++;
                 }
-                if (wvVar != null && okcVar != null && textureView != null) {
+                if (wvVar != null && rkcVar != null && textureView != null) {
                     long j = wvVar.M.video_id;
                     xv xvVar3 = new xv();
-                    xvVar3.a = okcVar.S();
+                    xvVar3.a = rkcVar.S();
                     if (textureView.getSurfaceTexture() != null) {
                         if (Build.VERSION.SDK_INT >= 24) {
                             Surface surface = new Surface(textureView.getSurfaceTexture());
@@ -124,24 +124,24 @@ public final class dw extends kh8 {
                         }
                     }
                     wvVar.c(xvVar3);
-                    gl6Var.k(j, xvVar3);
+                    fl6Var.k(j, xvVar3);
                     wvVar.n.setAlpha(0.0f);
                     xvVar2 = wvVar.N;
                     if (xvVar2 != null && (bitmap2 = xvVar2.b) != null) {
                         wvVar.e.f0(bitmap2);
                     }
                 }
-                if (wvVar != null && okcVar != null && surfaceView != null) {
+                if (wvVar != null && rkcVar != null && surfaceView != null) {
                     long j2 = wvVar.M.video_id;
                     xv xvVar4 = new xv();
-                    xvVar4.a = okcVar.S();
+                    xvVar4.a = rkcVar.S();
                     if (Build.VERSION.SDK_INT >= 24) {
                         Bitmap createBitmap2 = Bitmap.createBitmap(surfaceView.getMeasuredWidth(), surfaceView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
                         gl.z0(surfaceView, createBitmap2);
                         xvVar4.b = createBitmap2;
                     }
                     wvVar.c(xvVar4);
-                    gl6Var.k(j2, xvVar4);
+                    fl6Var.k(j2, xvVar4);
                     wvVar.n.setAlpha(0.0f);
                     xvVar = wvVar.N;
                     if (xvVar != null && (bitmap = xvVar.b) != null) {
@@ -152,12 +152,12 @@ public final class dw extends kh8 {
             }
         }
         pageBlock = null;
-        okcVar = PhotoViewer.r0().G2;
+        rkcVar = PhotoViewer.r0().G2;
         textureView = PhotoViewer.r0().C2;
         SurfaceView surfaceView2 = PhotoViewer.r0().D2;
         o oVar2 = this.c;
         m[] mVarArr2 = oVar2.v0;
-        gl6Var = oVar2.E;
+        fl6Var = oVar2.E;
         i2 = 0;
         gw gwVar2 = mVarArr2[0].b;
         childCount = gwVar2.getChildCount();
@@ -169,11 +169,11 @@ public final class dw extends kh8 {
         if (wvVar != null) {
             long j3 = wvVar.M.video_id;
             xv xvVar32 = new xv();
-            xvVar32.a = okcVar.S();
+            xvVar32.a = rkcVar.S();
             if (textureView.getSurfaceTexture() != null) {
             }
             wvVar.c(xvVar32);
-            gl6Var.k(j3, xvVar32);
+            fl6Var.k(j3, xvVar32);
             wvVar.n.setAlpha(0.0f);
             xvVar2 = wvVar.N;
             if (xvVar2 != null) {
@@ -183,11 +183,11 @@ public final class dw extends kh8 {
         if (wvVar != null) {
             long j22 = wvVar.M.video_id;
             xv xvVar42 = new xv();
-            xvVar42.a = okcVar.S();
+            xvVar42.a = rkcVar.S();
             if (Build.VERSION.SDK_INT >= 24) {
             }
             wvVar.c(xvVar42);
-            gl6Var.k(j22, xvVar42);
+            fl6Var.k(j22, xvVar42);
             wvVar.n.setAlpha(0.0f);
             xvVar = wvVar.N;
             if (xvVar != null) {
@@ -209,7 +209,7 @@ public final class dw extends kh8 {
     }
 
     public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
-        db9 db9Var;
+        eb9 eb9Var;
         ImageReceiver f0;
         ImageReceiver f02;
         VideoPlayerHolderBase videoPlayerHolderBase;
@@ -259,13 +259,13 @@ public final class dw extends kh8 {
             return null;
         }
         if (view instanceof wu) {
-            db9 db9Var2 = ((wu) view).d;
-            if (db9Var2 == null || (f02 = f0(db9Var2.a, pageBlock, iArr)) == null) {
+            eb9 eb9Var2 = ((wu) view).d;
+            if (eb9Var2 == null || (f02 = f0(eb9Var2.a, pageBlock, iArr)) == null) {
                 return null;
             }
             return f02;
         }
-        if (!(view instanceof zu) || (db9Var = ((zu) view).d) == null || (f0 = f0(db9Var.a, pageBlock, iArr)) == null) {
+        if (!(view instanceof zu) || (eb9Var = ((zu) view).d) == null || (f0 = f0(eb9Var.a, pageBlock, iArr)) == null) {
             return null;
         }
         return f0;

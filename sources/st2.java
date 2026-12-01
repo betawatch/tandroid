@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class st2 extends l11 {
     public final j11 G;
@@ -12,10 +12,10 @@ public final class st2 extends l11 {
             if (i >= 1) {
                 return;
             }
-            vka.i(of4.o(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            wka.h(nf4.o(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
             throw null;
         }
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + ld9.a(l11.class).b() + " instead").toString());
+        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + md9.a(l11.class).b() + " instead").toString());
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:53:0x00b2, code lost:
@@ -28,10 +28,10 @@ public final class st2 extends l11 {
     public final Object G(Object obj, boolean z) {
         j11 j11Var = this.G;
         j11 j11Var2 = j11.c;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         if (j11Var == j11Var2) {
             Object d = super.d(obj);
-            return (!(d instanceof ck1) || (d instanceof bk1)) ? d : jecVar;
+            return (!(d instanceof ck1) || (d instanceof bk1)) ? d : lecVar;
         }
         Object obj2 = n11.d;
         ek1 ek1Var = (ek1) dx.a.getObjectVolatile(this, l11.E);
@@ -54,14 +54,14 @@ public final class st2 extends l11 {
             int D = D(ek1Var, i2, obj, j, obj2, r);
             if (D == 0) {
                 ek1Var.b();
-                return jecVar;
+                return lecVar;
             }
             if (D == 1) {
                 break;
             }
             if (D != 2) {
                 if (D == 3) {
-                    qmb.g("unexpected");
+                    rmb.g("unexpected");
                     return null;
                 }
                 if (D == 4) {
@@ -78,24 +78,24 @@ public final class st2 extends l11 {
                     ek1Var.i();
                     return new bk1(n());
                 }
-                utc utcVar = obj2 instanceof utc ? (utc) obj2 : null;
-                if (utcVar != null) {
-                    utcVar.a(ek1Var, i2 + i);
+                wtc wtcVar = obj2 instanceof wtc ? (wtc) obj2 : null;
+                if (wtcVar != null) {
+                    wtcVar.a(ek1Var, i2 + i);
                 }
                 f((ek1Var.d * j2) + i2);
             }
         }
     }
 
-    @Override // l11, j9a
+    @Override // l11, k9a
     public final Object a(dy2 dy2Var, Object obj) {
         if (G(obj, true) instanceof bk1) {
             throw n();
         }
-        return jec.a;
+        return lec.a;
     }
 
-    @Override // l11, j9a
+    @Override // l11, k9a
     public final Object d(Object obj) {
         return G(obj, false);
     }

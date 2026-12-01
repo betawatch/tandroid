@@ -3,7 +3,7 @@
 import org.telegram.ui.o;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gt implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,33 +36,33 @@ public final /* synthetic */ class gt implements Runnable {
                 ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
                 break;
             case 3:
-                us8 us8Var = (us8) obj;
-                mpc mpcVar = us8Var.c;
-                int i = mpcVar.x;
+                vs8 vs8Var = (vs8) obj;
+                ppc ppcVar = vs8Var.c;
+                int i = ppcVar.x;
                 if (f > 0.0f) {
                     if (i < 2) {
-                        mpcVar.c(i + 1, true);
+                        ppcVar.c(i + 1, true);
                     }
                 } else if (i > 0) {
-                    mpcVar.c(i - 1, true);
+                    ppcVar.c(i - 1, true);
                 }
-                us8Var.b = false;
+                vs8Var.b = false;
                 break;
             case 4:
-                xv9 xv9Var = ((mv9) obj).a;
-                if (xv9Var.t0 != f) {
-                    xv9Var.t0 = f;
-                    xv9Var.r();
-                    xv9Var.f.requestLayout();
+                yv9 yv9Var = ((nv9) obj).a;
+                if (yv9Var.t0 != f) {
+                    yv9Var.t0 = f;
+                    yv9Var.r();
+                    yv9Var.f.requestLayout();
                     break;
                 }
                 break;
             default:
-                lw9 lw9Var = (lw9) obj;
-                lw9Var.i = f;
-                z74 z74Var = lw9Var.f;
-                if (z74Var != null) {
-                    z74Var.R(f);
+                mw9 mw9Var = (mw9) obj;
+                mw9Var.i = f;
+                y74 y74Var = mw9Var.f;
+                if (y74Var != null) {
+                    y74Var.R(f);
                     break;
                 }
                 break;

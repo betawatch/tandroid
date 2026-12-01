@@ -1,218 +1,156 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.VelocityTracker;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class bo9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eo9 b;
+public final class bo9 extends uj9 implements xsb, frb {
+    public om9 E;
+    public boolean F;
+    public final int[] G;
+    public final atb n;
+    public final Paint r;
+    public final HorizontalScrollView s;
+    public final ImageView w;
+    public Bitmap x;
+    public int y;
 
-    public /* synthetic */ bo9(eo9 eo9Var, byte b) {
-        this.a = b;
-        this.b = eo9Var;
+    public bo9(Context context, atb atbVar) {
+        super(context);
+        this.r = new Paint(1);
+        this.y = 0;
+        this.G = new int[4];
+        this.n = atbVar;
+        setWillNotDraw(false);
+        f(gl.M(16.0f), gl.M(6.0f), gl.M(16.0f), gl.M(6.0f));
+        ImageView imageView = new ImageView(context);
+        this.w = imageView;
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.addView(imageView, new FrameLayout.LayoutParams(-2, -2, 17));
+        HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
+        this.s = horizontalScrollView;
+        horizontalScrollView.setHorizontalScrollBarEnabled(false);
+        horizontalScrollView.setClipToPadding(false);
+        horizontalScrollView.setPadding(0, 0, 0, 0);
+        horizontalScrollView.setFillViewport(true);
+        horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
+        addView(horizontalScrollView, vxe.e(-1, -2, 16));
+        updateColors();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        int i;
-        int i2;
-        xk0 xk0Var;
-        xk0 xk0Var2;
-        TL_iv.pageBlockSlideshow pageblockslideshow;
-        byte b = this.a;
-        final byte b2 = 1;
-        final eo9 eo9Var = this.b;
-        final byte b3 = 0;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = eo9Var.F;
-                int indexOf = arrayList.indexOf(view);
-                if (eo9Var.O != null && eo9Var.a != null) {
-                    List o = eo9Var.o();
-                    if (indexOf >= 0 && indexOf < o.size() && indexOf < arrayList.size()) {
-                        final u37 u37Var = (u37) o.get(indexOf);
-                        ix5 A = eo9Var.O.a.p3.A((View) arrayList.get(indexOf));
-                        if (u37Var.n) {
-                            i = R.drawable.msg_spoiler_off;
-                            i2 = 2131751387;
-                        } else {
-                            i = R.drawable.msg_spoiler;
-                            i2 = 2131751111;
-                        }
-                        A.b(i, ve6.M0(i2, null), new Runnable() { // from class: co9
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                xk0 xk0Var3;
-                                xk0 xk0Var4;
-                                byte b4 = b3;
-                                u37 u37Var2 = u37Var;
-                                eo9 eo9Var2 = eo9Var;
-                                switch (b4) {
-                                    case 0:
-                                        an9 an9Var = eo9Var2.O;
-                                        if (an9Var != null && (xk0Var3 = eo9Var2.a) != null) {
-                                            hn9 hn9Var = an9Var.a;
-                                            ul9 ul9Var = hn9Var.R3;
-                                            if (ul9Var != null) {
-                                                ul9Var.d();
-                                            }
-                                            u37Var2.n = !u37Var2.n;
-                                            TL_iv.PageBlock P3 = hn9.P3(xk0Var3, u37Var2);
-                                            if (P3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) P3).spoiler = u37Var2.n;
-                                            } else if (P3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) P3).spoiler = u37Var2.n;
-                                            }
-                                            hn9Var.u4(xk0Var3);
-                                            ul9 ul9Var2 = hn9Var.R3;
-                                            if (ul9Var2 != null) {
-                                                ul9Var2.h();
-                                            }
-                                            hn9Var.p3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        an9 an9Var2 = eo9Var2.O;
-                                        if (an9Var2 != null && (xk0Var4 = eo9Var2.a) != null) {
-                                            an9Var2.a.t2(xk0Var4, u37Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        }, false);
-                        A.b(R.drawable.msg_delete, ve6.M0(2131751555, null), new Runnable() { // from class: co9
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                xk0 xk0Var3;
-                                xk0 xk0Var4;
-                                byte b4 = b2;
-                                u37 u37Var2 = u37Var;
-                                eo9 eo9Var2 = eo9Var;
-                                switch (b4) {
-                                    case 0:
-                                        an9 an9Var = eo9Var2.O;
-                                        if (an9Var != null && (xk0Var3 = eo9Var2.a) != null) {
-                                            hn9 hn9Var = an9Var.a;
-                                            ul9 ul9Var = hn9Var.R3;
-                                            if (ul9Var != null) {
-                                                ul9Var.d();
-                                            }
-                                            u37Var2.n = !u37Var2.n;
-                                            TL_iv.PageBlock P3 = hn9.P3(xk0Var3, u37Var2);
-                                            if (P3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) P3).spoiler = u37Var2.n;
-                                            } else if (P3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) P3).spoiler = u37Var2.n;
-                                            }
-                                            hn9Var.u4(xk0Var3);
-                                            ul9 ul9Var2 = hn9Var.R3;
-                                            if (ul9Var2 != null) {
-                                                ul9Var2.h();
-                                            }
-                                            hn9Var.p3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        an9 an9Var2 = eo9Var2.O;
-                                        if (an9Var2 != null && (xk0Var4 = eo9Var2.a) != null) {
-                                            an9Var2.a.t2(xk0Var4, u37Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        }, true);
-                        A.d0(0.0f, -gl.M(38.0f));
-                        if (eo9Var.I) {
-                            A.u = false;
-                            A.v = true;
-                            A.s = (short) 0;
-                        }
-                        A.c0();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                an9 an9Var = eo9Var.O;
-                if (an9Var != null && (xk0Var = eo9Var.a) != null) {
-                    hn9 hn9Var = an9Var.a;
-                    hn9Var.j4 = xk0Var;
-                    hn9Var.p3.c(0);
-                    break;
-                }
-                break;
-            default:
-                an9 an9Var2 = eo9Var.O;
-                if (an9Var2 != null && (xk0Var2 = eo9Var.a) != null) {
-                    hn9 hn9Var2 = an9Var2.a;
-                    if (hn9.D3(xk0Var2.b)) {
-                        ul9 ul9Var = hn9Var2.R3;
-                        if (ul9Var != null) {
-                            ul9Var.d();
-                        }
-                        ArrayList<TL_iv.PageBlock> i3 = hn9.i3(xk0Var2.b);
-                        TL_iv.PageBlock pageBlock = xk0Var2.b;
-                        TL_iv.PageCaption pageCaption = pageBlock.caption;
-                        if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                            TL_iv.pageBlockCollage pageblockcollage = new TL_iv.pageBlockCollage();
-                            if (i3 == null) {
-                                i3 = new ArrayList<>();
-                            }
-                            pageblockcollage.items = i3;
-                            pageblockcollage.caption = pageCaption;
-                            pageblockslideshow = pageblockcollage;
-                        } else {
-                            TL_iv.pageBlockSlideshow pageblockslideshow2 = new TL_iv.pageBlockSlideshow();
-                            if (i3 == null) {
-                                i3 = new ArrayList<>();
-                            }
-                            pageblockslideshow2.items = i3;
-                            pageblockslideshow2.caption = pageCaption;
-                            pageblockslideshow = pageblockslideshow2;
-                        }
-                        xk0Var2.b = pageblockslideshow;
-                        ul9 ul9Var2 = hn9Var2.R3;
-                        if (ul9Var2 != null) {
-                            ul9Var2.h();
-                        }
-                        View I1 = hn9Var2.I1(xk0Var2);
-                        if (I1 instanceof eo9) {
-                            eo9 eo9Var2 = (eo9) I1;
-                            ValueAnimator valueAnimator = eo9Var2.j0;
-                            if (valueAnimator != null) {
-                                valueAnimator.cancel();
-                                eo9Var2.j0 = null;
-                            }
-                            if (eo9Var2.getParent() != null) {
-                                eo9Var2.getParent().requestDisallowInterceptTouchEvent(false);
-                            }
-                            VelocityTracker velocityTracker = eo9Var2.i0;
-                            if (velocityTracker != null) {
-                                velocityTracker.recycle();
-                                eo9Var2.i0 = null;
-                            }
-                            eo9Var2.a0 = 0;
-                            eo9Var2.b0 = 0.0f;
-                            eo9Var2.q(true);
-                            eo9Var2.requestLayout();
-                            eo9Var2.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
+    private String getSource() {
+        xk0 xk0Var = this.a;
+        if (xk0Var == null) {
+            return null;
         }
+        TL_iv.PageBlock pageBlock = xk0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockMath) {
+            return ((TL_iv.pageBlockMath) pageBlock).source;
+        }
+        return null;
+    }
+
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(etb.lg));
+        hashSet.add(Integer.valueOf(etb.G6));
+    }
+
+    public final void g(xk0 xk0Var, om9 om9Var) {
+        s26 a;
+        this.a = xk0Var;
+        this.E = om9Var;
+        c(xk0Var);
+        this.x = null;
+        this.s.scrollTo(0, 0);
+        String source = getSource();
+        if (!TextUtils.isEmpty(source) && (a = s26.a(source, gl.M(wja.S0 + 4), false)) != null) {
+            this.x = a.a;
+        }
+        this.w.setImageBitmap(this.x);
+        invalidate();
+    }
+
+    public xk0 getRow() {
+        return this.a;
+    }
+
+    public final void i(int[] iArr) {
+        int paddingTop = getPaddingTop();
+        int height = getHeight() - getPaddingBottom();
+        if (this.x != null && this.w.getWidth() > this.s.getWidth()) {
+            iArr[0] = getPaddingLeft();
+            iArr[1] = paddingTop;
+            iArr[2] = getWidth() - getPaddingRight();
+            iArr[3] = height;
+            return;
+        }
+        Bitmap bitmap = this.x;
+        int width = bitmap != null ? bitmap.getWidth() : Math.max(1, getWidth() / 2);
+        int width2 = (getWidth() - width) / 2;
+        iArr[0] = width2 - gl.M(4.0f);
+        iArr[1] = paddingTop;
+        iArr[2] = gl.M(4.0f) + width2 + width;
+        iArr[3] = height;
+    }
+
+    @Override // frb
+    public final void k(ArrayList arrayList) {
+        int[] iArr = this.G;
+        i(iArr);
+        arrayList.add(q3f.a(iArr[0], iArr[1], iArr[2], iArr[3]));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        om9 om9Var;
+        grb textSelectionHelper;
+        if (this.y != etb.v0(etb.G6, this.n)) {
+            updateColors();
+        }
+        if (this.x == null || (om9Var = this.E) == null || (textSelectionHelper = om9Var.a.getTextSelectionHelper()) == null || !textSelectionHelper.w() || !(getParent() instanceof RecyclerView)) {
+            return;
+        }
+        ((RecyclerView) getParent()).getClass();
+        int S = RecyclerView.S(this);
+        if (S < 0 || S < textSelectionHelper.p0 || S > textSelectionHelper.s0) {
+            return;
+        }
+        i(this.G);
+        canvas.drawRoundRect(r0[0], r0[1], r0[2], r0[3], gl.M(4.0f), gl.M(4.0f), this.r);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // xsb
+    public final void updateColors() {
+        int i = etb.lg;
+        atb atbVar = this.n;
+        this.r.setColor(etb.v0(i, atbVar));
+        int v0 = etb.v0(etb.G6, atbVar);
+        if (!this.F || v0 != this.y) {
+            this.F = true;
+            this.y = v0;
+            this.w.setColorFilter(new PorterDuffColorFilter(this.y, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
     }
 }

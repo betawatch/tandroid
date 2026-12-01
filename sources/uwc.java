@@ -1,20 +1,30 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class uwc extends bxc {
-    public final /* synthetic */ wwc E;
+public final class uwc extends FrameLayout {
+    public final /* synthetic */ xwc a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uwc(wwc wwcVar, Context context, swc swcVar) {
-        super(context, swcVar, 2);
-        this.E = wwcVar;
+    public uwc(xwc xwcVar, Context context) {
+        super(context);
+        this.a = xwcVar;
     }
 
-    @Override // bxc
-    public final void a() {
-        this.E.s = true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        rzc rzcVar = this.a.j;
+        rzcVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (rzcVar.d()) {
+            postInvalidateOnAnimation();
+        }
     }
 }

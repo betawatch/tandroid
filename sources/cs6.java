@@ -1,25 +1,6 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaController;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public class cs6 {
-    public final MediaController a;
-    public final Object b = new Object();
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final t07 e;
-
-    public cs6(Context context, t07 t07Var) {
-        this.e = t07Var;
-        MediaController mediaController = new MediaController(context, t07Var.b);
-        this.a = mediaController;
-        if (t07Var.a() == null) {
-            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new u23(this));
-        }
-    }
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class cs6 extends bs6 {
 }

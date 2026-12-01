@@ -19,7 +19,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
     public ArrayList a;
@@ -28,8 +28,8 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
     public k5 d;
     public Paint e;
     public RectF f;
-    public gl6 g;
-    public gl6 h;
+    public fl6 g;
+    public fl6 h;
     public boolean i;
 
     @Override // android.widget.RemoteViewsService.RemoteViewsFactory
@@ -57,7 +57,7 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
      */
     /* JADX WARN: Code restructure failed: missing block: B:127:0x03dd, code lost:
     
-        ae4.g(r0, true);
+        zd4.g(r0, true);
      */
     /* JADX WARN: Code restructure failed: missing block: B:55:0x028e, code lost:
     
@@ -83,7 +83,7 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
         TLRPC.ChatPhoto chatPhoto;
         boolean z;
         Bitmap decodeFile;
-        a87 a87Var;
+        z77 z77Var;
         TLRPC.Dialog dialog;
         int i2;
         int i3;
@@ -107,12 +107,12 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
         k5 k5Var = this.d;
         if (this.i) {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_deleted);
-            remoteViews.setTextViewText(R.id.widget_deleted_text, ve6.M0(2131742424, null));
+            remoteViews.setTextViewText(R.id.widget_deleted_text, ue6.M0(2131742422, null));
             return remoteViews;
         }
         if (i >= arrayList.size()) {
             RemoteViews remoteViews2 = new RemoteViews(context.getPackageName(), R.layout.widget_edititem);
-            remoteViews2.setTextViewText(R.id.widget_edititem_text, ve6.M0(2131743902, null));
+            remoteViews2.setTextViewText(R.id.widget_edititem_text, ue6.M0(2131743900, null));
             Bundle bundle = new Bundle();
             bundle.putInt("appWidgetId", this.c);
             bundle.putInt("appWidgetType", 0);
@@ -127,8 +127,8 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
         if (bh3.D(l.longValue())) {
             user = fg7.s1(k5Var.a).X1(l);
             if (user != null) {
-                str = ogc.D(user) ? ve6.M0(2131745621, null) : ogc.B(user) ? ve6.M0(2131745985, null) : ogc.z(user) ? ve6.M0(2131749074, null) : pw2.m(0, user.first_name, user.last_name);
-                if (ogc.B(user) || ogc.D(user) || (userProfilePhoto = user.photo) == null || (fileLocation = userProfilePhoto.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
+                str = rgc.D(user) ? ue6.M0(2131745619, null) : rgc.B(user) ? ue6.M0(2131745983, null) : rgc.z(user) ? ue6.M0(2131749074, null) : pw2.m(0, user.first_name, user.last_name);
+                if (rgc.B(user) || rgc.D(user) || (userProfilePhoto = user.photo) == null || (fileLocation = userProfilePhoto.photo_small) == null || fileLocation.volume_id == 0 || fileLocation.local_id == 0) {
                     chat = null;
                     fileLocation = null;
                 } else {
@@ -145,7 +145,7 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
             TLRPC.Chat M02 = fg7.s1(i5).M0(Long.valueOf(-l.longValue()));
             if (M02 != null) {
                 if (ae2.p0(M02)) {
-                    String j = rq4.j(i6, M02, false);
+                    String j = qq4.j(i6, M02, false);
                     TLRPC.Chat M03 = fg7.s1(i6).M0(Long.valueOf(M02.linked_monoforum_id));
                     if (M03 == null || (chatPhoto = M03.photo) == null || (fileLocation2 = chatPhoto.photo_small) == null || fileLocation2.volume_id == 0 || fileLocation2.local_id == 0) {
                         fileLocation2 = null;
@@ -174,15 +174,15 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
         remoteViews3.setTextViewText(R.id.shortcut_widget_item_text, str);
         if (fileLocation != null) {
             try {
-                vd4.H(bgc.t0);
-                decodeFile = BitmapFactory.decodeFile(vd4.L(fileLocation, null, true, true).toString());
+                ud4.H(dgc.t0);
+                decodeFile = BitmapFactory.decodeFile(ud4.L(fileLocation, null, true, true).toString());
             } catch (Throwable th) {
                 th = th;
                 z = true;
-                ae4.g(th, z);
-                a87Var = (a87) this.h.f(l.longValue());
+                zd4.g(th, z);
+                z77Var = (z77) this.h.f(l.longValue());
                 dialog = (TLRPC.Dialog) this.g.f(l.longValue());
-                if (a87Var != null) {
+                if (z77Var != null) {
                 }
                 if (dialog != null) {
                 }
@@ -209,13 +209,13 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
             if (decodeFile == null) {
                 if (user != null) {
                     bc0Var = new bc0(0, user);
-                    if (ogc.B(user)) {
+                    if (rgc.B(user)) {
                         bc0Var.f(12);
-                    } else if (ogc.D(user)) {
+                    } else if (rgc.D(user)) {
                         bc0Var.f(1);
                     }
                 } else {
-                    bc0Var = new bc0((ysb) null);
+                    bc0Var = new bc0((atb) null);
                     int i7 = k5Var.a;
                     bc0Var.p(chat);
                 }
@@ -241,10 +241,10 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
         } catch (Throwable th2) {
             th = th2;
             z = true;
-            ae4.g(th, z);
-            a87Var = (a87) this.h.f(l.longValue());
+            zd4.g(th, z);
+            z77Var = (z77) this.h.f(l.longValue());
             dialog = (TLRPC.Dialog) this.g.f(l.longValue());
-            if (a87Var != null) {
+            if (z77Var != null) {
             }
             if (dialog != null) {
             }
@@ -260,10 +260,10 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
             remoteViews3.setViewVisibility(R.id.shortcut_widget_item_divider, i == getCount() ? 8 : i3);
             return remoteViews3;
         }
-        a87Var = (a87) this.h.f(l.longValue());
+        z77Var = (z77) this.h.f(l.longValue());
         dialog = (TLRPC.Dialog) this.g.f(l.longValue());
-        if (a87Var != null) {
-            long Z0 = a87Var.Z0();
+        if (z77Var != null) {
+            long Z0 = z77Var.Z0();
             if (bh3.D(Z0)) {
                 user2 = fg7.s1(k5Var.a).X1(Long.valueOf(Z0));
                 M0 = null;
@@ -272,9 +272,9 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
                 user2 = null;
             }
             int color = context.getResources().getColor(R.color.widget_text);
-            if (a87Var.k instanceof TLRPC.TL_messageService) {
+            if (z77Var.k instanceof TLRPC.TL_messageService) {
                 if (ae2.T(chat)) {
-                    TLRPC.MessageAction messageAction = a87Var.k.action;
+                    TLRPC.MessageAction messageAction = z77Var.k.action;
                     charSequence4 = charSequence5;
                     if (!(messageAction instanceof TLRPC.TL_messageActionHistoryClear)) {
                         charSequence4 = charSequence5;
@@ -282,71 +282,71 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
                     color = context.getResources().getColor(R.color.widget_action_text);
                     charSequence3 = charSequence4;
                 }
-                charSequence4 = a87Var.v;
+                charSequence4 = z77Var.v;
                 color = context.getResources().getColor(R.color.widget_action_text);
                 charSequence3 = charSequence4;
             } else {
                 String str2 = "🎧 ";
                 if (chat == null || M0 != null || (ae2.T(chat) && !ae2.n0(chat))) {
-                    TLRPC.Message message = a87Var.k;
+                    TLRPC.Message message = z77Var.k;
                     TLRPC.MessageMedia messageMedia = message.media;
                     if ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) && (messageMedia.photo instanceof TLRPC.TL_photoEmpty) && messageMedia.ttl_seconds != 0) {
-                        charSequence3 = ve6.M0(2131753932, null);
+                        charSequence3 = ue6.M0(2131753932, null);
                     } else if ((messageMedia instanceof TLRPC.TL_messageMediaDocument) && (messageMedia.document instanceof TLRPC.TL_documentEmpty) && messageMedia.ttl_seconds != 0) {
-                        charSequence3 = ve6.M0(2131753917, null);
-                    } else if (a87Var.z != null) {
-                        if (a87.K4(message)) {
+                        charSequence3 = ue6.M0(2131753917, null);
+                    } else if (z77Var.z != null) {
+                        if (z77.K4(message)) {
                             str2 = "📹 ";
-                        } else if (a87.Q4(a87Var.k)) {
+                        } else if (z77.Q4(z77Var.k)) {
                             str2 = "🎤 ";
-                        } else if (!a87Var.I3()) {
-                            str2 = a87.R3(a87Var.k) ? "🖼 " : "📎 ";
+                        } else if (!z77Var.I3()) {
+                            str2 = z77.R3(z77Var.k) ? "🖼 " : "📎 ";
                         }
-                        charSequence3 = str2 + ((Object) a87Var.z);
+                        charSequence3 = str2 + ((Object) z77Var.z);
                     } else {
                         if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
                             charSequence = "📊 " + ((TLRPC.TL_messageMediaPoll) messageMedia).poll.question.text;
                         } else if (messageMedia instanceof TLRPC.TL_messageMediaGame) {
-                            charSequence = "🎮 " + a87Var.k.media.game.title;
-                        } else if (a87Var.D == 14) {
-                            charSequence = of4.r("🎧 ", a87Var.w1(true), " - ", a87Var.y1(true));
+                            charSequence = "🎮 " + z77Var.k.media.game.title;
+                        } else if (z77Var.D == 14) {
+                            charSequence = nf4.r("🎧 ", z77Var.w1(true), " - ", z77Var.y1(true));
                         } else {
-                            charSequence = a87Var.v;
-                            gl.w1(charSequence, a87Var.a2, null);
+                            charSequence = z77Var.v;
+                            gl.w1(charSequence, z77Var.a2, null);
                         }
                         CharSequence charSequence6 = charSequence;
                         charSequence3 = charSequence6;
-                        if (a87Var.k.media != null) {
+                        if (z77Var.k.media != null) {
                             charSequence3 = charSequence6;
-                            if (!a87Var.F3()) {
+                            if (!z77Var.F3()) {
                                 color = context.getResources().getColor(R.color.widget_action_text);
                                 charSequence3 = charSequence6;
                             }
                         }
                     }
                 } else {
-                    String M04 = a87Var.O3() ? ve6.M0(2131750456, null) : user2 != null ? ogc.k(user2, true).replace("\n", "") : "DELETED";
-                    CharSequence charSequence7 = a87Var.z;
+                    String M04 = z77Var.O3() ? ue6.M0(2131750456, null) : user2 != null ? rgc.k(user2, true).replace("\n", "") : "DELETED";
+                    CharSequence charSequence7 = z77Var.z;
                     try {
                         if (charSequence7 != null) {
                             String charSequence8 = charSequence7.toString();
                             if (charSequence8.length() > 150) {
-                                charSequence8 = charSequence8.substring(0, nr7.f2);
+                                charSequence8 = charSequence8.substring(0, or7.f2);
                             }
-                            if (a87.K4(a87Var.k)) {
+                            if (z77.K4(z77Var.k)) {
                                 str2 = "📹 ";
-                            } else if (a87.Q4(a87Var.k)) {
+                            } else if (z77.Q4(z77Var.k)) {
                                 str2 = "🎤 ";
-                            } else if (!a87Var.I3()) {
-                                str2 = a87.R3(a87Var.k) ? "🖼 " : "📎 ";
+                            } else if (!z77Var.I3()) {
+                                str2 = z77.R3(z77Var.k) ? "🖼 " : "📎 ";
                             }
                             valueOf = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", str2 + charSequence8.replace('\n', ' '), M04));
-                        } else if (a87Var.k.media == null || a87Var.F3()) {
-                            String str3 = a87Var.k.message;
+                        } else if (z77Var.k.media == null || z77Var.F3()) {
+                            String str3 = z77Var.k.message;
                             if (str3 != null) {
                                 if (str3.length() > 150) {
                                     c = 0;
-                                    str3 = str3.substring(0, nr7.f2);
+                                    str3 = str3.substring(0, or7.f2);
                                 } else {
                                     c = 0;
                                 }
@@ -359,18 +359,18 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
                             }
                         } else {
                             color = context.getResources().getColor(R.color.widget_action_text);
-                            TLRPC.MessageMedia messageMedia2 = a87Var.k.media;
+                            TLRPC.MessageMedia messageMedia2 = z77Var.k.media;
                             if (messageMedia2 instanceof TLRPC.TL_messageMediaPoll) {
-                                charSequence2 = sw6.o("📊 \u2068", ((TLRPC.TL_messageMediaPoll) messageMedia2).poll.question.text, "\u2069");
+                                charSequence2 = rw6.o("📊 \u2068", ((TLRPC.TL_messageMediaPoll) messageMedia2).poll.question.text, "\u2069");
                             } else if (messageMedia2 instanceof TLRPC.TL_messageMediaGame) {
-                                charSequence2 = sw6.o("🎮 \u2068", messageMedia2.game.title, "\u2069");
+                                charSequence2 = rw6.o("🎮 \u2068", messageMedia2.game.title, "\u2069");
                             } else {
-                                if (a87Var.D == 14) {
+                                if (z77Var.D == 14) {
                                     c2 = 1;
-                                    charSequence2 = m00.j("🎧 \u2068", a87Var.w1(true), " - ", a87Var.y1(true), "\u2069");
+                                    charSequence2 = m00.j("🎧 \u2068", z77Var.w1(true), " - ", z77Var.y1(true), "\u2069");
                                 } else {
                                     c2 = 1;
-                                    charSequence2 = a87Var.v.toString();
+                                    charSequence2 = z77Var.v.toString();
                                 }
                                 c3 = ' ';
                                 c4 = '\n';
@@ -379,9 +379,9 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
                                 objArr2[0] = replace;
                                 objArr2[c2] = M04;
                                 SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr2));
-                                valueOf2.setSpan(new hq4(ctb.o9, null), M04.length() + 2, valueOf2.length(), 33);
+                                valueOf2.setSpan(new gq4(etb.o9, null), M04.length() + 2, valueOf2.length(), 33);
                                 spannableStringBuilder = valueOf2;
-                                spannableStringBuilder.setSpan(new hq4(ctb.k9, null), 0, M04.length() + 1, 33);
+                                spannableStringBuilder.setSpan(new gq4(etb.k9, null), 0, M04.length() + 1, 33);
                                 charSequence3 = spannableStringBuilder;
                             }
                             c3 = ' ';
@@ -392,28 +392,28 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
                             objArr22[0] = replace2;
                             objArr22[c2] = M04;
                             SpannableStringBuilder valueOf22 = SpannableStringBuilder.valueOf(String.format("%2$s: \u2068%1$s\u2069", objArr22));
-                            valueOf22.setSpan(new hq4(ctb.o9, null), M04.length() + 2, valueOf22.length(), 33);
+                            valueOf22.setSpan(new gq4(etb.o9, null), M04.length() + 2, valueOf22.length(), 33);
                             spannableStringBuilder = valueOf22;
-                            spannableStringBuilder.setSpan(new hq4(ctb.k9, null), 0, M04.length() + 1, 33);
+                            spannableStringBuilder.setSpan(new gq4(etb.k9, null), 0, M04.length() + 1, 33);
                             charSequence3 = spannableStringBuilder;
                         }
-                        spannableStringBuilder.setSpan(new hq4(ctb.k9, null), 0, M04.length() + 1, 33);
+                        spannableStringBuilder.setSpan(new gq4(etb.k9, null), 0, M04.length() + 1, 33);
                         charSequence3 = spannableStringBuilder;
                     } catch (Exception e) {
-                        ae4.g(e, true);
+                        zd4.g(e, true);
                         charSequence3 = spannableStringBuilder;
                     }
                     spannableStringBuilder = valueOf;
                 }
             }
-            remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, ve6.e1(a87Var.k.date));
+            remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, ue6.e1(z77Var.k.date));
             remoteViews3.setTextViewText(R.id.shortcut_widget_item_message, charSequence3.toString());
             remoteViews3.setTextColor(R.id.shortcut_widget_item_message, color);
         } else {
             if (dialog == null || (i2 = dialog.last_message_date) == 0) {
                 remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, "");
             } else {
-                remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, ve6.e1(i2));
+                remoteViews3.setTextViewText(R.id.shortcut_widget_item_time, ue6.e1(i2));
             }
             remoteViews3.setTextViewText(R.id.shortcut_widget_item_message, "");
         }
@@ -463,20 +463,20 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
     public final void onDataSetChanged() {
         ArrayList arrayList = this.a;
         arrayList.clear();
-        gl6 gl6Var = this.h;
-        gl6Var.b();
+        fl6 fl6Var = this.h;
+        fl6Var.b();
         k5 k5Var = this.d;
         if (k5Var != null) {
             int i = k5Var.a;
-            if (bgc.h(i).o()) {
+            if (dgc.h(i).o()) {
                 ArrayList arrayList2 = new ArrayList();
                 ArrayList arrayList3 = new ArrayList();
-                gl6 gl6Var2 = new gl6();
+                fl6 fl6Var2 = new fl6();
                 vi7 a0 = vi7.a0(i);
                 int i2 = this.c;
-                gl6 gl6Var3 = this.g;
+                fl6 fl6Var3 = this.g;
                 CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.c(new di7(a0, i2, arrayList, 0, gl6Var3, gl6Var2, arrayList3, arrayList2, countDownLatch));
+                a0.a.c(new ci7(a0, i2, arrayList, 0, fl6Var3, fl6Var2, arrayList3, arrayList2, countDownLatch));
                 try {
                     countDownLatch.await();
                 } catch (Exception e) {
@@ -484,10 +484,10 @@ public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
                 }
                 fg7.s1(i).j4(arrayList2, true);
                 fg7.s1(i).c4(arrayList3, true);
-                gl6Var.b();
-                int m = gl6Var2.m();
+                fl6Var.b();
+                int m = fl6Var2.m();
                 for (int i3 = 0; i3 < m; i3++) {
-                    gl6Var.k(gl6Var2.j(i3), new a87(k5Var.a, (TLRPC.Message) gl6Var2.n(i3), (gl6) null, (gl6) null, false, true));
+                    fl6Var.k(fl6Var2.j(i3), new z77(k5Var.a, (TLRPC.Message) fl6Var2.n(i3), (fl6) null, (fl6) null, false, true));
                 }
             }
         }

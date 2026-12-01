@@ -3,160 +3,183 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class i89 extends o54 {
-    public final /* synthetic */ byte n;
-    public RectF r;
+public final class i89 extends FrameLayout implements xsb {
+    public final Paint a;
+    private Path b;
+    public final RectF c;
+    public final float d;
+    public final ne0 e;
+    public final ImageView f;
+    public final TextView h;
+    public final View n;
+    public float r;
+    public final Drawable s;
+    public int w;
+    public o99 x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i89(iu9 iu9Var, Context context) {
-        super(iu9Var, context);
-        this.n = (byte) 1;
-        this.r = new RectF();
+    public i89(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = gl.M(32.0f);
+        View view = new View(context);
+        this.n = view;
+        addView(view, vxe.c(-1.0f, -1));
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        Drawable mutate = context.getDrawable(R.drawable.msg_reactions_filled).mutate();
+        this.s = mutate;
+        imageView.setImageDrawable(mutate);
+        addView(imageView, vxe.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        ne0 ne0Var = new ne0(context);
+        this.e = ne0Var;
+        addView(ne0Var, vxe.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.h = textView;
+        textView.setImportantForAccessibility(2);
+        textView.setTextColor(etb.w0(null, etb.n8, false));
+        textView.setTypeface(gl.o());
+        addView(textView, vxe.i(-1.0f, -2.0f, 8388627, 40.0f, 0.0f, 8.0f, 0.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(1.0f));
+        setWillNotDraw(false);
+        setOutlineProgress(this.r);
     }
 
-    @Override // o54
-    public final int a(float f, float f2) {
-        switch (this.n) {
-            case 0:
-                float M = gl.M(1.0f);
-                float M2 = gl.M(19.5f);
-                float f3 = M + M2;
-                float f4 = f3 * 2.0f;
-                float z = pp1.z(getMeasuredHeight(), f4, 2.0f, f3);
-                if (f <= f3 - M2 || f2 <= z - M2 || f >= f3 + M2 || f2 >= z + M2) {
-                    if (f <= ((getMeasuredWidth() - f4) + f3) - M2 || f2 <= z - M2 || f >= (getMeasuredWidth() - f4) + f3 + M2 || f2 >= z + M2) {
-                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                        }
-                    }
-                }
-                break;
-            case 1:
-                float M3 = gl.M(1.0f);
-                float M4 = gl.M(19.5f);
-                float f5 = M3 + M4;
-                float f6 = f5 * 2.0f;
-                float z2 = pp1.z(getMeasuredHeight(), f6, 2.0f, f5);
-                if (f <= f5 - M4 || f2 <= z2 - M4 || f >= f5 + M4 || f2 >= z2 + M4) {
-                    if (f <= ((getMeasuredWidth() - f6) + f5) - M4 || f2 <= z2 - M4 || f >= (getMeasuredWidth() - f6) + f5 + M4 || f2 >= z2 + M4) {
-                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                        }
-                    }
-                }
-                break;
-            default:
-                float M5 = gl.M(1.0f);
-                float M6 = gl.M(19.5f);
-                float f7 = M5 + M6;
-                float f8 = f7 * 2.0f;
-                float z3 = pp1.z(getMeasuredHeight(), f8, 2.0f, f7);
-                if (f <= f7 - M6 || f2 <= z3 - M6 || f >= f7 + M6 || f2 >= z3 + M6) {
-                    if (f <= ((getMeasuredWidth() - f8) + f7) - M6 || f2 <= z3 - M6 || f >= (getMeasuredWidth() - f8) + f7 + M6 || f2 >= z3 + M6) {
-                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                        }
-                    }
-                }
-                break;
+    public final void a(int i, TLRPC.ReactionCount reactionCount) {
+        int i2 = reactionCount.count;
+        this.w = i2;
+        this.h.setText(ue6.S(null, i2));
+        o99 d = o99.d(reactionCount.reaction);
+        this.x = d;
+        String str = d.f;
+        ImageView imageView = this.f;
+        ne0 ne0Var = this.e;
+        if (str == null) {
+            ne0Var.setAnimatedEmojiDrawable(new vl(0, i, this.x.g));
+            ne0Var.setVisibility(0);
+            imageView.setVisibility(8);
+            return;
         }
-        return 0;
+        ArrayList arrayList = nv6.d0(i).h;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) obj;
+            if (tL_availableReaction.reaction.equals(this.x.f)) {
+                ne0Var.o(iq5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", "webp", rq3.f(tL_availableReaction.static_icon, etb.a7, 1.0f, null), tL_availableReaction);
+                ne0Var.setVisibility(0);
+                imageView.setVisibility(8);
+                return;
+            }
+        }
+    }
+
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(etb.vk));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, width, height);
+        float f = this.d;
+        canvas.drawRoundRect(rectF, f, f, this.a);
+        super.dispatchDraw(canvas);
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.n;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = this.r;
-                super.onDraw(canvas);
-                int saveCount = canvas.getSaveCount();
-                float showAlpha = getShowAlpha();
-                if (showAlpha > 0.0f) {
-                    if (showAlpha < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha * 255.0f), 31);
-                    }
-                    float M = gl.M(1.0f);
-                    float O = gl.O(5.66f);
-                    float M2 = M + O + gl.M(15.0f);
-                    float measuredWidth = (getMeasuredWidth() / 2) - M2;
-                    float f = (2.0f * measuredWidth) + M2;
-                    rectF.set(M2, M2, f, f);
-                    Paint paint3 = this.a;
-                    canvas.drawArc(rectF, 0.0f, 180.0f, false, paint3);
-                    canvas.drawArc(rectF, 180.0f, 180.0f, false, paint3);
-                    float f2 = measuredWidth + M2;
-                    canvas.drawCircle(M2, f2, O, paint);
-                    canvas.drawCircle(M2, f2, O - gl.M(1.0f), paint2);
-                    canvas.drawCircle(f, f2, O, paint);
-                    canvas.drawCircle(f, f2, O - gl.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount);
-                    break;
-                }
-                break;
-            case 1:
-                RectF rectF2 = this.r;
-                super.onDraw(canvas);
-                int saveCount2 = canvas.getSaveCount();
-                float showAlpha2 = getShowAlpha();
-                if (showAlpha2 > 0.0f) {
-                    if (showAlpha2 < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha2 * 255.0f), 31);
-                    }
-                    float M3 = gl.M(1.0f);
-                    float O2 = gl.O(5.66f);
-                    float M4 = M3 + O2 + gl.M(15.0f);
-                    float measuredWidth2 = (getMeasuredWidth() / 2.0f) - M4;
-                    float f3 = (2.0f * measuredWidth2) + M4;
-                    rectF2.set(M4, M4, f3, f3);
-                    Paint paint4 = this.a;
-                    canvas.drawArc(rectF2, 0.0f, 180.0f, false, paint4);
-                    canvas.drawArc(rectF2, 180.0f, 180.0f, false, paint4);
-                    float f4 = measuredWidth2 + M4;
-                    canvas.drawCircle(M4, f4, O2, paint);
-                    canvas.drawCircle(M4, f4, O2 - gl.M(1.0f), paint2);
-                    canvas.drawCircle(f3, f4, O2, paint);
-                    canvas.drawCircle(f3, f4, O2 - gl.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount2);
-                    break;
-                }
-                break;
-            default:
-                RectF rectF3 = this.r;
-                super.onDraw(canvas);
-                int saveCount3 = canvas.getSaveCount();
-                float showAlpha3 = getShowAlpha();
-                if (showAlpha3 > 0.0f) {
-                    if (showAlpha3 < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha3 * 255.0f), 31);
-                    }
-                    float M5 = gl.M(1.0f);
-                    float O3 = gl.O(5.66f);
-                    float M6 = M5 + O3 + gl.M(15.0f);
-                    float measuredWidth3 = (getMeasuredWidth() / 2) - M6;
-                    float f5 = (2.0f * measuredWidth3) + M6;
-                    rectF3.set(M6, M6, f5, f5);
-                    Paint paint5 = this.a;
-                    canvas.drawArc(rectF3, 0.0f, 180.0f, false, paint5);
-                    canvas.drawArc(rectF3, 180.0f, 180.0f, false, paint5);
-                    float f6 = measuredWidth3 + M6;
-                    canvas.drawCircle(M6, f6, O3, paint);
-                    canvas.drawCircle(M6, f6, O3 - gl.M(1.0f), paint2);
-                    canvas.drawCircle(f5, f6, O3, paint);
-                    canvas.drawCircle(f5, f6, O3 - gl.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount3);
-                    break;
-                }
-                break;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+        accessibilityNodeInfo.setClickable(true);
+        if (this.r > 0.5d) {
+            accessibilityNodeInfo.setSelected(true);
+        }
+        o99 o99Var = this.x;
+        int i = this.w;
+        if (o99Var != null) {
+            accessibilityNodeInfo.setText(ue6.G(i, "AccDescrNumberOfPeopleReactions", o99Var));
+        } else {
+            accessibilityNodeInfo.setText(ue6.G(i, "ReactionsCount", new Object[0]));
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ i89(p54 p54Var, Context context, byte b) {
-        super(p54Var, context);
-        this.n = b;
+    public void setCounter(int i) {
+        this.w = i;
+        this.h.setText(ue6.S(null, i));
+        this.f.setVisibility(0);
+        this.e.setVisibility(8);
+    }
+
+    public void setOutlineProgress(float f) {
+        this.r = f;
+        int i = etb.tk;
+        int w0 = etb.w0(null, i, false);
+        int o = yn2.o(etb.w0(null, i, false), 16);
+        int i2 = etb.wk;
+        int f2 = yn2.f(f, etb.w0(null, etb.vk, false), etb.w0(null, i2, false));
+        this.a.setColor(yn2.f(f, o, w0));
+        this.h.setTextColor(f2);
+        this.s.setColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.MULTIPLY));
+        float f3 = this.d;
+        View view = this.n;
+        if (f == 1.0f) {
+            int i3 = (int) f3;
+            int o2 = yn2.o(etb.w0(null, i2, false), 76);
+            cub.R(view, etb.i0(i3, i3, i3, i3, 0, o2, o2), null, cub.g(i2, 76), null);
+        } else if (f == 0.0f) {
+            int i4 = (int) f3;
+            int o3 = yn2.o(w0, 76);
+            cub.R(view, etb.i0(i4, i4, i4, i4, 0, o3, o3), null, cub.g(i, 76), null);
+        }
+        invalidate();
+    }
+
+    @Override // xsb
+    public final void updateColors() {
+        TextView textView;
+        Drawable drawable;
+        Paint paint = this.a;
+        if (paint == null || (textView = this.h) == null || (drawable = this.s) == null) {
+            return;
+        }
+        try {
+            int w0 = etb.w0(null, etb.tk, false);
+            int o = yn2.o(w0, 16);
+            int f = yn2.f(this.r, etb.w0(null, etb.vk, false), etb.w0(null, etb.wk, false));
+            paint.setColor(yn2.f(this.r, o, w0));
+            if (textView.getCurrentTextColor() != f) {
+                textView.setTextColor(f);
+                drawable.setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.MULTIPLY));
+            }
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 }

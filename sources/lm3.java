@@ -28,7 +28,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lm3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -48,8 +48,8 @@ public final /* synthetic */ class lm3 implements Runnable {
     */
     public final void run() {
         int i;
-        z3d z3dVar;
-        z3d z3dVar2;
+        a4d a4dVar;
+        a4d a4dVar2;
         SQLiteCursor sQLiteCursor;
         byte b = this.a;
         SQLiteCursor sQLiteCursor2 = null;
@@ -59,90 +59,90 @@ public final /* synthetic */ class lm3 implements Runnable {
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((ym3) obj).g(i2);
+                ((xm3) obj).g(i2);
                 return;
             case 1:
                 ExecutorService executorService = DictationLid.a;
-                ((so3) obj).a(null, 0L, i2);
+                ((ro3) obj).a(null, 0L, i2);
                 return;
             case 2:
                 ExecutorService executorService2 = DictationLid.a;
                 ((gy1) obj).a(Integer.valueOf(i2));
                 return;
             case 3:
-                ((jy3) obj).C0(i2);
+                ((iy3) obj).C0(i2);
                 return;
             case 4:
-                x34 x34Var = (x34) obj;
-                if (x34Var.Q1) {
-                    y24 y24Var = x34Var.u1;
-                    if (y24Var != null && y24Var.l()) {
+                w34 w34Var = (w34) obj;
+                if (w34Var.Q1) {
+                    x24 x24Var = w34Var.u1;
+                    if (x24Var != null && x24Var.l()) {
                         try {
-                            x34Var.y.performHapticFeedback(3);
+                            w34Var.y.performHapticFeedback(3);
                         } catch (Exception unused) {
                         }
                     }
-                    x34Var.R1 = true;
+                    w34Var.R1 = true;
                     int max = Math.max(50, i2 - 100);
-                    gl.e3(new lm3((Object) x34Var, max, (byte) 4), max);
+                    gl.e3(new lm3((Object) w34Var, max, (byte) 4), max);
                     return;
                 }
                 return;
             case 5:
-                p54 p54Var = (p54) obj;
-                p54Var.N = i2;
-                p54Var.M = true;
+                o54 o54Var = (o54) obj;
+                o54Var.N = i2;
+                o54Var.M = true;
                 try {
-                    p54Var.performHapticFeedback(3, 2);
+                    o54Var.performHapticFeedback(3, 2);
                 } catch (Exception unused2) {
                 }
-                ValueAnimator valueAnimator = p54Var.R;
+                ValueAnimator valueAnimator = o54Var.R;
                 if (valueAnimator != null) {
                     valueAnimator.cancel();
                 }
-                ValueAnimator valueAnimator2 = p54Var.S;
+                ValueAnimator valueAnimator2 = o54Var.S;
                 if (valueAnimator2 != null) {
                     valueAnimator2.cancel();
                 }
                 ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-                p54Var.R = duration;
+                o54Var.R = duration;
                 duration.setInterpolator(q53.f);
-                p54Var.R.addUpdateListener(new l54(p54Var, (byte) 5));
-                p54Var.R.addListener(new m54(p54Var, b2));
-                p54Var.R.start();
+                o54Var.R.addUpdateListener(new k54(o54Var, (byte) 5));
+                o54Var.R.addListener(new l54(o54Var, b2));
+                o54Var.R.start();
                 return;
             case 6:
-                kb3 kb3Var = ((j84) obj).N;
+                kb3 kb3Var = ((i84) obj).N;
                 tj Q = kb3Var.Q();
                 kb3Var.V(Q, 1034, new gb3(Q, i2, b3));
                 return;
             case 7:
                 af afVar = (af) obj;
-                ((hc4) afVar.c).a(afVar.b, i2, (ArrayList) afVar.d);
+                ((gc4) afVar.c).a(afVar.b, i2, (ArrayList) afVar.d);
                 return;
             case 8:
                 FilesMigrationService filesMigrationService = (FilesMigrationService) obj;
                 boolean z = FilesMigrationService.c;
                 et2.p();
-                ((NotificationManager) filesMigrationService.getSystemService("notification")).notify(nr7.X4, fk.a(filesMigrationService, ot7.k0).setContentTitle(ve6.M0(2131748176, null)).setContentText(i2 + "/" + filesMigrationService.a).setSmallIcon(R.drawable.notification).setAutoCancel(false).setProgress(filesMigrationService.a, i2, false).build());
+                ((NotificationManager) filesMigrationService.getSystemService("notification")).notify(or7.X4, fk.a(filesMigrationService, pt7.k0).setContentTitle(ue6.M0(2131748176, null)).setContentText(i2 + "/" + filesMigrationService.a).setSmallIcon(R.drawable.notification).setAutoCancel(false).setProgress(filesMigrationService.a, i2, false).build());
                 return;
             case 9:
-                ((s24) obj).A0(i2, 0, null);
+                ((r24) obj).A0(i2, 0, null);
                 return;
             case 10:
-                ((dz4) obj).A0(i2, true);
+                ((cz4) obj).A0(i2, true);
                 return;
             case 11:
                 c D = c.D(i2);
-                nr7 f = nr7.f(i2);
-                j55 j55Var = new j55(f, (d96) obj, D);
-                f.a(j55Var, nr7.c4);
-                gl.e3(j55Var, 10000L);
+                or7 f = or7.f(i2);
+                i55 i55Var = new i55(f, (c96) obj, D);
+                f.a(i55Var, or7.c4);
+                gl.e3(i55Var, 10000L);
                 if (D.e == null && D.C < 0) {
                     D.l0();
                 }
                 D.j0();
-                j55Var.a();
+                i55Var.a();
                 return;
             case 12:
                 c cVar = (c) obj;
@@ -154,10 +154,10 @@ public final /* synthetic */ class lm3 implements Runnable {
                 }
                 return;
             case 13:
-                nr7.f(i2).n((a85) obj, nr7.c4);
+                or7.f(i2).n((z75) obj, or7.c4);
                 return;
             case 14:
-                jc5 jc5Var = ((lb5) obj).b;
+                jc5 jc5Var = ((kb5) obj).b;
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
                 if (sharedInstance != null) {
                     sharedInstance.setAudioOutput(i2);
@@ -176,15 +176,15 @@ public final /* synthetic */ class lm3 implements Runnable {
                 p31Var.M(resources.getDrawable(i).mutate(), jc5.S0(i2)).k(jc5Var.a1());
                 return;
             case 15:
-                sf5 sf5Var = (sf5) obj;
+                rf5 rf5Var = (rf5) obj;
                 AnimatorSet animatorSet = new AnimatorSet();
-                int childCount = sf5Var.n.getChildCount();
+                int childCount = rf5Var.n.getChildCount();
                 for (int i3 = 0; i3 < childCount; i3++) {
-                    View childAt = sf5Var.n.getChildAt(i3);
-                    sf5Var.n.getClass();
+                    View childAt = rf5Var.n.getChildAt(i3);
+                    rf5Var.n.getClass();
                     if (RecyclerView.S(childAt) >= i2) {
                         childAt.setAlpha(0.0f);
-                        int min = (int) ((Math.min(sf5Var.n.getMeasuredHeight(), Math.max(0, childAt.getTop())) / sf5Var.n.getMeasuredHeight()) * 100.0f);
+                        int min = (int) ((Math.min(rf5Var.n.getMeasuredHeight(), Math.max(0, childAt.getTop())) / rf5Var.n.getMeasuredHeight()) * 100.0f);
                         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
                         ofFloat.setStartDelay(min);
                         ofFloat.setDuration(200L);
@@ -194,26 +194,26 @@ public final /* synthetic */ class lm3 implements Runnable {
                 animatorSet.start();
                 return;
             case 16:
-                yu5 yu5Var = (yu5) obj;
-                int i4 = yu5.E;
-                yu5Var.a(R.drawable.intro_powerful_mask, 17, i2, true);
-                yu5Var.c();
-                yu5Var.b(yu5Var.w, 23, true);
-                yu5Var.d();
+                xu5 xu5Var = (xu5) obj;
+                int i4 = xu5.E;
+                xu5Var.a(R.drawable.intro_powerful_mask, 17, i2, true);
+                xu5Var.c();
+                xu5Var.b(xu5Var.w, 23, true);
+                xu5Var.d();
                 Intro.a(i2);
                 return;
             case 17:
-                tg8 tg8Var = (tg8) obj;
-                klb klbVar = tg8Var.A1;
-                tg8Var.v0(klbVar, null);
-                jb8.e(i2).j(klbVar.c);
+                ug8 ug8Var = (ug8) obj;
+                llb llbVar = ug8Var.A1;
+                ug8Var.u0(llbVar, null);
+                kb8.e(i2).j(llbVar.c);
                 return;
             case 18:
                 String str = LaunchActivity.C1;
                 ConnectionsManager.getInstance(((LaunchActivity) obj).P).cancelRequest(i2, true);
                 return;
             case 19:
-                ((li6) obj).a.f[i2].D(1.0f);
+                ((ki6) obj).a.f[i2].D(1.0f);
                 return;
             case 20:
                 MediaController mediaController = (MediaController) obj;
@@ -250,22 +250,22 @@ public final /* synthetic */ class lm3 implements Runnable {
                     hdVar.n(i2);
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 22:
-                MediaController mediaController2 = ((fr6) obj).a;
+                MediaController mediaController2 = ((er6) obj).a;
                 if (i2 == 1) {
                     if (mediaController2.H(mediaController2.v0) && !mediaController2.G()) {
                         mediaController2.U(mediaController2.v0, true);
                     } else if (mediaController2.I()) {
                         mediaController2.F0(2, 0, false, false);
                     }
-                    sw3 sw3Var = sw3.N1;
-                    if (sw3Var != null && (z3dVar2 = sw3Var.i1) != null && z3dVar2.x) {
-                        z3dVar2.a.f0();
-                        z3dVar2.n();
-                        z3dVar2.g0.d(true, true);
+                    rw3 rw3Var = rw3.N1;
+                    if (rw3Var != null && (a4dVar2 = rw3Var.i1) != null && a4dVar2.x) {
+                        a4dVar2.a.f0();
+                        a4dVar2.n();
+                        a4dVar2.g0.d(true, true);
                     }
                     mediaController2.X = true;
                     return;
@@ -275,21 +275,21 @@ public final /* synthetic */ class lm3 implements Runnable {
                     return;
                 }
                 if (i2 == 2) {
-                    sw3 sw3Var2 = sw3.N1;
-                    if (sw3Var2 != null && (z3dVar = sw3Var2.i1) != null && z3dVar.x) {
-                        z3dVar.a.f0();
-                        z3dVar.n();
-                        z3dVar.g0.d(true, true);
+                    rw3 rw3Var2 = rw3.N1;
+                    if (rw3Var2 != null && (a4dVar = rw3Var2.i1) != null && a4dVar.x) {
+                        a4dVar.a.f0();
+                        a4dVar.n();
+                        a4dVar.g0.d(true, true);
                     }
                     mediaController2.X = true;
                     return;
                 }
                 return;
             case 23:
-                ov6 ov6Var = (ov6) obj;
-                ov6Var.W[i2] = false;
-                ov6Var.X[i2] = true;
-                Runnable[] runnableArr = ov6Var.V;
+                nv6 nv6Var = (nv6) obj;
+                nv6Var.W[i2] = false;
+                nv6Var.X[i2] = true;
+                Runnable[] runnableArr = nv6Var.V;
                 Runnable runnable = runnableArr[i2];
                 if (runnable != null) {
                     runnable.run();
@@ -298,7 +298,7 @@ public final /* synthetic */ class lm3 implements Runnable {
                 }
                 return;
             case 24:
-                ((f67) obj).b.b.H(i2);
+                ((e67) obj).b.b.H(i2);
                 return;
             case 25:
                 TLRPC.TL_help_appConfig tL_help_appConfig = (TLRPC.TL_help_appConfig) obj;
@@ -321,7 +321,7 @@ public final /* synthetic */ class lm3 implements Runnable {
                     }
                     return;
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return;
                 }
             case 26:
@@ -345,29 +345,29 @@ public final /* synthetic */ class lm3 implements Runnable {
                     }
                     return;
                 } catch (Exception e3) {
-                    ae4.g(e3, true);
+                    zd4.g(e3, true);
                     return;
                 }
             case 27:
-                lhc lhcVar = (lhc) obj;
+                ohc ohcVar = (ohc) obj;
                 try {
                     try {
                         SQLiteDatabase sQLiteDatabase3 = vi7.a0(i2).b;
                         if (sQLiteDatabase3 != null) {
                             sQLiteCursor = sQLiteDatabase3.queryFinalized("SELECT data FROM web_browser_settings", new Object[0]);
                             try {
-                                TL_account.WebBrowserSettings webBrowserSettings = sQLiteCursor.next() ? (TL_account.WebBrowserSettings) sQLiteCursor.tlObjectValue(0, new i27((byte) 22), true) : null;
+                                TL_account.WebBrowserSettings webBrowserSettings = sQLiteCursor.next() ? (TL_account.WebBrowserSettings) sQLiteCursor.tlObjectValue(0, new h27((byte) 22), true) : null;
                                 if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
                                     TL_account.TL_webBrowserSettings tL_webBrowserSettings = (TL_account.TL_webBrowserSettings) webBrowserSettings;
-                                    lhcVar.a(Long.valueOf(tL_webBrowserSettings.hash), tL_webBrowserSettings);
+                                    ohcVar.a(Long.valueOf(tL_webBrowserSettings.hash), tL_webBrowserSettings);
                                 } else {
-                                    lhcVar.a(0L, null);
+                                    ohcVar.a(0L, null);
                                 }
                                 sQLiteCursor2 = sQLiteCursor;
                             } catch (Exception e4) {
                                 e = e4;
-                                ae4.g(e, true);
-                                lhcVar.a(0L, null);
+                                zd4.g(e, true);
+                                ohcVar.a(0L, null);
                                 if (sQLiteCursor != null) {
                                     sQLiteCursor.dispose();
                                     return;
@@ -415,7 +415,7 @@ public final /* synthetic */ class lm3 implements Runnable {
                     }
                     return;
                 } catch (Exception e6) {
-                    ae4.g(e6, true);
+                    zd4.g(e6, true);
                     return;
                 }
             default:

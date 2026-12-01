@@ -1,41 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class fle extends cpf {
-    private static final fle zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private fke zzi;
-    private int zzj;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        fle fleVar = new fle();
-        zzb = fleVar;
-        cpf.e(fle.class, fleVar);
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class fle extends c4 {
+    public static final Parcelable.Creator<fle> CREATOR = new a9e((byte) 17);
+    public final int a;
+    public final tzd b;
+
+    public fle(int i, tzd tzdVar) {
+        this.a = i;
+        this.b = tzdVar;
     }
 
-    @Override // cpf
-    public final Object h(int i, cpf cpfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new zqf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002\u0004င\u0003\u0005ဉ\u0004\u0006᠌\u0005", new Object[]{"zzd", "zze", "zzf", qi5.h, "zzg", "zzh", "zzi", "zzj", tk2.h});
-        }
-        if (i2 == 3) {
-            return new fle();
-        }
-        if (i2 == 4) {
-            return new dje(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        y3f.k(parcel, 3, this.b, i);
+        y3f.s(parcel, r);
     }
 }

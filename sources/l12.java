@@ -3,14 +3,14 @@
 import android.content.Context;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class l12 extends pz1 {
     public final /* synthetic */ j22 z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l12(j22 j22Var, ysb ysbVar, Context context) {
-        super(R.drawable.send_plane_24, ysbVar, context, false);
+    public l12(j22 j22Var, atb atbVar, Context context) {
+        super(R.drawable.send_plane_24, atbVar, context, false);
         this.z0 = j22Var;
     }
 
@@ -26,6 +26,6 @@ public final class l12 extends pz1 {
 
     @Override // pz1
     public final int getFillColor() {
-        return ctb.v0(ctb.S5, this.z0.a);
+        return etb.v0(etb.S5, this.z0.a);
     }
 }

@@ -5,21 +5,21 @@ import android.graphics.PorterDuff;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class xh9 extends a8 {
     public final int W;
     public long a0;
     public vh9 b0;
 
-    public xh9(int i, ysb ysbVar, Context context) {
-        super(0, ysbVar, context, false, false);
+    public xh9(int i, atb atbVar, Context context) {
+        super(0, atbVar, context, false, false);
         this.W = i;
         setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        int i2 = ctb.E8;
-        int i3 = ctb.F8;
+        int i2 = etb.E8;
+        int i3 = etb.F8;
         c(i2, i3);
-        g(ctb.v0(i3, ysbVar), PorterDuff.Mode.SRC_IN);
+        g(etb.v0(i3, atbVar), PorterDuff.Mode.SRC_IN);
         this.c.setTranslationX(gl.M(2.0f));
         a(2);
         setBackground(null);

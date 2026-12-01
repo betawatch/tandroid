@@ -1,13 +1,92 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class amf {
-    public static final amf c = new amf();
-    public volatile Thread a;
-    public volatile amf b;
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
 
-    public amf() {
-        cmf.f.d(this, Thread.currentThread());
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class amf extends tef {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 6));
+            }
+            try {
+                c = unsafe.objectFieldOffset(dmf.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(dmf.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(dmf.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(bmf.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(bmf.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                rmb.h(e2);
+            } catch (RuntimeException e3) {
+                throw e3;
+            }
+        } catch (PrivilegedActionException e4) {
+            nic.g("Could not initialize intrinsics", e4.getCause());
+        }
+    }
+
+    @Override // tef
+    public final xlf a(dmf dmfVar) {
+        xlf xlfVar;
+        xlf xlfVar2 = xlf.d;
+        do {
+            xlfVar = dmfVar.b;
+            if (xlfVar2 == xlfVar) {
+                break;
+            }
+        } while (!e(dmfVar, xlfVar, xlfVar2));
+        return xlfVar;
+    }
+
+    @Override // tef
+    public final bmf b(dmf dmfVar) {
+        bmf bmfVar;
+        bmf bmfVar2 = bmf.c;
+        do {
+            bmfVar = dmfVar.c;
+            if (bmfVar2 == bmfVar) {
+                break;
+            }
+        } while (!g(dmfVar, bmfVar, bmfVar2));
+        return bmfVar;
+    }
+
+    @Override // tef
+    public final void c(bmf bmfVar, bmf bmfVar2) {
+        a.putObject(bmfVar, f, bmfVar2);
+    }
+
+    @Override // tef
+    public final void d(bmf bmfVar, Thread thread) {
+        a.putObject(bmfVar, e, thread);
+    }
+
+    @Override // tef
+    public final boolean e(dmf dmfVar, xlf xlfVar, xlf xlfVar2) {
+        return xef.a(a, dmfVar, b, xlfVar, xlfVar2);
+    }
+
+    @Override // tef
+    public final boolean f(dmf dmfVar, Object obj, Object obj2) {
+        return xef.a(a, dmfVar, d, obj, obj2);
+    }
+
+    @Override // tef
+    public final boolean g(dmf dmfVar, bmf bmfVar, bmf bmfVar2) {
+        return xef.a(a, dmfVar, c, bmfVar, bmfVar2);
     }
 }

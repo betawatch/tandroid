@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ab7 implements Runnable {
     public final /* synthetic */ byte a = 2;
@@ -41,12 +41,12 @@ public final /* synthetic */ class ab7 implements Runnable {
                 fg7Var2.getMessagesStorage().T1(j3, j2, arrayList2, fg7Var2.getMessagesStorage().P0(j3, arrayList2, false, true, 0, 0));
                 break;
             default:
-                v3c v3cVar = fg7Var.getMessagesController().h4;
+                x3c x3cVar = fg7Var.getMessagesController().h4;
                 long j4 = this.d;
                 long j5 = this.e;
-                v3cVar.B(0, j4, j5, false);
+                x3cVar.B(0, j4, j5, false);
                 fg7Var.getMessagesStorage().j2(0, j4, j5, false);
-                fg7Var.getNotificationCenter().k(nr7.c5, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
+                fg7Var.getNotificationCenter().k(or7.c5, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
                 break;
         }
     }

@@ -5,9 +5,9 @@ import android.view.ViewGroup;
 import android.widget.PopupWindow;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qo extends goc {
+public final class qo extends koc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -16,7 +16,7 @@ public final class qo extends goc {
         this.b = obj;
     }
 
-    @Override // goc, foc
+    @Override // koc, joc
     public final void b() {
         byte b = this.a;
         Object obj = this.b;
@@ -29,15 +29,15 @@ public final class qo extends goc {
                 apVar.E.setVisibility(0);
                 if (apVar.E.getParent() instanceof View) {
                     View view = (View) apVar.E.getParent();
-                    WeakHashMap weakHashMap = lmc.a;
-                    bmc.c(view);
+                    WeakHashMap weakHashMap = pmc.a;
+                    fmc.c(view);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // foc
+    @Override // joc
     public final void c() {
         byte b = this.a;
         Object obj = this.b;
@@ -62,15 +62,15 @@ public final class qo extends goc {
                     popupWindow.dismiss();
                 } else if (apVar3.E.getParent() instanceof View) {
                     View view = (View) apVar3.E.getParent();
-                    WeakHashMap weakHashMap = lmc.a;
-                    bmc.c(view);
+                    WeakHashMap weakHashMap = pmc.a;
+                    fmc.c(view);
                 }
                 apVar3.E.e();
                 apVar3.H.d(null);
                 apVar3.H = null;
                 ViewGroup viewGroup = apVar3.K;
-                WeakHashMap weakHashMap2 = lmc.a;
-                bmc.c(viewGroup);
+                WeakHashMap weakHashMap2 = pmc.a;
+                fmc.c(viewGroup);
                 break;
         }
     }

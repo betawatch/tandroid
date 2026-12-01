@@ -4,21 +4,21 @@ import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ola implements xf5 {
-    public final /* synthetic */ eoa a;
+public final class ola implements wf5 {
+    public final /* synthetic */ foa a;
 
-    public ola(eoa eoaVar) {
-        this.a = eoaVar;
+    public ola(foa foaVar) {
+        this.a = foaVar;
     }
 
-    @Override // xf5
-    public final void a(yf5 yf5Var, long j) {
+    @Override // wf5
+    public final void a(xf5 xf5Var, long j) {
         Bundle bundle = new Bundle();
         bundle.putLong("chat_id", j);
         bundle.putBoolean("just_created_chat", true);
-        yf5Var.presentFragment(new ov1(bundle), true);
+        xf5Var.presentFragment(new ov1(bundle), true);
         sma smaVar = this.a.S;
         e eVar = smaVar.r.y1;
         if (smaVar.n != 0) {

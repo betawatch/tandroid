@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzah extends alb implements hu4 {
+final class zzah extends blb implements gu4 {
     Object zza;
     Object zzb;
     Object zzc;
@@ -27,9 +27,9 @@ final class zzah extends alb implements hu4 {
         return new zzah(this.zze, this.zzf, this.zzg, dy2Var);
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzah) create((yy2) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzah) create((yy2) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
@@ -48,7 +48,7 @@ final class zzah extends alb implements hu4 {
         int i = this.zzd;
         zy2 zy2Var = zy2.a;
         if (i == 0) {
-            l3f.b(obj);
+            m3f.b(obj);
             zzxn zzxnVar = this.zze;
             if (!zzxnVar.zzU()) {
                 return new cj9(new bj9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
@@ -66,7 +66,7 @@ final class zzah extends alb implements hu4 {
                 zzhkVar = (zzhk) this.zzc;
                 it2 = (Iterator) this.zzb;
                 zzxpVar = (zzxp) this.zza;
-                l3f.b(obj);
+                m3f.b(obj);
                 this.zza = zzxpVar;
                 this.zzb = it2;
                 this.zzc = null;
@@ -79,10 +79,10 @@ final class zzah extends alb implements hu4 {
             }
             it = (Iterator) this.zzb;
             zzk = (zzxp) this.zza;
-            l3f.b(obj);
+            m3f.b(obj);
         }
         if (!it.hasNext()) {
-            return new cj9(jec.a);
+            return new cj9(lec.a);
         }
         zzar zzarVar = (zzar) it.next();
         zzhk zzhkVar2 = this.zzg;

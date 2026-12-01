@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class g20 extends FrameLayout {
     public final RectF a;
@@ -92,23 +92,23 @@ public final class g20 extends FrameLayout {
                 f4 = 4.0f;
             } else {
                 f3 = 20.0f;
-                ctb.s0.setColor(ctb.v0(ctb.h5, s20Var.H0));
+                etb.s0.setColor(etb.v0(etb.h5, s20Var.H0));
                 f4 = 4.0f;
                 rectF.set(s20Var.s0, s20Var.r0 + i4, getMeasuredWidth() - s20Var.s0, gl.M(24.0f) + s20Var.r0 + i4);
-                canvas.drawRoundRect(rectF, gl.M(12.0f) * f2, gl.M(12.0f) * f2, ctb.s0);
+                canvas.drawRoundRect(rectF, gl.M(12.0f) * f2, gl.M(12.0f) * f2, etb.s0);
             }
             if (!z && f2 != 0.0f) {
                 int M5 = gl.M(36.0f);
                 rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, gl.M(f4) + i5);
-                int v0 = ctb.v0(ctb.zj, s20Var.H0);
+                int v0 = etb.v0(etb.zj, s20Var.H0);
                 int alpha = Color.alpha(v0);
-                ctb.s0.setColor(v0);
-                ctb.s0.setAlpha((int) (alpha * 1.0f * f2));
-                canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), ctb.s0);
+                etb.s0.setColor(v0);
+                etb.s0.setAlpha((int) (alpha * 1.0f * f2));
+                canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), etb.s0);
             }
             if (z) {
                 h20Var.setVisibility(0);
-                float max = Math.max(0.0f, of4.A(1.0f, s20Var.G2, gl.M(6.0f), gl.M(f3) + ((i4 - gl.m) - s20Var.r0)) - h20Var.getTop());
+                float max = Math.max(0.0f, nf4.A(1.0f, s20Var.G2, gl.M(6.0f), gl.M(f3) + ((i4 - gl.m) - s20Var.r0)) - h20Var.getTop());
                 h20Var.setTranslationY(max);
                 s20Var.j1.setTranslationY(max);
             }
@@ -129,7 +129,7 @@ public final class g20 extends FrameLayout {
      */
     /* JADX WARN: Code restructure failed: missing block: B:20:0x0053, code lost:
     
-        if (r5.getY() < (getMeasuredHeight() - gl.M(((r0.D0() || r0.o2) ? 0 : 52) + nr7.U2))) goto L21;
+        if (r5.getY() < (getMeasuredHeight() - gl.M(((r0.D0() || r0.o2) ? 0 : 52) + or7.U2))) goto L21;
      */
     @Override // android.view.ViewGroup
     /*
@@ -177,7 +177,7 @@ public final class g20 extends FrameLayout {
         ((FrameLayout.LayoutParams) a20Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + gl.m;
         ((FrameLayout.LayoutParams) s20Var.j1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight() + gl.m;
         ((FrameLayout.LayoutParams) v10Var2.getLayoutParams()).topMargin = -getPaddingTop();
-        int M2 = gl.M(nr7.I2 + ((s20Var.D0() || s20Var.o2) ? 0 : 52));
+        int M2 = gl.M(or7.I2 + ((s20Var.D0() || s20Var.o2) ? 0 : 52));
         if (s20Var.m2.size() > 1) {
             M2 += (gl.M(56.0f) * s20Var.m2.size()) + s20Var.r0;
         }
@@ -188,8 +188,8 @@ public final class g20 extends FrameLayout {
                 M2 = (int) ((paddingTop / 5) * 3.5f);
             }
             M = gl.M(8.0f) + (paddingTop - M2);
-            if (M > paddingTop - gl.M(((s20Var.D0() || s20Var.o2) ? 0 : 52) + nr7.z5)) {
-                M = paddingTop - gl.M(((s20Var.D0() || s20Var.o2) ? 0 : 52) + nr7.z5);
+            if (M > paddingTop - gl.M(((s20Var.D0() || s20Var.o2) ? 0 : 52) + or7.z5)) {
+                M = paddingTop - gl.M(((s20Var.D0() || s20Var.o2) ? 0 : 52) + or7.z5);
             }
             if (M < 0) {
                 M = 0;

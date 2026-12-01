@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hj3 implements mz1, lgb {
+public final class hj3 implements mz1, mgb {
     public final /* synthetic */ yk3 a;
 
     public /* synthetic */ hj3(yk3 yk3Var) {
@@ -38,11 +38,11 @@ public final class hj3 implements mz1, lgb {
     public final void H0(CharSequence charSequence, boolean z, boolean z2) {
         yk3 yk3Var = this.a;
         gl.e3(new hi3(yk3Var, (byte) 18), 100L);
-        qja qjaVar = yk3Var.I2;
-        if (qjaVar != null) {
+        rja rjaVar = yk3Var.I2;
+        if (rjaVar != null) {
             if (z) {
-                if (qjaVar.h) {
-                    qjaVar.e(charSequence, true);
+                if (rjaVar.h) {
+                    rjaVar.e(charSequence, true);
                 }
             } else {
                 bi3 bi3Var = yk3Var.J2;
@@ -66,10 +66,10 @@ public final class hj3 implements mz1, lgb {
         return false;
     }
 
-    @Override // lgb
-    public final pgb b(long j) {
+    @Override // mgb
+    public final qgb b(long j) {
         nj3 nj3Var = this.a.F0;
-        return pgb.c(nj3Var != null ? nj3Var.e(j) : null);
+        return qgb.c(nj3Var != null ? nj3Var.e(j) : null);
     }
 
     @Override // mz1
@@ -77,14 +77,14 @@ public final class hj3 implements mz1, lgb {
         return true;
     }
 
-    @Override // lgb
-    public final void c(long j, nva nvaVar) {
+    @Override // mgb
+    public final void c(long j, ova ovaVar) {
         yk3 yk3Var = this.a;
         if (yk3Var.F0 == null) {
-            nvaVar.run();
+            ovaVar.run();
             return;
         }
-        yk3Var.Q4(false, true);
+        yk3Var.R4(false, true);
         yk3Var.R = true;
         yk3Var.fragmentView.invalidate();
         if (j == 0 || j == yk3Var.getUserConfig().e()) {
@@ -92,7 +92,7 @@ public final class hj3 implements mz1, lgb {
         } else {
             yk3Var.F0.k(j);
         }
-        yk3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, nvaVar, (byte) 2));
+        yk3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, ovaVar, (byte) 2));
     }
 
     @Override // mz1
@@ -143,14 +143,6 @@ public final class hj3 implements mz1, lgb {
     }
 
     @Override // mz1
-    public final void C(boolean z) {
-    }
-
-    @Override // mz1
-    public final void E1(boolean z) {
-    }
-
-    @Override // mz1
     public final void G1() {
     }
 
@@ -195,10 +187,6 @@ public final class hj3 implements mz1, lgb {
     }
 
     @Override // mz1
-    public final void c1(CharSequence charSequence) {
-    }
-
-    @Override // mz1
     public final void e() {
     }
 
@@ -223,14 +211,6 @@ public final class hj3 implements mz1, lgb {
     }
 
     @Override // mz1
-    public final void o(float f) {
-    }
-
-    @Override // mz1
-    public final void p(boolean z) {
-    }
-
-    @Override // mz1
     public final void r() {
     }
 
@@ -240,6 +220,26 @@ public final class hj3 implements mz1, lgb {
 
     @Override // mz1
     public final void v() {
+    }
+
+    @Override // mz1
+    public final void C(boolean z) {
+    }
+
+    @Override // mz1
+    public final void E1(boolean z) {
+    }
+
+    @Override // mz1
+    public final void c1(CharSequence charSequence) {
+    }
+
+    @Override // mz1
+    public final void o(float f) {
+    }
+
+    @Override // mz1
+    public final void p(boolean z) {
     }
 
     @Override // mz1

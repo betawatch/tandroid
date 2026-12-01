@@ -5,18 +5,18 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ad3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ yc9 b;
+    public final /* synthetic */ zc9 b;
     public final /* synthetic */ View c;
     public final /* synthetic */ ViewPropertyAnimator d;
     public final /* synthetic */ fd3 e;
 
-    public ad3(fd3 fd3Var, yc9 yc9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+    public ad3(fd3 fd3Var, zc9 zc9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
         this.e = fd3Var;
-        this.b = yc9Var;
+        this.b = zc9Var;
         this.d = viewPropertyAnimator;
         this.c = view;
     }
@@ -42,7 +42,7 @@ public final class ad3 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        yc9 yc9Var = this.b;
+        zc9 zc9Var = this.b;
         fd3 fd3Var = this.e;
         ViewPropertyAnimator viewPropertyAnimator = this.d;
         switch (b) {
@@ -57,15 +57,15 @@ public final class ad3 extends AnimatorListenerAdapter {
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
                 fd3Var.Q();
-                fd3Var.d(yc9Var);
-                fd3Var.A.remove(yc9Var);
+                fd3Var.d(zc9Var);
+                fd3Var.A.remove(zc9Var);
                 fd3Var.G();
                 break;
             default:
                 viewPropertyAnimator.setListener(null);
                 fd3Var.M();
-                fd3Var.u(yc9Var);
-                fd3Var.y.remove(yc9Var);
+                fd3Var.u(zc9Var);
+                fd3Var.y.remove(zc9Var);
                 fd3Var.G();
                 break;
         }
@@ -76,9 +76,9 @@ public final class ad3 extends AnimatorListenerAdapter {
         byte b = this.a;
     }
 
-    public ad3(fd3 fd3Var, yc9 yc9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+    public ad3(fd3 fd3Var, zc9 zc9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
         this.e = fd3Var;
-        this.b = yc9Var;
+        this.b = zc9Var;
         this.c = view;
         this.d = viewPropertyAnimator;
     }

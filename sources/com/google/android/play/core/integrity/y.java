@@ -6,13 +6,13 @@ import android.util.Log;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 abstract class y {
     private final String b;
     private final long c;
     private boolean e;
-    private final zad a = new zad("IntegrityDialogWrapper");
+    private final abd a = new abd("IntegrityDialogWrapper");
     private final Object d = new Object();
 
     public y(String str, long j) {
@@ -26,13 +26,13 @@ abstract class y {
                 return Tasks.forResult(0);
             }
             this.e = true;
-            zad zadVar = this.a;
+            abd abdVar = this.a;
             Object[] objArr = {Integer.valueOf(i)};
-            zadVar.getClass();
+            abdVar.getClass();
             if (Log.isLoggable("PlayCore", 3)) {
-                Log.d("PlayCore", zad.d(zadVar.a, "checkAndShowDialog(%s)", objArr));
+                Log.d("PlayCore", abd.d(abdVar.a, "checkAndShowDialog(%s)", objArr));
             }
-            Bundle j = sw6.j(i, "dialog.intent.type");
+            Bundle j = rw6.j(i, "dialog.intent.type");
             j.putString("package.name", this.b);
             j.putInt("playcore.integrity.version.major", 1);
             j.putInt("playcore.integrity.version.minor", 4);

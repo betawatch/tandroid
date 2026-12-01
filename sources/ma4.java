@@ -1,24 +1,13 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ma4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ oa4 a;
-
-    public ma4(oa4 oa4Var) {
-        this.a = oa4Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        oa4 oa4Var = this.a;
-        if (oa4Var.r) {
-            oa4Var.d.setVisibility(4);
-        } else {
-            oa4Var.e.setVisibility(4);
-        }
+public final class ma4 extends gq4 {
+    @Override // gq4, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(true);
     }
 }

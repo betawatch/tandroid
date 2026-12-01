@@ -15,10 +15,10 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class bb extends FrameLayout implements vsb {
-    public final ysb a;
+public final class bb extends FrameLayout implements xsb {
+    public final atb a;
     public final ne0 b;
     public final LinearLayout c;
     public final FrameLayout.LayoutParams d;
@@ -31,15 +31,15 @@ public final class bb extends FrameLayout implements vsb {
     public final Paint w;
     public boolean x;
 
-    public bb(Context context, ysb ysbVar) {
+    public bb(Context context, atb atbVar) {
         super(context);
         this.w = new Paint(1);
-        this.a = ysbVar;
-        f4f.b(this, 0.03f, 1.25f);
+        this.a = atbVar;
+        g4f.b(this, 0.03f, 1.25f);
         ne0 ne0Var = new ne0(context);
         this.b = ne0Var;
         ne0Var.setRoundRadius(gl.M(6.0f));
-        addView(ne0Var, uxe.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
+        addView(ne0Var, vxe.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         this.c = linearLayout;
         linearLayout.setOrientation(1);
@@ -49,14 +49,14 @@ public final class bb extends FrameLayout implements vsb {
         textView.setMaxLines(1);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, uxe.r(-1, -2, 51));
+        linearLayout.addView(textView, vxe.r(-1, -2, 51));
         TextView textView2 = new TextView(context);
         this.f = textView2;
         textView2.setTextSize(1, 13.0f);
         textView2.setMaxLines(1);
         textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, uxe.t(-1, -2, 51, 0, 3, 0, 0));
-        FrameLayout.LayoutParams d = uxe.d(-1, -2.0f, 19, 64.0f, 0.0f, 70.0f, 0.0f);
+        linearLayout.addView(textView2, vxe.t(-1, -2, 51, 0, 3, 0, 0));
+        FrameLayout.LayoutParams d = vxe.d(-1, -2.0f, 19, 64.0f, 0.0f, 70.0f, 0.0f);
         this.d = d;
         addView(linearLayout, d);
         TextView textView3 = new TextView(context);
@@ -66,24 +66,24 @@ public final class bb extends FrameLayout implements vsb {
         textView3.setEllipsize(truncateAt);
         textView3.setGravity(5);
         textView3.setTextAlignment(6);
-        addView(textView3, uxe.d(-2, -2.0f, 21, 64.0f, -10.0f, 12.0f, 0.0f));
+        addView(textView3, vxe.d(-2, -2.0f, 21, 64.0f, -10.0f, 12.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.n = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.attach_arrow_right);
-        addView(imageView, uxe.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
-        ya yaVar = new ya(this, getContext(), ysbVar, (byte) 0);
+        addView(imageView, vxe.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
+        ya yaVar = new ya(this, getContext(), atbVar, (byte) 0);
         this.r = yaVar;
-        yaVar.b(-1, ctb.d6, ctb.k7);
+        yaVar.b(-1, etb.d6, etb.k7);
         yaVar.setDrawUnchecked(false);
         yaVar.setDrawBackgroundAsArc(3);
-        addView(yaVar, uxe.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
+        addView(yaVar, vxe.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.d6));
-        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(etb.d6));
+        hashSet.add(Integer.valueOf(etb.G6));
     }
 
     @Override // android.view.View
@@ -103,18 +103,18 @@ public final class bb extends FrameLayout implements vsb {
         this.r.a(z, true);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
-        int i = ctb.d6;
-        ysb ysbVar = this.a;
-        int v0 = ctb.v0(i, ysbVar);
-        int v02 = ctb.v0(ctb.G6, ysbVar);
+        int i = etb.d6;
+        atb atbVar = this.a;
+        int v0 = etb.v0(i, atbVar);
+        int v02 = etb.v0(etb.G6, atbVar);
         this.s = v02;
         this.e.setTextColor(v02);
-        this.f.setTextColor(ctb.v(v0, ctb.p1(0.55f, v02)));
-        this.h.setTextColor(ctb.p1(0.55f, v02));
-        this.n.setColorFilter(new PorterDuffColorFilter(ctb.p1(0.6f, v02), PorterDuff.Mode.SRC_IN));
-        this.w.setColor(ctb.p1(0.1f, v02));
+        this.f.setTextColor(etb.v(v0, etb.p1(0.55f, v02)));
+        this.h.setTextColor(etb.p1(0.55f, v02));
+        this.n.setColorFilter(new PorterDuffColorFilter(etb.p1(0.6f, v02), PorterDuff.Mode.SRC_IN));
+        this.w.setColor(etb.p1(0.1f, v02));
         this.b.invalidate();
     }
 }

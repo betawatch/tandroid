@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class io extends xo5 {
+public final class io extends wo5 {
     public final String b;
     public final String c;
     public final short d;
@@ -20,9 +20,9 @@ public final class io extends xo5 {
         this.e = bArr;
     }
 
-    @Override // xo5, ej7
-    public final void b(pw6 pw6Var) {
-        pw6Var.a(this.d, this.e);
+    @Override // wo5, ej7
+    public final void b(ow6 ow6Var) {
+        ow6Var.a(this.d, this.e);
     }
 
     public final boolean equals(Object obj) {
@@ -42,7 +42,7 @@ public final class io extends xo5 {
         return Arrays.hashCode(this.e) + ((j + (str != null ? str.hashCode() : 0)) * 31);
     }
 
-    @Override // xo5
+    @Override // wo5
     public final String toString() {
         return this.a + ": mimeType=" + this.b + ", description=" + this.c;
     }

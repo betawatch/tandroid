@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ide implements gv7 {
+public final class ide implements hv7 {
     public static final ide a = new ide();
-    public static final qc4 b = new qc4("logEventKey", m00.n(nsb.q(qsd.class, new kqd(1))));
-    public static final qc4 c = new qc4("eventCount", m00.n(nsb.q(qsd.class, new kqd(2))));
-    public static final qc4 d = new qc4("inferenceDurationStats", m00.n(nsb.q(qsd.class, new kqd(3))));
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        a3e a3eVar = (a3e) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, a3eVar.a);
-        hv7Var.a(c, a3eVar.b);
-        hv7Var.a(d, a3eVar.c);
+    static {
+        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)));
+    }
+
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

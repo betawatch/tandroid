@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class mk2 implements tx9 {
-    public final tx9 a;
+public final class mk2 implements ux9 {
+    public final ux9 a;
     public final boolean b;
     public boolean c;
     public final /* synthetic */ nk2 d;
 
-    public mk2(nk2 nk2Var, tx9 tx9Var, boolean z) {
+    public mk2(nk2 nk2Var, ux9 ux9Var, boolean z) {
         this.d = nk2Var;
-        this.a = tx9Var;
+        this.a = ux9Var;
         this.b = z;
     }
 
-    @Override // tx9
+    @Override // ux9
     public final int a() {
         int a = this.a.a();
         if (this.d.r != Long.MIN_VALUE) {
@@ -23,17 +23,17 @@ public final class mk2 implements tx9 {
         return this.b ? (a & (-3)) | 4 : a;
     }
 
-    @Override // tx9
+    @Override // ux9
     public final void g() {
         this.a.g();
     }
 
-    @Override // tx9
+    @Override // ux9
     public final boolean i() {
         return !this.d.b() && this.a.i();
     }
 
-    @Override // tx9
+    @Override // ux9
     public final int m(long j) {
         if (this.d.b()) {
             return -3;
@@ -41,7 +41,7 @@ public final class mk2 implements tx9 {
         return this.a.m(j);
     }
 
-    @Override // tx9
+    @Override // ux9
     public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
         nk2 nk2Var = this.d;
         if (nk2Var.b()) {
@@ -68,10 +68,10 @@ public final class mk2 implements tx9 {
         }
         long j2 = nk2Var.n;
         long j3 = nk2Var.r;
-        kq4 kq4Var = (kq4) jl4Var.c;
-        kq4Var.getClass();
-        int i2 = kq4Var.S;
-        int i3 = kq4Var.R;
+        jq4 jq4Var = (jq4) jl4Var.c;
+        jq4Var.getClass();
+        int i2 = jq4Var.S;
+        int i3 = jq4Var.R;
         if (i3 != 0 || i2 != 0) {
             if (j2 != 0) {
                 i3 = 0;
@@ -79,10 +79,10 @@ public final class mk2 implements tx9 {
             if (j3 != Long.MIN_VALUE) {
                 i2 = 0;
             }
-            jq4 a = kq4Var.a();
+            iq4 a = jq4Var.a();
             a.Q = i3;
             a.R = i2;
-            jl4Var.c = new kq4(a);
+            jl4Var.c = new jq4(a);
         }
         return -5;
     }

@@ -2,28 +2,28 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class tt2 extends o4d {
+public final class tt2 extends q4d {
     public final /* synthetic */ byte b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tt2(String str, i4d i4dVar, int i, byte b) {
-        super(str, i4dVar, i);
+    public /* synthetic */ tt2(String str, k4d k4dVar, int i, byte b) {
+        super(str, k4dVar, i);
         this.b = b;
     }
 
-    @Override // o4d
+    @Override // q4d
     public final void a() {
         byte b = this.b;
-        i4d i4dVar = this.a;
+        k4d k4dVar = this.a;
         switch (b) {
             case 0:
                 try {
-                    i4dVar.b();
+                    k4dVar.b();
                     break;
-                } catch (j4d e) {
-                    wj4 wj4Var = i4dVar.d;
+                } catch (l4d e) {
+                    wj4 wj4Var = k4dVar.d;
                     wj4Var.f(e);
                     ArrayList arrayList = (ArrayList) wj4Var.u();
                     int size = arrayList.size();
@@ -31,20 +31,20 @@ public final class tt2 extends o4d {
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        r65 r65Var = (r65) obj;
+                        q65 q65Var = (q65) obj;
                         try {
                             try {
-                                gl.d3(new ls6((Object) r65Var.c, wj4Var.b, r65Var.a, (Object) "connect error: ".concat(s65.b(e)), (byte) 25));
+                                gl.d3(new ks6((Object) q65Var.c, wj4Var.b, q65Var.a, (Object) "connect error: ".concat(r65.b(e)), (byte) 25));
                             } catch (Throwable unused) {
                             }
                         } catch (Throwable unused2) {
-                            r65Var.getClass();
+                            q65Var.getClass();
                         }
                     }
                     return;
                 }
             default:
-                i4dVar.d();
+                k4dVar.d();
                 break;
         }
     }

@@ -20,9 +20,9 @@ import java.util.EnumMap;
 import java.util.LinkedList;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuation, kva, z30, h33, op6 {
+public class dk7 implements py2, Continuation, d8c, f9d, ml0, SuccessContinuation, lva, z30, h33, np6 {
     public final /* synthetic */ byte a;
     public static final dk7 b = new dk7(1);
     public static final dk7 c = new dk7(2);
@@ -43,7 +43,7 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
     }
 
     public static MediaCodec b(dp dpVar) {
-        String str = ((tp6) dpVar.a).a;
+        String str = ((sp6) dpVar.a).a;
         Trace.beginSection("createCodec:" + str);
         MediaCodec createByCodecName = MediaCodec.createByCodecName(str);
         Trace.endSection();
@@ -60,19 +60,19 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
         return 0;
     }
 
-    @Override // op6
-    public final pp6 a(dp dpVar) {
+    @Override // np6
+    public final op6 a(dp dpVar) {
         MediaCodec mediaCodec = null;
         try {
             mediaCodec = b(dpVar);
             Trace.beginSection("configureCodec");
             Surface surface = (Surface) dpVar.d;
-            mediaCodec.configure((MediaFormat) dpVar.b, surface, (MediaCrypto) dpVar.e, (surface == null && ((tp6) dpVar.a).h && Build.VERSION.SDK_INT >= 35) ? 8 : 0);
+            mediaCodec.configure((MediaFormat) dpVar.b, surface, (MediaCrypto) dpVar.e, (surface == null && ((sp6) dpVar.a).h && Build.VERSION.SDK_INT >= 35) ? 8 : 0);
             Trace.endSection();
             Trace.beginSection("startCodec");
             mediaCodec.start();
             Trace.endSection();
-            return new wlb(mediaCodec, (ml6) dpVar.f);
+            return new xlb(mediaCodec, (ll6) dpVar.f);
         } catch (IOException | RuntimeException e2) {
             if (mediaCodec != null) {
                 mediaCodec.release();
@@ -81,7 +81,7 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
         }
     }
 
-    @Override // b8c
+    @Override // d8c
     public final Object apply(Object obj) {
         switch (this.a) {
         }
@@ -107,7 +107,7 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
         return 0;
     }
 
-    @Override // kva
+    @Override // lva
     public final StackTraceElement[] n(StackTraceElement[] stackTraceElementArr) {
         if (stackTraceElementArr.length <= 1024) {
             return stackTraceElementArr;
@@ -119,7 +119,7 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v23, types: [f5b] */
+    /* JADX WARN: Type inference failed for: r6v23, types: [g5b] */
     /* JADX WARN: Type inference failed for: r8v2 */
     /* JADX WARN: Type inference failed for: r8v3 */
     /* JADX WARN: Type inference failed for: r8v35 */
@@ -127,7 +127,7 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
     /* JADX WARN: Type inference failed for: r8v37 */
     /* JADX WARN: Type inference failed for: r8v5, types: [bk0] */
     /* JADX WARN: Type inference failed for: r8v7 */
-    @Override // e9d
+    @Override // f9d
     public final ck0 p(String str, lf0 lf0Var, EnumMap enumMap) {
         int i;
         int i2;
@@ -143,21 +143,21 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
         int i10;
         int i11;
         int length;
-        era eraVar;
-        r44 r44Var = r44.b;
+        fra fraVar;
+        q44 q44Var = q44.b;
         ck0 ck0Var = null;
-        Charset forName = enumMap.containsKey(r44Var) ? Charset.forName(enumMap.get(r44Var).toString()) : null;
-        r44 r44Var2 = r44.a;
-        int parseInt = enumMap.containsKey(r44Var2) ? Integer.parseInt(enumMap.get(r44Var2).toString()) : 33;
-        r44 r44Var3 = r44.n;
+        Charset forName = enumMap.containsKey(q44Var) ? Charset.forName(enumMap.get(q44Var).toString()) : null;
+        q44 q44Var2 = q44.a;
+        int parseInt = enumMap.containsKey(q44Var2) ? Integer.parseInt(enumMap.get(q44Var2).toString()) : 33;
+        q44 q44Var3 = q44.n;
         byte b3 = 0;
-        int parseInt2 = enumMap.containsKey(r44Var3) ? Integer.parseInt(enumMap.get(r44Var3).toString()) : 0;
+        int parseInt2 = enumMap.containsKey(q44Var3) ? Integer.parseInt(enumMap.get(q44Var3).toString()) : 0;
         if (lf0Var != lf0.a) {
-            ue6.h(lf0Var, "Can only encode AZTEC, but got ");
+            te6.h(lf0Var, "Can only encode AZTEC, but got ");
             return null;
         }
         byte[] bytes = str.getBytes(forName != null ? forName : StandardCharsets.ISO_8859_1);
-        f5b f5bVar = f5b.f;
+        g5b g5bVar = g5b.f;
         int i12 = 4;
         int i13 = 2;
         byte b4 = 46;
@@ -165,37 +165,37 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
         if (forName != null) {
             xk1 a = xk1.a(forName);
             if (a == null) {
-                ue6.h(forName, "No ECI code for character set ");
+                te6.h(forName, "No ECI code for character set ");
                 return null;
             }
             int i15 = a.a[0];
-            bzb bzbVar = f5bVar.e(4, 0).b;
+            dzb dzbVar = g5bVar.e(4, 0).b;
             if (i15 < 0) {
-                bzbVar.getClass();
-                eraVar = new era(bzbVar, 0, 3);
+                dzbVar.getClass();
+                fraVar = new fra(dzbVar, 0, 3);
                 length = 3;
             } else {
                 if (i15 > 999999) {
-                    ue6.j("ECI code must be between 0 and 999999");
+                    te6.i("ECI code must be between 0 and 999999");
                     return null;
                 }
                 byte[] bytes2 = Integer.toString(i15).getBytes(StandardCharsets.ISO_8859_1);
                 int length2 = bytes2.length;
-                bzbVar.getClass();
-                era eraVar2 = new era(bzbVar, length2, 3);
+                dzbVar.getClass();
+                fra fraVar2 = new fra(dzbVar, length2, 3);
                 int length3 = bytes2.length;
                 int i16 = 0;
                 while (i16 < length3) {
-                    era eraVar3 = new era(eraVar2, bytes2[i16] - 46, 4);
+                    fra fraVar3 = new fra(fraVar2, bytes2[i16] - 46, 4);
                     i16++;
-                    eraVar2 = eraVar3;
+                    fraVar2 = fraVar3;
                 }
                 length = (bytes2.length << 2) + 3;
-                eraVar = eraVar2;
+                fraVar = fraVar2;
             }
-            f5bVar = new f5b(eraVar, f5bVar.a, 0, f5bVar.d + length);
+            g5bVar = new g5b(fraVar, g5bVar.a, 0, g5bVar.d + length);
         }
-        List<f5b> singletonList = Collections.singletonList(f5bVar);
+        List<g5b> singletonList = Collections.singletonList(g5bVar);
         int i17 = 0;
         while (true) {
             boolean z = true;
@@ -229,27 +229,27 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
             }
             if (i11 > 0) {
                 LinkedList linkedList = new LinkedList();
-                for (f5b f5bVar2 : singletonList) {
-                    f5b b7 = f5bVar2.b(i17);
+                for (g5b g5bVar2 : singletonList) {
+                    g5b b7 = g5bVar2.b(i17);
                     linkedList.add(b7.d(i12, i11));
-                    if (f5bVar2.a != i12) {
+                    if (g5bVar2.a != i12) {
                         linkedList.add(b7.e(i12, i11));
                     }
                     if (i11 == 3 || i11 == i12) {
                         linkedList.add(b7.d(i13, 16 - i11).d(i13, 1));
                     }
-                    if (f5bVar2.c > 0) {
-                        linkedList.add(f5bVar2.a(i17).a(i18));
+                    if (g5bVar2.c > 0) {
+                        linkedList.add(g5bVar2.a(i17).a(i18));
                     }
                 }
-                singletonList = bj5.a(linkedList);
+                singletonList = aj5.a(linkedList);
                 i17 = i18;
             } else {
                 LinkedList linkedList2 = new LinkedList();
-                for (f5b f5bVar3 : singletonList) {
+                for (g5b g5bVar3 : singletonList) {
                     char c2 = (char) (bytes[i17] & 255);
-                    int[][] iArr = bj5.c;
-                    int i19 = f5bVar3.a;
+                    int[][] iArr = aj5.c;
+                    int i19 = g5bVar3.a;
                     boolean z2 = iArr[i19][c2] > 0 ? z : false;
                     Object obj = ck0Var2;
                     int i20 = 0;
@@ -259,13 +259,13 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
                         Object obj2 = obj;
                         if (i21 > 0) {
                             if (obj == null) {
-                                obj2 = f5bVar3.b(i17);
+                                obj2 = g5bVar3.b(i17);
                             }
                             ?? r6 = obj2;
                             if (!z2 || i20 == i19 || i20 == i13) {
                                 linkedList2.add(r6.d(i20, i21));
                             }
-                            if (!z2 && bj5.d[i19][i20] >= 0) {
+                            if (!z2 && aj5.d[i19][i20] >= 0) {
                                 linkedList2.add(r6.e(i20, i21));
                             }
                             obj = r6;
@@ -277,14 +277,14 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
                         obj = obj;
                     }
                     boolean z4 = z;
-                    if (f5bVar3.c > 0 || iArr[i19][c2] == 0) {
-                        linkedList2.add(f5bVar3.a(i17));
+                    if (g5bVar3.c > 0 || iArr[i19][c2] == 0) {
+                        linkedList2.add(g5bVar3.a(i17));
                     }
                     z = z4;
                     i12 = 4;
                     i13 = 2;
                 }
-                singletonList = bj5.a(linkedList2);
+                singletonList = aj5.a(linkedList2);
             }
             i17++;
             i12 = 4;
@@ -295,21 +295,21 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
         }
         ck0 ck0Var3 = ck0Var;
         int i22 = 1;
-        f5b f5bVar4 = (f5b) Collections.min(singletonList, new sx6((byte) 8));
-        f5bVar4.getClass();
+        g5b g5bVar4 = (g5b) Collections.min(singletonList, new rx6((byte) 8));
+        g5bVar4.getClass();
         ArrayList arrayList = new ArrayList();
-        for (bzb bzbVar2 = f5bVar4.b(bytes.length).b; bzbVar2 != null; bzbVar2 = bzbVar2.a) {
-            arrayList.add(bzbVar2);
+        for (dzb dzbVar2 = g5bVar4.b(bytes.length).b; dzbVar2 != null; dzbVar2 = dzbVar2.a) {
+            arrayList.add(dzbVar2);
         }
         bk0 bk0Var2 = new bk0();
         for (int size = arrayList.size() - 1; size >= 0; size--) {
-            ((bzb) arrayList.get(size)).a(bk0Var2, bytes);
+            ((dzb) arrayList.get(size)).a(bk0Var2, bytes);
         }
         int i23 = bk0Var2.b;
         int i24 = 11;
-        int z5 = sw6.z(i23, parseInt, 100, 11);
+        int z5 = rw6.z(i23, parseInt, 100, 11);
         int i25 = i23 + z5;
-        int[] iArr2 = hjd.a;
+        int[] iArr2 = ijd.a;
         if (parseInt2 == 0) {
             ?? r8 = ck0Var3;
             int i26 = 0;
@@ -321,7 +321,7 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
                     i2 = 88;
                 } else {
                     i = i26;
-                    i2 = nr7.w1;
+                    i2 = or7.w1;
                 }
                 int i29 = (i2 + (i << 4)) * i;
                 if (i25 > i29) {
@@ -330,7 +330,7 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
                 } else {
                     if (r8 == 0 || i27 != iArr2[i]) {
                         i3 = iArr2[i];
-                        r8 = hjd.c(bk0Var2, i3);
+                        r8 = ijd.c(bk0Var2, i3);
                     } else {
                         i3 = i27;
                         r8 = r8;
@@ -352,39 +352,39 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
                 i27 = i3;
                 r8 = r8;
             }
-            ue6.j("Data too large for an Aztec code");
+            te6.i("Data too large for an Aztec code");
             return ck0Var3;
         }
         i5 = parseInt2 < 0 ? 1 : 0;
         i6 = Math.abs(parseInt2);
         if (i6 > (i5 != 0 ? 4 : 32)) {
-            ue6.j(of4.o(parseInt2, "Illegal value ", " for layers"));
+            te6.i(nf4.o(parseInt2, "Illegal value ", " for layers"));
             return ck0Var3;
         }
-        i7 = ((i5 != 0 ? 88 : nr7.w1) + (i6 << 4)) * i6;
+        i7 = ((i5 != 0 ? 88 : or7.w1) + (i6 << 4)) * i6;
         i4 = iArr2[i6];
         int i31 = i7 - (i7 % i4);
-        bk0Var = hjd.c(bk0Var2, i4);
+        bk0Var = ijd.c(bk0Var2, i4);
         int i32 = bk0Var.b;
         if (z5 + i32 > i31) {
-            ue6.j("Data to large for user specified layer");
+            te6.i("Data to large for user specified layer");
             return ck0Var3;
         }
         if (i5 != 0 && i32 > (i4 << 6)) {
-            ue6.j("Data to large for user specified layer");
+            te6.i("Data to large for user specified layer");
             return ck0Var3;
         }
-        bk0 b8 = hjd.b(bk0Var, i7, i4);
+        bk0 b8 = ijd.b(bk0Var, i7, i4);
         int i33 = bk0Var.b / i4;
         bk0 bk0Var3 = new bk0();
         if (i5 != 0) {
             bk0Var3.b(i6 - 1, 2);
             bk0Var3.b(i33 - 1, 6);
-            b2 = hjd.b(bk0Var3, 28, 4);
+            b2 = ijd.b(bk0Var3, 28, 4);
         } else {
             bk0Var3.b(i6 - 1, 5);
             bk0Var3.b(i33 - 1, 11);
-            b2 = hjd.b(bk0Var3, 40, 4);
+            b2 = ijd.b(bk0Var3, 40, 4);
             i24 = 14;
         }
         int i34 = i24 + (i6 << 2);
@@ -420,7 +420,7 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
                     if (b8.d((i41 << 1) + i40 + i43 + i44)) {
                         int i46 = i39 << 1;
                         i10 = i5;
-                        ck0Var4.c(iArr3[i46 + i42], iArr3[of4.f(i34, i22, i46, i44)]);
+                        ck0Var4.c(iArr3[i46 + i42], iArr3[nf4.f(i34, i22, i46, i44)]);
                     } else {
                         i10 = i5;
                     }
@@ -482,9 +482,9 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
             }
         }
         if (i49 != 0) {
-            hjd.a(ck0Var4, i50, 5);
+            ijd.a(ck0Var4, i50, 5);
         } else {
-            hjd.a(ck0Var4, i50, 7);
+            ijd.a(ck0Var4, i50, 7);
             int i54 = 0;
             int i55 = 0;
             while (i54 < (i34 / 2) - 1) {
@@ -535,7 +535,7 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
         if (i == i2) {
             shortBuffer2.put(shortBuffer);
         } else {
-            ue6.j("Illegal use of PassThroughAudioResampler");
+            te6.i("Illegal use of PassThroughAudioResampler");
         }
     }
 
@@ -561,7 +561,7 @@ public class dk7 implements py2, Continuation, b8c, e9d, ml0, SuccessContinuatio
 
     @Override // com.google.android.gms.tasks.Continuation
     public final Object then(Task task) {
-        yn ynVar = oc4.r;
+        yn ynVar = nc4.r;
         return null;
     }
 }

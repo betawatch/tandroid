@@ -1,146 +1,105 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ob5 extends soe {
-    public final /* synthetic */ jc5 a;
+public final class ob5 implements z89 {
+    private final Path a = new Path();
+    public final Paint b;
+    public final /* synthetic */ jc5 c;
 
     public ob5(jc5 jc5Var) {
-        this.a = jc5Var;
+        this.c = jc5Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-14603467);
     }
 
-    @Override // soe
-    public final boolean a(int i, int i2) {
-        return true;
+    @Override // z89
+    public final void j(View view, o99 o99Var, boolean z, boolean z2) {
+        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+        String str = o99Var.f;
+        if (str == null) {
+            str = "👍";
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        long j = o99Var.g;
+        if (j != 0) {
+            tL_messageEntityCustomEmoji.document_id = j;
+            tL_messageEntityCustomEmoji.offset = 0;
+            tL_messageEntityCustomEmoji.length = str.length();
+            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
+        }
+        jc5 jc5Var = this.c;
+        jc5Var.o1(tL_textWithEntities);
+        oa5 oa5Var = jc5Var.w1;
+        if (oa5Var.o()) {
+            oa5Var.k();
+        } else {
+            oa5Var.l();
+        }
+        k63 reactionsWindow = jc5Var.z1.getReactionsWindow();
+        if (reactionsWindow == null || reactionsWindow.r) {
+            return;
+        }
+        jc5Var.z1.getReactionsWindow().e();
+        jc5Var.z1.k();
     }
 
-    @Override // soe
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        jc5 jc5Var = this.a;
-        ec5 ec5Var = jc5Var.E1;
-        int i8 = ec5Var.x;
-        if (i8 >= 0) {
-            if (i == jc5Var.S4) {
-                if (i2 != i8) {
-                    if (i2 != i8) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-            if (i2 == i8) {
-                return false;
-            }
+    @Override // z89
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // z89
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // z89
+    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint = this.b;
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, paint);
         }
-        int i9 = ec5Var.y;
-        if (i9 >= 0) {
-            if (i == jc5Var.f5) {
-                if (i2 != i9) {
-                    if (i2 != i9) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-            if (i2 == i9) {
-                return false;
-            }
+        if (Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
+            return;
         }
-        int i10 = ec5Var.E;
-        if (i10 >= 0) {
-            if (i == jc5Var.g5) {
-                if (i2 != i10) {
-                    if (i2 != i10) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-            if (i2 == i10) {
-                return false;
-            }
-        }
-        int i11 = ec5Var.L;
-        if (i11 >= 0) {
-            if (i == jc5Var.R4) {
-                if (i2 != i11) {
-                    if (i2 != i11) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-            if (i2 == i11) {
-                return false;
-            }
-        }
-        int i12 = ec5Var.K;
-        if (i12 >= 0) {
-            if (i == jc5Var.e5) {
-                if (i2 != i12) {
-                    if (i2 != i12) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-            if (i2 == i12) {
-                return false;
-            }
-        }
-        int i13 = ec5Var.J;
-        if (i13 < 0 || i13 != i2 || i != jc5Var.d5) {
-            int i14 = jc5Var.y2 - 1;
-            int i15 = ec5Var.G - 1;
-            if (i == i14) {
-                if (i2 != i15) {
-                    return false;
-                }
+        jc5 jc5Var = this.c;
+        if (jc5Var.C4 != null) {
+            canvas.save();
+            if (f > 0.0f) {
+                this.a.rewind();
+                this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
+                this.a.close();
+                canvas.clipPath(this.a);
             } else {
-                if (i2 == i15) {
-                    return false;
-                }
-                if (i2 >= ec5Var.H && i2 < ec5Var.I && i >= (i7 = jc5Var.b5) && i < jc5Var.c5) {
-                    return ((zd2) jc5Var.u2.get(i - i7)).equals((zd2) jc5Var.f2.get(i2 - ec5Var.H));
-                }
-                if (i2 < ec5Var.d || i2 >= ec5Var.e || i < (i6 = jc5Var.T4) || i >= jc5Var.U4) {
-                    if (i2 >= ec5Var.f && i2 < ec5Var.h && i >= (i5 = jc5Var.V4) && i < jc5Var.W4) {
-                        return ((Long) jc5Var.v2.get(i - i5)).equals((Long) jc5Var.P2.j.get(i2 - ec5Var.f));
-                    }
-                    if (i2 >= ec5Var.n && i2 < ec5Var.r && i >= (i4 = jc5Var.X4) && i < jc5Var.Y4) {
-                        return ((Long) jc5Var.w2.get(i - i4)).equals((Long) jc5Var.P2.m.get(i2 - ec5Var.n));
-                    }
-                    if (i2 < ec5Var.s || i2 >= ec5Var.w || i < (i3 = jc5Var.Z4) || i >= jc5Var.a5) {
-                        return false;
-                    }
-                    return ((Long) jc5Var.x2.get(i - i3)).equals((Long) jc5Var.P2.l.get(i2 - ec5Var.s));
-                }
-                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) jc5Var.t2.get(i - i6);
-                if (a87.B1(groupCallParticipant.peer) != a87.B1(((TLRPC.GroupCallParticipant) jc5Var.P2.g.get(i2 - ec5Var.d)).peer)) {
-                    return false;
-                }
-                if (i != i2 && groupCallParticipant.lastActiveDate != groupCallParticipant.active_date) {
-                    return false;
-                }
+                canvas.clipRect(rectF);
             }
+            canvas.translate(-jc5Var.z1.getX(), -jc5Var.z1.getY());
+            float f4 = jc5Var.D4;
+            canvas.scale(f4, f4);
+            canvas.drawRenderNode(jc5Var.C4);
+            canvas.restore();
         }
+    }
+
+    @Override // z89
+    public final boolean t() {
         return true;
     }
 
-    @Override // soe
-    public final int c() {
-        return this.a.E1.G;
-    }
-
-    @Override // soe
-    public final int d() {
-        return this.a.y2;
+    @Override // z89
+    public final void r() {
     }
 }

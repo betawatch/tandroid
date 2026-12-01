@@ -1,31 +1,36 @@
 // default package
 
+import android.graphics.Path;
 import android.view.View;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class cx5 extends m8 {
-    public final /* synthetic */ ViewGroup o;
-    public final /* synthetic */ ix5 p;
+public final /* synthetic */ class cx5 implements vhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ View d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cx5(ix5 ix5Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.p = ix5Var;
-        this.o = viewGroup;
+    public /* synthetic */ cx5(View view, float f, float f2, byte b) {
+        this.a = b;
+        this.d = view;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.o;
-        ix5 ix5Var = this.p;
-        ix5Var.w(viewGroup);
-        Runnable runnable = ix5Var.p;
-        if (runnable != null) {
-            runnable.run();
-            ix5Var.p = null;
+    @Override // vhc
+    public final void a(Object obj) {
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                ((dx5) view).a(f2, f, (Path) obj);
+                break;
+            default:
+                ((joa) view).n(f2, f);
+                break;
         }
     }
 }

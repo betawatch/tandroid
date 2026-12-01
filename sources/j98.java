@@ -1,47 +1,35 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class j98 implements shc {
+public final /* synthetic */ class j98 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xa8 b;
+    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ j98(xa8 xa8Var, byte b) {
+    public /* synthetic */ j98(Runnable runnable, long j, byte b) {
         this.a = b;
-        this.b = xa8Var;
+        this.b = runnable;
+        this.c = j;
     }
 
-    @Override // shc
-    public final void a(Object obj) {
-        byte b = this.a;
-        xa8 xa8Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                xa8Var.getClass();
-                xa8Var.A3 = ((Long) obj).longValue();
-                p98 p98Var = xa8Var.R1;
-                if (p98Var != null) {
-                    p98Var.Q(true);
-                    xa8Var.R1.J2();
-                }
-                xa8Var.h0(true);
+                Runnable runnable = this.b;
+                gl.r(runnable);
+                gl.e3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                break;
+            case 1:
+                Runnable runnable2 = this.b;
+                gl.r(runnable2);
+                gl.e3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
                 break;
             default:
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus != null) {
-                    xa8Var.y3 = tL_premium_boostsStatus;
-                    fg7.s1(xa8Var.s2).G0().b(xa8Var.r1, tL_premium_boostsStatus, new a65(xa8Var, tL_premium_boostsStatus, (byte) 19));
-                    break;
-                } else {
-                    nhb nhbVar = xa8Var.z0;
-                    if (nhbVar != null) {
-                        nhbVar.k1 = false;
-                        nhbVar.U();
-                        break;
-                    }
-                }
+                Runnable runnable3 = this.b;
+                gl.r(runnable3);
+                gl.e3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
                 break;
         }
     }

@@ -10,18 +10,18 @@ import android.view.Window;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ee3 implements View.OnClickListener {
     public final /* synthetic */ byte a;
     public final Object b;
     public final /* synthetic */ Object c;
 
-    public ee3(o2c o2cVar) {
+    public ee3(q2c q2cVar) {
         this.a = (byte) 2;
-        this.c = o2cVar;
-        Context context = o2cVar.a.getContext();
-        CharSequence charSequence = o2cVar.h;
+        this.c = q2cVar;
+        Context context = q2cVar.a.getContext();
+        CharSequence charSequence = q2cVar.h;
         v8 v8Var = new v8();
         v8Var.e = TLObject.FLAG_12;
         v8Var.g = TLObject.FLAG_12;
@@ -51,60 +51,60 @@ public final class ee3 implements View.OnClickListener {
                     SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
                     String str = "Blue";
                     String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    if (ctb.O0(string) == null || ctb.O0(string).o()) {
+                    if (etb.O0(string) == null || etb.O0(string).o()) {
                         string = "Blue";
                     }
                     String str2 = "Dark Blue";
                     String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    if (ctb.O0(string2) == null || !ctb.O0(string2).o()) {
+                    if (etb.O0(string2) == null || !etb.O0(string2).o()) {
                         string2 = "Dark Blue";
                     }
-                    btb btbVar = ctb.I;
+                    dtb dtbVar = etb.I;
                     if (!string.equals(string2)) {
                         str2 = string2;
-                    } else if (btbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                    } else if (dtbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
                         str2 = string2;
-                        boolean o = ctb.I.o();
+                        boolean o = etb.I.o();
                         boolean z = !o;
-                        btb O0 = o ? ctb.O0(str2) : ctb.O0(str);
-                        r69 r69Var = ((ge3) this.c).d;
-                        r69Var.K(o ? r69Var.e[0] - 1 : 0);
+                        dtb O0 = o ? etb.O0(str2) : etb.O0(str);
+                        t69 t69Var = ((ge3) this.c).d;
+                        t69Var.K(o ? t69Var.e[0] - 1 : 0);
                         ((ge3) this.c).e.getImageView().d();
-                        int[] iArr = {(((ge3) this.c).e.getImageView().getMeasuredWidth() / 2) + r6, mm9.v(3.0f, ((ge3) this.c).e.getImageView().getMeasuredHeight() / 2, r6)};
+                        int[] iArr = {(((ge3) this.c).e.getImageView().getMeasuredWidth() / 2) + r6, nm9.v(3.0f, ((ge3) this.c).e.getImageView().getMeasuredHeight() / 2, r6)};
                         ((ge3) this.c).e.getImageView().getLocationInWindow(iArr);
                         int i = iArr[0];
                         int i2 = iArr[1];
-                        nr7.e().k(nr7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(z), ((ge3) this.c).e.getImageView(), ((ge3) this.c).e, new fw2((Object) this, this.b, (byte) 27));
+                        or7.e().k(or7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(z), ((ge3) this.c).e.getImageView(), ((ge3) this.c).e, new fw2((Object) this, this.b, (byte) 27));
                         break;
                     }
                     str = string;
-                    boolean o2 = ctb.I.o();
+                    boolean o2 = etb.I.o();
                     boolean z2 = !o2;
                     if (o2) {
                     }
-                    r69 r69Var2 = ((ge3) this.c).d;
-                    r69Var2.K(o2 ? r69Var2.e[0] - 1 : 0);
+                    t69 t69Var2 = ((ge3) this.c).d;
+                    t69Var2.K(o2 ? t69Var2.e[0] - 1 : 0);
                     ((ge3) this.c).e.getImageView().d();
-                    int[] iArr2 = {(((ge3) this.c).e.getImageView().getMeasuredWidth() / 2) + i, mm9.v(3.0f, ((ge3) this.c).e.getImageView().getMeasuredHeight() / 2, i2)};
+                    int[] iArr2 = {(((ge3) this.c).e.getImageView().getMeasuredWidth() / 2) + i, nm9.v(3.0f, ((ge3) this.c).e.getImageView().getMeasuredHeight() / 2, i2)};
                     ((ge3) this.c).e.getImageView().getLocationInWindow(iArr2);
                     int i3 = iArr2[0];
                     int i22 = iArr2[1];
-                    nr7.e().k(nr7.w4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(z2), ((ge3) this.c).e.getImageView(), ((ge3) this.c).e, new fw2((Object) this, this.b, (byte) 27));
+                    or7.e().k(or7.w4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(z2), ((ge3) this.c).e.getImageView(), ((ge3) this.c).e, new fw2((Object) this, this.b, (byte) 27));
                 }
                 break;
             case 1:
-                ny6 ny6Var = (ny6) this.c;
-                py6 py6Var = ny6Var.z.r;
-                nz6 nz6Var = (nz6) this.b;
-                py6Var.E = nz6Var;
-                nz6Var.l();
-                ny6Var.w.setVisibility(4);
-                ny6Var.x.setVisibility(0);
+                my6 my6Var = (my6) this.c;
+                oy6 oy6Var = my6Var.z.r;
+                mz6 mz6Var = (mz6) this.b;
+                oy6Var.E = mz6Var;
+                mz6Var.l();
+                my6Var.w.setVisibility(4);
+                my6Var.x.setVisibility(0);
                 break;
             case 2:
-                o2c o2cVar = (o2c) this.c;
-                Window.Callback callback = o2cVar.k;
-                if (callback != null && o2cVar.l) {
+                q2c q2cVar = (q2c) this.c;
+                Window.Callback callback = q2cVar.k;
+                if (callback != null && q2cVar.l) {
                     callback.onMenuItemSelected(0, (v8) this.b);
                     break;
                 }

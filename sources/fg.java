@@ -5,7 +5,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fg implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -37,7 +37,7 @@ public final /* synthetic */ class fg implements RequestDelegate {
                 break;
             case 2:
                 id2 id2Var = (id2) obj2;
-                a87 a87Var = (a87) obj;
+                z77 z77Var = (z77) obj;
                 if (tLObject != null) {
                     TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
                     TL_stories.StoryItem storyItem = tL_stories_stories.stories.size() > 0 ? tL_stories_stories.stories.get(0) : null;
@@ -47,7 +47,7 @@ public final /* synthetic */ class fg implements RequestDelegate {
                     TL_stories.StoryItem storyItem2 = storyItem;
                     storyItem2.lastUpdateTime = System.currentTimeMillis();
                     storyItem2.id = i;
-                    gl.d3(new md7((Object) id2Var, (Object) a87Var, this.c, (Object) storyItem2, (byte) 6));
+                    gl.d3(new md7((Object) id2Var, (Object) z77Var, this.c, (Object) storyItem2, (byte) 6));
                     break;
                 }
                 break;
@@ -55,7 +55,7 @@ public final /* synthetic */ class fg implements RequestDelegate {
                 gl.d3(new hz(obj2, (Object) tLObject, this.b, obj, this.c, (byte) 5));
                 break;
             case 4:
-                gl.d3(new ge((k97) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
+                gl.d3(new ge((j97) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
                 break;
             case 5:
                 fg7 fg7Var = (fg7) obj2;
@@ -88,9 +88,9 @@ public final /* synthetic */ class fg implements RequestDelegate {
         }
     }
 
-    public /* synthetic */ fg(k97 k97Var, long j, int i, TLRPC.Chat chat) {
+    public /* synthetic */ fg(j97 j97Var, long j, int i, TLRPC.Chat chat) {
         this.a = (byte) 4;
-        this.d = k97Var;
+        this.d = j97Var;
         this.c = j;
         this.b = i;
         this.e = chat;

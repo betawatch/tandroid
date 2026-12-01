@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class a83 extends h2 {
-    public static final /* synthetic */ mi4 e;
+    public static final /* synthetic */ li4 e;
 
     static {
-        ba4 ba4Var = new ba4(a83.class, "DataEntryUrlBox.java");
-        e = ba4Var.e(ba4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
+        aa4 aa4Var = new aa4(a83.class, "DataEntryUrlBox.java");
+        e = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
     @Override // z1
@@ -16,7 +16,7 @@ public final class a83 extends h2 {
     }
 
     public final String toString() {
-        pp1.r(ba4.b(e, this, this));
+        pp1.r(aa4.b(e, this, this));
         return "DataEntryUrlBox[]";
     }
 }

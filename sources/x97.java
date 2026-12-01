@@ -1,35 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x97 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y97 b;
+public final class x97 extends cc2 {
+    public Runnable W;
 
-    public /* synthetic */ x97(y97 y97Var, byte b) {
-        this.a = b;
-        this.b = y97Var;
+    @Override // cc2, fd3
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            gl.r(runnable);
+            this.W = null;
+        }
+        w97 w97Var = new w97(this, (byte) 0);
+        this.W = w97Var;
+        gl.d3(w97Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y97 y97Var = this.b;
-        switch (b) {
-            case 0:
-                y97Var.W = null;
-                if (r11.a) {
-                    ae4.b("chatItemAnimator enable notifications");
-                    break;
-                }
-                break;
-            default:
-                y97Var.W = null;
-                if (r11.a) {
-                    ae4.b("chatItemAnimator enable notifications");
-                    break;
-                }
-                break;
+    @Override // cc2
+    public final void V() {
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            gl.r(runnable);
+            this.W = null;
         }
+        if (r11.a) {
+            zd4.b("chatItemAnimator disable notifications");
+        }
+    }
+
+    @Override // cc2, fd3, hc9
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            gl.r(runnable);
+        }
+        w97 w97Var = new w97(this, (byte) 1);
+        this.W = w97Var;
+        gl.d3(w97Var);
+    }
+
+    @Override // fd3
+    public final void F() {
     }
 }

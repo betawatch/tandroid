@@ -1,72 +1,105 @@
 // default package
 
-import android.view.MotionEvent;
 import android.view.View;
+import android.widget.TextView;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c48 implements View.OnTouchListener {
+public final /* synthetic */ class c48 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j58 b;
+    public final /* synthetic */ l58 b;
 
-    public /* synthetic */ c48(j58 j58Var, byte b) {
+    public /* synthetic */ c48(l58 l58Var, byte b) {
         this.a = b;
-        this.b = j58Var;
+        this.b = l58Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 3;
-        j58 j58Var = this.b;
+        l58 l58Var = this.b;
         switch (b) {
             case 0:
-                if (j58Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        oz2 oz2Var = new oz2(null, false);
-                        oz2Var.r = new xp6(j58Var, view, (byte) 14);
-                        j58Var.presentFragment(oz2Var);
-                    }
-                    break;
-                }
+                l58Var.T0 = (byte) 2;
+                l58Var.G1();
                 break;
             case 1:
-                if (j58Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(j58Var.getParentActivity());
-                        String M0 = ve6.M0(2131747185, null);
-                        hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = M0;
-                        alertDialog$Builder.e(new CharSequence[]{ve6.M0(2131747227, null), ve6.M0(2131747288, null)}, new b30(j58Var, b3));
-                        alertDialog$Builder.j(ve6.M0(2131752562, null), null);
-                        j58Var.showDialog(hdVar);
-                    }
-                    break;
-                }
+                l58Var.W0();
                 break;
             case 2:
-                if (j58Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        oz2 oz2Var2 = new oz2(null, false);
-                        oz2Var2.r = new d48(j58Var, b2);
-                        j58Var.presentFragment(oz2Var2);
-                    }
+                l58Var.T0 = (byte) 3;
+                l58Var.G1();
+                break;
+            case 3:
+                l58Var.T0 = (byte) 1;
+                l58Var.G1();
+                break;
+            case 4:
+                l58Var.T0 = (byte) 4;
+                l58Var.G1();
+                break;
+            case 5:
+                if (l58Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
+                    za1 za1Var = new za1(0);
+                    za1Var.O = new th4(l58Var, (byte) 25);
+                    l58Var.presentFragment(za1Var);
+                    break;
+                } else {
+                    l58Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
                     break;
                 }
+            case 6:
+                l58Var.f = true;
+                l58Var.M.callOnClick();
+                l58Var.f = false;
+                break;
+            case 7:
+                l58Var.T0 = (byte) 0;
+                l58Var.G1();
+                break;
+            case 8:
+                l58Var.T0 = (byte) 4;
+                l58Var.G1();
+                break;
+            case 9:
+                l58Var.W0();
+                break;
+            case 10:
+                l58Var.t1();
+                break;
+            case 11:
+                l58Var.s1();
+                break;
+            case 12:
+                l58Var.F1();
+                break;
+            case 13:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(l58Var.getParentActivity());
+                String M0 = ue6.M0(2131743875, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                hdVar.U = ue6.M0(2131743876, null);
+                alertDialog$Builder.j(ue6.M0(2131751555, null), new e48(l58Var, (byte) 5));
+                alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                l58Var.showDialog(hdVar);
+                TextView textView = (TextView) hdVar.c(-1);
+                if (textView != null) {
+                    cub.X(textView, etb.q7, null);
+                    break;
+                }
+                break;
+            case 14:
+                l58Var.F1();
+                break;
+            case 15:
+                l58Var.v1();
                 break;
             default:
-                if (j58Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        oz2 oz2Var3 = new oz2(null, false);
-                        oz2Var3.r = new d48(j58Var, b3);
-                        j58Var.presentFragment(oz2Var3);
-                    }
-                    break;
-                }
+                l58Var.f = true;
+                l58Var.M.callOnClick();
+                l58Var.f = false;
                 break;
         }
-        return true;
     }
 }

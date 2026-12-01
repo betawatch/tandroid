@@ -1,18 +1,50 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class igc {
-    public final spb a;
-    public spb b;
-    public final boolean c;
-    public final RectF d = new RectF();
+public final class igc extends gdc {
+    public static final /* synthetic */ int b = 0;
 
-    public igc(CharSequence charSequence, String str, boolean z) {
-        this.a = new spb(str, 12.0f, null);
-        this.b = new spb(charSequence, 12.0f, gl.o());
-        this.c = z;
+    static {
+        gdc.h(new igc());
+    }
+
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        jgc jgcVar = (jgc) view;
+        int i = hdcVar.k;
+        CharSequence charSequence = hdcVar.m;
+        CharSequence charSequence2 = hdcVar.n;
+        boolean z2 = hdcVar.r;
+        boolean z3 = hdcVar.s;
+        int i2 = hdcVar.A;
+        TextView textView = jgcVar.e;
+        jgcVar.h = z2;
+        jgcVar.n = z3;
+        jgcVar.b.setImageResource(i);
+        ImageView imageView = jgcVar.f;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
+        } else {
+            imageView.setVisibility(8);
+        }
+        jgcVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
+        int M = gl.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
+        jgcVar.c.setPadding(0, M, 0, M);
+        jgcVar.updateColors();
+    }
+
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new jgc(context, atbVar);
     }
 }

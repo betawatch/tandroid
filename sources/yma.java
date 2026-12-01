@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class yma extends tb9 implements jbb {
+public class yma extends ub9 implements kbb {
     public int f3;
     public int g3;
     public int h3;
     public int i3;
     public boolean j3;
 
-    @Override // jbb
+    @Override // kbb
     public final void b(int[] iArr) {
         if (this.j3) {
             iArr[0] = getPaddingTop() - gl.M(2.0f);

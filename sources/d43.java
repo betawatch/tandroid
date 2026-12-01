@@ -9,7 +9,7 @@ import android.os.Bundle;
 import android.os.OutcomeReceiver;
 import android.util.Log;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class d43 implements OutcomeReceiver {
     public final /* synthetic */ byte a = 1;
@@ -29,7 +29,7 @@ public final class d43 implements OutcomeReceiver {
                 Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
                 String type = createCredentialException.getType();
                 type.getClass();
-                ((yl6) l33Var).a(eje.a(createCredentialException.getMessage(), type));
+                ((xl6) l33Var).a(fje.a(createCredentialException.getMessage(), type));
                 break;
             default:
                 GetCredentialException getCredentialException = (GetCredentialException) th;
@@ -37,7 +37,7 @@ public final class d43 implements OutcomeReceiver {
                 Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
                 String type2 = getCredentialException.getType();
                 type2.getClass();
-                l33Var.a(eje.b(getCredentialException.getMessage(), type2));
+                l33Var.a(fje.b(getCredentialException.getMessage(), type2));
                 break;
         }
     }
@@ -52,7 +52,7 @@ public final class d43 implements OutcomeReceiver {
                 Log.i("CredManProvService", "Create Result returned from framework: ");
                 Bundle data = createCredentialResponse.getData();
                 data.getClass();
-                ((yl6) l33Var).onResult(tke.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                ((xl6) l33Var).onResult(uke.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
                 break;
             default:
                 GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
@@ -64,12 +64,12 @@ public final class d43 implements OutcomeReceiver {
                 type.getClass();
                 Bundle data2 = credential.getData();
                 data2.getClass();
-                l33Var.onResult(new qx4(kle.a(type, data2)));
+                l33Var.onResult(new px4(lle.a(type, data2)));
                 break;
         }
     }
 
-    public d43(yl6 yl6Var, x23 x23Var, e43 e43Var) {
-        this.b = yl6Var;
+    public d43(xl6 xl6Var, x23 x23Var, e43 e43Var) {
+        this.b = xl6Var;
     }
 }

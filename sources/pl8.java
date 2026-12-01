@@ -1,23 +1,27 @@
 // default package
 
+import android.graphics.Canvas;
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class pl8 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ ql8 a;
+public abstract class pl8 {
+    public final ImageReceiver a = new ImageReceiver(null);
 
-    public pl8(ql8 ql8Var) {
-        this.a = ql8Var;
+    public void a(View view) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.p0(view);
+        imageReceiver.I();
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.c.e();
+    public void b() {
+        this.a.K();
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.a.c.f();
+    public void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

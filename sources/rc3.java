@@ -5,22 +5,22 @@ import android.os.SystemClock;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class rc3 {
-    public final rk5 a;
+    public final qk5 a;
     public final HashMap b;
     public final boolean c;
     public final /* synthetic */ sc3 d;
 
-    public rc3(sc3 sc3Var, rk5 rk5Var, boolean z) {
+    public rc3(sc3 sc3Var, qk5 qk5Var, boolean z) {
         this.d = sc3Var;
-        this.a = rk5Var;
+        this.a = qk5Var;
         HashMap hashMap = new HashMap();
-        yec it = rk5Var.a().iterator();
+        afc it = qk5Var.a().iterator();
         while (it.hasNext()) {
             String str = (String) it.next();
-            Uri uri = (Uri) rk5Var.b.get(str);
+            Uri uri = (Uri) qk5Var.b.get(str);
             uri.getClass();
             hashMap.put(uri, new qc3(this.d, uri, str));
         }
@@ -31,19 +31,19 @@ public final class rc3 {
     public final boolean a(long j, Uri uri, String str) {
         Uri uri2;
         HashMap hashMap = this.b;
-        x1f.p(hashMap.containsKey(uri));
+        y1f.p(hashMap.containsKey(uri));
         qc3 qc3Var = (qc3) hashMap.get(uri);
         qc3Var.getClass();
         qc3Var.r = SystemClock.elapsedRealtime() + j;
         sc3 sc3Var = this.d;
-        vj5 vj5Var = sc3Var.y;
-        if ((!(vj5Var != null && vj5Var.k && str == null) && f(str, false)) || !((uri2 = sc3Var.I) == null || uri.equals(uri2))) {
+        uj5 uj5Var = sc3Var.y;
+        if ((!(uj5Var != null && uj5Var.k && str == null) && f(str, false)) || !((uri2 = sc3Var.I) == null || uri.equals(uri2))) {
             return true;
         }
-        pr5 pr5Var = sc3Var.E;
+        or5 or5Var = sc3Var.E;
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        for (int i = 0; i < pr5Var.size(); i++) {
-            Uri b = ((rk5) pr5Var.get(i)).b();
+        for (int i = 0; i < or5Var.size(); i++) {
+            Uri b = ((qk5) or5Var.get(i)).b();
             rc3 rc3Var = (rc3) sc3Var.d.get(b);
             rc3Var.getClass();
             if (!rc3Var.c(elapsedRealtime, b)) {
@@ -55,9 +55,9 @@ public final class rc3 {
         return false;
     }
 
-    public final gk5 b(Uri uri) {
+    public final fk5 b(Uri uri) {
         HashMap hashMap = this.b;
-        x1f.p(hashMap.containsKey(uri));
+        y1f.p(hashMap.containsKey(uri));
         qc3 qc3Var = (qc3) hashMap.get(uri);
         qc3Var.getClass();
         return qc3Var.e;
@@ -65,7 +65,7 @@ public final class rc3 {
 
     public final boolean c(long j, Uri uri) {
         HashMap hashMap = this.b;
-        x1f.p(hashMap.containsKey(uri));
+        y1f.p(hashMap.containsKey(uri));
         qc3 qc3Var = (qc3) hashMap.get(uri);
         qc3Var.getClass();
         return j <= qc3Var.r;
@@ -73,7 +73,7 @@ public final class rc3 {
 
     public final void d(Uri uri, Uri uri2) {
         HashMap hashMap = this.b;
-        x1f.p(hashMap.containsKey(uri));
+        y1f.p(hashMap.containsKey(uri));
         qc3 qc3Var = (qc3) hashMap.get(uri);
         qc3Var.getClass();
         qc3Var.c(uri2);
@@ -81,7 +81,7 @@ public final class rc3 {
 
     public final void e(Uri uri, boolean z) {
         HashMap hashMap = this.b;
-        x1f.p(hashMap.containsKey(uri));
+        y1f.p(hashMap.containsKey(uri));
         qc3 qc3Var = (qc3) hashMap.get(uri);
         qc3Var.getClass();
         qc3Var.c(z ? qc3Var.a() : qc3Var.a);
@@ -89,7 +89,7 @@ public final class rc3 {
 
     public final boolean f(String str, boolean z) {
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        rk5 rk5Var = this.a;
+        qk5 qk5Var = this.a;
         HashMap hashMap = this.b;
         if (str == null) {
             Iterator it = hashMap.values().iterator();
@@ -99,7 +99,7 @@ public final class rc3 {
                     break;
                 }
                 qc3 qc3Var = (qc3) it.next();
-                if (!qc3Var.b.contains(rk5Var.d) && elapsedRealtime > qc3Var.r) {
+                if (!qc3Var.b.contains(qk5Var.d) && elapsedRealtime > qc3Var.r) {
                     str = (String) qc3Var.b.iterator().next();
                     break;
                 }
@@ -114,10 +114,10 @@ public final class rc3 {
         if (str == null) {
             return false;
         }
-        Uri b = rk5Var.b();
-        x1f.p(rk5Var.b.containsKey(str));
-        rk5Var.d = str;
-        Uri b2 = rk5Var.b();
+        Uri b = qk5Var.b();
+        y1f.p(qk5Var.b.containsKey(str));
+        qk5Var.d = str;
+        Uri b2 = qk5Var.b();
         sc3 sc3Var = this.d;
         if (b.equals(sc3Var.I)) {
             sc3Var.h(b2, z);

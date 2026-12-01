@@ -7,16 +7,16 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class kb6 extends AbstractList implements RandomAccess, Serializable {
     public final List a;
-    public final du4 b;
+    public final cu4 b;
 
-    public kb6(List list, du4 du4Var) {
+    public kb6(List list, cu4 cu4Var) {
         list.getClass();
         this.a = list;
-        this.b = du4Var;
+        this.b = cu4Var;
     }
 
     @Override // java.util.AbstractList, java.util.List

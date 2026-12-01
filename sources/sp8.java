@@ -1,333 +1,108 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.util.SparseArray;
-import android.widget.ImageView;
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class sp8 extends ImageView {
-    public static final /* synthetic */ int M = 0;
-    public Paint E;
-    public ImageReceiver F;
-    public vl G;
-    public float H;
-    public boolean I;
-    public boolean J;
-    public te1 K;
-    public Integer L;
-    public final byte a;
-    public final float[] b;
-    public final c0b c;
-    public final ysb d;
-    public boolean e;
-    public final float f;
-    public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public LinearGradient w;
-    Path x;
-    public Paint y;
+public final class sp8 {
+    public static sp8 j;
+    public final rp8 a;
+    public final Paint b;
+    public Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public qp8 f;
+    public qp8 g;
+    public final qp8 h;
+    public int i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public sp8(int i, ysb ysbVar, Context context) {
-        super(context);
-        this.b = new float[3];
-        this.f = 1.0f;
-        this.h = false;
-        this.n = -1;
-        this.w = null;
-        this.x = new Path();
-        this.y = new Paint(1);
-        this.H = 1.0f;
-        this.a = i;
-        this.d = ysbVar;
-        setImageResource(i == 0 ? R.drawable.msg_premium_lock2 : R.drawable.msg_mini_premiumlock);
-        if (i == 0) {
-            c0b c0bVar = new c0b(5);
-            this.c = c0bVar;
-            c0bVar.g();
-            c0bVar.L = false;
-            c0bVar.s = (byte) 4;
-            c0bVar.t = (byte) 4;
-            c0bVar.r = (byte) 2;
-            c0bVar.o = 0.1f;
-            c0bVar.c();
-            return;
-        }
-        if (i == 2) {
-            this.f = 0.8f;
-            this.y.setColor(ctb.w0(null, ctb.a7, false));
-        } else if (i == 3) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(R.drawable.msg_archive_hide);
-        } else if (i == 4) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(R.drawable.msg_limit_pin);
-        }
+    public sp8() {
+        rp8 rp8Var = new rp8(etb.Ck, etb.Dk, etb.Ek, etb.Fk, null);
+        this.a = rp8Var;
+        rp8 rp8Var2 = new rp8(etb.Wk, etb.Xk, -1, -1, null);
+        this.b = rp8Var.f;
+        this.e = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
+        this.f = c(a.b.getDrawable(R.drawable.msg_settings_premium), rp8Var);
+        this.h = c(a.b.getDrawable(R.drawable.msg_settings_premium), rp8Var2);
+        this.g = c(a.b.getDrawable(R.drawable.msg_premium_normal), rp8Var);
+        this.d = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
+        rp8Var.a();
+        b();
     }
 
-    public final void a() {
-        if (!this.e || getMeasuredHeight() == 0 || getMeasuredWidth() == 0) {
-            return;
+    public static qp8 c(Drawable drawable, rp8 rp8Var) {
+        if (drawable == null) {
+            return null;
         }
-        int i = this.n;
-        float[] fArr = this.b;
-        Color.colorToHSV(i, fArr);
-        fArr[1] = fArr[1] * 1.0f;
-        if (fArr[2] > 0.7f) {
-            fArr[2] = 0.7f;
-        }
-        int HSVToColor = Color.HSVToColor(fArr);
-        int i2 = ctb.d6;
-        ysb ysbVar = this.d;
-        int f = yn2.f(0.5f, HSVToColor, ctb.v0(i2, ysbVar));
-        int f2 = yn2.f(0.4f, HSVToColor, ctb.v0(i2, ysbVar));
-        if (this.w != null && this.r == f2 && this.s == f) {
-            return;
-        }
-        if (this.J) {
-            Paint paint = this.y;
-            this.E = paint;
-            paint.setAlpha(nr7.d4);
-            this.H = 0.0f;
-        }
-        this.y = new Paint(1);
-        float measuredHeight = getMeasuredHeight();
-        this.r = f2;
-        this.s = f;
-        LinearGradient linearGradient = new LinearGradient(0.0f, measuredHeight, 0.0f, 0.0f, new int[]{f2, f}, (float[]) null, Shader.TileMode.CLAMP);
-        this.w = linearGradient;
-        this.y.setShader(linearGradient);
-        invalidate();
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int minimumHeight = drawable.getMinimumHeight();
+        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
+        drawable.draw(canvas);
+        rp8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        rp8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
+        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, rp8Var.f);
+        rp8Var.f.setXfermode(null);
+        int[] iArr = rp8Var.l;
+        qp8 qp8Var = new qp8(a.b.getResources(), createBitmap);
+        qp8Var.b = drawable;
+        int[] iArr2 = new int[iArr.length];
+        qp8Var.a = iArr2;
+        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+        return qp8Var;
     }
 
-    public ImageReceiver getImageReceiver() {
-        return this.F;
+    public static sp8 d() {
+        sp8 sp8Var = j;
+        if (sp8Var != null) {
+            return sp8Var;
+        }
+        sp8 sp8Var2 = new sp8();
+        j = sp8Var2;
+        return sp8Var2;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        if (this.a != 0) {
-            a();
-        }
+    public final qp8 a(qp8 qp8Var) {
+        rp8 rp8Var = this.a;
+        int[] iArr = rp8Var.l;
+        int i = iArr[0];
+        int[] iArr2 = qp8Var.a;
+        return (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) ? qp8Var : c(qp8Var.b, rp8Var);
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        Paint paint = this.y;
-        if (paint != null && this.a != 2) {
-            paint.setShader(null);
-            this.y = null;
+    public final void b() {
+        int i = etb.z9;
+        if (etb.w0(null, i, false) != this.i) {
+            this.i = etb.w0(null, i, false);
+            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
         }
-        this.w = null;
-        this.J = false;
+        this.f = a(this.f);
+        this.g = a(this.g);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0072  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0078  */
-    @Override // android.widget.ImageView, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        int i;
-        ml mlVar;
-        if (this.I) {
-            ImageReceiver imageReceiver = this.F;
-            if (imageReceiver == null || imageReceiver.n() == null) {
-                vl vlVar = this.G;
-                if (vlVar != null) {
-                    SparseArray sparseArray = vl.r;
-                    long h = vlVar.h();
-                    if (h != 0) {
-                        HashMap hashMap = vl.x;
-                        if (hashMap == null) {
-                            hashMap = new HashMap();
-                            vl.x = hashMap;
-                        }
-                        Integer num = (Integer) hashMap.get(Long.valueOf(h));
-                        if (num == null && (mlVar = vlVar.k) != null && mlVar.n() != null) {
-                            HashMap hashMap2 = vl.x;
-                            Long valueOf = Long.valueOf(h);
-                            Integer valueOf2 = Integer.valueOf(gl.J0(vlVar.k.n()));
-                            hashMap2.put(valueOf, valueOf2);
-                            num = valueOf2;
-                        }
-                        if (num != null) {
-                            i = num.intValue();
-                            if (i == 0) {
-                                this.I = false;
-                                setColor(i);
-                            } else {
-                                invalidate();
-                            }
-                        }
-                    }
-                    i = 0;
-                    if (i == 0) {
-                    }
-                } else {
-                    invalidate();
-                }
-            } else {
-                this.I = false;
-                setColor(gl.J0(this.F.n()));
-            }
+    public final Paint e() {
+        if (!fg7.s1(dgc.t0).M3()) {
+            return this.b;
         }
-        Paint paint = this.y;
-        if (paint != null) {
-            byte b = this.a;
-            if (b == 2) {
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                canvas.drawCircle(measuredWidth, getMeasuredHeight() / 2.0f, measuredWidth, this.y);
-            } else if (b == 0) {
-                if (this.n != 0) {
-                    canvas.drawPath(this.x, paint);
-                } else {
-                    rp8.d().f(-gl.M(24.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                    canvas.drawPath(this.x, rp8.d().e());
-                }
-                te1 te1Var = this.K;
-                if (te1Var == null) {
-                    te1Var = new te1();
-                    this.K = te1Var;
-                }
-                te1Var.f = getMeasuredWidth() / 2;
-                te1 te1Var2 = this.K;
-                te1Var2.k = false;
-                Path path = this.x;
-                te1Var2.c(this);
-                canvas.drawPath(path, te1Var2.a);
-                if (te1Var2.k) {
-                    canvas.drawPath(path, te1Var2.c);
-                }
-                canvas.save();
-                canvas.clipPath(this.x);
-                this.c.d(canvas);
-                canvas.restore();
-                invalidate();
-            } else {
-                float measuredWidth2 = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                if (this.E == null) {
-                    this.H = 1.0f;
-                }
-                float f = this.H;
-                Paint paint2 = this.y;
-                if (f != 1.0f) {
-                    paint2.setAlpha((int) (f * 255.0f));
-                    canvas.drawCircle(measuredWidth2, measuredHeight, measuredWidth2, this.E);
-                    canvas.drawCircle(measuredWidth2, measuredHeight, measuredWidth2, this.y);
-                    float f2 = this.H + 0.10666667f;
-                    this.H = f2;
-                    if (f2 > 1.0f) {
-                        this.H = 1.0f;
-                        this.E = null;
-                    }
-                    invalidate();
-                    this.y.setAlpha(nr7.d4);
-                } else {
-                    canvas.drawCircle(measuredWidth2, measuredHeight, measuredWidth2, paint2);
-                }
-            }
+        Paint paint = this.c;
+        if (paint == null) {
+            paint = new Paint(1);
+            this.c = paint;
         }
-        float f3 = this.f;
-        boolean z = f3 != 1.0f;
-        if (z) {
-            canvas.save();
-            canvas.scale(f3, f3, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        }
-        super.onDraw(canvas);
-        if (z) {
-            canvas.restore();
-        }
-        this.J = true;
+        paint.setColor(etb.w0(null, etb.Fi, false));
+        return this.c;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.a != 0) {
-            a();
-            return;
-        }
-        this.x.rewind();
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        Path path = this.x;
-        float width = rectF.width() / 2.0f;
-        float centerY = rectF.centerY();
-        float width2 = rectF.width() / 2.0f;
-        Path.Direction direction = Path.Direction.CW;
-        path.addCircle(width, centerY, width2, direction);
-        rectF.set((getMeasuredWidth() / 2.0f) + gl.M(2.5f), gl.O(5.7f) + (getMeasuredHeight() / 2.0f), getMeasuredWidth() - gl.O(0.2f), getMeasuredHeight());
-        this.x.addRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), direction);
-        this.x.close();
-        c0b c0bVar = this.c;
-        c0bVar.a.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        c0bVar.a.inset(gl.M(6.0f), gl.M(6.0f));
-    }
-
-    public void setAnimatedEmojiDrawable(vl vlVar) {
-        this.G = vlVar;
-        if (vlVar != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setBlendWithColor(Integer num) {
-        this.L = num;
-    }
-
-    public void setColor(int i) {
-        this.h = true;
-        Integer num = this.L;
-        if (num != null) {
-            i = ctb.v(i, num.intValue());
-        }
-        if (this.n != i) {
-            this.n = i;
-            byte b = this.a;
-            if (b == 0 || b == 2) {
-                Paint paint = this.y;
-                if (paint != null) {
-                    paint.setColor(i);
-                }
-            } else {
-                a();
-            }
-            invalidate();
-        }
-    }
-
-    public void setImageReceiver(ImageReceiver imageReceiver) {
-        this.F = imageReceiver;
-        if (imageReceiver != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setLocked(boolean z) {
-        if (this.a != 0) {
-            setImageResource(z ? R.drawable.msg_mini_premiumlock : R.drawable.msg_mini_stickerstar);
-        }
+    public final void f(float f, float f2, int i, int i2) {
+        this.a.d(0, f, 0, i, f2, i2);
     }
 }

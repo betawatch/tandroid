@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wr0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -17,10 +17,10 @@ public final /* synthetic */ class wr0 implements Runnable {
         cs0 cs0Var = this.b;
         switch (b) {
             case 0:
-                cs0Var.k0();
+                cs0Var.l0();
                 break;
             default:
-                cs0Var.getSendMessagesHelper().q0(lca.b("/start", cs0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                cs0Var.getSendMessagesHelper().q0(mca.b("/start", cs0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 break;
         }
     }

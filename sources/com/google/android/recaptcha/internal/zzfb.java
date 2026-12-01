@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzfb extends alb implements hu4 {
+final class zzfb extends blb implements gu4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ zzxn zzc;
@@ -27,9 +27,9 @@ final class zzfb extends alb implements hu4 {
         return zzfbVar;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfb) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzfb) create((zzhk) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x004f, code lost:
@@ -49,13 +49,13 @@ final class zzfb extends alb implements hu4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        cda children;
+        dda children;
         zzhk zzhkVar;
         int i = this.zza;
         zy2 zy2Var = zy2.a;
         try {
             if (i == 0) {
-                l3f.b(obj);
+                m3f.b(obj);
                 zzhkVar = (zzhk) this.zze;
                 zzfp zzfpVar = this.zzb;
                 zzxn zzxnVar = this.zzc;
@@ -68,31 +68,31 @@ final class zzfb extends alb implements hu4 {
             } else {
                 if (i != 1) {
                     if (i == 2) {
-                        l3f.b(obj);
-                        return jec.a;
+                        m3f.b(obj);
+                        return lec.a;
                     }
                     zzcg zzcgVar = (zzcg) this.zze;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     throw zzcgVar;
                 }
                 zzhkVar = (zzhk) this.zze;
-                l3f.b(obj);
+                m3f.b(obj);
             }
             this.zze = null;
             this.zza = 2;
         } catch (zzcg e) {
             zzfp zzfpVar2 = this.zzb;
-            hy5 hy5Var = (hy5) zzfp.zzf(zzfpVar2).zzd().c().get(qi5.c);
-            if (hy5Var != null && (children = hy5Var.getChildren()) != null) {
+            gy5 gy5Var = (gy5) zzfp.zzf(zzfpVar2).zzd().c().get(pi5.c);
+            if (gy5Var != null && (children = gy5Var.getChildren()) != null) {
                 Iterator it = children.iterator();
                 while (it.hasNext()) {
-                    ((hy5) it.next()).cancel(null);
+                    ((gy5) it.next()).cancel(null);
                 }
             }
-            List a = hda.a(ewe.b(zzfp.zzf(zzfpVar2).zzd().c()).getChildren());
+            List a = ida.a(fwe.b(zzfp.zzf(zzfpVar2).zzd().c()).getChildren());
             this.zze = e;
             this.zza = 3;
-            if (eyd.b(a, this) != zy2Var) {
+            if (fyd.b(a, this) != zy2Var) {
                 throw e;
             }
         }

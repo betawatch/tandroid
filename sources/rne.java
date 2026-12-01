@@ -1,18 +1,15 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+import java.util.Date;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public abstract class rne {
-    public static int a(int i) {
-        if (i >= 100 || i < 0) {
-            return i;
-        }
-        if (q9f.G == null) {
-            q9f.G = new q9f((byte) 15);
-        }
-        return Integer.parseInt(String.format(Locale.US, "%s%02d", et2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+    public static long a(Date date) {
+        return (date.getTime() / 1000) + 2082844800;
+    }
+
+    public static Date b(long j) {
+        return new Date((j - 2082844800) * 1000);
     }
 }

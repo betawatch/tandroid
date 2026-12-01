@@ -3,26 +3,26 @@
 import android.view.ContextThemeWrapper;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class z10 extends yd1 {
     public final /* synthetic */ byte b;
-    public final /* synthetic */ jr7 c;
+    public final /* synthetic */ kr7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z10(jr7 jr7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
+    public /* synthetic */ z10(kr7 kr7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
         super(contextThemeWrapper);
         this.b = b;
-        this.c = jr7Var;
+        this.c = kr7Var;
     }
 
     @Override // yd1
     public final void c(boolean z) {
         byte b = this.b;
-        jr7 jr7Var = this.c;
+        kr7 kr7Var = this.c;
         switch (b) {
             case 0:
-                s20 s20Var = (s20) jr7Var;
+                s20 s20Var = (s20) kr7Var;
                 s20Var.updateColors();
                 gi2 gi2Var = s20Var.D1;
                 if (gi2Var != null) {
@@ -31,15 +31,15 @@ public final class z10 extends yd1 {
                 }
                 break;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) jr7Var;
+                PhotoViewer photoViewer = (PhotoViewer) kr7Var;
                 a8 a8Var = photoViewer.G0;
                 if (a8Var != null) {
                     a8Var.f(z);
                     photoViewer.G0.setSelectorColor(z ? 259241196 : 268435455);
                 }
-                okc okcVar = photoViewer.G2;
-                if (okcVar != null) {
-                    okcVar.s0(fo.w() || photoViewer.r);
+                rkc rkcVar = photoViewer.G2;
+                if (rkcVar != null) {
+                    rkcVar.s0(fo.w() || photoViewer.r);
                 }
                 gi2 gi2Var2 = photoViewer.x0;
                 if (gi2Var2 != null) {

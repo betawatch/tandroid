@@ -11,13 +11,13 @@ import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class BasePendingResult<R extends dj9> {
-    public static final ca4 n = new ca4((byte) 3);
+    public static final ba4 n = new ba4((byte) 3);
     public final dh0 b;
     public final WeakReference c;
-    public sff f;
+    public tff f;
     public dj9 h;
     public Status i;
     public volatile boolean j;
@@ -29,9 +29,9 @@ public abstract class BasePendingResult<R extends dj9> {
     public final AtomicReference g = new AtomicReference();
     public boolean m = false;
 
-    public BasePendingResult(gcd gcdVar) {
-        this.b = new dh0(gcdVar != null ? gcdVar.b.g : Looper.getMainLooper(), (byte) 1);
-        this.c = new WeakReference(gcdVar);
+    public BasePendingResult(hcd hcdVar) {
+        this.b = new dh0(hcdVar != null ? hcdVar.b.g : Looper.getMainLooper(), (byte) 1);
+        this.c = new WeakReference(hcdVar);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -45,12 +45,12 @@ public abstract class BasePendingResult<R extends dj9> {
         }
     }
 
-    public final void b(ab8 ab8Var) {
+    public final void b(bb8 bb8Var) {
         synchronized (this.a) {
             if (g()) {
-                ab8Var.a(this.i);
+                bb8Var.a(this.i);
             } else {
-                this.e.add(ab8Var);
+                this.e.add(bb8Var);
             }
         }
     }
@@ -96,23 +96,23 @@ public abstract class BasePendingResult<R extends dj9> {
                 return;
             }
             g();
-            w1f.j("Results have already been set", !g());
-            w1f.j("Result has already been consumed", !this.j);
+            x1f.j("Results have already been set", !g());
+            x1f.j("Result has already been consumed", !this.j);
             k(dj9Var);
         }
     }
 
-    public final void i(sff sffVar) {
+    public final void i(tff tffVar) {
         synchronized (this.a) {
-            w1f.j("Result has already been consumed.", !this.j);
+            x1f.j("Result has already been consumed.", !this.j);
             if (f()) {
                 return;
             }
             if (g()) {
                 dh0 dh0Var = this.b;
-                dh0Var.sendMessage(dh0Var.obtainMessage(1, new Pair(sffVar, j())));
+                dh0Var.sendMessage(dh0Var.obtainMessage(1, new Pair(tffVar, j())));
             } else {
-                this.f = sffVar;
+                this.f = tffVar;
             }
         }
     }
@@ -120,18 +120,18 @@ public abstract class BasePendingResult<R extends dj9> {
     public final dj9 j() {
         dj9 dj9Var;
         synchronized (this.a) {
-            w1f.j("Result has already been consumed.", !this.j);
-            w1f.j("Result is not ready.", g());
+            x1f.j("Result has already been consumed.", !this.j);
+            x1f.j("Result is not ready.", g());
             dj9Var = this.h;
             this.h = null;
             this.f = null;
             this.j = true;
         }
-        tcd tcdVar = (tcd) this.g.getAndSet(null);
-        if (tcdVar != null) {
-            ((Set) tcdVar.a.b).remove(this);
+        ucd ucdVar = (ucd) this.g.getAndSet(null);
+        if (ucdVar != null) {
+            ((Set) ucdVar.a.b).remove(this);
         }
-        w1f.h(dj9Var);
+        x1f.h(dj9Var);
         return dj9Var;
     }
 
@@ -142,17 +142,17 @@ public abstract class BasePendingResult<R extends dj9> {
         if (this.k) {
             this.f = null;
         } else {
-            sff sffVar = this.f;
-            if (sffVar != null) {
+            tff tffVar = this.f;
+            if (tffVar != null) {
                 dh0 dh0Var = this.b;
                 dh0Var.removeMessages(2);
-                dh0Var.sendMessage(dh0Var.obtainMessage(1, new Pair(sffVar, j())));
+                dh0Var.sendMessage(dh0Var.obtainMessage(1, new Pair(tffVar, j())));
             }
         }
         ArrayList arrayList = this.e;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            ((ab8) arrayList.get(i)).a(this.i);
+            ((bb8) arrayList.get(i)).a(this.i);
         }
         arrayList.clear();
     }

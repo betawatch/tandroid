@@ -1,26 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ib3 implements fb6 {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ klc b;
+    public final /* synthetic */ nlc b;
 
     @Override // fb6
     public final void invoke(Object obj) {
         switch (this.a) {
             case 0:
-                klc klcVar = this.b;
-                ((uj) obj).s(klcVar);
-                int i = klcVar.a;
+                nlc nlcVar = this.b;
+                ((uj) obj).s(nlcVar);
+                int i = nlcVar.a;
                 break;
             default:
-                ((pk8) obj).a(this.b);
+                ((rk8) obj).a(this.b);
                 break;
         }
-    }
-
-    public /* synthetic */ ib3(klc klcVar) {
-        this.b = klcVar;
     }
 }

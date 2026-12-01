@@ -1,31 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class dqf extends fqf {
-    @Override // fqf
-    public final void a(long j, Object obj) {
-        snf snfVar = (snf) ((kpf) nrf.g(obj, j));
-        if (snfVar.a) {
-            snfVar.a = false;
-        }
+public final class dqf extends c4 {
+    public static final Parcelable.Creator<dqf> CREATOR = new fqf((byte) 0);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+
+    public dqf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
     }
 
-    @Override // fqf
-    public final void b(long j, Object obj, Object obj2) {
-        kpf kpfVar = (kpf) nrf.g(obj, j);
-        kpf kpfVar2 = (kpf) nrf.g(obj2, j);
-        int size = kpfVar.size();
-        int size2 = kpfVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((snf) kpfVar).a) {
-                kpfVar = kpfVar.zzg(size2 + size);
-            }
-            kpfVar.addAll(kpfVar2);
-        }
-        if (size > 0) {
-            kpfVar2 = kpfVar;
-        }
-        nrf.i(obj, j, kpfVar2);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        y3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        y3f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        y3f.s(parcel, r);
     }
 }

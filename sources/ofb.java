@@ -1,27 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ofb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ugb b;
+import android.content.DialogInterface;
 
-    public /* synthetic */ ofb(ugb ugbVar, byte b) {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ofb implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vgb b;
+
+    public /* synthetic */ ofb(vgb vgbVar, byte b) {
         this.a = b;
-        this.b = ugbVar;
+        this.b = vgbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        ugb ugbVar = this.b;
+        vgb vgbVar = this.b;
         switch (b) {
             case 0:
-                ugbVar.j0(false);
-                ugbVar.f2 = null;
+                vgbVar.Y0.x(3, false);
+                vgbVar.r0 = null;
                 break;
             default:
-                ugbVar.T();
+                kgb kgbVar = vgbVar.Y0;
+                if (kgbVar != null) {
+                    kgbVar.x(4, false);
+                    break;
+                }
                 break;
         }
     }

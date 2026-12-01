@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class s70 implements gv7 {
+public final class s70 implements hv7 {
     public static final s70 a = new s70();
-    public static final qc4 b = new qc4("messagingClientEvent", m00.n(m00.m(f19.class, new ux(1))));
+    public static final pc4 b = new pc4("messagingClientEvent", m00.n(m00.m(g19.class, new ux(1))));
 
-    @Override // u44
+    @Override // t44
     public final void a(Object obj, Object obj2) {
-        ((hv7) obj2).a(b, ((aj7) obj).a);
+        ((iv7) obj2).a(b, ((aj7) obj).a);
     }
 }

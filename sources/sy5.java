@@ -1,25 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sy5 extends tu4 implements ju4 {
-    public static final sy5 a = new sy5(3, vy5.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final /* synthetic */ class sy5 extends su4 implements iu4 {
+    public static final sy5 a = new sy5(3, uy5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
 
-    @Override // ju4
+    @Override // iu4
     public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        vy5 vy5Var = (vy5) obj;
-        if (obj2 != null) {
-            throw new ClassCastException();
+        int i = uy5.c;
+        ((uy5) obj).getClass();
+        if (obj3 instanceof br2) {
+            throw ((br2) obj3).a;
         }
-        int i = vy5.c;
-        do {
-            v = vy5Var.v();
-            if (!(v instanceof hs5)) {
-                throw null;
-            }
-        } while (vy5Var.K(v) < 0);
-        ewe.c(vy5Var, true, new py5(vy5Var));
-        throw null;
+        return obj3;
     }
 }

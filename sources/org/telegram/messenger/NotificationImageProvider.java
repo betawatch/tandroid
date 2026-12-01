@@ -14,9 +14,9 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class NotificationImageProvider extends ContentProvider implements jr7 {
+public class NotificationImageProvider extends ContentProvider implements kr7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -28,9 +28,9 @@ public class NotificationImageProvider extends ContentProvider implements jr7 {
         return 0;
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.Y1) {
+        if (i == or7.Y1) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -61,8 +61,8 @@ public class NotificationImageProvider extends ContentProvider implements jr7 {
 
     @Override // android.content.ContentProvider
     public final boolean onCreate() {
-        for (int i = 0; i < bgc.c(); i++) {
-            nr7.f(i).a(this, nr7.Y1);
+        for (int i = 0; i < dgc.c(); i++) {
+            or7.f(i).a(this, or7.Y1);
         }
         return true;
     }
@@ -105,7 +105,7 @@ public class NotificationImageProvider extends ContentProvider implements jr7 {
             while (!file.exists()) {
                 if (System.currentTimeMillis() - longValue >= 3000) {
                     if (r11.a) {
-                        ae4.l("Waiting for " + str3 + " to download timed out");
+                        zd4.l("Waiting for " + str3 + " to download timed out");
                     }
                     if (TextUtils.isEmpty(queryParameter2)) {
                         throw new FileNotFoundException("Download timed out");
@@ -138,8 +138,8 @@ public class NotificationImageProvider extends ContentProvider implements jr7 {
 
     @Override // android.content.ContentProvider
     public final void shutdown() {
-        for (int i = 0; i < bgc.c(); i++) {
-            nr7.f(i).n(this, nr7.Y1);
+        for (int i = 0; i < dgc.c(); i++) {
+            or7.f(i).n(this, or7.Y1);
         }
     }
 

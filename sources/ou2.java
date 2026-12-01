@@ -3,22 +3,22 @@
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ou2 implements cda {
+public final class ou2 implements dda {
     public final AtomicReference a;
 
-    public ou2(ida idaVar) {
-        this.a = new AtomicReference(idaVar);
+    public ou2(jda jdaVar) {
+        this.a = new AtomicReference(jdaVar);
     }
 
-    @Override // cda
+    @Override // dda
     public final Iterator iterator() {
-        cda cdaVar = (cda) this.a.getAndSet(null);
-        if (cdaVar != null) {
-            return cdaVar.iterator();
+        dda ddaVar = (dda) this.a.getAndSet(null);
+        if (ddaVar != null) {
+            return ddaVar.iterator();
         }
-        qmb.g("This sequence can be consumed only once.");
+        rmb.g("This sequence can be consumed only once.");
         return null;
     }
 }

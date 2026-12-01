@@ -1,27 +1,27 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r9c implements h26, g26 {
-    public final /* synthetic */ dac a;
-    public final /* synthetic */ TL_stories.StoryItem b;
-    public final /* synthetic */ bac c;
+public final /* synthetic */ class r9c implements g26, f26 {
+    public final /* synthetic */ gac a;
+    public final /* synthetic */ z77 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ r9c(dac dacVar, TL_stories.StoryItem storyItem, bac bacVar) {
-        this.a = dacVar;
-        this.b = storyItem;
-        this.c = bacVar;
-    }
-
-    @Override // h26
-    public final void a(String str) {
-        gl.d3(new gxa((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 18));
+    public /* synthetic */ r9c(gac gacVar, z77 z77Var, long j, int i) {
+        this.a = gacVar;
+        this.b = z77Var;
+        this.c = j;
+        this.d = i;
     }
 
     @Override // g26
-    public final void o(Exception exc) {
-        gl.d3(new jyb(this.a, this.b, this.c, (byte) 4));
+    public final void a(String str) {
+        gl.d3(new n9c(this.a, str, this.b, this.c, this.d, (byte) 1));
+    }
+
+    @Override // f26
+    public final void l(Exception exc) {
+        gl.d3(new bb7((Object) this.a, (Object) this.b, this.c, this.d, (byte) 20));
     }
 }

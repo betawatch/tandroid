@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class hg0 {
     public static final fg0 d;
@@ -27,22 +27,22 @@ public class hg0 {
             byte[] bArr = eg0Var.g;
             if (charValue < bArr.length && bArr[charValue] != -1) {
                 z = false;
-                x1f.h(z, "Padding character %s was already in alphabet", ch);
+                y1f.h(z, "Padding character %s was already in alphabet", ch);
                 this.b = ch;
             }
         }
         z = true;
-        x1f.h(z, "Padding character %s was already in alphabet", ch);
+        y1f.h(z, "Padding character %s was already in alphabet", ch);
         this.b = ch;
     }
 
     public final void a(int i, int i2, StringBuilder sb, byte[] bArr) {
-        x1f.n(i, i + i2, bArr.length);
+        y1f.n(i, i + i2, bArr.length);
         eg0 eg0Var = this.a;
         int i3 = eg0Var.f;
         int i4 = eg0Var.d;
         int i5 = 0;
-        x1f.f(i2 <= i3);
+        y1f.f(i2 <= i3);
         long j = 0;
         for (int i6 = 0; i6 < i2; i6++) {
             j = (j | (bArr[i + i6] & 255)) << 8;
@@ -63,7 +63,7 @@ public class hg0 {
 
     public void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        x1f.n(0, i, bArr.length);
+        y1f.n(0, i, bArr.length);
         while (i2 < i) {
             eg0 eg0Var = this.a;
             a(i2, Math.min(eg0Var.f, i - i2), sb, bArr);

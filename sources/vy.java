@@ -11,9 +11,9 @@ import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vy implements lhc {
+public final /* synthetic */ class vy implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
@@ -24,7 +24,7 @@ public final /* synthetic */ class vy implements lhc {
         this.b = j;
     }
 
-    @Override // lhc
+    @Override // ohc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         long j = this.b;
@@ -41,25 +41,25 @@ public final /* synthetic */ class vy implements lhc {
                     boolean z = j > 0;
                     d31 d31Var = new d31(fzVar.getContext(), fzVar.H0);
                     d31Var.a.setImageResource(R.drawable.filled_gift_sell_24);
-                    String M0 = ve6.M0(z ? 2131750260 : 2131750259, null);
+                    String M0 = ue6.M0(z ? 2131750260 : 2131750259, null);
                     TextView textView = d31Var.b;
                     textView.setText(M0);
                     textView.setSingleLine(true);
                     textView.setTextSize(1, 15.0f);
                     textView.setMaxLines(1);
                     textView.setTypeface(gl.o());
-                    String a0 = ve6.a0(null, null, 2131750295, Integer.valueOf(fzVar.c2.d.gifts_per_round));
+                    String a0 = ue6.a0(null, null, 2131750295, Integer.valueOf(fzVar.c2.d.gifts_per_round));
                     TextView textView2 = d31Var.c;
                     textView2.setText(a0);
                     textView2.setSingleLine(false);
                     textView2.setMaxLines(5);
                     fzVar.X0();
                     h31.f(frameLayout, d31Var, 2750).j();
-                    i2b.v(fzVar.a, false).n(null, false, true);
+                    j2b.v(fzVar.a, false).n(null, false, true);
                 }
                 if (str != null) {
                     fzVar.X0();
-                    new p31(frameLayout, fzVar.H0).Q(R.raw.error, 36, ve6.a0(null, null, 2131743525, str)).j();
+                    new p31(frameLayout, fzVar.H0).Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, str)).j();
                     break;
                 }
                 break;
@@ -77,20 +77,20 @@ public final /* synthetic */ class vy implements lhc {
                     break;
                 }
             case 2:
-                dy4 dy4Var = (dy4) obj3;
+                cy4 cy4Var = (cy4) obj3;
                 TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                LongSparseArray longSparseArray = dy4Var.e;
+                LongSparseArray longSparseArray = cy4Var.e;
                 if (tL_StarGiftAuctionState != null) {
-                    dy4Var.getMessagesController().j4(tL_StarGiftAuctionState.users, false);
-                    dy4Var.getMessagesController().c4(tL_StarGiftAuctionState.chats, false);
+                    cy4Var.getMessagesController().j4(tL_StarGiftAuctionState.users, false);
+                    cy4Var.getMessagesController().c4(tL_StarGiftAuctionState.chats, false);
                     Boolean bool2 = Boolean.FALSE;
                     long j2 = this.b;
                     if (!((Boolean) longSparseArray.get(j2, bool2)).booleanValue()) {
                         longSparseArray.put(j2, Boolean.TRUE);
-                        dy4Var.j(j2, new s9c((Object) dy4Var, j2, (TLObject) tL_StarGiftAuctionState, (byte) 3));
+                        cy4Var.j(j2, new v9c((Object) cy4Var, j2, (TLObject) tL_StarGiftAuctionState, (byte) 3));
                         break;
                     } else {
-                        dy4Var.f(j2, tL_StarGiftAuctionState);
+                        cy4Var.f(j2, tL_StarGiftAuctionState);
                         break;
                     }
                 }

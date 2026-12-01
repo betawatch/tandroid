@@ -1,27 +1,12 @@
 // default package
 
-/* loaded from: classes.dex */
-public final class fzd implements x0e {
-    public x0e[] a;
+import android.graphics.Canvas;
 
-    @Override // x0e
-    public final boolean zza(Class cls) {
-        for (x0e x0eVar : this.a) {
-            if (x0eVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
-    }
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public abstract class fzd {
+    public abstract void b(Canvas canvas, b25 b25Var);
 
-    @Override // x0e
-    public final o4e zzb(Class cls) {
-        for (x0e x0eVar : this.a) {
-            if (x0eVar.zza(cls)) {
-                return x0eVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+    public void a() {
     }
 }

@@ -1,48 +1,66 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class e6b {
-    public final rm4 a;
-    public s76 b;
-    public final int c;
-    public final /* synthetic */ f6b d;
+public final class e6b extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g6b b;
 
-    public e6b(f6b f6bVar, int i) {
-        this.d = f6bVar;
-        this.c = i;
-        rm4 rm4Var = new rm4(f6bVar.getContext());
-        rm4Var.c = true;
-        TextPaint textPaint = new TextPaint(1);
-        rm4Var.e = textPaint;
-        rm4Var.f = new Paint(1);
-        Paint paint = new Paint(1);
-        rm4Var.h = paint;
-        Paint paint2 = new Paint(1);
-        rm4Var.n = paint2;
-        rm4Var.x = gl.M(35.0f);
-        rm4Var.y = gl.M(22.0f);
-        rm4Var.E = gl.M(8.0f);
-        rm4Var.F = gl.M(3.5f);
-        rm4Var.G = new RectF();
-        rm4Var.H = 0.0f;
-        textPaint.setTextSize(gl.M(14.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-        paint.setStrokeWidth(gl.O(1.5f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(gl.M(2.0f));
-        this.a = rm4Var;
-        rm4Var.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        f6bVar.h.addView(rm4Var);
-        f6bVar.n.add(this);
+    public /* synthetic */ e6b(g6b g6bVar, byte b) {
+        this.a = b;
+        this.b = g6bVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        g6b g6bVar = this.b;
+        switch (b) {
+            case 0:
+                zf0 zf0Var = g6bVar.b;
+                zf0Var.setVisibility(4);
+                zf0Var.K = false;
+                zf0 zf0Var2 = g6bVar.c;
+                zf0Var2.K = true;
+                zf0Var.z0 = (byte) 0;
+                zf0Var2.z0 = (byte) 0;
+                Window window = g6bVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    break;
+                }
+                break;
+            case 1:
+                zf0 zf0Var3 = g6bVar.c;
+                zf0Var3.setVisibility(4);
+                zf0 zf0Var4 = g6bVar.b;
+                zf0Var4.z0 = (byte) 0;
+                zf0Var3.z0 = (byte) 0;
+                zf0Var4.K = true;
+                zf0Var3.K = false;
+                if (zf0Var4 instanceof iva) {
+                    zf0Var4.v0 = false;
+                    zf0Var4.d();
+                } else {
+                    zf0Var4.v0 = true;
+                    zf0Var4.x((zf0Var4.H0 * zf0Var4.h0.k) - zf0.l1);
+                    zf0Var4.c(true);
+                    zf0Var4.invalidate();
+                }
+                Window window2 = g6bVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    break;
+                }
+                break;
+            default:
+                g6bVar.b.z0 = (byte) 0;
+                g6bVar.e.setVisibility(8);
+                break;
+        }
     }
 }

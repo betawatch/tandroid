@@ -6,14 +6,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class pj7 {
     public static final ArrayList a = new ArrayList();
     public static final Pattern b = Pattern.compile("^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$");
 
     public static boolean a(String str, String str2) {
-        c59 f;
+        e59 f;
         int a2;
         if (str == null) {
             return false;
@@ -29,7 +29,7 @@ public abstract class pj7 {
 
     public static String b(String str, String str2) {
         if (str != null && str2 != null) {
-            String[] e0 = jhc.e0(str);
+            String[] e0 = mhc.e0(str);
             StringBuilder sb = new StringBuilder();
             for (String str3 : e0) {
                 if (str2.equals(d(str3))) {
@@ -47,7 +47,7 @@ public abstract class pj7 {
     }
 
     public static int c(String str, String str2) {
-        c59 f;
+        e59 f;
         str.getClass();
         switch (str) {
             case "audio/eac3-joc":
@@ -85,10 +85,10 @@ public abstract class pj7 {
     }
 
     public static String d(String str) {
-        c59 f;
+        e59 f;
         String str2 = null;
         if (str != null) {
-            String c = gxd.c(str.trim());
+            String c = hxd.c(str.trim());
             if (c.startsWith("avc1") || c.startsWith("avc3")) {
                 return "video/avc";
             }
@@ -170,7 +170,7 @@ public abstract class pj7 {
             ArrayList arrayList = a;
             if (arrayList.size() > 0) {
                 arrayList.get(0).getClass();
-                kic.d();
+                nic.d();
                 return null;
             }
         }
@@ -207,34 +207,34 @@ public abstract class pj7 {
         }
         switch (i) {
             case 96:
-            case nr7.h1 /* 97 */:
-            case nr7.i1 /* 98 */:
-            case nr7.j1 /* 99 */:
-            case nr7.k1 /* 100 */:
+            case or7.h1 /* 97 */:
+            case or7.i1 /* 98 */:
+            case or7.j1 /* 99 */:
+            case or7.k1 /* 100 */:
             case 101:
                 return "video/mpeg2";
-            case nr7.m1 /* 102 */:
-            case nr7.n1 /* 103 */:
-            case nr7.o1 /* 104 */:
+            case or7.m1 /* 102 */:
+            case or7.n1 /* 103 */:
+            case or7.o1 /* 104 */:
                 return "audio/mp4a-latm";
-            case nr7.p1 /* 105 */:
-            case nr7.r1 /* 107 */:
+            case or7.p1 /* 105 */:
+            case or7.r1 /* 107 */:
                 return "audio/mpeg";
-            case nr7.q1 /* 106 */:
+            case or7.q1 /* 106 */:
                 return "video/mpeg";
-            case nr7.s1 /* 108 */:
+            case or7.s1 /* 108 */:
                 return "image/jpeg";
             default:
                 switch (i) {
-                    case nr7.y2 /* 169 */:
-                    case nr7.B2 /* 172 */:
+                    case or7.y2 /* 169 */:
+                    case or7.B2 /* 172 */:
                         return "audio/vnd.dts";
-                    case nr7.z2 /* 170 */:
-                    case nr7.A2 /* 171 */:
+                    case or7.z2 /* 170 */:
+                    case or7.A2 /* 171 */:
                         return "audio/vnd.dts.hd";
-                    case nr7.C2 /* 173 */:
+                    case or7.C2 /* 173 */:
                         return "audio/opus";
-                    case nr7.D2 /* 174 */:
+                    case or7.D2 /* 174 */:
                         return "audio/ac4";
                     default:
                         return null;
@@ -242,7 +242,7 @@ public abstract class pj7 {
         }
     }
 
-    public static c59 f(String str) {
+    public static e59 f(String str) {
         Matcher matcher = b.matcher(str);
         if (!matcher.matches()) {
             return null;
@@ -251,7 +251,7 @@ public abstract class pj7 {
         group.getClass();
         String group2 = matcher.group(2);
         try {
-            return new c59(Integer.parseInt(group, 16), group2 != null ? Integer.parseInt(group2) : 0, (byte) 2);
+            return new e59(Integer.parseInt(group, 16), group2 != null ? Integer.parseInt(group2) : 0, (byte) 2);
         } catch (NumberFormatException unused) {
             return null;
         }
@@ -292,7 +292,7 @@ public abstract class pj7 {
             return -1;
         }
         arrayList.get(0).getClass();
-        kic.d();
+        nic.d();
         return 0;
     }
 
@@ -330,7 +330,7 @@ public abstract class pj7 {
         if (str == null) {
             return null;
         }
-        c = gxd.c(str);
+        c = hxd.c(str);
         c.getClass();
         switch (c) {
             case "video/x-mvhevc":

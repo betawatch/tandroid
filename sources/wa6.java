@@ -17,9 +17,9 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class wa6 implements opa {
+public abstract class wa6 implements ppa {
     public static final Method Q;
     public static final Method R;
     public static final Method S;
@@ -32,7 +32,7 @@ public abstract class wa6 implements opa {
     public final mp P;
     public final Context a;
     public ListAdapter b;
-    public dt3 c;
+    public ct3 c;
     public int f;
     public int h;
     public boolean r;
@@ -44,7 +44,7 @@ public abstract class wa6 implements opa {
     public int x = 0;
     public final int y = ConnectionsManager.DEFAULT_DATACENTER_ID;
     public final ua6 H = new ua6(this, 1);
-    public final t24 I = new t24(this, 3);
+    public final s24 I = new s24(this, 3);
     public final va6 J = new va6(this);
     public final ua6 K = new ua6(this, 0);
     public final Rect M = new Rect();
@@ -77,7 +77,7 @@ public abstract class wa6 implements opa {
         int resourceId;
         this.a = context;
         this.L = new Handler(context.getMainLooper());
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, m69.o, i, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, o69.o, i, 0);
         this.f = obtainStyledAttributes.getDimensionPixelOffset(0, 0);
         int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(1, 0);
         this.h = dimensionPixelOffset;
@@ -86,17 +86,17 @@ public abstract class wa6 implements opa {
         }
         obtainStyledAttributes.recycle();
         mp mpVar = new mp(context, attributeSet, i, 0);
-        TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, m69.s, i, 0);
+        TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, o69.s, i, 0);
         if (obtainStyledAttributes2.hasValue(2)) {
             mpVar.setOverlapAnchor(obtainStyledAttributes2.getBoolean(2, false));
         }
-        mpVar.setBackgroundDrawable((!obtainStyledAttributes2.hasValue(0) || (resourceId = obtainStyledAttributes2.getResourceId(0, 0)) == 0) ? obtainStyledAttributes2.getDrawable(0) : vwd.a(context, resourceId));
+        mpVar.setBackgroundDrawable((!obtainStyledAttributes2.hasValue(0) || (resourceId = obtainStyledAttributes2.getResourceId(0, 0)) == 0) ? obtainStyledAttributes2.getDrawable(0) : wwd.a(context, resourceId));
         obtainStyledAttributes2.recycle();
         this.P = mpVar;
         mpVar.setInputMethodMode(1);
     }
 
-    @Override // opa
+    @Override // ppa
     public final boolean a() {
         return this.P.isShowing();
     }
@@ -109,7 +109,7 @@ public abstract class wa6 implements opa {
         this.f = i;
     }
 
-    @Override // opa
+    @Override // ppa
     public final void dismiss() {
         mp mpVar = this.P;
         mpVar.dismiss();
@@ -118,8 +118,8 @@ public abstract class wa6 implements opa {
         this.L.removeCallbacks(this.H);
     }
 
-    @Override // opa
-    public final dt3 e() {
+    @Override // ppa
+    public final ct3 e() {
         return this.c;
     }
 
@@ -127,17 +127,17 @@ public abstract class wa6 implements opa {
         return this.P.getBackground();
     }
 
-    @Override // opa
+    @Override // ppa
     public final void h() {
         int i;
         int a;
         int paddingBottom;
-        dt3 dt3Var;
-        dt3 dt3Var2 = this.c;
+        ct3 ct3Var;
+        ct3 ct3Var2 = this.c;
         Context context = this.a;
         mp mpVar = this.P;
-        if (dt3Var2 == null) {
-            dt3 q = q(context, !this.O);
+        if (ct3Var2 == null) {
+            ct3 q = q(context, !this.O);
             this.c = q;
             q.setAdapter(this.b);
             this.c.setOnItemClickListener(this.G);
@@ -188,7 +188,7 @@ public abstract class wa6 implements opa {
         mpVar.setWindowLayoutType(this.n);
         if (mpVar.isShowing()) {
             View view2 = this.F;
-            WeakHashMap weakHashMap = lmc.a;
+            WeakHashMap weakHashMap = pmc.a;
             if (view2.isAttachedToWindow()) {
                 int i6 = this.e;
                 if (i6 == -1) {
@@ -267,9 +267,9 @@ public abstract class wa6 implements opa {
         }
         mpVar.showAsDropDown(this.F, this.f, this.h, this.x);
         this.c.setSelection(-1);
-        if ((!this.O || this.c.isInTouchMode()) && (dt3Var = this.c) != null) {
-            dt3Var.setListSelectionHidden(true);
-            dt3Var.requestLayout();
+        if ((!this.O || this.c.isInTouchMode()) && (ct3Var = this.c) != null) {
+            ct3Var.setListSelectionHidden(true);
+            ct3Var.requestLayout();
         }
         if (this.O) {
             return;
@@ -307,14 +307,14 @@ public abstract class wa6 implements opa {
         if (listAdapter != null) {
             listAdapter.registerDataSetObserver(this.E);
         }
-        dt3 dt3Var = this.c;
-        if (dt3Var != null) {
-            dt3Var.setAdapter(this.b);
+        ct3 ct3Var = this.c;
+        if (ct3Var != null) {
+            ct3Var.setAdapter(this.b);
         }
     }
 
-    public dt3 q(Context context, boolean z) {
-        return new dt3(context, z);
+    public ct3 q(Context context, boolean z) {
+        return new ct3(context, z);
     }
 
     public final void r(int i) {

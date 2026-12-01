@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class bs1 extends aw1 {
     public final /* synthetic */ ov1 d;
@@ -29,13 +29,13 @@ public final class bs1 extends aw1 {
             as1Var.invalidate();
         }
         if (getVisibility() != 8) {
-            ov1Var.F7(true);
+            ov1Var.G7(true);
             FrameLayout frameLayout = ov1Var.R;
             if (frameLayout != null) {
                 frameLayout.setTranslationY(f);
             }
-            ov1Var.M7();
-            ov1Var.O7();
+            ov1Var.N7();
+            ov1Var.P7();
             View view = ov1Var.fragmentView;
             if (view != null) {
                 view.invalidate();

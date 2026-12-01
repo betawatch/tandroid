@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class h80 {
     public final int a;
@@ -8,7 +8,7 @@ public final class h80 {
 
     public h80(int i, long j) {
         if (i == 0) {
-            s5d.j("Null status");
+            u5d.j("Null status");
             throw null;
         }
         this.a = i;
@@ -23,11 +23,11 @@ public final class h80 {
             return false;
         }
         h80 h80Var = (h80) obj;
-        return yo8.c(this.a, h80Var.a) && this.b == h80Var.b;
+        return zo8.c(this.a, h80Var.a) && this.b == h80Var.b;
     }
 
     public final int hashCode() {
-        int F = (yo8.F(this.a) ^ 1000003) * 1000003;
+        int F = (zo8.F(this.a) ^ 1000003) * 1000003;
         long j = this.b;
         return F ^ ((int) ((j >>> 32) ^ j));
     }
@@ -37,6 +37,6 @@ public final class h80 {
         int i = this.a;
         sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
         sb.append(", nextRequestWaitMillis=");
-        return sw6.q(sb, this.b, "}");
+        return rw6.q(sb, this.b, "}");
     }
 }

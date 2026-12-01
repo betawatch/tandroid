@@ -1,73 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class u6c {
-    public final boolean a;
-    public final String b;
-    public final z6c c;
-    public final short d;
-    public final byte[] e;
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final jq4 g;
+    public final boolean h;
+    public final qr5 i;
+    public final qr5 j;
+    public final int k;
+    public final int l;
+    public final boolean m;
+    public final w6c[] n;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
-    
-        if (r6.equals("cbc1") == false) goto L25;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public u6c(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
-        char c = 0;
-        int i4 = 1;
-        x1f.f((i == 0) ^ (bArr2 == null));
-        this.a = z;
-        this.b = str;
-        this.d = i;
-        this.e = bArr2;
-        if (str != null) {
-            switch (str.hashCode()) {
-                case 3046605:
-                    break;
-                case 3046671:
-                    if (str.equals("cbcs")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049879:
-                    if (str.equals("cenc")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049895:
-                    if (str.equals("cens")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                case 1:
-                    i4 = 2;
-                    break;
-                case 2:
-                case 3:
-                    break;
-                default:
-                    ald.f("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
-                    break;
-            }
-        }
-        this.c = new z6c(i4, i2, i3, bArr);
+    public u6c(t6c t6cVar) {
+        this.a = t6cVar.a;
+        this.b = t6cVar.b;
+        this.c = t6cVar.c;
+        this.d = t6cVar.d;
+        this.e = t6cVar.e;
+        this.f = t6cVar.f;
+        jq4 jq4Var = t6cVar.g;
+        jq4Var.getClass();
+        this.g = jq4Var;
+        this.h = t6cVar.h;
+        this.n = t6cVar.i;
+        this.k = t6cVar.j;
+        this.i = t6cVar.k;
+        this.j = t6cVar.l;
+        this.m = t6cVar.m;
+        this.l = t6cVar.n;
+    }
+
+    public final t6c a() {
+        t6c t6cVar = new t6c();
+        t6cVar.a = this.a;
+        t6cVar.b = this.b;
+        t6cVar.c = this.c;
+        t6cVar.d = this.d;
+        t6cVar.e = this.e;
+        t6cVar.f = this.f;
+        t6cVar.g = this.g;
+        t6cVar.h = this.h;
+        t6cVar.i = this.n;
+        t6cVar.j = this.k;
+        t6cVar.k = this.i;
+        t6cVar.l = this.j;
+        t6cVar.m = this.m;
+        t6cVar.n = this.l;
+        return t6cVar;
     }
 }

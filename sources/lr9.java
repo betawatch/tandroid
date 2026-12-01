@@ -1,158 +1,364 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.SweepGradient;
-import android.os.Build;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class lr9 {
-    public static float i;
-    public static float j;
-    public final Paint a = new Paint(1);
-    public final Paint b;
-    public final SweepGradient[] c;
-    public int d;
-    public final Matrix e;
-    private final Path f;
-    public final RectF g;
-    public final RectF h;
+public abstract class lr9 extends FrameLayout {
+    public static long R;
+    public static final /* synthetic */ int S = 0;
+    public float E;
+    public xj3 F;
+    public int G;
+    public int H;
+    public boolean I;
+    public boolean J;
+    public int K;
+    public int L;
+    public VelocityTracker M;
+    public boolean N;
+    public float O;
+    public float P;
+    public Paint Q;
+    public xj3 a;
+    public View b;
+    public idb c;
+    public a d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public on n;
+    public boolean r;
+    public int s;
+    public boolean w;
+    public wn5 x;
+    public uua y;
 
-    public lr9() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new SweepGradient[4];
-        this.d = -1;
-        this.e = new Matrix();
-        this.f = new Path();
-        this.g = new RectF();
-        this.h = new RectF();
-        paint.setStyle(Paint.Style.STROKE);
+    public static void f(xj3 xj3Var, xj3 xj3Var2, float f) {
+        int measuredWidth;
+        if (xj3Var != null) {
+            measuredWidth = xj3Var.getFragmentView().getMeasuredWidth();
+        } else if (xj3Var2 == null) {
+            return;
+        } else {
+            measuredWidth = xj3Var2.getFragmentView().getMeasuredWidth();
+        }
+        if (xj3Var != null) {
+            if (xj3Var.getFragmentView() != null) {
+                xj3Var.getFragmentView().setAlpha(1.0f - f);
+                xj3Var.getFragmentView().setTranslationX(measuredWidth * 0.6f * f);
+            }
+            xj3Var.setPreviewOpenedProgress(1.0f - f);
+        }
+        if (xj3Var2 != null) {
+            if (xj3Var2.getFragmentView() != null) {
+                xj3Var2.getFragmentView().setAlpha(1.0f);
+                xj3Var2.getFragmentView().setTranslationX((1.0f - f) * measuredWidth);
+            }
+            xj3Var2.setPreviewReplaceProgress(f);
+        }
     }
 
-    public final void a(float f, float f2, int i2, Canvas canvas, RectF rectF) {
-        float f3;
-        float f4;
-        float f5 = 0.004f;
-        if (f2 <= 0.004f || w39.a(f, f2, i2, canvas, rectF)) {
+    public static int getRightPaddingSize() {
+        return wja.l1 ? 74 : 76;
+    }
+
+    public final void a() {
+        if (this.f) {
+            e(false);
+            b();
+        }
+    }
+
+    public final void b() {
+        byte b = 0;
+        this.f = false;
+        if (wja.c()) {
+            this.n.d();
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e, 0.0f);
+            this.h = ofFloat;
+            ofFloat.addUpdateListener(new ir9(this, (byte) 0));
+            this.h.addListener(new kr9(this, b));
+            this.h.setDuration(250L);
+            this.h.setInterpolator(q53.f);
+            this.h.start();
             return;
         }
-        int i3 = this.d;
-        float[][] fArr = dnd.a;
-        int i4 = 4;
-        SweepGradient[] sweepGradientArr = this.c;
-        int i5 = 1;
-        if (i3 != 1) {
-            this.d = 1;
-            int i6 = 0;
-            while (i6 < i4) {
-                float[] fArr2 = fArr[i6];
-                int[] iArr = new int[73];
-                float f6 = f5;
-                float[] fArr3 = new float[73];
-                int i7 = i4;
-                int i8 = 0;
-                for (int i9 = 73; i8 < i9; i9 = 73) {
-                    int i10 = i5;
-                    double radians = Math.toRadians(i8 * 5);
-                    int[] iArr2 = iArr;
-                    SweepGradient[] sweepGradientArr2 = sweepGradientArr;
-                    float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr2[6]);
-                    float f7 = (((float) Math.sin(radians)) < 0.0f ? fArr2[11] : fArr2[12]) / 100.0f;
-                    iArr2[i8] = ((int) ((Math.max(0.0f, Math.min(1.0f, (((fArr2[5] / 100.0f) - f7) * pow) + f7)) * 255.0f) + 0.5f)) << 24;
-                    fArr3[i8] = i8 / 72.0f;
-                    i8++;
-                    i5 = i10;
-                    iArr = iArr2;
-                    sweepGradientArr = sweepGradientArr2;
-                }
-                SweepGradient[] sweepGradientArr3 = sweepGradientArr;
-                sweepGradientArr3[i6] = new SweepGradient(0.0f, 0.0f, iArr, fArr3);
-                i6++;
-                f5 = f6;
-                i4 = i7;
-                sweepGradientArr = sweepGradientArr3;
-            }
+        this.e = 0.0f;
+        g();
+        xj3 xj3Var = this.a;
+        if (xj3Var != null) {
+            xj3Var.onPause();
+            this.a.onFragmentDestroy();
+            removeAllViews();
+            this.a = null;
+            or7.e().k(or7.u4, new Object[0]);
         }
-        float f8 = f5;
-        int i11 = i4;
-        SweepGradient[] sweepGradientArr4 = sweepGradientArr;
-        int i12 = i5;
-        float[] fArr4 = fArr[i2];
-        float f9 = i;
-        float f10 = j;
-        float O = gl.O(fArr4[8]);
-        RectF rectF2 = this.g;
-        rectF2.set(rectF);
-        rectF2.inset(O, O);
-        float max = Math.max(0.0f, f - O);
-        Matrix matrix = this.e;
-        matrix.setRotate(f9);
-        matrix.postScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
-        matrix.postTranslate(rectF2.centerX(), rectF2.centerY());
-        float O2 = gl.O(fArr4[i11]);
-        RectF rectF3 = this.h;
-        if (O2 > 0.05f) {
-            sweepGradientArr4[i2].setLocalMatrix(matrix);
-            SweepGradient sweepGradient = sweepGradientArr4[i2];
-            Paint paint = this.b;
-            paint.setShader(sweepGradient);
-            paint.setColor(-1);
-            paint.setAlpha((int) (f2 * 255.0f));
-            paint.setStrokeWidth(O2);
-            rectF3.set(rectF2);
-            float f11 = (-O2) / 2.0f;
-            rectF3.inset(f11, f11);
-            float f12 = (O2 / 2.0f) + max;
-            canvas.drawRoundRect(rectF3, f12, f12, paint);
-            paint.setShader(null);
+        d(false);
+    }
+
+    public final boolean c() {
+        return this.a != null;
+    }
+
+    public abstract void d(boolean z);
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.w) {
+            f(this.F, this.a, this.E);
+            invalidate();
         }
-        double radians2 = Math.toRadians(f9);
-        float f13 = (float) (-Math.sin(radians2));
-        float cos = (float) Math.cos(radians2);
-        float O3 = gl.O(fArr4[0]);
-        float O4 = gl.O(fArr4[2]);
-        float min = Math.min(1.0f, (fArr4[i12] / 100.0f) * (f10 + 1.0f));
-        float min2 = Math.min(1.0f, (1.0f - f10) * (fArr4[3] / 100.0f));
-        int i13 = Build.VERSION.SDK_INT >= 29 ? i12 : 0;
-        float min3 = Math.min(max, Math.min(rectF2.width(), rectF2.height()) / 2.0f);
-        int i14 = 0;
-        for (int i15 = 2; i14 < i15; i15 = 2) {
-            if (i14 == 0) {
-                f3 = O3;
-                f4 = min;
-            } else {
-                f3 = -O4;
-                f4 = min2;
-            }
-            if (f4 > f8 && Math.abs(f3) >= 0.1f) {
-                rectF3.set(rectF2);
-                rectF3.offset(f13 * f3, f3 * cos);
-                this.f.rewind();
-                this.f.addRoundRect(rectF3, min3, min3, Path.Direction.CW);
-                canvas.save();
-                hy.f(canvas, this.f);
-                Paint paint2 = this.a;
-                if (i13 != 0) {
-                    int round = Math.round(Math.min(1.0f, f4) * 255.0f);
-                    paint2.setColor((round << 16) | (-16777216) | (round << 8) | round);
-                    paint2.setAlpha((int) (f2 * 255.0f));
-                    hy.w(i12, paint2);
-                } else {
-                    paint2.setColor(-1);
-                    paint2.setAlpha((int) (f4 * 255.0f * f2));
-                }
-                canvas.drawRoundRect(rectF2, min3, min3, paint2);
-                if (i13 != 0) {
-                    hy.w(0, paint2);
-                }
+        super.dispatchDraw(canvas);
+        float f = this.e;
+        a aVar = this.d;
+        float alpha = (aVar == null || aVar.getActionMode() == null) ? 0.0f : this.d.getActionMode().getAlpha();
+        a aVar2 = this.d;
+        float max = Math.max(alpha, aVar2 == null ? 0.0f : aVar2.p0) * f;
+        if (this.a == null || this.d == null || max <= 0.0f) {
+            return;
+        }
+        Paint paint = this.Q;
+        if (paint == null) {
+            paint = new Paint();
+            this.Q = paint;
+        }
+        paint.setColor(etb.w0(null, etb.w8, false));
+        if (max == 1.0f) {
+            canvas.save();
+        } else {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), this.P, (int) (max * 255.0f), 31);
+        }
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.P, this.Q);
+        canvas.translate(this.d.getX(), this.d.getY());
+        canvas.save();
+        canvas.translate(this.d.getBackButton().getX(), this.d.getBackButton().getY());
+        this.d.getBackButton().draw(canvas);
+        canvas.restore();
+        if (this.d.getActionMode() != null) {
+            float alpha2 = this.d.getActionMode().getAlpha() * this.e;
+            a aVar3 = this.d;
+            if (max != alpha2) {
+                aVar3.draw(canvas);
+                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), this.P, (int) (this.d.getActionMode().getAlpha() * 255.0f), 31);
+                this.d.getActionMode().draw(canvas);
                 canvas.restore();
+            } else {
+                aVar3.getActionMode().draw(canvas);
             }
-            i14++;
+        } else {
+            this.d.draw(canvas);
         }
+        canvas.restore();
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar = this.d;
+        if (view == aVar && aVar.getActionMode() != null && this.d.getActionMode().getAlpha() == 1.0f) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public abstract void e(boolean z);
+
+    public final void g() {
+        if (this.w || !c()) {
+            return;
+        }
+        setOpenProgress(this.e);
+        View view = this.b;
+        if (view != null) {
+            view.setTranslationX((1.0f - this.e) * (getMeasuredWidth() - gl.M(getRightPaddingSize())));
+        }
+        a aVar = this.d;
+        if (aVar != null) {
+            aVar.setTranslationX((1.0f - this.e) * gl.M(48.0f));
+        }
+        xj3 xj3Var = this.a;
+        if (xj3Var != null) {
+            xj3Var.setPreviewOpenedProgress(this.e);
+        }
+        invalidate();
+    }
+
+    public long getCurrentFragmetDialogId() {
+        return R;
+    }
+
+    public e getFragment() {
+        return this.a;
+    }
+
+    public View getFragmentView() {
+        return this.b;
+    }
+
+    public abstract boolean getOccupyStatusbar();
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return onTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = getOccupyStatusbar() ? gl.m : 0;
+        View view = this.b;
+        if (view != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
+            layoutParams.leftMargin = gl.M(getRightPaddingSize());
+            layoutParams.topMargin = a.getCurrentActionBarHeight() + i3 + this.s;
+        }
+        a aVar = this.d;
+        if (aVar != null) {
+            ((FrameLayout.LayoutParams) aVar.getLayoutParams()).topMargin = i3;
+        }
+        super.onMeasure(i, i2);
+        int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
+        if (this.G != measuredWidth) {
+            this.G = measuredWidth;
+            g();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        wn5 wn5Var = this.x;
+        if ((wn5Var != null && ((ActionBarLayout) wn5Var).w()) || !c() || !this.N) {
+            return false;
+        }
+        byte b = 1;
+        if (motionEvent != null) {
+            if (motionEvent.getAction() == 0) {
+                this.H = motionEvent.getPointerId(0);
+                this.I = true;
+                this.K = (int) motionEvent.getX();
+                this.L = (int) motionEvent.getY();
+                VelocityTracker velocityTracker = this.M;
+                if (velocityTracker != null) {
+                    velocityTracker.clear();
+                }
+            } else if (motionEvent.getAction() == 2 && motionEvent.getPointerId(0) == this.H) {
+                if (this.M == null) {
+                    this.M = VelocityTracker.obtain();
+                }
+                int max = Math.max(0, (int) (motionEvent.getX() - this.K));
+                int abs = Math.abs(((int) motionEvent.getY()) - this.L);
+                this.M.addMovement(motionEvent);
+                if (!this.I || this.J || max < gl.a1(true, 0.4f) || Math.abs(max) / 3 <= abs) {
+                    if (this.J) {
+                        float f = max;
+                        this.O = f;
+                        this.e = Utilities.i(1.0f - (f / getMeasuredWidth()), 1.0f, 0.0f);
+                        g();
+                    }
+                } else if (ActionBarLayout.s(this, motionEvent.getX(), motionEvent.getY()) == null) {
+                    this.I = false;
+                    this.J = true;
+                    this.K = (int) motionEvent.getX();
+                    e(false);
+                } else {
+                    this.I = false;
+                }
+            }
+            return this.J;
+        }
+        if (motionEvent != null && motionEvent.getPointerId(0) == this.H && (motionEvent.getAction() == 3 || motionEvent.getAction() == 1 || motionEvent.getAction() == 6)) {
+            VelocityTracker velocityTracker2 = this.M;
+            if (velocityTracker2 == null) {
+                velocityTracker2 = VelocityTracker.obtain();
+                this.M = velocityTracker2;
+            }
+            velocityTracker2.computeCurrentVelocity(1000);
+            if (this.J) {
+                float f2 = this.O;
+                float xVelocity = this.M.getXVelocity();
+                float yVelocity = this.M.getYVelocity();
+                if (f2 >= getMeasuredWidth() / 3.0f || (xVelocity >= 3500.0f && xVelocity >= yVelocity)) {
+                    b();
+                } else {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.e, 1.0f);
+                    this.h = ofFloat;
+                    ofFloat.addUpdateListener(new ir9(this, (byte) 1));
+                    this.h.addListener(new kr9(this, b));
+                    this.h.setDuration(250L);
+                    this.h.setInterpolator(q53.f);
+                    this.h.start();
+                }
+            }
+            this.I = false;
+            this.J = false;
+            VelocityTracker velocityTracker3 = this.M;
+            if (velocityTracker3 != null) {
+                velocityTracker3.recycle();
+                this.M = null;
+            }
+        } else if (motionEvent == null) {
+            this.I = false;
+            this.J = false;
+            VelocityTracker velocityTracker4 = this.M;
+            if (velocityTracker4 != null) {
+                velocityTracker4.recycle();
+                this.M = null;
+            }
+        }
+        return this.J;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        super.removeView(view);
+        if (view == this.b) {
+            a();
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final void removeViewInLayout(View view) {
+        super.removeViewInLayout(view);
+        if (view == this.b) {
+            a();
+        }
+    }
+
+    public void setCurrentTop(int i) {
+        this.P = i;
+        View view = this.b;
+        if (view != null) {
+            view.setTranslationY((i - view.getTop()) + this.s);
+        }
+        idb idbVar = this.c;
+        if (idbVar != null) {
+            idbVar.setTranslationY(i - idbVar.getTop());
+        }
+    }
+
+    public void setFragmentViewPadding(int i) {
+        this.s = i;
+    }
+
+    public void setTransitionPaddingBottom(int i) {
+        xj3 xj3Var = this.a;
+        if (zo8.A(xj3Var)) {
+            float f = i;
+            xj3Var.Y0 = f;
+            xj3Var.h.setTranslationY(((-f) - xj3Var.h1) - xj3Var.g1);
+        }
+    }
+
+    public void setOpenProgress(float f) {
     }
 }

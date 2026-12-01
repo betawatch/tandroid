@@ -2,19 +2,19 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class b40 {
-    public final kq4 a;
-    public final lr5 b;
-    public final cxb c;
-    public final z27 d;
+    public final jq4 a;
+    public final kr5 b;
+    public final exb c;
+    public final y27 d;
 
-    public b40(rda rdaVar) {
-        this.a = (kq4) rdaVar.a;
-        this.b = (lr5) rdaVar.b;
-        this.c = (cxb) rdaVar.c;
-        this.d = (z27) rdaVar.d;
+    public b40(sda sdaVar) {
+        this.a = (jq4) sdaVar.a;
+        this.b = (kr5) sdaVar.b;
+        this.c = (exb) sdaVar.c;
+        this.d = (y27) sdaVar.d;
     }
 
     public final boolean equals(Object obj) {
@@ -30,9 +30,9 @@ public final class b40 {
 
     public final int hashCode() {
         int hashCode = this.a.hashCode() * 961;
-        lr5 lr5Var = this.b;
-        int hashCode2 = (this.c.hashCode() + ((hashCode + (lr5Var == null ? 0 : lr5Var.hashCode())) * 31)) * 31;
-        z27 z27Var = this.d;
-        return hashCode2 + (z27Var != null ? z27Var.hashCode() : 0);
+        kr5 kr5Var = this.b;
+        int hashCode2 = (this.c.hashCode() + ((hashCode + (kr5Var == null ? 0 : kr5Var.hashCode())) * 31)) * 31;
+        y27 y27Var = this.d;
+        return hashCode2 + (y27Var != null ? y27Var.hashCode() : 0);
     }
 }

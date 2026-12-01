@@ -10,7 +10,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class g62 extends o62 {
     public final /* synthetic */ boolean b;
@@ -23,7 +23,7 @@ public final class g62 extends o62 {
         this.b = z;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void C() {
         boolean z = ChatAttachAlertPhotoLayout.J1;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
@@ -31,21 +31,21 @@ public final class g62 extends o62 {
         chatAttachAlertPhotoLayout.P(ChatAttachAlertPhotoLayout.L1.size());
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void F() {
         f62 f62Var = this.c.Q;
         int childCount = f62Var.getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = f62Var.getChildAt(i);
-            if (childAt instanceof mc8) {
-                mc8 mc8Var = (mc8) childAt;
-                mc8Var.a.getImageReceiver().v0(true, true);
-                mc8Var.h(true);
+            if (childAt instanceof nc8) {
+                nc8 nc8Var = (nc8) childAt;
+                nc8Var.a.getImageReceiver().v0(true, true);
+                nc8Var.h(true);
             }
         }
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final boolean J() {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
         if (!chatAttachAlertPhotoLayout.d.W0) {
@@ -57,23 +57,23 @@ public final class g62 extends o62 {
         return false;
     }
 
-    @Override // kh8, qh8
-    public final void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2) {
+    @Override // lh8, rh8
+    public final void L(int i, vjc vjcVar, boolean z, int i2, int i3, boolean z2) {
         j22 j22Var = this.c.d;
         ArrayList arrayList = ChatAttachAlertPhotoLayout.K1;
         if (arrayList.isEmpty() || j22Var.W0) {
             return;
         }
-        if (sjcVar != null && i >= 0 && i < arrayList.size()) {
-            ((sr6) arrayList.get(i)).s = sjcVar;
+        if (vjcVar != null && i >= 0 && i < arrayList.size()) {
+            ((rr6) arrayList.get(i)).s = vjcVar;
         }
         e eVar = j22Var.k1;
         if (!(eVar instanceof ov1) || !((ov1) eVar).y()) {
             int size = arrayList.size();
             for (int i4 = 0; i4 < size; i4++) {
-                sr6 sr6Var = (sr6) ChatAttachAlertPhotoLayout.K1.get(i4);
-                if (sr6Var.x <= 0) {
-                    gl.e(sr6Var.I);
+                rr6 rr6Var = (rr6) ChatAttachAlertPhotoLayout.K1.get(i4);
+                if (rr6Var.x <= 0) {
+                    gl.e(rr6Var.I);
                 }
             }
         }
@@ -84,33 +84,33 @@ public final class g62 extends o62 {
         ij.X(j22Var.N2, j22Var.k0(), j22Var.f0() + ChatAttachAlertPhotoLayout.L1.size(), new a62(this, z2, z, i2));
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final boolean T() {
         return false;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void e() {
         boolean z = ChatAttachAlertPhotoLayout.J1;
         this.c.D0();
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final boolean h() {
         return this.c.d.W2 != 1;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void j() {
         boolean z = ChatAttachAlertPhotoLayout.J1;
     }
 
-    @Override // kh8, qh8
-    public final mq5 k(int i) {
+    @Override // lh8, rh8
+    public final lq5 k(int i) {
         return null;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final void n() {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
         TextView textView = chatAttachAlertPhotoLayout.B0;
@@ -129,7 +129,7 @@ public final class g62 extends o62 {
         chatAttachAlertPhotoLayout.R0(false);
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final boolean t() {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
         if (chatAttachAlertPhotoLayout.n0 && chatAttachAlertPhotoLayout.e0 != null) {
@@ -144,13 +144,13 @@ public final class g62 extends o62 {
             if (arrayList.size() == 1) {
                 int size = arrayList.size();
                 for (int i = 0; i < size; i++) {
-                    sr6 sr6Var = (sr6) ChatAttachAlertPhotoLayout.K1.get(i);
-                    new File(sr6Var.I).delete();
-                    if (sr6Var.h != null) {
-                        new File(sr6Var.h).delete();
+                    rr6 rr6Var = (rr6) ChatAttachAlertPhotoLayout.K1.get(i);
+                    new File(rr6Var.I).delete();
+                    if (rr6Var.h != null) {
+                        new File(rr6Var.h).delete();
                     }
-                    if (sr6Var.c != null) {
-                        new File(sr6Var.c).delete();
+                    if (rr6Var.c != null) {
+                        new File(rr6Var.c).delete();
                     }
                 }
                 ChatAttachAlertPhotoLayout.K1.clear();
@@ -166,7 +166,7 @@ public final class g62 extends o62 {
         return true;
     }
 
-    @Override // kh8, qh8
+    @Override // lh8, rh8
     public final boolean y() {
         j22 j22Var = this.c.d;
         return (j22Var.G0 || j22Var.I0) ? false : true;

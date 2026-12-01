@@ -2,7 +2,7 @@
 
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kw1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -17,14 +17,14 @@ public final /* synthetic */ class kw1 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        aa7 aa7Var;
+        z97 z97Var;
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         boolean z = this.c;
         switch (b) {
             case 0:
                 int i = ChatActivityEnterView.X7;
-                chatActivityEnterView.e2(z);
+                chatActivityEnterView.f2(z);
                 break;
             case 1:
                 int i2 = ChatActivityEnterView.X7;
@@ -46,8 +46,8 @@ public final /* synthetic */ class kw1 implements Runnable {
                 bw1 bw1Var = chatActivityEnterView2.p6;
                 chatActivityEnterView2.N0 = System.currentTimeMillis();
                 boolean F1 = chatActivityEnterView2.F1(false, 0, 0, 0L, true);
-                if (!z && (aa7Var = chatActivityEnterView2.M0) != null) {
-                    aa7Var.f(!F1);
+                if (!z && (z97Var = chatActivityEnterView2.M0) != null) {
+                    z97Var.f(!F1);
                     chatActivityEnterView2.M0 = null;
                     break;
                 } else {

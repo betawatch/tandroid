@@ -1,192 +1,33 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class l3d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q94 b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class l3d implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
 
-    public /* synthetic */ l3d(q94 q94Var, byte b) {
-        this.a = b;
-        this.b = q94Var;
+    public l3d(byte[] bArr) {
+        this.a = bArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        final byte b2 = 1;
-        final byte b3 = 0;
-        final q94 q94Var = this.b;
-        switch (b) {
-            case 0:
-                if (!q94Var.c) {
-                    q94Var.c = true;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    final ArrayList arrayList = new ArrayList();
-                    for (o3d o3dVar : ((HashMap) q94Var.d).values()) {
-                        if (!TextUtils.isEmpty(o3dVar.b) && currentTimeMillis - o3dVar.a <= 604800000) {
-                            arrayList.add(0, o3dVar);
-                            if (arrayList.size() >= 100) {
-                                Utilities.e.c(new Runnable() { // from class: m3d
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b4 = b2;
-                                        ArrayList arrayList2 = arrayList;
-                                        q94 q94Var2 = q94Var;
-                                        switch (b4) {
-                                            case 0:
-                                                for (int i = 0; i < arrayList2.size(); i++) {
-                                                    o3d o3dVar2 = (o3d) arrayList2.get(i);
-                                                    ((HashMap) q94Var2.d).put(o3dVar2.b, o3dVar2);
-                                                }
-                                                q94Var2.a = true;
-                                                q94Var2.b = false;
-                                                break;
-                                            default:
-                                                File file = new File(vd4.A(4), "webmetacache.dat");
-                                                if (!file.exists()) {
-                                                    try {
-                                                        file.createNewFile();
-                                                    } catch (Exception e) {
-                                                        ae4.g(e, true);
-                                                        q94Var2.c = false;
-                                                        return;
-                                                    }
-                                                }
-                                                n3d n3dVar = new n3d();
-                                                n3dVar.a.addAll(arrayList2);
-                                                SerializedData serializedData = new SerializedData(n3dVar.getObjectSize());
-                                                n3dVar.serializeToStream(serializedData);
-                                                try {
-                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                                    fileOutputStream.write(serializedData.toByteArray());
-                                                    fileOutputStream.close();
-                                                } catch (Exception e2) {
-                                                    ae4.g(e2, true);
-                                                }
-                                                gl.d3(new l3d(q94Var2, (byte) 2));
-                                                break;
-                                        }
-                                    }
-                                });
-                                break;
-                            }
-                        }
-                    }
-                    Utilities.e.c(new Runnable() { // from class: m3d
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b2;
-                            ArrayList arrayList2 = arrayList;
-                            q94 q94Var2 = q94Var;
-                            switch (b4) {
-                                case 0:
-                                    for (int i = 0; i < arrayList2.size(); i++) {
-                                        o3d o3dVar2 = (o3d) arrayList2.get(i);
-                                        ((HashMap) q94Var2.d).put(o3dVar2.b, o3dVar2);
-                                    }
-                                    q94Var2.a = true;
-                                    q94Var2.b = false;
-                                    break;
-                                default:
-                                    File file = new File(vd4.A(4), "webmetacache.dat");
-                                    if (!file.exists()) {
-                                        try {
-                                            file.createNewFile();
-                                        } catch (Exception e) {
-                                            ae4.g(e, true);
-                                            q94Var2.c = false;
-                                            return;
-                                        }
-                                    }
-                                    n3d n3dVar = new n3d();
-                                    n3dVar.a.addAll(arrayList2);
-                                    SerializedData serializedData = new SerializedData(n3dVar.getObjectSize());
-                                    n3dVar.serializeToStream(serializedData);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                        fileOutputStream.write(serializedData.toByteArray());
-                                        fileOutputStream.close();
-                                    } catch (Exception e2) {
-                                        ae4.g(e2, true);
-                                    }
-                                    gl.d3(new l3d(q94Var2, (byte) 2));
-                                    break;
-                            }
-                        }
-                    });
-                }
-                break;
-            case 1:
-                File file = new File(vd4.A(4), "webmetacache.dat");
-                if (file.exists()) {
-                    final ArrayList arrayList2 = new ArrayList();
-                    try {
-                        SerializedData serializedData = new SerializedData(file);
-                        n3d n3dVar = new n3d();
-                        n3dVar.readParams(serializedData, true);
-                        arrayList2.addAll(n3dVar.a);
-                    } catch (Exception e) {
-                        ae4.g(e, true);
-                    }
-                    gl.d3(new Runnable() { // from class: m3d
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b3;
-                            ArrayList arrayList22 = arrayList2;
-                            q94 q94Var2 = q94Var;
-                            switch (b4) {
-                                case 0:
-                                    for (int i = 0; i < arrayList22.size(); i++) {
-                                        o3d o3dVar2 = (o3d) arrayList22.get(i);
-                                        ((HashMap) q94Var2.d).put(o3dVar2.b, o3dVar2);
-                                    }
-                                    q94Var2.a = true;
-                                    q94Var2.b = false;
-                                    break;
-                                default:
-                                    File file2 = new File(vd4.A(4), "webmetacache.dat");
-                                    if (!file2.exists()) {
-                                        try {
-                                            file2.createNewFile();
-                                        } catch (Exception e2) {
-                                            ae4.g(e2, true);
-                                            q94Var2.c = false;
-                                            return;
-                                        }
-                                    }
-                                    n3d n3dVar2 = new n3d();
-                                    n3dVar2.a.addAll(arrayList22);
-                                    SerializedData serializedData2 = new SerializedData(n3dVar2.getObjectSize());
-                                    n3dVar2.serializeToStream(serializedData2);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                                        fileOutputStream.write(serializedData2.toByteArray());
-                                        fileOutputStream.close();
-                                    } catch (Exception e22) {
-                                        ae4.g(e22, true);
-                                    }
-                                    gl.d3(new l3d(q94Var2, (byte) 2));
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                } else {
-                    q94Var.a = true;
-                    break;
-                }
-            default:
-                q94Var.c = false;
-                break;
-        }
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
+    }
+
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
+    }
+
+    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final int getType() {
+        return 1;
     }
 }

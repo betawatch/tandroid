@@ -1,135 +1,97 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableString;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
 import android.widget.TextView;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class a4b extends LinearLayout implements jr7 {
-    public long a;
-    public final int b;
-    public final th2 c;
-    public SpannableString d;
-    public long e;
-    public ValueAnimator f;
+public final class a4b extends FrameLayout {
+    public final atb a;
+    public final Drawable b;
+    public final Drawable c;
+    public final TextView d;
+    public final hn e;
+    public SpannableString f;
+    public boolean h;
+    public int n;
+    public final lm r;
 
-    public a4b(int i, ysb ysbVar, Context context) {
+    public a4b(Context context, atb atbVar) {
         super(context);
-        this.e = -1L;
-        this.b = i;
-        this.a = bgc.h(i).e();
-        setOrientation(1);
-        setGravity(21);
+        this.r = new lm(this, 0L, 500L, q53.h);
+        this.a = atbVar;
+        Drawable e = m00.e(context, R.drawable.star_small_outline);
+        this.b = e;
+        cub.x(this, e, etb.h5, atbVar, PorterDuff.Mode.SRC_IN);
+        this.c = m00.e(context, R.drawable.star_small_inner);
+        setWillNotDraw(false);
         TextView textView = new TextView(context);
-        int i2 = ctb.G6;
-        aub.X(textView, i2, ysbVar);
-        et2.q(13.0f, 1, 2131744804, textView, null);
-        textView.setGravity(5);
-        textView.setTypeface(gl.o());
-        addView(textView, uxe.r(-2, -2, 5));
-        th2 th2Var = new th2(this, context, context.getResources().getDrawable(R.drawable.star_small_inner).mutate());
-        this.c = th2Var;
-        th2Var.n = true;
-        th2Var.getDrawable().r(false, true);
-        th2Var.setTypeface(gl.o());
-        aub.U(th2Var, i2, ysbVar);
-        th2Var.setTextSize(gl.M(13.0f));
-        th2Var.setGravity(5);
-        th2Var.setPadding(gl.M(19.0f), 0, 0, 0);
-        addView(th2Var, uxe.t(-2, 20, 5, 0, -2, 0, 0));
-        a(false);
-        setPadding(gl.M(15.0f), gl.M(4.0f), gl.M(15.0f), gl.M(4.0f));
+        this.d = textView;
+        zo8.v(textView, 1, 15.0f);
+        cub.X(textView, etb.G6, atbVar);
+        addView(textView, vxe.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        hn hnVar = new hn(context, false, false, false);
+        this.e = hnVar;
+        hnVar.setTextSize(gl.M(15.0f));
+        cub.U(hnVar, etb.z6, atbVar);
+        hnVar.setGravity(ue6.a0 ? 3 : 5);
+        addView(hnVar, vxe.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
     }
 
-    public final void a(boolean z) {
-        long j;
-        boolean z2;
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        int i = this.b;
-        i2b v = i2b.v(i, false);
-        th2 th2Var = this.c;
-        th2Var.a();
-        if (this.a == bgc.h(i).e()) {
-            z2 = !v.e;
-            j = v.m().amount;
-        } else {
-            TLRPC.TL_payments_starsRevenueStats h = wt0.g(i).h(this.a, false);
-            boolean z3 = h == null || h.status == null;
-            j = (h == null || (tL_starsRevenueStatus = h.status) == null) ? 0L : tL_starsRevenueStatus.current_balance.amount;
-            z2 = z3;
-        }
-        long j2 = this.e;
-        if (j > j2 && j2 != -1) {
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.r.e(false, this.n);
+        float f = ue6.a0 ? -1.0f : 1.0f;
+        float M = gl.M(24.0f);
+        float M2 = gl.M(24.0f);
+        float M3 = gl.M(2.5f);
+        float width = ue6.a0 ? (getWidth() - gl.M(19.0f)) - M : gl.M(19.0f);
+        int ceil = (int) Math.ceil(e);
+        while (true) {
+            ceil--;
+            if (ceil < 0) {
+                break;
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new mia(this, (byte) 11));
-            this.f.addListener(new ya9(this, (byte) 21));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(new OvershootInterpolator());
-            this.f.start();
+            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
+            float f2 = (((ceil - 1) - (1.0f - i)) * M3 * f) + width;
+            float measuredHeight = (getMeasuredHeight() - M2) / 2.0f;
+            int i2 = (int) f2;
+            int i3 = (int) measuredHeight;
+            int i4 = (int) (f2 + M);
+            int i5 = (int) (measuredHeight + M2);
+            Drawable drawable = this.b;
+            drawable.setBounds(i2, i3, i4, i5);
+            int i6 = (int) (i * 255.0f);
+            drawable.setAlpha(i6);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i2, i3, i4, i5);
+            drawable2.setAlpha(i6);
+            drawable2.draw(canvas);
         }
-        if (!z2) {
-            th2Var.setText(ve6.E(j, ' '));
-            this.e = j;
-            return;
-        }
-        if (this.d == null) {
-            SpannableString spannableString = new SpannableString("x");
-            this.d = spannableString;
-            spannableString.setSpan(new ee6(gl.M(48.0f), th2Var), 0, this.d.length(), 33);
-        }
-        th2Var.c(this.d, z, true);
-        this.e = -1L;
-    }
-
-    @Override // jr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.z3) {
-            a(true);
-        } else if (i == nr7.D3 && ((Long) objArr[0]).longValue() == this.a) {
-            a(true);
+        if (this.h) {
+            atb atbVar = this.a;
+            Paint e2 = atbVar != null ? atbVar.e("paintDivider") : null;
+            if (e2 == null) {
+                e2 = etb.j0;
+            }
+            canvas.drawRect(ue6.a0 ? 0.0f : gl.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ue6.a0 ? gl.M(22.0f) : 0), getMeasuredHeight(), e2);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(false);
-        int i = this.b;
-        nr7.f(i).b(this, nr7.z3);
-        nr7.f(i).b(this, nr7.D3);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.b;
-        nr7.f(i).n(this, nr7.z3);
-        nr7.f(i).n(this, nr7.D3);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-    }
-
-    public void setDialogId(long j) {
-        if (this.a != j) {
-            this.a = j;
-            a(true);
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
     }
 }

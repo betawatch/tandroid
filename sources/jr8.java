@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class jr8 {
-    public final ap4 a;
-    public final long b;
+public final /* synthetic */ class jr8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ or8 b;
 
-    public jr8(lr8 lr8Var, ap4 ap4Var) {
-        long length;
-        this.a = ap4Var;
-        long length2 = ((lr8Var.b.length() + lr8Var.a.length()) << 1) + 128;
-        m56 m56Var = (m56) ap4Var.b;
-        if (m56Var == null) {
-            length = 1024;
-        } else {
-            length = (((int[]) m56Var.c) == null ? 0L : ((int[]) m56Var.c).length << 2) + (((int[]) m56Var.b).length << 2) + 64;
+    public /* synthetic */ jr8(or8 or8Var, byte b) {
+        this.a = b;
+        this.b = or8Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        or8 or8Var = this.b;
+        switch (b) {
+            case 0:
+                gl2 gl2Var = or8Var.h;
+                if (gl2Var != null) {
+                    gl2Var.close();
+                    break;
+                }
+                break;
+            default:
+                or8Var.a();
+                break;
         }
-        this.b = length2 + length;
     }
 }

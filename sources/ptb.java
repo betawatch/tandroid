@@ -1,40 +1,94 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import java.util.HashSet;
-import org.telegram.ui.f0;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ptb extends oz0 implements vsb {
-    public int e;
-    public final /* synthetic */ f0 f;
+public final class ptb extends FrameLayout implements xsb {
+    public final p3a a;
+    public final byte b;
+    public final TextPaint c;
+    public int d;
+    public final /* synthetic */ ThemeActivity e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ptb(f0 f0Var, Context context) {
+    public ptb(ThemeActivity themeActivity, Context context) {
         super(context);
-        this.f = f0Var;
+        this.e = themeActivity;
+        this.b = (byte) 17;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(gl.M(16.0f));
+        p3a p3aVar = new p3a(context);
+        this.a = p3aVar;
+        p3aVar.setReportChanges(true);
+        p3aVar.setSeparatorsCount(18);
+        p3aVar.setDelegate(new ru8(this, (byte) 18));
+        p3aVar.setImportantForAccessibility(2);
+        addView(p3aVar, vxe.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.Mj));
+        hashSet.add(Integer.valueOf(etb.Mj));
     }
 
-    @Override // vsb
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int w0 = etb.w0(null, etb.I6, false);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(wja.U0), getMeasuredWidth() - gl.M(39.0f), gl.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        this.a.setProgress(wja.U0 / this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // xsb
     public final void updateColors() {
-        nz0 nz0Var = this.d;
-        if (nz0Var != null) {
-            try {
-                int w0 = ctb.w0(null, ctb.Mj, false);
-                if (w0 != this.e) {
-                    this.e = w0;
-                    nz0Var.setOuterColor(w0);
-                    nz0Var.invalidate();
-                }
-            } catch (Exception e) {
-                ae4.g(e, true);
+        p3a p3aVar = this.a;
+        if (p3aVar == null) {
+            return;
+        }
+        try {
+            int w0 = etb.w0(null, etb.Mj, false);
+            if (w0 != this.d) {
+                this.d = w0;
+                p3aVar.setOuterColor(w0);
             }
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
     }
 }

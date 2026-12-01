@@ -6,7 +6,7 @@ import android.text.method.LinkMovementMethod;
 import android.view.MotionEvent;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class cl extends LinkMovementMethod {
     public final /* synthetic */ byte a;
@@ -26,7 +26,7 @@ public final class cl extends LinkMovementMethod {
                     }
                     break;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return false;
                 }
             case 1:
@@ -37,7 +37,7 @@ public final class cl extends LinkMovementMethod {
                     }
                     break;
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return false;
                 }
                 break;
@@ -45,7 +45,7 @@ public final class cl extends LinkMovementMethod {
                 try {
                     break;
                 } catch (Exception e3) {
-                    ae4.g(e3, true);
+                    zd4.g(e3, true);
                     return false;
                 }
             default:
@@ -56,7 +56,7 @@ public final class cl extends LinkMovementMethod {
                     }
                     break;
                 } catch (Exception e4) {
-                    ae4.g(e4, true);
+                    zd4.g(e4, true);
                     return false;
                 }
                 break;

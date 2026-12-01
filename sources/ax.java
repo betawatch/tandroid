@@ -7,10 +7,10 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ax extends FrameLayout {
-    public final o3a a;
+    public final p3a a;
     public final byte b;
     public final byte c;
     public int d;
@@ -27,12 +27,12 @@ public final class ax extends FrameLayout {
         TextPaint textPaint = new TextPaint(1);
         this.e = textPaint;
         textPaint.setTextSize(gl.M(16.0f));
-        o3a o3aVar = new o3a(null, context, false);
-        this.a = o3aVar;
-        o3aVar.setReportChanges(true);
-        o3aVar.setSeparatorsCount(19);
-        o3aVar.setDelegate(new m25(this));
-        addView(o3aVar, uxe.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        p3a p3aVar = new p3a(null, context, false);
+        this.a = p3aVar;
+        p3aVar.setReportChanges(true);
+        p3aVar.setSeparatorsCount(19);
+        p3aVar.setDelegate(new l25(this));
+        addView(p3aVar, vxe.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
     @Override // android.view.View
@@ -43,10 +43,10 @@ public final class ax extends FrameLayout {
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        int w0 = ctb.w0(null, ctb.I6, false);
+        int w0 = etb.w0(null, etb.I6, false);
         TextPaint textPaint = this.e;
         textPaint.setColor(w0);
-        canvas.drawText(String.valueOf(vja.V0), getMeasuredWidth() - gl.M(39.0f), gl.M(28.0f), textPaint);
+        canvas.drawText(String.valueOf(wja.V0), getMeasuredWidth() - gl.M(39.0f), gl.M(28.0f), textPaint);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -54,7 +54,7 @@ public final class ax extends FrameLayout {
         super.onMeasure(i, i2);
         int size = View.MeasureSpec.getSize(i);
         if (this.d != size) {
-            int i3 = vja.V0;
+            int i3 = wja.V0;
             byte b = this.b;
             this.a.setProgress((i3 - b) / (this.c - b));
             this.d = size;

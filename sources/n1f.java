@@ -1,15 +1,64 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface n1f extends List {
-    Object d(int i);
+public final class n1f extends mce {
+    private static final n1f zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private long zzg;
+    private boolean zzh;
+    private int zzi;
 
-    void e(ate ateVar);
+    static {
+        n1f n1fVar = new n1f();
+        zzb = n1fVar;
+        mce.k(n1f.class, n1fVar);
+    }
 
-    List zzd();
+    public static /* synthetic */ void n(n1f n1fVar, boolean z) {
+        n1fVar.zzd |= 8;
+        n1fVar.zzh = z;
+    }
 
-    n1f zze();
+    public static /* synthetic */ void o(n1f n1fVar, int i) {
+        n1fVar.zzd |= 16;
+        n1fVar.zzi = i;
+    }
+
+    public static /* synthetic */ void p(n1f n1fVar, long j) {
+        n1fVar.zzd |= 4;
+        n1fVar.zzg = j;
+    }
+
+    public static /* synthetic */ void q(n1f n1fVar) {
+        n1fVar.zzd |= 2;
+        n1fVar.zzf = true;
+    }
+
+    public static f1f r() {
+        return (f1f) zzb.f();
+    }
+
+    @Override // mce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new ele(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+        }
+        if (i2 == 3) {
+            return new n1f();
+        }
+        if (i2 == 4) {
+            return new f1f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
+    }
 }

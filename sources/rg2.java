@@ -5,9 +5,9 @@ import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rg2 extends b86 {
+public final class rg2 extends a86 {
     public final /* synthetic */ byte I;
     public final /* synthetic */ Object J;
 
@@ -18,58 +18,58 @@ public final class rg2 extends b86 {
         this.J = viewGroup;
     }
 
-    @Override // jc9
-    public final void R(qi2 qi2Var, vc9 vc9Var, v4 v4Var) {
+    @Override // kc9
+    public final void R(qi2 qi2Var, wc9 wc9Var, v4 v4Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 2:
-                super.R(qi2Var, vc9Var, v4Var);
+                super.R(qi2Var, wc9Var, v4Var);
                 if (!((sj4) obj).isEnabled()) {
                     v4Var.p(false);
                     break;
                 }
                 break;
             case 9:
-                super.R(qi2Var, vc9Var, v4Var);
-                if (((wnc) obj).W) {
+                super.R(qi2Var, wc9Var, v4Var);
+                if (((aoc) obj).W) {
                     v4Var.p(false);
                     break;
                 }
                 break;
             default:
-                super.R(qi2Var, vc9Var, v4Var);
+                super.R(qi2Var, wc9Var, v4Var);
                 break;
         }
     }
 
-    @Override // b86
-    public final int V0(vc9 vc9Var) {
+    @Override // a86
+    public final int V0(wc9 wc9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 7:
-                if (!((tec) obj).i3) {
+                if (!((vec) obj).i3) {
                     break;
                 } else {
                     break;
                 }
             case 8:
-                if (!((c6c) obj).i3) {
+                if (!((e6c) obj).i3) {
                     break;
                 } else {
                     break;
                 }
         }
-        return super.V0(vc9Var);
+        return super.V0(wc9Var);
     }
 
-    @Override // b86
+    @Override // a86
     public final void j1(boolean z) {
         switch (this.I) {
             case 3:
                 super.j1(z);
-                ((g57) this.J).b.setTranslationY(gl.M(6.0f) * (z ? -1 : 1));
+                ((f57) this.J).b.setTranslationY(gl.M(6.0f) * (z ? -1 : 1));
                 break;
             default:
                 super.j1(z);
@@ -77,57 +77,57 @@ public final class rg2 extends b86 {
         }
     }
 
-    @Override // b86, jc9
-    public final int l0(int i, qi2 qi2Var, vc9 vc9Var) {
+    @Override // a86, kc9
+    public final int l0(int i, qi2 qi2Var, wc9 wc9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 1:
-                if (((gi4) obj).K.o()) {
+                if (((fi4) obj).K.o()) {
                     i = 0;
                 }
-                return super.l0(i, qi2Var, vc9Var);
+                return super.l0(i, qi2Var, wc9Var);
             case 4:
-                y89 y89Var = (y89) obj;
-                eu euVar = y89Var.b;
-                if (i < 0 && y89Var.C0 != 0.0f) {
-                    float pullingLeftProgress = y89Var.getPullingLeftProgress();
-                    y89Var.C0 += i;
-                    if ((pullingLeftProgress > 1.0f) != (y89Var.getPullingLeftProgress() > 1.0f)) {
+                a99 a99Var = (a99) obj;
+                eu euVar = a99Var.b;
+                if (i < 0 && a99Var.C0 != 0.0f) {
+                    float pullingLeftProgress = a99Var.getPullingLeftProgress();
+                    a99Var.C0 += i;
+                    if ((pullingLeftProgress > 1.0f) != (a99Var.getPullingLeftProgress() > 1.0f)) {
                         try {
                             euVar.performHapticFeedback(3);
                         } catch (Exception unused) {
                         }
                     }
-                    float f = y89Var.C0;
+                    float f = a99Var.C0;
                     if (f < 0.0f) {
                         i = (int) f;
-                        y89Var.C0 = 0.0f;
+                        a99Var.C0 = 0.0f;
                     } else {
                         i = 0;
                     }
-                    rt rtVar = y89Var.T;
+                    rt rtVar = a99Var.T;
                     if (rtVar != null) {
                         rtVar.invalidate();
                     }
                     euVar.invalidate();
                 }
-                int l0 = super.l0(i, qi2Var, vc9Var);
-                if (i > 0 && l0 == 0 && euVar.getScrollState() == 1 && y89Var.n()) {
-                    ValueAnimator valueAnimator = y89Var.z0;
+                int l0 = super.l0(i, qi2Var, wc9Var);
+                if (i > 0 && l0 == 0 && euVar.getScrollState() == 1 && a99Var.n()) {
+                    ValueAnimator valueAnimator = a99Var.z0;
                     if (valueAnimator != null) {
                         valueAnimator.removeAllListeners();
-                        y89Var.z0.cancel();
+                        a99Var.z0.cancel();
                     }
-                    float pullingLeftProgress2 = y89Var.getPullingLeftProgress();
-                    y89Var.C0 = (i * (pullingLeftProgress2 > 1.0f ? 0.05f : 0.6f)) + y89Var.C0;
-                    if ((pullingLeftProgress2 > 1.0f) != (y89Var.getPullingLeftProgress() > 1.0f)) {
+                    float pullingLeftProgress2 = a99Var.getPullingLeftProgress();
+                    a99Var.C0 = (i * (pullingLeftProgress2 > 1.0f ? 0.05f : 0.6f)) + a99Var.C0;
+                    if ((pullingLeftProgress2 > 1.0f) != (a99Var.getPullingLeftProgress() > 1.0f)) {
                         try {
                             euVar.performHapticFeedback(3);
                         } catch (Exception unused2) {
                         }
                     }
-                    rt rtVar2 = y89Var.T;
+                    rt rtVar2 = a99Var.T;
                     if (rtVar2 != null) {
                         rtVar2.invalidate();
                     }
@@ -135,12 +135,12 @@ public final class rg2 extends b86 {
                 }
                 return l0;
             default:
-                return super.l0(i, qi2Var, vc9Var);
+                return super.l0(i, qi2Var, wc9Var);
         }
     }
 
-    @Override // b86, jc9
-    public final int n0(int i, qi2 qi2Var, vc9 vc9Var) {
+    @Override // a86, kc9
+    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
@@ -151,19 +151,19 @@ public final class rg2 extends b86 {
                 }
                 break;
             case 5:
-                wpa wpaVar = (wpa) obj;
-                if (i > 0 && wpaVar.O != null) {
+                xpa xpaVar = (xpa) obj;
+                if (i > 0 && xpaVar.O != null) {
                     int i2 = 0;
                     while (i2 < i) {
-                        int min = Math.min(i - i2, Math.max(1, Math.round((wpaVar.getHeight() - wpaVar.V) * 0.5f)));
-                        float p = wpaVar.p();
+                        int min = Math.min(i - i2, Math.max(1, Math.round((xpaVar.getHeight() - xpaVar.V) * 0.5f)));
+                        float p = xpaVar.p();
                         if (!Float.isInfinite(p)) {
-                            min = Math.min(min, Math.max(0, Math.round(p - wpaVar.V)));
+                            min = Math.min(min, Math.max(0, Math.round(p - xpaVar.V)));
                         }
                         if (min == 0) {
                             break;
                         } else {
-                            int n0 = super.n0(min, qi2Var, vc9Var);
+                            int n0 = super.n0(min, qi2Var, wc9Var);
                             i2 += n0;
                             if (n0 < min) {
                                 break;
@@ -176,29 +176,29 @@ public final class rg2 extends b86 {
                 }
                 break;
         }
-        return super.n0(i, qi2Var, vc9Var);
+        return super.n0(i, qi2Var, wc9Var);
     }
 
-    @Override // jc9
-    public final void u0(RecyclerView recyclerView, vc9 vc9Var, int i) {
+    @Override // kc9
+    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
         switch (this.I) {
             case 1:
-                zh4 zh4Var = new zh4(this, recyclerView.getContext());
-                zh4Var.a = i;
-                v0(zh4Var);
+                yh4 yh4Var = new yh4(this, recyclerView.getContext());
+                yh4Var.a = i;
+                v0(yh4Var);
                 break;
             case 9:
-                rnc rncVar = new rnc(this, recyclerView.getContext());
-                rncVar.a = i;
-                v0(rncVar);
+                vnc vncVar = new vnc(this, recyclerView.getContext());
+                vncVar.a = i;
+                v0(vncVar);
                 break;
             default:
-                super.u0(recyclerView, vc9Var, i);
+                super.u0(recyclerView, wc9Var, i);
                 break;
         }
     }
 
-    @Override // b86, jc9
+    @Override // a86, kc9
     public final boolean x0() {
         switch (this.I) {
             case 1:
@@ -214,14 +214,14 @@ public final class rg2 extends b86 {
         }
     }
 
-    @Override // b86
-    public final void y0(vc9 vc9Var, int[] iArr) {
+    @Override // a86
+    public final void y0(wc9 wc9Var, int[] iArr) {
         switch (this.I) {
             case 6:
                 iArr[1] = ((StickersActivity) this.J).a.getHeight();
                 break;
             default:
-                super.y0(vc9Var, iArr);
+                super.y0(wc9Var, iArr);
                 break;
         }
     }
@@ -239,9 +239,9 @@ public final class rg2 extends b86 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rg2(tec tecVar, int i) {
+    public rg2(vec vecVar, int i) {
         super(i, false);
         this.I = (byte) 7;
-        this.J = tecVar;
+        this.J = vecVar;
     }
 }

@@ -1,45 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ui8 extends AnimatorListenerAdapter {
+public final /* synthetic */ class ui8 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vi8 b;
+    public final /* synthetic */ wi8 b;
 
-    public /* synthetic */ ui8(vi8 vi8Var, byte b) {
+    public /* synthetic */ ui8(wi8 wi8Var, byte b) {
         this.a = b;
-        this.b = vi8Var;
+        this.b = wi8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        vi8 vi8Var = this.b;
+        wi8 wi8Var = this.b;
         switch (b) {
             case 0:
-                vi8Var.h = false;
-                vi8Var.a = vi8Var.c;
-                vi8Var.invalidate();
-                int i = vi8Var.K;
-                if (i >= 0) {
-                    vi8Var.b(i);
-                    vi8Var.K = -1;
-                    break;
-                }
+                wi8Var.getClass();
+                wi8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wi8Var.invalidate();
                 break;
             default:
-                vi8Var.n = false;
-                vi8Var.h = false;
-                vi8Var.invalidate();
-                int i2 = vi8Var.K;
-                if (i2 >= 0) {
-                    vi8Var.b(i2);
-                    vi8Var.K = -1;
-                }
-                vi8Var.a();
+                wi8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wi8Var.invalidate();
                 break;
         }
     }

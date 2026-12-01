@@ -2,7 +2,7 @@
 
 import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class o23 implements Runnable {
     public final /* synthetic */ byte a;
@@ -46,10 +46,10 @@ public final /* synthetic */ class o23 implements Runnable {
                 l33Var.onResult(null);
                 break;
             case 9:
-                l33Var.a(new mx4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                l33Var.a(new lx4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
                 break;
             default:
-                l33Var.a(new mx4("No provider data returned.", (byte) 2));
+                l33Var.a(new lx4("No provider data returned.", (byte) 2));
                 break;
         }
     }

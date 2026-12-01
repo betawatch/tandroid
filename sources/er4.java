@@ -1,9 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.view.View;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class er4 implements i66 {
-    @Override // i66
-    public final void b(l66 l66Var, b66 b66Var) {
-    }
+public final class er4 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public Object f;
+    public Object g;
+    public Object h;
+    public View i;
 }

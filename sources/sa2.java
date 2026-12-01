@@ -5,9 +5,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class sa2 extends qz5 {
+public final class sa2 extends pz5 {
     public final /* synthetic */ Context x;
     public final /* synthetic */ wa2 y;
 
@@ -18,11 +18,11 @@ public final class sa2 extends qz5 {
         this.x = context2;
     }
 
-    @Override // qz5
-    public final boolean a(final boolean z, oz5 oz5Var) {
+    @Override // pz5
+    public final boolean a(final boolean z, nz5 nz5Var) {
         TLRPC.ChatFull chatFull;
         int i;
-        ysb ysbVar;
+        atb atbVar;
         wa2 wa2Var = this.y;
         final byte b = 1;
         if (!wa2Var.W || (chatFull = wa2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
@@ -30,14 +30,14 @@ public final class sa2 extends qz5 {
         }
         String str = wa2Var.b0 ? z ? "ApproveNewMembersEnableForLinksChannel" : "ApproveNewMembersDisableForLinksChannel" : z ? "ApproveNewMembersEnableForLinks" : "ApproveNewMembersDisableForLinks";
         Context context = this.x;
-        ysbVar = ((e) wa2Var).resourceProvider;
+        atbVar = ((e) wa2Var).resourceProvider;
         final byte b2 = 0;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context);
-        String M0 = ve6.M0(2131754189, null);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
+        String M0 = ue6.M0(2131754189, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = gl.T2(ve6.G(i, str, new Object[0]));
-        alertDialog$Builder.j(ve6.M0(2131754191, null), new ed(this) { // from class: ra2
+        hdVar.U = gl.T2(ue6.G(i, str, new Object[0]));
+        alertDialog$Builder.j(ue6.M0(2131754191, null), new ed(this) { // from class: ra2
             public final /* synthetic */ sa2 b;
 
             {
@@ -61,7 +61,7 @@ public final class sa2 extends qz5 {
                 }
             }
         });
-        alertDialog$Builder.g(ve6.M0(2131754190, null), new ed(this) { // from class: ra2
+        alertDialog$Builder.g(ue6.M0(2131754190, null), new ed(this) { // from class: ra2
             public final /* synthetic */ sa2 b;
 
             {

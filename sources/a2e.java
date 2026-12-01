@@ -1,33 +1,25 @@
 // default package
 
-import java.io.IOException;
+import android.net.Uri;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class a2e {
-    protected int zza;
-
-    public final byte[] a() {
-        try {
-            lce lceVar = (lce) this;
-            int e = lceVar.e();
-            byte[] bArr = new byte[e];
-            l6e l6eVar = new l6e(e, bArr);
-            jle a = rke.c.a(lceVar.getClass());
-            ac9 ac9Var = l6eVar.a;
-            if (ac9Var == null) {
-                ac9Var = new ac9(l6eVar);
-            }
-            a.c(lceVar, ac9Var);
-            if (e - l6eVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            kic.g(sw6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
+    public static Uri a(Uri uri) {
+        if (!uri.isHierarchical() || uri.getQueryParameter("CMCD") == null) {
+            return uri;
         }
+        Uri.Builder buildUpon = uri.buildUpon();
+        buildUpon.clearQuery();
+        for (String str : uri.getQueryParameterNames()) {
+            if (!str.equals("CMCD")) {
+                Iterator<String> it = uri.getQueryParameters(str).iterator();
+                while (it.hasNext()) {
+                    buildUpon.appendQueryParameter(str, it.next());
+                }
+            }
+        }
+        return buildUpon.build();
     }
-
-    public abstract int b(jle jleVar);
 }

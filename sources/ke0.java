@@ -2,21 +2,21 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ke0 extends ws5 {
-    public static final Pattern e = mo6.m;
+public final class ke0 extends vs5 {
+    public static final Pattern e = lo6.m;
 
-    @Override // ws5
-    public final fm6 b() {
+    @Override // vs5
+    public final em6 b() {
         int i = this.d + 1;
         this.d = i;
-        mo6 mo6Var = this.a;
-        mo6Var.g = i;
-        if (mo6Var.d() == '\n') {
-            y34 y34Var = new y34((byte) 1);
+        lo6 lo6Var = this.a;
+        lo6Var.g = i;
+        if (lo6Var.d() == '\n') {
+            x34 x34Var = new x34((byte) 1);
             this.d++;
-            return y34Var;
+            return x34Var;
         }
         if (this.d < this.c.length()) {
             String str = this.c;
@@ -25,15 +25,15 @@ public final class ke0 extends ws5 {
                 String str2 = this.c;
                 int i3 = this.d;
                 this.a.getClass();
-                tpb tpbVar = new tpb(str2.substring(i3, i3 + 1));
+                vpb vpbVar = new vpb(str2.substring(i3, i3 + 1));
                 this.d++;
-                return tpbVar;
+                return vpbVar;
             }
         }
         return e("\\");
     }
 
-    @Override // ws5
+    @Override // vs5
     public final char c() {
         return '\\';
     }

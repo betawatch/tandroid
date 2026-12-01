@@ -1,45 +1,46 @@
 // default package
 
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class jx3 extends z2f {
+public final class jx3 extends a3f {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ViewGroup b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ jx3(ViewGroup viewGroup, byte b) {
+    public /* synthetic */ jx3(Object obj, byte b) {
         this.a = b;
-        this.b = viewGroup;
+        this.b = obj;
     }
 
-    @Override // z2f
+    @Override // a3f
     public final void a() {
         byte b = this.a;
-        ViewGroup viewGroup = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((nx3) viewGroup).j3 = false;
+                ((nx3) obj).j3 = false;
                 break;
             case 1:
-                ((h49) viewGroup).w = false;
+                ((hq7) obj).v1();
+                break;
+            case 2:
+                ((j49) obj).w = false;
                 break;
             default:
-                ((h6a) viewGroup).y1 = false;
+                ((i6a) obj).y1 = false;
                 break;
         }
     }
 
-    @Override // z2f
+    @Override // a3f
     public final void b() {
         byte b = this.a;
-        ViewGroup viewGroup = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((nx3) viewGroup).j3 = true;
+                ((nx3) obj).j3 = true;
                 break;
-            case 2:
-                ((h6a) viewGroup).y1 = true;
+            case 3:
+                ((i6a) obj).y1 = true;
                 break;
         }
     }

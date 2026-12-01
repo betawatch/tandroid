@@ -5,13 +5,13 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public abstract class yp2 extends FrameLayout {
     public a a;
     public final xz1 b;
     public final FrameLayout c;
-    public tec d;
+    public vec d;
     public boolean e;
     public final /* synthetic */ aq2 f;
 
@@ -23,15 +23,15 @@ public abstract class yp2 extends FrameLayout {
         this.c = frameLayout;
         frameLayout.setPadding(0, 0, 0, 0);
         frameLayout.setClipToPadding(true);
-        addView(frameLayout, uxe.e(-1, -1, nr7.D1));
+        addView(frameLayout, vxe.e(-1, -1, or7.D1));
         xz1 xz1Var = new xz1(getContext());
         this.b = xz1Var;
-        xz1Var.setupColorKey(ctb.a7);
+        xz1Var.setupColorKey(etb.a7);
         xz1Var.setFadeZoneBottom(gl.M(72.0f) + gl.n);
         xz1Var.setFadeHeightBottom(gl.M(24.0f));
         xz1Var.setFadeZoneTop(gl.M(64.0f) + gl.m);
         xz1Var.a.b(-gl.M(20.0f), false);
-        frameLayout.addView(xz1Var, uxe.g());
+        frameLayout.addView(xz1Var, vxe.g());
     }
 
     public final void a() {
@@ -48,9 +48,9 @@ public abstract class yp2 extends FrameLayout {
         float f = gl.q.y;
         for (int i = 0; i < this.d.getChildCount(); i++) {
             View childAt = this.d.getChildAt(i);
-            yc9 U = this.d.U(childAt);
+            zc9 U = this.d.U(childAt);
             if (U != null) {
-                fdc G = this.d.g3.G(U.b());
+                hdc G = this.d.g3.G(U.b());
                 if (G != null && G.d != 99) {
                     f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
                 }

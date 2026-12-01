@@ -1,55 +1,14 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class mx5 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a = true;
-    public final /* synthetic */ ox5 b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public abstract class mx5 extends kx5 {
+    public byte e;
 
-    public mx5(ox5 ox5Var) {
-        this.b = ox5Var;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        yc9 U;
-        if (this.a) {
-            ox5 ox5Var = this.b;
-            View m = ox5Var.m(motionEvent);
-            lx5 lx5Var = ox5Var.y;
-            if (m == null || (U = ox5Var.I.U(m)) == null) {
-                return;
-            }
-            RecyclerView recyclerView = ox5Var.I;
-            int f = lx5Var.f(recyclerView, U);
-            WeakHashMap weakHashMap = lmc.a;
-            if ((lx5Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
-                int pointerId = motionEvent.getPointerId(0);
-                int i = ox5Var.x;
-                if (pointerId == i) {
-                    int findPointerIndex = motionEvent.findPointerIndex(i);
-                    float x = motionEvent.getX(findPointerIndex);
-                    float y = motionEvent.getY(findPointerIndex);
-                    ox5Var.d = x;
-                    ox5Var.e = y;
-                    ox5Var.r = 0.0f;
-                    ox5Var.n = 0.0f;
-                    if (lx5Var.l()) {
-                        ox5Var.q(U, 2);
-                    }
-                }
-            }
-        }
+    @Override // kx5
+    public final int f(RecyclerView recyclerView, zc9 zc9Var) {
+        return kx5.m(zc9Var.f == 3 ? (byte) 0 : ((n9b) this).e, 0);
     }
 }

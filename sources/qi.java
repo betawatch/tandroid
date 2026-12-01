@@ -4,18 +4,18 @@ import android.content.Context;
 import android.graphics.Point;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class qi extends LinearLayout {
     public final /* synthetic */ byte a;
     public boolean b;
-    public final /* synthetic */ ou7 c;
+    public final /* synthetic */ pu7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qi(Context context, ou7 ou7Var, byte b) {
+    public /* synthetic */ qi(Context context, pu7 pu7Var, byte b) {
         super(context);
         this.a = b;
-        this.c = ou7Var;
+        this.c = pu7Var;
         this.b = false;
     }
 
@@ -23,10 +23,10 @@ public final class qi extends LinearLayout {
     public final void onMeasure(int i, int i2) {
         int i3;
         byte b = this.a;
-        ou7 ou7Var = this.c;
+        pu7 pu7Var = this.c;
         switch (b) {
             case 0:
-                pi piVar = (pi) ou7Var;
+                pi piVar = (pi) pu7Var;
                 this.b = true;
                 Point point = gl.q;
                 i3 = point.x > point.y ? 3 : 5;
@@ -36,7 +36,7 @@ public final class qi extends LinearLayout {
                 super.onMeasure(i, i2);
                 break;
             default:
-                vi viVar = (vi) ou7Var;
+                vi viVar = (vi) pu7Var;
                 this.b = true;
                 Point point2 = gl.q;
                 i3 = point2.x > point2.y ? 3 : 5;

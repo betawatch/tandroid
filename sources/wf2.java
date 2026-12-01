@@ -22,9 +22,9 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.web.BotWebViewContainer$WebViewProxy;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wf2 implements shc {
+public final /* synthetic */ class wf2 implements vhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -33,11 +33,11 @@ public final /* synthetic */ class wf2 implements shc {
         this.b = obj;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         TLRPC.TL_messageMediaGiveaway tL_messageMediaGiveaway;
-        oec oecVar;
-        oec oecVar2;
+        qec qecVar;
+        qec qecVar2;
         byte b = this.a;
         String str = "";
         Object obj2 = this.b;
@@ -47,7 +47,7 @@ public final /* synthetic */ class wf2 implements shc {
                 List<TLRPC.TL_chatThemeUniqueGift> list = (List) obj;
                 if (list != null) {
                     for (TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift : list) {
-                        dg2Var.e.put(tL_chatThemeUniqueGift.gift.slug, new n04(dg2Var.currentAccount, tL_chatThemeUniqueGift));
+                        dg2Var.e.put(tL_chatThemeUniqueGift.gift.slug, new m04(dg2Var.currentAccount, tL_chatThemeUniqueGift));
                     }
                     break;
                 }
@@ -113,9 +113,9 @@ public final /* synthetic */ class wf2 implements shc {
                 hashMap.putAll((HashMap) obj);
                 break;
             case 6:
-                a87 a87Var = (a87) obj2;
+                z77 z77Var = (z77) obj2;
                 TLRPC.payments_GiveawayInfo payments_giveawayinfo = (TLRPC.payments_GiveawayInfo) obj;
-                TLRPC.MessageMedia messageMedia = a87Var.k.media;
+                TLRPC.MessageMedia messageMedia = z77Var.k.media;
                 if (messageMedia instanceof TLRPC.TL_messageMediaGiveawayResults) {
                     TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults = (TLRPC.TL_messageMediaGiveawayResults) messageMedia;
                     tL_messageMediaGiveaway = new TLRPC.TL_messageMediaGiveaway();
@@ -132,29 +132,29 @@ public final /* synthetic */ class wf2 implements shc {
                     tL_messageMediaGiveaway = (TLRPC.TL_messageMediaGiveaway) messageMedia;
                 }
                 TLRPC.TL_messageMediaGiveaway tL_messageMediaGiveaway2 = tL_messageMediaGiveaway;
-                long j = a87Var.k.date * 1000;
+                long j = z77Var.k.date * 1000;
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
-                    String b2 = jn0.b(a87Var);
-                    TLRPC.Chat M0 = fg7.s1(bgc.t0).M0(Long.valueOf(-a87Var.Z0()));
+                    String b2 = jn0.b(z77Var);
+                    TLRPC.Chat M0 = fg7.s1(dgc.t0).M0(Long.valueOf(-z77Var.Z0()));
                     boolean z = M0 != null && ae2.V(M0);
                     o21 o21Var = new o21(Q.getParentActivity(), Q.getResourceProvider());
                     if (payments_giveawayinfo instanceof TLRPC.TL_payments_giveawayInfoResults) {
                         o21Var.g(R.raw.chats_infotip, 30, 30, new String[0]);
-                        o21Var.b.setText(ve6.M0(2131753356, null));
+                        o21Var.b.setText(ue6.M0(2131753356, null));
                     } else if (payments_giveawayinfo instanceof TLRPC.TL_payments_giveawayInfo) {
                         if (((TLRPC.TL_payments_giveawayInfo) payments_giveawayinfo).participating) {
                             o21Var.g(R.raw.forward, 30, 30, new String[0]);
-                            o21Var.b.setText(ve6.M0(2131753354, null));
+                            o21Var.b.setText(ue6.M0(2131753354, null));
                         } else {
                             o21Var.g(R.raw.chats_infotip, 30, 30, new String[0]);
-                            o21Var.b.setText(ve6.M0(2131753355, null));
+                            o21Var.b.setText(ue6.M0(2131753355, null));
                         }
                     }
                     o21Var.b.setSingleLine(false);
                     o21Var.b.setMaxLines(2);
                     f31 f31Var = new f31(Q.getResourceProvider(), Q.getParentActivity(), true);
-                    f31Var.e(ve6.M0(2131748756, null));
+                    f31Var.e(ue6.M0(2131748756, null));
                     f31Var.b = new ge7(payments_giveawayinfo, z, b2, j, tL_messageMediaGiveaway2, Q);
                     o21Var.setButton(f31Var);
                     h31.g(Q, o21Var, 2750).j();
@@ -166,9 +166,9 @@ public final /* synthetic */ class wf2 implements shc {
                 ArrayList arrayList = gp0Var.b;
                 arrayList.clear();
                 arrayList.addAll((ArrayList) obj);
-                tec tecVar = gp0Var.a;
-                if (tecVar != null && (oecVar = tecVar.g3) != null) {
-                    oecVar.O(true);
+                vec vecVar = gp0Var.a;
+                if (vecVar != null && (qecVar = vecVar.g3) != null) {
+                    qecVar.O(true);
                     break;
                 }
                 break;
@@ -223,10 +223,10 @@ public final /* synthetic */ class wf2 implements shc {
                 gl.d3(new l31((wj1) obj2, (TL_stories.TL_premium_boostsStatus) obj, (byte) 28));
                 break;
             case 16:
-                ((km9) obj2).a((hn3) obj);
+                ((lm9) obj2).a((gn3) obj);
                 break;
             case 17:
-                ((ctc) obj2).setEditMenuProgress(((Float) obj).floatValue());
+                ((etc) obj2).setEditMenuProgress(((Float) obj).floatValue());
                 break;
             case 18:
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((u62) obj2).x;
@@ -237,69 +237,69 @@ public final /* synthetic */ class wf2 implements shc {
                 gl.e0(((g82) obj2).L, new mm0((byte) 6));
                 break;
             case 20:
-                ym9 ym9Var = (ym9) obj2;
+                zm9 zm9Var = (zm9) obj2;
                 TL_iv.RichMessage richMessage = (TL_iv.RichMessage) obj;
-                int i = ym9Var.b;
-                int i2 = ym9Var.a;
-                hn9 hn9Var = ym9Var.e;
+                int i = zm9Var.b;
+                int i2 = zm9Var.a;
+                in9 in9Var = zm9Var.e;
                 if (richMessage != null) {
-                    ArrayList arrayList3 = hn9Var.t3;
-                    ArrayList arrayList4 = hn9Var.t3;
+                    ArrayList arrayList3 = in9Var.t3;
+                    ArrayList arrayList4 = in9Var.t3;
                     if (i2 < arrayList3.size() && i < arrayList4.size()) {
-                        ul9 ul9Var = hn9Var.R3;
-                        if (ul9Var != null) {
-                            ul9Var.d();
+                        vl9 vl9Var = in9Var.R3;
+                        if (vl9Var != null) {
+                            vl9Var.d();
                         }
-                        vm9 vm9Var = hn9Var.v3;
-                        if (vm9Var != null) {
-                            vm9Var.e(false);
+                        wm9 wm9Var = in9Var.v3;
+                        if (wm9Var != null) {
+                            wm9Var.e(false);
                         }
                         xk0 xk0Var = (xk0) arrayList4.get(i2);
                         xk0 xk0Var2 = (xk0) arrayList4.get(i);
-                        String V4 = hn9.C3(xk0Var.b) ? hn9Var.V4(xk0Var) : "";
+                        String V4 = in9.C3(xk0Var.b) ? in9Var.V4(xk0Var) : "";
                         CharSequence charSequence2 = str;
-                        if (hn9.C3(xk0Var2.b)) {
-                            charSequence2 = hn9Var.V4(xk0Var2);
+                        if (in9.C3(xk0Var2.b)) {
+                            charSequence2 = in9Var.V4(xk0Var2);
                         }
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(V4.subSequence(0, Math.max(0, Math.min(ym9Var.c, V4.length()))));
-                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(charSequence2.subSequence(Math.max(0, Math.min(ym9Var.d, charSequence2.length())), charSequence2.length()));
+                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(V4.subSequence(0, Math.max(0, Math.min(zm9Var.c, V4.length()))));
+                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(charSequence2.subSequence(Math.max(0, Math.min(zm9Var.d, charSequence2.length())), charSequence2.length()));
                         ArrayList arrayList5 = new ArrayList();
-                        hn9.Y2(arrayList5, richMessage.blocks, null);
+                        in9.Y2(arrayList5, richMessage.blocks, null);
                         if (arrayList5.isEmpty()) {
                             SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(spannableStringBuilder);
                             spannableStringBuilder3.append((CharSequence) spannableStringBuilder2);
                             TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-                            dr9.b(pageblockparagraph, spannableStringBuilder3);
+                            er9.b(pageblockparagraph, spannableStringBuilder3);
                             arrayList5.add(new xk0(pageblockparagraph, xk0Var.c, xk0Var.d));
                         } else {
                             if (spannableStringBuilder.length() > 0) {
                                 xk0 xk0Var3 = (xk0) arrayList5.get(0);
-                                if (hn9.C3(xk0Var3.b)) {
+                                if (in9.C3(xk0Var3.b)) {
                                     SpannableStringBuilder spannableStringBuilder4 = new SpannableStringBuilder(spannableStringBuilder);
-                                    spannableStringBuilder4.append((CharSequence) dr9.z(xk0Var3.b));
-                                    dr9.b(xk0Var3.b, spannableStringBuilder4);
+                                    spannableStringBuilder4.append((CharSequence) er9.z(xk0Var3.b));
+                                    er9.b(xk0Var3.b, spannableStringBuilder4);
                                 } else {
                                     TL_iv.pageBlockParagraph pageblockparagraph2 = new TL_iv.pageBlockParagraph();
-                                    dr9.b(pageblockparagraph2, spannableStringBuilder);
+                                    er9.b(pageblockparagraph2, spannableStringBuilder);
                                     arrayList5.add(0, new xk0(pageblockparagraph2, xk0Var.c, xk0Var.d));
                                 }
                             }
                             if (spannableStringBuilder2.length() > 0) {
                                 xk0 xk0Var4 = (xk0) m00.g(1, arrayList5);
-                                if (hn9.C3(xk0Var4.b)) {
-                                    SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder(dr9.z(xk0Var4.b));
+                                if (in9.C3(xk0Var4.b)) {
+                                    SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder(er9.z(xk0Var4.b));
                                     spannableStringBuilder5.append((CharSequence) spannableStringBuilder2);
-                                    dr9.b(xk0Var4.b, spannableStringBuilder5);
+                                    er9.b(xk0Var4.b, spannableStringBuilder5);
                                 } else {
                                     TL_iv.pageBlockParagraph pageblockparagraph3 = new TL_iv.pageBlockParagraph();
-                                    dr9.b(pageblockparagraph3, spannableStringBuilder2);
+                                    er9.b(pageblockparagraph3, spannableStringBuilder2);
                                     arrayList5.add(new xk0(pageblockparagraph3, xk0Var2.c, xk0Var2.d));
                                 }
                             }
                         }
-                        TL_iv.RichMessage richMessage2 = hn9Var.s3;
+                        TL_iv.RichMessage richMessage2 = in9Var.s3;
                         if (richMessage2 == null) {
-                            hn9Var.s3 = richMessage;
+                            in9Var.s3 = richMessage;
                         } else {
                             ArrayList<TLRPC.Photo> arrayList6 = richMessage.photos;
                             if (arrayList6 != null) {
@@ -307,25 +307,25 @@ public final /* synthetic */ class wf2 implements shc {
                             }
                             ArrayList<TLRPC.Document> arrayList7 = richMessage.documents;
                             if (arrayList7 != null) {
-                                hn9Var.s3.documents.addAll(arrayList7);
+                                in9Var.s3.documents.addAll(arrayList7);
                             }
                         }
                         for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                            hn9Var.C4((xk0) arrayList5.get(i3));
+                            in9Var.C4((xk0) arrayList5.get(i3));
                         }
                         while (i >= i2) {
                             arrayList4.remove(i);
                             i--;
                         }
                         arrayList4.addAll(i2, arrayList5);
-                        hn9Var.z4();
-                        hn9Var.g3.O(false);
-                        ul9 ul9Var2 = hn9Var.R3;
-                        if (ul9Var2 != null) {
-                            ul9Var2.h();
+                        in9Var.z4();
+                        in9Var.g3.O(false);
+                        vl9 vl9Var2 = in9Var.R3;
+                        if (vl9Var2 != null) {
+                            vl9Var2.h();
                         }
-                        hn9Var.p3.onContentChanged();
-                        hn9Var.post(new f49(ym9Var, arrayList5.isEmpty() ? null : (xk0) m00.g(1, arrayList5), (byte) 27));
+                        in9Var.p3.onContentChanged();
+                        in9Var.post(new b49(zm9Var, arrayList5.isEmpty() ? null : (xk0) m00.g(1, arrayList5), (byte) 28));
                         break;
                     }
                 }
@@ -356,11 +356,11 @@ public final /* synthetic */ class wf2 implements shc {
                 if (g51Var != null) {
                     g51Var.i(tL_connectedBot3 != null ? tL_connectedBot3.recipients : null);
                 }
-                tec tecVar2 = oh2Var.c;
-                if (tecVar2 != null && (oecVar2 = tecVar2.g3) != null) {
-                    oecVar2.O(true);
+                vec vecVar2 = oh2Var.c;
+                if (vecVar2 != null && (qecVar2 = vecVar2.g3) != null) {
+                    qecVar2.O(true);
                 }
-                oh2Var.Z(true);
+                oh2Var.a0(true);
                 oh2Var.U = true;
                 break;
             case 25:
@@ -379,14 +379,14 @@ public final /* synthetic */ class wf2 implements shc {
                 ArrayList arrayList9 = to2Var.n;
                 boolean z3 = arrayList9 == null || arrayList9.isEmpty();
                 to2Var.n = arrayList8;
-                tec tecVar3 = to2Var.f;
-                if (tecVar3 != null) {
-                    tecVar3.g3.O(z3);
+                vec vecVar3 = to2Var.f;
+                if (vecVar3 != null) {
+                    vecVar3.g3.O(z3);
                     break;
                 }
                 break;
             case 27:
-                ((fv2) obj2).b0((TL_account.TL_birthday) obj);
+                ((fv2) obj2).c0((TL_account.TL_birthday) obj);
                 break;
             default:
                 ((vz2) obj2).V0((Pair) obj);

@@ -4,7 +4,7 @@ import j$.util.function.BiConsumer$-CC;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rz2 implements BiConsumer {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final /* synthetic */ class rz2 implements BiConsumer {
                 ((vz2) zy0Var).S1.addAll((List) obj2);
                 break;
             default:
-                ((o7a) zy0Var).b2.addAll((List) obj2);
+                ((p7a) zy0Var).b2.addAll((List) obj2);
                 break;
         }
     }

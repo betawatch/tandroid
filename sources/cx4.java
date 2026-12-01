@@ -1,7 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import j$.util.Objects;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface cx4 {
-    Object i(Object obj);
+public final class cx4 extends wo5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+
+    public cx4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || cx4.class != obj.getClass()) {
+            return false;
+        }
+        cx4 cx4Var = (cx4) obj;
+        return Objects.equals(this.b, cx4Var.b) && this.c.equals(cx4Var.c) && this.d.equals(cx4Var.d) && Arrays.equals(this.e, cx4Var.e);
+    }
+
+    public final int hashCode() {
+        String str = this.b;
+        return Arrays.hashCode(this.e) + et2.j(et2.j((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
+    }
+
+    @Override // wo5
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    }
 }

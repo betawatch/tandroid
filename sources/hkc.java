@@ -1,65 +1,152 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.SystemClock;
+import android.os.Trace;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hkc extends o3 {
-    public static final /* synthetic */ mi4 h;
-    public static final /* synthetic */ mi4 n;
-    public static final /* synthetic */ mi4 r;
-    public int e;
-    public int[] f;
+public final class hkc {
+    public final ni2 a;
+    public final bkc b;
+    public final dz0 c = new dz0();
+    public final hq d = new hq();
+    public final hq e = new hq();
+    public final iv4 f;
+    public final ckc g;
+    public final xl4 h;
+    public long i;
+    public long j;
+    public long k;
+    public nlc l;
+    public long m;
 
-    static {
-        ba4 ba4Var = new ba4(hkc.class, "VideoMediaHeaderBox.java");
-        h = ba4Var.e(ba4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
-        n = ba4Var.e(ba4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
-        r = ba4Var.e(ba4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
-        ba4Var.e(ba4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
-        ba4Var.e(ba4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
+    /* JADX WARN: Type inference failed for: r2v3, types: [java.io.Serializable, long[]] */
+    public hkc(ni2 ni2Var, bkc bkcVar, ckc ckcVar, xl4 xl4Var) {
+        this.a = ni2Var;
+        this.b = bkcVar;
+        this.g = ckcVar;
+        this.h = xl4Var;
+        iv4 iv4Var = new iv4();
+        iv4Var.a = 0;
+        iv4Var.b = -1;
+        iv4Var.c = 0;
+        iv4Var.e = new long[16];
+        iv4Var.d = 15;
+        this.f = iv4Var;
+        this.i = -9223372036854775807L;
+        this.l = nlc.d;
+        this.j = -9223372036854775807L;
+        this.k = -9223372036854775807L;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = wve.f(byteBuffer);
-        this.f = new int[3];
-        for (int i = 0; i < 3; i++) {
-            this.f[i] = wve.f(byteBuffer);
+    public final void a(long j, long j2) {
+        final ni2 ni2Var = this.a;
+        we3 we3Var = (we3) ni2Var.c;
+        while (true) {
+            iv4 iv4Var = this.f;
+            int i = iv4Var.c;
+            if (i == 0) {
+                return;
+            }
+            if (i == 0) {
+                a95.m();
+                return;
+            }
+            long j3 = ((long[]) iv4Var.e)[iv4Var.a];
+            Long l = (Long) this.e.m(j3);
+            bkc bkcVar = this.b;
+            if (l != null && l.longValue() != this.m) {
+                this.m = l.longValue();
+                bkcVar.e(2);
+            }
+            xl4 xl4Var = this.h;
+            xl4Var.b(1000 * j3);
+            long j4 = this.m;
+            long a = xl4Var.a();
+            long j5 = xl4Var.h;
+            bkc bkcVar2 = this.b;
+            dz0 dz0Var = this.c;
+            int a2 = bkcVar2.a(j3, j, j2, j4, false, false, a, j5, dz0Var);
+            if (a2 != 5 && a2 != 4) {
+                this.g.a(j3, dz0Var.a);
+            }
+            final byte b = 0;
+            if (a2 == 0 || a2 == 1) {
+                this.j = j3;
+                boolean z = a2 == 0;
+                long i2 = iv4Var.i();
+                nlc nlcVar = (nlc) this.d.m(i2);
+                if (nlcVar != null && !nlcVar.equals(nlc.d) && !nlcVar.equals(this.l)) {
+                    this.l = nlcVar;
+                    iq4 iq4Var = new iq4();
+                    iq4Var.z = nlcVar.a;
+                    iq4Var.A = nlcVar.b;
+                    iq4Var.s = pj7.n("video/raw");
+                    ni2Var.b = new jq4(iq4Var);
+                    we3Var.j.execute(new fw2(ni2Var, nlcVar, (byte) 28));
+                }
+                long nanoTime = z ? System.nanoTime() : dz0Var.b;
+                r14 = bkcVar.e == 3 ? (byte) 0 : (byte) 1;
+                bkcVar.e = 3;
+                bkcVar.k.getClass();
+                bkcVar.g = mhc.T(SystemClock.elapsedRealtime());
+                if (r14 != 0 && we3Var.f != null) {
+                    we3Var.j.execute(new Runnable() { // from class: ve3
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b2 = b;
+                            ni2 ni2Var2 = ni2Var;
+                            switch (b2) {
+                                case 0:
+                                    ((we3) ni2Var2.c).i.onFirstFrameRendered();
+                                    break;
+                                default:
+                                    ((we3) ni2Var2.c).i.q();
+                                    break;
+                            }
+                        }
+                    });
+                }
+                jq4 jq4Var = (jq4) ni2Var.b;
+                we3Var.k.b(i2, nanoTime, jq4Var == null ? new jq4(new iq4()) : jq4Var, null);
+                dq6 dq6Var = (dq6) we3Var.d.remove();
+                dq6Var.c.S0(dq6Var.a, dq6Var.b, nanoTime);
+            } else if (a2 == 2 || a2 == 3) {
+                this.j = j3;
+                iv4Var.i();
+                we3Var.j.execute(new Runnable() { // from class: ve3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = r2;
+                        ni2 ni2Var2 = ni2Var;
+                        switch (b2) {
+                            case 0:
+                                ((we3) ni2Var2.c).i.onFirstFrameRendered();
+                                break;
+                            default:
+                                ((we3) ni2Var2.c).i.q();
+                                break;
+                        }
+                    }
+                });
+                dq6 dq6Var2 = (dq6) we3Var.d.remove();
+                gq6 gq6Var = dq6Var2.c;
+                op6 op6Var = dq6Var2.a;
+                int i3 = dq6Var2.b;
+                Trace.beginSection("dropVideoBuffer");
+                op6Var.c(i3);
+                Trace.endSection();
+                gq6Var.Y0(0, 1);
+            } else {
+                if (a2 != 4) {
+                    if (a2 == 5) {
+                        return;
+                    }
+                    rmb.g(String.valueOf(a2));
+                    return;
+                }
+                this.j = j3;
+            }
         }
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        yve.d(this.e, byteBuffer);
-        for (int i : this.f) {
-            yve.d(i, byteBuffer);
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return 12L;
-    }
-
-    public final String toString() {
-        d4d b = ba4.b(r, this, this);
-        ug9.a().getClass();
-        ug9.b(b);
-        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
-        pp1.r(ba4.b(h, this, this));
-        sb.append(this.e);
-        sb.append(";opcolor0=");
-        mi4 mi4Var = n;
-        pp1.r(ba4.b(mi4Var, this, this));
-        sb.append(this.f[0]);
-        sb.append(";opcolor1=");
-        pp1.r(ba4.b(mi4Var, this, this));
-        sb.append(this.f[1]);
-        sb.append(";opcolor2=");
-        pp1.r(ba4.b(mi4Var, this, this));
-        return mm9.k(sb, this.f[2], "]");
     }
 }

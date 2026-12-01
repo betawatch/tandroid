@@ -1,94 +1,97 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class s3b extends d0b {
-    public Paint[] r;
-    public final /* synthetic */ short s;
-    public final /* synthetic */ byte w;
+public final class s3b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ sy7 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ o51 h;
+    public final /* synthetic */ TextView n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public s3b(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public s3b(EditTextBoldCursor editTextBoldCursor, sy7 sy7Var, long j, boolean z, o51 o51Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = sy7Var;
+        this.e = j;
+        this.f = z;
+        this.h = o51Var;
+        this.n = textView;
     }
 
-    @Override // d0b
-    public final void a() {
-        int f;
-        float f2;
-        int i;
-        int i2;
-        c0b c0bVar = new c0b(this.s);
-        this.a = c0bVar;
-        c0bVar.N = nr7.p1;
-        int i3 = 0;
-        c0bVar.L = false;
-        c0bVar.G = false;
-        c0bVar.J = true;
-        c0bVar.H = true;
-        c0bVar.I = false;
-        c0bVar.m = true;
-        c0bVar.h = true;
-        byte b = this.w;
-        if (b == 1) {
-            c0bVar.k = gl.M(24.0f);
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0086  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00ac  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00be  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long j;
+        if (this.a) {
+            return;
         }
-        this.r = new Paint[b == 2 ? 40 : 20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i3 >= paintArr.length) {
-                break;
-            }
-            paintArr[i3] = new Paint(1);
-            if (b == 2) {
-                if (i3 >= 20) {
-                    f2 = (i3 - 20) / 19.0f;
-                    i = -1005568;
-                    i2 = -2062336;
-                } else if (i3 % 5 == 0) {
-                    f = -2340;
-                } else {
-                    f2 = i3 / 19.0f;
-                    i = -10645;
-                    i2 = -20165;
+        try {
+            j = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
+            try {
+                if (j > fg7.s1(dgc.t0).l4.A2.f()) {
+                    this.a = true;
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    j = fg7.s1(dgc.t0).l4.A2.f();
+                    editTextBoldCursor.setText(Long.toString(j));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    sy7 sy7Var = this.d;
+                    int i = -this.b;
+                    this.b = i;
+                    gl.B3(i, sy7Var, null);
                 }
-                f = yn2.f(f2, i, i2);
-            } else {
-                f = yn2.f(i3 / (this.r.length - 1), -371690, -14281);
+            } catch (Exception unused) {
+                this.a = true;
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                long j2 = this.e;
+                editTextBoldCursor3.setText(j2 <= 0 ? "" : Long.toString(j2));
+                EditTextBoldCursor editTextBoldCursor4 = this.c;
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.getText().length());
+                this.a = false;
+                if (!this.f) {
+                }
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.n;
+                if (j != 0) {
+                }
             }
-            this.r[i3].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-            i3++;
+        } catch (Exception unused2) {
+            j = 0;
         }
-        c0b c0bVar2 = this.a;
-        c0bVar2.l = new l22(this, (byte) 9);
-        c0bVar2.r = (byte) 17;
-        c0bVar2.s = (byte) 18;
-        c0bVar2.t = (byte) 19;
-        if (b == 2) {
-            c0bVar2.M = true;
-            c0bVar2.r = (byte) 9;
-            c0bVar2.s = (byte) 11;
-            c0bVar2.t = (byte) 13;
-            c0bVar2.o = 1.6f;
-            c0bVar2.x = (short) 1400;
-            c0bVar2.y = (short) 1600;
-            c0bVar2.K = true;
+        this.a = false;
+        if (!this.f) {
+            this.h.setEnabled(j > 0);
         }
-        c0bVar2.P = ctb.G6;
-        c0bVar2.c();
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.n;
+        if (j != 0) {
+            textView2.animate().alpha(0.0f).start();
+            this.n.setText("");
+            return;
+        }
+        textView2.animate().alpha(1.0f).start();
+        this.n.setText("≈" + ni0.h().e((long) ((j / 1000.0d) * fg7.s1(dgc.t0).l4.B3.i), "USD"));
     }
 
-    @Override // d0b
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

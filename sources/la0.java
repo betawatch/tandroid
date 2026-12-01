@@ -14,7 +14,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class la0 {
     public Object a;
@@ -43,7 +43,7 @@ public final class la0 {
         String str;
         h80 h80Var2;
         int i2;
-        ge1 e;
+        ge1 b;
         String str2;
         Integer num;
         la0 la0Var;
@@ -51,35 +51,35 @@ public final class la0 {
         final la0 la0Var2 = this;
         final db0 db0Var2 = db0Var;
         byte[] bArr2 = db0Var2.b;
-        ww9 ww9Var = (ww9) la0Var2.f;
-        gac a = ((hj7) la0Var2.b).a(db0Var2.a);
+        xw9 xw9Var = (xw9) la0Var2.f;
+        jac a = ((hj7) la0Var2.b).a(db0Var2.a);
         long j2 = 0;
         while (true) {
-            final byte b = 0;
-            if (!((Boolean) ww9Var.f(new ulb(la0Var2) { // from class: sfc
+            final byte b2 = 0;
+            if (!((Boolean) xw9Var.f(new vlb(la0Var2) { // from class: ufc
                 public final /* synthetic */ la0 b;
 
                 {
                     this.b = la0Var2;
                 }
 
-                @Override // ulb
-                public final Object n() {
+                @Override // vlb
+                public final Object j() {
                     Boolean bool;
-                    byte b2 = b;
+                    byte b3 = b2;
                     db0 db0Var3 = db0Var2;
                     la0 la0Var3 = this.b;
-                    switch (b2) {
+                    switch (b3) {
                         case 0:
-                            ww9 ww9Var2 = (ww9) la0Var3.c;
-                            SQLiteDatabase a2 = ww9Var2.a();
+                            xw9 xw9Var2 = (xw9) la0Var3.c;
+                            SQLiteDatabase a2 = xw9Var2.a();
                             a2.beginTransaction();
                             try {
-                                Long b3 = ww9.b(a2, db0Var3);
-                                if (b3 == null) {
+                                Long b4 = xw9.b(a2, db0Var3);
+                                if (b4 == null) {
                                     bool = Boolean.FALSE;
                                 } else {
-                                    Cursor rawQuery = ww9Var2.a().rawQuery("SELECT 1 FROM events WHERE context_id = ? LIMIT 1", new String[]{b3.toString()});
+                                    Cursor rawQuery = xw9Var2.a().rawQuery("SELECT 1 FROM events WHERE context_id = ? LIMIT 1", new String[]{b4.toString()});
                                     try {
                                         Boolean valueOf = Boolean.valueOf(rawQuery.moveToNext());
                                         rawQuery.close();
@@ -95,40 +95,40 @@ public final class la0 {
                                 a2.endTransaction();
                             }
                         default:
-                            ww9 ww9Var3 = (ww9) la0Var3.c;
-                            ww9Var3.getClass();
-                            return (Iterable) ww9Var3.c(new vc8(ww9Var3, db0Var3, (byte) 29));
+                            xw9 xw9Var3 = (xw9) la0Var3.c;
+                            xw9Var3.getClass();
+                            return (Iterable) xw9Var3.c(new wc8(xw9Var3, db0Var3, (byte) 29));
                     }
                 }
             })).booleanValue()) {
-                ww9Var.f(new bt0((Object) la0Var2, (Object) db0Var2, j2, (byte) 11));
+                xw9Var.f(new bt0((Object) la0Var2, (Object) db0Var2, j2, (byte) 11));
                 return;
             }
-            final byte b2 = 1;
-            Iterable iterable = (Iterable) ww9Var.f(new ulb(la0Var2) { // from class: sfc
+            final byte b3 = 1;
+            Iterable iterable = (Iterable) xw9Var.f(new vlb(la0Var2) { // from class: ufc
                 public final /* synthetic */ la0 b;
 
                 {
                     this.b = la0Var2;
                 }
 
-                @Override // ulb
-                public final Object n() {
+                @Override // vlb
+                public final Object j() {
                     Boolean bool;
-                    byte b22 = b2;
+                    byte b32 = b3;
                     db0 db0Var3 = db0Var2;
                     la0 la0Var3 = this.b;
-                    switch (b22) {
+                    switch (b32) {
                         case 0:
-                            ww9 ww9Var2 = (ww9) la0Var3.c;
-                            SQLiteDatabase a2 = ww9Var2.a();
+                            xw9 xw9Var2 = (xw9) la0Var3.c;
+                            SQLiteDatabase a2 = xw9Var2.a();
                             a2.beginTransaction();
                             try {
-                                Long b3 = ww9.b(a2, db0Var3);
-                                if (b3 == null) {
+                                Long b4 = xw9.b(a2, db0Var3);
+                                if (b4 == null) {
                                     bool = Boolean.FALSE;
                                 } else {
-                                    Cursor rawQuery = ww9Var2.a().rawQuery("SELECT 1 FROM events WHERE context_id = ? LIMIT 1", new String[]{b3.toString()});
+                                    Cursor rawQuery = xw9Var2.a().rawQuery("SELECT 1 FROM events WHERE context_id = ? LIMIT 1", new String[]{b4.toString()});
                                     try {
                                         Boolean valueOf = Boolean.valueOf(rawQuery.moveToNext());
                                         rawQuery.close();
@@ -144,9 +144,9 @@ public final class la0 {
                                 a2.endTransaction();
                             }
                         default:
-                            ww9 ww9Var3 = (ww9) la0Var3.c;
-                            ww9Var3.getClass();
-                            return (Iterable) ww9Var3.c(new vc8(ww9Var3, db0Var3, (byte) 29));
+                            xw9 xw9Var3 = (xw9) la0Var3.c;
+                            xw9Var3.getClass();
+                            return (Iterable) xw9Var3.c(new wc8(xw9Var3, db0Var3, (byte) 29));
                     }
                 }
             });
@@ -154,7 +154,7 @@ public final class la0 {
                 return;
             }
             if (a == null) {
-                mye.a(db0Var2, "Uploader", "Unknown backend for %s, deleting event batch for it...");
+                nye.a(db0Var2, "Uploader", "Unknown backend for %s, deleting event batch for it...");
                 h80Var2 = new h80(3, -1L);
                 bArr = bArr2;
                 j = j2;
@@ -165,24 +165,24 @@ public final class la0 {
                     arrayList.add(((qa0) it.next()).c);
                 }
                 if (bArr2 != null) {
-                    ww9 ww9Var2 = (ww9) la0Var2.i;
-                    Objects.requireNonNull(ww9Var2);
-                    kk2 kk2Var = (kk2) ww9Var.f(new rfc(ww9Var2, b));
+                    xw9 xw9Var2 = (xw9) la0Var2.i;
+                    Objects.requireNonNull(xw9Var2);
+                    kk2 kk2Var = (kk2) xw9Var.f(new tfc(xw9Var2, b2));
                     aa0 aa0Var = new aa0();
                     aa0Var.h = new HashMap();
                     aa0Var.f = Long.valueOf(((rk2) la0Var2.g).e());
                     aa0Var.g = Long.valueOf(((rk2) la0Var2.h).e());
                     aa0Var.a = "GDT_CLIENT_METRICS";
-                    w44 w44Var = new w44("proto");
+                    v44 v44Var = new v44("proto");
                     kk2Var.getClass();
-                    j19 j19Var = c19.a;
-                    j19Var.getClass();
+                    k19 k19Var = d19.a;
+                    k19Var.getClass();
                     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                     try {
-                        j19Var.b(kk2Var, byteArrayOutputStream);
+                        k19Var.b(kk2Var, byteArrayOutputStream);
                     } catch (IOException unused) {
                     }
-                    aa0Var.e = new s44(w44Var, byteArrayOutputStream.toByteArray());
+                    aa0Var.e = new r44(v44Var, byteArrayOutputStream.toByteArray());
                     arrayList.add(((he1) a).a(aa0Var.b()));
                 }
                 he1 he1Var = (he1) a;
@@ -205,9 +205,9 @@ public final class la0 {
                 ArrayList arrayList3 = new ArrayList();
                 for (Map.Entry entry : hashMap.entrySet()) {
                     ba0 ba0Var2 = (ba0) ((List) entry.getValue()).get(0);
-                    g39 g39Var = g39.a;
-                    long e2 = he1Var.f.e();
-                    long e3 = he1Var.e.e();
+                    h39 h39Var = h39.a;
+                    long e = he1Var.f.e();
+                    long e2 = he1Var.e.e();
                     j80 j80Var = new j80(new g80(Integer.valueOf(ba0Var2.b("sdk-version")), ba0Var2.a("model"), ba0Var2.a("hardware"), ba0Var2.a("device"), ba0Var2.a("product"), ba0Var2.a("os-uild"), ba0Var2.a("manufacturer"), ba0Var2.a("fingerprint"), ba0Var2.a("locale"), ba0Var2.a("country"), ba0Var2.a("mcc_mnc"), ba0Var2.a("application_build")));
                     try {
                         num = Integer.valueOf(Integer.parseInt((String) entry.getKey()));
@@ -218,24 +218,24 @@ public final class la0 {
                     }
                     ArrayList arrayList4 = new ArrayList();
                     for (ba0 ba0Var3 : (List) entry.getValue()) {
-                        s44 s44Var = ba0Var3.c;
+                        r44 r44Var = ba0Var3.c;
                         byte[] bArr3 = bArr2;
                         byte[] bArr4 = ba0Var3.j;
-                        w44 w44Var2 = s44Var.a;
-                        byte[] bArr5 = s44Var.b;
+                        v44 v44Var2 = r44Var.a;
+                        byte[] bArr5 = r44Var.b;
                         long j3 = j2;
-                        if (w44Var2.equals(new w44("proto"))) {
+                        if (v44Var2.equals(new v44("proto"))) {
                             la0Var = new la0();
                             la0Var.f = bArr5;
-                        } else if (w44Var2.equals(new w44("json"))) {
+                        } else if (v44Var2.equals(new v44("json"))) {
                             String str5 = new String(bArr5, Charset.forName("UTF-8"));
                             la0 la0Var3 = new la0();
                             la0Var3.g = str5;
                             la0Var = la0Var3;
                         } else {
-                            String c = mye.c("CctTransportBackend");
+                            String c = nye.c("CctTransportBackend");
                             if (Log.isLoggable(c, 5)) {
-                                Log.w(c, "Received event of unsupported encoding " + w44Var2 + ". Skipping...");
+                                Log.w(c, "Received event of unsupported encoding " + v44Var2 + ". Skipping...");
                             }
                             bArr2 = bArr3;
                             j2 = j3;
@@ -268,7 +268,7 @@ public final class la0 {
                                 str3 = str3.concat(" timezoneOffsetSeconds");
                             }
                             if (str3.isEmpty()) {
-                                qmb.g("Missing required properties:".concat(str3));
+                                rmb.g("Missing required properties:".concat(str3));
                                 return;
                             } else {
                                 arrayList4.add(new ma0(((Long) la0Var.a).longValue(), (Integer) la0Var.d, (k80) la0Var.e, ((Long) la0Var.b).longValue(), (byte[]) la0Var.f, (String) la0Var.g, ((Long) la0Var.c).longValue(), (pa0) la0Var.h, (da0) la0Var.i));
@@ -286,7 +286,7 @@ public final class la0 {
                         if (str3.isEmpty()) {
                         }
                     }
-                    arrayList3.add(new na0(e2, e3, j80Var, num, str2, arrayList4));
+                    arrayList3.add(new na0(e, e2, j80Var, num, str2, arrayList4));
                 }
                 bArr = bArr2;
                 j = j2;
@@ -311,34 +311,34 @@ public final class la0 {
                     str = null;
                 }
                 try {
-                    v07 v07Var = new v07(url, i80Var, str, false, (byte) 16);
+                    u07 u07Var = new u07(url, i80Var, str, false, (byte) 16);
                     fe1 fe1Var = new fe1((Object) he1Var, (byte) 0);
+                    u07 u07Var2 = u07Var;
                     int i4 = 5;
-                    v07 v07Var2 = v07Var;
                     do {
-                        e = fe1Var.e(v07Var2);
-                        URL url2 = (URL) e.c;
+                        b = fe1Var.b(u07Var2);
+                        URL url2 = (URL) b.c;
                         if (url2 != null) {
-                            mye.a(url2, "CctTransportBackend", "Following redirect to: %s");
-                            v07Var2 = new v07(url2, (i80) v07Var2.c, (String) v07Var2.d, false, (byte) 16);
+                            nye.a(url2, "CctTransportBackend", "Following redirect to: %s");
+                            u07Var2 = new u07(url2, (i80) u07Var2.c, (String) u07Var2.d, false, (byte) 16);
                         } else {
-                            v07Var2 = null;
+                            u07Var2 = null;
                         }
-                        if (v07Var2 == null) {
+                        if (u07Var2 == null) {
                             break;
                         } else {
                             i4--;
                         }
                     } while (i4 >= 1);
-                    int i5 = e.a;
+                    int i5 = b.a;
                     if (i5 == 200) {
-                        h80Var2 = new h80(1, e.b);
+                        h80Var2 = new h80(1, b.b);
                     } else {
                         h80Var = (i5 >= 500 || i5 == 404) ? new h80(2, -1L) : i5 == 400 ? new h80(4, -1L) : new h80(3, -1L);
                         h80Var2 = h80Var;
                     }
-                } catch (IOException e4) {
-                    mye.b("CctTransportBackend", "Could not make request to the backend", e4);
+                } catch (IOException e3) {
+                    nye.b("CctTransportBackend", "Could not make request to the backend", e3);
                     i2 = 2;
                     h80Var2 = new h80(2, -1L);
                 }
@@ -346,18 +346,18 @@ public final class la0 {
             i2 = 2;
             int i6 = h80Var2.a;
             if (i6 == i2) {
-                ww9Var.f(new xn1((Object) this, (Object) iterable, (Object) db0Var, j, (byte) 10));
-                ((vn3) this.d).F(db0Var, i + 1, true);
+                xw9Var.f(new xn1((Object) this, (Object) iterable, (Object) db0Var, j, (byte) 10));
+                ((un3) this.d).F(db0Var, i + 1, true);
                 return;
             }
             la0Var2 = this;
             db0Var2 = db0Var;
             j2 = j;
-            ww9Var.f(new t1a(la0Var2, iterable, (byte) 20));
+            xw9Var.f(new u1a(la0Var2, iterable, (byte) 20));
             if (i6 == 1) {
                 j2 = Math.max(j2, h80Var2.b);
                 if (bArr != null) {
-                    ww9Var.f(new yxb(la0Var2, (byte) 6));
+                    xw9Var.f(new lyb(la0Var2, (byte) 5));
                 }
             } else if (i6 == 4) {
                 HashMap hashMap2 = new HashMap();
@@ -370,7 +370,7 @@ public final class la0 {
                         hashMap2.put(str9, 1);
                     }
                 }
-                ww9Var.f(new t1a(la0Var2, hashMap2, (byte) 21));
+                xw9Var.f(new u1a(la0Var2, hashMap2, (byte) 21));
             }
             bArr2 = bArr;
         }

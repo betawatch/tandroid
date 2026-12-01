@@ -4,9 +4,9 @@ import android.os.Bundle;
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ld0 implements qhc, ed {
+public final /* synthetic */ class ld0 implements thc, ed {
     public final /* synthetic */ byte a;
     public final /* synthetic */ nd0 b;
 
@@ -15,16 +15,16 @@ public final /* synthetic */ class ld0 implements qhc, ed {
         this.b = nd0Var;
     }
 
-    @Override // qhc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        fdc fdcVar = (fdc) obj;
+    @Override // thc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        hdc hdcVar = (hdc) obj;
         final View view = (View) obj2;
         final nd0 nd0Var = this.b;
-        if (nd0Var.c.h(fdcVar)) {
+        if (nd0Var.c.h(hdcVar)) {
             return;
         }
-        int i = fdcVar.d;
-        if (i == 2 || fdcVar.a == 17) {
+        int i = hdcVar.d;
+        if (i == 2 || hdcVar.a == 17) {
             Bundle bundle = new Bundle();
             bundle.putLong("user_id", nd0Var.getUserConfig().e());
             bundle.putInt("chatMode", 5);
@@ -36,7 +36,7 @@ public final /* synthetic */ class ld0 implements qhc, ed {
         if (i == 1) {
             nd0Var.r = !nd0Var.r;
             nd0Var.b.g3.O(true);
-            nd0Var.Y(true);
+            nd0Var.Z(true);
             return;
         }
         if (i == 6) {
@@ -44,7 +44,7 @@ public final /* synthetic */ class ld0 implements qhc, ed {
             nd0Var.s = true;
             g51Var.h = true;
             nd0Var.b.g3.O(true);
-            nd0Var.Y(true);
+            nd0Var.Z(true);
             return;
         }
         final byte b2 = 0;
@@ -53,28 +53,28 @@ public final /* synthetic */ class ld0 implements qhc, ed {
             nd0Var.s = false;
             g51Var2.h = false;
             nd0Var.b.g3.O(true);
-            nd0Var.Y(true);
+            nd0Var.Z(true);
             return;
         }
         if (i == 3) {
             nd0Var.x = (byte) 0;
             nd0Var.b.g3.O(true);
-            nd0Var.Y(true);
+            nd0Var.Z(true);
             return;
         }
         if (i == 4) {
             nd0Var.x = (byte) 1;
             nd0Var.b.g3.O(true);
-            nd0Var.Y(true);
+            nd0Var.Z(true);
             return;
         }
         if (i == 5) {
             nd0Var.x = (byte) 2;
             nd0Var.b.g3.O(true);
-            nd0Var.Y(true);
+            nd0Var.Z(true);
         } else {
             if (i == 8) {
-                ij.x(nd0Var.getParentActivity(), ve6.M0(2131752796, null), ve6.M0(2131752798, null), nd0Var.F, new gj() { // from class: md0
+                ij.x(nd0Var.getParentActivity(), ue6.M0(2131752796, null), ue6.M0(2131752798, null), nd0Var.F, new gj() { // from class: md0
                     @Override // gj
                     public final void y(int i2, int i3, boolean z) {
                         byte b3 = b2;
@@ -83,13 +83,13 @@ public final /* synthetic */ class ld0 implements qhc, ed {
                         switch (b3) {
                             case 0:
                                 nd0Var2.F = i2;
-                                ((vpb) view2).w(ve6.Q(i2), true);
-                                nd0Var2.Y(true);
+                                ((xpb) view2).w(ue6.Q(i2), true);
+                                nd0Var2.Z(true);
                                 break;
                             default:
                                 nd0Var2.G = i2;
-                                ((vpb) view2).w(ve6.Q(i2), true);
-                                nd0Var2.Y(true);
+                                ((xpb) view2).w(ue6.Q(i2), true);
+                                nd0Var2.Z(true);
                                 break;
                         }
                     }
@@ -97,7 +97,7 @@ public final /* synthetic */ class ld0 implements qhc, ed {
                 return;
             }
             if (i == 9) {
-                ij.x(nd0Var.getParentActivity(), ve6.M0(2131752799, null), ve6.M0(2131752798, null), nd0Var.G, new gj() { // from class: md0
+                ij.x(nd0Var.getParentActivity(), ue6.M0(2131752799, null), ue6.M0(2131752798, null), nd0Var.G, new gj() { // from class: md0
                     @Override // gj
                     public final void y(int i2, int i3, boolean z) {
                         byte b3 = b;
@@ -106,13 +106,13 @@ public final /* synthetic */ class ld0 implements qhc, ed {
                         switch (b3) {
                             case 0:
                                 nd0Var2.F = i2;
-                                ((vpb) view2).w(ve6.Q(i2), true);
-                                nd0Var2.Y(true);
+                                ((xpb) view2).w(ue6.Q(i2), true);
+                                nd0Var2.Z(true);
                                 break;
                             default:
                                 nd0Var2.G = i2;
-                                ((vpb) view2).w(ve6.Q(i2), true);
-                                nd0Var2.Y(true);
+                                ((xpb) view2).w(ue6.Q(i2), true);
+                                nd0Var2.Z(true);
                                 break;
                         }
                     }
@@ -120,8 +120,8 @@ public final /* synthetic */ class ld0 implements qhc, ed {
             } else if (i == 10) {
                 boolean z = !nd0Var.w;
                 nd0Var.w = z;
-                ((zpb) view).setChecked(z);
-                nd0Var.Y(true);
+                ((bqb) view).setChecked(z);
+                nd0Var.Z(true);
             }
         }
     }
@@ -132,7 +132,7 @@ public final /* synthetic */ class ld0 implements qhc, ed {
         nd0 nd0Var = this.b;
         switch (b) {
             case 1:
-                nd0Var.b0();
+                nd0Var.c0();
                 break;
             default:
                 nd0Var.finishFragment();

@@ -1,6 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wbe extends sxe {
+public final class wbe extends xxe {
+    private static final wbe zzj;
+    private static volatile m6f zzk;
+    private int zzc;
+    private float zzd;
+    private float zze;
+    private float zzf;
+    private float zzg;
+    private float zzh;
+    private float zzi;
+
+    static {
+        wbe wbeVar = new wbe();
+        zzj = wbeVar;
+        xxe.g(wbe.class, wbeVar);
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, m6f] */
+    @Override // xxe
+    public final Object d(int i) {
+        m6f m6fVar;
+        switch (vce.a[i - 1]) {
+            case 1:
+                return new wbe();
+            case 2:
+                return new jbe(zzj);
+            case 3:
+                return new b7f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+            case 4:
+                return zzj;
+            case 5:
+                m6f m6fVar2 = zzk;
+                if (m6fVar2 != null) {
+                    return m6fVar2;
+                }
+                synchronized (wbe.class) {
+                    m6f m6fVar3 = zzk;
+                    m6fVar = m6fVar3;
+                    if (m6fVar3 == null) {
+                        ?? sxeVar = new sxe();
+                        zzk = sxeVar;
+                        m6fVar = sxeVar;
+                    }
+                }
+                return m6fVar;
+            case 6:
+                return (byte) 1;
+            default:
+                u5d.b();
+            case 7:
+                return null;
+        }
+    }
 }

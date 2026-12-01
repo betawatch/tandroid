@@ -2,47 +2,65 @@
 
 import android.os.Bundle;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class gz6 {
-    public ArrayList a;
+    public static final gz6 c = new gz6(new Bundle(), null);
+    public final Bundle a;
+    public List b;
 
-    public gz6(ArrayList arrayList) {
-        this.a = arrayList;
+    public gz6(Bundle bundle, ArrayList arrayList) {
+        this.a = bundle;
+        this.b = arrayList;
     }
 
-    public final void a(ArrayList arrayList) {
-        if (arrayList.isEmpty()) {
-            return;
+    public static gz6 b(Bundle bundle) {
+        if (bundle != null) {
+            return new gz6(bundle, null);
         }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str = (String) obj;
-            if (str == null) {
-                ue6.j("category must not be null");
-                return;
-            }
-            ArrayList arrayList2 = this.a;
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                this.a = arrayList2;
-            }
-            if (!arrayList2.contains(str)) {
-                this.a.add(str);
+        return null;
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
+            this.b = stringArrayList;
+            if (stringArrayList == null || stringArrayList.isEmpty()) {
+                this.b = Collections.EMPTY_LIST;
             }
         }
     }
 
-    public final hz6 b() {
-        if (this.a == null) {
-            return hz6.c;
+    public final ArrayList c() {
+        a();
+        return new ArrayList(this.b);
+    }
+
+    public final boolean d() {
+        a();
+        return this.b.isEmpty();
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gz6)) {
+            return false;
         }
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("controlCategories", this.a);
-        return new hz6(bundle, this.a);
+        gz6 gz6Var = (gz6) obj;
+        a();
+        gz6Var.a();
+        return this.b.equals(gz6Var.b);
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode();
+    }
+
+    public final String toString() {
+        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
     }
 }

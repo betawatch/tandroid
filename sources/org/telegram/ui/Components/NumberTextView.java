@@ -11,7 +11,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public class NumberTextView extends View {
     public final ArrayList a;
@@ -75,8 +75,8 @@ public class NumberTextView extends View {
         arrayList2.clear();
         if (this.h) {
             Locale locale = Locale.US;
-            valueOf = mm9.j(this.f, "#");
-            valueOf2 = mm9.j(i, "#");
+            valueOf = nm9.j(this.f, "#");
+            valueOf2 = nm9.j(i, "#");
         } else {
             Locale locale2 = Locale.US;
             valueOf = String.valueOf(this.f);
@@ -121,7 +121,7 @@ public class NumberTextView extends View {
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z2 ? -1.0f : 1.0f, f3);
             this.d = ofFloat;
             ofFloat.setDuration(this.h ? 180L : 150L);
-            this.d.addListener(new gd5((Object) this, (byte) 22));
+            this.d.addListener(new fd5((Object) this, (byte) 22));
             this.d.start();
         }
         invalidate();
@@ -180,7 +180,7 @@ public class NumberTextView extends View {
                         canvas.translate(0.0f, this.e * M);
                     }
                 } else {
-                    textPaint.setAlpha(nr7.d4);
+                    textPaint.setAlpha(or7.d4);
                 }
             } else if (f3 < 0.0f) {
                 if (staticLayout != null) {
@@ -195,11 +195,11 @@ public class NumberTextView extends View {
                         textPaint.setAlpha((int) ((this.e + 1.0f) * 255.0f));
                         canvas.translate(0.0f, this.e * M);
                     } else {
-                        textPaint.setAlpha(nr7.d4);
+                        textPaint.setAlpha(or7.d4);
                     }
                 }
             } else if (staticLayout2 != null) {
-                textPaint.setAlpha(nr7.d4);
+                textPaint.setAlpha(or7.d4);
             }
             if (staticLayout2 != null) {
                 staticLayout2.draw(canvas);
@@ -245,6 +245,6 @@ public class NumberTextView extends View {
         a(this.f, false);
     }
 
-    public void setOnTextWidthProgressChangedListener(pu7 pu7Var) {
+    public void setOnTextWidthProgressChangedListener(qu7 qu7Var) {
     }
 }

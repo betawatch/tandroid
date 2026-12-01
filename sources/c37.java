@@ -1,10 +1,19 @@
 // default package
 
-import android.os.Handler;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class c37 {
-    public Handler a;
-    public d37 b;
+public interface c37 {
+    void O(int i, y27 y27Var, od6 od6Var, mw6 mw6Var, int i2);
+
+    void j(int i, y27 y27Var, mw6 mw6Var);
+
+    void k(int i, y27 y27Var, mw6 mw6Var);
+
+    void s(int i, y27 y27Var, od6 od6Var, mw6 mw6Var);
+
+    void u(int i, y27 y27Var, od6 od6Var, mw6 mw6Var);
+
+    void w(int i, y27 y27Var, od6 od6Var, mw6 mw6Var, IOException iOException, boolean z);
 }

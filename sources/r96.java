@@ -8,20 +8,20 @@ import android.text.style.CharacterStyle;
 import android.text.style.ClickableSpan;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class r96 extends dra {
-    public final ysb N0;
+public final class r96 extends era {
+    public final atb N0;
     public final q96 O0;
     public u96 P0;
 
-    public r96(Context context, ysb ysbVar) {
+    public r96(Context context, atb atbVar) {
         super(context);
         this.O0 = new q96(this);
-        this.N0 = ysbVar;
+        this.N0 = atbVar;
     }
 
-    @Override // dra, android.view.View
+    @Override // era, android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         canvas.save();
@@ -34,7 +34,7 @@ public final class r96 extends dra {
 
     /* JADX WARN: Removed duplicated region for block: B:25:0x00b4  */
     /* JADX WARN: Removed duplicated region for block: B:37:0x00d4  */
-    @Override // dra, android.view.View
+    @Override // era, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */

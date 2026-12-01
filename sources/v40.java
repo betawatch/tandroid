@@ -8,20 +8,20 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class v40 implements okb {
+public final /* synthetic */ class v40 implements pkb {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ v40(byte b) {
         this.a = b;
     }
 
-    @Override // okb
+    @Override // pkb
     public final Object get() {
         switch (this.a) {
             case 0:
-                return Boolean.valueOf(Build.VERSION.SDK_INT > 37 && Objects.equals(jhc.J("persist.audio.compressed_offload_implicit_aac"), "false"));
+                return Boolean.valueOf(Build.VERSION.SDK_INT > 37 && Objects.equals(mhc.J("persist.audio.compressed_offload_implicit_aac"), "false"));
             case 1:
                 ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor();
                 if (newSingleThreadExecutor instanceof mk7) {
@@ -33,13 +33,13 @@ public final /* synthetic */ class v40 implements okb {
                 td3.i.nextBytes(bArr);
                 return Base64.encodeToString(bArr, 10);
             case 3:
-                return new kd3(new mf0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, he9.h);
+                return new kd3(new mf0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, ie9.h);
             case 4:
-                String J = jhc.J("ro.vendor.api_level");
+                String J = mhc.J("ro.vendor.api_level");
                 if (J == null) {
                     J = "";
                 }
-                return vve.f(J);
+                return wve.f(J);
             case 5:
                 Resources system = Resources.getSystem();
                 int i = system.getDisplayMetrics().widthPixels;
@@ -52,7 +52,7 @@ public final /* synthetic */ class v40 implements okb {
                 try {
                     return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
                 } catch (Exception e) {
-                    vka.k(e);
+                    wka.k(e);
                     return null;
                 }
             default:

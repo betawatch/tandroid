@@ -2,15 +2,15 @@
 
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class yq1 extends nl0 {
     public final /* synthetic */ byte s;
     public final /* synthetic */ ov1 w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yq1(ov1 ov1Var, ysb ysbVar, int i, byte b) {
-        super(i, ysbVar);
+    public /* synthetic */ yq1(ov1 ov1Var, atb atbVar, int i, byte b) {
+        super(i, atbVar);
         this.s = b;
         this.w = ov1Var;
     }
@@ -24,8 +24,8 @@ public final class yq1 extends nl0 {
         switch (b) {
             case 0:
                 i = ((e) ov1Var).currentAccount;
-                if (!hzd.d(i, ov1Var.Da)) {
-                    return yn2.o(ov1Var.getThemedColor(ctb.Je), nr7.d4);
+                if (!izd.d(i, ov1Var.Da)) {
+                    return yn2.o(ov1Var.getThemedColor(etb.Je), or7.d4);
                 }
                 mv1 mv1Var = ov1Var.Da;
                 if (mv1Var == null || mv1Var.b()) {
@@ -33,13 +33,13 @@ public final class yq1 extends nl0 {
                     return this.d;
                 }
                 a();
-                return yn2.o(this.d, nr7.s3);
+                return yn2.o(this.d, or7.s3);
             case 1:
                 return ov1Var.x.K1();
             default:
                 i2 = ((e) ov1Var).currentAccount;
-                if (!hzd.d(i2, ov1Var.Da)) {
-                    return yn2.o(ov1Var.getThemedColor(ctb.d6), nr7.d4);
+                if (!izd.d(i2, ov1Var.Da)) {
+                    return yn2.o(ov1Var.getThemedColor(etb.d6), or7.d4);
                 }
                 mv1 mv1Var2 = ov1Var.Da;
                 if (mv1Var2 == null || mv1Var2.b()) {
@@ -47,7 +47,7 @@ public final class yq1 extends nl0 {
                     return this.d;
                 }
                 a();
-                return yn2.o(this.d, nr7.s3);
+                return yn2.o(this.d, or7.s3);
         }
     }
 

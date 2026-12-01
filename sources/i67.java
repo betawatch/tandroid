@@ -1,185 +1,129 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.SubMenu;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class i67 extends xo implements Menu {
-    public final k57 c;
+public final class i67 implements u53 {
+    public static final ns2 b = new ns2(new p51(new b41((byte) 14), co7.b), new p51(new b41((byte) 15), co7.c));
+    public final ArrayList a = new ArrayList();
 
-    public i67(Context context, k57 k57Var) {
-        super(context);
-        if (k57Var != null) {
-            this.c = k57Var;
-        } else {
-            ue6.j("Wrapped Object can not be null.");
-            throw null;
-        }
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(CharSequence charSequence) {
-        return f(this.c.a(0, 0, 0, charSequence));
-    }
-
-    @Override // android.view.Menu
-    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
-        MenuItem[] menuItemArr2 = menuItemArr != null ? new MenuItem[menuItemArr.length] : null;
-        int addIntentOptions = this.c.addIntentOptions(i, i2, i3, componentName, intentArr, intent, i4, menuItemArr2);
-        if (menuItemArr2 != null) {
-            int length = menuItemArr2.length;
-            for (int i5 = 0; i5 < length; i5++) {
-                menuItemArr[i5] = f(menuItemArr2[i5]);
+    @Override // u53
+    public final long a(long j) {
+        int i = 0;
+        long j2 = -9223372036854775807L;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            long j3 = ((v53) arrayList.get(i)).b;
+            long j4 = ((v53) arrayList.get(i)).d;
+            if (j < j3) {
+                j2 = j2 == -9223372036854775807L ? j3 : Math.min(j2, j3);
+            } else {
+                if (j < j4) {
+                    j2 = j2 == -9223372036854775807L ? j4 : Math.min(j2, j4);
+                }
+                i++;
             }
         }
-        return addIntentOptions;
+        if (j2 != -9223372036854775807L) {
+            return j2;
+        }
+        return Long.MIN_VALUE;
     }
 
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(CharSequence charSequence) {
-        return this.c.addSubMenu(0, 0, 0, charSequence);
+    @Override // u53
+    public final boolean b(v53 v53Var, long j) {
+        long j2 = v53Var.b;
+        y1f.f(j2 != -9223372036854775807L);
+        y1f.f(v53Var.c != -9223372036854775807L);
+        boolean z = j2 <= j && j < v53Var.d;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (j2 >= ((v53) arrayList.get(size)).b) {
+                arrayList.add(size + 1, v53Var);
+                return z;
+            }
+        }
+        arrayList.add(0, v53Var);
+        return z;
     }
 
-    @Override // android.view.Menu
+    @Override // u53
+    public final or5 c(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j >= ((v53) arrayList.get(0)).b) {
+                ArrayList arrayList2 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    v53 v53Var = (v53) arrayList.get(i);
+                    if (j >= v53Var.b && j < v53Var.d) {
+                        arrayList2.add(v53Var);
+                    }
+                    if (j < v53Var.b) {
+                        break;
+                    }
+                }
+                de9 w = or5.w(b, arrayList2);
+                lr5 p = or5.p();
+                for (int i2 = 0; i2 < w.d; i2++) {
+                    p.d(((v53) w.get(i2)).a);
+                }
+                return p.f();
+            }
+        }
+        mr5 mr5Var = or5.b;
+        return de9.e;
+    }
+
+    @Override // u53
     public final void clear() {
-        uqa uqaVar = (uqa) this.b;
-        if (uqaVar != null) {
-            uqaVar.clear();
+        this.a.clear();
+    }
+
+    @Override // u53
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            return -9223372036854775807L;
         }
-        this.c.clear();
-    }
-
-    @Override // android.view.Menu
-    public final void close() {
-        this.c.close();
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem findItem(int i) {
-        return f(this.c.findItem(i));
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem getItem(int i) {
-        return f(this.c.getItem(i));
-    }
-
-    @Override // android.view.Menu
-    public final boolean hasVisibleItems() {
-        return this.c.hasVisibleItems();
-    }
-
-    @Override // android.view.Menu
-    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
-        return this.c.isShortcutKey(i, keyEvent);
-    }
-
-    @Override // android.view.Menu
-    public final boolean performIdentifierAction(int i, int i2) {
-        return this.c.performIdentifierAction(i, i2);
-    }
-
-    @Override // android.view.Menu
-    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
-        return this.c.performShortcut(i, keyEvent, i2);
-    }
-
-    @Override // android.view.Menu
-    public final void removeGroup(int i) {
-        if (((uqa) this.b) != null) {
-            int i2 = 0;
-            while (true) {
-                uqa uqaVar = (uqa) this.b;
-                if (i2 >= uqaVar.c) {
+        if (j < ((v53) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        long j2 = ((v53) arrayList.get(0)).b;
+        for (int i = 0; i < arrayList.size(); i++) {
+            long j3 = ((v53) arrayList.get(i)).b;
+            long j4 = ((v53) arrayList.get(i)).d;
+            if (j4 > j) {
+                if (j3 > j) {
                     break;
                 }
-                if (((wkb) uqaVar.f(i2)).getGroupId() == i) {
-                    ((uqa) this.b).g(i2);
-                    i2--;
-                }
-                i2++;
+                j2 = Math.max(j2, j3);
+            } else {
+                j2 = Math.max(j2, j4);
             }
         }
-        this.c.removeGroup(i);
+        return j2;
     }
 
-    @Override // android.view.Menu
-    public final void removeItem(int i) {
-        if (((uqa) this.b) != null) {
-            int i2 = 0;
-            while (true) {
-                uqa uqaVar = (uqa) this.b;
-                if (i2 >= uqaVar.c) {
-                    break;
-                }
-                if (((wkb) uqaVar.f(i2)).getItemId() == i) {
-                    ((uqa) this.b).g(i2);
-                    break;
-                }
-                i2++;
+    @Override // u53
+    public final void e(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                return;
             }
+            long j2 = ((v53) arrayList.get(i)).b;
+            if (j > j2 && j > ((v53) arrayList.get(i)).d) {
+                arrayList.remove(i);
+                i--;
+            } else if (j < j2) {
+                return;
+            }
+            i++;
         }
-        this.c.removeItem(i);
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupCheckable(int i, boolean z, boolean z2) {
-        this.c.setGroupCheckable(i, z, z2);
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupEnabled(int i, boolean z) {
-        this.c.setGroupEnabled(i, z);
-    }
-
-    @Override // android.view.Menu
-    public final void setGroupVisible(int i, boolean z) {
-        this.c.setGroupVisible(i, z);
-    }
-
-    @Override // android.view.Menu
-    public final void setQwertyMode(boolean z) {
-        this.c.setQwertyMode(z);
-    }
-
-    @Override // android.view.Menu
-    public final int size() {
-        return this.c.f.size();
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i) {
-        return this.c.addSubMenu(i);
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
-        return this.c.addSubMenu(i, i2, i3, charSequence);
-    }
-
-    @Override // android.view.Menu
-    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
-        return this.c.addSubMenu(i, i2, i3, i4);
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i) {
-        return f(this.c.add(i));
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
-        return f(this.c.a(i, i2, i3, charSequence));
-    }
-
-    @Override // android.view.Menu
-    public final MenuItem add(int i, int i2, int i3, int i4) {
-        return f(this.c.add(i, i2, i3, i4));
     }
 }

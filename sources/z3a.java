@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class z3a {
-    public final long a;
-    public final int b;
+public interface z3a extends u3a {
+    long a();
 
-    public z3a(long j, int i) {
-        this.a = j;
-        this.b = i;
-    }
+    long b();
+
+    long f(long j);
+
+    int g();
 }

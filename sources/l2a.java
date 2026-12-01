@@ -2,33 +2,35 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class l2a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q2a b;
-    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
+    public final /* synthetic */ r2a b;
+    public final /* synthetic */ TLRPC.EncryptedChat c;
 
-    public /* synthetic */ l2a(q2a q2aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
+    public /* synthetic */ l2a(r2a r2aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
         this.a = b;
-        this.b = q2aVar;
-        this.c = tL_encryptedChatDiscarded;
+        this.b = r2aVar;
+        this.c = encryptedChat;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
-        q2a q2aVar = this.b;
+        TLRPC.EncryptedChat encryptedChat = this.c;
+        r2a r2aVar = this.b;
         switch (b) {
             case 0:
-                q2aVar.getMessagesController().f4(tL_encryptedChatDiscarded, false);
-                q2aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
+                r2aVar.getNotificationCenter().k(36, encryptedChat);
+                r2aVar.w(encryptedChat, null);
+                break;
+            case 1:
+                r2aVar.getNotificationCenter().k(36, encryptedChat);
+                r2aVar.w(encryptedChat, null);
                 break;
             default:
-                q2aVar.getMessagesController().f4(tL_encryptedChatDiscarded, false);
-                q2aVar.getMessagesStorage().X1(tL_encryptedChatDiscarded);
-                q2aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
+                r2aVar.getNotificationCenter().k(36, encryptedChat);
                 break;
         }
     }

@@ -1,21 +1,42 @@
 // default package
 
-import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface ybd {
-    void A1(zt2 zt2Var, yn ynVar, boolean z);
+public final class ybd extends s25 {
+    @Override // sg0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
+        return queryLocalInterface instanceof idd ? (idd) queryLocalInterface : new idd(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
+    }
 
-    void I0(int i);
+    @Override // sg0
+    public final ga4[] f() {
+        return lod.c;
+    }
 
-    void J(Bundle bundle);
+    @Override // sg0
+    public final int i() {
+        return 253600000;
+    }
 
-    void K1();
+    @Override // sg0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    }
 
-    void a();
+    @Override // sg0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.notification.service.START";
+    }
 
-    ug0 c(ug0 ug0Var);
-
-    boolean p1();
+    @Override // sg0
+    public final boolean p() {
+        return true;
+    }
 }

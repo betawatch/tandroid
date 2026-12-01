@@ -1,53 +1,44 @@
 // default package
 
-import com.google.android.gms.cast.MediaError;
-import java.util.ArrayList;
+import android.app.RemoteInput;
+import android.os.Build;
+import android.os.Bundle;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class ne9 {
-    public void a() {
+public final class ne9 {
+    public final String a;
+    public final Bundle b;
+    public final HashSet c;
+
+    public ne9(String str, Bundle bundle, HashSet hashSet) {
+        this.a = str;
+        this.b = bundle;
+        this.c = hashSet;
     }
 
-    public void c() {
-    }
-
-    public void d() {
-    }
-
-    public void e() {
-    }
-
-    public void f() {
-    }
-
-    public void g() {
-    }
-
-    public void o() {
-    }
-
-    public void b(MediaError mediaError) {
-    }
-
-    public void i(int[] iArr) {
-    }
-
-    public void k(jx6[] jx6VarArr) {
-    }
-
-    public void l(int[] iArr) {
-    }
-
-    public void n(int[] iArr) {
-    }
-
-    public void j(int[] iArr, int i) {
-    }
-
-    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
-    }
-
-    public void h(String str, long j, int i, long j2, long j3) {
+    public static RemoteInput[] a(ne9[] ne9VarArr) {
+        if (ne9VarArr == null) {
+            return null;
+        }
+        RemoteInput[] remoteInputArr = new RemoteInput[ne9VarArr.length];
+        for (int i = 0; i < ne9VarArr.length; i++) {
+            ne9 ne9Var = ne9VarArr[i];
+            ne9Var.getClass();
+            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(ne9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(ne9Var.b);
+            if (Build.VERSION.SDK_INT >= 26) {
+                Iterator it = ne9Var.c.iterator();
+                while (it.hasNext()) {
+                    t00.j(addExtras, (String) it.next());
+                }
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                qr.s(addExtras);
+            }
+            remoteInputArr[i] = addExtras.build();
+        }
+        return remoteInputArr;
     }
 }

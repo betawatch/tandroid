@@ -1,102 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class zje implements jle {
-    public final a2e a;
-    public final jgd b;
+public final class zje implements hv7 {
+    public static final zje a = new zje();
 
-    public zje(jgd jgdVar, a2e a2eVar) {
-        rmd rmdVar = k8e.a;
-        this.b = jgdVar;
-        this.a = a2eVar;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
     }
 
-    @Override // jle
-    public final void a(Object obj, byte[] bArr, int i, int i2, vo6 vo6Var) {
-        lce lceVar = (lce) obj;
-        if (lceVar.zzc == qoe.f) {
-            lceVar.zzc = qoe.b();
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // jle
-    public final boolean b(lce lceVar, lce lceVar2) {
-        return lceVar.zzc.equals(lceVar2.zzc);
-    }
-
-    @Override // jle
-    public final void c(Object obj, ac9 ac9Var) {
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // jle
-    public final int d(lce lceVar) {
-        return lceVar.zzc.hashCode();
-    }
-
-    @Override // jle
-    public final boolean e(Object obj) {
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // jle
-    public final int f(lce lceVar) {
-        qoe qoeVar = lceVar.zzc;
-        int i = qoeVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < qoeVar.a; i3++) {
-            int i4 = qoeVar.b[i3] >>> 3;
-            i5e i5eVar = (i5e) qoeVar.c[i3];
-            int b = l6e.b(8) << 1;
-            int b2 = l6e.b(i4) + l6e.b(16);
-            int b3 = l6e.b(24);
-            int j = i5eVar.j();
-            i2 += b + b2 + nsb.g(j, j, b3);
-        }
-        qoeVar.d = i2;
-        return i2;
-    }
-
-    @Override // jle
-    public final lce zze() {
-        a2e a2eVar = this.a;
-        if (a2eVar instanceof lce) {
-            return (lce) ((lce) a2eVar).d(4);
-        }
-        nae naeVar = (nae) ((lce) a2eVar).d(5);
-        boolean m = naeVar.b.m();
-        lce lceVar = naeVar.b;
-        if (!m) {
-            return lceVar;
-        }
-        lceVar.getClass();
-        rke.c.a(lceVar.getClass()).zzf(lceVar);
-        lceVar.j();
-        return naeVar.b;
-    }
-
-    @Override // jle
-    public final void zzf(Object obj) {
-        this.b.getClass();
-        qoe qoeVar = ((lce) obj).zzc;
-        if (qoeVar.e) {
-            qoeVar.e = false;
-        }
-        rmd rmdVar = k8e.a;
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // jle
-    public final void zzg(Object obj, Object obj2) {
-        xle.o(obj, obj2);
+        throw null;
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class zj2 implements xra {
+public final class zj2 implements yra {
     public final /* synthetic */ xj2 a;
     public final /* synthetic */ bk2 b;
 
@@ -11,15 +11,15 @@ public final class zj2 implements xra {
         this.a = xj2Var;
     }
 
-    @Override // xra
-    public final void j(int i) {
+    @Override // yra
+    public final void l(int i) {
         bk2 bk2Var = this.b;
         bk2Var.p1 = i;
         bk2Var.z0(true);
     }
 
-    @Override // xra
-    public final void m() {
+    @Override // yra
+    public final void n() {
         int measuredHeight = this.b.j1.getMeasuredHeight();
         xj2 xj2Var = this.a;
         xj2Var.z(0 - xj2Var.getScrollX(), measuredHeight - xj2Var.getScrollY(), false);

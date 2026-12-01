@@ -1,43 +1,47 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class apc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ spc b;
-    public final /* synthetic */ VoIPService c;
+public final class apc implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ cpc c;
 
-    public /* synthetic */ apc(spc spcVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = spcVar;
-        this.c = voIPService;
+    public apc(cpc cpcVar, float f, float f2) {
+        this.c = cpcVar;
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        spc spcVar = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new cpc(spcVar, (byte) 8));
-                int i = spcVar.M;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    break;
-                }
-                break;
-            default:
-                gl.d3(new cpc(spcVar, (byte) 10));
-                int i2 = spcVar.M;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    break;
-                }
-                break;
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        cpc cpcVar = this.c;
+        if (cpcVar.Q) {
+            cpcVar.N = false;
+            cpcVar.requestLayout();
+            return false;
         }
+        ValueAnimator valueAnimator = cpcVar.e0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(cpcVar.K, 0.0f);
+        cpcVar.e0 = ofFloat;
+        ofFloat.addUpdateListener(cpcVar.f0);
+        cpcVar.e0.setDuration(300L);
+        cpcVar.e0.start();
+        float measuredWidth = this.a - ((cpcVar.getMeasuredWidth() - (cpcVar.getMeasuredWidth() * 0.23f)) / 2.0f);
+        float measuredHeight = this.b - ((cpcVar.getMeasuredHeight() - (cpcVar.getMeasuredHeight() * 0.23f)) / 2.0f);
+        cpcVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        cpcVar.setTranslationX(measuredWidth);
+        cpcVar.setTranslationY(measuredHeight);
+        cpcVar.setScaleX(0.23f);
+        cpcVar.setScaleY(0.23f);
+        cpcVar.animate().setListener(null).cancel();
+        cpcVar.animate().setListener(new reb(this, (byte) 20)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(q53.f).start();
+        return false;
     }
 }

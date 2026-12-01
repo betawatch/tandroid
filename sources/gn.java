@@ -23,7 +23,7 @@ import android.view.View;
 import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public class gn extends Drawable {
     public static final LinearInterpolator d0 = new LinearInterpolator();
@@ -96,7 +96,7 @@ public class gn extends Drawable {
         this.y = -1.0f;
         this.z = 0.3f;
         this.B = 0.0f;
-        this.C = nr7.d4;
+        this.C = or7.d4;
         this.D = new Rect();
         this.T = true;
         this.U = true;
@@ -275,7 +275,7 @@ public class gn extends Drawable {
             RectF rectF = gl.P;
             rectF.set(rect);
             rectF.right -= this.O;
-            canvas.saveLayerAlpha(rectF, nr7.d4, 31);
+            canvas.saveLayerAlpha(rectF, or7.d4, 31);
         }
         canvas.save();
         canvas.translate(rect.left, rect.top);
@@ -528,13 +528,13 @@ public class gn extends Drawable {
 
     public final void k(en enVar, CharSequence charSequence, int i, int i2) {
         if (!this.H || charSequence.length() <= 1) {
-            enVar.e(charSequence);
+            enVar.b(charSequence);
             return;
         }
         int i3 = 0;
         while (i3 < charSequence.length()) {
             int i4 = i3 + 1;
-            enVar.e(charSequence.subSequence(i3, i4));
+            enVar.b(charSequence.subSequence(i3, i4));
             i3 = i4;
         }
     }
@@ -603,7 +603,7 @@ public class gn extends Drawable {
 
     /* JADX WARN: Code restructure failed: missing block: B:75:0x00ea, code lost:
     
-        r0.e(r13.subSequence(0, r8));
+        r0.b(r13.subSequence(0, r8));
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -711,7 +711,7 @@ public class gn extends Drawable {
             }
 
             @Override // en
-            public final void e(CharSequence charSequence3) {
+            public final void b(CharSequence charSequence3) {
                 byte b3 = b;
                 ArrayList arrayList3 = arrayList;
                 int i6 = i5;
@@ -740,7 +740,7 @@ public class gn extends Drawable {
             }
 
             @Override // en
-            public final void e(CharSequence charSequence3) {
+            public final void b(CharSequence charSequence3) {
                 byte b3 = b2;
                 ArrayList arrayList3 = arrayList2;
                 int i6 = i5;
@@ -795,7 +795,7 @@ public class gn extends Drawable {
             if (length < charSequence4.length()) {
                 CharSequence subSequence = charSequence4.subSequence(length, charSequence4.length());
                 charSequence4.length();
-                zmVar.e(subSequence);
+                zmVar.b(subSequence);
             }
         } else if (this.F) {
             int min2 = Math.min(charSequence4.length(), charSequence3.length());
@@ -834,9 +834,9 @@ public class gn extends Drawable {
                     if ((size % 2 == 0 ? (byte) 1 : (byte) 0) == b2) {
                         i2 = size;
                         if (charSequence4.length() > charSequence3.length()) {
-                            zmVar.e(charSequence4.subSequence(length5, length5 + intValue));
+                            zmVar.b(charSequence4.subSequence(length5, length5 + intValue));
                         } else {
-                            zmVar.e(charSequence3.subSequence(length6, length6 + intValue));
+                            zmVar.b(charSequence3.subSequence(length6, length6 + intValue));
                         }
                     } else {
                         i2 = size;
@@ -896,7 +896,7 @@ public class gn extends Drawable {
                     int i19 = i15 - i17;
                     if (i18 > 0 || i19 > 0) {
                         if (i18 == i19 && z10) {
-                            zmVar.e(charSequence4.subSequence(i16, i14));
+                            zmVar.b(charSequence4.subSequence(i16, i14));
                         } else {
                             if (i18 > 0) {
                                 k(enVar, charSequence4.subSequence(i16, i14), i16, i14);

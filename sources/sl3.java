@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class sl3 extends oec {
+public abstract class sl3 extends qec {
     public final int Q;
     public final int R;
     public final ArrayList S;
@@ -25,16 +25,16 @@ public abstract class sl3 extends oec {
     public String e0;
     public final ie3 f0;
 
-    public sl3(tb9 tb9Var, Activity activity, int i, int i2) {
-        super(tb9Var, activity, i, 0, false, null, null);
+    public sl3(ub9 ub9Var, Activity activity, int i, int i2) {
+        super(ub9Var, activity, i, 0, false, null, null);
         this.S = new ArrayList();
         this.T = new ArrayList();
         this.U = new ArrayList();
         this.V = new ArrayList();
         this.Y = new ArrayList();
-        d2a d2aVar = (d2a) this;
-        this.f0 = new ie3(d2aVar, (byte) 12);
-        this.w = new o92(d2aVar, (byte) 20);
+        e2a e2aVar = (e2a) this;
+        this.f0 = new ie3(e2aVar, (byte) 12);
+        this.w = new o92(e2aVar, (byte) 20);
         this.Q = i;
         this.R = i2;
         O(false);
@@ -65,13 +65,13 @@ public abstract class sl3 extends oec {
         if (z) {
             ArrayList arrayList = this.S;
             if (!arrayList.isEmpty()) {
-                a87 a87Var = (a87) m00.g(1, arrayList);
+                z77 z77Var = (z77) m00.g(1, arrayList);
                 tL_messages_searchGlobal.offset_rate = this.c0;
-                tL_messages_searchGlobal.offset_id = a87Var.e1();
-                if (a87Var.k.peer_id == null) {
+                tL_messages_searchGlobal.offset_id = z77Var.e1();
+                if (z77Var.k.peer_id == null) {
                     tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
                 } else {
-                    tL_messages_searchGlobal.offset_peer = fg7.s1(i3).m1(a87Var.k.peer_id);
+                    tL_messages_searchGlobal.offset_peer = fg7.s1(i3).m1(z77Var.k.peer_id);
                 }
                 gl.e3(new dt1(this, i, tL_messages_searchGlobal, z, (byte) 4), !z ? 800L : 0L);
                 if (z) {

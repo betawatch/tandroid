@@ -23,9 +23,9 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.DataChannel;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr2, OnFailureListener, h5a, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable, ib9, gb6, fb6, o94, jb9 {
+public final /* synthetic */ class r82 implements gk9, pi7, ed, gcc, l8, lr8, wr2, OnFailureListener, i5a, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable, jb9, gb6, fb6, n94, kb9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -36,7 +36,7 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
         this.c = obj;
     }
 
-    @Override // ib9
+    @Override // jb9
     public final void H(View view, float f, float f2) {
         byte b = this.a;
     }
@@ -53,62 +53,58 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
         }
     }
 
-    @Override // kr8
-    public final void a(ap4 ap4Var) {
+    @Override // lr8
+    public final void a(zo4 zo4Var) {
         byte b = this.a;
         Object obj = this.c;
         SpannableString spannableString = (SpannableString) this.b;
         switch (b) {
             case 7:
-                gl.d3(new co1(spannableString, ap4Var, (yf2) obj, (byte) 24));
+                gl.d3(new co1(spannableString, zo4Var, (yf2) obj, (byte) 24));
                 break;
             default:
-                gl.d3(new co1(spannableString, ap4Var, (cq2) obj, (byte) 25));
+                gl.d3(new co1(spannableString, zo4Var, (cq2) obj, (byte) 25));
                 break;
         }
     }
 
-    @Override // fk9
-    public final ix5 b(wk9 wk9Var) {
-        u07 u07Var = (u07) this.b;
-        ysb ysbVar = (ysb) this.c;
-        w82 w82Var = (w82) u07Var.c;
-        ix5 ix5Var = new ix5(w82Var, ysbVar, wk9Var, false, false, true);
-        w82Var.T = ix5Var;
-        return ix5Var;
+    @Override // gb6
+    public final void b(Object obj, jm4 jm4Var) {
+        uj ujVar = (uj) obj;
+        ujVar.k((y74) this.c, new t07(jm4Var, ((kb3) this.b).e));
     }
 
-    @Override // jb9
+    @Override // kb9
     public final boolean c(int i, View view) {
         gm gmVar;
-        uz3 uz3Var = (uz3) this.b;
+        tz3 tz3Var = (tz3) this.b;
         Context context = (Context) this.c;
-        if (!(view instanceof nz3) || (gmVar = ((nz3) view).c) == null) {
+        if (!(view instanceof mz3) || (gmVar = ((mz3) view).c) == null) {
             return false;
         }
-        a8 a8Var = new a8(uz3Var.getContext(), true, true);
+        a8 a8Var = new a8(tz3Var.getContext(), true, true);
         a8Var.setItemHeight(48);
         a8Var.setPadding(gl.M(26.0f), 0, gl.M(26.0f), 0);
-        a8Var.setText(ve6.M0(2131751724, null));
+        a8Var.setText(ue6.M0(2131751724, null));
         a8Var.getTextView().setTextSize(1, 14.4f);
         a8Var.getTextView().setTypeface(gl.o());
-        a8Var.setOnClickListener(new pf3(uz3Var, gmVar, (byte) 9));
+        a8Var.setOnClickListener(new pf3(tz3Var, gmVar, (byte) 9));
         LinearLayout linearLayout = new LinearLayout(context);
-        Drawable mutate = uz3Var.getContext().getDrawable(R.drawable.popup_fixed_alert).mutate();
-        aub.x(linearLayout, mutate, ctb.G8, uz3Var.H0, PorterDuff.Mode.MULTIPLY);
+        Drawable mutate = tz3Var.getContext().getDrawable(R.drawable.popup_fixed_alert).mutate();
+        cub.x(linearLayout, mutate, etb.G8, tz3Var.H0, PorterDuff.Mode.MULTIPLY);
         linearLayout.setBackground(mutate);
         linearLayout.addView(a8Var);
         m8 m8Var = new m8(linearLayout, -2, -2);
-        uz3Var.w1 = m8Var;
+        tz3Var.w1 = m8Var;
         m8Var.setClippingEnabled(true);
-        uz3Var.w1.g();
-        uz3Var.w1.setInputMethodMode(2);
-        uz3Var.w1.setSoftInputMode(0);
-        uz3Var.w1.setOutsideTouchable(true);
-        uz3Var.w1.setAnimationStyle(R.style.PopupAnimation);
+        tz3Var.w1.g();
+        tz3Var.w1.setInputMethodMode(2);
+        tz3Var.w1.setSoftInputMode(0);
+        tz3Var.w1.setOutsideTouchable(true);
+        tz3Var.w1.setAnimationStyle(R.style.PopupAnimation);
         int[] iArr = new int[2];
         view.getLocationInWindow(iArr);
-        uz3Var.w1.showAtLocation(view, 51, (view.getMeasuredWidth() / 2) + (iArr[0] - gl.M(49.0f)), iArr[1] - gl.M(52.0f));
+        tz3Var.w1.showAtLocation(view, 51, (view.getMeasuredWidth() / 2) + (iArr[0] - gl.M(49.0f)), iArr[1] - gl.M(52.0f));
         try {
             view.performHapticFeedback(0, 1);
         } catch (Exception unused) {
@@ -133,41 +129,45 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
         }
     }
 
-    @Override // gb6
-    public final void e(Object obj, km4 km4Var) {
-        uj ujVar = (uj) obj;
-        ujVar.k((z74) this.c, new u07(km4Var, ((kb3) this.b).e));
+    @Override // gk9
+    public final hx5 e(xk9 xk9Var) {
+        t07 t07Var = (t07) this.b;
+        atb atbVar = (atb) this.c;
+        w82 w82Var = (w82) t07Var.c;
+        hx5 hx5Var = new hx5(w82Var, atbVar, xk9Var, false, false, true);
+        w82Var.T = hx5Var;
+        return hx5Var;
     }
 
-    @Override // o94
-    public final l94[] f(Uri uri, Map map) {
+    @Override // n94
+    public final k94[] f(Uri uri, Map map) {
         pd3 pd3Var = (pd3) this.b;
-        kq4 kq4Var = (kq4) this.c;
-        return new l94[]{pd3Var.c.i(kq4Var) ? new pjb(pd3Var.c.v(kq4Var), null) : new od3(kq4Var)};
+        jq4 jq4Var = (jq4) this.c;
+        return new k94[]{pd3Var.c.i(jq4Var) ? new qjb(pd3Var.c.v(jq4Var), null) : new od3(jq4Var)};
     }
 
-    @Override // ib9
+    @Override // jb9
     public final boolean f0(View view) {
         byte b = this.a;
         return false;
     }
 
-    @Override // ecc
+    @Override // gcc
     public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((te2) this.b).e0(tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.c);
+        ((te2) this.b).f0(tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.c);
     }
 
-    @Override // ib9
+    @Override // jb9
     public final void h(float f, float f2, int i, View view) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
         switch (b) {
             case 18:
-                ((DataSettingsActivity) obj2).q0((Context) obj, view, i, f);
+                ((DataSettingsActivity) obj2).r0((Context) obj, view, i, f);
                 break;
             default:
-                ((yk3) obj2).N3((xk3) obj, view, i);
+                ((yk3) obj2).O3((xk3) obj, view, i);
                 break;
         }
     }
@@ -178,7 +178,7 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
         tj tjVar = (tj) this.b;
         switch (b) {
             case 20:
-                ((uj) obj).w(tjVar, (nw6) this.c);
+                ((uj) obj).w(tjVar, (mw6) this.c);
                 break;
             default:
                 ((uj) obj).onRenderedFirstFrame(tjVar);
@@ -188,7 +188,7 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
 
     @Override // com.google.android.gms.tasks.OnFailureListener
     public final void onFailure(Exception exc) {
-        nx4 kx4Var;
+        mx4 jx4Var;
         byte b = this.a;
         byte b2 = 0;
         Object obj = this.c;
@@ -203,25 +203,25 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
                 int hashCode = str.hashCode();
                 if (hashCode == -1567968963) {
                     if (str.equals("GET_CANCELED_TAG")) {
-                        kx4Var = new kx4(str2);
+                        jx4Var = new jx4(str2);
                     }
-                    kx4Var = new mx4(str2, (byte) 2);
+                    jx4Var = new lx4(str2, (byte) 2);
                 } else if (hashCode != -154594663) {
                     if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        kx4Var = new sq7(str2);
+                        jx4Var = new tq7(str2);
                     }
-                    kx4Var = new mx4(str2, (byte) 2);
+                    jx4Var = new lx4(str2, (byte) 2);
                 } else {
                     if (str.equals("GET_INTERRUPTED")) {
-                        kx4Var = new ox4(str2);
+                        jx4Var = new nx4(str2);
                     }
-                    kx4Var = new mx4(str2, (byte) 2);
+                    jx4Var = new lx4(str2, (byte) 2);
                 }
                 CredentialProviderPlayServicesImpl.Companion.getClass();
                 if (j43.a(cancellationSignal)) {
                     return;
                 }
-                t33Var.f().execute(new s33(t33Var, kx4Var, b2));
+                t33Var.f().execute(new s33(t33Var, jx4Var, b2));
                 return;
             default:
                 a43 a43Var = (a43) obj2;
@@ -239,7 +239,7 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
                     executor.execute(new z33(a43Var, x13Var, b2));
                     return;
                 } else {
-                    vu5.e("executor");
+                    uu5.e("executor");
                     throw null;
                 }
         }
@@ -269,7 +269,7 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
                 fv2Var.finishFragment();
                 break;
             case 11:
-                ((ContactsActivity) obj2).j0((String) obj);
+                ((ContactsActivity) obj2).k0((String) obj);
                 break;
             case 12:
                 ContactsActivity contactsActivity = (ContactsActivity) obj2;
@@ -282,10 +282,10 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
                 }
                 break;
             case 23:
-                ((gh3) obj2).n0((TLRPC.User) obj);
+                ((gh3) obj2).o0((TLRPC.User) obj);
                 break;
             case 24:
-                ov6 mediaDataController = ((yk3) obj2).getMediaDataController();
+                nv6 mediaDataController = ((yk3) obj2).getMediaDataController();
                 long j = ((TLRPC.User) obj).id;
                 for (int i2 = 0; i2 < mediaDataController.m1.size(); i2++) {
                     if (((TLRPC.TL_topPeer) mediaDataController.m1.get(i2)).peer.user_id == j) {
@@ -294,7 +294,7 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
                         tL_contacts_resetTopPeerRating.category = new TLRPC.TL_topPeerCategoryBotsApp();
                         tL_contacts_resetTopPeerRating.peer = mediaDataController.getMessagesController().j1(j);
                         mediaDataController.getConnectionsManager().sendRequest(tL_contacts_resetTopPeerRating, new ag2(b2));
-                        mediaDataController.getMessagesStorage().a.c(new ju6(mediaDataController, j, 2));
+                        mediaDataController.getMessagesStorage().a.c(new iu6(mediaDataController, j, 2));
                         mediaDataController.getNotificationCenter().k(85, new Object[0]);
                         break;
                     }
@@ -311,12 +311,12 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
                 messagesStorage.a.c(new dc7(messagesStorage, lf7Var, (byte) 20));
                 break;
             default:
-                ((fv3) obj2).a(((jt0) obj).getText().toString().trim());
+                ((ev3) obj2).a(((jt0) obj).getText().toString().trim());
                 break;
         }
     }
 
-    @Override // qi7
+    @Override // pi7
     public final void run(long j) {
         byte b = this.a;
         Object obj = this.c;
@@ -343,7 +343,7 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
                     chat.forum_tabs = ha2Var.H0;
                     chat.forum_sidebar = ha2Var.I0;
                     if (z || z2) {
-                        ha2Var.u0(z);
+                        ha2Var.v0(z);
                         break;
                     }
                 }
@@ -366,10 +366,10 @@ public final /* synthetic */ class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr
                 break;
             case 3:
                 pb2 pb2Var2 = (pb2) obj2;
-                yf5 yf5Var = (yf5) obj;
+                xf5 xf5Var = (xf5) obj;
                 if (j != 0) {
                     pb2Var2.getMessagesController().p5(j, false);
-                    pb2Var2.c0(pb2Var2.getMessagesController().M0(Long.valueOf(j)), yf5Var);
+                    pb2Var2.d0(pb2Var2.getMessagesController().M0(Long.valueOf(j)), xf5Var);
                     break;
                 }
                 break;

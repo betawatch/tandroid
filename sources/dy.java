@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class dy extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final class dy extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        tua tuaVar;
+        uua uuaVar;
         byte b = this.a;
         j22 j22Var = this.b;
         switch (b) {
@@ -56,7 +56,7 @@ public final class dy extends AnimatorListenerAdapter {
                     j22Var.E = (byte) 0;
                     gl.d3(new c1(this, (byte) 28));
                 }
-                nr7.e().k(100, 512);
+                or7.e().k(100, 512);
                 break;
             case 1:
                 if (j22Var.A3 == animator) {
@@ -66,7 +66,7 @@ public final class dy extends AnimatorListenerAdapter {
                 break;
             default:
                 AnimatorSet animatorSet2 = j22Var.y;
-                if (animatorSet2 != null && animatorSet2.equals(animator) && (tuaVar = j22Var.R3) != null && !tuaVar.f) {
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (uuaVar = j22Var.R3) != null && !uuaVar.f) {
                     co1 co1Var = j22Var.T3;
                     j22Var.T3 = null;
                     if (co1Var != null) {

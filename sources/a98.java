@@ -1,34 +1,34 @@
 // default package
 
-import org.webrtc.AudioTrack;
+import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
-import org.webrtc.VideoTrack;
+import org.webrtc.RtpCapabilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class a98 implements NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ MediaStreamTrack.MediaType b;
 
-    public /* synthetic */ a98(long j, String str, byte b) {
+    public /* synthetic */ a98(MediaStreamTrack.MediaType mediaType, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = str;
+        this.b = mediaType;
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
     public final Object call(long j) {
-        AudioTrack lambda$createAudioTrack$6;
-        VideoTrack lambda$createVideoTrack$3;
-        switch (this.a) {
+        RtpCapabilities lambda$getRtpReceiverCapabilities$8;
+        RtpCapabilities lambda$getRtpSenderCapabilities$9;
+        byte b = this.a;
+        MediaStreamTrack.MediaType mediaType = this.b;
+        switch (b) {
             case 0:
-                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
-                return lambda$createAudioTrack$6;
+                lambda$getRtpReceiverCapabilities$8 = PeerConnectionFactory.lambda$getRtpReceiverCapabilities$8(mediaType, j);
+                return lambda$getRtpReceiverCapabilities$8;
             default:
-                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
-                return lambda$createVideoTrack$3;
+                lambda$getRtpSenderCapabilities$9 = PeerConnectionFactory.lambda$getRtpSenderCapabilities$9(mediaType, j);
+                return lambda$getRtpSenderCapabilities$9;
         }
     }
 }

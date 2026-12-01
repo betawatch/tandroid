@@ -2,26 +2,21 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class vn6 extends n3 {
-    public final /* synthetic */ Map.Entry b;
-    public final /* synthetic */ yn6 c;
+public final class vn6 implements cu4 {
+    public final /* synthetic */ xn6 a;
 
-    public vn6(Map.Entry entry, yn6 yn6Var) {
-        super((byte) 0, false);
-        this.b = entry;
-        this.c = yn6Var;
+    public vn6(xn6 xn6Var) {
+        this.a = xn6Var;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b.getKey();
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        Map.Entry entry = this.b;
-        return this.c.d(entry.getKey(), entry.getValue());
+    @Override // cu4
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        xn6 xn6Var = this.a;
+        xn6Var.getClass();
+        entry.getClass();
+        return new un6(entry, xn6Var);
     }
 }

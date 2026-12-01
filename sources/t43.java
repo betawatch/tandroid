@@ -7,7 +7,7 @@ import android.view.ScaleGestureDetector;
 import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class t43 {
     public final ScaleGestureDetector a;
@@ -37,7 +37,7 @@ public final class t43 {
         float y3;
         g53 g53Var;
         this.a.onTouchEvent(motionEvent);
-        int action = motionEvent.getAction() & nr7.d4;
+        int action = motionEvent.getAction() & or7.d4;
         if (action == 0) {
             this.i = motionEvent.getPointerId(0);
             this.k = SystemClock.elapsedRealtime();

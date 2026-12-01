@@ -3,31 +3,31 @@
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hp7 extends ws5 {
+public final class hp7 extends vs5 {
     public static final Pattern e = Pattern.compile(" *$");
 
-    @Override // ws5
-    public final fm6 b() {
+    @Override // vs5
+    public final em6 b() {
         this.d++;
-        fm6 fm6Var = (fm6) this.b.d;
-        if (fm6Var instanceof tpb) {
-            tpb tpbVar = (tpb) fm6Var;
-            if (tpbVar.g.endsWith(" ")) {
-                String str = tpbVar.g;
+        em6 em6Var = (em6) this.b.d;
+        if (em6Var instanceof vpb) {
+            vpb vpbVar = (vpb) em6Var;
+            if (vpbVar.g.endsWith(" ")) {
+                String str = vpbVar.g;
                 Matcher matcher = e.matcher(str);
                 int end = matcher.find() ? matcher.end() - matcher.start() : 0;
                 if (end > 0) {
-                    tpbVar.g = et2.m(end, 0, str);
+                    vpbVar.g = et2.m(end, 0, str);
                 }
-                return end >= 2 ? new y34((byte) 1) : new y34((byte) 2);
+                return end >= 2 ? new x34((byte) 1) : new x34((byte) 2);
             }
         }
-        return new y34((byte) 2);
+        return new x34((byte) 2);
     }
 
-    @Override // ws5
+    @Override // vs5
     public final char c() {
         return '\n';
     }

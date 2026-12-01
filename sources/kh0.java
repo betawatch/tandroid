@@ -3,7 +3,7 @@
 import java.nio.ByteBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class kh0 extends ya3 {
     public long r;
@@ -18,9 +18,9 @@ public final class kh0 extends ya3 {
 
     public final boolean d(ya3 ya3Var) {
         ByteBuffer byteBuffer;
-        x1f.f(!ya3Var.getFlag(TLObject.FLAG_30));
-        x1f.f(!ya3Var.hasSupplementalData());
-        x1f.f(!ya3Var.isEndOfStream());
+        y1f.f(!ya3Var.getFlag(TLObject.FLAG_30));
+        y1f.f(!ya3Var.hasSupplementalData());
+        y1f.f(!ya3Var.isEndOfStream());
         if (e()) {
             if (this.s >= this.w) {
                 return false;

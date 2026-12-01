@@ -3,9 +3,9 @@
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xl0 implements yl0, fb6, b17, ru2, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class xl0 implements yl0, fb6, a17, ru2, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ int c;
@@ -20,12 +20,17 @@ public final /* synthetic */ class xl0 implements yl0, fb6, b17, ru2, NativeLife
     public final void accept(Object obj) {
         switch (this.a) {
             case 4:
-                ((cl8) obj).J(this.b, this.c);
+                ((el8) obj).J(this.b, this.c);
                 break;
             default:
-                ((cl8) obj).s0(this.b, this.c);
+                ((el8) obj).s0(this.b, this.c);
                 break;
         }
+    }
+
+    @Override // a17
+    public final void b(zz6 zz6Var, int i) {
+        zz6Var.c(i, this.b, this.c);
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
@@ -35,25 +40,20 @@ public final /* synthetic */ class xl0 implements yl0, fb6, b17, ru2, NativeLife
         return lambda$startAecDump$10;
     }
 
-    @Override // b17
-    public final void e(a07 a07Var, int i) {
-        a07Var.c(i, this.b, this.c);
-    }
-
     @Override // fb6
     public final void invoke(Object obj) {
         switch (this.a) {
             case 1:
-                ((pk8) obj).M(this.b, this.c);
+                ((rk8) obj).M(this.b, this.c);
                 break;
             default:
-                ((pk8) obj).M(this.b, this.c);
+                ((rk8) obj).M(this.b, this.c);
                 break;
         }
     }
 
     @Override // yl0
-    public final int l(ysb ysbVar, boolean z) {
+    public final int m(atb atbVar, boolean z) {
         return z ? this.b : this.c;
     }
 }

@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class yn {
-    public final su5 a;
+    public final ru5 a;
     public final wn b;
     public final String c;
 
-    public yn(String str, su5 su5Var, wn wnVar) {
+    public yn(String str, ru5 ru5Var, wn wnVar) {
         this.c = str;
-        this.a = su5Var;
+        this.a = ru5Var;
         this.b = wnVar;
     }
 }

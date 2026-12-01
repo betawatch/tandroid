@@ -1,105 +1,123 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.widget.TextView;
-import java.util.ArrayList;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class x28 extends d6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ e c;
+public final class x28 extends wra {
+    public final /* synthetic */ byte m0;
+    public final /* synthetic */ FrameLayout n0;
+    public final /* synthetic */ e o0;
 
-    public /* synthetic */ x28(e eVar, Object obj, byte b) {
-        this.a = b;
-        this.c = eVar;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ x28(e eVar, Context context, FrameLayout frameLayout, byte b) {
+        super(context, null);
+        this.m0 = b;
+        this.o0 = eVar;
+        this.n0 = frameLayout;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        int i2 = 0;
-        e eVar = this.c;
+    @Override // wra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        lqa lqaVar;
+        int measuredHeight2;
+        byte b = this.m0;
+        e eVar = this.o0;
+        FrameLayout frameLayout = this.n0;
         switch (b) {
             case 0:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
-                if (i != -1) {
-                    if (i == 1) {
-                        passcodeActivity.E = !passcodeActivity.E;
-                        gl.e3(new cp7(this, (a8) obj, (byte) 21), 150L);
-                        passcodeActivity.h.setText("");
-                        rl2[] rl2VarArr = passcodeActivity.n.f;
-                        int length = rl2VarArr.length;
-                        while (i2 < length) {
-                            rl2VarArr[i2].setText("");
-                            i2++;
-                        }
-                        passcodeActivity.x0();
-                        break;
+                if (passcodeActivity.w.getVisibility() == 8 || Q() < gl.M(20.0f)) {
+                    if (passcodeActivity.w.getVisibility() != 8) {
+                        int measuredWidth = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight() - gl.M(230.0f);
+                        frameLayout.layout(0, 0, measuredWidth, measuredHeight);
+                    } else {
+                        int measuredWidth2 = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight();
+                        frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
                     }
+                } else if (passcodeActivity.o0()) {
+                    int measuredWidth3 = getMeasuredWidth();
+                    measuredHeight = Q() + (getMeasuredHeight() - gl.M(230.0f));
+                    frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
                 } else {
-                    passcodeActivity.finishFragment();
+                    int measuredWidth4 = getMeasuredWidth();
+                    measuredHeight = getMeasuredHeight();
+                    frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
+                }
+                lqaVar = ((e) passcodeActivity).simpleActionBar;
+                View view = lqaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                }
+                passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), gl.M(230.0f) + measuredHeight);
+                R();
+                break;
+            default:
+                idb idbVar = (idb) frameLayout;
+                ucc uccVar = (ucc) eVar;
+                if (uccVar.f0.getVisibility() == 8 || Q() < gl.M(20.0f)) {
+                    if (uccVar.f0.getVisibility() != 8) {
+                        int measuredWidth5 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight() - gl.M(230.0f);
+                        idbVar.layout(0, 0, measuredWidth5, measuredHeight2);
+                    } else {
+                        int measuredWidth6 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight();
+                        idbVar.layout(0, 0, measuredWidth6, measuredHeight2);
+                    }
+                } else if (uccVar.m0()) {
+                    int measuredWidth7 = getMeasuredWidth();
+                    measuredHeight2 = Q() + (getMeasuredHeight() - gl.M(230.0f));
+                    idbVar.layout(0, 0, measuredWidth7, measuredHeight2);
+                } else {
+                    int measuredWidth8 = getMeasuredWidth();
+                    measuredHeight2 = getMeasuredHeight();
+                    idbVar.layout(0, 0, measuredWidth8, measuredHeight2);
+                }
+                uccVar.f0.layout(0, measuredHeight2, getMeasuredWidth(), gl.M(230.0f) + measuredHeight2);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        lqa lqaVar;
+        byte b = this.m0;
+        FrameLayout frameLayout = this.n0;
+        e eVar = this.o0;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((passcodeActivity.w.getVisibility() == 8 || Q() >= gl.M(20.0f)) ? size2 : size2 - gl.M(230.0f), TLObject.FLAG_30));
+                passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(230.0f), TLObject.FLAG_30));
+                lqaVar = ((e) passcodeActivity).simpleActionBar;
+                View view = lqaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
                     break;
                 }
                 break;
             default:
-                ProxyListActivity proxyListActivity = (ProxyListActivity) eVar;
-                ArrayList arrayList = proxyListActivity.F;
-                if (i == -1) {
-                    if (!arrayList.isEmpty()) {
-                        proxyListActivity.a.F();
-                        break;
-                    } else {
-                        proxyListActivity.finishFragment();
-                        break;
-                    }
-                } else if (i == 0) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(proxyListActivity.getParentActivity());
-                    String M0 = ve6.M0(arrayList.size() > 1 ? 2131751467 : 2131751468, null);
-                    hd hdVar = alertDialog$Builder.a;
-                    hdVar.U = M0;
-                    alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-                    hdVar.S = ve6.M0(2131751466, null);
-                    alertDialog$Builder.j(ve6.M0(2131751555, null), new d38(this, (byte) 23));
-                    proxyListActivity.showDialog(hdVar);
-                    TextView textView = (TextView) hdVar.c(-1);
-                    if (textView != null) {
-                        aub.X(textView, ctb.q7, null);
-                        break;
-                    }
-                } else if (i == 1) {
-                    StringBuilder sb = new StringBuilder();
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        Object obj2 = arrayList.get(i2);
-                        i2++;
-                        uja ujaVar = (uja) obj2;
-                        if (sb.length() > 0) {
-                            sb.append("\n\n");
-                        }
-                        sb.append(ujaVar.a.e());
-                    }
-                    Intent intent = new Intent("android.intent.action.SEND");
-                    intent.setType("text/plain");
-                    intent.putExtra("android.intent.extra.TEXT", sb.toString());
-                    Intent createChooser = Intent.createChooser(intent, ve6.M0(arrayList.size() > 1 ? 2131745177 : 2131745178, null));
-                    createChooser.setFlags(TLObject.FLAG_28);
-                    ((Context) obj).startActivity(createChooser);
-                    c30 c30Var = proxyListActivity.a;
-                    if (c30Var != null) {
-                        c30Var.F();
-                        break;
-                    }
+                int size3 = View.MeasureSpec.getSize(i);
+                int size4 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size3, size4);
+                ucc uccVar = (ucc) eVar;
+                if (uccVar.f0.getVisibility() != 8 && Q() < gl.M(20.0f)) {
+                    size4 -= gl.M(230.0f);
                 }
+                ((idb) frameLayout).measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30));
+                uccVar.f0.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(230.0f), TLObject.FLAG_30));
                 break;
         }
     }

@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class vf8 extends nrb {
-    public final /* synthetic */ byte q0;
+import org.telegram.ui.PhotoViewer;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vf8(gcb gcbVar, d73 d73Var, byte b) {
-        super(gcbVar, d73Var);
-        this.q0 = b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class vf8 implements ug5 {
+    public final /* synthetic */ PhotoViewer a;
+
+    public vf8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override // qrb
-    public final int n() {
-        byte b = this.q0;
-        return 0;
+    public final void a(int i) {
+        PhotoViewer photoViewer = this.a;
+        photoViewer.O4 = -1;
+        lq5 lq5Var = photoViewer.i5;
+        if (lq5Var != null) {
+            lq5Var.a();
+            photoViewer.i5 = null;
+        }
+        photoViewer.k5 = true;
+        photoViewer.K1(i);
+        photoViewer.k5 = false;
     }
 }

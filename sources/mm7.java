@@ -8,10 +8,10 @@ import java.io.IOException;
 import java.nio.channels.FileLock;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class mm7 implements ou5 {
-    public static final mge j = new mge();
+public final class mm7 implements nu5 {
+    public static final nge j = new nge();
     public final qy2 a;
     public final File b;
     public final xi1 c;
@@ -19,21 +19,21 @@ public final class mm7 implements ou5 {
     public final String e;
     public final String f;
     public final jn7 g;
-    public final vlb h;
-    public final vlb i;
+    public final wlb h;
+    public final wlb i;
 
     public mm7(qy2 qy2Var, File file) {
         qy2Var.getClass();
         this.a = qy2Var;
         this.b = file;
         Object obj = pm7.b;
-        this.c = new xi1(new g93(file, null, (byte) 1), d44.a, -2, j11.a, (byte) 0);
+        this.c = new xi1(new g93(file, null, (byte) 1), c44.a, -2, j11.a, (byte) 0);
         this.d = ".lock";
         this.e = ".version";
         this.f = "fcntl failed: EAGAIN";
         this.g = new jn7();
-        this.h = new vlb(new jm7(this, (byte) 1));
-        this.i = new vlb(new jm7(this, (byte) 0));
+        this.h = new wlb(new jm7(this, (byte) 1));
+        this.i = new wlb(new jm7(this, (byte) 0));
     }
 
     public static void f(File file) {
@@ -41,7 +41,7 @@ public final class mm7 implements ou5 {
         if (parentFile != null) {
             parentFile.mkdirs();
             if (!parentFile.isDirectory()) {
-                ag.g(file, "Unable to create parent directories of ");
+                ag.f(file, "Unable to create parent directories of ");
                 return;
             }
         }
@@ -51,20 +51,20 @@ public final class mm7 implements ou5 {
         file.createNewFile();
     }
 
-    @Override // ou5
+    @Override // nu5
     public final Object a(t93 t93Var) {
-        if (this.i.b == qi5.d) {
-            return j0e.c(this.a, new im7(this, null, (byte) 1), t93Var);
+        if (this.i.b == pi5.d) {
+            return k0e.c(this.a, new im7(this, null, (byte) 1), t93Var);
         }
-        return new Integer(wja.b.nativeIncrementAndGetCounterValue(((wja) this.i.getValue()).a));
+        return new Integer(xja.b.nativeIncrementAndGetCounterValue(((xja) this.i.getValue()).a));
     }
 
-    @Override // ou5
+    @Override // nu5
     public final Object b(dy2 dy2Var) {
-        if (this.i.b == qi5.d) {
-            return j0e.c(this.a, new im7(this, null, (byte) 0), dy2Var);
+        if (this.i.b == pi5.d) {
+            return k0e.c(this.a, new im7(this, null, (byte) 0), dy2Var);
         }
-        return new Integer(wja.b.nativeGetCounterValue(((wja) this.i.getValue()).a));
+        return new Integer(xja.b.nativeGetCounterValue(((xja) this.i.getValue()).a));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:60:0x0078, code lost:
@@ -80,22 +80,22 @@ public final class mm7 implements ou5 {
     /* JADX WARN: Removed duplicated region for block: B:59:0x0067  */
     /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
     /* JADX WARN: Type inference failed for: r8v21, types: [hn7] */
-    /* JADX WARN: Type inference failed for: r9v0, types: [java.io.Closeable, java.lang.Object, tt4] */
-    @Override // ou5
+    /* JADX WARN: Type inference failed for: r9v0, types: [java.io.Closeable, java.lang.Object, st4] */
+    @Override // nu5
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object c(tt4 tt4Var, dy2 dy2Var) {
+    public final Object c(st4 st4Var, dy2 dy2Var) {
         km7 km7Var;
         Object obj;
         int i;
         zy2 zy2Var;
         jn7 jn7Var;
-        tt4 tt4Var2;
+        st4 st4Var2;
         Throwable th;
         Object h;
         hn7 hn7Var;
-        tt4 tt4Var3;
+        st4 st4Var3;
         Closeable closeable;
         FileLock fileLock;
         FileLock fileLock2;
@@ -113,30 +113,30 @@ public final class mm7 implements ou5 {
                             i = km7Var.f;
                             zy2Var = zy2.a;
                             if (i != 0) {
-                                l3f.b(obj);
+                                m3f.b(obj);
                                 km7Var.a = this;
-                                km7Var.b = tt4Var;
+                                km7Var.b = st4Var;
                                 jn7Var = this.g;
                                 km7Var.c = jn7Var;
                                 km7Var.f = 1;
-                                tt4Var2 = tt4Var;
+                                st4Var2 = st4Var;
                             } else {
                                 if (i != 1) {
                                     if (i != 2) {
                                         if (i != 3) {
-                                            qmb.g("call to 'resume' before 'invoke' with coroutine");
+                                            rmb.g("call to 'resume' before 'invoke' with coroutine");
                                             return null;
                                         }
                                         fileLock = (FileLock) km7Var.c;
                                         closeable = (Closeable) km7Var.b;
                                         hn7Var2 = (hn7) km7Var.a;
                                         try {
-                                            l3f.b(obj);
+                                            m3f.b(obj);
                                             if (fileLock != null) {
                                                 fileLock.release();
                                             }
                                             try {
-                                                y1e.a(closeable, null);
+                                                z1e.a(closeable, null);
                                                 ((jn7) hn7Var2).f(null);
                                                 return obj;
                                             } catch (Throwable th2) {
@@ -154,23 +154,23 @@ public final class mm7 implements ou5 {
                                     }
                                     closeable = (Closeable) km7Var.c;
                                     hn7Var = (hn7) km7Var.b;
-                                    tt4Var3 = (tt4) km7Var.a;
+                                    st4Var3 = (st4) km7Var.a;
                                     try {
-                                        l3f.b(obj);
+                                        m3f.b(obj);
                                         fileLock2 = (FileLock) obj;
                                         try {
                                             km7Var.a = hn7Var;
                                             km7Var.b = closeable;
                                             km7Var.c = fileLock2;
                                             km7Var.f = 3;
-                                            invoke = tt4Var3.invoke(km7Var);
+                                            invoke = st4Var3.invoke(km7Var);
                                             if (invoke != zy2Var) {
                                                 hn7Var2 = hn7Var;
                                                 fileLock = fileLock2;
                                                 obj = invoke;
                                                 if (fileLock != null) {
                                                 }
-                                                y1e.a(closeable, null);
+                                                z1e.a(closeable, null);
                                                 ((jn7) hn7Var2).f(null);
                                                 return obj;
                                             }
@@ -192,44 +192,44 @@ public final class mm7 implements ou5 {
                                     }
                                 }
                                 ?? r8 = (hn7) km7Var.c;
-                                tt4 tt4Var4 = (tt4) km7Var.b;
+                                st4 st4Var4 = (st4) km7Var.b;
                                 mm7 mm7Var = (mm7) km7Var.a;
-                                l3f.b(obj);
+                                m3f.b(obj);
                                 jn7Var = r8;
                                 this = mm7Var;
-                                tt4Var2 = tt4Var4;
+                                st4Var2 = st4Var4;
                             }
                             FileOutputStream fileOutputStream = new FileOutputStream((File) this.h.getValue());
-                            mge mgeVar = j;
-                            km7Var.a = tt4Var2;
+                            nge ngeVar = j;
+                            km7Var.a = st4Var2;
                             km7Var.b = jn7Var;
                             km7Var.c = fileOutputStream;
                             km7Var.f = 2;
-                            h = mgeVar.h(fileOutputStream, km7Var);
+                            h = ngeVar.h(fileOutputStream, km7Var);
                             if (h != zy2Var) {
                                 jn7 jn7Var2 = jn7Var;
                                 obj = h;
                                 hn7Var = jn7Var2;
-                                tt4Var3 = tt4Var2;
+                                st4Var3 = st4Var2;
                                 closeable = fileOutputStream;
                                 fileLock2 = (FileLock) obj;
                                 km7Var.a = hn7Var;
                                 km7Var.b = closeable;
                                 km7Var.c = fileLock2;
                                 km7Var.f = 3;
-                                invoke = tt4Var3.invoke(km7Var);
+                                invoke = st4Var3.invoke(km7Var);
                                 if (invoke != zy2Var) {
                                 }
                             }
                             return zy2Var;
                         }
                     }
-                    mge mgeVar2 = j;
-                    km7Var.a = tt4Var2;
+                    nge ngeVar2 = j;
+                    km7Var.a = st4Var2;
                     km7Var.b = jn7Var;
                     km7Var.c = fileOutputStream;
                     km7Var.f = 2;
-                    h = mgeVar2.h(fileOutputStream, km7Var);
+                    h = ngeVar2.h(fileOutputStream, km7Var);
                     if (h != zy2Var) {
                     }
                     return zy2Var;
@@ -251,7 +251,7 @@ public final class mm7 implements ou5 {
             try {
                 throw th8;
             } catch (Throwable th9) {
-                y1e.a(tt4Var, th8);
+                z1e.a(st4Var, th8);
                 throw th9;
             }
         }
@@ -261,8 +261,8 @@ public final class mm7 implements ou5 {
         zy2Var = zy2.a;
     }
 
-    @Override // ou5
-    public final mo4 d() {
+    @Override // nu5
+    public final lo4 d() {
         return this.c;
     }
 
@@ -274,7 +274,7 @@ public final class mm7 implements ou5 {
     /* JADX WARN: Removed duplicated region for block: B:39:0x006b  */
     /* JADX WARN: Removed duplicated region for block: B:43:0x004c  */
     /* JADX WARN: Removed duplicated region for block: B:9:0x0027  */
-    /* JADX WARN: Type inference failed for: r18v0, types: [hu4] */
+    /* JADX WARN: Type inference failed for: r18v0, types: [gu4] */
     /* JADX WARN: Type inference failed for: r1v13 */
     /* JADX WARN: Type inference failed for: r1v17 */
     /* JADX WARN: Type inference failed for: r1v18, types: [boolean] */
@@ -291,11 +291,11 @@ public final class mm7 implements ou5 {
     /* JADX WARN: Type inference failed for: r3v6 */
     /* JADX WARN: Type inference failed for: r3v7, types: [jn7] */
     /* JADX WARN: Type inference failed for: r4v0, types: [int, java.io.Closeable] */
-    @Override // ou5
+    @Override // nu5
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object e(hu4 hu4Var, dy2 dy2Var) {
+    public final Object e(gu4 gu4Var, dy2 dy2Var) {
         ?? r3;
         ?? r4;
         ?? r1;
@@ -318,7 +318,7 @@ public final class mm7 implements ou5 {
                             r1 = r3.d;
                             jn7Var = r3.a;
                             try {
-                                l3f.b(obj);
+                                m3f.b(obj);
                                 z = r1;
                                 if (z) {
                                     jn7Var.f(null);
@@ -332,7 +332,7 @@ public final class mm7 implements ou5 {
                             }
                         }
                         if (r4 != 2) {
-                            qmb.g("call to 'resume' before 'invoke' with coroutine");
+                            rmb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         boolean z2 = r3.d;
@@ -340,14 +340,14 @@ public final class mm7 implements ou5 {
                         fileInputStream = r3.b;
                         jn7 jn7Var2 = r3.a;
                         try {
-                            l3f.b(obj);
+                            m3f.b(obj);
                             r1 = z2;
                             r3 = jn7Var2;
                             if (fileLock2 != null) {
                                 fileLock2.release();
                             }
                             try {
-                                y1e.a(fileInputStream, null);
+                                z1e.a(fileInputStream, null);
                                 if (r1 != 0) {
                                     r3.f(null);
                                 }
@@ -367,7 +367,7 @@ public final class mm7 implements ou5 {
                             throw th;
                         }
                     }
-                    l3f.b(obj);
+                    m3f.b(obj);
                     jn7 jn7Var3 = this.g;
                     boolean e = jn7Var3.e();
                     zy2 zy2Var = zy2.a;
@@ -406,7 +406,7 @@ public final class mm7 implements ou5 {
                                 r3.c = fileLock;
                                 r3.d = e;
                                 r3.h = 2;
-                                obj = hu4Var.invoke(valueOf, r3);
+                                obj = gu4Var.invoke(valueOf, r3);
                                 if (obj != zy2Var) {
                                     fileLock2 = fileLock;
                                     r3 = jn7Var3;
@@ -414,7 +414,7 @@ public final class mm7 implements ou5 {
                                     fileInputStream = fileInputStream2;
                                     if (fileLock2 != null) {
                                     }
-                                    y1e.a(fileInputStream, null);
+                                    z1e.a(fileInputStream, null);
                                     if (r1 != 0) {
                                     }
                                     return obj;
@@ -432,7 +432,7 @@ public final class mm7 implements ou5 {
                             r3.a = jn7Var3;
                             r3.d = e;
                             r3.h = 1;
-                            obj = hu4Var.invoke(bool, r3);
+                            obj = gu4Var.invoke(bool, r3);
                             if (obj != zy2Var) {
                                 jn7Var = jn7Var3;
                                 z = e;
@@ -459,7 +459,7 @@ public final class mm7 implements ou5 {
                 throw th7;
             } catch (Throwable th8) {
                 try {
-                    y1e.a(r4, th7);
+                    z1e.a(r4, th7);
                     throw th8;
                 } catch (Throwable th9) {
                     th = th9;

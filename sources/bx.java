@@ -5,7 +5,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class bx {
     public static TLRPC.Document a(TLRPC.WebPage webPage, long j) {
@@ -38,12 +38,12 @@ public abstract class bx {
     }
 
     public static File c(TLObject tLObject) {
-        vd4.H(bgc.t0);
-        File L = vd4.L(tLObject, null, false, true);
+        ud4.H(dgc.t0);
+        File L = ud4.L(tLObject, null, false, true);
         if (L != null && L.exists()) {
             return L;
         }
-        File L2 = vd4.L(tLObject, null, true, true);
+        File L2 = ud4.L(tLObject, null, true, true);
         return (L2 == null || !L2.exists()) ? L != null ? L : L2 : L2;
     }
 
@@ -101,6 +101,6 @@ public abstract class bx {
         if (!(pageBlock instanceof TL_iv.pageBlockVideo) || (a = a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) == null) {
             return false;
         }
-        return a87.J4(a);
+        return z77.J4(a);
     }
 }

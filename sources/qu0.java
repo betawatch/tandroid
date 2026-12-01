@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qu0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -41,7 +41,7 @@ public final /* synthetic */ class qu0 implements RequestDelegate {
                 gl.d3(new qt((cw0) obj4, (String) obj, tLObject, tL_error, this.b, (yv0) obj2, (aw0) obj3));
                 break;
             case 1:
-                gl.d3(new se(tLObject, this.b, (hd) obj4, (Context) obj, (ysb) obj2, (hf5) obj3));
+                gl.d3(new se(tLObject, this.b, (hd) obj4, (Context) obj, (atb) obj2, (gf5) obj3));
                 break;
             case 2:
                 gl.d3(new se(obj4, this.b, tLObject, obj, obj2, obj3, (byte) 5));
@@ -54,18 +54,18 @@ public final /* synthetic */ class qu0 implements RequestDelegate {
                 break;
             case 5:
                 String str = LaunchActivity.C1;
-                gl.d3(new qt((jr7) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 9));
+                gl.d3(new qt((kr7) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 9));
                 break;
             case 6:
                 String str2 = LaunchActivity.C1;
-                gl.d3(new qt((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (uj5) obj3, this.b, (String) obj));
+                gl.d3(new qt((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (tj5) obj3, this.b, (String) obj));
                 break;
             case 7:
                 String str3 = LaunchActivity.C1;
-                gl.d3(new qt((LaunchActivity) obj4, tL_error, tLObject, this.b, (hd) obj2, (uj5) obj3, (String) obj));
+                gl.d3(new qt((LaunchActivity) obj4, tL_error, tLObject, this.b, (hd) obj2, (tj5) obj3, (String) obj));
                 break;
             case 8:
-                gl.d3(new qt((s47) obj4, this.b, (ArrayList) obj, (gl6) obj2, tL_error, tLObject, (fg7) obj3));
+                gl.d3(new qt((r47) obj4, this.b, (ArrayList) obj, (fl6) obj2, tL_error, tLObject, (fg7) obj3));
                 break;
             case 9:
                 gl.d3(new se((Object) tLObject, this.b, (TLObject) obj4, obj, obj2, obj3, (byte) 8));
@@ -74,16 +74,16 @@ public final /* synthetic */ class qu0 implements RequestDelegate {
                 gl.d3(new se((KeyEvent.Callback) obj4, obj, this.b, (Object) tLObject, obj2, (TLObject) obj3, (byte) 9));
                 break;
             case 11:
-                gl.d3(new se((o51) obj4, tLObject, (yx0[]) obj, (ysb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
+                gl.d3(new se((o51) obj4, tLObject, (yx0[]) obj, (atb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
                 break;
             case 12:
-                gl.d3(new va7(obj4, obj2, this.b, obj3, obj, (byte) 27));
+                gl.d3(new va7(obj4, obj2, this.b, obj3, obj, (byte) 28));
                 break;
             case 13:
                 gl.d3(new qt((hd) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
                 break;
             default:
-                gl.d3(new se((ucb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                gl.d3(new se((vcb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
                 break;
         }
     }
@@ -97,18 +97,18 @@ public final /* synthetic */ class qu0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public /* synthetic */ qu0(o51 o51Var, yx0[] yx0VarArr, ysb ysbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public /* synthetic */ qu0(o51 o51Var, yx0[] yx0VarArr, atb atbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
         this.c = o51Var;
         this.d = yx0VarArr;
-        this.e = ysbVar;
+        this.e = atbVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
 
-    public /* synthetic */ qu0(ucb ucbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public /* synthetic */ qu0(vcb vcbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 14;
-        this.c = ucbVar;
+        this.c = vcbVar;
         this.d = obj;
         this.e = arrayList;
         this.f = zArr;
@@ -133,12 +133,12 @@ public final /* synthetic */ class qu0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public /* synthetic */ qu0(LaunchActivity launchActivity, int i, hd hdVar, uj5 uj5Var, String str) {
+    public /* synthetic */ qu0(LaunchActivity launchActivity, int i, hd hdVar, tj5 tj5Var, String str) {
         this.a = (byte) 7;
         this.c = launchActivity;
         this.b = i;
         this.e = hdVar;
-        this.f = uj5Var;
+        this.f = tj5Var;
         this.d = str;
     }
 

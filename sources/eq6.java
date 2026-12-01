@@ -1,15 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import android.os.Handler;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class eq6 {
-    public final /* synthetic */ pp6 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ hq6 c;
+    public final Context a;
+    public boolean b;
+    public m33 c;
+    public short d;
+    public Handler e;
+    public t74 f;
+    public byte g;
 
-    public eq6(hq6 hq6Var, pp6 pp6Var, int i, long j) {
-        this.c = hq6Var;
-        this.a = pp6Var;
-        this.b = i;
+    public eq6(Context context) {
+        this.a = context;
+        this.c = new m33(context, (byte) 1);
     }
 }

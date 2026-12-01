@@ -1,41 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class df9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ef9 b;
+    public final /* synthetic */ jf9 b;
 
-    public /* synthetic */ df9(ef9 ef9Var, byte b) {
+    public /* synthetic */ df9(jf9 jf9Var, byte b) {
         this.a = b;
-        this.b = ef9Var;
+        this.b = jf9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ef9 ef9Var = this.b;
+        jf9 jf9Var = this.b;
         switch (b) {
             case 0:
-                gf9 gf9Var = ef9Var.b.d;
-                if (gf9Var != null) {
-                    gf9Var.postRunnable(gf9Var.x);
+                if9 if9Var = jf9Var.a;
+                if (if9Var != null) {
+                    if9Var.i();
                     break;
                 }
                 break;
             case 1:
-                gf9 gf9Var2 = ef9Var.b.d;
-                if (gf9Var2 != null) {
-                    gf9Var2.postRunnable(gf9Var2.x);
-                    break;
-                }
+                jf9Var.c.a(jf9Var.r);
+                hf9 hf9Var = jf9Var.d;
+                hf9Var.getClass();
+                hf9Var.postRunnable(new gf9(hf9Var, (byte) 1));
+                jf9Var.d = null;
                 break;
             default:
-                if9 if9Var = ef9Var.b;
-                gf9 gf9Var3 = if9Var.d;
-                gf9Var3.getClass();
-                gf9Var3.postRunnable(new ff9(gf9Var3, (byte) 1));
-                if9Var.d = null;
+                jf9Var.c.q(jf9Var.y);
                 break;
         }
     }

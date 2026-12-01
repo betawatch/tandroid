@@ -5,7 +5,7 @@ import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class dz0 {
     public long a;
@@ -48,7 +48,7 @@ public final class dz0 {
         bi2 bi2Var;
         long j6;
         RandomAccessFile randomAccessFile;
-        ce9 ce9Var;
+        de9 de9Var;
         int i;
         int i2;
         long length = file.length();
@@ -116,19 +116,19 @@ public final class dz0 {
                 try {
                     str = d(randomAccessFile2, byteBuffer, length);
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                 }
                 randomAccessFile2.close();
                 if (str != 0) {
                     try {
-                        bi2Var = fod.a(str);
-                    } catch (NumberFormatException | XmlPullParserException | p28 unused) {
-                        ald.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
+                        bi2Var = god.a(str);
+                    } catch (NumberFormatException | XmlPullParserException | q28 unused) {
+                        bld.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
                     }
                     if (j5 <= j4 && bi2Var != 0) {
-                        ce9Var = (ce9) bi2Var.c;
-                        for (i = 0; i < ce9Var.d; i++) {
-                            yk7 yk7Var = (yk7) ce9Var.get(i);
+                        de9Var = (de9) bi2Var.c;
+                        for (i = 0; i < de9Var.d; i++) {
+                            yk7 yk7Var = (yk7) de9Var.get(i);
                             if ("MotionPhoto".equalsIgnoreCase(yk7Var.b)) {
                                 long j10 = yk7Var.c;
                                 if (j10 > j4 && j10 < length) {
@@ -159,8 +159,8 @@ public final class dz0 {
                 }
                 bi2Var = dz0Var;
                 if (j5 <= j4) {
-                    ce9Var = (ce9) bi2Var.c;
-                    while (i < ce9Var.d) {
+                    de9Var = (de9) bi2Var.c;
+                    while (i < de9Var.d) {
                     }
                 }
                 if (j5 > j4) {

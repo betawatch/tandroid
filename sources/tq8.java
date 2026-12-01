@@ -1,87 +1,139 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class tq8 extends FrameLayout {
-    public float a;
-    public final sq8 b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public TLRPC.Document r;
-    public boolean s;
-    public final /* synthetic */ hp8 w;
+public final class tq8 extends View {
+    public final /* synthetic */ uq8 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tq8(hp8 hp8Var, Context context) {
+    public tq8(uq8 uq8Var, Context context) {
         super(context);
-        this.w = hp8Var;
-        this.f = true;
-        sq8 sq8Var = new sq8(this, context);
-        this.b = sq8Var;
-        ImageReceiver imageReceiver = new ImageReceiver(sq8Var);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(sq8Var);
-        this.d = imageReceiver2;
-        imageReceiver.u0 = false;
-        imageReceiver2.u0 = false;
-        setClipChildren(false);
-        addView(sq8Var, uxe.e(-1, -2, 21));
+        this.a = uq8Var;
     }
 
-    public final void a(boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.e;
-        sq8 sq8Var = this.b;
-        if (z4 != z2) {
-            this.e = z2;
-            if (!z3) {
-                this.h = z2 ? 1.0f : 0.0f;
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00a6  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ed  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0148  */
+    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00f8  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d5  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0095  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0051  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        ImageReceiver imageReceiver;
+        boolean z;
+        boolean z2;
+        super.draw(canvas);
+        uq8 uq8Var = this.a;
+        ip8 ip8Var = uq8Var.w;
+        ImageReceiver imageReceiver2 = uq8Var.c;
+        ImageReceiver imageReceiver3 = uq8Var.d;
+        if (uq8Var.s) {
+            imageReceiver2.d0(iq5.b(uq8Var.r), null, rq3.f(uq8Var.r, etb.a7, 0.5f, null), "webp", null, 1);
+            if (z77.W3(uq8Var.r)) {
+                imageReceiver = imageReceiver3;
+                imageReceiver.b0(iq5.d(z77.F1(uq8Var.r), uq8Var.r), "140_140", null, null, "tgs", null, 1);
+                if (!uq8Var.e) {
+                    if (uq8Var.h == 0.0f) {
+                        uq8Var.h = 1.0f;
+                        if (imageReceiver.y() != null) {
+                            imageReceiver.y().I(0, false, false);
+                        }
+                    }
+                    if (imageReceiver.y() != null) {
+                        imageReceiver.y().start();
+                    }
+                    if (imageReceiver.y() != null && imageReceiver.y().v() && ip8Var.v3) {
+                        gl.r(ip8Var.m3);
+                        gl.e3(ip8Var.m3, 0L);
+                    }
+                } else if (imageReceiver.y() != null) {
+                    imageReceiver.y().stop();
+                }
+                if (uq8Var.f) {
+                    if (imageReceiver2.y() != null) {
+                        imageReceiver2.y().stop();
+                    }
+                } else if (imageReceiver2.y() != null) {
+                    imageReceiver2.y().start();
+                }
+                z = uq8Var.f;
+                float f = uq8Var.n;
+                if (z) {
+                    if (f != 0.0f) {
+                        uq8Var.n = f - 0.10666667f;
+                        invalidate();
+                    }
+                } else if (f != 1.0f) {
+                    uq8Var.n = f + 0.10666667f;
+                    invalidate();
+                }
+                uq8Var.n = Utilities.i(uq8Var.n, 1.0f, 0.0f);
+                z2 = uq8Var.e;
+                float f2 = uq8Var.h;
+                if (z2) {
+                    if (f2 != 0.0f) {
+                        uq8Var.h = f2 - 0.10666667f;
+                        invalidate();
+                    }
+                } else if (f2 != 1.0f) {
+                    uq8Var.h = f2 + 0.10666667f;
+                    invalidate();
+                }
+                uq8Var.h = Utilities.i(uq8Var.h, 1.0f, 0.0f);
+                float f3 = ip8Var.s3 * 0.45f;
+                float f4 = 1.499267f * f3;
+                float measuredWidth = getMeasuredWidth() - f4;
+                float measuredHeight = (getMeasuredHeight() - f4) / 2.0f;
+                float f5 = f4 - f3;
+                imageReceiver2.i0((f5 - (0.02f * f4)) + measuredWidth, (f5 / 2.0f) + measuredHeight, f3, f3);
+                imageReceiver2.setAlpha((uq8Var.n * 0.7f) + 0.3f);
+                imageReceiver2.h(canvas, null);
+                if (uq8Var.h == 0.0f) {
+                    imageReceiver.i0(measuredWidth, measuredHeight, f4, f4);
+                    imageReceiver.setAlpha(uq8Var.h);
+                    imageReceiver.h(canvas, null);
+                    return;
+                }
+                return;
             }
-            sq8Var.invalidate();
         }
-        if (this.f != z) {
-            this.f = z;
-            if (!z3) {
-                this.n = z ? 1.0f : 0.0f;
-            }
-            sq8Var.invalidate();
+        imageReceiver = imageReceiver3;
+        if (!uq8Var.e) {
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
-        this.d.I();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
-        this.d.K();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = (int) (this.w.s3 * 0.6f);
-        sq8 sq8Var = this.b;
-        ViewGroup.LayoutParams layoutParams = sq8Var.getLayoutParams();
-        ViewGroup.LayoutParams layoutParams2 = sq8Var.getLayoutParams();
-        int M = i3 - gl.M(16.0f);
-        layoutParams2.height = M;
-        layoutParams.width = M;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), TLObject.FLAG_30));
+        if (uq8Var.f) {
+        }
+        z = uq8Var.f;
+        float f6 = uq8Var.n;
+        if (z) {
+        }
+        uq8Var.n = Utilities.i(uq8Var.n, 1.0f, 0.0f);
+        z2 = uq8Var.e;
+        float f22 = uq8Var.h;
+        if (z2) {
+        }
+        uq8Var.h = Utilities.i(uq8Var.h, 1.0f, 0.0f);
+        float f32 = ip8Var.s3 * 0.45f;
+        float f42 = 1.499267f * f32;
+        float measuredWidth2 = getMeasuredWidth() - f42;
+        float measuredHeight2 = (getMeasuredHeight() - f42) / 2.0f;
+        float f52 = f42 - f32;
+        imageReceiver2.i0((f52 - (0.02f * f42)) + measuredWidth2, (f52 / 2.0f) + measuredHeight2, f32, f32);
+        imageReceiver2.setAlpha((uq8Var.n * 0.7f) + 0.3f);
+        imageReceiver2.h(canvas, null);
+        if (uq8Var.h == 0.0f) {
+        }
     }
 }

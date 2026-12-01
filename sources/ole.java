@@ -1,95 +1,94 @@
 // default package
 
-import java.io.IOException;
-
 /* loaded from: classes.dex */
-public final class ole extends ftd {
-    private static volatile i3e zzbg;
-    private static final ole zzbir;
-    private wud zzbiq = i4e.c;
+public final class ole extends gtd {
+    private static volatile j3e zzbg;
+    private static final ole zzbiv;
+    private int zzbb;
+    private String zzbis = "";
+    private long zzbit;
+    private long zzbiu;
+    private int zzya;
 
     static {
         ole oleVar = new ole();
-        zzbir = oleVar;
-        ftd.c(ole.class, oleVar);
+        zzbiv = oleVar;
+        gtd.c(ole.class, oleVar);
     }
 
-    public static ole f() {
-        return zzbir;
+    public static nle j() {
+        return (nle) ((etd) zzbiv.a(5));
     }
 
-    public static ole g(byte[] bArr) {
-        ftd ftdVar = (ftd) zzbir.a(4);
-        try {
-            c4e c4eVar = c4e.c;
-            c4eVar.getClass();
-            c4eVar.a(ftdVar.getClass()).c(ftdVar, bArr, 0, bArr.length, new dld());
-            c4eVar.a(ftdVar.getClass()).b(ftdVar);
-            if (ftdVar.zzex != 0) {
-                throw new RuntimeException();
-            }
-            boolean z = true;
-            byte byteValue = ((Byte) ftdVar.a(1)).byteValue();
-            if (byteValue != 1) {
-                if (byteValue == 0) {
-                    z = false;
-                } else {
-                    z = c4eVar.a(ftdVar.getClass()).g(ftdVar);
-                    ftdVar.a(2);
-                }
-            }
-            if (z) {
-                return (ole) ftdVar;
-            }
-            throw new fvd(new cr2().getMessage());
-        } catch (IOException e) {
-            if (e.getCause() instanceof fvd) {
-                throw ((fvd) e.getCause());
-            }
-            throw new fvd(e.getMessage());
-        } catch (IndexOutOfBoundsException unused) {
-            throw fvd.a();
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [i3e, java.lang.Object] */
-    @Override // ftd
+    /* JADX WARN: Type inference failed for: r2v12, types: [j3e, java.lang.Object] */
+    @Override // gtd
     public final Object a(int i) {
-        i3e i3eVar;
-        switch (yle.a[i - 1]) {
+        j3e j3eVar;
+        switch (zle.a[i - 1]) {
             case 1:
                 return new ole();
             case 2:
-                return new lle(zzbir);
+                return new nle(zzbiv);
             case 3:
-                return new o4e(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", nle.class});
+                return new p4e(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
             case 4:
-                return zzbir;
+                return zzbiv;
             case 5:
-                i3e i3eVar2 = zzbg;
-                if (i3eVar2 != null) {
-                    return i3eVar2;
+                j3e j3eVar2 = zzbg;
+                if (j3eVar2 != null) {
+                    return j3eVar2;
                 }
                 synchronized (ole.class) {
-                    i3e i3eVar3 = zzbg;
-                    i3eVar = i3eVar3;
-                    if (i3eVar3 == null) {
-                        ?? etdVar = new etd();
-                        zzbg = etdVar;
-                        i3eVar = etdVar;
+                    j3e j3eVar3 = zzbg;
+                    j3eVar = j3eVar3;
+                    if (j3eVar3 == null) {
+                        ?? ftdVar = new ftd();
+                        zzbg = ftdVar;
+                        j3eVar = ftdVar;
                     }
                 }
-                return i3eVar;
+                return j3eVar;
             case 6:
                 return (byte) 1;
             default:
-                s5d.b();
+                u5d.b();
             case 7:
                 return null;
         }
     }
 
-    public final wud e() {
-        return this.zzbiq;
+    public final int e() {
+        return this.zzya;
+    }
+
+    public final boolean f() {
+        return (this.zzbb & 1) == 1;
+    }
+
+    public final String g() {
+        return this.zzbis;
+    }
+
+    public final long h() {
+        return this.zzbit;
+    }
+
+    public final long i() {
+        return this.zzbiu;
+    }
+
+    public final void k(String str) {
+        this.zzbb |= 2;
+        this.zzbis = str;
+    }
+
+    public final void l(long j) {
+        this.zzbb |= 4;
+        this.zzbit = j;
+    }
+
+    public final void m(long j) {
+        this.zzbb |= 8;
+        this.zzbiu = j;
     }
 }

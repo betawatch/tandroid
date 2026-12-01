@@ -10,19 +10,19 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class av extends View implements drb, cw {
-    public final yl5 a;
+public final class av extends View implements frb, cw {
+    public final xl5 a;
     public final cx b;
     public aw c;
     public int d;
     public int e;
     public TL_iv.pageBlockParagraph f;
 
-    public av(Activity activity, yl5 yl5Var, cx cxVar) {
+    public av(Activity activity, xl5 xl5Var, cx cxVar) {
         super(activity);
-        this.a = yl5Var;
+        this.a = xl5Var;
         this.b = cxVar;
     }
 
@@ -32,7 +32,7 @@ public final class av extends View implements drb, cw {
         if (awVar == null) {
             return -1;
         }
-        return yo8.h(this.a, 18.0f, awVar.m() + awVar.s);
+        return zo8.h(this.a, 18.0f, awVar.m() + awVar.s);
     }
 
     @Override // cw
@@ -41,7 +41,7 @@ public final class av extends View implements drb, cw {
         if (awVar == null) {
             return -1;
         }
-        return yo8.C(this.a, 18.0f, awVar.n() + awVar.s);
+        return zo8.C(this.a, 18.0f, awVar.n() + awVar.s);
     }
 
     @Override // cw
@@ -50,14 +50,14 @@ public final class av extends View implements drb, cw {
         if (awVar == null) {
             return -1;
         }
-        return yo8.C(this.a, 18.0f, awVar.o() + awVar.s);
+        return zo8.C(this.a, 18.0f, awVar.o() + awVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return yo8.a(this);
+        return zo8.a(this);
     }
 
-    @Override // drb
+    @Override // frb
     public final void k(ArrayList arrayList) {
         aw awVar = this.c;
         if (awVar != null) {
@@ -89,15 +89,15 @@ public final class av extends View implements drb, cw {
             return;
         }
         aw awVar = this.c;
-        yl5 yl5Var = this.a;
+        xl5 xl5Var = this.a;
         if (awVar != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(yl5Var, canvas, this, 0);
+            o.s(xl5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, yl5Var, this.f, getMeasuredHeight());
+        o.r(canvas, xl5Var, this.f, getMeasuredHeight());
     }
 
     @Override // android.view.View
@@ -120,32 +120,32 @@ public final class av extends View implements drb, cw {
         TL_iv.pageBlockParagraph pageblockparagraph = this.f;
         if (pageblockparagraph != null) {
             int i4 = pageblockparagraph.level;
-            yl5 yl5Var = this.a;
+            xl5 xl5Var = this.a;
             i3 = 0;
             if (i4 == 0) {
-                yl5Var.getClass();
+                xl5Var.getClass();
                 this.e = gl.M(8.0f);
-                yl5Var.getClass();
+                xl5Var.getClass();
                 this.d = gl.M(18.0f);
             } else {
                 this.e = 0;
-                yl5Var.getClass();
+                xl5Var.getClass();
                 this.d = gl.M((this.f.level * 14) + 18);
             }
             if (this.f.text instanceof TL_iv.textMath) {
                 a = Layout.Alignment.ALIGN_CENTER;
             } else {
                 cx cxVar = this.b;
-                a = (cxVar == null || !cxVar.H) ? Layout.Alignment.ALIGN_NORMAL : m5b.a();
+                a = (cxVar == null || !cxVar.H) ? Layout.Alignment.ALIGN_NORMAL : n5b.a();
             }
             Layout.Alignment alignment = a;
             TL_iv.RichText richText = this.f.text;
-            yl5 yl5Var2 = this.a;
-            aw n = o.n(yl5Var2, this, null, richText, yo8.h(yl5Var2, 18.0f, size) - this.d, this.e, this.f, alignment, 0, this.b);
+            xl5 xl5Var2 = this.a;
+            aw n = o.n(xl5Var2, this, null, richText, zo8.h(xl5Var2, 18.0f, size) - this.d, this.e, this.f, alignment, 0, this.b);
             this.c = n;
             if (n != null) {
                 int height = n.d.getHeight();
-                i3 = this.f.level > 0 ? yo8.C(yl5Var, 8.0f, height) : yo8.C(yl5Var, 16.0f, height);
+                i3 = this.f.level > 0 ? zo8.C(xl5Var, 8.0f, height) : zo8.C(xl5Var, 16.0f, height);
                 aw awVar = this.c;
                 awVar.s = this.d;
                 awVar.w = this.e;

@@ -12,7 +12,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class lh7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -100,7 +100,7 @@ public final /* synthetic */ class lh7 implements Runnable {
                                                 while (i4 < TLdeserialize.reactions.recent_reactions.size()) {
                                                     TLRPC.MessagePeerReaction messagePeerReaction = TLdeserialize.reactions.recent_reactions.get(i4);
                                                     boolean z5 = true;
-                                                    if (a87.B1(messagePeerReaction.peer_id) == this.d) {
+                                                    if (z77.B1(messagePeerReaction.peer_id) == this.d) {
                                                         try {
                                                             TLdeserialize.reactions.recent_reactions.remove(i4);
                                                             i4--;
@@ -110,7 +110,7 @@ public final /* synthetic */ class lh7 implements Runnable {
                                                                     TLRPC.ReactionCount reactionCount = TLdeserialize.reactions.results.get(i5);
                                                                     z2 = z5;
                                                                     try {
-                                                                        if (p99.d(messagePeerReaction.reaction, reactionCount.reaction)) {
+                                                                        if (r99.d(messagePeerReaction.reaction, reactionCount.reaction)) {
                                                                             int i6 = reactionCount.count - 1;
                                                                             reactionCount.count = i6;
                                                                             if (i6 <= 0) {
@@ -208,7 +208,7 @@ public final /* synthetic */ class lh7 implements Runnable {
                                     }
                                     SQLitePreparedStatement sQLitePreparedStatement2 = executeFast;
                                     try {
-                                        a87.p5(message);
+                                        z77.p5(message);
                                         NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
                                         message.serializeToStream(nativeByteBuffer);
                                         sQLitePreparedStatement2.requery();
@@ -272,7 +272,7 @@ public final /* synthetic */ class lh7 implements Runnable {
                         z = true;
                     }
                 }
-                gl.d3(new gt6((Object) vi7Var, (Object) sparseArray, j, (byte) 20));
+                gl.d3(new ft6((Object) vi7Var, (Object) sparseArray, j, (byte) 20));
                 SQLiteDatabase sQLiteDatabase5 = vi7Var.b;
                 if (sQLiteDatabase5 != null) {
                     sQLiteDatabase5.commitTransaction();
@@ -401,7 +401,7 @@ public final /* synthetic */ class lh7 implements Runnable {
                                     if (byteBufferValue != 0) {
                                         TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r8), r8);
                                         byteBufferValue.reuse();
-                                        j4 = a87.Z1(vi7Var.currentAccount, TLdeserialize, vi7Var.Z(j3));
+                                        j4 = z77.Z1(vi7Var.currentAccount, TLdeserialize, vi7Var.Z(j3));
                                     }
                                     r8 = 0;
                                 } catch (Exception e3) {
@@ -428,9 +428,9 @@ public final /* synthetic */ class lh7 implements Runnable {
                                 int max2 = queryFinalized2.next() ? Math.max(0, queryFinalized2.intValue(0) - 1) : 0;
                                 queryFinalized2.dispose();
                                 vi7Var.b.executeFast("UPDATE topics SET unread_mentions = " + max2 + " WHERE did = " + j3 + " AND topic_id = " + j4).stepThis().dispose();
-                                v3c v3cVar = vi7Var.getMessagesController().h4;
-                                v3cVar.getClass();
-                                gl.d3(new v30((bg0) v3cVar, j3, j4, max2, (byte) 5));
+                                x3c x3cVar = vi7Var.getMessagesController().h4;
+                                x3cVar.getClass();
+                                gl.d3(new v30((bg0) x3cVar, j3, j4, max2, (byte) 5));
                                 return;
                             }
                             return;
@@ -455,16 +455,16 @@ public final /* synthetic */ class lh7 implements Runnable {
                     if (j != 0) {
                         Locale locale3 = Locale.US;
                         sQLiteDatabase4.executeFast("UPDATE topics SET unread_mentions = " + i + " WHERE did = " + j2 + " AND topic_id = " + j).stepThis().dispose();
-                        s3c s3cVar = new s3c();
-                        s3cVar.b = j2;
-                        s3cVar.c = j;
-                        s3cVar.j = true;
-                        s3cVar.d = i;
-                        s3cVar.e = -1;
-                        v3c v3cVar2 = vi7Var.getMessagesController().h4;
-                        List singletonList = Collections.singletonList(s3cVar);
-                        v3cVar2.getClass();
-                        gl.d3(new yf2(v3cVar2, singletonList, (byte) 13));
+                        u3c u3cVar = new u3c();
+                        u3cVar.b = j2;
+                        u3cVar.c = j;
+                        u3cVar.j = true;
+                        u3cVar.d = i;
+                        u3cVar.e = -1;
+                        x3c x3cVar2 = vi7Var.getMessagesController().h4;
+                        List singletonList = Collections.singletonList(u3cVar);
+                        x3cVar2.getClass();
+                        gl.d3(new yf2(x3cVar2, singletonList, (byte) 13));
                         return;
                     }
                     SQLiteCursor queryFinalized3 = sQLiteDatabase4.queryFinalized("SELECT unread_count_i FROM dialogs WHERE did = " + j2, new Object[0]);

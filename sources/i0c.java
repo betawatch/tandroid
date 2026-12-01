@@ -1,59 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum i0c extends v1c {
+public enum i0c extends x1c {
     public i0c() {
-        super("AfterAttributeName", 35);
+        super("BeforeAttributeName", 33);
     }
 
-    @Override // v1c
-    public final void c(fzb fzbVar, wk1 wk1Var) {
+    @Override // x1c
+    public final void c(hzb hzbVar, wk1 wk1Var) {
         char d = wk1Var.d();
-        h0c h0cVar = v1c.Y;
+        j0c j0cVar = x1c.Y;
         if (d == 0) {
-            fzbVar.m(this);
-            fzbVar.i.u((char) 65533);
-            fzbVar.c = h0cVar;
+            hzbVar.m(this);
+            hzbVar.i.A();
+            wk1Var.q();
+            hzbVar.c = j0cVar;
             return;
         }
         if (d != ' ') {
             if (d != '\"' && d != '\'') {
                 if (d == '/') {
-                    fzbVar.c = v1c.f0;
+                    hzbVar.c = x1c.f0;
                     return;
                 }
-                qzb qzbVar = v1c.a;
+                szb szbVar = x1c.a;
                 if (d == 65535) {
-                    fzbVar.l(this);
-                    fzbVar.c = qzbVar;
+                    hzbVar.l(this);
+                    hzbVar.c = szbVar;
                     return;
                 }
                 if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
                     return;
                 }
                 switch (d) {
-                    case nr7.w0 /* 60 */:
+                    case or7.w0 /* 60 */:
+                    case or7.x0 /* 61 */:
                         break;
-                    case nr7.x0 /* 61 */:
-                        fzbVar.c = v1c.a0;
-                        break;
-                    case nr7.y0 /* 62 */:
-                        fzbVar.k();
-                        fzbVar.c = qzbVar;
+                    case or7.y0 /* 62 */:
+                        hzbVar.k();
+                        hzbVar.c = szbVar;
                         break;
                     default:
-                        fzbVar.i.A();
+                        hzbVar.i.A();
                         wk1Var.q();
-                        fzbVar.c = h0cVar;
+                        hzbVar.c = j0cVar;
                         break;
                 }
                 return;
             }
-            fzbVar.m(this);
-            fzbVar.i.A();
-            fzbVar.i.u(d);
-            fzbVar.c = h0cVar;
+            hzbVar.m(this);
+            hzbVar.i.A();
+            hzbVar.i.u(d);
+            hzbVar.c = j0cVar;
         }
     }
 }

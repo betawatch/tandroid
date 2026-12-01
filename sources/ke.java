@@ -11,9 +11,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ke implements shc {
+public final /* synthetic */ class ke implements vhc {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ long b;
     public final /* synthetic */ int c;
@@ -23,17 +23,17 @@ public final /* synthetic */ class ke implements shc {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Serializable h;
 
-    public /* synthetic */ ke(int i, long j, ysb ysbVar, shc shcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+    public /* synthetic */ ke(int i, long j, atb atbVar, vhc vhcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
         this.c = i;
         this.d = arrayList;
         this.b = j;
         this.e = activity;
-        this.f = ysbVar;
-        this.g = shcVar;
+        this.f = atbVar;
+        this.g = vhcVar;
         this.h = hashMap;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         byte b = this.a;
         Serializable serializable = this.h;
@@ -45,8 +45,8 @@ public final /* synthetic */ class ke implements shc {
             case 0:
                 ArrayList arrayList = (ArrayList) obj5;
                 Activity activity = (Activity) obj4;
-                ysb ysbVar = (ysb) obj3;
-                shc shcVar = (shc) obj2;
+                atb atbVar = (atb) obj3;
+                vhc vhcVar = (vhc) obj2;
                 HashMap hashMap = (HashMap) serializable;
                 boolean booleanValue = ((Boolean) obj).booleanValue();
                 int i = this.c;
@@ -63,14 +63,14 @@ public final /* synthetic */ class ke implements shc {
                         if (M1 <= 0 && longValue > 0) {
                             M1 = bh3.j(fg7.s1(i).P2(longValue));
                         }
-                        edit.putLong(yo8.n(longValue, "ask_paid_message_", "_price"), M1);
-                        i2b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
+                        edit.putLong(zo8.n(longValue, "ask_paid_message_", "_price"), M1);
+                        j2b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
                     }
                     edit.apply();
                 }
-                pe peVar = new pe(i, this.b, ysbVar, shcVar, activity, arrayList, hashMap);
-                if (!i2b.v(i, false).e) {
-                    i2b v = i2b.v(i, false);
+                pe peVar = new pe(i, this.b, atbVar, vhcVar, activity, arrayList, hashMap);
+                if (!j2b.v(i, false).e) {
+                    j2b v = j2b.v(i, false);
                     v.e = false;
                     v.n(peVar, false, true);
                     v.e = true;

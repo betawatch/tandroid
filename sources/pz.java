@@ -3,17 +3,17 @@
 import android.content.Context;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class pz extends d6 {
     public final /* synthetic */ TL_stars.StarGift a;
     public final /* synthetic */ Context b;
-    public final /* synthetic */ ysb c;
+    public final /* synthetic */ atb c;
 
-    public pz(ysb ysbVar, Context context, TL_stars.StarGift starGift) {
+    public pz(atb atbVar, Context context, TL_stars.StarGift starGift) {
         this.a = starGift;
         this.b = context;
-        this.c = ysbVar;
+        this.c = atbVar;
     }
 
     @Override // d6
@@ -27,11 +27,11 @@ public final class pz extends d6 {
             }
             return;
         }
-        String str = fg7.s1(bgc.t0).N2 + "/auction/" + starGift.auction_slug;
+        String str = fg7.s1(dgc.t0).N2 + "/auction/" + starGift.auction_slug;
         if (i == 3) {
             gl.g(str);
         } else {
-            ija.B0(context, null, str, false, str).show();
+            jja.B0(context, null, str, false, str).show();
         }
     }
 }

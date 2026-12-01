@@ -1,28 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class tx5 extends yec {
-    public final Object b;
-    public boolean c;
+public abstract class tx5 {
+    public static final Integer a;
 
-    public tx5(Object obj) {
-        super((byte) 0);
-        this.b = obj;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.c) {
-            b95.m();
-            return null;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
         }
-        this.c = true;
-        return this.b;
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

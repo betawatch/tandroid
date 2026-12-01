@@ -2,46 +2,43 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ff5 implements rs4, ed, uv7 {
+public final /* synthetic */ class ff5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sf5 b;
+    public final /* synthetic */ rf5 b;
 
-    public /* synthetic */ ff5(sf5 sf5Var, byte b) {
+    public /* synthetic */ ff5(rf5 rf5Var, byte b) {
         this.a = b;
-        this.b = sf5Var;
+        this.b = rf5Var;
     }
 
-    @Override // rs4
-    public final void a(int i) {
-        this.b.b.a(Math.min(i, r1.d0));
-    }
-
-    @Override // uv7
-    public final e8d q0(View view, e8d e8dVar) {
-        int i = gl.I0(e8dVar, false).d;
-        sf5 sf5Var = this.b;
-        sf5Var.n0 = i;
-        o81 o81Var = sf5Var.G;
-        if (o81Var != null) {
-            o81Var.setPadding(0, 0, 0, i);
-        }
-        sf5Var.k0();
-        sf5Var.i0();
-        return e8d.b;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        sf5 sf5Var = this.b;
+        rf5 rf5Var = this.b;
         switch (b) {
+            case 0:
+                rf5Var.Y = null;
+                rf5Var.a0.b();
+                rf5Var.h.b();
+                rf5Var.m0();
+                rf5Var.w0();
+                rf5Var.x0();
+                break;
             case 1:
-                sf5Var.r0();
+                rf5Var.f.r.clearFocus();
+                rf5Var.f.r.requestFocus();
+                gl.F3(rf5Var.f.r);
+                break;
+            case 2:
+                rf5Var.s0();
+                break;
+            case 3:
+                rf5Var.r0(rf5Var.o0());
                 break;
             default:
-                sf5Var.finishFragment();
+                rf5Var.r0(rf5Var.o0());
                 break;
         }
     }

@@ -1,30 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class e7b extends FrameLayout {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ f7b b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class e7b extends BasePendingResult {
+    public final /* synthetic */ byte o;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e7b(f7b f7bVar, Context context, float f) {
-        super(context);
-        this.b = f7bVar;
-        this.a = f;
+    public /* synthetic */ e7b(hcd hcdVar, byte b) {
+        super(hcdVar);
+        this.o = b;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        h31.a(this.b.c, new fy(this, (byte) 19));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        h31.h(this.b.c);
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ dj9 d(Status status) {
+        switch (this.o) {
+            case 0:
+                return status;
+            default:
+                return new ind(status, (byte) 0);
+        }
     }
 }

@@ -10,9 +10,9 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class RadialProgressView extends View implements vsb {
+public class RadialProgressView extends View implements xsb {
     public float E;
     public float F;
     public int G;
@@ -20,7 +20,7 @@ public class RadialProgressView extends View implements vsb {
     public boolean I;
     public float J;
     public boolean K;
-    public final ysb L;
+    public final atb L;
     public int M;
     public int N;
     public long a;
@@ -37,15 +37,15 @@ public class RadialProgressView extends View implements vsb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, ysb ysbVar) {
+    public RadialProgressView(Context context, atb atbVar) {
         super(context);
         this.f = new RectF();
         this.K = true;
-        int i = ctb.h6;
+        int i = etb.h6;
         this.M = i;
-        this.L = ysbVar;
+        this.L = atbVar;
         this.y = gl.M(40.0f);
-        this.r = ctb.v0(i, ysbVar);
+        this.r = etb.v0(i, atbVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
@@ -74,7 +74,7 @@ public class RadialProgressView extends View implements vsb {
         b(j);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(this.M));
     }
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements vsb {
 
     public void setProgressColorKey(int i) {
         this.M = i;
-        setProgressColor(ctb.v0(i, this.L));
+        setProgressColor(etb.v0(i, this.L));
         this.N = this.r;
     }
 
@@ -238,13 +238,13 @@ public class RadialProgressView extends View implements vsb {
         this.h = z;
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         Paint paint = this.x;
         if (paint != null) {
             try {
                 if (this.r == this.N) {
-                    int v0 = ctb.v0(this.M, this.L);
+                    int v0 = etb.v0(this.M, this.L);
                     this.N = v0;
                     if (v0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements vsb {
                     }
                 }
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         }
     }

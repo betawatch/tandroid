@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class if1 extends FrameLayout {
     public static final /* synthetic */ int f = 0;
@@ -29,37 +29,37 @@ public final class if1 extends FrameLayout {
         t96 t96Var = new t96(activity, null);
         this.a = t96Var;
         t96Var.setTextSize(1, 15.0f);
-        int i = ctb.F6;
-        aub.X(t96Var, i, null);
-        t96Var.setGravity(ve6.a0 ? 5 : 3);
-        int i2 = ctb.J6;
-        aub.G(t96Var, i2, null);
-        int i3 = ctb.K6;
-        aub.C(t96Var, i3, null);
+        int i = etb.F6;
+        cub.X(t96Var, i, null);
+        t96Var.setGravity(ue6.a0 ? 5 : 3);
+        int i2 = etb.J6;
+        cub.G(t96Var, i2, null);
+        int i3 = etb.K6;
+        cub.C(t96Var, i3, null);
         t96Var.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
         hf1 hf1Var = new hf1(b, activity, this);
         jf1Var.H = hf1Var;
         this.b = hf1Var;
         hf1Var.setTextSize(1, 15.0f);
-        aub.X(hf1Var, i, null);
-        hf1Var.setGravity(ve6.a0 ? 5 : 3);
-        aub.G(hf1Var, i2, null);
-        aub.C(hf1Var, i3, null);
+        cub.X(hf1Var, i, null);
+        hf1Var.setGravity(ue6.a0 ? 5 : 3);
+        cub.G(hf1Var, i2, null);
+        cub.C(hf1Var, i3, null);
         hf1Var.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
-        addView(t96Var, uxe.e(-1, -2, 48));
-        addView(hf1Var, uxe.e(-1, -2, 48));
+        addView(t96Var, vxe.e(-1, -2, 48));
+        addView(hf1Var, vxe.e(-1, -2, 48));
         if (jf1Var.y == 0) {
-            t96Var.setText(gl.T2(ve6.M0(2131743307, null)));
+            t96Var.setText(gl.T2(ue6.M0(2131743305, null)));
             return;
         }
-        String M0 = ve6.M0(2131752911, null);
+        String M0 = ue6.M0(2131752911, null);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
         int indexOf = M0.indexOf(42);
         int lastIndexOf = M0.lastIndexOf(42);
         if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
             spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
             spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-            spannableStringBuilder.setSpan(new jdc("https://fragment.com", (urb) null), indexOf, lastIndexOf - 1, 33);
+            spannableStringBuilder.setSpan(new ldc("https://fragment.com", (wrb) null), indexOf, lastIndexOf - 1, 33);
         }
         t96Var.setText(spannableStringBuilder);
     }

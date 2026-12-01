@@ -1,43 +1,19 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class doc extends goc {
-    public boolean a = false;
-    public int b = 0;
-    public final /* synthetic */ eoc c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class doc {
+    public final ViewGroup a;
+    public final coc b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    public doc(eoc eocVar) {
-        this.c = eocVar;
-    }
-
-    @Override // goc, foc
-    public final void b() {
-        if (this.a) {
-            return;
-        }
-        this.a = true;
-        goc gocVar = (goc) this.c.e;
-        if (gocVar != null) {
-            gocVar.b();
-        }
-    }
-
-    @Override // foc
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        eoc eocVar = this.c;
-        if (i == ((ArrayList) eocVar.c).size()) {
-            goc gocVar = (goc) eocVar.e;
-            if (gocVar != null) {
-                gocVar.c();
-            }
-            this.b = 0;
-            this.a = false;
-            eocVar.b = false;
-        }
+    public doc(ViewGroup viewGroup, coc cocVar) {
+        this.a = viewGroup;
+        this.b = cocVar;
     }
 }

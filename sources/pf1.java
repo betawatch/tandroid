@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pf1 implements wa9, g15 {
+public final /* synthetic */ class pf1 implements xa9, f15 {
     public final /* synthetic */ kg1 a;
 
-    @Override // wa9
+    @Override // xa9
     public final void e() {
-        this.a.g1();
+        this.a.h1();
     }
 
-    @Override // g15
+    @Override // f15
     public final void o(int i) {
-        this.a.Q0(i);
+        this.a.R0(i);
     }
 }

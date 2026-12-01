@@ -1,206 +1,107 @@
 // default package
 
-import android.view.MotionEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.Scroller;
-import org.telegram.tgnet.ConnectionsManager;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class yvc extends mc9 {
-    public va a;
-    public va c;
-    public boolean d;
+public final class yvc extends FrameLayout implements xsb {
+    public final atb a;
+    public final x0 b;
+    public final TextView[] c;
+    public int d;
     public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public final /* synthetic */ cwc j;
-    public final l62 b = new l62(this);
-    public final kpc i = new kpc(this, (byte) 13);
+    public final lm f;
+    public final Paint h;
 
-    public yvc(cwc cwcVar) {
-        this.j = cwcVar;
-    }
-
-    public static int d(b86 b86Var, int i) {
-        View m = b86Var.m(i);
-        return m != null ? new int[]{0, jc9.y(m) - b86Var.E()}[1] : i < b86Var.K0() ? -1073741824 : 1073741823;
-    }
-
-    @Override // mc9
-    public final boolean a(int i, int i2) {
-        int minFlingVelocity;
-        int i3;
-        boolean z = this.f;
-        if (z) {
-            if (z) {
-                this.d = true;
-            }
-            jc9 layoutManager = this.a.getLayoutManager();
-            if (layoutManager != null && this.a.getAdapter() != null && ((Math.abs(i2) > (minFlingVelocity = this.a.getMinFlingVelocity()) || Math.abs(i) > minFlingVelocity) && (layoutManager instanceof b86))) {
-                ssa ssaVar = new ssa(this, this.a.getContext());
-                if (this.c != null && this.f && Math.abs(i2) >= gl.M(600.0f)) {
-                    cwc cwcVar = this.j;
-                    if (cwcVar.s0()) {
-                        int i4 = i2 > 0 ? 1 : -1;
-                        tec q0 = cwcVar.q0();
-                        if (this.c.canScrollVertically(i4) && (i4 >= 0 || q0 == null || !q0.canScrollVertically(-1))) {
-                            int[] h = h(layoutManager);
-                            if (i4 > 0) {
-                                int length = h.length;
-                                for (int i5 = 0; i5 < length; i5++) {
-                                    i3 = h[i5];
-                                    if (d((b86) layoutManager, i3) > gl.M(2.0f)) {
-                                        break;
-                                    }
-                                }
-                            } else {
-                                for (int length2 = h.length - 1; length2 >= 0; length2--) {
-                                    if (d((b86) layoutManager, h[length2]) < (-gl.M(2.0f))) {
-                                        i3 = h[length2];
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                i3 = -1;
-                if (i3 != -1) {
-                    ssaVar.a = i3;
-                    layoutManager.v0(ssaVar);
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public final void b(va vaVar) {
-        va vaVar2 = this.c;
-        if (vaVar2 != null) {
-            vaVar2.removeCallbacks(this.i);
-        }
-        this.c = vaVar;
-        va vaVar3 = this.a;
-        if (vaVar3 != vaVar) {
-            l62 l62Var = this.b;
-            if (vaVar3 != null) {
-                vaVar3.u0(l62Var);
-                this.a.setOnFlingListener(null);
-            }
-            this.a = vaVar;
-            if (vaVar != null) {
-                if (vaVar.getOnFlingListener() != null) {
-                    qmb.g("An instance of OnFlingListener already set.");
-                    return;
-                }
-                this.a.j(l62Var);
-                this.a.setOnFlingListener(this);
-                new Scroller(this.a.getContext(), new DecelerateInterpolator());
-                g();
-            }
-        }
-    }
-
-    public final void c() {
+    public yvc(Context context, CharSequence[] charSequenceArr, lm9 lm9Var, atb atbVar) {
+        super(context);
+        this.d = 0;
         this.e = false;
-        this.f = false;
-        this.d = false;
-        va vaVar = this.c;
-        if (vaVar != null) {
-            vaVar.removeCallbacks(this.i);
+        this.h = new Paint(1);
+        this.a = atbVar;
+        x0 x0Var = new x0(this, context, atbVar);
+        this.b = x0Var;
+        this.f = new lm(new xvc(this, (byte) 0), 420L, q53.h);
+        x0Var.setOrientation(0);
+        x0Var.setPadding(gl.M(3.0f), gl.M(3.0f), gl.M(3.0f), gl.M(3.0f));
+        this.c = new TextView[charSequenceArr.length];
+        int i = 0;
+        while (i < charSequenceArr.length) {
+            TextView textView = new TextView(context);
+            textView.setPadding(gl.M(12.0f), gl.M(6.0f), gl.M(12.0f), gl.M(6.0f));
+            textView.setTypeface(gl.o());
+            textView.setTextSize(1, 14.0f);
+            textView.setText(charSequenceArr[i]);
+            textView.setOnClickListener(new zd((Object) this, (Object) lm9Var, i, (byte) 21));
+            g4f.a(textView);
+            this.b.addView(textView, vxe.q(-2, -2, 0.0f, 19, i == 0 ? 0 : 3, 0, 0, 0));
+            this.c[i] = textView;
+            i++;
+        }
+        addView(this.b, vxe.e(-2, -2, 17));
+        updateColors();
+    }
+
+    public final void a() {
+        int i = 0;
+        float e = this.f.e(false, this.d);
+        while (true) {
+            TextView[] textViewArr = this.c;
+            if (i >= textViewArr.length) {
+                this.b.invalidate();
+                return;
+            }
+            float l = Utilities.l(1.0f - Math.abs(e - i));
+            TextView textView = textViewArr[i];
+            int i2 = etb.z6;
+            atb atbVar = this.a;
+            textView.setTextColor(yn2.f(l, etb.v0(i2, atbVar), etb.v0(etb.Fi, atbVar)));
+            i++;
         }
     }
 
-    public final View e(jc9 jc9Var) {
-        va vaVar;
-        cwc cwcVar;
-        tec q0;
-        int abs;
-        View view = null;
-        if (!this.e && (vaVar = this.c) != null && vaVar.getScrollState() == 0 && (((q0 = (cwcVar = this.j).q0()) == null || q0.getScrollState() == 0) && this.d)) {
-            this.d = false;
-            if (cwcVar.s0()) {
-                int[] h = h(jc9Var);
-                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                for (int i2 : h) {
-                    View m = jc9Var.m(i2);
-                    if (m != null && (abs = Math.abs(new int[]{0, jc9.y(m) - jc9Var.E()}[1])) < i) {
-                        view = m;
-                        i = abs;
-                    }
-                }
-            }
-        }
-        return view;
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(etb.z6));
+        hashSet.add(Integer.valueOf(etb.Fi));
+        hashSet.add(Integer.valueOf(etb.d6));
     }
 
-    public final void f(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            c();
-            this.e = true;
-            this.g = motionEvent.getX();
-            this.h = motionEvent.getY();
-            return;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x0 x0Var;
+        if (this.e && view == (x0Var = this.b)) {
+            float O = gl.O(1.67f);
+            float O2 = gl.O(0.67f);
+            Paint paint = this.h;
+            paint.setShadowLayer(O, 0.0f, O2, 520093696);
+            paint.setColor(etb.v0(etb.d6, this.a));
+            RectF rectF = gl.P;
+            rectF.set(x0Var.getX(), x0Var.getY(), x0Var.getX() + x0Var.getWidth(), x0Var.getY() + x0Var.getHeight());
+            canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), paint);
         }
-        if (actionMasked == 3) {
-            c();
-            return;
-        }
-        if (actionMasked == 2 || actionMasked == 1) {
-            float abs = Math.abs(motionEvent.getX() - this.g);
-            float abs2 = Math.abs(motionEvent.getY() - this.h);
-            boolean z = abs2 > ((float) ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop()) && abs2 > abs * 1.5f;
-            this.f = z;
-            if (!z) {
-                this.d = false;
-            }
-            if (actionMasked == 1) {
-                this.e = false;
-            }
-        }
+        return super.drawChild(canvas, view, j);
     }
 
-    public final void g() {
-        jc9 layoutManager;
-        View e;
-        va vaVar = this.a;
-        if (vaVar == null || (layoutManager = vaVar.getLayoutManager()) == null || (e = e(layoutManager)) == null) {
+    public void setSelected(int i) {
+        if (this.d == i) {
             return;
         }
-        int[] iArr = {0, jc9.y(e) - layoutManager.E()};
-        int i = iArr[0];
-        if (i == 0 && iArr[1] == 0) {
-            return;
-        }
-        this.a.A0(i, iArr[1], null);
+        this.d = i;
+        a();
     }
 
-    public final int[] h(jc9 jc9Var) {
-        va vaVar;
-        int A = jc9Var.A() - 1;
-        cwc cwcVar = this.j;
-        int i = -1;
-        if (cwcVar.d0 && cwcVar.c0 != null && (vaVar = this.c) != null && vaVar.g3 != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 < this.c.g3.E.size()) {
-                    fdc G = this.c.g3.G(i2);
-                    if (G != null && G.c == cwcVar.c0) {
-                        i = i2;
-                        break;
-                    }
-                    i2++;
-                } else {
-                    break;
-                }
-            }
-        }
-        return (i <= 0 || i >= A) ? new int[]{0, A} : new int[]{0, i, A};
+    @Override // xsb
+    public final void updateColors() {
+        a();
+        this.b.setBackground(this.e ? null : etb.b0(gl.M(18.0f), etb.v0(etb.d6, this.a)));
     }
 }

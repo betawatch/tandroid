@@ -1,284 +1,528 @@
 // default package
 
+import android.os.BadParcelableException;
+import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class n9d implements IInterface {
+public abstract class n9d extends Binder implements IInterface {
     public final /* synthetic */ byte a;
-    public final IBinder b;
-    public final String c;
 
-    public /* synthetic */ n9d(IBinder iBinder, String str, byte b) {
+    public n9d(String str, byte b) {
         this.a = b;
-        this.b = iBinder;
-        this.c = str;
-    }
-
-    public final Parcel P(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel Q(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel R() {
-        byte b = this.a;
-        String str = this.c;
         switch (b) {
+            case 2:
+                attachInterface(this, str);
+                break;
             case 3:
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(str);
-                return obtain;
-            case 4:
-                Parcel obtain2 = Parcel.obtain();
-                obtain2.writeInterfaceToken(str);
-                return obtain2;
             case 5:
-                Parcel obtain3 = Parcel.obtain();
-                obtain3.writeInterfaceToken(str);
-                return obtain3;
-            case 6:
-                Parcel obtain4 = Parcel.obtain();
-                obtain4.writeInterfaceToken(str);
-                return obtain4;
-            default:
-                Parcel obtain5 = Parcel.obtain();
-                obtain5.writeInterfaceToken(str);
-                return obtain5;
-        }
-    }
-
-    public final Parcel S(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel T(Parcel parcel, int i) {
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain, 0);
-                        obtain.readException();
-                        return obtain;
-                    } catch (RuntimeException e) {
-                        obtain.recycle();
-                        throw e;
-                    }
-                } finally {
-                }
             case 7:
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain2, 0);
-                        obtain2.readException();
-                        return obtain2;
-                    } catch (RuntimeException e2) {
-                        obtain2.recycle();
-                        throw e2;
-                    }
-                } finally {
-                }
+            case 10:
+            case 11:
             default:
-                Parcel obtain3 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain3, 0);
-                        obtain3.readException();
-                        return obtain3;
-                    } catch (RuntimeException e3) {
-                        obtain3.recycle();
-                        throw e3;
-                    }
-                } finally {
-                }
-        }
-    }
-
-    public final void U(Parcel parcel) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(3, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    public final void V(Parcel parcel, int i) {
-        Parcel obtain;
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
+                attachInterface(this, str);
+                break;
             case 4:
-            default:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 5:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
+                attachInterface(this, str);
+                break;
             case 6:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 7:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
+                attachInterface(this, str);
+                break;
+            case 8:
+                attachInterface(this, str);
+                break;
+            case 9:
+                attachInterface(this, str);
+                break;
+            case 12:
+                attachInterface(this, str);
+                break;
         }
     }
 
-    public final void W(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
+    public static void a(Parcel parcel) {
+        int i = ard.a;
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
+        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
+        sb.append("Parcel data not fully consumed, unread size: ");
+        sb.append(dataAvail);
+        throw new BadParcelableException(sb.toString());
     }
 
-    public final Parcel X() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final Parcel Y(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel a() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
+    public abstract void P(Status status, ps5 ps5Var);
 
     @Override // android.os.IInterface
     public final IBinder asBinder() {
         byte b = this.a;
-        return this.b;
+        return this;
     }
 
-    public final void b(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
+    public abstract boolean b(int i, Parcel parcel, Parcel parcel2);
+
+    public abstract boolean c(int i, Parcel parcel, Parcel parcel2);
+
+    public boolean d(int i, Parcel parcel, Parcel parcel2) {
+        return false;
+    }
+
+    public abstract boolean e(Parcel parcel, int i);
+
+    public abstract void f(Status status, t64 t64Var);
+
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        boolean z;
+        ho createFromParcel;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        switch (this.a) {
+            case 0:
+                if (i > 16777215) {
+                    z = super.onTransact(i, parcel, parcel2, i2);
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                    z = false;
+                }
+                if (z) {
+                    return true;
+                }
+                hbd hbdVar = (hbd) this;
+                if (i == 3) {
+                    Parcelable.Creator<Status> creator = Status.CREATOR;
+                    int i3 = cad.a;
+                    Status createFromParcel2 = parcel.readInt() == 0 ? null : creator.createFromParcel(parcel);
+                    pad createFromParcel3 = parcel.readInt() == 0 ? null : pad.CREATOR.createFromParcel(parcel);
+                    createFromParcel = parcel.readInt() != 0 ? ho.CREATOR.createFromParcel(parcel) : null;
+                    int dataAvail = parcel.dataAvail();
+                    if (dataAvail > 0) {
+                        throw new BadParcelableException(nm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+                    }
+                    createFromParcel2.getClass();
+                    if (!createFromParcel2.b() || createFromParcel3 == null) {
+                        wh0 wh0Var = m9d.l;
+                        Log.w(wh0Var.b, wh0Var.b("Failed to get verification support info. Status: " + createFromParcel2, new Object[0]));
+                    } else {
+                        wh0 wh0Var2 = m9d.l;
+                        Log.i(wh0Var2.b, wh0Var2.b("Verification support info received.", new Object[0]));
+                        wh0Var2.a("result: " + createFromParcel3, new Object[0]);
+                    }
+                    r5f.a(createFromParcel2, createFromParcel3, hbdVar.b);
+                    return true;
+                }
+                if (i == 4) {
+                    Parcelable.Creator<Status> creator2 = Status.CREATOR;
+                    int i4 = cad.a;
+                    Status createFromParcel4 = parcel.readInt() == 0 ? null : creator2.createFromParcel(parcel);
+                    had createFromParcel5 = parcel.readInt() == 0 ? null : had.CREATOR.createFromParcel(parcel);
+                    createFromParcel = parcel.readInt() != 0 ? ho.CREATOR.createFromParcel(parcel) : null;
+                    int dataAvail2 = parcel.dataAvail();
+                    if (dataAvail2 > 0) {
+                        throw new BadParcelableException(nm9.j(dataAvail2, "Parcel data not fully consumed, unread size: "));
+                    }
+                    createFromParcel4.getClass();
+                    u5d.b();
+                } else if (i == 5) {
+                    Parcelable.Creator<Status> creator3 = Status.CREATOR;
+                    int i5 = cad.a;
+                    Status createFromParcel6 = parcel.readInt() == 0 ? null : creator3.createFromParcel(parcel);
+                    tad createFromParcel7 = parcel.readInt() == 0 ? null : tad.CREATOR.createFromParcel(parcel);
+                    createFromParcel = parcel.readInt() != 0 ? ho.CREATOR.createFromParcel(parcel) : null;
+                    int dataAvail3 = parcel.dataAvail();
+                    if (dataAvail3 > 0) {
+                        throw new BadParcelableException(nm9.j(dataAvail3, "Parcel data not fully consumed, unread size: "));
+                    }
+                    createFromParcel6.getClass();
+                    u5d.b();
+                }
+                return false;
+            case 1:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return b(i, parcel, parcel2);
+            case 2:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return c(i, parcel, parcel2);
+            case 3:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                fsd fsdVar = (fsd) this;
+                if (i != 1) {
+                    return false;
+                }
+                int readInt = parcel.readInt();
+                int i6 = njd.a;
+                int dataAvail4 = parcel.dataAvail();
+                if (dataAvail4 > 0) {
+                    throw new BadParcelableException(nm9.j(dataAvail4, "Parcel data not fully consumed, unread size: "));
+                }
+                fsdVar.b.a(Integer.valueOf(readInt));
+                return true;
+            case 4:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return d(i, parcel, parcel2);
+            case 5:
+                if (i > 16777215) {
+                    z2 = super.onTransact(i, parcel, parcel2, i2);
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                    z2 = false;
+                }
+                if (z2) {
+                    return true;
+                }
+                dse dseVar = (dse) this;
+                switch (i) {
+                    case 1:
+                        dseVar.b.a((Status) uqd.a(parcel, Status.CREATOR));
+                        return true;
+                    case 2:
+                        u5d.b();
+                        break;
+                    case 3:
+                        parcel.readLong();
+                        u5d.b();
+                        break;
+                    case 4:
+                        u5d.b();
+                        break;
+                    case 5:
+                        parcel.readLong();
+                        u5d.b();
+                        break;
+                    case 6:
+                        u5d.b();
+                        break;
+                    case 7:
+                        u5d.b();
+                        break;
+                    case 8:
+                        u5d.b();
+                        break;
+                    case 9:
+                        u5d.b();
+                        break;
+                }
+                return false;
+            case 6:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return d(i, parcel, parcel2);
+            case 7:
+                if (i > 16777215) {
+                    z3 = super.onTransact(i, parcel, parcel2, i2);
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                    z3 = false;
+                }
+                if (z3) {
+                    return true;
+                }
+                su5 su5Var = (su5) this;
+                TaskCompletionSource taskCompletionSource = su5Var.c;
+                byte b = su5Var.b;
+                switch (i) {
+                    case 1:
+                        Status status = (Status) ard.a(parcel, Status.CREATOR);
+                        za8 za8Var = (za8) ard.a(parcel, za8.CREATOR);
+                        a(parcel);
+                        status.getClass();
+                        switch (b) {
+                            case 1:
+                                r5f.a(status, za8Var, taskCompletionSource);
+                                return true;
+                            default:
+                                throw new UnsupportedOperationException();
+                        }
+                    case 2:
+                        Status status2 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status2.getClass();
+                        u5d.b();
+                        break;
+                    case 3:
+                        Status status3 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status3.getClass();
+                        u5d.b();
+                        break;
+                    case 4:
+                        Status status4 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status4.getClass();
+                        u5d.b();
+                        break;
+                    case 5:
+                        Status status5 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status5.getClass();
+                        u5d.b();
+                        break;
+                    case 6:
+                        Status status6 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status6.getClass();
+                        u5d.b();
+                        break;
+                    case 7:
+                        Status status7 = (Status) ard.a(parcel, Status.CREATOR);
+                        a23 a23Var = (a23) ard.a(parcel, a23.CREATOR);
+                        a(parcel);
+                        status7.getClass();
+                        switch (b) {
+                            case 0:
+                                r5f.a(status7, a23Var, taskCompletionSource);
+                                return true;
+                            default:
+                                throw new UnsupportedOperationException();
+                        }
+                    case 8:
+                        Status status8 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status8.getClass();
+                        u5d.b();
+                        break;
+                    case 9:
+                        Status status9 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status9.getClass();
+                        throw new UnsupportedOperationException();
+                    case 10:
+                        Status status10 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status10.getClass();
+                        throw new UnsupportedOperationException();
+                    case 11:
+                        Status status11 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status11.getClass();
+                        u5d.b();
+                        break;
+                    case 12:
+                        Status status12 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status12.getClass();
+                        u5d.b();
+                        break;
+                    case 13:
+                        Status status13 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status13.getClass();
+                        u5d.b();
+                        break;
+                    case 14:
+                        Status status14 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status14.getClass();
+                        u5d.b();
+                        break;
+                    case 15:
+                        Status status15 = (Status) ard.a(parcel, Status.CREATOR);
+                        a(parcel);
+                        status15.getClass();
+                        u5d.b();
+                        break;
+                }
+                return false;
+            case 8:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return e(parcel, i);
+            case 9:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return d(i, parcel, parcel2);
+            case 10:
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
+            case 11:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                njf njfVar = (njf) this;
+                if (i == 1) {
+                    njfVar.b.a(new rhf((Status) jrd.a(parcel, Status.CREATOR), (efd) jrd.a(parcel, efd.CREATOR)));
+                    return true;
+                }
+                if (i == 2) {
+                    parcel.readString();
+                    u5d.b();
+                } else if (i == 3) {
+                    u5d.b();
+                } else if (i == 4) {
+                    parcel.readInt();
+                    u5d.b();
+                } else if (i == 6) {
+                    u5d.b();
+                } else if (i == 8) {
+                    u5d.b();
+                } else if (i == 10) {
+                    parcel.readInt();
+                    u5d.b();
+                } else if (i == 11) {
+                    u5d.b();
+                } else if (i == 15) {
+                    u5d.b();
+                } else if (i == 16) {
+                    parcel.readString();
+                    parcel.readInt();
+                    u5d.b();
+                }
+                return false;
+            case 12:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                return d(i, parcel, parcel2);
+            case 13:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                if (i == 1) {
+                    Status status16 = (Status) ird.a(parcel, Status.CREATOR);
+                    ps5 ps5Var = (ps5) ird.a(parcel, ps5.CREATOR);
+                    int dataAvail5 = parcel.dataAvail();
+                    if (dataAvail5 > 0) {
+                        throw new BadParcelableException(nm9.j(dataAvail5, "Parcel data not fully consumed, unread size: "));
+                    }
+                    P(status16, ps5Var);
+                    return true;
+                }
+                if (i != 2) {
+                    return false;
+                }
+                Status status17 = (Status) ird.a(parcel, Status.CREATOR);
+                t64 t64Var = (t64) ird.a(parcel, t64.CREATOR);
+                int dataAvail6 = parcel.dataAvail();
+                if (dataAvail6 > 0) {
+                    throw new BadParcelableException(nm9.j(dataAvail6, "Parcel data not fully consumed, unread size: "));
+                }
+                f(status17, t64Var);
+                return true;
+            case 14:
+                if (i <= 16777215) {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                } else if (super.onTransact(i, parcel, parcel2, i2)) {
+                    return true;
+                }
+                switch (i) {
+                    case 1:
+                        parcel.readInt();
+                        return true;
+                    case 2:
+                        parcel.readInt();
+                        return true;
+                    case 3:
+                        int readInt2 = parcel.readInt();
+                        int i7 = krd.a;
+                        z4 = parcel.readInt() != 0;
+                        S(readInt2, z4);
+                        return true;
+                    case 4:
+                        parcel.readInt();
+                        return true;
+                    case 5:
+                    default:
+                        return false;
+                    case 6:
+                        parcel.readInt();
+                        int i8 = krd.a;
+                        parcel.readInt();
+                        return true;
+                    case 7:
+                        return true;
+                    case 8:
+                        return true;
+                    case 9:
+                        Status status18 = (Status) krd.a(parcel, Status.CREATOR);
+                        z4 = parcel.readInt() != 0;
+                        Q(status18, z4);
+                        return true;
+                    case 10:
+                        return true;
+                    case 11:
+                        return true;
+                    case 12:
+                        return true;
+                    case 13:
+                        return true;
+                    case 14:
+                        Status status19 = (Status) krd.a(parcel, Status.CREATOR);
+                        e68 e68Var = (e68) krd.a(parcel, e68.CREATOR);
+                        R(status19, e68Var);
+                        return true;
+                    case 15:
+                        return true;
+                    case 16:
+                        return true;
+                    case 17:
+                        return true;
+                    case 18:
+                        parcel.readInt();
+                        return true;
+                    case 19:
+                        return true;
+                }
         }
     }
 
-    public final Parcel c() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
+    public void Q(Status status, boolean z) {
     }
 
-    public final void d(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
+    public void R(Status status, e68 e68Var) {
     }
 
-    public final Parcel e() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
+    public void S(int i, boolean z) {
     }
 
-    public final void f(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
+    public n9d(byte b) {
+        this.a = b;
+        switch (b) {
+            case 14:
+                attachInterface(this, "com.google.android.gms.wallet.internal.IWalletServiceCallbacks");
+                break;
+            default:
+                attachInterface(this, "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseCallbacks");
+                break;
         }
     }
 }

@@ -13,9 +13,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kf implements ed, fb6, oq5, q27, t27, ti7, ru2 {
+public final /* synthetic */ class kf implements ed, fb6, nq5, p27, s27, ti7, ru2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ int c;
@@ -30,50 +30,50 @@ public final /* synthetic */ class kf implements ed, fb6, oq5, q27, t27, ti7, ru
 
     @Override // ti7
     public final void a(String str) {
-        ((eoa) this.d).F0(this.c, str, this.b);
+        ((foa) this.d).F0(this.c, str, this.b);
     }
 
     @Override // ru2
     public final void accept(Object obj) {
-        vjb vjbVar = (vjb) this.d;
+        wjb wjbVar = (wjb) this.d;
         v53 v53Var = (v53) obj;
-        vjbVar.h.getClass();
-        byte[] l3 = qcf.l3(v53Var.a, v53Var.c);
-        m28 m28Var = vjbVar.c;
-        m28Var.L(l3.length, l3);
-        vjbVar.a.e(l3.length, m28Var);
+        wjbVar.h.getClass();
+        byte[] l3 = rcf.l3(v53Var.a, v53Var.c);
+        n28 n28Var = wjbVar.c;
+        n28Var.L(l3.length, l3);
+        wjbVar.a.e(l3.length, n28Var);
         long j = v53Var.b;
-        kq4 kq4Var = vjbVar.h;
+        jq4 jq4Var = wjbVar.h;
         long j2 = this.b;
         if (j == -9223372036854775807L) {
-            x1f.p(kq4Var.y == Long.MAX_VALUE);
+            y1f.p(jq4Var.y == Long.MAX_VALUE);
         } else {
-            long j3 = kq4Var.y;
+            long j3 = jq4Var.y;
             j2 = j3 == Long.MAX_VALUE ? j2 + j : j + j3;
         }
-        vjbVar.a.a(j2, this.c | 1, l3.length, 0, null);
+        wjbVar.a.a(j2, this.c | 1, l3.length, 0, null);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    @Override // oq5
+    @Override // nq5
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         List list;
         Bitmap bitmap;
-        shc shcVar = (shc) this.d;
+        vhc vhcVar = (vhc) this.d;
         int i = this.c;
         long j = this.b;
-        mq5 p = imageReceiver.p();
-        mq5 u = imageReceiver.u();
+        lq5 p = imageReceiver.p();
+        lq5 u = imageReceiver.u();
         if (!z || p == null) {
             return;
         }
         if (u != null) {
             Drawable drawable = u.d;
-            if (drawable instanceof x0d) {
-                list = ((x0d) drawable).a;
+            if (drawable instanceof y0d) {
+                list = ((y0d) drawable).a;
                 bitmap = p.c;
                 if (bitmap == null) {
                     Drawable drawable2 = p.d;
@@ -81,7 +81,7 @@ public final /* synthetic */ class kf implements ed, fb6, oq5, q27, t27, ti7, ru
                         bitmap = ((BitmapDrawable) drawable2).getBitmap();
                     }
                 }
-                shcVar.a(new q0d(bitmap, 0, list));
+                vhcVar.a(new r0d(bitmap, 0, list));
                 dg2.e(i);
                 dg2.s.c(new zf2(j, bitmap, (byte) 0));
             }
@@ -90,15 +90,15 @@ public final /* synthetic */ class kf implements ed, fb6, oq5, q27, t27, ti7, ru
         bitmap = p.c;
         if (bitmap == null) {
         }
-        shcVar.a(new q0d(bitmap, 0, list));
+        vhcVar.a(new r0d(bitmap, 0, list));
         dg2.e(i);
         dg2.s.c(new zf2(j, bitmap, (byte) 0));
     }
 
-    @Override // q27
-    public final void f(cl8 cl8Var, b07 b07Var) {
-        w27 w27Var = (w27) this.d;
-        cl8Var.p(w27Var.f(b07Var, cl8Var, this.c), this.b);
+    @Override // p27
+    public final void e(el8 el8Var, a07 a07Var) {
+        v27 v27Var = (v27) this.d;
+        el8Var.p(v27Var.f(a07Var, el8Var, this.c), this.b);
     }
 
     @Override // fb6
@@ -106,31 +106,31 @@ public final /* synthetic */ class kf implements ed, fb6, oq5, q27, t27, ti7, ru
         ((uj) obj).n((tj) this.d, this.c, this.b);
     }
 
-    @Override // t27
-    public final Object n(c17 c17Var, b07 b07Var, int i) {
+    @Override // s27
+    public final Object m(b17 b17Var, a07 a07Var, int i) {
         long j;
         try {
-            pr5 a = r31.a((IBinder) this.d);
-            mr5 p = pr5.p();
+            or5 a = r31.a((IBinder) this.d);
+            lr5 p = or5.p();
             for (int i2 = 0; i2 < a.size(); i2++) {
                 Bundle bundle = (Bundle) a.get(i2);
                 bundle.getClass();
-                p.c(jw6.a(b07Var.c, bundle));
+                p.c(iw6.a(a07Var.c, bundle));
             }
-            ce9 f = p.f();
+            de9 f = p.f();
             int i3 = this.c;
             if (i3 == -1) {
-                c17Var.t();
-                i3 = c17Var.t.l0();
-                c17Var.t();
-                j = c17Var.t.k();
+                b17Var.t();
+                i3 = b17Var.t.l0();
+                b17Var.t();
+                j = b17Var.t.k();
             } else {
                 j = this.b;
             }
-            return c17Var.o(b07Var, f, i3, j);
+            return b17Var.o(a07Var, f, i3, j);
         } catch (RuntimeException e) {
-            ald.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-            return ete.b(e);
+            bld.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
+            return fte.b(e);
         }
     }
 
@@ -145,7 +145,7 @@ public final /* synthetic */ class kf implements ed, fb6, oq5, q27, t27, ti7, ru
             case 0:
                 EditText editText = (EditText) obj;
                 if (j > 0) {
-                    TLRPC.UserFull Y1 = fg7.s1(i2).Y1(bgc.h(i2).e());
+                    TLRPC.UserFull Y1 = fg7.s1(i2).Y1(dgc.h(i2).e());
                     String trim = editText.getText().toString().replace("\n", " ").replaceAll(" +", " ").trim();
                     if (Y1 != null) {
                         String str = Y1.about;
@@ -155,13 +155,13 @@ public final /* synthetic */ class kf implements ed, fb6, oq5, q27, t27, ti7, ru
                             break;
                         } else {
                             Y1.about = trim;
-                            nr7.f(i2).k(68, Long.valueOf(j), Y1);
+                            or7.f(i2).k(68, Long.valueOf(j), Y1);
                         }
                     }
                     TL_account.updateProfile updateprofile = new TL_account.updateProfile();
                     updateprofile.about = trim;
                     updateprofile.flags |= 4;
-                    nr7.e().k(nr7.S4, 2, Long.valueOf(j));
+                    or7.e().k(or7.S4, 2, Long.valueOf(j));
                     ConnectionsManager.getInstance(i2).sendRequest(updateprofile, new ag2(b2), 2);
                 } else {
                     long j2 = -j;
@@ -175,23 +175,23 @@ public final /* synthetic */ class kf implements ed, fb6, oq5, q27, t27, ti7, ru
                             break;
                         } else {
                             N0.about = obj2;
-                            nr7 f = nr7.f(i2);
+                            or7 f = or7.f(i2);
                             Boolean bool = Boolean.FALSE;
                             f.k(31, N0, 0, bool, bool);
                         }
                     }
-                    nr7.e().k(nr7.S4, 2, Long.valueOf(j));
+                    or7.e().k(or7.S4, 2, Long.valueOf(j));
                     fg7 s1 = fg7.s1(i2);
                     TLRPC.TL_messages_editChatAbout tL_messages_editChatAbout = new TLRPC.TL_messages_editChatAbout();
                     tL_messages_editChatAbout.peer = s1.j1(-j2);
                     tL_messages_editChatAbout.about = obj2;
-                    s1.getConnectionsManager().sendRequest(tL_messages_editChatAbout, new l95(s1, N0, obj2, (byte) 20), 64);
+                    s1.getConnectionsManager().sendRequest(tL_messages_editChatAbout, new k95(s1, N0, obj2, (byte) 20), 64);
                 }
                 hdVar.dismiss();
                 break;
             default:
                 Runnable runnable = (Runnable) obj;
-                SharedPreferences.Editor edit = fg7.s1(bgc.t0).X3.edit();
+                SharedPreferences.Editor edit = fg7.s1(dgc.t0).X3.edit();
                 if (j != 0) {
                     edit.putInt("color_" + j, 0);
                 } else if (i2 == 1) {
@@ -232,11 +232,11 @@ public final /* synthetic */ class kf implements ed, fb6, oq5, q27, t27, ti7, ru
         this.c = i;
     }
 
-    @Override // oq5
+    @Override // nq5
     public final void L(ImageReceiver imageReceiver) {
     }
 
-    @Override // oq5
+    @Override // nq5
     public final void B0(int i, Drawable drawable) {
     }
 }

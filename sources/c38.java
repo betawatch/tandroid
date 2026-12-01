@@ -1,11 +1,11 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c38 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class c38 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ o38 b;
 
@@ -14,28 +14,27 @@ public final /* synthetic */ class c38 implements ValueAnimator.AnimatorUpdateLi
         this.b = o38Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
         o38 o38Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o38Var.b0 = floatValue;
-                o38Var.h(floatValue);
-                o38Var.setAlpha(o38Var.b0);
+                EditTextBoldCursor editTextBoldCursor = o38Var.r;
+                if (!o38Var.Q && o38Var.isAttachedToWindow() && o38Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    gl.F3(editTextBoldCursor);
+                    break;
+                }
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b6 b6Var = o38Var.e;
-                b6Var.setScaleX(gl.S1(0.8f, 1.0f, floatValue2));
-                b6Var.setScaleY(gl.S1(0.8f, 1.0f, floatValue2));
-                b6Var.setAlpha(gl.S1(0.0f, 1.0f, floatValue2));
-                TextView textView = o38Var.x;
-                textView.setScaleX(gl.S1(1.0f, 0.9f, floatValue2));
-                textView.setScaleY(gl.S1(1.0f, 0.9f, floatValue2));
-                textView.setAlpha(gl.S1(1.0f, 0.0f, floatValue2));
-                o38Var.s.setAlpha(gl.S1(0.0f, 1.0f, floatValue2));
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(o38Var.b0, 0.0f);
+                o38Var.T = ofFloat;
+                ofFloat.addUpdateListener(new d38(o38Var, (byte) 0));
+                ofFloat.addListener(new fd5((Object) o38Var, (byte) 25));
+                ofFloat.setDuration(420L);
+                ofFloat.setInterpolator(q53.h);
+                ofFloat.start();
                 break;
         }
     }

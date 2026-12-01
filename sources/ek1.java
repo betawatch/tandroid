@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ek1 extends b4a {
+public final class ek1 extends c4a {
     public final l11 g;
     public final /* synthetic */ AtomicReferenceArray h;
 
@@ -14,7 +14,7 @@ public final class ek1 extends b4a {
         this.h = new AtomicReferenceArray(n11.b << 1);
     }
 
-    @Override // b4a
+    @Override // c4a
     public final int g() {
         return n11.b;
     }
@@ -39,7 +39,7 @@ public final class ek1 extends b4a {
     
         return;
      */
-    @Override // b4a
+    @Override // c4a
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -52,9 +52,9 @@ public final class ek1 extends b4a {
         this.h.get(i << 1);
         while (true) {
             Object l = l(i);
-            boolean z2 = l instanceof utc;
+            boolean z2 = l instanceof wtc;
             l11 l11Var = this.g;
-            if (z2 || (l instanceof vtc)) {
+            if (z2 || (l instanceof xtc)) {
                 if (k(i, l, z ? n11.j : n11.k)) {
                     n(i, null);
                     m(i, !z);
@@ -72,7 +72,7 @@ public final class ek1 extends b4a {
                     if (l == n11.i || l == n11.d || l == n11.l) {
                         return;
                     }
-                    b95.h(l, "unexpected state: ");
+                    a95.h(l, "unexpected state: ");
                     return;
                 }
             }

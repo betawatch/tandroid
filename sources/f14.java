@@ -1,79 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import j$.util.Objects;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class f14 extends wb9 {
-    public boolean g3;
-    public final /* synthetic */ x34 h3;
+public final class f14 extends r85 {
+    public final /* synthetic */ w34 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f14(x34 x34Var, Context context) {
-        super(context, null);
-        this.h3 = x34Var;
+    public f14(w34 w34Var) {
+        super(5);
+        this.Q = w34Var;
     }
 
-    @Override // wb9, tb9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.h3.n2.g();
+    @Override // r85, a86, kc9
+    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
+        int n0 = super.n0(i, qi2Var, wc9Var);
+        w34 w34Var = this.Q;
+        if (n0 != 0 && w34Var.E0.getScrollState() == 1) {
+            w34Var.Y1 = false;
+            w34Var.Z();
+        }
+        if (w34Var.U0 == null) {
+            p14 p14Var = new p14(w34Var, w34Var.d1, w34Var.u1.a(), w34Var.u1.f(), (byte) 0);
+            w34Var.U0 = p14Var;
+            p14Var.a();
+        }
+        w34Var.U0.b();
+        return n0;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
-        x34 x34Var = this.h3;
-        s34 s34Var = x34Var.A0;
-        byte b = 0;
-        if (x34Var.D0 != null) {
-            x34Var.C0.setUnderlineHeight(x34Var.E0.canScrollVertically(-1) ? gl.f1() : 0);
+    @Override // kc9
+    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
+        try {
+            c86 c86Var = new c86(recyclerView.getContext(), 2);
+            c86Var.a = i;
+            v0(c86Var);
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
-        if (s34Var != null && getAdapter() == s34Var && s34Var.d == 0) {
-            s34 s34Var2 = s34Var.P.x;
-            if (s34Var2.R.H0.G || s34Var2.E) {
-                return;
-            }
-            if (x34Var.F0.M0() + 50 > s34Var.b()) {
-                r34 r34Var = s34Var.P;
-                Objects.requireNonNull(r34Var);
-                gl.d3(new e14(r34Var, b));
-            }
-        }
-    }
-
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        x34 x34Var = this.h3;
-        if (x34Var.f) {
-            return false;
-        }
-        vx2 e = vx2.e();
-        f14 f14Var = x34Var.E0;
-        x34Var.getMeasuredHeight();
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, f14Var, x34Var.h2, this.o2);
-    }
-
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        x34 x34Var = this.h3;
-        if (x34Var.J0 && x34Var.z0.b() > 0) {
-            this.g3 = true;
-            x34Var.F0.g1(0, 0);
-            x34Var.J0 = false;
-            this.g3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        x34Var.n(true);
-    }
-
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3) {
-            return;
-        }
-        super.requestLayout();
     }
 }

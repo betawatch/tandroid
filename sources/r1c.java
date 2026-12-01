@@ -1,14 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum r1c extends v1c {
+public enum r1c extends x1c {
     public r1c() {
-        super("ScriptData", 5);
+        super("BogusDoctype", 65);
     }
 
-    @Override // v1c
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        v1c.d(fzbVar, wk1Var, this, v1c.G);
+    @Override // x1c
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        char d = wk1Var.d();
+        szb szbVar = x1c.a;
+        if (d == '>') {
+            hzbVar.j();
+            hzbVar.c = szbVar;
+        } else {
+            if (d != 65535) {
+                return;
+            }
+            hzbVar.j();
+            hzbVar.c = szbVar;
+        }
     }
 }

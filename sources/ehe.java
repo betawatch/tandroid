@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ehe implements gv7 {
-    public static final ehe a = new ehe();
+public final class ehe extends vhe {
+    public final char[] e;
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)));
+    public ehe(yge ygeVar) {
+        super(ygeVar, (Character) null);
+        this.e = new char[512];
+        if (ygeVar.b.length != 16) {
+            af8.d();
+            throw null;
+        }
+        for (int i = 0; i < 256; i++) {
+            char[] cArr = this.e;
+            char[] cArr2 = ygeVar.b;
+            cArr[i] = cArr2[i >>> 4];
+            cArr[i | 256] = cArr2[i & 15];
+        }
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // vhe
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        yaf.b(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
-        throw null;
     }
 }

@@ -2,23 +2,23 @@
 
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class qf2 {
-    public final n04 a;
+    public final m04 a;
     public Drawable b;
     public int c;
     public boolean d;
 
-    public qf2(n04 n04Var) {
-        this.a = n04Var;
+    public qf2(m04 m04Var) {
+        this.a = m04Var;
     }
 
     public final String a() {
-        n04 n04Var = this.a;
-        if (n04Var == null || n04Var.a) {
+        m04 m04Var = this.a;
+        if (m04Var == null || m04Var.a) {
             return null;
         }
-        return n04Var.e;
+        return m04Var.e;
     }
 }

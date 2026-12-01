@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z93 implements eb9, ed {
+public final /* synthetic */ class z93 implements fb9, ed {
     public final /* synthetic */ da3 a;
 
     public /* synthetic */ z93(da3 da3Var) {
@@ -26,11 +26,11 @@ public final /* synthetic */ class z93 implements eb9, ed {
             ca3[] ca3VarArr = da3Var.o3;
             if (i5 >= ca3VarArr.length) {
                 i2 = ((e) ga3Var).currentAccount;
-                z6b.c(i2).l(0);
+                a7b.c(i2).l(0);
                 i3 = ((e) ga3Var).currentAccount;
-                z6b.c(i3).l(1);
+                a7b.c(i3).l(1);
                 i4 = ((e) ga3Var).currentAccount;
-                z6b.c(i4).l(2);
+                a7b.c(i4).l(2);
                 da3Var.f3 = true;
                 da3Var.I1();
                 da3Var.J1(true);
@@ -44,7 +44,7 @@ public final /* synthetic */ class z93 implements eb9, ed {
         }
     }
 
-    @Override // eb9
+    @Override // fb9
     public final int run() {
         da3 da3Var = this.a;
         ArrayList arrayList = da3Var.k3;

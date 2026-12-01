@@ -2,9 +2,9 @@
 
 import java.util.LinkedList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j21 implements yt3 {
+public final /* synthetic */ class j21 implements xt3 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -15,8 +15,8 @@ public final /* synthetic */ class j21 implements yt3 {
         this.c = obj2;
     }
 
-    @Override // yt3
-    public final void a(tua tuaVar, boolean z, float f, float f2) {
+    @Override // xt3
+    public final void a(uua uuaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -32,7 +32,7 @@ public final /* synthetic */ class j21 implements yt3 {
             case 1:
                 j22 j22Var = (j22) obj2;
                 gr0 gr0Var = (gr0) obj;
-                if (j22Var.z2 == tuaVar) {
+                if (j22Var.z2 == uuaVar) {
                     j22Var.H1.E(1.0f);
                     j22Var.I1.E(1.0f);
                     j22Var.H1.t();
@@ -45,7 +45,7 @@ public final /* synthetic */ class j21 implements yt3 {
             case 2:
                 d32 d32Var = (d32) obj2;
                 Runnable runnable = (Runnable) obj;
-                if (tuaVar == d32Var.H) {
+                if (uuaVar == d32Var.H) {
                     d32Var.H = null;
                     if (runnable != null) {
                         runnable.run();
@@ -67,8 +67,8 @@ public final /* synthetic */ class j21 implements yt3 {
                 }
                 break;
             case 3:
-                ((oy4) obj2).b(0.0f);
-                ((ql4) obj).run();
+                ((ny4) obj2).b(0.0f);
+                ((lj4) obj).run();
                 break;
             case 4:
                 o38 o38Var = (o38) obj2;
@@ -88,20 +88,20 @@ public final /* synthetic */ class j21 implements yt3 {
                 }
                 break;
             case 5:
-                xca xcaVar = (xca) obj2;
-                tua tuaVar2 = (tua) obj;
+                yca ycaVar = (yca) obj2;
+                uua uuaVar2 = (uua) obj;
                 if (!z) {
-                    xcaVar.z.remove(tuaVar2);
-                    tuaVar.d();
+                    ycaVar.z.remove(uuaVar2);
+                    uuaVar.d();
                     break;
                 }
                 break;
             default:
                 xx1 xx1Var = (xx1) obj2;
-                tua tuaVar3 = (tua) obj;
+                uua uuaVar3 = (uua) obj;
                 if (!z) {
-                    xx1Var.z.remove(tuaVar3);
-                    tuaVar.d();
+                    xx1Var.z.remove(uuaVar3);
+                    uuaVar.d();
                     break;
                 } else {
                     xx1Var.getClass();

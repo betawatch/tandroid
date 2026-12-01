@@ -4,21 +4,21 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class yf1 extends kh8 {
+public final class yf1 extends lh8 {
     public final /* synthetic */ kg1 a;
 
     public yf1(kg1 kg1Var) {
         this.a = kg1Var;
     }
 
-    @Override // kh8, qh8
-    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    @Override // lh8, rh8
+    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         rl1 rl1Var;
-        a87 messageObject;
+        z77 messageObject;
         yc2 yc2Var;
-        a87 messageObject2;
+        z77 messageObject2;
         kg1 kg1Var = this.a;
         int childCount = kg1Var.w.getChildCount();
         int i2 = 0;
@@ -29,12 +29,12 @@ public final class yf1 extends kh8 {
             }
             View childAt = kg1Var.w.getChildAt(i2);
             if (childAt instanceof yc2) {
-                if (a87Var != null && (messageObject2 = (yc2Var = (yc2) childAt).getMessageObject()) != null && messageObject2.e1() == a87Var.e1()) {
+                if (z77Var != null && (messageObject2 = (yc2Var = (yc2) childAt).getMessageObject()) != null && messageObject2.e1() == z77Var.e1()) {
                     imageReceiver = yc2Var.getPhotoImage();
                 }
             } else if ((childAt instanceof rl1) && (messageObject = (rl1Var = (rl1) childAt).getMessageObject()) != null) {
-                if (a87Var != null) {
-                    if (messageObject.e1() == a87Var.e1()) {
+                if (z77Var != null) {
+                    if (messageObject.e1() == z77Var.e1()) {
                         imageReceiver = rl1Var.getPhotoImage();
                     }
                 } else if (fileLocation != null && messageObject.p0 != null) {
@@ -55,15 +55,15 @@ public final class yf1 extends kh8 {
             if (imageReceiver != null) {
                 int[] iArr = new int[2];
                 childAt.getLocationInWindow(iArr);
-                rh8 rh8Var = new rh8();
-                rh8Var.b = iArr[0];
-                rh8Var.c = iArr[1];
-                rh8Var.d = kg1Var.w;
-                rh8Var.a = imageReceiver;
-                rh8Var.e = imageReceiver.p();
-                rh8Var.h = imageReceiver.z();
-                rh8Var.l = true;
-                return rh8Var;
+                sh8 sh8Var = new sh8();
+                sh8Var.b = iArr[0];
+                sh8Var.c = iArr[1];
+                sh8Var.d = kg1Var.w;
+                sh8Var.a = imageReceiver;
+                sh8Var.e = imageReceiver.p();
+                sh8Var.h = imageReceiver.z();
+                sh8Var.l = true;
+                return sh8Var;
             }
             i2++;
         }

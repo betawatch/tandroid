@@ -1,21 +1,49 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class eb8 {
-    public final String a;
-    public final long b;
-    public final List c;
-    public final List d;
+public final class eb8 extends k79 {
+    public static final String c;
+    public final float b;
 
-    public eb8(String str, long j, ArrayList arrayList, List list) {
-        this.a = str;
-        this.b = j;
-        this.c = DesugarCollections.unmodifiableList(arrayList);
-        this.d = DesugarCollections.unmodifiableList(list);
+    static {
+        String str = mhc.a;
+        c = "1";
+    }
+
+    public eb8(float f) {
+        y1f.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
+        this.b = f;
+    }
+
+    @Override // k79
+    public final boolean b() {
+        return this.b != -1.0f;
+    }
+
+    @Override // k79
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(k79.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof eb8) {
+            return this.b == ((eb8) obj).b;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
+    }
+
+    public eb8() {
+        this.b = -1.0f;
     }
 }

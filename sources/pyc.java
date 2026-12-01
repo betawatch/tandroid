@@ -1,48 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.Wallet.c;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class pyc extends edc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class pyc implements vhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ syc b;
+    public final /* synthetic */ x01 c;
 
-    static {
-        edc.h(new pyc());
+    public /* synthetic */ pyc(syc sycVar, x01 x01Var, byte b) {
+        this.a = b;
+        this.b = sycVar;
+        this.c = x01Var;
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        qyc qycVar = (qyc) view;
-        String charSequence = fdcVar.m.toString();
-        long j = fdcVar.C;
-        int i = fdcVar.A;
-        boolean z2 = fdcVar.r;
-        TextView textView = qycVar.c;
-        TextView textView2 = qycVar.b;
-        textView2.setText(lyc.Z(charSequence));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (j < 0) {
-            spannableStringBuilder.append((CharSequence) ve6.M0(2131748525, null));
-            spannableStringBuilder.setSpan(new ee6(gl.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
-        } else {
-            spannableStringBuilder.append((CharSequence) c.w(j, false));
+    @Override // vhc
+    public final void a(Object obj) {
+        byte b = this.a;
+        x01 x01Var = this.c;
+        syc sycVar = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                x01Var.c(false);
+                if (str == null) {
+                    wn5 parentLayout = sycVar.getParentLayout();
+                    if (parentLayout != null) {
+                        ArrayList arrayList = new ArrayList(parentLayout.getFragmentStack());
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            Object obj2 = arrayList.get(i);
+                            i++;
+                            e eVar = (e) obj2;
+                            if ((eVar instanceof xzc) || (eVar instanceof azc) || (eVar instanceof k0d) || (eVar instanceof syc)) {
+                                ((ActionBarLayout) parentLayout).c0(eVar, false);
+                            }
+                        }
+                        sycVar.finishFragment();
+                        break;
+                    } else {
+                        sycVar.finishFragment();
+                        break;
+                    }
+                } else {
+                    p31.b0(sycVar).f0(str, false);
+                    break;
+                }
+                break;
+            default:
+                x01Var.c(false);
+                wn5 parentLayout2 = sycVar.getParentLayout();
+                if (parentLayout2 != null) {
+                    ArrayList arrayList2 = new ArrayList(parentLayout2.getFragmentStack());
+                    int size2 = arrayList2.size();
+                    int i2 = 0;
+                    while (i2 < size2) {
+                        Object obj3 = arrayList2.get(i2);
+                        i2++;
+                        e eVar2 = (e) obj3;
+                        if ((eVar2 instanceof xzc) || (eVar2 instanceof azc) || (eVar2 instanceof k0d)) {
+                            ((ActionBarLayout) parentLayout2).c0(eVar2, false);
+                        }
+                    }
+                }
+                if (str == null) {
+                    h31 I = p31.b0(sycVar).I(R.raw.contact_check, ue6.M0(2131742832, null), ue6.M0(2131742830, null));
+                    I.j = 5000;
+                    I.j();
+                    break;
+                } else {
+                    p31.b0(sycVar).f0(str, false);
+                    break;
+                }
         }
-        if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(ve6.V(null, null, 2131742673, spannableStringBuilder, ve6.Q(i)));
-        }
-        textView.setText(spannableStringBuilder);
-        textView2.setAlpha(z2 ? 0.5f : 1.0f);
-        textView.setAlpha(z2 ? 0.5f : 1.0f);
-        qycVar.d.setAlpha(z2 ? 0.5f : 1.0f);
-    }
-
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new qyc(context, ysbVar);
     }
 }

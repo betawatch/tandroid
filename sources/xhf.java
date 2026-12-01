@@ -1,50 +1,111 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class xhf extends t25 {
-    @Override // sg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class xhf {
+    public static final Charset b = Charset.forName("UTF-8");
+    public static final is9 c;
+    public static final is9 d;
+    public static final ConcurrentHashMap e;
+    public static final HashMap f;
+    public static Boolean g;
+    public static Long h;
+    public static final bid i;
+    public final Context a;
+
+    static {
+        is9 is9Var = new is9(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", "LogSamplingRules__", (byte) 21);
+        c = is9Var;
+        d = new is9(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", "LogSampling__", (byte) 21);
+        e = new ConcurrentHashMap();
+        f = new HashMap();
+        g = null;
+        h = null;
+        i = new bid(is9Var, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
+    }
+
+    public xhf(Context context) {
+        this.a = context;
+        if (context != null) {
+            sgd.b(context);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
-        return queryLocalInterface instanceof xmf ? (xmf) queryLocalInterface : new xmf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
     }
 
-    @Override // sg0
-    public final ha4[] f() {
-        return new ha4[]{pod.b, pod.a};
+    public static long a(long j, String str) {
+        if (str == null || str.isEmpty()) {
+            return rdf.c(ByteBuffer.allocate(8).putLong(j).array());
+        }
+        byte[] bytes = str.getBytes(b);
+        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
+        allocate.put(bytes);
+        allocate.putLong(j);
+        return rdf.c(allocate.array());
     }
 
-    @Override // sg0
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
-        return bundle;
+    public static boolean b(long j, long j2, long j3) {
+        if (j2 < 0 || j3 <= 0) {
+            return true;
+        }
+        if (j < 0) {
+            j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
+        }
+        return j % j3 < j2;
     }
 
-    @Override // sg0
-    public final int i() {
-        return 13000000;
+    public static boolean c(Context context) {
+        Boolean bool = g;
+        if (bool == null) {
+            bool = Boolean.valueOf(b9d.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0);
+            g = bool;
+        }
+        return bool.booleanValue();
     }
 
-    @Override // sg0
-    public final String l() {
-        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
-    }
-
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.fido.fido2.regular.START";
-    }
-
-    @Override // sg0
-    public final boolean x() {
-        return true;
+    public static long d(Context context) {
+        Object obj;
+        long j = 0;
+        Long l = 0L;
+        Long l2 = h;
+        if (l2 != null) {
+            l = l2;
+        } else {
+            if (context == null) {
+                return 0L;
+            }
+            if (c(context)) {
+                ContentResolver contentResolver = context.getContentResolver();
+                Uri uri = yrf.a;
+                synchronized (yrf.class) {
+                    yrf.c(contentResolver);
+                    obj = yrf.k;
+                }
+                HashMap hashMap = yrf.i;
+                Long l3 = (Long) yrf.a(hashMap, "android_id", l);
+                if (l3 != null) {
+                    j = l3.longValue();
+                } else {
+                    String b2 = yrf.b(contentResolver, "android_id");
+                    if (b2 != null) {
+                        try {
+                            long parseLong = Long.parseLong(b2);
+                            l3 = Long.valueOf(parseLong);
+                            j = parseLong;
+                        } catch (NumberFormatException unused) {
+                        }
+                    }
+                    yrf.e(obj, hashMap, "android_id", l3);
+                }
+                l = Long.valueOf(j);
+            }
+            h = l;
+        }
+        return l.longValue();
     }
 }

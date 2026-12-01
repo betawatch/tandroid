@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class ty2 extends d2 implements oy2 {
     public static final sy2 b = new sy2(tk2.b, new ry2((byte) 0));
@@ -14,12 +14,12 @@ public abstract class ty2 extends d2 implements oy2 {
     }
 
     public boolean d(qy2 qy2Var) {
-        return !(this instanceof tdc);
+        return !(this instanceof vdc);
     }
 
     public ty2 e(int i) {
-        hye.a(i);
-        return new q76(this, i);
+        iye.a(i);
+        return new p76(this, i);
     }
 
     @Override // d2, qy2
@@ -55,7 +55,7 @@ public abstract class ty2 extends d2 implements oy2 {
         } else if (tk2.b != py2Var) {
             return this;
         }
-        return d44.a;
+        return c44.a;
     }
 
     public String toString() {

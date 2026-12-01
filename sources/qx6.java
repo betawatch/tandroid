@@ -1,147 +1,108 @@
 // default package
 
-import android.widget.SeekBar;
-import j$.util.DesugarCollections;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qx6 extends iz6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cp b;
+public final class qx6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public /* synthetic */ qx6(cp cpVar, byte b) {
-        this.a = b;
-        this.b = cpVar;
+    public qx6(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
+        this.b = wwd.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = wwd.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = wwd.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = wwd.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
-    @Override // iz6
-    public final void d(nz6 nz6Var) {
-        byte b = this.a;
-        cp cpVar = this.b;
-        switch (b) {
-            case 0:
-                ((tx6) cpVar).f();
-                break;
-            case 2:
-                ((py6) cpVar).e();
-                break;
-            case 3:
-                ((az6) cpVar).n();
-                break;
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean areAllItemsEnabled() {
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
+    
+        if (r0 != null) goto L31;
+     */
+    @Override // android.widget.ArrayAdapter, android.widget.Adapter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        Drawable createFromStream;
+        if (view == null) {
+            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
         }
-    }
-
-    @Override // iz6
-    public final void e(nz6 nz6Var) {
-        tq3 b;
-        cz6 cz6Var;
-        byte b2 = this.a;
-        cp cpVar = this.b;
-        switch (b2) {
-            case 0:
-                ((tx6) cpVar).f();
-                break;
-            case 1:
-                ((fy6) cpVar).q(true);
-                break;
-            case 2:
-                ((py6) cpVar).e();
-                break;
-            default:
-                az6 az6Var = (az6) cpVar;
-                if (nz6Var == az6Var.r && nz6.a() != null) {
-                    mz6 mz6Var = nz6Var.a;
-                    pz6.b();
-                    for (nz6 nz6Var2 : DesugarCollections.unmodifiableList(mz6Var.b)) {
-                        if (!DesugarCollections.unmodifiableList(az6Var.r.v).contains(nz6Var2) && (b = az6Var.r.b(nz6Var2)) != null && (cz6Var = (cz6) b.a) != null && cz6Var.d && !az6Var.w.contains(nz6Var2)) {
-                            az6Var.o();
-                            az6Var.l();
-                            break;
-                        }
-                    }
+        mz6 mz6Var = (mz6) getItem(i);
+        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
+        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
+        textView.setText(mz6Var.d);
+        String str = mz6Var.e;
+        int i2 = mz6Var.i;
+        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
+            textView.setGravity(80);
+            textView2.setVisibility(0);
+            textView2.setText(str);
+        } else {
+            textView.setGravity(16);
+            textView2.setVisibility(8);
+            textView2.setText("");
+        }
+        view.setEnabled(mz6Var.g);
+        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
+        if (imageView != null) {
+            Uri uri = mz6Var.f;
+            if (uri != null) {
+                try {
+                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
+                } catch (IOException e) {
+                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
                 }
-                az6Var.n();
-                break;
+            }
+            int i3 = mz6Var.n;
+            createFromStream = i3 != 1 ? i3 != 2 ? mz6Var.e() ? this.e : this.b : this.d : this.c;
+            imageView.setImageDrawable(createFromStream);
         }
+        return view;
     }
 
-    @Override // iz6
-    public final void f(nz6 nz6Var) {
-        byte b = this.a;
-        cp cpVar = this.b;
-        switch (b) {
-            case 0:
-                ((tx6) cpVar).f();
-                break;
-            case 2:
-                ((py6) cpVar).e();
-                break;
-            case 3:
-                ((az6) cpVar).n();
-                break;
-        }
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean isEnabled(int i) {
+        return ((mz6) getItem(i)).g;
     }
 
-    @Override // iz6
-    public final void g(nz6 nz6Var) {
-        byte b = this.a;
-        cp cpVar = this.b;
-        switch (b) {
-            case 0:
-                ((tx6) cpVar).dismiss();
-                break;
-            case 2:
-                ((py6) cpVar).dismiss();
-                break;
-            case 3:
-                az6 az6Var = (az6) cpVar;
-                az6Var.r = nz6Var;
-                az6Var.o();
-                az6Var.l();
-                break;
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        mz6 mz6Var = (mz6) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
         }
-    }
-
-    @Override // iz6
-    public final void i() {
-        byte b = this.a;
-        cp cpVar = this.b;
-        switch (b) {
-            case 1:
-                ((fy6) cpVar).q(false);
-                break;
-            case 3:
-                ((az6) cpVar).n();
-                break;
-        }
-    }
-
-    @Override // iz6
-    public final void k(nz6 nz6Var) {
-        sy6 sy6Var;
-        byte b = this.a;
-        cp cpVar = this.b;
-        switch (b) {
-            case 1:
-                fy6 fy6Var = (fy6) cpVar;
-                SeekBar seekBar = (SeekBar) fy6Var.i0.get(nz6Var);
-                int i = nz6Var.p;
-                short s = fy6.G0;
-                if (seekBar != null && fy6Var.d0 != nz6Var) {
-                    seekBar.setProgress(i);
-                    break;
-                }
-                break;
-            case 3:
-                int i2 = az6.k0;
-                az6 az6Var = (az6) cpVar;
-                if (az6Var.N != nz6Var && (sy6Var = (sy6) az6Var.M.get(nz6Var.c)) != null) {
-                    int i3 = sy6Var.v.p;
-                    sy6Var.u(i3 == 0);
-                    sy6Var.x.setProgress(i3);
-                    break;
-                }
-                break;
-        }
+        mz6Var.l();
     }
 }

@@ -6,9 +6,9 @@ import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class py1 implements ny4 {
+public final /* synthetic */ class py1 implements my4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ c b;
     public final /* synthetic */ FrameLayout c;
@@ -19,8 +19,8 @@ public final /* synthetic */ class py1 implements ny4 {
         this.c = frameLayout;
     }
 
-    @Override // ny4
-    public final void b(Canvas canvas) {
+    @Override // my4
+    public final void a(Canvas canvas) {
         jr1 jr1Var;
         byte b = this.a;
         FrameLayout frameLayout = this.c;
@@ -30,11 +30,11 @@ public final /* synthetic */ class py1 implements ny4 {
             case 0:
                 frameLayout.getLocationInWindow(new int[2]);
                 ChatActivityEnterView chatActivityEnterView = cVar.a;
-                vra vraVar = chatActivityEnterView.b2;
-                vraVar.getLocationInWindow(new int[2]);
+                wra wraVar = chatActivityEnterView.b2;
+                wraVar.getLocationInWindow(new int[2]);
                 canvas.save();
                 canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
-                Drawable backgroundImage = vraVar.getBackgroundImage();
+                Drawable backgroundImage = wraVar.getBackgroundImage();
                 if (backgroundImage != null) {
                     backgroundImage.draw(canvas);
                 }
@@ -49,11 +49,11 @@ public final /* synthetic */ class py1 implements ny4 {
             default:
                 frameLayout.getLocationInWindow(new int[2]);
                 ChatActivityEnterView chatActivityEnterView2 = cVar.a;
-                vra vraVar2 = chatActivityEnterView2.b2;
-                vraVar2.getLocationInWindow(new int[2]);
+                wra wraVar2 = chatActivityEnterView2.b2;
+                wraVar2.getLocationInWindow(new int[2]);
                 canvas.save();
                 canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
-                Drawable backgroundImage2 = vraVar2.getBackgroundImage();
+                Drawable backgroundImage2 = wraVar2.getBackgroundImage();
                 if (backgroundImage2 != null) {
                     backgroundImage2.draw(canvas);
                 }

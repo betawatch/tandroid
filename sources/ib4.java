@@ -1,46 +1,38 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ib4 extends edc {
-    public static final /* synthetic */ int b = 0;
+public final class ib4 extends ne0 {
+    public boolean H;
+    public final Paint I;
+    public final dp6 J;
 
-    static {
-        edc.h(new ib4());
+    public ib4(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.I = paint;
+        dp6 dp6Var = new dp6();
+        this.J = dp6Var;
+        paint.setColor(1711276032);
+        dp6Var.d(0, false);
+        dp6Var.c(-1);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        nb4 nb4Var = (nb4) view;
-        nb4Var.Q = z;
-        nb4Var.setHost(tecVar instanceof kb4 ? (kb4) tecVar : null);
-        if (nb4Var.h0 != 0.0f) {
-            nb4Var.h0 = 0.0f;
-            nb4Var.invalidate();
+    @Override // ne0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.H) {
+            int width = getWidth() / 2;
+            int height = getHeight() / 2;
+            int M = gl.M(22.0f);
+            canvas.drawCircle(width, height, M, this.I);
+            dp6 dp6Var = this.J;
+            dp6Var.setBounds(width - M, height - M, width + M, height + M);
+            dp6Var.draw(canvas);
         }
-        nb4Var.setScrimHidden(false);
-        nb4Var.o((a87) fdcVar.H, (ArrayList) fdcVar.I);
-        nb4Var.invalidate();
-    }
-
-    @Override // edc
-    public final boolean c(fdc fdcVar, fdc fdcVar2) {
-        return fdcVar.H == fdcVar2.H && Objects.equals(fdcVar.I, fdcVar2.I) && fdcVar.j == fdcVar2.j;
-    }
-
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new nb4(i, ysbVar, context);
-    }
-
-    @Override // edc
-    public final boolean e(fdc fdcVar, fdc fdcVar2) {
-        return fdcVar.d == fdcVar2.d && fdcVar.C == fdcVar2.C;
     }
 }

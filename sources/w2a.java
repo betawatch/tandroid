@@ -2,53 +2,62 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class w2a extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ SecretMediaViewer b;
+    public final /* synthetic */ yg8 b;
 
-    public /* synthetic */ w2a(SecretMediaViewer secretMediaViewer, byte b) {
+    public /* synthetic */ w2a(yg8 yg8Var, byte b) {
         this.a = b;
-        this.b = secretMediaViewer;
+        this.b = yg8Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        SecretMediaViewer secretMediaViewer = this.b;
+        yg8 yg8Var = this.b;
         switch (b) {
             case 0:
-                Runnable runnable = secretMediaViewer.n0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.n0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                AnimatorSet animatorSet = secretMediaViewer.H;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    secretMediaViewer.G.setVisibility(8);
-                    secretMediaViewer.H = null;
-                    secretMediaViewer.Z.scrollTo(0, 0);
-                    break;
-                }
-                break;
-            case 2:
-                Runnable runnable2 = secretMediaViewer.n0;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    secretMediaViewer.n0 = null;
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) yg8Var.b;
+                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
+                vg8 vg8Var = secretMediaViewer.Z;
+                vg8Var.l0 = false;
+                if (vg8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) vg8Var.o0.getLayoutParams()).topMargin = vg8Var.m0;
+                    vg8Var.m0 = -1;
+                    vg8Var.requestLayout();
                     break;
                 }
                 break;
             default:
-                secretMediaViewer.J0 = null;
-                secretMediaViewer.e.invalidate();
+                ((SecretMediaViewer) yg8Var.b).Y.setTranslationY(0.0f);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                vg8 vg8Var = ((SecretMediaViewer) this.b.b).Z;
+                Method method = vg8Var.f0;
+                if (method != null) {
+                    try {
+                        method.invoke(vg8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
                 break;
         }
     }

@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class il7 extends lx5 {
-    public final m28 e;
+public final class il7 extends kx5 {
+    public final n28 e;
 
-    public il7(int i, m28 m28Var) {
+    public il7(int i, n28 n28Var) {
         super(i, (byte) 1);
-        this.e = m28Var;
+        this.e = n28Var;
     }
 }

@@ -1,93 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class m8a extends FrameLayout {
-    public final LinearLayout a;
-    public final Paint b;
-    public final TextView c;
-    public final TextView d;
-    public final RectF e;
-    public float f;
-    public float h;
-    public final RectF n;
-    public float r;
-    public boolean s;
-    public final rf9 w;
-    public ValueAnimator x;
-    public final /* synthetic */ u8a y;
+public final class m8a extends f9 {
+    public final /* synthetic */ n8a c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m8a(u8a u8aVar, Context context) {
-        super(context);
-        this.y = u8aVar;
+    public m8a(n8a n8aVar, Context context, d73 d73Var) {
+        super(context, d73Var, false);
+        this.c = n8aVar;
+    }
+
+    @Override // f9
+    public final void j(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
         final byte b = 1;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = new RectF();
-        this.n = new RectF();
-        this.r = 1.0f;
-        int i = ctb.i6;
-        d73 d73Var = u8aVar.s;
-        paint.setColor(ctb.v0(i, d73Var));
-        LinearLayout linearLayout = new LinearLayout(context);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(yn2.f(0.18f, -16777216, -1));
+        n8a n8aVar = this.c;
+        v8a v8aVar = n8aVar.y;
+        u8a u8aVar = v8aVar.F;
         final byte b2 = 0;
-        linearLayout.setOrientation(0);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(ve6.M0(2131754271, null));
-        int i2 = ctb.j5;
-        aub.X(textView, i2, d73Var);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(gl.o());
-        textView.setPadding(gl.M(12.0f), gl.M(4.0f), gl.M(12.0f), gl.M(4.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setText(ve6.M0(2131751737, null));
-        aub.X(textView2, i2, d73Var);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(gl.o());
-        textView2.setPadding(gl.M(12.0f), gl.M(4.0f), gl.M(12.0f), gl.M(4.0f));
-        linearLayout.setPadding(0, gl.M(6.0f), 0, gl.M(6.0f));
-        linearLayout.addView(textView, uxe.t(-2, -2, 0, 13, 0, 0, 0));
-        linearLayout.addView(textView2, uxe.t(-2, -2, 0, 0, 0, 0, 0));
-        LinearLayout linearLayout2 = new LinearLayout(getContext());
-        this.a = linearLayout2;
-        linearLayout2.setPadding(gl.M(6.0f), 0, gl.M(6.0f), 0);
-        ShapeDrawable b0 = ctb.b0(gl.M(26.0f), ctb.v0(i, d73Var));
-        wtb M = aub.M(i);
-        linearLayout2.setBackground(b0);
-        aub.j(linearLayout2, b0, M, null, d73Var);
-        linearLayout2.setOrientation(0);
-        rf9 rf9Var = new rf9(getContext());
-        this.w = rf9Var;
-        rf9Var.r = true;
-        rf9Var.a(R.drawable.menu_views_reactions3, false);
-        ImageView imageView = new ImageView(getContext());
-        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-        imageView.setImageDrawable(rf9Var);
-        imageView.setPadding(gl.M(1.0f), gl.M(1.0f), gl.M(1.0f), gl.M(1.0f));
-        linearLayout2.addView(imageView, uxe.o(26, 26));
-        ImageView imageView2 = new ImageView(getContext());
-        imageView2.setImageResource(R.drawable.arrow_more);
-        linearLayout2.addView(imageView2, uxe.o(16, 26));
-        addView(linearLayout, uxe.c(-2.0f, -2));
-        addView(linearLayout2, uxe.d(-2, -2.0f, 5, 13.0f, 6.0f, 13.0f, 6.0f));
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: j8a
+        boolean z = u8aVar != null && u8aVar.f;
+        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, z ? R.drawable.menu_views_reposts : v8aVar.P.a ? R.drawable.menu_views_reactions2 : R.drawable.menu_views_reactions, ue6.M0(z ? 2131745007 : 2131745008, null), false, v8aVar.s);
+        if (!v8aVar.P.a) {
+            c.setAlpha(0.5f);
+        }
+        c.setOnClickListener(new View.OnClickListener(this) { // from class: l8a
             public final /* synthetic */ m8a b;
 
             {
@@ -100,38 +43,55 @@ public final class m8a extends FrameLayout {
                 m8a m8aVar = this.b;
                 switch (b3) {
                     case 0:
-                        u8a u8aVar2 = m8aVar.y;
-                        i8a i8aVar = u8aVar2.P;
-                        if (i8aVar.b) {
-                            i8aVar.b = false;
-                            u8aVar2.g(true);
-                            u8aVar2.e();
-                            break;
+                        v8a v8aVar2 = m8aVar.c.y;
+                        j8a j8aVar = v8aVar2.P;
+                        if (!j8aVar.a) {
+                            j8a j8aVar2 = v8aVar2.N;
+                            if (j8aVar2 != null) {
+                                j8aVar.a = true;
+                                j8aVar2.a = true;
+                            } else {
+                                j8aVar.a = true;
+                            }
+                            v8aVar2.g(true);
+                            v8aVar2.e();
+                            v8aVar2.O.a(v8aVar2);
                         }
-                        break;
-                    case 1:
-                        u8a u8aVar3 = m8aVar.y;
-                        i8a i8aVar2 = u8aVar3.P;
-                        if (!i8aVar2.b) {
-                            i8aVar2.b = true;
-                            u8aVar3.g(true);
-                            u8aVar3.e();
+                        m8a m8aVar2 = v8aVar2.f;
+                        if (m8aVar2 != null) {
+                            m8aVar2.a();
                             break;
                         }
                         break;
                     default:
-                        u8a u8aVar4 = m8aVar.y;
-                        l8a l8aVar = new l8a(m8aVar, m8aVar.getContext(), u8aVar4.s);
-                        u8aVar4.f = l8aVar;
-                        LinearLayout linearLayout3 = m8aVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - gl.M(8.0f);
-                        l8aVar.a = true;
-                        ((m8) l8aVar.b).showAsDropDown(linearLayout3, 0, M2);
+                        v8a v8aVar3 = m8aVar.c.y;
+                        j8a j8aVar3 = v8aVar3.P;
+                        if (j8aVar3.a) {
+                            j8a j8aVar4 = v8aVar3.N;
+                            if (j8aVar4 != null) {
+                                j8aVar3.a = false;
+                                j8aVar4.a = false;
+                            } else {
+                                j8aVar3.a = false;
+                            }
+                            v8aVar3.g(true);
+                            v8aVar3.e();
+                            v8aVar3.O.a(v8aVar3);
+                        }
+                        m8a m8aVar3 = v8aVar3.f;
+                        if (m8aVar3 != null) {
+                            m8aVar3.a();
+                            break;
+                        }
                         break;
                 }
             }
         });
-        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: j8a
+        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, !v8aVar.P.a ? R.drawable.menu_views_recent2 : R.drawable.menu_views_recent, ue6.M0(2131745006, null), false, v8aVar.s);
+        if (v8aVar.P.a) {
+            c2.setAlpha(0.5f);
+        }
+        c2.setOnClickListener(new View.OnClickListener(this) { // from class: l8a
             public final /* synthetic */ m8a b;
 
             {
@@ -144,116 +104,62 @@ public final class m8a extends FrameLayout {
                 m8a m8aVar = this.b;
                 switch (b3) {
                     case 0:
-                        u8a u8aVar2 = m8aVar.y;
-                        i8a i8aVar = u8aVar2.P;
-                        if (i8aVar.b) {
-                            i8aVar.b = false;
-                            u8aVar2.g(true);
-                            u8aVar2.e();
-                            break;
+                        v8a v8aVar2 = m8aVar.c.y;
+                        j8a j8aVar = v8aVar2.P;
+                        if (!j8aVar.a) {
+                            j8a j8aVar2 = v8aVar2.N;
+                            if (j8aVar2 != null) {
+                                j8aVar.a = true;
+                                j8aVar2.a = true;
+                            } else {
+                                j8aVar.a = true;
+                            }
+                            v8aVar2.g(true);
+                            v8aVar2.e();
+                            v8aVar2.O.a(v8aVar2);
                         }
-                        break;
-                    case 1:
-                        u8a u8aVar3 = m8aVar.y;
-                        i8a i8aVar2 = u8aVar3.P;
-                        if (!i8aVar2.b) {
-                            i8aVar2.b = true;
-                            u8aVar3.g(true);
-                            u8aVar3.e();
-                            break;
-                        }
-                        break;
-                    default:
-                        u8a u8aVar4 = m8aVar.y;
-                        l8a l8aVar = new l8a(m8aVar, m8aVar.getContext(), u8aVar4.s);
-                        u8aVar4.f = l8aVar;
-                        LinearLayout linearLayout3 = m8aVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - gl.M(8.0f);
-                        l8aVar.a = true;
-                        ((m8) l8aVar.b).showAsDropDown(linearLayout3, 0, M2);
-                        break;
-                }
-            }
-        });
-        final byte b3 = 2;
-        linearLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: j8a
-            public final /* synthetic */ m8a b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                m8a m8aVar = this.b;
-                switch (b32) {
-                    case 0:
-                        u8a u8aVar2 = m8aVar.y;
-                        i8a i8aVar = u8aVar2.P;
-                        if (i8aVar.b) {
-                            i8aVar.b = false;
-                            u8aVar2.g(true);
-                            u8aVar2.e();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        u8a u8aVar3 = m8aVar.y;
-                        i8a i8aVar2 = u8aVar3.P;
-                        if (!i8aVar2.b) {
-                            i8aVar2.b = true;
-                            u8aVar3.g(true);
-                            u8aVar3.e();
+                        m8a m8aVar2 = v8aVar2.f;
+                        if (m8aVar2 != null) {
+                            m8aVar2.a();
                             break;
                         }
                         break;
                     default:
-                        u8a u8aVar4 = m8aVar.y;
-                        l8a l8aVar = new l8a(m8aVar, m8aVar.getContext(), u8aVar4.s);
-                        u8aVar4.f = l8aVar;
-                        LinearLayout linearLayout3 = m8aVar.a;
-                        int M2 = (-linearLayout3.getMeasuredHeight()) - gl.M(8.0f);
-                        l8aVar.a = true;
-                        ((m8) l8aVar.b).showAsDropDown(linearLayout3, 0, M2);
+                        v8a v8aVar3 = m8aVar.c.y;
+                        j8a j8aVar3 = v8aVar3.P;
+                        if (j8aVar3.a) {
+                            j8a j8aVar4 = v8aVar3.N;
+                            if (j8aVar4 != null) {
+                                j8aVar3.a = false;
+                                j8aVar4.a = false;
+                            } else {
+                                j8aVar3.a = false;
+                            }
+                            v8aVar3.g(true);
+                            v8aVar3.e();
+                            v8aVar3.O.a(v8aVar3);
+                        }
+                        m8a m8aVar3 = v8aVar3.f;
+                        if (m8aVar3 != null) {
+                            m8aVar3.a();
+                            break;
+                        }
                         break;
                 }
             }
         });
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Rect rect;
-        float f;
-        if (this.y.U) {
-            boolean z = this.s;
-            TextView textView = this.d;
-            float f2 = 0.5f;
-            TextView textView2 = this.c;
-            if (z) {
-                rect = gl.Q;
-                textView.getHitRect(rect);
-                f = 1.0f;
-            } else {
-                rect = gl.Q;
-                textView2.getHitRect(rect);
-                f = 0.5f;
-                f2 = 1.0f;
-            }
-            RectF rectF = this.n;
-            rectF.set(rect);
-            float f3 = this.r;
-            if (f3 != 1.0f) {
-                f2 = gl.S1(this.f, f2, f3);
-                f = gl.S1(this.h, f, this.r);
-                gl.W1(this.r, this.e, rectF, rectF);
-            }
-            textView2.setAlpha(f2);
-            textView.setAlpha(f);
-            float height = rectF.height() / 2.0f;
-            canvas.drawRoundRect(rectF, height, height, this.b);
-        }
-        super.dispatchDraw(canvas);
+        View j8Var = new j8(etb.H8, v8aVar.s, n8aVar.getContext());
+        j8Var.setTag(R.id.fit_width_tag, 1);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a(j8Var, vxe.o(-1, 8));
+        String M0 = ue6.M0(z ? 2131744146 : 2131744089, null);
+        d73 d73Var = v8aVar.s;
+        TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
+        textView.setTextSize(1, 13.0f);
+        cub.X(textView, etb.j5, d73Var);
+        textView.setPadding(gl.M(13.0f), gl.M(8.0f), gl.M(13.0f), gl.M(8.0f));
+        textView.setText(M0);
+        textView.setTag(R.id.fit_width_tag, 1);
+        textView.setMaxWidth(gl.M(200.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, vxe.o(-1, -2));
     }
 }

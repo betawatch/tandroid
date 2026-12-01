@@ -1,66 +1,42 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ef9 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ em0 a;
-    public final /* synthetic */ if9 b;
+public final /* synthetic */ class ef9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ff9 b;
 
-    public ef9(if9 if9Var, em0 em0Var) {
-        this.b = if9Var;
-        this.a = em0Var;
+    public /* synthetic */ ef9(ff9 ff9Var, byte b) {
+        this.a = b;
+        this.b = ff9Var;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (surfaceTexture != null) {
-            if9 if9Var = this.b;
-            if (if9Var.d == null) {
-                gf9 gf9Var = new gf9(if9Var, surfaceTexture, this.a);
-                if9Var.d = gf9Var;
-                gf9Var.n = i;
-                gf9Var.r = i2;
-                if9Var.i();
-                if9Var.post(new df9(this, (byte) 1));
-                v18 v18Var = if9Var.c;
-                if (v18Var.v) {
-                    v18Var.f.f(new t18(v18Var, v18Var.w, (byte) 0));
-                    v18Var.w = null;
-                    v18Var.v = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ff9 ff9Var = this.b;
+        switch (b) {
+            case 0:
+                hf9 hf9Var = ff9Var.b.d;
+                if (hf9Var != null) {
+                    hf9Var.postRunnable(hf9Var.x);
+                    break;
                 }
-            }
+                break;
+            case 1:
+                hf9 hf9Var2 = ff9Var.b.d;
+                if (hf9Var2 != null) {
+                    hf9Var2.postRunnable(hf9Var2.x);
+                    break;
+                }
+                break;
+            default:
+                jf9 jf9Var = ff9Var.b;
+                hf9 hf9Var3 = jf9Var.d;
+                hf9Var3.getClass();
+                hf9Var3.postRunnable(new gf9(hf9Var3, (byte) 1));
+                jf9Var.d = null;
+                break;
         }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if9 if9Var = this.b;
-        if (if9Var.d != null && !if9Var.E) {
-            v18 v18Var = if9Var.c;
-            v18Var.f.f(new cp7(v18Var, new df9(this, (byte) 2), (byte) 19));
-        }
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        if9 if9Var = this.b;
-        gf9 gf9Var = if9Var.d;
-        if (gf9Var == null) {
-            return;
-        }
-        gf9Var.n = i;
-        gf9Var.r = i2;
-        if9Var.i();
-        gf9 gf9Var2 = if9Var.d;
-        gf9Var2.postRunnable(gf9Var2.x);
-        if9Var.d.postRunnable(new df9(this, (byte) 0));
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

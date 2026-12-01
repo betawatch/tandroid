@@ -12,21 +12,21 @@ import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qx implements pp6 {
+public final class qx implements op6 {
     public final MediaCodec a;
     public final tx b;
-    public final rp6 c;
-    public final ml6 d;
+    public final qp6 c;
+    public final ll6 d;
     public boolean e;
     public byte f = 0;
 
-    public qx(MediaCodec mediaCodec, HandlerThread handlerThread, rp6 rp6Var, ml6 ml6Var) {
+    public qx(MediaCodec mediaCodec, HandlerThread handlerThread, qp6 qp6Var, ll6 ll6Var) {
         this.a = mediaCodec;
         this.b = new tx(handlerThread);
-        this.c = rp6Var;
-        this.d = ml6Var;
+        this.c = qp6Var;
+        this.d = ll6Var;
     }
 
     public static String o(int i, String str) {
@@ -43,32 +43,32 @@ public final class qx implements pp6 {
         return sb.toString();
     }
 
-    @Override // pp6
+    @Override // op6
     public final void a(int i, m53 m53Var, long j, int i2) {
         this.c.a(i, m53Var, j, i2);
     }
 
-    @Override // pp6
+    @Override // op6
     public final void b(int i, int i2, int i3, long j) {
         this.c.b(i, i2, i3, j);
     }
 
-    @Override // pp6
+    @Override // op6
     public final void c(int i) {
         this.a.releaseOutputBuffer(i, false);
     }
 
-    @Override // pp6
+    @Override // op6
     public final void d() {
         this.a.detachOutputSurface();
     }
 
-    @Override // pp6
+    @Override // op6
     public final void e(int i, long j) {
         this.a.releaseOutputBuffer(i, j);
     }
 
-    @Override // pp6
+    @Override // op6
     public final int f() {
         this.c.e();
         tx txVar = this.b;
@@ -92,7 +92,7 @@ public final class qx implements pp6 {
         }
     }
 
-    @Override // pp6
+    @Override // op6
     public final void flush() {
         this.c.flush();
         this.a.flush();
@@ -100,13 +100,13 @@ public final class qx implements pp6 {
         synchronized (txVar.a) {
             txVar.l++;
             Handler handler = txVar.c;
-            String str = jhc.a;
+            String str = mhc.a;
             handler.post(new c1(txVar, (byte) 26));
         }
         this.a.start();
     }
 
-    @Override // pp6
+    @Override // op6
     public final int g(MediaCodec.BufferInfo bufferInfo) {
         this.c.e();
         tx txVar = this.b;
@@ -137,17 +137,17 @@ public final class qx implements pp6 {
         }
     }
 
-    @Override // pp6
+    @Override // op6
     public final ByteBuffer getInputBuffer(int i) {
         return this.a.getInputBuffer(i);
     }
 
-    @Override // pp6
+    @Override // op6
     public final ByteBuffer getOutputBuffer(int i) {
         return this.a.getOutputBuffer(i);
     }
 
-    @Override // pp6
+    @Override // op6
     public final MediaFormat getOutputFormat() {
         MediaFormat mediaFormat;
         tx txVar = this.b;
@@ -160,55 +160,55 @@ public final class qx implements pp6 {
         return mediaFormat;
     }
 
-    @Override // pp6
-    public final void h(lwb lwbVar) {
+    @Override // op6
+    public final void h(nwb nwbVar) {
         tx txVar = this.b;
         synchronized (txVar.a) {
             txVar.b();
             this.c.e();
-            lwbVar.run();
+            nwbVar.run();
         }
     }
 
-    @Override // pp6
+    @Override // op6
     public final void i(int i) {
         this.a.setVideoScalingMode(i);
     }
 
-    @Override // pp6
-    public final boolean j(fo3 fo3Var) {
+    @Override // op6
+    public final boolean j(eo3 eo3Var) {
         tx txVar = this.b;
         synchronized (txVar.a) {
-            txVar.o = fo3Var;
+            txVar.o = eo3Var;
         }
         return true;
     }
 
-    @Override // pp6
+    @Override // op6
     public final void k(Surface surface) {
         this.a.setOutputSurface(surface);
     }
 
-    @Override // pp6
+    @Override // op6
     public final void l(ArrayList arrayList) {
         this.a.subscribeToVendorParameters(arrayList);
     }
 
-    @Override // pp6
-    public final void m(gq6 gq6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new nx(this, gq6Var, (byte) 0), handler);
+    @Override // op6
+    public final void m(fq6 fq6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new nx(this, fq6Var, (byte) 0), handler);
     }
 
-    @Override // pp6
+    @Override // op6
     public final void n(ArrayList arrayList) {
         this.a.unsubscribeFromVendorParameters(arrayList);
     }
 
     public final void p(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
-        ml6 ml6Var;
+        ll6 ll6Var;
         tx txVar = this.b;
         HandlerThread handlerThread = txVar.b;
-        x1f.p(txVar.c == null);
+        y1f.p(txVar.c == null);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -221,8 +221,8 @@ public final class qx implements pp6 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (ml6Var = this.d) != null) {
-            ml6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (ll6Var = this.d) != null) {
+            ll6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
@@ -239,14 +239,14 @@ public final class qx implements pp6 {
     
         if (r1 != null) goto L51;
      */
-    @Override // pp6
+    @Override // op6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void release() {
-        ml6 ml6Var;
-        ml6 ml6Var2;
-        ml6 ml6Var3;
+        ll6 ll6Var;
+        ll6 ll6Var2;
+        ll6 ll6Var3;
         try {
             if (this.f == 1) {
                 this.c.shutdown();
@@ -269,15 +269,15 @@ public final class qx implements pp6 {
                 if (i >= 30 && i < 33) {
                     this.a.stop();
                 }
-                if (i >= 35 && (ml6Var3 = this.d) != null) {
-                    ml6Var3.c(this.a);
+                if (i >= 35 && (ll6Var3 = this.d) != null) {
+                    ll6Var3.c(this.a);
                 }
                 this.a.release();
                 this.e = true;
             } catch (Throwable th) {
                 th = th;
                 if (Build.VERSION.SDK_INT >= 35) {
-                    ml6Var = this.d;
+                    ll6Var = this.d;
                 }
                 this.a.release();
                 this.e = true;
@@ -290,15 +290,15 @@ public final class qx implements pp6 {
                     if (i2 >= 30 && i2 < 33) {
                         this.a.stop();
                     }
-                    if (i2 >= 35 && (ml6Var2 = this.d) != null) {
-                        ml6Var2.c(this.a);
+                    if (i2 >= 35 && (ll6Var2 = this.d) != null) {
+                        ll6Var2.c(this.a);
                     }
                     this.a.release();
                     this.e = true;
                 } catch (Throwable th3) {
                     th = th3;
                     if (Build.VERSION.SDK_INT >= 35) {
-                        ml6Var = this.d;
+                        ll6Var = this.d;
                     }
                     this.a.release();
                     this.e = true;
@@ -309,7 +309,7 @@ public final class qx implements pp6 {
         }
     }
 
-    @Override // pp6
+    @Override // op6
     public final void setParameters(Bundle bundle) {
         this.c.setParameters(bundle);
     }

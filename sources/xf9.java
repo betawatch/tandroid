@@ -1,48 +1,51 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xf9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ov1 b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ ysb d;
-    public final /* synthetic */ a87 e;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ vhc c;
 
-    public /* synthetic */ xf9(ov1 ov1Var, Activity activity, ysb ysbVar, a87 a87Var, byte b) {
-        this.a = b;
-        this.b = ov1Var;
-        this.c = activity;
-        this.d = ysbVar;
-        this.e = a87Var;
+    public /* synthetic */ xf9(j2b j2bVar, boolean[] zArr, vhc vhcVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = vhcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        a87 a87Var = this.e;
-        ysb ysbVar = this.d;
-        Activity activity = this.c;
-        ov1 ov1Var = this.b;
-        byte b2 = 2;
+        vhc vhcVar = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                p31.b0(ov1Var).c(gl.O2(ve6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 3), ysbVar)).j();
-                ov1Var.Za(a87Var);
-                ov1Var.bb(a87Var);
+                if (!zArr[0] && vhcVar != null) {
+                    zArr[0] = true;
+                    vhcVar.a(Boolean.FALSE);
+                    break;
+                }
                 break;
             case 1:
-                p31.b0(ov1Var).c(gl.O2(ve6.M0(2131754480, null), -1, 2, new m9(activity, b2), ysbVar)).j();
-                ov1Var.Za(a87Var);
-                ov1Var.bb(a87Var);
+                if (!zArr[0] && vhcVar != null) {
+                    zArr[0] = true;
+                    vhcVar.a(Boolean.TRUE);
+                }
+                gl.e3(new wj6((byte) 19), 220L);
                 break;
             default:
-                p31.b0(ov1Var).c(gl.O2(ve6.M0(2131754480, null), -1, 2, new m9(activity, (byte) 4), ysbVar)).j();
-                ov1Var.Za(a87Var);
-                ov1Var.bb(a87Var);
+                if (!zArr[0] && vhcVar != null) {
+                    vhcVar.a("cancelled");
+                    zArr[0] = true;
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ xf9(byte b, vhc vhcVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = vhcVar;
     }
 }

@@ -1,48 +1,112 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class mpe {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = kt3.d;
-        int i2 = mt3.a;
-        return j2;
-    }
+public final class mpe extends bqe {
+    public final int a;
+    public final ytd b;
 
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = kt3.d;
-        int i2 = mt3.a;
-        return j2;
-    }
-
-    public static final long c(int i, ot3 ot3Var) {
-        if (ot3Var.compareTo(ot3.d) > 0) {
-            return d(i, ot3Var);
+    public mpe(ytd ytdVar) {
+        ytdVar.getClass();
+        this.b = ytdVar;
+        afc u = ytdVar.entrySet().u();
+        int i = 0;
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            int a = ((bqe) entry.getKey()).a();
+            i = i < a ? a : i;
+            int a2 = ((bqe) entry.getValue()).a();
+            if (i < a2) {
+                i = a2;
+            }
         }
-        return b(TimeUnit.NANOSECONDS.convert(i, ot3Var.a));
+        int i2 = i + 1;
+        this.a = i2;
+        if (i2 > 8) {
+            throw new zl2("Exceeded cutoff limit for max depth of cbor value");
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
-    
-        if (r5 > 4611686018427387903L) goto L12;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final long d(long j, ot3 ot3Var) {
-        TimeUnit timeUnit = ot3Var.a;
-        TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
-        long convert = timeUnit.convert(4611686018426999999L, timeUnit2);
-        if ((-convert) <= j && j <= convert) {
-            return b(timeUnit2.convert(j, timeUnit));
+    @Override // bqe
+    public final int a() {
+        return this.a;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        int compareTo;
+        bqe bqeVar = (bqe) obj;
+        int zza = bqeVar.zza();
+        int c = bqe.c((byte) -96);
+        if (c != zza) {
+            return c - bqeVar.zza();
         }
-        long convert2 = TimeUnit.MILLISECONDS.convert(j, timeUnit);
-        long j2 = convert2 >= -4611686018427387903L ? 4611686018427387903L : -4611686018427387903L;
-        convert2 = j2;
-        return a(convert2);
+        ytd ytdVar = ((mpe) bqeVar).b;
+        ytd ytdVar2 = this.b;
+        if (ytdVar2.d.size() != ytdVar.d.size()) {
+            return ytdVar2.d.size() - ytdVar.d.size();
+        }
+        afc u = ytdVar2.entrySet().u();
+        afc u2 = ytdVar.entrySet().u();
+        do {
+            if (!u.hasNext() && !u2.hasNext()) {
+                return 0;
+            }
+            Map.Entry entry = (Map.Entry) u.next();
+            Map.Entry entry2 = (Map.Entry) u2.next();
+            int compareTo2 = ((bqe) entry.getKey()).compareTo((bqe) entry2.getKey());
+            if (compareTo2 != 0) {
+                return compareTo2;
+            }
+            compareTo = ((bqe) entry.getValue()).compareTo((bqe) entry2.getValue());
+        } while (compareTo == 0);
+        return compareTo;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && mpe.class == obj.getClass()) {
+            return this.b.equals(((mpe) obj).b);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(bqe.c((byte) -96)), this.b});
+    }
+
+    public final String toString() {
+        ytd ytdVar = this.b;
+        if (ytdVar.isEmpty()) {
+            return "{}";
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        afc u = ytdVar.entrySet().u();
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            linkedHashMap.put(((bqe) entry.getKey()).toString().replace("\n", "\n  "), ((bqe) entry.getValue()).toString().replace("\n", "\n  "));
+        }
+        tmd tmdVar = new tmd();
+        StringBuilder sb = new StringBuilder("{\n  ");
+        try {
+            qaf.a(sb, linkedHashMap.entrySet().iterator(), tmdVar);
+            sb.append("\n}");
+            return sb.toString();
+        } catch (IOException e) {
+            h27.c(e);
+            return null;
+        }
+    }
+
+    @Override // bqe
+    public final int zza() {
+        return bqe.c((byte) -96);
     }
 }

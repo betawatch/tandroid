@@ -16,18 +16,18 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rla implements kb9 {
+public final class rla implements lb9 {
     public final /* synthetic */ gla a;
-    public final /* synthetic */ eoa b;
+    public final /* synthetic */ foa b;
 
-    public rla(eoa eoaVar, gla glaVar) {
-        this.b = eoaVar;
+    public rla(foa foaVar, gla glaVar) {
+        this.b = foaVar;
         this.a = glaVar;
     }
 
-    @Override // kb9
+    @Override // lb9
     public final void g() {
         e eVar = this.b.y1;
         if (eVar != null) {
@@ -40,7 +40,7 @@ public final class rla implements kb9 {
 
     /* JADX WARN: Removed duplicated region for block: B:89:0x01c1  */
     /* JADX WARN: Removed duplicated region for block: B:91:0x0218  */
-    @Override // kb9
+    @Override // lb9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -48,19 +48,19 @@ public final class rla implements kb9 {
         boolean z;
         int i2;
         View view2 = view;
-        eoa eoaVar = this.b;
-        rma rmaVar = eoaVar.d0;
+        foa foaVar = this.b;
+        rma rmaVar = foaVar.d0;
         int i3 = 0;
-        if (eoaVar.r1) {
+        if (foaVar.r1) {
             return false;
         }
         gla glaVar = this.a;
-        if (glaVar.h.getAdapter() == eoaVar.V) {
+        if (glaVar.h.getAdapter() == foaVar.V) {
             return false;
         }
-        if (!eoaVar.F1 || glaVar.F == 11) {
+        if (!foaVar.F1 || glaVar.F == 11) {
             int i4 = glaVar.F;
-            if (i4 == 7 && (view2 instanceof yfc)) {
+            if (i4 == 7 && (view2 instanceof agc)) {
                 if (rmaVar.e.isEmpty()) {
                     i2 = i;
                 } else {
@@ -73,36 +73,36 @@ public final class rla implements kb9 {
                     return false;
                 }
                 TLRPC.ChatParticipant chatParticipant = rmaVar.d.participants.participants.get(i2);
-                tb9 tb9Var = (tb9) view2.getParent();
+                ub9 ub9Var = (ub9) view2.getParent();
                 while (true) {
-                    if (i3 >= tb9Var.getChildCount()) {
+                    if (i3 >= ub9Var.getChildCount()) {
                         break;
                     }
-                    View childAt = tb9Var.getChildAt(i3);
+                    View childAt = ub9Var.getChildAt(i3);
                     if (RecyclerView.S(childAt) == i) {
                         view2 = childAt;
                         break;
                     }
                     i3++;
                 }
-                return eoaVar.O0(chatParticipant, true, view2);
+                return foaVar.O0(chatParticipant, true, view2);
             }
-            if (i4 == 1 && (view2 instanceof xja)) {
-                return eoaVar.N0(((xja) view2).getMessage(), view2, 0, true);
+            if (i4 == 1 && (view2 instanceof yja)) {
+                return foaVar.N0(((yja) view2).getMessage(), view2, 0, true);
             }
-            if (i4 == 3 && (view2 instanceof aka)) {
-                return eoaVar.N0(((aka) view2).getMessage(), view2, 0, true);
+            if (i4 == 3 && (view2 instanceof bka)) {
+                return foaVar.N0(((bka) view2).getMessage(), view2, 0, true);
             }
-            if ((i4 == 2 || i4 == 4) && (view2 instanceof tja)) {
-                return eoaVar.N0(((tja) view2).getMessage(), view2, 0, true);
+            if ((i4 == 2 || i4 == 4) && (view2 instanceof uja)) {
+                return foaVar.N0(((uja) view2).getMessage(), view2, 0, true);
             }
             if (i4 == 5 && (view2 instanceof zx2)) {
-                return eoaVar.N0((a87) ((zx2) view2).getParentObject(), view2, 0, true);
+                return foaVar.N0((z77) ((zx2) view2).getParentObject(), view2, 0, true);
             }
-            if ((i4 == 0 || (eoa.j0(i4) && eoaVar.p())) && (view2 instanceof ioa)) {
-                a87 messageObject = ((ioa) view2).getMessageObject();
+            if ((i4 == 0 || (foa.j0(i4) && foaVar.p())) && (view2 instanceof joa)) {
+                z77 messageObject = ((joa) view2).getMessageObject();
                 if (messageObject != null) {
-                    return eoaVar.N0(messageObject, view2, glaVar.F, true);
+                    return foaVar.N0(messageObject, view2, glaVar.F, true);
                 }
                 return false;
             }
@@ -111,12 +111,12 @@ public final class rla implements kb9 {
                 if (i5 != 11) {
                     return false;
                 }
-                eoaVar.U.E(view2);
+                foaVar.U.E(view2);
                 return true;
             }
-            qma qmaVar = eoaVar.T;
+            qma qmaVar = foaVar.T;
             ArrayList arrayList = qmaVar.d;
-            eoa eoaVar2 = qmaVar.f;
+            foa foaVar2 = qmaVar.f;
             if (i >= 0 && i < arrayList.size()) {
                 TLObject tLObject = (TLObject) arrayList.get(i);
                 Bundle bundle = new Bundle();
@@ -127,8 +127,8 @@ public final class rla implements kb9 {
                     bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
                 }
                 ov1 ov1Var = new ov1(bundle);
-                e eVar = eoaVar2.y1;
-                ysb ysbVar = eoaVar2.I1;
+                e eVar = foaVar2.y1;
+                atb atbVar = foaVar2.I1;
                 if (eVar instanceof ProfileActivity) {
                     ProfileActivity profileActivity = (ProfileActivity) eVar;
                     if (profileActivity.U != null) {
@@ -139,12 +139,12 @@ public final class rla implements kb9 {
                         Canvas canvas = new Canvas(createBitmap);
                         canvas.scale(0.16666667f, 0.16666667f);
                         profileActivity.fragmentView.draw(canvas);
-                        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(measuredWidth, measuredHeight) / nr7.J2));
+                        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(measuredWidth, measuredHeight) / or7.J2));
                         profileActivity.U.setBackground(new BitmapDrawable(createBitmap));
                         profileActivity.U.setAlpha(0.0f);
                         profileActivity.U.setVisibility(0);
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 2, ysbVar, eoaVar2.getContext());
-                        aub.h(ctb.G8, ysbVar, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 2, atbVar, foaVar2.getContext());
+                        cub.h(etb.G8, atbVar, actionBarPopupWindow$ActionBarPopupWindowLayout);
                         if (z2) {
                             if (!(tLObject instanceof TLRPC.User)) {
                                 return z;
@@ -152,14 +152,14 @@ public final class rla implements kb9 {
                             eVar.presentFragmentAsPreview(ov1Var);
                             return z;
                         }
-                        a8 a8Var = new a8(eoaVar2.getContext(), false, false);
-                        a8Var.j(ve6.M0(2131747530, null), R.drawable.msg_channel, null);
-                        a8Var.setMinimumWidth(nr7.p2);
-                        a8Var.setOnClickListener(new gs8(qmaVar, (byte) 25));
+                        a8 a8Var = new a8(foaVar2.getContext(), false, false);
+                        a8Var.j(ue6.M0(2131747528, null), R.drawable.msg_channel, null);
+                        a8Var.setMinimumWidth(or7.p2);
+                        a8Var.setOnClickListener(new is8(qmaVar, (byte) 25));
                         actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
-                        a8 a8Var2 = new a8(eoaVar2.getContext(), false, false);
-                        a8Var2.j(ve6.M0(2131746381, null), R.drawable.msg_addbot, null);
-                        a8Var2.setMinimumWidth(nr7.p2);
+                        a8 a8Var2 = new a8(foaVar2.getContext(), false, false);
+                        a8Var2.j(ue6.M0(2131746379, null), R.drawable.msg_addbot, null);
+                        a8Var2.setMinimumWidth(or7.p2);
                         a8Var2.setOnClickListener(new zd((Object) qmaVar, tLObject, i, (byte) 16));
                         actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var2);
                         eVar.presentFragmentAsPreviewWithMenu(ov1Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
@@ -167,28 +167,28 @@ public final class rla implements kb9 {
                     }
                 }
                 z = true;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 2, ysbVar, eoaVar2.getContext());
-                aub.h(ctb.G8, ysbVar, actionBarPopupWindow$ActionBarPopupWindowLayout2);
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 2, atbVar, foaVar2.getContext());
+                cub.h(etb.G8, atbVar, actionBarPopupWindow$ActionBarPopupWindowLayout2);
                 if (z2) {
                 }
             }
         } else {
             jla jlaVar = glaVar.h;
-            hb9 hb9Var = jlaVar.U0;
-            if (hb9Var != null) {
-                hb9Var.c(i, view2);
+            ib9 ib9Var = jlaVar.U0;
+            if (ib9Var != null) {
+                ib9Var.c(i, view2);
                 return true;
             }
-            ib9 ib9Var = jlaVar.V0;
-            if (ib9Var != null) {
-                ib9Var.h(0.0f, 0.0f, i, view2);
+            jb9 jb9Var = jlaVar.V0;
+            if (jb9Var != null) {
+                jb9Var.h(0.0f, 0.0f, i, view2);
                 return true;
             }
         }
         return true;
     }
 
-    @Override // kb9
+    @Override // lb9
     public final void l(float f) {
         e eVar = this.b.y1;
         if (eVar != null) {

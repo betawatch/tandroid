@@ -1,35 +1,110 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class fs3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ shc b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ vi7 b;
+    public final /* synthetic */ gs3 c;
 
-    public /* synthetic */ fs3(shc shcVar, ArrayList arrayList, byte b) {
+    public /* synthetic */ fs3(vi7 vi7Var, gs3 gs3Var, byte b) {
         this.a = b;
-        this.b = shcVar;
-        this.c = arrayList;
+        this.b = vi7Var;
+        this.c = gs3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        shc shcVar = this.b;
+        int i = 0;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        gs3 gs3Var = this.c;
+        vi7 vi7Var = this.b;
         switch (b) {
             case 0:
-                shcVar.a(arrayList);
-                break;
-            default:
-                if (shcVar != null) {
-                    shcVar.a(arrayList);
-                    break;
+                try {
+                    try {
+                        sQLiteDatabase2 = vi7Var.b;
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    if (sQLiteDatabase2 != null) {
+                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
+                        gs3Var.b(nativeByteBuffer);
+                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
+                        gs3Var.b(nativeByteBuffer2);
+                        sQLitePreparedStatement.bindLong(1, gs3Var.a);
+                        sQLitePreparedStatement.bindLong(2, gs3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
+                        if (gs3Var.G) {
+                            i = 1;
+                        } else if (gs3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer2.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
                 }
-                break;
+            default:
+                try {
+                    try {
+                        sQLiteDatabase = vi7Var.b;
+                    } catch (Exception e2) {
+                        zd4.g(e2, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    if (sQLiteDatabase != null) {
+                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
+                        gs3Var.b(nativeByteBuffer3);
+                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
+                        gs3Var.b(nativeByteBuffer4);
+                        sQLitePreparedStatement.bindLong(1, gs3Var.a);
+                        sQLitePreparedStatement.bindLong(2, gs3Var.b);
+                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
+                        if (gs3Var.G) {
+                            i = 1;
+                        } else if (gs3Var.M) {
+                            i = 2;
+                        }
+                        sQLitePreparedStatement.bindInteger(4, i);
+                        sQLitePreparedStatement.step();
+                        nativeByteBuffer4.reuse();
+                        sQLitePreparedStatement.dispose();
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th2;
+                }
         }
     }
 }

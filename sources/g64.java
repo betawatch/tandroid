@@ -1,44 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class g64 extends ty2 {
-    public static final /* synthetic */ int f = 0;
-    public long c;
-    public boolean d;
-    public js e;
+public final class g64 extends i64 {
+    public final jb1 c;
+    public final /* synthetic */ k64 d;
 
-    public final void f(boolean z) {
-        long j = this.c - (z ? 4294967296L : 1L);
-        this.c = j;
-        if (j > 0 || !this.d) {
-            return;
-        }
-        shutdown();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g64(k64 k64Var, long j, jb1 jb1Var) {
+        super(j);
+        this.d = k64Var;
+        this.c = jb1Var;
     }
 
-    public final void g(boolean z) {
-        this.c = (z ? 4294967296L : 1L) + this.c;
-        if (z) {
-            return;
-        }
-        this.d = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.C(this.d);
     }
 
-    public abstract long h();
-
-    public final boolean i() {
-        js jsVar = this.e;
-        if (jsVar == null) {
-            return false;
-        }
-        hq3 hq3Var = (hq3) (jsVar.isEmpty() ? null : jsVar.removeFirst());
-        if (hq3Var == null) {
-            return false;
-        }
-        hq3Var.run();
-        return true;
+    @Override // i64
+    public final String toString() {
+        return super.toString() + this.c;
     }
-
-    public abstract void shutdown();
 }

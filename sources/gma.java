@@ -9,42 +9,42 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class gma implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ jla a;
     public final /* synthetic */ SparseBooleanArray b;
-    public final /* synthetic */ sm4 c;
+    public final /* synthetic */ rm4 c;
     public final /* synthetic */ int d;
-    public final /* synthetic */ eoa e;
+    public final /* synthetic */ foa e;
 
-    public gma(eoa eoaVar, jla jlaVar, SparseBooleanArray sparseBooleanArray, sm4 sm4Var, int i) {
-        this.e = eoaVar;
+    public gma(foa foaVar, jla jlaVar, SparseBooleanArray sparseBooleanArray, rm4 rm4Var, int i) {
+        this.e = foaVar;
         this.a = jlaVar;
         this.b = sparseBooleanArray;
-        this.c = sm4Var;
+        this.c = rm4Var;
         this.d = i;
     }
 
     @Override // android.view.ViewTreeObserver.OnPreDrawListener
     public final boolean onPreDraw() {
-        eoa eoaVar = this.e;
-        eoaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        foa foaVar = this.e;
+        foaVar.getViewTreeObserver().removeOnPreDrawListener(this);
         final jla jlaVar = this.a;
-        bc9 adapter = jlaVar.getAdapter();
+        cc9 adapter = jlaVar.getAdapter();
         final byte b = 2;
         final byte b2 = 1;
         final byte b3 = 0;
-        if (adapter == eoaVar.K || adapter == eoaVar.N || adapter == eoaVar.P || adapter == eoaVar.O) {
+        if (adapter == foaVar.K || adapter == foaVar.N || adapter == foaVar.P || adapter == foaVar.O) {
             SparseBooleanArray sparseBooleanArray = this.b;
             if (sparseBooleanArray != null) {
                 int childCount = jlaVar.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    int Q = eoa.Q(jlaVar.getChildAt(i));
+                    int Q = foa.Q(jlaVar.getChildAt(i));
                     if (Q != 0 && sparseBooleanArray.get(Q, false)) {
-                        eoaVar.S1.put(Q, Float.valueOf(0.0f));
+                        foaVar.S1.put(Q, Float.valueOf(0.0f));
                         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        ofFloat.addUpdateListener(new n44(this, Q, jlaVar));
+                        ofFloat.addUpdateListener(new m44(this, Q, jlaVar));
                         ofFloat.addListener(new cn(this, Q, (byte) 11));
                         ofFloat.setStartDelay((int) ((Math.min(jlaVar.getMeasuredHeight(), Math.max(0, r10.getTop())) / jlaVar.getMeasuredHeight()) * 100.0f));
                         ofFloat.setDuration(250L);
@@ -86,8 +86,8 @@ public final class gma implements ViewTreeObserver.OnPreDrawListener {
         AnimatorSet animatorSet = new AnimatorSet();
         for (int i2 = 0; i2 < childCount2; i2++) {
             View childAt = jlaVar.getChildAt(i2);
-            sm4 sm4Var = this.c;
-            if (childAt != sm4Var && RecyclerView.S(childAt) >= this.d - 1) {
+            rm4 rm4Var = this.c;
+            if (childAt != rm4Var && RecyclerView.S(childAt) >= this.d - 1) {
                 childAt.setAlpha(0.0f);
                 int min = (int) ((Math.min(jlaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / jlaVar.getMeasuredHeight()) * 100.0f);
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
@@ -122,13 +122,13 @@ public final class gma implements ViewTreeObserver.OnPreDrawListener {
                 });
                 animatorSet.playTogether(ofFloat2);
             }
-            if (sm4Var != null && sm4Var.getParent() == null) {
-                jlaVar.addView(sm4Var);
-                jc9 layoutManager = jlaVar.getLayoutManager();
+            if (rm4Var != null && rm4Var.getParent() == null) {
+                jlaVar.addView(rm4Var);
+                kc9 layoutManager = jlaVar.getLayoutManager();
                 if (layoutManager != null) {
-                    layoutManager.L(sm4Var);
-                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(sm4Var, (Property<sm4, Float>) View.ALPHA, sm4Var.getAlpha(), 0.0f);
-                    ofFloat3.addListener(new ya9(this, layoutManager));
+                    layoutManager.L(rm4Var);
+                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(rm4Var, (Property<rm4, Float>) View.ALPHA, rm4Var.getAlpha(), 0.0f);
+                    ofFloat3.addListener(new za9(this, layoutManager));
                     ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: fma
                         @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                         public final void onAnimationUpdate(ValueAnimator valueAnimator) {

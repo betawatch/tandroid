@@ -1,48 +1,50 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class yac extends oc9 {
-    public final /* synthetic */ fbc a;
+public final class yac extends ub9 {
+    public final /* synthetic */ fbc f3;
+    public final /* synthetic */ ibc g3;
 
-    public yac(fbc fbcVar) {
-        this.a = fbcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yac(ibc ibcVar, Context context, fbc fbcVar) {
+        super(context, null);
+        this.g3 = ibcVar;
+        this.f3 = fbcVar;
     }
 
-    @Override // oc9
-    public final void a(RecyclerView recyclerView, int i) {
-        oc9 oc9Var = this.a.E;
-        if (oc9Var != null) {
-            oc9Var.a(recyclerView, i);
-        }
+    @Override // ub9
+    public final boolean I0(float f) {
+        return f >= ((float) (gl.M(58.0f) + this.g3.F));
     }
 
-    @Override // oc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        fbc fbcVar = this.a;
-        ebc ebcVar = fbcVar.s;
-        vac vacVar = fbcVar.n;
-        oc9 oc9Var = fbcVar.E;
-        if (oc9Var != null) {
-            oc9Var.b(vacVar, i, i2);
+    @Override // ub9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.g3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return super.onInterceptTouchEvent(motionEvent) || this.f3.d(this, motionEvent);
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.g3.M != null) {
+            return false;
         }
-        if (i2 <= 0 || vacVar.getAdapter() != ebcVar || !fbcVar.K || ebcVar.r || ebcVar.s) {
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.g3.I) {
             return;
         }
-        if (fbcVar.r.M0() >= ((ebcVar.x + 1) - ((ebcVar.w + 1) * 10)) - 1) {
-            fbc fbcVar2 = ebcVar.y;
-            if (!fbcVar2.K || ebcVar.r || ebcVar.s) {
-                return;
-            }
-            ebcVar.r = true;
-            TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
-            tL_messages_getOldFeaturedStickers.offset = ebcVar.n.size();
-            tL_messages_getOldFeaturedStickers.limit = 40;
-            ConnectionsManager.getInstance(fbcVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new ru9(ebcVar, (byte) 18));
-        }
+        super.requestLayout();
     }
 }

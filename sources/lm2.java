@@ -3,7 +3,7 @@
 import android.view.TextureView;
 import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class lm2 extends VideoPlayerHolderBase {
     public final /* synthetic */ byte a;
@@ -35,11 +35,11 @@ public final class lm2 extends VideoPlayerHolderBase {
                 mm2Var.p.invalidate();
                 break;
             default:
-                clc clcVar = (clc) obj;
-                TextureView textureView = clcVar.K;
-                if (textureView != null && !clcVar.G) {
+                flc flcVar = (flc) obj;
+                TextureView textureView = flcVar.K;
+                if (textureView != null && !flcVar.G) {
                     textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new qeb(this, (byte) 17)).setDuration(200L);
+                    textureView.animate().alpha(1.0f).setListener(new reb(this, (byte) 17)).setDuration(200L);
                     break;
                 }
                 break;
@@ -50,8 +50,8 @@ public final class lm2 extends VideoPlayerHolderBase {
     public final void onStateChanged(boolean z, int i) {
         switch (this.a) {
             case 1:
-                clc clcVar = (clc) this.b;
-                lm2 lm2Var = clcVar.I;
+                flc flcVar = (flc) this.b;
+                lm2 lm2Var = flcVar.I;
                 if (lm2Var != null) {
                     if (i != 4) {
                         if (i == 1) {
@@ -60,7 +60,7 @@ public final class lm2 extends VideoPlayerHolderBase {
                         }
                     } else {
                         lm2Var.seekTo(0L);
-                        clcVar.I.play();
+                        flcVar.I.play();
                         break;
                     }
                 }

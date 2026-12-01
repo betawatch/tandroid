@@ -10,7 +10,7 @@ import android.text.Spanned;
 import android.text.TextUtils;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public class k51 extends t96 {
     private final Path M;
@@ -100,8 +100,8 @@ public class k51 extends t96 {
         return this.O != null || super.onTouchEvent(motionEvent);
     }
 
-    public k51(Context context, ysb ysbVar) {
-        super(context, ysbVar);
+    public k51(Context context, atb atbVar) {
+        super(context, atbVar);
         this.M = new Path();
         this.N = new RectF();
     }

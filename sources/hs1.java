@@ -4,9 +4,9 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hs1 extends v5f {
+public final class hs1 extends w5f {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final class hs1 extends v5f {
         this.b = obj;
     }
 
-    @Override // v5f
+    @Override // w5f
     public final void a(boolean z) {
         byte b = this.a;
         Object obj = this.b;
@@ -25,7 +25,7 @@ public final class hs1 extends v5f {
                 ov1Var.M9 = !z;
                 if (z) {
                     if (ov1Var.x9 != null) {
-                        ov1Var.zc(0.0f);
+                        ov1Var.Ac(0.0f);
                         ov1Var.x9 = null;
                     }
                     ov1Var.y9 = false;
@@ -36,50 +36,50 @@ public final class hs1 extends v5f {
                         gt1Var.a();
                     }
                 }
-                ov1Var.bd();
+                ov1Var.cd();
                 break;
             case 1:
-                w87 w87Var = (w87) obj;
-                q87 q87Var = w87Var.e;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = w87Var.s;
-                c97 c97Var = w87Var.d0;
-                if (c97Var.s) {
+                v87 v87Var = (v87) obj;
+                p87 p87Var = v87Var.e;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = v87Var.s;
+                b97 b97Var = v87Var.d0;
+                if (b97Var.s) {
                     if (!z) {
                         if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b > 0.0f) {
                             actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
                             break;
                         }
-                    } else if (q87Var.v - q87Var.u <= fg7.s1(c97Var.x).l4.W1.f()) {
-                        lrb lrbVar = q87Var.W;
-                        a87 a = w87Var.a(lrbVar != null ? ((yc2) lrbVar).getMessageObject() : null);
-                        e87 e87Var = c97Var.d;
-                        if (e87Var.d == null) {
-                            int i = q87Var.u;
-                            e87Var.e = i;
-                            int i2 = q87Var.v;
-                            e87Var.f = i2;
-                            e87Var.d = dv1.b(i, i2, a);
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(w87Var.J);
+                    } else if (p87Var.v - p87Var.u <= fg7.s1(b97Var.x).l4.W1.f()) {
+                        nrb nrbVar = p87Var.W;
+                        z77 a = v87Var.a(nrbVar != null ? ((yc2) nrbVar).getMessageObject() : null);
+                        d87 d87Var = b97Var.d;
+                        if (d87Var.d == null) {
+                            int i = p87Var.u;
+                            d87Var.e = i;
+                            int i2 = p87Var.v;
+                            d87Var.f = i2;
+                            d87Var.d = dv1.b(i, i2, a);
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(v87Var.J);
                             break;
                         }
                     } else {
-                        w87Var.f();
+                        v87Var.f();
                         break;
                     }
                 }
                 break;
             default:
-                xa8 xa8Var = (xa8) obj;
-                sa8 sa8Var = xa8Var.G1;
-                boolean w = xa8Var.A0.W.w();
-                nhb nhbVar = ((ehb) sa8Var).d;
-                nhbVar.j1 = w;
-                nhbVar.U();
+                ya8 ya8Var = (ya8) obj;
+                ta8 ta8Var = ya8Var.G1;
+                boolean w = ya8Var.A0.W.w();
+                ohb ohbVar = ((fhb) ta8Var).d;
+                ohbVar.j1 = w;
+                ohbVar.U();
                 break;
         }
     }
 
-    @Override // v5f
+    @Override // w5f
     public final void b() {
         a aVar;
         a aVar2;
@@ -90,10 +90,10 @@ public final class hs1 extends v5f {
                 if (aVar != null) {
                     aVar2 = ((e) ov1Var).actionBar;
                     if (aVar2.C()) {
-                        ov1Var.K5(false);
+                        ov1Var.L5(false);
                     }
                 }
-                ov1Var.h6();
+                ov1Var.i6();
                 ov1Var.N3.j(58, 0L, null);
                 break;
         }

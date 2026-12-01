@@ -1,42 +1,30 @@
 // default package
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ru3 extends fc9 {
-    public final qu3[] a = new qu3[4];
-    public final ArrayList b = new ArrayList();
+public final class ru3 {
+    public static final ru3 a;
+    public static final ru3 b;
+    public static final ru3 c;
+    public static final /* synthetic */ ru3[] d;
 
-    @Override // fc9
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        qu3[] qu3VarArr = this.a;
-        qu3 qu3Var = qu3VarArr[i];
-        byte b = 0;
-        if (qu3Var != null) {
-            qu3Var.c.removeCallbacks(qu3Var.d);
-            if (qu3Var.e) {
-                qu3Var.e = false;
-                pu3 pu3Var = qu3Var.b;
-                if (pu3Var != null) {
-                    pu3Var.a(qu3Var.a, false);
-                }
-            }
-            qu3Var.f = true;
-        }
-        qu3 qu3Var2 = new qu3(recyclerView, i, new pu3(this, b));
-        qu3VarArr[i] = qu3Var2;
-        return qu3Var2;
+    static {
+        ru3 ru3Var = new ru3("NONE", 0);
+        a = ru3Var;
+        ru3 ru3Var2 = new ru3("VERTICAL", 1);
+        b = ru3Var2;
+        ru3 ru3Var3 = new ru3("FULL", 2);
+        c = ru3Var3;
+        d = new ru3[]{ru3Var, ru3Var2, ru3Var3};
     }
 
-    public final float b(int i) {
-        qu3 qu3Var = this.a[i];
-        if (Build.VERSION.SDK_INT < 31 || qu3Var == null || qu3Var.isFinished()) {
-            return 0.0f;
-        }
-        return qu3Var.getDistance();
+    public static ru3 valueOf(String str) {
+        return (ru3) Enum.valueOf(ru3.class, str);
+    }
+
+    public static ru3[] values() {
+        return (ru3[]) d.clone();
     }
 }

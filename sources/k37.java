@@ -1,15 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class k37 {
-    public final ch0 a;
-    public final f37 b;
-    public final j37 c;
+import java.util.ArrayList;
 
-    public k37(ch0 ch0Var, f37 f37Var, j37 j37Var) {
-        this.a = ch0Var;
-        this.b = f37Var;
-        this.c = j37Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class k37 implements d37 {
+    public final ro6 a;
+    public int d;
+    public boolean e;
+    public final ArrayList c = new ArrayList();
+    public final Object b = new Object();
+
+    public k37(ch0 ch0Var, boolean z) {
+        this.a = new ro6(ch0Var, z);
+    }
+
+    @Override // d37
+    public final Object a() {
+        return this.b;
+    }
+
+    @Override // d37
+    public final exb b() {
+        return this.a.o;
     }
 }

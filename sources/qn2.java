@@ -10,7 +10,7 @@ import android.graphics.Shader;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class qn2 extends View {
     public final Paint a;
@@ -39,15 +39,15 @@ public final class qn2 extends View {
         if (b != 1) {
             int i = vn2Var.l1;
             if (b != 2) {
-                argb = Color.argb(nr7.d4, 0, Color.green(i), Color.blue(vn2Var.l1));
-                argb2 = Color.argb(nr7.d4, nr7.d4, Color.green(vn2Var.l1), Color.blue(vn2Var.l1));
+                argb = Color.argb(or7.d4, 0, Color.green(i), Color.blue(vn2Var.l1));
+                argb2 = Color.argb(or7.d4, or7.d4, Color.green(vn2Var.l1), Color.blue(vn2Var.l1));
             } else {
-                argb = Color.argb(nr7.d4, Color.red(i), Color.green(vn2Var.l1), 0);
-                argb2 = Color.argb(nr7.d4, Color.red(vn2Var.l1), Color.green(vn2Var.l1), nr7.d4);
+                argb = Color.argb(or7.d4, Color.red(i), Color.green(vn2Var.l1), 0);
+                argb2 = Color.argb(or7.d4, Color.red(vn2Var.l1), Color.green(vn2Var.l1), or7.d4);
             }
         } else {
-            argb = Color.argb(nr7.d4, Color.red(vn2Var.l1), 0, Color.blue(vn2Var.l1));
-            argb2 = Color.argb(nr7.d4, Color.red(vn2Var.l1), nr7.d4, Color.blue(vn2Var.l1));
+            argb = Color.argb(or7.d4, Color.red(vn2Var.l1), 0, Color.blue(vn2Var.l1));
+            argb2 = Color.argb(or7.d4, Color.red(vn2Var.l1), or7.d4, Color.blue(vn2Var.l1));
         }
         this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
     }
@@ -55,14 +55,14 @@ public final class qn2 extends View {
     public final void b(float f) {
         int argb;
         float M = gl.M(6.0f);
-        float a = aze.a(((f - M) + (gl.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        float a = bze.a(((f - M) + (gl.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
         byte b = this.c;
         vn2 vn2Var = this.e;
         if (b != 1) {
             int i = vn2Var.l1;
-            argb = b != 2 ? Color.argb(nr7.d4, (int) (a * 255.0f), Color.green(i), Color.blue(vn2Var.l1)) : Color.argb(nr7.d4, Color.red(i), Color.green(vn2Var.l1), (int) (a * 255.0f));
+            argb = b != 2 ? Color.argb(or7.d4, (int) (a * 255.0f), Color.green(i), Color.blue(vn2Var.l1)) : Color.argb(or7.d4, Color.red(i), Color.green(vn2Var.l1), (int) (a * 255.0f));
         } else {
-            argb = Color.argb(nr7.d4, Color.red(vn2Var.l1), (int) (a * 255.0f), Color.blue(vn2Var.l1));
+            argb = Color.argb(or7.d4, Color.red(vn2Var.l1), (int) (a * 255.0f), Color.blue(vn2Var.l1));
         }
         vn2Var.z0(yn2.o(argb, Color.alpha(vn2Var.l1)), 4);
         invalidate();
@@ -91,7 +91,7 @@ public final class qn2 extends View {
         float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
         float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
         canvas.drawCircle(max, height, M2, paint);
-        nz7.G1(max, height, strokeWidth, this.d, canvas);
+        oz7.G1(max, height, strokeWidth, this.d, canvas);
     }
 
     @Override // android.view.View

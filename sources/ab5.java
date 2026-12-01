@@ -1,31 +1,15 @@
 // default package
 
-import android.view.TextureView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ab5 implements oi8 {
-    public final /* synthetic */ jc5 a;
+public final class ab5 extends ss8 {
+    public final /* synthetic */ jc5 F;
 
-    public ab5(jc5 jc5Var) {
-        this.a = jc5Var;
-    }
-
-    @Override // oi8
-    public final TextureView B() {
-        return null;
-    }
-
-    @Override // oi8
-    public final void c0(a87 a87Var) {
-        this.a.b.invalidate();
-    }
-
-    @Override // oi8
-    public final void o(a87 a87Var) {
-        jc5 jc5Var = this.a;
-        jc5Var.F1.M0(true);
-        jc5Var.R3.f.r0(gl.M(13.0f), gl.M(13.0f), 0, 0);
-        jc5Var.b.invalidate();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ab5(jc5 jc5Var, LaunchActivity launchActivity, boolean z) {
+        super(launchActivity, z);
+        this.F = jc5Var;
     }
 }

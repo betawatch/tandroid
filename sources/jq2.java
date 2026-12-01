@@ -10,30 +10,30 @@ import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class jq2 {
-    public static SpannableStringBuilder a(a87 a87Var, String str, String str2, boolean z, boolean z2) {
-        TLRPC.Message message = a87Var.k;
+    public static SpannableStringBuilder a(z77 z77Var, String str, String str2, boolean z, boolean z2) {
+        TLRPC.Message message = z77Var.k;
         TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message.action;
         boolean z3 = bh3.n(message.peer_id) == bh3.n(message.from_id);
         boolean z4 = tL_messageActionChangeCommunity.community_id == 0;
         if (z3) {
             if (z4) {
-                return gl.T2(ve6.M0(z2 ? 2131751825 : z ? 2131751819 : 2131751813, null));
+                return gl.T2(ue6.M0(z2 ? 2131751825 : z ? 2131751819 : 2131751813, null));
             }
-            return gl.T2(ve6.a0(null, null, z2 ? 2131751827 : z ? 2131751821 : 2131751815, str));
+            return gl.T2(ue6.a0(null, null, z2 ? 2131751827 : z ? 2131751821 : 2131751815, str));
         }
-        if (a87Var.N3()) {
+        if (z77Var.N3()) {
             if (z4) {
-                return gl.T2(ve6.M0(z2 ? 2131751823 : z ? 2131751817 : 2131751811, null));
+                return gl.T2(ue6.M0(z2 ? 2131751823 : z ? 2131751817 : 2131751811, null));
             }
-            return gl.T2(ve6.a0(null, null, z2 ? 2131751824 : z ? 2131751818 : 2131751812, str));
+            return gl.T2(ue6.a0(null, null, z2 ? 2131751824 : z ? 2131751818 : 2131751812, str));
         }
         if (z4) {
-            return gl.T2(ve6.a0(null, null, z2 ? 2131751826 : z ? 2131751820 : 2131751814, str2));
+            return gl.T2(ue6.a0(null, null, z2 ? 2131751826 : z ? 2131751820 : 2131751814, str2));
         }
-        return gl.T2(ve6.a0(null, null, z2 ? 2131751828 : z ? 2131751822 : 2131751816, str2, str));
+        return gl.T2(ue6.a0(null, null, z2 ? 2131751828 : z ? 2131751822 : 2131751816, str2, str));
     }
 
     public static int b(int i, long j) {
@@ -86,7 +86,7 @@ public abstract class jq2 {
                 if (ae2.t0(chat) || communityPeer.can_view_history) {
                     return 2;
                 }
-                return (!azd.a(communityPeer.flags, 1) || communityPeer.visible) ? 3 : 4;
+                return (!bzd.a(communityPeer.flags, 1) || communityPeer.visible) ? 3 : 4;
             }
         }
         return 1;
@@ -98,17 +98,17 @@ public abstract class jq2 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void d(int i, long j, e eVar) {
-        xn5 xn5Var;
+        wn5 wn5Var;
         ov1 ov1Var;
         int i2;
         List list = null;
         if (gl.P1()) {
-            xn5Var = null;
+            wn5Var = null;
             ov1Var = null;
         } else {
-            xn5Var = eVar.getParentLayout();
-            if (xn5Var != null) {
-                List fragmentStack = xn5Var.getFragmentStack();
+            wn5Var = eVar.getParentLayout();
+            if (wn5Var != null) {
+                List fragmentStack = wn5Var.getFragmentStack();
                 i2 = fragmentStack.size() - 2;
                 while (true) {
                     if (i2 < 0) {
@@ -135,7 +135,7 @@ public abstract class jq2 {
                     return;
                 }
                 for (int size = list.size() - 2; size > i2; size--) {
-                    ((ActionBarLayout) xn5Var).c0((e) list.get(size), false);
+                    ((ActionBarLayout) wn5Var).c0((e) list.get(size), false);
                 }
                 eVar.finishFragment();
                 gl.e3(new op1(i, ov1Var, U), 250L);
@@ -178,11 +178,11 @@ public abstract class jq2 {
             i3 = 36;
         }
         if (i == 0) {
-            M0 = ve6.M0(2131751900, null);
+            M0 = ue6.M0(2131751900, null);
         } else if (i == 1) {
-            M0 = ve6.M0(z ? 2131751899 : 2131751898, null);
+            M0 = ue6.M0(z ? 2131751899 : 2131751898, null);
         } else {
-            M0 = ve6.M0(2131751897, null);
+            M0 = ue6.M0(2131751897, null);
         }
         p31Var.G(i2, i3, M0).j();
     }

@@ -6,14 +6,14 @@ import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class rr1 extends rl1 {
     public final /* synthetic */ ov1 z2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rr1(ov1 ov1Var, ysb ysbVar, Context context) {
-        super(ysbVar, context, false);
+    public rr1(ov1 ov1Var, atb atbVar, Context context) {
+        super(atbVar, context, false);
         this.z2 = ov1Var;
     }
 
@@ -46,7 +46,7 @@ public final class rr1 extends rl1 {
         }
         ov1 ov1Var = this.z2;
         aVar = ((e) ov1Var).actionBar;
-        if (aVar.C() || ov1Var.a8()) {
+        if (aVar.C() || ov1Var.b8()) {
             return false;
         }
         return super.onInterceptTouchEvent(motionEvent);
@@ -60,7 +60,7 @@ public final class rr1 extends rl1 {
         }
         ov1 ov1Var = this.z2;
         aVar = ((e) ov1Var).actionBar;
-        if (aVar.C() || ov1Var.a8()) {
+        if (aVar.C() || ov1Var.b8()) {
             return false;
         }
         return super.onTouchEvent(motionEvent);

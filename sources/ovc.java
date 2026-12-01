@@ -1,36 +1,32 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class ovc extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cwc b;
+public final class ovc extends bl3 {
+    public final ShapeDrawable H;
+    public final /* synthetic */ dwc I;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ovc(cwc cwcVar, Context context, byte b) {
+    public ovc(dwc dwcVar, Context context) {
         super(context);
-        this.a = b;
-        this.b = cwcVar;
+        this.I = dwcVar;
+        this.H = etb.b0(gl.M(22.0f), dwcVar.getThemedColor(etb.d6));
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        cwc cwcVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                cwcVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - gl.M(24.0f)), TLObject.FLAG_30), 0);
-                setMeasuredDimension(size, gl.M(36.0f) + cwcVar.f0.getMeasuredHeight());
-                break;
-            default:
-                cwcVar.e.measure(i, 0);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), cwcVar.e.getMeasuredHeight());
-                break;
+    @Override // bl3, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.H;
+            shapeDrawable.getPaint().setColor(this.I.getThemedColor(etb.d6));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
+        super.dispatchDraw(canvas);
     }
 }

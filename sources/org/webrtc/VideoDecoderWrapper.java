@@ -4,11 +4,11 @@ import org.webrtc.NativeLifecycleLock;
 import org.webrtc.VideoDecoder;
 import org.webrtc.VideoDecoderWrapper;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 class VideoDecoderWrapper {
 
-    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
     interface Natives {
         void onDecodedFrame(long j, VideoFrame videoFrame, Integer num, Integer num2);
     }
@@ -17,7 +17,7 @@ class VideoDecoderWrapper {
         return new NativeDecoderCallback(j);
     }
 
-    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
     static class NativeDecoderCallback implements VideoDecoder.Callback {
         private final NativeLifecycleLock lifecycleLock;
 

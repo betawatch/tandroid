@@ -1,29 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.os.Bundle;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class csa extends FrameLayout {
-    public final yra a;
-    public final View b;
-
-    public csa(Context context, ysb ysbVar) {
-        super(context);
-        View view = new View(context);
-        this.b = view;
-        addView(view, uxe.o(-1, -1));
-        aub.h(ctb.h5, ysbVar, view);
-        yra yraVar = new yra(context, ysbVar);
-        this.a = yraVar;
-        addView(yraVar, uxe.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        aub.Z(this, getContext(), R.drawable.greydivider_top, ctb.b7);
+public abstract class csa extends LinearLayout {
+    public boolean a() {
+        return this instanceof ki6;
     }
 
-    public void setCallBack(xra xraVar) {
-        this.a.setCallback(xraVar);
+    public boolean b() {
+        return this instanceof ki6;
+    }
+
+    public boolean c(boolean z) {
+        return true;
+    }
+
+    public String getHeaderName() {
+        return "";
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void updateColors() {
+    }
+
+    public void h(String str) {
+    }
+
+    public void k(Bundle bundle) {
+    }
+
+    public void l(Bundle bundle) {
+    }
+
+    public void m(Bundle bundle, boolean z) {
     }
 }

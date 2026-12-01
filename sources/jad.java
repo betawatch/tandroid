@@ -1,24 +1,37 @@
 // default package
 
-import android.util.Log;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class jad {
-    static {
-        String[] strArr = {"TestSessionManager"};
-        if (strArr.length != 0) {
-            StringBuilder sb = new StringBuilder();
-            sb.append('[');
-            for (String str : strArr) {
-                if (sb.length() > 1) {
-                    sb.append(",");
-                }
-                sb.append(str);
-            }
-            sb.append("] ");
+    public final byte a;
+    public final long b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public jad(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        if (!(obj instanceof jad)) {
+            return false;
         }
+        jad jadVar = (jad) obj;
+        return this.a == jadVar.a && this.b == jadVar.b;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return rw6.q(sb, this.b, "}");
     }
 }

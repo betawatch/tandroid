@@ -23,7 +23,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class pq0 extends View {
     public int E;
@@ -46,23 +46,23 @@ public abstract class pq0 extends View {
     public final q96 s;
     public nq0 w;
     public final int x;
-    public final ysb y;
+    public final atb y;
 
-    public pq0(int i, ysb ysbVar, Context context) {
+    public pq0(int i, atb atbVar, Context context) {
         super(context);
         this.s = new q96(this);
         this.I = gl.M(4.0f);
         this.x = i;
-        this.y = ysbVar;
+        this.y = atbVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.F = imageReceiver;
         imageReceiver.K0 = true;
         imageReceiver.B0 = true;
         imageReceiver.t1 = (short) 300;
-        int v0 = ctb.v0(ctb.i6, ysbVar);
-        int i2 = vja.U0;
+        int v0 = etb.v0(etb.i6, atbVar);
+        int i2 = wja.U0;
         this.L = i2;
-        rf0 Y = ctb.Y(v0, i2, i2);
+        rf0 Y = etb.Y(v0, i2, i2);
         this.K = Y;
         Y.setCallback(this);
     }
@@ -123,7 +123,7 @@ public abstract class pq0 extends View {
             if (!Objects.equals(this.d, "setup")) {
                 this.d = "setup";
                 imageReceiver.g0(new lk2(new oq0(getContext())));
-                int M = gl.M(vja.U0) - gl.M(2.0f);
+                int M = gl.M(wja.U0) - gl.M(2.0f);
                 int M2 = gl.M(4.0f);
                 if (!this.H) {
                     M2 = M;
@@ -131,16 +131,16 @@ public abstract class pq0 extends View {
                 imageReceiver.r0(M, M, M2, M2);
             }
         } else if (z7) {
-            String o = ve4.o(botInfo);
+            String o = ue4.o(botInfo);
             if (!Objects.equals(this.d, o)) {
                 this.d = o;
                 if (tLObject instanceof TLRPC.TL_photo) {
                     TLRPC.Photo photo = (TLRPC.Photo) tLObject;
-                    imageReceiver.d0(jq5.i(vd4.x(photo.sizes, 400, false, null, false), photo), "400_400", null, "jpg", botInfo, 0);
+                    imageReceiver.d0(iq5.i(ud4.x(photo.sizes, 400, false, null, false), photo), "400_400", null, "jpg", botInfo, 0);
                 } else if (tLObject instanceof TLRPC.Document) {
                     TLRPC.Document document = (TLRPC.Document) tLObject;
-                    TLRPC.PhotoSize x = vd4.x(document.thumbs, 400, false, null, false);
-                    if (vja.o() != 0) {
+                    TLRPC.PhotoSize x = ud4.x(document.thumbs, 400, false, null, false);
+                    if (wja.o() != 0) {
                         ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
                         int size = arrayList.size();
                         f = 2.0f;
@@ -152,7 +152,7 @@ public abstract class pq0 extends View {
                             float f4 = f3;
                             TLRPC.PhotoSize photoSize2 = photoSize;
                             if (photoSize2 instanceof TLRPC.TL_photoStrippedSize) {
-                                bitmapDrawable2 = new BitmapDrawable(getResources(), iq5.B("b", photoSize2.bytes));
+                                bitmapDrawable2 = new BitmapDrawable(getResources(), hq5.B("b", photoSize2.bytes));
                             }
                             f3 = f4;
                         }
@@ -163,8 +163,8 @@ public abstract class pq0 extends View {
                     }
                     f2 = f3;
                     z2 = true;
-                    imageReceiver.Y(jq5.b(document), "g", jq5.d(a87.J0(document), document), null, jq5.c(x, document), "86_86_b", bitmapDrawable, document.size, "mp4", botInfo, 0);
-                    int M3 = gl.M(vja.U0) - gl.M(f);
+                    imageReceiver.Y(iq5.b(document), "g", iq5.d(z77.J0(document), document), null, iq5.c(x, document), "86_86_b", bitmapDrawable, document.size, "mp4", botInfo, 0);
+                    int M3 = gl.M(wja.U0) - gl.M(f);
                     int M4 = gl.M(f2);
                     if (!this.H) {
                         M4 = M3;
@@ -189,10 +189,10 @@ public abstract class pq0 extends View {
                             Object[] objArr = new Object[2];
                             objArr[0] = bh3.k(this.x, j);
                             objArr[z3] = str2;
-                            sw6.t(null, null, 2131748437, objArr, spannableStringBuilder);
+                            rw6.t(null, null, 2131748437, objArr, spannableStringBuilder);
                             z4 = false;
                         } else {
-                            String M0 = ve6.M0(2131753045, null);
+                            String M0 = ue6.M0(2131753045, null);
                             if (z) {
                                 spannableStringBuilder.append((CharSequence) M0);
                                 spannableStringBuilder.append((CharSequence) "\n\n");
@@ -204,14 +204,14 @@ public abstract class pq0 extends View {
                                 }
                             }
                             z4 = false;
-                            a87.d(spannableStringBuilder, false);
+                            z77.d(spannableStringBuilder, false);
                             if (z) {
-                                spannableStringBuilder.setSpan(new cdc(gl.o()), 0, M0.length(), 33);
+                                spannableStringBuilder.setSpan(new edc(gl.o()), 0, M0.length(), 33);
                             }
                         }
-                        zw3.l(spannableStringBuilder, ctb.o2.getFontMetricsInt(), z4);
+                        yw3.l(spannableStringBuilder, etb.o2.getFontMetricsInt(), z4);
                         try {
-                            StaticLayout staticLayout = new StaticLayout(spannableStringBuilder, ctb.o2, i3 - (this.G ? gl.M(5.0f) : 0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                            StaticLayout staticLayout = new StaticLayout(spannableStringBuilder, etb.o2, i3 - (this.G ? gl.M(5.0f) : 0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                             this.a = staticLayout;
                             int i5 = 0;
                             this.e = 0;
@@ -229,7 +229,7 @@ public abstract class pq0 extends View {
                                 this.e = i3;
                             }
                         } catch (Exception e) {
-                            ae4.g(e, z3);
+                            zd4.g(e, z3);
                         }
                     } else if (this.G) {
                         this.e = i3;
@@ -240,7 +240,7 @@ public abstract class pq0 extends View {
                         int i6 = this.f;
                         int i7 = (int) (M5 * 0.5625d);
                         this.E = i7;
-                        this.f = mm9.v(f2, i7, i6);
+                        this.f = nm9.v(f2, i7, i6);
                         return;
                     }
                     return;
@@ -248,7 +248,7 @@ public abstract class pq0 extends View {
                 f = 2.0f;
                 f2 = 4.0f;
                 z2 = true;
-                int M32 = gl.M(vja.U0) - gl.M(f);
+                int M32 = gl.M(wja.U0) - gl.M(f);
                 int M42 = gl.M(f2);
                 if (!this.H) {
                 }
@@ -316,7 +316,7 @@ public abstract class pq0 extends View {
         canvas.translate(getSideMenuWidth() / 2.0f, 0.0f);
         int width = (getWidth() - this.e) / 2;
         int M = gl.M(2.0f) + this.E;
-        Drawable k = ctb.q3.k();
+        Drawable k = etb.q3.k();
         if (k != null) {
             k.setBounds(width, M, this.e + width, this.f + M);
             k.draw(canvas);
@@ -329,22 +329,22 @@ public abstract class pq0 extends View {
             i = view.getMeasuredWidth();
             i2 = view.getMeasuredHeight();
         }
-        ysb ysbVar = this.y;
-        Drawable drawable = ysbVar != null ? ysbVar.getDrawable("drawableMsgInMedia") : null;
+        atb atbVar = this.y;
+        Drawable drawable = atbVar != null ? atbVar.getDrawable("drawableMsgInMedia") : null;
         if (drawable == null) {
-            drawable = ctb.P0("drawableMsgInMedia");
+            drawable = etb.P0("drawableMsgInMedia");
         }
-        z67 z67Var = (z67) drawable;
-        z67Var.o((int) getY(), i, i2);
-        z67Var.setBounds(width, 0, this.e + width, this.f);
-        z67Var.draw(canvas);
+        y67 y67Var = (y67) drawable;
+        y67Var.o((int) getY(), i, i2);
+        y67Var.setBounds(width, 0, this.e + width, this.f);
+        y67Var.draw(canvas);
         rf0 rf0Var = this.K;
         if (rf0Var != null) {
             int i3 = this.L;
-            int i4 = vja.U0;
+            int i4 = wja.U0;
             if (i3 != i4) {
                 this.L = i4;
-                ctb.E1(rf0Var, i4, i4);
+                etb.E1(rf0Var, i4, i4);
             }
             rf0Var.setBounds(gl.M(2.0f) + width, gl.M(2.0f), (this.e + width) - gl.M(2.0f), this.f - gl.M(2.0f));
             rf0Var.draw(canvas);
@@ -357,8 +357,8 @@ public abstract class pq0 extends View {
         ImageReceiver imageReceiver = this.F;
         imageReceiver.i0(f, f2, f3, f4);
         imageReceiver.h(canvas, null);
-        ctb.o2.setColor(ctb.v0(ctb.Vc, ysbVar));
-        ctb.o2.linkColor = ctb.v0(ctb.Xc, ysbVar);
+        etb.o2.setColor(etb.v0(etb.Vc, atbVar));
+        etb.o2.linkColor = etb.v0(etb.Xc, atbVar);
         canvas.save();
         int M2 = gl.M(this.G ? 14.0f : 11.0f) + width;
         this.h = M2;
@@ -430,7 +430,7 @@ public abstract class pq0 extends View {
                                         b.d(this.a, spanStart, 0.0f);
                                         this.a.getSelectionPath(spanStart, spannable.getSpanEnd(clickableSpanArr[0]), b);
                                     } catch (Exception e) {
-                                        ae4.g(e, true);
+                                        zd4.g(e, true);
                                     }
                                     this.s.a(this.r, null);
                                     invalidate();
@@ -439,7 +439,7 @@ public abstract class pq0 extends View {
                                     e = e2;
                                     z2 = true;
                                     a();
-                                    ae4.g(e, true);
+                                    zd4.g(e, true);
                                     z = z2;
                                     rf0Var = this.K;
                                     if (rf0Var != null) {
@@ -460,21 +460,21 @@ public abstract class pq0 extends View {
                     if (u96Var != null) {
                         try {
                             ClickableSpan clickableSpan = (ClickableSpan) u96Var.i;
-                            if (clickableSpan instanceof jdc) {
-                                String url = ((jdc) clickableSpan).getURL();
+                            if (clickableSpan instanceof ldc) {
+                                String url = ((ldc) clickableSpan).getURL();
                                 if ((url.startsWith("@") || url.startsWith("#") || url.startsWith("/") || url.startsWith("$")) && (nq0Var = this.w) != null) {
-                                    ((fe1) nq0Var).f(url);
+                                    ((fe1) nq0Var).h(url);
                                 }
                             } else if (clickableSpan instanceof URLSpan) {
                                 nq0 nq0Var2 = this.w;
                                 if (nq0Var2 != null) {
-                                    ((fe1) nq0Var2).f(((URLSpan) clickableSpan).getURL());
+                                    ((fe1) nq0Var2).h(((URLSpan) clickableSpan).getURL());
                                 }
                             } else if (clickableSpan != null) {
                                 clickableSpan.onClick(this);
                             }
                         } catch (Exception e4) {
-                            ae4.g(e4, true);
+                            zd4.g(e4, true);
                         }
                         a();
                         z = true;

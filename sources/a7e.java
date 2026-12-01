@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class a7e implements gv7 {
-    public static final a7e a = new a7e();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        nsb.z(nsb.p(tid.class, new mhd(1)));
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class a7e extends c4 {
+    public static final Parcelable.Creator<a7e> CREATOR = new a0e((byte) 27);
+    public final int a;
+    public final jje b;
+
+    public a7e(int i, jje jjeVar) {
+        this.a = i;
+        this.b = jjeVar;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        y3f.k(parcel, 3, this.b, i);
+        y3f.s(parcel, r);
     }
 }

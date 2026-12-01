@@ -1,52 +1,90 @@
 // default package
 
+import android.graphics.Rect;
+import android.util.Log;
 import android.view.WindowInsets;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class r7d extends u7d {
-    public final WindowInsets.Builder c;
-
-    public r7d(e8d e8dVar) {
-        super(e8dVar);
-        WindowInsets g = e8dVar.g();
-        this.c = g != null ? jl1.i(g) : jl1.h();
-    }
-
-    @Override // u7d
-    public e8d b() {
-        a();
-        e8d h = e8d.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
-    }
-
-    @Override // u7d
-    public void d(lt5 lt5Var) {
-        this.c.setMandatorySystemGestureInsets(lt5Var.d());
-    }
-
-    @Override // u7d
-    public void e(lt5 lt5Var) {
-        this.c.setStableInsets(lt5Var.d());
-    }
-
-    @Override // u7d
-    public void f(lt5 lt5Var) {
-        this.c.setSystemGestureInsets(lt5Var.d());
-    }
-
-    @Override // u7d
-    public void g(lt5 lt5Var) {
-        this.c.setSystemWindowInsets(lt5Var.d());
-    }
-
-    @Override // u7d
-    public void h(lt5 lt5Var) {
-        this.c.setTappableElementInsets(lt5Var.d());
-    }
+public final class r7d extends v7d {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public kt5 d;
 
     public r7d() {
-        this.c = jl1.h();
+        this.c = j();
+    }
+
+    private static WindowInsets j() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
+            }
+            f = true;
+        }
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
+        }
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
+    }
+
+    @Override // v7d
+    public f8d b() {
+        a();
+        f8d h2 = f8d.h(null, this.c);
+        kt5[] kt5VarArr = this.b;
+        c8d c8dVar = h2.a;
+        c8dVar.q(kt5VarArr);
+        c8dVar.s(this.d);
+        return h2;
+    }
+
+    @Override // v7d
+    public void e(kt5 kt5Var) {
+        this.d = kt5Var;
+    }
+
+    @Override // v7d
+    public void g(kt5 kt5Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(kt5Var.a, kt5Var.b, kt5Var.c, kt5Var.d);
+        }
+    }
+
+    public r7d(f8d f8dVar) {
+        super(f8dVar);
+        this.c = f8dVar.g();
     }
 }

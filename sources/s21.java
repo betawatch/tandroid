@@ -3,9 +3,9 @@
 import org.telegram.messenger.support.SparseLongArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class s21 extends o21 implements jr7 {
+public final class s21 extends o21 implements kr7 {
     public final p21 d;
     public SparseLongArray e;
     public final e f;
@@ -16,8 +16,8 @@ public final class s21 extends o21 implements jr7 {
         super(eVar.getContext(), eVar.getResourceProvider());
         this.f = eVar;
         this.h = i;
-        this.b.setLayoutParams(uxe.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(uxe.h(56.0f, 48.0f, 8388659));
+        this.b.setLayoutParams(vxe.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
+        this.a.setLayoutParams(vxe.h(56.0f, 48.0f, 8388659));
         p21 p21Var = new p21(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
         this.d = p21Var;
         p21Var.setPadding(gl.M(4.0f), gl.M(24.0f), gl.M(4.0f), gl.M(0.0f));
@@ -27,14 +27,14 @@ public final class s21 extends o21 implements jr7 {
         this.d.setClipToPadding(false);
         this.d.setVisibility(0);
         this.d.setBubbleOffset(-gl.M(80.0f));
-        this.d.setHint(ve6.M0(2131745595, null));
-        addView(this.d, uxe.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
+        this.d.setHint(ue6.M0(2131745593, null));
+        addView(this.d, vxe.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
         this.d.m(null, null, true);
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.l3) {
+        if (i == or7.l3) {
             this.e = (SparseLongArray) objArr[0];
         }
     }
@@ -56,13 +56,13 @@ public final class s21 extends o21 implements jr7 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        nr7.f(bgc.t0).b(this, nr7.l3);
+        or7.f(dgc.t0).b(this, or7.l3);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        nr7.f(bgc.t0).n(this, nr7.l3);
+        or7.f(dgc.t0).n(this, or7.l3);
     }
 
     public void setBulletin(h31 h31Var) {

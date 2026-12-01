@@ -5,9 +5,9 @@ import java.io.File;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l10 implements shc {
+public final /* synthetic */ class l10 implements vhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ s20 b;
 
@@ -16,21 +16,21 @@ public final /* synthetic */ class l10 implements shc {
         this.b = s20Var;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         TLRPC.Document F0;
         byte b = this.a;
         s20 s20Var = this.b;
         switch (b) {
             case 0:
-                a87 a87Var = (a87) obj;
-                if (a87Var != null && s20Var.l2 != null && (F0 = a87Var.F0()) != null) {
+                z77 z77Var = (z77) obj;
+                if (z77Var != null && s20Var.l2 != null && (F0 = z77Var.F0()) != null) {
                     if (F0.id == 0) {
                         hd hdVar = new hd(3, null, s20Var.getContext());
                         hdVar.q(180L);
-                        File file = new File(a87Var.k.attachPath);
+                        File file = new File(z77Var.k.attachPath);
                         if (file.exists()) {
-                            vd4.H(s20Var.a).h0(new et(s20Var, hdVar, F0, (byte) 4), file.getAbsolutePath());
+                            ud4.H(s20Var.a).h0(new et(s20Var, hdVar, F0, (byte) 4), file.getAbsolutePath());
                             break;
                         }
                     } else {
@@ -55,8 +55,8 @@ public final /* synthetic */ class l10 implements shc {
                 break;
             default:
                 FrameLayout frameLayout = (FrameLayout) s20Var.b;
-                ysb ysbVar = s20Var.H0;
-                new p31(frameLayout, ysbVar).o(o31.G, ysbVar).j();
+                atb atbVar = s20Var.H0;
+                new p31(frameLayout, atbVar).o(o31.G, atbVar).j();
                 break;
         }
     }

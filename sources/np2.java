@@ -10,11 +10,11 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class np2 extends LinearLayout implements vsb {
-    public final ysb a;
-    public final x87 b;
+public final class np2 extends LinearLayout implements xsb {
+    public final atb a;
+    public final w87 b;
     public final FrameLayout c;
     public final ImageView d;
     public final TextView e;
@@ -22,38 +22,38 @@ public final class np2 extends LinearLayout implements vsb {
     public final boolean h;
     public boolean n;
 
-    public np2(ysb ysbVar, Context context, boolean z) {
+    public np2(atb atbVar, Context context, boolean z) {
         super(context);
-        this.a = ysbVar;
+        this.a = atbVar;
         this.h = z;
         setOrientation(0);
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
-        x87 x87Var = new x87((byte) 1);
-        this.b = x87Var;
-        frameLayout.setBackground(x87Var);
+        w87 w87Var = new w87((byte) 1);
+        this.b = w87Var;
+        frameLayout.setBackground(w87Var);
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, uxe.e(24, 24, 17));
-        LinearLayout i = mm9.i(context, 1);
+        frameLayout.addView(imageView, vxe.e(24, 24, 17));
+        LinearLayout i = nm9.i(context, 1);
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 16.0f);
-        TextView m = yo8.m(i, textView, uxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
+        TextView m = zo8.m(i, textView, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
         this.f = m;
         m.setGravity(17);
         m.setMinWidth(gl.M(20.66f));
         m.setPadding(gl.M(6.33f), 0, gl.M(6.33f), 0);
         m.setTextSize(1, 16.0f);
-        if (ve6.a0) {
-            addView(m, uxe.j(13.33f, 0.0f));
-            addView(i, uxe.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
-            addView(frameLayout, uxe.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
+        if (ue6.a0) {
+            addView(m, vxe.j(13.33f, 0.0f));
+            addView(i, vxe.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
+            addView(frameLayout, vxe.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
         } else {
-            addView(frameLayout, uxe.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
-            addView(i, uxe.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
-            addView(m, uxe.j(0.0f, 13.33f));
+            addView(frameLayout, vxe.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
+            addView(i, vxe.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
+            addView(m, vxe.j(0.0f, 13.33f));
         }
         updateColors();
         setUnreadMode(true);
@@ -69,10 +69,10 @@ public final class np2 extends LinearLayout implements vsb {
         setUnreadMode(z);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.U8));
+        hashSet.add(Integer.valueOf(etb.G6));
+        hashSet.add(Integer.valueOf(etb.U8));
     }
 
     @Override // android.widget.LinearLayout, android.view.View
@@ -91,10 +91,10 @@ public final class np2 extends LinearLayout implements vsb {
             TextView textView = this.f;
             textView.setTextSize(1, f);
             textView.setTypeface(z ? gl.o() : null);
-            int i = z ? ctb.W8 : ctb.n6;
-            ysb ysbVar = this.a;
-            aub.X(textView, i, ysbVar);
-            textView.setBackground(z ? ctb.b0(gl.M(10.33f), ctb.v0(ctb.U8, ysbVar)) : null);
+            int i = z ? etb.W8 : etb.n6;
+            atb atbVar = this.a;
+            cub.X(textView, i, atbVar);
+            textView.setBackground(z ? etb.b0(gl.M(10.33f), etb.v0(etb.U8, atbVar)) : null);
         }
     }
 
@@ -105,15 +105,15 @@ public final class np2 extends LinearLayout implements vsb {
         textView.setText(charSequence);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
-        int i = ctb.G6;
-        ysb ysbVar = this.a;
-        this.e.setTextColor(ctb.v0(i, ysbVar));
-        int v0 = ctb.v0(this.n ? ctb.W8 : ctb.n6, ysbVar);
+        int i = etb.G6;
+        atb atbVar = this.a;
+        this.e.setTextColor(etb.v0(i, atbVar));
+        int v0 = etb.v0(this.n ? etb.W8 : etb.n6, atbVar);
         TextView textView = this.f;
         textView.setTextColor(v0);
-        textView.setBackground(this.n ? ctb.b0(gl.M(10.33f), ctb.v0(ctb.U8, ysbVar)) : null);
-        this.b.b = ysbVar != null ? ysbVar.b() : ctb.I.o();
+        textView.setBackground(this.n ? etb.b0(gl.M(10.33f), etb.v0(etb.U8, atbVar)) : null);
+        this.b.b = atbVar != null ? atbVar.b() : etb.I.o();
     }
 }

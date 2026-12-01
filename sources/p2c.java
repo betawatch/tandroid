@@ -1,36 +1,33 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class p2c extends koc {
+    public boolean a = false;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ q2c c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class p2c extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public ixb d;
-
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i2 += view2.getTop();
-            i += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
-        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - gl.M(16.0f) : width : 0);
-        setTranslationY(i2 - getMeasuredHeight());
+    /* JADX WARN: Multi-variable type inference failed */
+    public p2c(q2c q2cVar, int i) {
+        this.c = q2cVar;
+        this.b = i;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    @Override // koc, joc
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override // koc, joc
+    public final void b() {
+        this.c.a.setVisibility(0);
+    }
+
+    @Override // joc
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        this.c.a.setVisibility(this.b);
     }
 }

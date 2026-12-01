@@ -1,29 +1,24 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class a2a extends oc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fk3 b;
+public final class a2a extends di5 {
+    public final /* synthetic */ fk3 f0;
 
-    public /* synthetic */ a2a(fk3 fk3Var, byte b) {
-        this.a = b;
-        this.b = fk3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a2a(fk3 fk3Var, ub9 ub9Var, Activity activity, int i) {
+        super(ub9Var, activity, i);
+        this.f0 = fk3Var;
     }
 
-    @Override // oc9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        fk3 fk3Var = this.b;
-        switch (b) {
-            case 0:
-                fk3Var.T();
-                break;
-            default:
-                fk3Var.T();
-                break;
-        }
+    @Override // qec
+    public final void O(boolean z) {
+        super.O(z);
+        w1a w1aVar = this.f0.v0;
+        w1aVar.e(false, z);
+        w1aVar.d.setText(ue6.M0(2131747888, null));
+        w1aVar.e.setVisibility(8);
     }
 }

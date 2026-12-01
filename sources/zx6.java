@@ -1,108 +1,107 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.a;
+import android.util.Log;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.animation.AlphaAnimation;
-import android.view.animation.AnimationSet;
-import android.view.animation.TranslateAnimation;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class zx6 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ HashMap a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ fy6 c;
+public final class zx6 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ey6 b;
 
-    public zx6(fy6 fy6Var, HashMap hashMap, HashMap hashMap2) {
-        this.c = fy6Var;
-        this.a = hashMap;
-        this.b = hashMap2;
+    public /* synthetic */ zx6(ey6 ey6Var, byte b) {
+        this.a = b;
+        this.b = ey6Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        HashMap hashMap;
-        HashMap hashMap2;
-        ty7 ty7Var;
-        nz6 nz6Var;
-        fy6 fy6Var = this.c;
-        fy6Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-        HashSet hashSet = fy6Var.Y;
-        if (hashSet == null || fy6Var.Z == null) {
-            return;
-        }
-        int size = hashSet.size() - fy6Var.Z.size();
-        boolean z = true;
-        vx6 vx6Var = new vx6(fy6Var, 1 == true ? 1 : 0);
-        int firstVisiblePosition = fy6Var.V.getFirstVisiblePosition();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        PlaybackStateCompat playbackStateCompat;
+        PendingIntent sessionActivity;
+        byte b = this.a;
         int i = 0;
-        boolean z2 = false;
-        while (true) {
-            int childCount = fy6Var.V.getChildCount();
-            hashMap = this.a;
-            hashMap2 = this.b;
-            if (i >= childCount) {
+        ey6 ey6Var = this.b;
+        switch (b) {
+            case 0:
+                Context context = ey6Var.s;
+                AccessibilityManager accessibilityManager = ey6Var.E0;
+                int id = view.getId();
+                if (id != 16908313 && id != 16908314) {
+                    if (id != R.id.mr_control_playback_ctrl) {
+                        if (id == R.id.mr_close) {
+                            ey6Var.dismiss();
+                            break;
+                        }
+                    } else {
+                        zo4 zo4Var = ey6Var.j0;
+                        if (zo4Var != null && (playbackStateCompat = ey6Var.l0) != null) {
+                            if (playbackStateCompat.a == 3) {
+                                long j = playbackStateCompat.e;
+                                if ((514 & j) != 0) {
+                                    zo4Var.a0().a.pause();
+                                    i = R.string.mr_controller_pause;
+                                } else if ((j & 1) != 0) {
+                                    zo4Var.a0().a.stop();
+                                    i = R.string.mr_controller_stop;
+                                }
+                            } else if ((playbackStateCompat.e & 516) != 0) {
+                                zo4Var.a0().a.play();
+                                i = R.string.mr_controller_play;
+                            }
+                            if (accessibilityManager != null && accessibilityManager.isEnabled() && i != 0) {
+                                AccessibilityEvent obtain = AccessibilityEvent.obtain(TLObject.FLAG_14);
+                                obtain.setPackageName(context.getPackageName());
+                                obtain.setClassName(zx6.class.getName());
+                                obtain.getText().add(context.getString(i));
+                                accessibilityManager.sendAccessibilityEvent(obtain);
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    if (ey6Var.r.g()) {
+                        oz6 oz6Var = ey6Var.h;
+                        int i2 = id == 16908313 ? 2 : 1;
+                        oz6Var.getClass();
+                        oz6.j(i2);
+                    }
+                    ey6Var.dismiss();
+                    break;
+                }
                 break;
-            }
-            View childAt = fy6Var.V.getChildAt(i);
-            nz6 nz6Var2 = (nz6) fy6Var.W.getItem(firstVisiblePosition + i);
-            Rect rect = (Rect) hashMap.get(nz6Var2);
-            int top = childAt.getTop();
-            int i2 = rect != null ? rect.top : (fy6Var.f0 * size) + top;
-            AnimationSet animationSet = new AnimationSet(z);
-            HashSet hashSet2 = fy6Var.Y;
-            if (hashSet2 == null || !hashSet2.contains(nz6Var2)) {
-                nz6Var = nz6Var2;
-            } else {
-                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                nz6Var = nz6Var2;
-                alphaAnimation.setDuration(fy6Var.z0);
-                animationSet.addAnimation(alphaAnimation);
-                i2 = top;
-            }
-            TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, i2 - top, 0.0f);
-            translateAnimation.setDuration(fy6Var.y0);
-            animationSet.addAnimation(translateAnimation);
-            z = true;
-            animationSet.setFillAfter(true);
-            animationSet.setFillEnabled(true);
-            animationSet.setInterpolator(fy6Var.B0);
-            if (!z2) {
-                animationSet.setAnimationListener(vx6Var);
-                z2 = true;
-            }
-            childAt.clearAnimation();
-            childAt.startAnimation(animationSet);
-            nz6 nz6Var3 = nz6Var;
-            hashMap.remove(nz6Var3);
-            hashMap2.remove(nz6Var3);
-            i++;
-        }
-        for (Map.Entry entry : hashMap2.entrySet()) {
-            nz6 nz6Var4 = (nz6) entry.getKey();
-            BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
-            Rect rect2 = (Rect) hashMap.get(nz6Var4);
-            if (fy6Var.Z.contains(nz6Var4)) {
-                ty7Var = new ty7(bitmapDrawable, rect2);
-                ty7Var.h = 0.0f;
-                ty7Var.e = fy6Var.A0;
-                ty7Var.d = fy6Var.B0;
-            } else {
-                int i3 = fy6Var.f0 * size;
-                ty7 ty7Var2 = new ty7(bitmapDrawable, rect2);
-                ty7Var2.g = i3;
-                ty7Var2.e = fy6Var.y0;
-                ty7Var2.d = fy6Var.B0;
-                ty7Var2.l = new ap4(fy6Var, nz6Var4, false, (byte) 9);
-                fy6Var.a0.add(nz6Var4);
-                ty7Var = ty7Var2;
-            }
-            fy6Var.V.a.add(ty7Var);
+            case 1:
+                ey6Var.dismiss();
+                break;
+            case 2:
+                zo4 zo4Var2 = ey6Var.j0;
+                if (zo4Var2 != null && (sessionActivity = ((a) zo4Var2.b).a.getSessionActivity()) != null) {
+                    try {
+                        sessionActivity.send();
+                        ey6Var.dismiss();
+                        break;
+                    } catch (PendingIntent.CanceledException unused) {
+                        Log.e("MediaRouteCtrlDialog", sessionActivity + " was not sent, it had been canceled.");
+                        return;
+                    }
+                }
+                break;
+            default:
+                boolean z = ey6Var.v0;
+                ey6Var.v0 = !z;
+                if (!z) {
+                    ey6Var.V.setVisibility(0);
+                }
+                ey6Var.B0 = ey6Var.v0 ? ey6Var.C0 : ey6Var.D0;
+                ey6Var.t(true);
+                break;
         }
     }
 }

@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class l5f implements gv7 {
-    public static final l5f a = new l5f();
-    public static final qc4 b = new qc4("errorCode", m00.n(nsb.q(qsd.class, new kqd(1))));
-    public static final qc4 c = new qc4("durationMs", m00.n(nsb.q(qsd.class, new kqd(2))));
-    public static final qc4 d = new qc4("subjectSegmenterOptions", m00.n(nsb.q(qsd.class, new kqd(3))));
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.ResolveInfo;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        tlf tlfVar = (tlf) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, tlfVar.a);
-        hv7Var.a(c, tlfVar.b);
-        hv7Var.a(d, tlfVar.c);
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class l5f {
+    public static boolean a(Context context) {
+        ApplicationInfo applicationInfo;
+        Intent putExtra = new Intent().addFlags(TLObject.FLAG_28).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
+        Iterator<ResolveInfo> it = context.getPackageManager().queryIntentActivities(putExtra, 0).iterator();
+        while (it.hasNext()) {
+            ActivityInfo activityInfo = it.next().activityInfo;
+            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & or7.M1) != 0) {
+                context.startActivity(putExtra);
+                return true;
+            }
+        }
+        return false;
     }
 }

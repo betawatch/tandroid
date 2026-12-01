@@ -1,152 +1,179 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class jg7 extends FrameLayout {
-    public final ysb a;
-    public final sc0 b;
-    public final TextView[] c;
-    public final TextView[] d;
-    public float e;
-    public ValueAnimator f;
+public final class jg7 extends tb9 implements kr7 {
+    public sab E;
+    public final Context c;
+    public final ov1 f;
+    public int h;
+    public int n;
+    public final atb s;
+    public final int w;
+    public final boolean x;
+    public String y;
+    public final HashSet d = new HashSet();
+    public final ArrayList e = new ArrayList();
+    public final int r = dgc.t0;
+    public final ja7 F = new ja7(this, 2);
 
-    public jg7(Context context, ysb ysbVar) {
-        super(context);
-        this.c = new TextView[2];
-        this.d = new TextView[2];
-        this.a = ysbVar;
-        setWillNotDraw(false);
-        sc0 sc0Var = new sc0(this, false);
-        this.b = sc0Var;
-        sc0Var.l = true;
-        sc0Var.p = gl.M(75.0f);
-        sc0Var.o = gl.M(48.0f);
-        sc0Var.x = true;
-        sc0Var.s = gl.M(22.0f);
-        int i = 0;
-        while (i < 2) {
-            this.c[i] = new TextView(context);
-            aub.X(this.c[i], ctb.G6, ysbVar);
-            this.c[i].setTypeface(gl.o());
-            this.c[i].setTextSize(1, 14.0f);
-            int i2 = 8;
-            this.c[i].setVisibility(i == 0 ? 0 : 8);
-            addView(this.c[i], uxe.d(-1, -2.0f, 48, 76.0f, 7.0f, 40.0f, 0.0f));
-            this.d[i] = new TextView(context);
-            aub.X(this.d[i], ctb.z6, ysbVar);
-            this.d[i].setTextSize(1, 12.0f);
-            TextView textView = this.d[i];
-            if (i == 0) {
-                i2 = 0;
+    public jg7(Context context, ov1 ov1Var, atb atbVar, int i, boolean z) {
+        this.s = atbVar;
+        this.c = context;
+        this.f = ov1Var;
+        this.w = i;
+        this.x = z;
+    }
+
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
+        int i = zc9Var.f;
+        return i == 0 || i == 2;
+    }
+
+    public final Object E(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            return arrayList.get(i);
+        }
+        return null;
+    }
+
+    @Override // cc9
+    public final int b() {
+        return this.e.size() + this.n;
+    }
+
+    @Override // cc9
+    public final int d(int i) {
+        return i < this.e.size() ? 0 : 1;
+    }
+
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == or7.A5 && objArr[0] == this.E) {
+            f();
+        }
+    }
+
+    @Override // cc9
+    public final void f() {
+        int b = b();
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        HashSet hashSet = this.d;
+        hashSet.clear();
+        int i = this.w;
+        int i2 = this.r;
+        ArrayList arrayList2 = i == 0 ? nv6.d0(i2).Z0 : ci5.a(i2).b(i).a;
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            z77 z77Var = (z77) arrayList2.get(i4);
+            if ((!z77Var.z2() || z77Var.S2) && !hashSet.contains(Integer.valueOf(z77Var.e1()))) {
+                arrayList.add(z77Var);
+                hashSet.add(Integer.valueOf(z77Var.e1()));
             }
-            textView.setVisibility(i2);
-            addView(this.d[i], uxe.d(-1, -2.0f, 48, 76.0f, 26.33f, 40.0f, 0.0f));
-            i++;
         }
-        ImageView k = of4.k(context, R.drawable.msg_arrowright);
-        aub.s(k, ctb.P5, ysbVar, PorterDuff.Mode.SRC_IN);
-        addView(k, uxe.d(24, 24.0f, 21, 0.0f, 0.0f, 8.66f, 0.0f));
-    }
-
-    public final boolean a(rab rabVar) {
-        String str;
-        sc0 sc0Var;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = rabVar.i;
-            str = rabVar.D;
-            int size = arrayList.size();
-            sc0Var = this.b;
-            if (i >= size || i2 >= 3) {
-                break;
+        int i5 = this.n;
+        this.h = arrayList.size();
+        if (i != 0) {
+            if (!ci5.a(i2).b(i).n && this.h != 0) {
+                i3 = Utilities.j(ci5.a(i2).b(i).m - this.h, 3, 0);
             }
-            a87 a87Var = (a87) rabVar.i.get(i);
-            long j = a87Var.l.dialogId;
-            TextUtils.isEmpty(str);
-            sc0Var.j(i2, rabVar.c, a87Var.l);
-            i2++;
-            i++;
-        }
-        sc0Var.i(i2);
-        sc0Var.a(false, true);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        TextView[] textViewArr = this.c;
-        if (isEmpty) {
-            textViewArr[0].setText(ve6.H(' ', "HashtagStoriesFound", rabVar.J));
+            this.n = i3;
         } else {
-            textViewArr[0].setText(c(ve6.K("HashtagStoriesFoundChannel", rabVar.J, ' ', m00.i("@", str))));
-        }
-        this.d[0].setText(ve6.a0(null, null, 2131749094, rabVar.C));
-        return i2 > 0;
-    }
-
-    public final void b(int i, String str, String str2) {
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TextView[] textViewArr = this.c;
-        if (isEmpty) {
-            textViewArr[1].setText(ve6.H(' ', "HashtagMessagesFound", i));
-        } else {
-            textViewArr[1].setText(c(ve6.K("HashtagMessagesFoundChannel", i, ' ', m00.i("@", str2))));
-        }
-        this.d[1].setText(ve6.a0(null, null, 2131749103, str));
-    }
-
-    public final SpannableStringBuilder c(String str) {
-        int i = ctb.Fi;
-        ysb ysbVar = this.a;
-        SpannableStringBuilder N2 = gl.N2(str, i, ysbVar, null, false);
-        try {
-            CharacterStyle[] characterStyleArr = (CharacterStyle[]) N2.getSpans(0, N2.length(), CharacterStyle.class);
-            for (int i2 = 0; i2 < characterStyleArr.length; i2++) {
-                int spanStart = N2.getSpanStart(characterStyleArr[i2]);
-                int spanEnd = N2.getSpanEnd(characterStyleArr[i2]);
-                N2.removeSpan(characterStyleArr[i2]);
-                N2.setSpan(new hq4(ctb.Fi, ysbVar), spanStart, spanEnd, 0);
+            if (!nv6.d0(i2).Z1() && this.h != 0) {
+                i3 = Utilities.j(nv6.d0(i2).k0() - this.h, 3, 0);
             }
-            return N2;
-        } catch (Exception e) {
-            ae4.g(e, true);
-            return N2;
+            this.n = i3;
         }
+        int b2 = b();
+        if (b >= b2) {
+            super.f();
+            return;
+        }
+        if (i5 > 0) {
+            l(b - i5, i5);
+        }
+        p(b, b2 - b);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.e > 0.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.e) * 255.0f), 31);
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
+        boolean z;
+        int i2;
+        int i3 = zc9Var.f;
+        View view = zc9Var.a;
+        if (i3 != 0) {
+            if (i3 == 2) {
+                ((ig7) view).a(this.E);
+                return;
+            }
+            return;
+        }
+        tg3 tg3Var = (tg3) view;
+        tg3Var.t2 = true;
+        z77 z77Var = (z77) E(i);
+        long B0 = z77.B0(z77Var.k);
+        int i4 = z77Var.k.date;
+        if (this.x) {
+            tg3Var.s0 = true;
+            long P1 = z77Var.P1();
+            TLRPC.Message message = z77Var.k;
+            TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+            if (messageFwdHeader != null) {
+                i2 = messageFwdHeader.date;
+                if (i2 == 0) {
+                    int i5 = messageFwdHeader.saved_date;
+                    if (i5 != 0) {
+                        i2 = i5;
+                    }
+                }
+                z = false;
+                B0 = P1;
+            }
+            i2 = message.date;
+            z = false;
+            B0 = P1;
         } else {
-            canvas.save();
+            if (z77Var.O3() || ae2.o0(this.r, B0)) {
+                B0 = z77Var.Z0();
+            }
+            z = true;
+            i2 = i4;
         }
-        canvas.translate(gl.V1(this.e, 0, -gl.M(62.0f)), 0.0f);
-        this.b.g(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        Paint U0 = ctb.U0("paintDivider", this.a);
-        if (U0 == null) {
-            U0 = ctb.j0;
-        }
-        canvas.drawRect(0.0f, getHeight() - 1, getWidth(), getHeight(), U0);
+        tg3Var.e0(B0, z77Var, i2, z, false);
+        tg3Var.setDialogCellDelegate(new gg7(this));
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        View tg3Var;
+        Context context = this.c;
+        if (i != 0) {
+            atb atbVar = this.s;
+            if (i != 1) {
+                tg3Var = i != 2 ? null : new ig7(context, atbVar);
+            } else {
+                rm4 rm4Var = new rm4(context, atbVar);
+                rm4Var.setIsSingleCell(true);
+                rm4Var.setViewType(7);
+                tg3Var = rm4Var;
+            }
+        } else {
+            tg3Var = new tg3(null, context, true, this.r, this.s);
+        }
+        return rw6.h(tg3Var, tg3Var, -1, -2);
     }
 }

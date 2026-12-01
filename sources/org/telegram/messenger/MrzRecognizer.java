@@ -13,7 +13,7 @@ import android.util.SparseArray;
 import java.util.Calendar;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class MrzRecognizer {
     public static String a(String str) {
@@ -361,20 +361,20 @@ public class MrzRecognizer {
 
     public static rl7 i(Bitmap bitmap) {
         bf0 bf0Var;
-        kf0 kf0Var = new kf0(new uld(a.b, new i2f()));
+        kf0 kf0Var = new kf0(new vld(a.b, new j2f()));
         if (bitmap.getWidth() > 1500 || bitmap.getHeight() > 1500) {
             float max = 1500.0f / Math.max(bitmap.getWidth(), bitmap.getHeight());
             bitmap = Bitmap.createScaledBitmap(bitmap, Math.round(bitmap.getWidth() * max), Math.round(bitmap.getHeight() * max), true);
         }
         int i = 4;
-        vn3 vn3Var = new vn3((byte) 4);
+        un3 un3Var = new un3((byte) 4);
         int width = bitmap.getWidth();
         int height = bitmap.getHeight();
-        vn3Var.d = bitmap;
-        bd0 bd0Var = (bd0) vn3Var.b;
+        un3Var.d = bitmap;
+        bd0 bd0Var = (bd0) un3Var.b;
         bd0Var.a = width;
         bd0Var.b = height;
-        SparseArray h = kf0Var.h(vn3Var);
+        SparseArray h = kf0Var.h(un3Var);
         int i2 = 0;
         for (int i3 = 0; i3 < h.size(); i3++) {
             jf0 jf0Var = (jf0) h.valueAt(i3);

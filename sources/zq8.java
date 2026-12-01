@@ -1,146 +1,152 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class zq8 extends FrameLayout {
-    public View a;
-    public ArrayList b;
-    public yq8 c;
-    public String d;
-    public boolean e;
-    public shc f;
-    public boolean h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class zq8 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final lm r;
+    public boolean s;
+    public float w;
+    public ValueAnimator x;
+    public final /* synthetic */ ar8 y;
 
-    public final void a(int i, int i2, String str) {
-        xq8 xq8Var = new xq8(this, getContext(), i, i2);
-        xq8Var.setContentDescription(str);
-        this.b.add(xq8Var);
-        addView(xq8Var);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        if (this.r == z) {
-            return;
-        }
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.r = z;
-        if (!z2) {
-            this.n = z ? 1.0f : 0.0f;
-            e();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
-        this.s = ofFloat;
-        ofFloat.addUpdateListener(new vs7(this, (byte) 16));
-        boolean z3 = this.r;
-        ValueAnimator valueAnimator2 = this.s;
-        if (z3) {
-            valueAnimator2.setDuration(450L);
-            this.s.setInterpolator(new LinearInterpolator());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zq8(ar8 ar8Var, Context context, String str, boolean z) {
+        super(context);
+        CharSequence upperCase;
+        this.y = ar8Var;
+        TextPaint textPaint = new TextPaint(1);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.r = new lm(this, 0L, 220L, q53.h);
+        this.s = true;
+        this.n = z;
+        paint.setColor(-15098625);
+        paint2.setColor(1610612736);
+        textPaint.setTextSize(gl.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(gl.o());
+        if (z) {
+            SpannableString spannableString = new SpannableString(">");
+            Drawable mutate = getResources().getDrawable(R.drawable.attach_arrow_right).mutate();
+            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            mutate.setBounds(0, 0, gl.M(12.0f), gl.M(12.0f));
+            spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
+            upperCase = ue6.a0 ? new SpannableStringBuilder(spannableString).append((CharSequence) "\u2009").append((CharSequence) str.toUpperCase()) : new SpannableStringBuilder(str.toUpperCase()).append((CharSequence) "\u2009").append((CharSequence) spannableString);
         } else {
-            valueAnimator2.setDuration(350L);
-            this.s.setInterpolator(q53.h);
+            upperCase = str.toUpperCase();
         }
-        this.s.start();
+        StaticLayout staticLayout = new StaticLayout(upperCase, textPaint, gl.M(180.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        float lineWidth = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = lineWidth;
+        int M = gl.M(48.0f) + ((int) lineWidth);
+        this.f = M;
+        if (!z) {
+            this.f = Math.max(gl.M(80.0f), M);
+        }
+        this.h = gl.M(40.0f);
+        setOnClickListener(new yu7(this, (byte) 28));
     }
 
-    public final boolean c() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                break;
-            }
-            xq8 xq8Var = (xq8) arrayList.get(i);
-            if (xq8Var.a != 4) {
-                i++;
-            } else if (xq8Var.getVisibility() == 0) {
-                return true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / gl.r) / 80.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
             }
         }
-        return false;
+        float e = this.r.e(false, this.s ? 1.0f : 0.5f);
+        int saveCount = canvas.getSaveCount();
+        if (e < 1.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (e * 255.0f), 31);
+        }
+        float f2 = ((1.0f - this.w) * 0.1f) + 0.9f;
+        canvas.save();
+        canvas.scale(f2, f2, getWidth() / 2.0f, getHeight() / 2.0f);
+        canvas.drawRect(gl.M(25.0f), gl.M(4.0f), getWidth() - gl.M(25.0f), getHeight() - gl.M(4.0f), this.b);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), or7.d4, 31);
+        RectF rectF = gl.P;
+        rectF.set(gl.M(10.0f), gl.M(4.0f), getWidth() - gl.M(10.0f), getHeight() - gl.M(4.0f));
+        canvas.drawRoundRect(rectF, gl.M(20.0f), gl.M(20.0f), this.a);
+        canvas.save();
+        float M = (((this.f - this.e) / 2.0f) + gl.M(this.n ? 3.0f : 0.0f)) - this.d;
+        int height = getHeight();
+        StaticLayout staticLayout = this.c;
+        canvas.translate(M, (height - staticLayout.getHeight()) / 2.0f);
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
     }
 
-    public final void d(int i, boolean z) {
-        ArrayList arrayList = this.b;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            xq8 xq8Var = (xq8) arrayList.get(i2);
-            if (xq8Var.a == i) {
-                xq8Var.setVisibility(z ? 0 : 8);
-            }
-        }
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
     }
 
-    public final void e() {
-        View view = this.a;
-        view.setAlpha(this.n);
-        view.setTranslationY((1.0f - this.n) * gl.M(16.0f));
-        for (int i = 1; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            float f = this.n;
-            if (this.r) {
-                f = q53.h.getInterpolation(gl.s(f, i - 1, getChildCount() - 1, 3.0f));
-            }
-            childAt.setAlpha(f);
-            childAt.setTranslationY((1.0f - f) * gl.M(24.0f));
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        ArrayList arrayList = this.b;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        this.a.layout(0, 0, i5, i6);
-        yq8 yq8Var = this.c;
-        yq8Var.layout(i5 - yq8Var.getMeasuredWidth(), (i6 - this.c.getMeasuredHeight()) / 2, i5, (this.c.getMeasuredHeight() + i6) / 2);
-        int M = (i5 - gl.M(32.33f)) - this.c.getMeasuredWidth();
-        int i7 = 0;
-        for (int i8 = 0; i8 < arrayList.size(); i8++) {
-            if (((xq8) arrayList.get(i8)).getVisibility() == 0) {
-                i7++;
-            }
-        }
-        int min = Math.min(gl.M(c() ? 20.0f : 30.0f), i7 < 2 ? 0 : (M - (gl.M(40.0f) * i7)) / (i7 - 1));
-        int D = yo8.D(40.0f, i6, 2);
-        int M2 = (gl.M(40.0f) + i6) / 2;
-        int M3 = gl.M(12.33f) + (!c() ? ((M - (gl.M(40.0f) * i7)) - ((i7 - 1) * min)) / 2 : 0);
-        for (int i9 = 0; i9 < arrayList.size(); i9++) {
-            if (((xq8) arrayList.get(i9)).getVisibility() == 0) {
-                ((xq8) arrayList.get(i9)).layout(M3, D, gl.M(40.0f) + M3, M2);
-                M3 = mm9.v(40.0f, min, M3);
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(52.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.h, TLObject.FLAG_30));
     }
 
-    public void setOnClickListener(shc shcVar) {
-        this.f = shcVar;
-    }
-
-    public void setShareEnabled(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            yq8 yq8Var = this.c;
-            yq8Var.s = z;
-            yq8Var.invalidate();
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.w;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.x = ofFloat;
+                ofFloat.addUpdateListener(new ws7(this, (byte) 17));
+                this.x.addListener(new ua8(this, (byte) 19));
+                m00.o(1.5f, this.x);
+                this.x.setDuration(350L);
+                this.x.start();
+            }
         }
     }
 }

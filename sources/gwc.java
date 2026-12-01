@@ -1,88 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.View;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class gwc extends View {
-    public boolean a;
-    public final /* synthetic */ iwc b;
+public final /* synthetic */ class gwc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jwc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gwc(iwc iwcVar, Context context) {
-        super(context);
-        this.b = iwcVar;
+    public /* synthetic */ gwc(jwc jwcVar, byte b) {
+        this.a = b;
+        this.b = jwcVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int save = canvas.save();
-        float f = 336.0f;
-        float f2 = 205.0f;
-        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
-        iwc iwcVar = this.b;
-        ewc ewcVar = iwcVar.b;
-        int i = 0;
-        if (ewcVar != null) {
-            ewcVar.g(canvas, !iwcVar.a && this.a);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jwc jwcVar = this.b;
+        switch (b) {
+            case 0:
+                jwcVar.performClick();
+                break;
+            default:
+                jwcVar.h.invalidate();
+                jwcVar.n.invalidate();
+                jwcVar.e.invalidate();
+                break;
         }
-        ewc ewcVar2 = iwcVar.b;
-        if (ewcVar2 != null && !iwcVar.a) {
-            ewcVar2.f(canvas);
-        }
-        ewc ewcVar3 = iwcVar.b;
-        if (ewcVar3 != null) {
-            RectF rectF = ewcVar3.g;
-            Paint paint = ewcVar3.d;
-            double radians = Math.toRadians((ewcVar3.T * 3.6d) - (ewcVar3.S * 3.2d)) - 2.0420352248333655d;
-            float cos = (float) Math.cos(radians);
-            float sin = (float) Math.sin(radians);
-            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
-            while (true) {
-                float f3 = 0.8f;
-                if (i >= 3) {
-                    break;
-                }
-                if (i == 0) {
-                    f3 = 0.66f;
-                } else if (i != 1) {
-                    f3 = 0.92f;
-                }
-                float f4 = i == 0 ? 0.4f : i == 1 ? 0.24f : 0.1f;
-                float f5 = f;
-                float f6 = f2;
-                int rgb = Color.rgb(Math.round(Color.red(ewcVar3.g0) * f3), Math.round(Color.green(ewcVar3.g0) * f3), Math.round(Color.blue(ewcVar3.g0) * f3));
-                int f7 = yn2.f(0.45f, ewcVar3.g0, ewcVar3.h0);
-                int f8 = yn2.f(f4, ewcVar3.h0, -1);
-                float f9 = cos * abs;
-                float f10 = sin * abs;
-                paint.setShader(new LinearGradient(168.0f - f9, 102.5f - f10, f9 + 168.0f, f10 + 102.5f, new int[]{rgb, rgb, f7, f8, f8}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
-                float f11 = i == 0 ? 0.3f : i == 1 ? 0.88f : 1.47f;
-                paint.setStrokeWidth(i == 0 ? 0.6f : i == 1 ? 1.0f : 0.43f);
-                rectF.set(f11, f11, f5 - f11, f6 - f11);
-                float f12 = 25.2f - f11;
-                canvas.drawRoundRect(rectF, f12, f12, paint);
-                i++;
-                f = f5;
-                f2 = f6;
-            }
-            float c = ewc.c(((float) Math.sin(Math.toRadians(ewcVar3.T))) * 1.7f);
-            float c2 = ewc.c((-((float) Math.sin(Math.toRadians(ewcVar3.T)))) * 1.7f);
-            int f13 = yn2.f(0.38f, ewcVar3.h0, -1);
-            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{ewc.a(c2 * 0.8f, f13), ewc.a(c2 * 0.38f, f13), ewc.a(0.0f, f13), ewc.a(0.0f, f13), ewc.a(0.38f * c, f13), ewc.a(c * 0.8f, f13)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
-            paint.setStrokeWidth(1.05f);
-            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
-            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
-            paint.setShader(null);
-        }
-        canvas.restoreToCount(save);
     }
 }

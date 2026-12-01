@@ -3,28 +3,28 @@
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class jn7 extends f9a implements hn7 {
+public final class jn7 extends g9a implements hn7 {
     public static final /* synthetic */ AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(jn7.class, Object.class, "owner$volatile");
     public static final /* synthetic */ long i = dx.a.objectFieldOffset(jn7.class.getDeclaredField("owner$volatile"));
-    private volatile /* synthetic */ Object owner$volatile = jld.a;
+    private volatile /* synthetic */ Object owner$volatile = kld.a;
 
     public final boolean c() {
-        return Math.max(dx.a.getIntVolatile(this, f9a.e), 0) == 0;
+        return Math.max(dx.a.getIntVolatile(this, g9a.e), 0) == 0;
     }
 
     public final Object d(dy2 dy2Var) {
         boolean e = e();
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         if (!e) {
-            jb1 a = a1e.a(sve.a(dy2Var));
+            jb1 a = b1e.a(tve.a(dy2Var));
             try {
                 a(new in7(this, a));
                 Object q = a.q();
                 zy2 zy2Var = zy2.a;
                 if (q != zy2Var) {
-                    q = jecVar;
+                    q = lecVar;
                 }
                 if (q == zy2Var) {
                     return q;
@@ -34,19 +34,19 @@ public final class jn7 extends f9a implements hn7 {
                 throw th;
             }
         }
-        return jecVar;
+        return lecVar;
     }
 
     public final boolean e() {
         jn7 jn7Var;
         while (true) {
             Unsafe unsafe = dx.a;
-            long j = f9a.e;
+            long j = g9a.e;
             int intVolatile = unsafe.getIntVolatile(this, j);
             if (intVolatile > 1) {
                 while (true) {
                     Unsafe unsafe2 = dx.a;
-                    long j2 = f9a.e;
+                    long j2 = g9a.e;
                     int intVolatile2 = unsafe2.getIntVolatile(this, j2);
                     if (intVolatile2 <= 1) {
                         jn7Var = this;
@@ -77,7 +77,7 @@ public final class jn7 extends f9a implements hn7 {
             Unsafe unsafe = dx.a;
             long j = i;
             Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            yd3 yd3Var = jld.a;
+            yd3 yd3Var = kld.a;
             if (objectVolatile != yd3Var) {
                 if (objectVolatile != obj && obj != null) {
                     throw new IllegalStateException(("This mutex is locked by " + objectVolatile + ", but " + obj + " is expected").toString());
@@ -98,7 +98,7 @@ public final class jn7 extends f9a implements hn7 {
                 }
             }
         }
-        qmb.g("This mutex is not locked");
+        rmb.g("This mutex is not locked");
     }
 
     public final String toString() {

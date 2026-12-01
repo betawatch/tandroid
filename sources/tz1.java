@@ -2,7 +2,7 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class tz1 extends HashMap {
     public final /* synthetic */ byte a;
@@ -18,14 +18,14 @@ public final class tz1 extends HashMap {
         switch (this.a) {
             case 0:
                 byte b = ((wz1) this.b).w;
-                r69 r69Var = (r69) super.get(obj);
-                if (r69Var != null) {
-                    return r69Var;
+                t69 t69Var = (t69) super.get(obj);
+                if (t69Var != null) {
+                    return t69Var;
                 }
                 vz1 vz1Var = (vz1) obj;
-                r69 r69Var2 = new r69(vz1Var.c, gl.M(b), gl.M(b));
-                put(vz1Var, r69Var2);
-                return r69Var2;
+                t69 t69Var2 = new t69(vz1Var.c, gl.M(b), gl.M(b));
+                put(vz1Var, t69Var2);
+                return t69Var2;
             default:
                 return super.get(obj);
         }

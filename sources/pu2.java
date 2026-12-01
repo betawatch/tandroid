@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class pu2 {
     public String a;
@@ -9,12 +9,12 @@ public final class pu2 {
         this.a = str;
     }
 
-    public static pu2 a(m28 m28Var) {
+    public static pu2 a(n28 n28Var) {
         String str;
-        m28Var.O(2);
-        int A = m28Var.A();
+        n28Var.O(2);
+        int A = n28Var.A();
         int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((m28Var.A() >> 3) & 31);
+        int A2 = ((A & 1) << 5) | ((n28Var.A() >> 3) & 31);
         if (i == 4 || i == 5 || i == 7 || i == 8) {
             str = "dvhe";
         } else if (i == 9) {

@@ -1,36 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class wye {
-    public static int a(dk0 dk0Var, boolean z) {
-        int i = dk0Var.b;
-        int i2 = dk0Var.c;
-        if (!z) {
-            i2 = i;
-            i = i2;
+    public static int a(int i) {
+        if (i >= 3) {
+            return i < 1073741824 ? (int) Math.ceil(i / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
-        byte[][] bArr = (byte[][]) dk0Var.d;
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            byte b = -1;
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                byte b2 = z ? bArr[i4][i6] : bArr[i6][i4];
-                if (b2 == b) {
-                    i5++;
-                } else {
-                    if (i5 >= 5) {
-                        i3 += i5 - 2;
-                    }
-                    i5 = 1;
-                    b = b2;
-                }
-            }
-            if (i5 >= 5) {
-                i3 = (i5 - 2) + i3;
-            }
+        f2e.b(i, "expectedSize");
+        return i + 1;
+    }
+
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
         }
-        return i3;
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
+        }
+        return false;
     }
 }

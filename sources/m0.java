@@ -19,9 +19,9 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7, ba6, k3a, c32, oq5, chc, gj {
+public final /* synthetic */ class m0 implements ed, vv7, k8, ez2, jb9, mu7, nu7, ba6, l3a, c32, nq5, fhc, gj {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -30,7 +30,7 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
         this.b = obj;
     }
 
-    @Override // oq5
+    @Override // nq5
     public final void B0(int i, Drawable drawable) {
         byte b = this.a;
     }
@@ -42,17 +42,17 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
         omVar.e();
     }
 
-    @Override // oq5
+    @Override // nq5
     public final void L(ImageReceiver imageReceiver) {
         byte b = this.a;
     }
 
-    @Override // chc
+    @Override // fhc
     public final void a(int i, ArrayList arrayList) {
         gl.e3(new j30((p1) this.b, arrayList, (byte) 4), 100L);
     }
 
-    @Override // lu7
+    @Override // mu7
     public final void b(int i) {
         wd wdVar = (wd) this.b;
         if (i == 0) {
@@ -60,7 +60,7 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
         }
     }
 
-    @Override // oq5
+    @Override // nq5
     public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         byte b = this.a;
         Object obj = this.b;
@@ -90,32 +90,32 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
         }
     }
 
-    @Override // mu7
-    public final void e(ou7 ou7Var, int i) {
+    @Override // nu7
+    public final void e(pu7 pu7Var, int i) {
         ri riVar = (ri) this.b;
         try {
             if (i == 0) {
-                riVar.setText(ve6.M0(2131751391, null));
+                riVar.setText(ue6.M0(2131751391, null));
             } else {
-                riVar.setText(ve6.M0(2131745260, null));
+                riVar.setText(ue6.M0(2131745258, null));
             }
         } catch (Exception unused) {
         }
     }
 
-    @Override // ib9
+    @Override // jb9
     public final boolean f0(View view) {
         return false;
     }
 
-    @Override // k3a
+    @Override // l3a
     public final void g(float f) {
         au auVar = (au) this.b;
-        a87 a87Var = auVar.N;
-        if (a87Var == null) {
+        z77 z77Var = auVar.N;
+        if (z77Var == null) {
             return;
         }
-        a87Var.b0 = f;
+        z77Var.b0 = f;
         MediaController.z().k0(auVar.N, f);
     }
 
@@ -141,7 +141,7 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
     /* JADX WARN: Removed duplicated region for block: B:59:0x0129  */
     /* JADX WARN: Removed duplicated region for block: B:60:0x0134  */
     /* JADX WARN: Removed duplicated region for block: B:9:0x0169  */
-    @Override // ib9
+    @Override // jb9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -150,13 +150,13 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
         ArrayList arrayList;
         int i2;
         ib ibVar = (ib) this.b;
-        fdc G = ibVar.O1.G(i - 1);
+        hdc G = ibVar.O1.G(i - 1);
         if (G == null) {
             return;
         }
         int i3 = G.a;
         if (i3 == 41) {
-            if (!ve6.a0 ? f > gl.M(60.0f) : f < view.getMeasuredWidth() - gl.M(60.0f)) {
+            if (!ue6.a0 ? f > gl.M(60.0f) : f < view.getMeasuredWidth() - gl.M(60.0f)) {
                 z = true;
                 vh2 vh2Var = (vh2) view;
                 if (!z) {
@@ -260,12 +260,12 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
                         ibVar.P1.pinned = vh2Var.b();
                         break;
                     case 16:
-                        gl6 gl6Var = ibVar.R1;
-                        if (gl6Var == null) {
-                            gl6Var = new gl6();
-                            ibVar.R1 = gl6Var;
+                        fl6 fl6Var = ibVar.R1;
+                        if (fl6Var == null) {
+                            fl6Var = new fl6();
+                            ibVar.R1 = fl6Var;
                         }
-                        gl6Var.b();
+                        fl6Var.b();
                         if (vh2Var.b() && (arrayList = ibVar.Q1) != null) {
                             int size = arrayList.size();
                             int i4 = 0;
@@ -289,18 +289,18 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
                     }
                     long n2 = bh3.n(((TLRPC.ChannelParticipant) ibVar.Q1.get(i5)).peer);
                     TLRPC.User X1 = fg7.s1(ibVar.a).X1(Long.valueOf(n2));
-                    gl6 gl6Var2 = ibVar.R1;
-                    if (gl6Var2 == null) {
-                        gl6Var2 = new gl6();
-                        ibVar.R1 = gl6Var2;
+                    fl6 fl6Var2 = ibVar.R1;
+                    if (fl6Var2 == null) {
+                        fl6Var2 = new fl6();
+                        ibVar.R1 = fl6Var2;
                     }
-                    boolean d = gl6Var2.d(n2);
-                    gl6 gl6Var3 = ibVar.R1;
+                    boolean d = fl6Var2.d(n2);
+                    fl6 fl6Var3 = ibVar.R1;
                     if (d) {
-                        gl6Var3.l(n2);
+                        fl6Var3.l(n2);
                         vh2Var2.c(false, true);
                     } else {
-                        gl6Var3.k(n2, X1);
+                        fl6Var3.k(n2, X1);
                         vh2Var2.c(true, true);
                     }
                     ibVar.O1.O(true);
@@ -322,7 +322,7 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
     }
 
     @Override // ez2
-    public final void m(long j) {
+    public final void k(long j) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -336,7 +336,7 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
     }
 
     @Override // k8
-    public final void n(KeyEvent keyEvent) {
+    public final void m(KeyEvent keyEvent) {
         m8 m8Var;
         r7 r7Var = (r7) this.b;
         if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = r7Var.d) != null && m8Var.isShowing()) {
@@ -358,11 +358,11 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
     
         if (r5.getImeMode() != 1) goto L85;
      */
-    @Override // uv7
+    @Override // vv7
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final e8d q0(View view, e8d e8dVar) {
+    public final f8d q0(View view, f8d f8dVar) {
         int i;
         int i2;
         p1 p1Var;
@@ -375,27 +375,27 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
             case 1:
                 ActionBarLayout actionBarLayout = (ActionBarLayout) obj;
                 Drawable drawable = ActionBarLayout.w1;
-                lt5 I0 = gl.I0(e8dVar, false);
-                lt5 I02 = gl.I0(e8dVar, true);
+                kt5 I0 = gl.I0(f8dVar, false);
+                kt5 I02 = gl.I0(f8dVar, true);
                 actionBarLayout.u1 = I0;
                 actionBarLayout.v1 = I02;
-                actionBarLayout.t1 = e8dVar;
+                actionBarLayout.t1 = f8dVar;
                 int childCount = actionBarLayout.getChildCount();
                 for (int i3 = 0; i3 < childCount; i3++) {
-                    actionBarLayout.m(actionBarLayout.getChildAt(i3), e8dVar);
+                    actionBarLayout.m(actionBarLayout.getChildAt(i3), f8dVar);
                 }
                 break;
             case 22:
                 jy jyVar = (jy) obj;
                 ay ayVar = jyVar.H;
                 iy iyVar = jyVar.T;
-                boolean i4 = jyVar.i(e8dVar);
-                lt5 I03 = gl.I0(e8dVar, false);
-                b8d b8dVar = e8dVar.a;
-                int i5 = b8dVar.g(2).d;
-                int i6 = i4 ? b8dVar.f(8).d : 0;
+                boolean i4 = jyVar.i(f8dVar);
+                kt5 I03 = gl.I0(f8dVar, false);
+                c8d c8dVar = f8dVar.a;
+                int i5 = c8dVar.g(2).d;
+                int i6 = i4 ? c8dVar.f(8).d : 0;
                 int i7 = Build.VERSION.SDK_INT;
-                if (i7 < 31 || (g = e8dVar.g()) == null) {
+                if (i7 < 31 || (g = f8dVar.g()) == null) {
                     i = 0;
                     i2 = 0;
                 } else {
@@ -430,9 +430,9 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
                     jyVar.G = i12 > gl.M(20.0f);
                 }
                 if (i7 >= 30 || !z2 || i15 == i12) {
-                    ayVar.j(e8dVar);
+                    ayVar.j(f8dVar);
                 } else {
-                    ayVar.k(e8dVar, false);
+                    ayVar.k(f8dVar, false);
                 }
                 if (!z3) {
                     jyVar.b.requestLayout();
@@ -487,9 +487,9 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
                             j12Var.s(i12 > 0);
                         }
                     }
-                    kqa kqaVar = j22Var.h2;
-                    if (kqaVar != null) {
-                        kqaVar.setStatusBarInset(z4 ? 0 : i9);
+                    lqa lqaVar = j22Var.h2;
+                    if (lqaVar != null) {
+                        lqaVar.setStatusBarInset(z4 ? 0 : i9);
                     }
                     a aVar = j22Var.g2;
                     if (aVar != null) {
@@ -518,14 +518,14 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
             default:
                 wj4 wj4Var = (wj4) obj;
                 wj4Var.getClass();
-                lt5 I04 = gl.I0(e8dVar, false);
+                kt5 I04 = gl.I0(f8dVar, false);
                 dc0 dc0Var = (dc0) wj4Var.d;
                 if (dc0Var == view && (ycVar = dc0Var.b) != null) {
                     ycVar.setPadding(I04.a, I04.b, I04.c, I04.d);
                 }
                 break;
         }
-        return e8d.b;
+        return f8d.b;
     }
 
     @Override // ed
@@ -603,26 +603,26 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
         ((j70) this.b).E(i * 60, i == 0 ? 71 : 70);
     }
 
-    private final void k(ImageReceiver imageReceiver) {
+    @Override // ba6
+    public final void d() {
+    }
+
+    @Override // ba6
+    public final void t() {
+    }
+
+    private final void n(ImageReceiver imageReceiver) {
     }
 
     private final void o(ImageReceiver imageReceiver) {
     }
 
-    @Override // ba6
-    public final void d() {
-    }
-
-    @Override // k3a
+    @Override // l3a
     public final void i(float f) {
     }
 
     @Override // ba6
     public final void l(boolean z) {
-    }
-
-    @Override // ba6
-    public final void t() {
     }
 
     private final void f(int i, Drawable drawable) {
@@ -631,7 +631,7 @@ public final /* synthetic */ class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7
     private final void j(int i, Drawable drawable) {
     }
 
-    @Override // ib9
+    @Override // jb9
     public final void H(View view, float f, float f2) {
     }
 }

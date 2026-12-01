@@ -7,32 +7,32 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ln0 extends xnc {
+public final class ln0 extends boc {
     private final Path W;
     public final Paint a0;
     public boolean b0;
     public boolean c0;
     public final boolean d0;
-    public final /* synthetic */ o7a e0;
-    public final /* synthetic */ ysb f0;
+    public final /* synthetic */ p7a e0;
+    public final /* synthetic */ atb f0;
     public final /* synthetic */ lo0 g0;
     public final /* synthetic */ on0 h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ln0(on0 on0Var, Context context, o7a o7aVar, ysb ysbVar, lo0 lo0Var) {
+    public ln0(on0 on0Var, Context context, p7a p7aVar, atb atbVar, lo0 lo0Var) {
         super(context, null);
         this.h0 = on0Var;
-        this.e0 = o7aVar;
-        this.f0 = ysbVar;
+        this.e0 = p7aVar;
+        this.f0 = atbVar;
         this.g0 = lo0Var;
         this.W = new Path();
         this.a0 = new Paint(1);
         this.d0 = gl.P1();
     }
 
-    @Override // xnc
+    @Override // boc
     public final boolean c(MotionEvent motionEvent) {
         return this.h0.h1.getCurrentPosition() == 1;
     }
@@ -42,7 +42,7 @@ public final class ln0 extends xnc {
         float f;
         on0 on0Var = this.h0;
         ln0 ln0Var = on0Var.h1;
-        int v0 = ctb.v0(ctb.h5, this.f0);
+        int v0 = etb.v0(etb.h5, this.f0);
         Paint paint = this.a0;
         paint.setColor(v0);
         if (!this.b0) {
@@ -55,8 +55,8 @@ public final class ln0 extends xnc {
         int i = -gl.M(16.0f);
         lo0 lo0Var = this.g0;
         int M = gl.M(10.0f) + Math.max(i, lo0Var.j2 - (lo0Var.k1.getVisibility() == 0 ? gl.M(16.0f) + gl.m : 0));
-        o7a o7aVar = this.e0;
-        int max = Math.max(0, o7aVar.k2 - (o7aVar.d2.c == 1.0f ? gl.m : 0));
+        p7a p7aVar = this.e0;
+        int max = Math.max(0, p7aVar.k2 - (p7aVar.d2.c == 1.0f ? gl.m : 0));
         float abs = Math.abs(M - max);
         if (ln0Var.getCurrentPosition() == 0) {
             float positionAnimated = ln0Var.getPositionAnimated() * abs;
@@ -78,7 +78,7 @@ public final class ln0 extends xnc {
         canvas.restore();
     }
 
-    @Override // xnc
+    @Override // boc
     public final float getAvailableTranslationX() {
         return (this.d0 || this.h0.j1) ? getMeasuredWidth() : super.getAvailableTranslationX();
     }
@@ -96,13 +96,13 @@ public final class ln0 extends xnc {
         }
     }
 
-    @Override // xnc
+    @Override // boc
     public final void t() {
         this.b0 = false;
         this.h0.h1.invalidate();
     }
 
-    @Override // xnc
+    @Override // boc
     public final void v(boolean z) {
         on0 on0Var = this.h0;
         ln0 ln0Var = on0Var.h1;

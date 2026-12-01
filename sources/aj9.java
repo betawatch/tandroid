@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class aj9 extends ag0 implements ru4 {
+public abstract class aj9 extends ag0 implements qu4 {
     public final byte a;
 
     /* JADX WARN: Multi-variable type inference failed */
     public aj9(int i, dy2 dy2Var) {
         super(dy2Var);
-        if (dy2Var == null || dy2Var.getContext() == d44.a) {
+        if (dy2Var == null || dy2Var.getContext() == c44.a) {
             this.a = i;
         } else {
-            ue6.j("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            te6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
             throw null;
         }
     }
 
-    @Override // ru4
+    @Override // qu4
     public final int getArity() {
         return this.a;
     }
 
     @Override // dy2
     public final qy2 getContext() {
-        return d44.a;
+        return c44.a;
     }
 
     @Override // ag0
@@ -31,7 +31,7 @@ public abstract class aj9 extends ag0 implements ru4 {
         if (getCompletion() != null) {
             return super.toString();
         }
-        ld9.a.getClass();
-        return md9.a(this);
+        md9.a.getClass();
+        return nd9.a(this);
     }
 }

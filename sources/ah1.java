@@ -2,19 +2,19 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class ah1 extends mi5 {
+public final class ah1 extends li5 {
     public final t96 r;
 
-    public ah1(Context context, ysb ysbVar) {
-        super(context, ysbVar);
-        t96 t96Var = new t96(context, ysbVar);
+    public ah1(Context context, atb atbVar) {
+        super(context, atbVar);
+        t96 t96Var = new t96(context, atbVar);
         this.r = t96Var;
         t96Var.setTextSize(1, 14.0f);
-        aub.X(t96Var, ctb.z6, ysbVar);
-        aub.G(t96Var, ctb.L6, ysbVar);
+        cub.X(t96Var, etb.z6, atbVar);
+        cub.G(t96Var, etb.L6, atbVar);
         t96Var.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-        addView(t96Var, uxe.d(-2, -2.0f, (ve6.a0 ? 3 : 5) | 48, 10.0f, 14.0f, 10.0f, 0.0f));
+        addView(t96Var, vxe.d(-2, -2.0f, (ue6.a0 ? 3 : 5) | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

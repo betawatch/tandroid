@@ -22,7 +22,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hz implements Runnable {
     public final /* synthetic */ byte a;
@@ -32,10 +32,10 @@ public final /* synthetic */ class hz implements Runnable {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ hz(nca ncaVar, a87 a87Var, TLRPC.Message message, long j, int i) {
+    public /* synthetic */ hz(oca ocaVar, z77 z77Var, TLRPC.Message message, long j, int i) {
         this.a = (byte) 11;
-        this.d = ncaVar;
-        this.e = a87Var;
+        this.d = ocaVar;
+        this.e = z77Var;
         this.f = message;
         this.b = j;
         this.c = i;
@@ -49,7 +49,7 @@ public final /* synthetic */ class hz implements Runnable {
         ArrayList arrayList2 = (ArrayList) this.f;
         int i = this.c;
         long j = this.b;
-        gl6 gl6Var = vi7Var.K;
+        fl6 fl6Var = vi7Var.K;
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
             try {
@@ -76,7 +76,7 @@ public final /* synthetic */ class hz implements Runnable {
                     executeFast.bindInteger(2, 0);
                     executeFast.bindLong(3, n);
                     executeFast.step();
-                    gl6Var.l(n);
+                    fl6Var.l(n);
                 }
             } else if (arrayList2 != null) {
                 int size2 = arrayList2.size();
@@ -92,7 +92,7 @@ public final /* synthetic */ class hz implements Runnable {
                     executeFast.bindInteger(2, 0);
                     executeFast.bindLong(3, m);
                     executeFast.step();
-                    gl6Var.l(m);
+                    fl6Var.l(m);
                 }
             } else {
                 executeFast.requery();
@@ -152,11 +152,11 @@ public final /* synthetic */ class hz implements Runnable {
 
     private final void c() {
         TL_stories.StoryItem storyItem;
-        dbb dbbVar = (dbb) this.d;
+        ebb ebbVar = (ebb) this.d;
         TLObject tLObject = (TLObject) this.e;
         String str = (String) this.f;
-        int i = dbbVar.a;
-        HashSet hashSet = dbbVar.t;
+        int i = ebbVar.a;
+        HashSet hashSet = ebbVar.t;
         int i2 = this.c;
         if (tLObject != null) {
             TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
@@ -170,14 +170,14 @@ public final /* synthetic */ class hz implements Runnable {
             }
         }
         storyItem = null;
-        dbbVar.W.remove(str);
+        ebbVar.W.remove(str);
         long j = this.b;
         if (storyItem != null) {
             storyItem.dialogId = j;
             TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
             tL_updateStory.peer = fg7.s1(i).y1(j);
             tL_updateStory.story = storyItem;
-            dbbVar.b0(tL_updateStory);
+            ebbVar.b0(tL_updateStory);
             return;
         }
         Iterator it = hashSet.iterator();
@@ -192,43 +192,43 @@ public final /* synthetic */ class hz implements Runnable {
             }
         }
         hashSet.add(str);
-        dbbVar.l.edit().putStringSet("unsupported_stories_checked", hashSet).apply();
+        ebbVar.l.edit().putStringSet("unsupported_stories_checked", hashSet).apply();
     }
 
     private final void d() {
-        gpb gpbVar = (gpb) this.d;
+        ipb ipbVar = (ipb) this.d;
         ArrayList arrayList = (ArrayList) this.e;
         ArrayList arrayList2 = (ArrayList) this.f;
-        gl6 gl6Var = gpbVar.l;
-        gl6 gl6Var2 = gpbVar.k;
-        gl6 gl6Var3 = gpbVar.j;
-        if (this.c == gpbVar.c) {
+        fl6 fl6Var = ipbVar.l;
+        fl6 fl6Var2 = ipbVar.k;
+        fl6 fl6Var3 = ipbVar.j;
+        if (this.c == ipbVar.c) {
             long j = this.b;
-            gl6Var3.k(j, arrayList);
-            gl6Var2.k(j, arrayList2);
-            ArrayList arrayList3 = (ArrayList) gl6Var.f(j);
-            gl6Var.l(j);
-            if (j == gpbVar.d) {
-                v07 v07Var = gpbVar.b;
+            fl6Var3.k(j, arrayList);
+            fl6Var2.k(j, arrayList2);
+            ArrayList arrayList3 = (ArrayList) fl6Var.f(j);
+            fl6Var.l(j);
+            if (j == ipbVar.d) {
+                u07 u07Var = ipbVar.b;
                 if (j != 0) {
-                    ArrayList arrayList4 = (ArrayList) gl6Var3.f(j);
-                    ArrayList arrayList5 = (ArrayList) gl6Var2.f(j);
+                    ArrayList arrayList4 = (ArrayList) fl6Var3.f(j);
+                    ArrayList arrayList5 = (ArrayList) fl6Var2.f(j);
                     if (arrayList4 != null && !arrayList4.isEmpty() && arrayList5 != null) {
-                        v07Var.u0(arrayList5);
-                        i07 i07Var = (i07) v07Var.b;
+                        u07Var.u0(arrayList5);
+                        h07 h07Var = (h07) u07Var.b;
                         if (bh3.D(j)) {
-                            TLRPC.User user = (TLRPC.User) gpbVar.h.f(j);
-                            i07Var.a.setQueueTitle(user != null ? pw2.m(0, user.first_name, user.last_name) : "DELETED USER");
+                            TLRPC.User user = (TLRPC.User) ipbVar.h.f(j);
+                            h07Var.a.setQueueTitle(user != null ? pw2.m(0, user.first_name, user.last_name) : "DELETED USER");
                         } else {
-                            TLRPC.Chat chat = (TLRPC.Chat) gpbVar.i.f(-j);
-                            i07Var.a.setQueueTitle(chat != null ? chat.title : "DELETED CHAT");
+                            TLRPC.Chat chat = (TLRPC.Chat) ipbVar.i.f(-j);
+                            h07Var.a.setQueueTitle(chat != null ? chat.title : "DELETED CHAT");
                         }
-                        a87 a87Var = (a87) arrayList4.get(0);
-                        tq3 tq3Var = new tq3();
-                        tq3Var.Q((long) (a87Var.L0() * 1000.0d));
-                        tq3Var.R("android.media.metadata.ARTIST", a87Var.w1(true));
-                        tq3Var.R("android.media.metadata.TITLE", a87Var.y1(true));
-                        v07Var.s0(new MediaMetadataCompat((Bundle) tq3Var.a));
+                        z77 z77Var = (z77) arrayList4.get(0);
+                        sq3 sq3Var = new sq3();
+                        sq3Var.Q((long) (z77Var.L0() * 1000.0d));
+                        sq3Var.R("android.media.metadata.ARTIST", z77Var.w1(true));
+                        sq3Var.R("android.media.metadata.TITLE", z77Var.y1(true));
+                        u07Var.s0(new MediaMetadataCompat((Bundle) sq3Var.a));
                     }
                 }
             }
@@ -258,7 +258,7 @@ public final /* synthetic */ class hz implements Runnable {
         boolean z2;
         switch (this.a) {
             case 0:
-                new v9a((Context) this.d, this.c, ((zx4) this.e).d, null, this.b, (tz4) this.f, false, false).show();
+                new w9a((Context) this.d, this.c, ((yx4) this.e).d, null, this.b, (sz4) this.f, false, false).show();
                 return;
             case 1:
                 hq0 hq0Var = (hq0) this.d;
@@ -294,7 +294,7 @@ public final /* synthetic */ class hz implements Runnable {
                     boolean z3 = (starsStatus.flags & 1) == 0;
                     zArr3[i3] = z3;
                     vt0Var.c[i3] = z3 ? null : starsStatus.next_offset;
-                    nr7.f(i4).k(nr7.E3, Long.valueOf(j3));
+                    or7.f(i4).k(or7.E3, Long.valueOf(j3));
                     return;
                 }
                 return;
@@ -318,28 +318,28 @@ public final /* synthetic */ class hz implements Runnable {
                     return;
                 }
             case 4:
-                twa twaVar = (twa) this.d;
+                uwa uwaVar = (uwa) this.d;
                 int i6 = this.c;
                 long j5 = this.b;
                 e eVar = (e) this.e;
-                y36 y36Var = (y36) this.f;
-                twaVar.a(Boolean.TRUE);
-                p31.Y().Q(R.raw.contact_check, 36, ve6.M0(2131749271, null)).j();
-                p45.a(i6, j5, System.currentTimeMillis() + 180000, 0, new cq2(twaVar, eVar, i6, y36Var));
+                x36 x36Var = (x36) this.f;
+                uwaVar.a(Boolean.TRUE);
+                p31.Y().Q(R.raw.contact_check, 36, ue6.M0(2131749271, null)).j();
+                o45.a(i6, j5, System.currentTimeMillis() + 180000, 0, new cq2(uwaVar, eVar, i6, x36Var));
                 return;
             case 5:
                 byte b = 5;
                 byte b2 = 4;
-                ov6 ov6Var = (ov6) this.d;
+                nv6 nv6Var = (nv6) this.d;
                 TLObject tLObject2 = (TLObject) this.e;
                 int i7 = this.c;
-                shc shcVar = (shc) this.f;
+                vhc vhcVar = (vhc) this.f;
                 long j6 = this.b;
                 if (tLObject2 instanceof TLRPC.TL_messages_allStickers) {
-                    ov6Var.t1(i7, (TLRPC.TL_messages_allStickers) tLObject2, new un0(shcVar, b2));
+                    nv6Var.t1(i7, (TLRPC.TL_messages_allStickers) tLObject2, new un0(vhcVar, b2));
                     return;
                 } else {
-                    ov6Var.B1(i7, null, false, (int) (System.currentTimeMillis() / 1000), j6, new un0(shcVar, b));
+                    nv6Var.B1(i7, null, false, (int) (System.currentTimeMillis() / 1000), j6, new un0(vhcVar, b));
                     return;
                 }
             case 6:
@@ -365,7 +365,7 @@ public final /* synthetic */ class hz implements Runnable {
                         SQLitePreparedStatement executeFast = i9 == 0 ? sQLiteDatabase2.executeFast("UPDATE messages_v2 SET custom_params = ? WHERE mid = ? AND uid = ?") : sQLiteDatabase2.executeFast("UPDATE messages_topics SET custom_params = ? WHERE mid = ? AND uid = ?");
                         try {
                             executeFast.requery();
-                            NativeByteBuffer c = x67.c(e0);
+                            NativeByteBuffer c = w67.c(e0);
                             if (c != null) {
                                 executeFast.bindByteBuffer(1, c);
                             } else {
@@ -471,9 +471,9 @@ public final /* synthetic */ class hz implements Runnable {
                     vi7Var2.b.executeFast("UPDATE media_counts_topics SET old = 1 WHERE uid = " + j9).stepThis().dispose();
                     vi7Var2.b.executeFast("DELETE FROM messages_topics WHERE uid = " + j9).stepThis().dispose();
                     vi7Var2.b.executeFast("DELETE FROM messages_holes_topics WHERE uid = " + j9).stepThis().dispose();
-                    ov6 mediaDataController = vi7Var2.getMediaDataController();
+                    nv6 mediaDataController = vi7Var2.getMediaDataController();
                     mediaDataController.getClass();
-                    gl.d3(new pt6(mediaDataController, j9, (byte) 0));
+                    gl.d3(new ot6(mediaDataController, j9, (byte) 0));
                     TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
                     tL_messages_dialogs.chats.addAll(tL_updates_channelDifferenceTooLong.chats);
                     tL_messages_dialogs.users.addAll(tL_updates_channelDifferenceTooLong.users);
@@ -499,7 +499,7 @@ public final /* synthetic */ class hz implements Runnable {
                         e = e5;
                     }
                     try {
-                        gl.d3(new gt6((Object) vi7Var2, j9, (Object) tL_updates_channelDifferenceTooLong, (byte) 18));
+                        gl.d3(new ft6((Object) vi7Var2, j9, (Object) tL_updates_channelDifferenceTooLong, (byte) 18));
                         if (z2) {
                             if (i10 == 1) {
                                 vi7Var2.getMessagesController().E(j8, true);
@@ -508,10 +508,10 @@ public final /* synthetic */ class hz implements Runnable {
                             }
                         }
                         if (i10 != 1) {
-                            v3c v3cVar = vi7Var2.getMessagesController().h4;
-                            v3cVar.getClass();
+                            x3c x3cVar = vi7Var2.getMessagesController().h4;
+                            x3cVar.getClass();
                             z = true;
-                            gl.d3(new gq2((Object) v3cVar, j8, z, (byte) 4));
+                            gl.d3(new gq2((Object) x3cVar, j8, z, (byte) 4));
                         }
                     } catch (Exception e6) {
                         e = e6;
@@ -554,46 +554,46 @@ public final /* synthetic */ class hz implements Runnable {
                 a();
                 return;
             case 9:
-                uwa uwaVar = (uwa) this.d;
+                vwa vwaVar = (vwa) this.d;
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
                 long j10 = this.b;
                 String str2 = (String) this.f;
                 int i11 = this.c;
-                uwaVar.run();
-                px7.v(tL_starGiftUnique, j10 != 0 ? ve6.a0(null, null, 2131749610, str2, bh3.r(i11, j10)) : ve6.a0(null, null, 2131749611, str2));
+                vwaVar.run();
+                qx7.v(tL_starGiftUnique, j10 != 0 ? ue6.a0(null, null, 2131749610, str2, bh3.r(i11, j10)) : ue6.a0(null, null, 2131749611, str2));
                 return;
             case 10:
-                hwa hwaVar = (hwa) this.d;
+                iwa iwaVar = (iwa) this.d;
                 TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) this.e;
                 String str3 = (String) this.f;
                 int i12 = this.c;
                 long j11 = this.b;
-                hwaVar.run();
-                px7.v(tL_starGiftUnique2, ve6.a0(null, null, 2131749605, str3));
+                iwaVar.run();
+                qx7.v(tL_starGiftUnique2, ue6.a0(null, null, 2131749605, str3));
                 String str4 = tL_starGiftUnique2.slug;
                 if (TextUtils.isEmpty(str4)) {
                     return;
                 }
-                gl.e3(new iw1(i12, 0, j11, str4, true), px7.b[0]);
+                gl.e3(new iw1(i12, 0, j11, str4, true), qx7.b[0]);
                 return;
             case 11:
-                nca ncaVar = (nca) this.d;
-                a87 a87Var = (a87) this.e;
+                oca ocaVar = (oca) this.d;
+                z77 z77Var = (z77) this.e;
                 TLRPC.Message message2 = (TLRPC.Message) this.f;
                 long j12 = this.b;
                 int i13 = this.c;
-                int e1 = a87Var.e1();
-                a87Var.k = message2;
-                a87Var.M1 = true;
-                nr7 notificationCenter = ncaVar.getNotificationCenter();
+                int e1 = z77Var.e1();
+                z77Var.k = message2;
+                z77Var.M1 = true;
+                or7 notificationCenter = ocaVar.getNotificationCenter();
                 Integer valueOf = Integer.valueOf(e1);
                 Integer valueOf2 = Integer.valueOf(message2.id);
                 Long valueOf3 = Long.valueOf(j12);
                 Boolean bool = Boolean.FALSE;
                 notificationCenter.k(21, valueOf, valueOf2, message2, valueOf3, 0L, 0, bool);
-                ncaVar.getNotificationCenter().k(22, Integer.valueOf(e1), Integer.valueOf(message2.id), message2, Long.valueOf(j12), 0L, 0, bool);
-                ncaVar.c0(i13);
-                ncaVar.h0(i13, false);
+                ocaVar.getNotificationCenter().k(22, Integer.valueOf(e1), Integer.valueOf(message2.id), message2, Long.valueOf(j12), 0L, 0, bool);
+                ocaVar.c0(i13);
+                ocaVar.h0(i13, false);
                 return;
             case 12:
                 b();
@@ -611,7 +611,7 @@ public final /* synthetic */ class hz implements Runnable {
                 String str5 = (String) this.e;
                 String str6 = (String) this.f;
                 if (zVar.A) {
-                    p6d.a.execute(new nva(zVar, j13, (byte) 9));
+                    q6d.a.execute(new ova(zVar, j13, (byte) 9));
                     return;
                 }
                 zVar.v = j13;
@@ -641,22 +641,22 @@ public final /* synthetic */ class hz implements Runnable {
         this.f = runnable;
     }
 
-    public /* synthetic */ hz(uwa uwaVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, String str, int i) {
+    public /* synthetic */ hz(vwa vwaVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, String str, int i) {
         this.a = (byte) 9;
-        this.d = uwaVar;
+        this.d = vwaVar;
         this.e = tL_starGiftUnique;
         this.b = j;
         this.f = str;
         this.c = i;
     }
 
-    public /* synthetic */ hz(Context context, int i, zx4 zx4Var, long j, tz4 tz4Var) {
+    public /* synthetic */ hz(Context context, int i, yx4 yx4Var, long j, sz4 sz4Var) {
         this.a = (byte) 0;
         this.d = context;
         this.c = i;
-        this.e = zx4Var;
+        this.e = yx4Var;
         this.b = j;
-        this.f = tz4Var;
+        this.f = sz4Var;
     }
 
     public /* synthetic */ hz(Object obj, int i, long j, Object obj2, Object obj3, byte b) {

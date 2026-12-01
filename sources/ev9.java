@@ -1,105 +1,183 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
 import android.os.SystemClock;
-import android.provider.Settings;
-import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ev9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xv9 b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class ev9 extends cd6 {
+    public static final ArrayList Z = new ArrayList();
+    public static final ArrayList a0 = new ArrayList();
+    public mw9 O;
+    public boolean P;
+    public zu9 Q;
+    public long R;
+    public long S;
+    public long T;
+    public lw9 U;
+    public dv9 V;
+    public volatile int W;
+    public volatile int X;
+    public ed6 Y;
 
-    public /* synthetic */ ev9(xv9 xv9Var, byte b) {
-        this.a = b;
-        this.b = xv9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void I(lw9 lw9Var, Runnable runnable) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        Object[] objArr = 0;
+        int i = 0;
+        while (true) {
+            ArrayList arrayList3 = Z;
+            if (i >= arrayList3.size()) {
+                break;
+            }
+            ev9 ev9Var = (ev9) arrayList3.get(i);
+            if (ev9Var.U == lw9Var) {
+                ev9Var.V = new dv9(ev9Var, lw9Var);
+            }
+            mw9 mw9Var = ev9Var.O;
+            if (mw9Var != null) {
+                arrayList.add(mw9Var);
+                arrayList2.add(ev9Var.V);
+            }
+            i++;
+        }
+        ArrayList arrayList4 = new ArrayList(a0);
+        int size = arrayList4.size() + arrayList.size();
+        if (size == 0) {
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        av9 av9Var = new av9(new int[]{size}, runnable, objArr == true ? 1 : 0);
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            ((mw9) arrayList.get(i2)).l((lw9) arrayList2.get(i2), av9Var);
+        }
+        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+            mw9 mw9Var2 = (mw9) arrayList4.get(i3);
+            mw9Var2.getClass();
+            if (!mw9Var2.b.post(new fw9(mw9Var2, av9Var, (byte) 1))) {
+                av9Var.run();
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Bitmap bitmap;
-        byte b = this.a;
-        xv9 xv9Var = this.b;
-        switch (b) {
-            case 0:
-                xv9Var.e();
-                break;
-            case 1:
-                LaunchActivity launchActivity = xv9Var.a;
-                Typeface typeface = gl.a;
-                if (Settings.canDrawOverlays(launchActivity) && !cw9.e()) {
-                    cw9.f(launchActivity);
-                    break;
-                }
-                break;
-            case 2:
-                TextView textView = xv9Var.x;
-                if (!xv9Var.u0 && !xv9Var.J0) {
-                    if (ae2.w(14, xv9Var.d)) {
-                        textView.setText(gl.T2(ve6.M0(2131747886, null)));
-                    } else {
-                        TLRPC.Chat chat = xv9Var.d;
-                        textView.setText(ve6.a0(null, null, 2131747885, chat != null ? chat.title : ""));
-                    }
-                    xv9Var.w.setVisibility(8);
-                    textView.setAlpha(0.0f);
-                    textView.setVisibility(0);
-                    yo8.s(textView.animate(), 1.0f, 150L);
-                    break;
-                }
-                break;
-            case 3:
-                if (!xv9Var.J0) {
-                    gl.e3(xv9Var.N0, 2000L);
-                    if (xv9Var.u0 && !xv9Var.T && !xv9Var.I0 && xv9Var.s0 && mb6.e(512) && (bitmap = xv9Var.n.getBitmap(4, 4)) != null) {
-                        int b2 = xv9.b(0, bitmap);
-                        int b3 = xv9.b(2, bitmap);
-                        bitmap.recycle();
-                        int i = xv9Var.z0;
-                        int i2 = xv9Var.A0;
-                        if (i != b2 || i2 != b3) {
-                            if (i == 0) {
-                                i = b2 & 16777215;
-                            }
-                            xv9Var.B0 = i;
-                            if (i2 == 0) {
-                                i2 = b3 & 16777215;
-                            }
-                            xv9Var.C0 = i2;
-                            xv9Var.D0 = b2;
-                            xv9Var.E0 = b3;
-                            xv9Var.F0 = SystemClock.uptimeMillis();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 4:
-                xv9Var.q();
-                break;
-            case 5:
-                xv9Var.dismiss();
-                break;
-            case 6:
-                xv9Var.a0 = false;
-                xv9Var.k(!xv9Var.n0, true);
-                break;
-            case 7:
-                if (!xv9Var.K.I) {
-                    xv9Var.k(false, true);
-                    break;
-                } else {
-                    xv9Var.j();
-                    break;
-                }
-            default:
-                xv9 xv9Var2 = xv9.Q0;
-                xv9Var.u();
-                break;
+    public final void J() {
+        if (this.w) {
+            return;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.R;
+        long min = j == 0 ? 4000L : Math.min(j << 1, 60000L);
+        this.R = min;
+        this.S = min + elapsedRealtime;
+        this.T = elapsedRealtime;
+        n();
+    }
+
+    public final void K() {
+        if (this.w) {
+            return;
+        }
+        this.P = true;
+        if (this.Q != null || this.F) {
+            return;
+        }
+        long elapsedRealtime = this.S - SystemClock.elapsedRealtime();
+        if (elapsedRealtime <= 0) {
+            J();
+            return;
+        }
+        zd4.b("[LivePlayer] rejoin in " + elapsedRealtime + " ms");
+        zu9 zu9Var = new zu9(this, (byte) 0);
+        this.Q = zu9Var;
+        gl.e3(zu9Var, elapsedRealtime);
+    }
+
+    public final void L(lw9 lw9Var) {
+        if (this.U != lw9Var) {
+            this.U = lw9Var;
+            dv9 dv9Var = lw9Var != null ? new dv9(this, lw9Var) : null;
+            this.V = dv9Var;
+            mw9 mw9Var = this.O;
+            if (mw9Var != null) {
+                mw9Var.l(dv9Var, null);
+            }
+        }
+    }
+
+    @Override // cd6
+    public final void a() {
+        mw9 mw9Var = this.O;
+        if (mw9Var != null) {
+            mw9Var.b.post(new gt(mw9Var, this.H, (byte) 5));
+        }
+    }
+
+    @Override // cd6
+    public final void d() {
+        L(null);
+    }
+
+    @Override // cd6
+    public final boolean q() {
+        return true;
+    }
+
+    @Override // cd6
+    public final void t() {
+        zu9 zu9Var = this.Q;
+        if (zu9Var != null) {
+            gl.r(zu9Var);
+            this.Q = null;
+        }
+        byte b = 0;
+        this.P = false;
+        mw9 mw9Var = this.O;
+        if (mw9Var != null) {
+            this.O = null;
+            this.V = null;
+            a0.add(mw9Var);
+            bv9 bv9Var = new bv9(mw9Var, b);
+            if (!mw9Var.b.post(new fw9(mw9Var, bv9Var, (byte) 1))) {
+                bv9Var.run();
+            }
+        }
+        Z.remove(this);
+    }
+
+    @Override // cd6
+    public final void v() {
+        if (this.R == 0 || SystemClock.elapsedRealtime() - this.T < 60000) {
+            return;
+        }
+        this.R = 0L;
+        this.S = 0L;
+    }
+
+    @Override // cd6
+    public final void w(TLRPC.TL_error tL_error) {
+        gl.d3(new ko9(this, tL_error, (byte) 14));
+    }
+
+    @Override // cd6
+    public final void x() {
+        K();
+    }
+
+    @Override // cd6
+    public final void y(TLRPC.TL_dataJSON tL_dataJSON, boolean z) {
+        gl.d3(new zu9(this, (byte) 1));
+    }
+
+    @Override // cd6
+    public final void z(boolean z) {
+        mw9 mw9Var = this.O;
+        if (mw9Var != null) {
+            mw9Var.k(z);
         }
     }
 }

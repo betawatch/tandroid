@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class gf7 extends n71 {
     public final /* synthetic */ fg7 e;
@@ -14,15 +14,15 @@ public final class gf7 extends n71 {
     }
 
     @Override // n71
-    public final void e(int i, Object obj, lhc lhcVar) {
-        vi7.a0(i).a.c(new lm3(i, lhcVar, (byte) 27));
+    public final void e(int i, Object obj, ohc ohcVar) {
+        vi7.a0(i).a.c(new lm3(i, ohcVar, (byte) 27));
     }
 
     @Override // n71
     public final void f(int i, Object obj, long j, m71 m71Var) {
         TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
         getwebbrowsersettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new hc((byte) 0), new fw4((Object) m71Var, (byte) 21));
+        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new hc((byte) 0), new ew4((Object) m71Var, (byte) 21));
     }
 
     @Override // n71

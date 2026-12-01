@@ -2,34 +2,44 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class rza extends AnimatorListenerAdapter {
-    public final /* synthetic */ sza a;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tza b;
 
-    public rza(sza szaVar) {
-        this.a = szaVar;
+    public /* synthetic */ rza(tza tzaVar, byte b) {
+        this.a = b;
+        this.b = tzaVar;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        sza szaVar = this.a;
-        hoa hoaVar = szaVar.p0;
-        szaVar.z0 = szaVar.y0;
-        szaVar.d(szaVar.b0);
-        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = szaVar.e;
-        int i = 2 - szaVar.y0;
-        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) szaVar.d0.f;
-        l4b.d1(szaVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - szaVar.y0].document, nr7.p2);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) szaVar.e0.f;
-        if (stargiftattributepattern != null) {
-            vl l = vl.l(bgc.t0, 7, stargiftattributepattern.document);
-            l.m = true;
-            l.u();
+        byte b = this.a;
+        tza tzaVar = this.b;
+        switch (b) {
+            case 0:
+                tzaVar.k0 = false;
+                break;
+            case 1:
+                tzaVar.k0 = false;
+                break;
+            case 2:
+                tzaVar.P.setVisibility(4);
+                break;
+            case 3:
+                tzaVar.z0 = tzaVar.y0;
+                tzaVar.d(tzaVar.b0);
+                break;
+            default:
+                tzaVar.A0 = 1.0f;
+                FrameLayout frameLayout = tzaVar.b;
+                frameLayout.setScaleX(1.0f);
+                frameLayout.setScaleY(tzaVar.A0);
+                tzaVar.invalidate();
+                break;
         }
-        gl.r(hoaVar);
-        gl.e3(hoaVar, 2500L);
     }
 }

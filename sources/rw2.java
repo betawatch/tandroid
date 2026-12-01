@@ -2,9 +2,9 @@
 
 import org.telegram.messenger.voip.VoIPPendingCall;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rw2 implements jr7 {
+public final /* synthetic */ class rw2 implements kr7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class rw2 implements jr7 {
         this.b = obj;
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object[] objArr) {
         va vaVar;
         byte b = this.a;
@@ -27,9 +27,9 @@ public final /* synthetic */ class rw2 implements jr7 {
                 }
                 break;
             case 1:
-                trb trbVar = (trb) obj;
+                vrb vrbVar = (vrb) obj;
                 if (i == 263) {
-                    trbVar.getTextView().invalidate();
+                    vrbVar.getTextView().invalidate();
                     break;
                 }
                 break;
@@ -37,16 +37,16 @@ public final /* synthetic */ class rw2 implements jr7 {
                 ((qx0) obj).invalidate();
                 break;
             case 3:
-                x49 x49Var = (x49) obj;
-                if (objArr.length > 1 && objArr[1] == x49Var.k2) {
-                    x49Var.y0();
+                z49 z49Var = (z49) obj;
+                if (objArr.length > 1 && objArr[1] == z49Var.k2) {
+                    z49Var.y0();
                     break;
                 }
                 break;
             case 4:
-                gpb gpbVar = (gpb) obj;
+                ipb ipbVar = (ipb) obj;
                 if (i == 257) {
-                    gl.d3(new ubb(gpbVar, (byte) 17));
+                    gl.d3(new pbb(ipbVar, (byte) 19));
                     break;
                 }
                 break;
@@ -54,8 +54,8 @@ public final /* synthetic */ class rw2 implements jr7 {
                 ((VoIPPendingCall) obj).lambda$new$0(i, i2, objArr);
                 break;
             default:
-                vzc vzcVar = (vzc) obj;
-                if (!vzcVar.r && (vaVar = vzcVar.a) != null) {
+                xzc xzcVar = (xzc) obj;
+                if (!xzcVar.r && (vaVar = xzcVar.a) != null) {
                     vaVar.g3.O(true);
                     break;
                 }

@@ -4,7 +4,7 @@ import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class wx1 implements gj {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -28,9 +28,9 @@ public final class wx1 implements gj {
         }
         chatActivityEnterView.H5 = 0.0f;
         chatActivityEnterView.G5 = 0.0f;
-        u69 u69Var = chatActivityEnterView.h1;
-        if (u69Var != null) {
-            u69Var.setRotation(0.0f);
+        w69 w69Var = chatActivityEnterView.h1;
+        if (w69Var != null) {
+            w69Var.setRotation(0.0f);
             chatActivityEnterView.h1.setPivotX(r2.getWidth() / 2.0f);
             chatActivityEnterView.h1.setPivotY(r2.getHeight() / 2.0f);
             if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {

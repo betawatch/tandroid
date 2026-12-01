@@ -1,87 +1,14 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.UUID;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ps3 implements Comparator, Parcelable {
-    public static final Parcelable.Creator<ps3> CREATOR = new s31(15);
-    public final os3[] a;
-    public int b;
-    public final String c;
-    public final int d;
+public final class ps3 extends IOException {
+    public final int a;
 
-    public ps3(Parcel parcel) {
-        this.c = parcel.readString();
-        os3[] os3VarArr = (os3[]) parcel.createTypedArray(os3.CREATOR);
-        String str = jhc.a;
-        this.a = os3VarArr;
-        this.d = os3VarArr.length;
-    }
-
-    public final ps3 a(String str) {
-        return Objects.equals(this.c, str) ? this : new ps3(str, false, this.a);
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        os3 os3Var = (os3) obj;
-        os3 os3Var2 = (os3) obj2;
-        UUID uuid = a61.b;
-        return uuid.equals(os3Var.b) ? uuid.equals(os3Var2.b) ? 0 : 1 : os3Var.b.compareTo(os3Var2.b);
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ps3.class == obj.getClass()) {
-            ps3 ps3Var = (ps3) obj;
-            if (Objects.equals(this.c, ps3Var.c) && Arrays.equals(this.a, ps3Var.a)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.b;
-        if (i != 0) {
-            return i;
-        }
-        String str = this.c;
-        int hashCode = ((str == null ? 0 : str.hashCode()) * 31) + Arrays.hashCode(this.a);
-        this.b = hashCode;
-        return hashCode;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.c);
-        parcel.writeTypedArray(this.a, 0);
-    }
-
-    public ps3(String str, boolean z, os3... os3VarArr) {
-        this.c = str;
-        os3VarArr = z ? (os3[]) os3VarArr.clone() : os3VarArr;
-        this.a = os3VarArr;
-        this.d = os3VarArr.length;
-        Arrays.sort(os3VarArr, this);
-    }
-
-    public ps3(String str, ArrayList arrayList) {
-        this(str, false, (os3[]) arrayList.toArray(new os3[0]));
+    public ps3(int i, Throwable th) {
+        super(th);
+        this.a = i;
     }
 }

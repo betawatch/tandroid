@@ -1,23 +1,41 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class i5f {
-    public static uxd a(gjb gjbVar) {
-        prd prdVar = (prd) vj7.c().a(prd.class);
-        exe exeVar = (exe) prdVar.a.c(gjbVar);
-        Executor executor = (Executor) prdVar.b.a.get();
-        zof b = hpf.b();
-        uxd uxdVar = new uxd(exeVar, executor);
-        ef4 ef4Var = new ef4();
-        ef4Var.c = dff.b;
-        whb whbVar = new whb((byte) 20, false);
-        whbVar.c = gjbVar.a();
-        whbVar.b = uff.b;
-        ef4Var.d = new flf(whbVar);
-        nsb.c(1, new rd1(b, new px(ef4Var, 1), xff.O4, b.c(), (byte) 5));
-        return uxdVar;
+    public static String a(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return "American Express".equalsIgnoreCase(str) ? "American Express" : "MasterCard".equalsIgnoreCase(str) ? "MasterCard" : "Diners Club".equalsIgnoreCase(str) ? "Diners Club" : "Discover".equalsIgnoreCase(str) ? "Discover" : "JCB".equalsIgnoreCase(str) ? "JCB" : "Visa".equalsIgnoreCase(str) ? "Visa" : "Unknown";
+    }
+
+    public static String b(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return "credit".equalsIgnoreCase(str) ? "credit" : "debit".equalsIgnoreCase(str) ? "debit" : "prepaid".equalsIgnoreCase(str) ? "prepaid" : "unknown";
+    }
+
+    public static boolean c(String str, String... strArr) {
+        if (str != null) {
+            for (String str2 : strArr) {
+                if (str.startsWith(str2)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean d(String str) {
+        return str == null || str.trim().length() == 0;
+    }
+
+    public static String e(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return str;
     }
 }

@@ -1,29 +1,37 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wdf implements fef {
-    public final ArrayList a;
+public enum wdf implements dsd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(8),
+    b(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF69(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF78(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF91(9);
 
-    public wdf(Context context, pdf pdfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        pdfVar.getClass();
-        arrayList.add(new yef(context, pdfVar));
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    wdf(int i) {
+        this.a = i;
     }
 
-    @Override // fef
-    public final void a(px pxVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((fef) obj).a(pxVar);
-        }
+    @Override // dsd
+    public final int zza() {
+        return this.a;
     }
 }

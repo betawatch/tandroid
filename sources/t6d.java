@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class t6d {
-    public final v5d a;
-    public final u6d[] b;
-    public final double c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final a7d g;
-    public final boolean h;
-    public final boolean i;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
 
-    public t6d(v5d v5dVar, u6d[] u6dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, a7d a7dVar, boolean z, boolean z2) {
-        this.g = a7dVar;
-        this.h = z;
-        this.i = z2;
-        this.a = v5dVar;
-        this.b = u6dVarArr;
-        this.c = d;
-        this.d = i;
-        this.e = i2;
-        this.f = i5;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class t6d implements hq4 {
+    public final /* synthetic */ Context a;
+
+    public t6d(Context context) {
+        this.a = context;
     }
 
-    public final boolean a() {
-        if (this.a.e()) {
-            for (u6d u6dVar : this.b) {
-                if (u6dVar.a.e()) {
-                }
-            }
-            return true;
+    @Override // hq4
+    public final void a() {
+        x xVar = x.v;
+        synchronized (xVar.a) {
+            xVar.l = false;
         }
-        return false;
+        xVar.b.removeCallbacks(xVar.u);
+        xVar.b.postDelayed(xVar.u, 30000L);
+    }
+
+    @Override // hq4
+    public final void b() {
+        Utilities.e.c(new lg1(this.a, (byte) 29));
     }
 }

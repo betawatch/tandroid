@@ -14,10 +14,10 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ob0 extends vra {
-    public final c59 m0;
+public final class ob0 extends wra {
+    public final e59 m0;
     public final /* synthetic */ yb0 n0;
     public boolean o0;
     public boolean p0;
@@ -30,10 +30,10 @@ public final class ob0 extends vra {
         super(context, null);
         this.s0 = yb0Var;
         this.n0 = yb0Var;
-        this.m0 = new c59((byte) 3);
+        this.m0 = new e59((byte) 3);
     }
 
-    @Override // vra, android.view.ViewGroup, android.view.View
+    @Override // wra, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         int save = canvas.save();
@@ -100,7 +100,7 @@ public final class ob0 extends vra {
         if (view != aVar || yb0Var.O <= 0.0f) {
             canvas2 = canvas;
         } else {
-            paint.setColor(ctb.w0(null, ctb.d6, false));
+            paint.setColor(etb.w0(null, etb.d6, false));
             paint.setAlpha((int) (yb0Var.O * 255.0f));
             canvas2 = canvas;
             canvas2.drawRect(0.0f, 0.0f, view.getMeasuredWidth(), view.getMeasuredHeight(), paint);
@@ -135,11 +135,11 @@ public final class ob0 extends vra {
             gl.C2(yb0Var.a);
             gl.V2(yb0Var.getParentActivity(), yb0Var.getClassGuid());
             if (yb0Var.V) {
-                yb0Var.m0(false, 0.0f);
+                yb0Var.n0(false, 0.0f);
                 yb0Var.a.setExpanded(false);
-                addView(yb0Var.a, 0, uxe.c(-1.0f, -1));
+                addView(yb0Var.a, 0, vxe.c(-1.0f, -1));
             } else {
-                yb0Var.r.addView(yb0Var.a, 0, uxe.c(-2.0f, -1));
+                yb0Var.r.addView(yb0Var.a, 0, vxe.c(-2.0f, -1));
             }
             gl.W2(yb0Var.getParentActivity(), yb0Var.getClassGuid());
         }
@@ -171,8 +171,8 @@ public final class ob0 extends vra {
             } else {
                 i3 = 0;
             }
-            qtb qtbVar = yb0Var.r;
-            qtbVar.setTranslationY((qtbVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) yb0Var.r.getLayoutParams()).topMargin) - i3);
+            stb stbVar = yb0Var.r;
+            stbVar.setTranslationY((stbVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) yb0Var.r.getLayoutParams()).topMargin) - i3);
             ((ViewGroup.MarginLayoutParams) yb0Var.r.getLayoutParams()).topMargin = i3;
             boolean z4 = yb0Var.M;
             if (!yb0Var.V) {
@@ -217,8 +217,8 @@ public final class ob0 extends vra {
         if (yb0Var.O > 0.0f || yb0Var.V || i2 <= 0 || yb0Var.F <= 0.0f) {
             return;
         }
-        yb0Var.g0();
-        yb0Var.m0(true, Utilities.i(yb0Var.F - (i2 / yb0Var.d), 1.0f, 0.0f));
+        yb0Var.h0();
+        yb0Var.n0(true, Utilities.i(yb0Var.F - (i2 / yb0Var.d), 1.0f, 0.0f));
         iArr[1] = i2;
     }
 
@@ -228,14 +228,14 @@ public final class ob0 extends vra {
         if (yb0Var.O > 0.0f || yb0Var.V || i4 == 0) {
             return;
         }
-        yb0Var.g0();
-        yb0Var.m0(true, Utilities.i(yb0Var.F - (i4 / yb0Var.d), 1.0f, 0.0f));
+        yb0Var.h0();
+        yb0Var.n0(true, Utilities.i(yb0Var.F - (i4 / yb0Var.d), 1.0f, 0.0f));
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent
     public final void onNestedScrollAccepted(View view, View view2, int i) {
         this.m0.b = i;
-        this.n0.g0();
+        this.n0.h0();
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent
@@ -248,7 +248,7 @@ public final class ob0 extends vra {
     public final void onStopNestedScroll(View view) {
         this.m0.b = 0;
         yb0 yb0Var = this.n0;
-        yb0Var.k0(yb0Var.F > 0.5f, false, false);
+        yb0Var.l0(yb0Var.F > 0.5f, false, false);
     }
 
     @Override // android.view.View
@@ -270,7 +270,7 @@ public final class ob0 extends vra {
                 } else if (motionEvent.getAction() == 2 && ((z = this.o0) || this.p0)) {
                     float f = this.r0;
                     if (!z) {
-                        yb0Var.m0(true, Utilities.i(((-(f - motionEvent.getY())) / yb0Var.d) + this.q0, 1.0f, 0.0f));
+                        yb0Var.n0(true, Utilities.i(((-(f - motionEvent.getY())) / yb0Var.d) + this.q0, 1.0f, 0.0f));
                     } else if (Math.abs(f - motionEvent.getY()) > gl.e) {
                         this.o0 = false;
                         this.p0 = true;
@@ -280,7 +280,7 @@ public final class ob0 extends vra {
                     }
                 } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
                     if (this.p0) {
-                        yb0Var.k0(yb0Var.F > 0.5f, false, false);
+                        yb0Var.l0(yb0Var.F > 0.5f, false, false);
                     }
                     this.o0 = false;
                     this.p0 = false;

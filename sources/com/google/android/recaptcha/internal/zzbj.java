@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Timer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzbj extends alb implements hu4 {
+final class zzbj extends blb implements gu4 {
     final /* synthetic */ zzbo zza;
     private /* synthetic */ Object zzb;
 
@@ -21,15 +21,15 @@ final class zzbj extends alb implements hu4 {
         return zzbjVar;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbj) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzbj) create((zzhk) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     @Override // ag0
     public final Object invokeSuspend(Object obj) {
         boolean z;
-        l3f.b(obj);
+        m3f.b(obj);
         zzhk zzhkVar = (zzhk) this.zzb;
         zzbo zzboVar = this.zza;
         z = zzboVar.zzg;
@@ -37,6 +37,6 @@ final class zzbj extends alb implements hu4 {
             new Timer().schedule(new zzbi(zzboVar, zzhkVar), 28800000L, 28800000L);
             zzboVar.zzg = true;
         }
-        return jec.a;
+        return lec.a;
     }
 }

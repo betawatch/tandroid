@@ -12,7 +12,7 @@ import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wh3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -48,18 +48,18 @@ public final /* synthetic */ class wh3 implements Runnable {
                     j = 2592000000L;
                 }
                 e1.edit().putLong("cache_hint_showafter", System.currentTimeMillis() + j).putLong("cache_hint_period", j).apply();
-                yk3Var.p5();
+                yk3Var.q5();
                 break;
             case 2:
                 yk3 yk3Var2 = this.b;
-                UndoView v3 = yk3Var2.v3();
-                if (v3 != null) {
-                    v3.l(0L, 15, null, new wh3(yk3Var2, (byte) 25));
+                UndoView w3 = yk3Var2.w3();
+                if (w3 != null) {
+                    w3.l(0L, 15, null, new wh3(yk3Var2, (byte) 25));
                     break;
                 }
                 break;
             case 3:
-                this.b.t4();
+                this.b.u4();
                 break;
             case 4:
                 yk3 yk3Var3 = this.b;
@@ -67,7 +67,7 @@ public final /* synthetic */ class wh3 implements Runnable {
                 yk3Var3.presentFragment(new UserInfoActivity());
                 break;
             case 5:
-                this.b.V3();
+                this.b.W3();
                 break;
             case 6:
                 yk3 yk3Var4 = this.b;
@@ -77,7 +77,7 @@ public final /* synthetic */ class wh3 implements Runnable {
                 break;
             case 7:
                 yk3 yk3Var5 = this.b;
-                yk3Var5.T4(false, true);
+                yk3Var5.U4(false, true);
                 if (yk3Var5.f0 != null) {
                     int i3 = 0;
                     while (true) {
@@ -103,10 +103,10 @@ public final /* synthetic */ class wh3 implements Runnable {
                 yk3Var6.presentFragment(new ap2(bundle));
                 break;
             case 9:
-                this.b.presentFragment(new cwc());
+                this.b.presentFragment(new dwc());
                 break;
             case 10:
-                this.b.presentFragment(new qga(null));
+                this.b.presentFragment(new rga(null));
                 break;
             case 11:
                 yk3 yk3Var7 = this.b;
@@ -128,7 +128,7 @@ public final /* synthetic */ class wh3 implements Runnable {
                 this.b.presentFragment(new bs());
                 break;
             case 14:
-                this.b.a5();
+                this.b.b5();
                 break;
             case 15:
                 yk3 yk3Var9 = this.b;
@@ -137,48 +137,48 @@ public final /* synthetic */ class wh3 implements Runnable {
                     SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
                     String str = "Blue";
                     String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    if (ctb.O0(string) == null || ctb.O0(string).o()) {
+                    if (etb.O0(string) == null || etb.O0(string).o()) {
                         string = "Blue";
                     }
                     String str2 = "Dark Blue";
                     String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    if (ctb.O0(string2) == null || !ctb.O0(string2).o()) {
+                    if (etb.O0(string2) == null || !etb.O0(string2).o()) {
                         string2 = "Dark Blue";
                     }
-                    btb btbVar = ctb.I;
+                    dtb dtbVar = etb.I;
                     if (!string.equals(string2)) {
                         str2 = string2;
-                    } else if (btbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                    } else if (dtbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
                         str2 = string2;
-                        boolean equals = str.equals(btbVar.k());
-                        btb O0 = !equals ? ctb.O0(str2) : ctb.O0(str);
+                        boolean equals = str.equals(dtbVar.k());
+                        dtb O0 = !equals ? etb.O0(str2) : etb.O0(str);
                         r7Var = yk3Var9.l0;
                         if (r7Var != null) {
                             int[] iArr = {(yk3Var9.l0.getIconView().getMeasuredWidth() / 2) + r3, (yk3Var9.l0.getIconView().getMeasuredHeight() / 2) + r3};
                             r7Var.getLocationInWindow(iArr);
                             int i4 = iArr[0];
                             int i5 = iArr[1];
-                            nr7.e().k(nr7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), null, null, null, Boolean.TRUE);
+                            or7.e().k(or7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), null, null, null, Boolean.TRUE);
                         }
                         p31 b0 = p31.b0(yk3Var9);
                         hi3 hi3Var = new hi3(yk3Var9, b);
-                        i = ctb.o;
+                        i = etb.o;
                         if (i == 0) {
                             if (b0 != null) {
                                 try {
-                                    b0.J(R.raw.auto_night_off, i == 3 ? ve6.M0(2131753770, "AutoNightSystemModeOff") : ve6.M0(2131753775, "AutoNightModeOff"), ve6.M0(2131745215, "Settings"), 5000, false, hi3Var).j();
+                                    b0.J(R.raw.auto_night_off, i == 3 ? ue6.M0(2131753770, "AutoNightSystemModeOff") : ue6.M0(2131753775, "AutoNightModeOff"), ue6.M0(2131745213, "Settings"), 5000, false, hi3Var).j();
                                 } catch (Exception e) {
-                                    ae4.g(e, true);
+                                    zd4.g(e, true);
                                 }
                             }
-                            ctb.o = 0;
-                            ctb.u1();
-                            ctb.A();
+                            etb.o = 0;
+                            etb.u1();
+                            etb.A();
                             break;
                         }
                     }
                     str = string;
-                    boolean equals2 = str.equals(btbVar.k());
+                    boolean equals2 = str.equals(dtbVar.k());
                     if (!equals2) {
                     }
                     r7Var = yk3Var9.l0;
@@ -186,7 +186,7 @@ public final /* synthetic */ class wh3 implements Runnable {
                     }
                     p31 b02 = p31.b0(yk3Var9);
                     hi3 hi3Var2 = new hi3(yk3Var9, b);
-                    i = ctb.o;
+                    i = etb.o;
                     if (i == 0) {
                     }
                 }
@@ -198,16 +198,16 @@ public final /* synthetic */ class wh3 implements Runnable {
                 this.b.presentFragment(new w91(null));
                 break;
             case 18:
-                this.b.presentFragment(new sf5(new Bundle()));
+                this.b.presentFragment(new rf5(new Bundle()));
                 break;
             case 19:
-                this.b.Z3();
+                this.b.a4();
                 break;
             case 20:
-                this.b.s4();
+                this.b.t4();
                 break;
             case 21:
-                this.b.p5();
+                this.b.q5();
                 break;
             case 22:
                 yk3 yk3Var10 = this.b;
@@ -247,7 +247,7 @@ public final /* synthetic */ class wh3 implements Runnable {
                 this.b.presentFragment(new FiltersSetupActivity());
                 break;
             case 26:
-                this.b.T4(false, true);
+                this.b.U4(false, true);
                 break;
             case 27:
                 this.b.presentFragment(new bs());
@@ -255,8 +255,8 @@ public final /* synthetic */ class wh3 implements Runnable {
             case 28:
                 yk3 yk3Var13 = this.b;
                 vi7 messagesStorage = yk3Var13.getMessagesStorage();
-                messagesStorage.a.c(new sg7(messagesStorage, (byte) 21));
-                Toast.makeText(yk3Var13.getParentActivity(), ve6.M0(2131751608, null), 0).show();
+                messagesStorage.a.c(new rg7(messagesStorage, (byte) 21));
+                Toast.makeText(yk3Var13.getParentActivity(), ue6.M0(2131751608, null), 0).show();
                 break;
             default:
                 fg7 messagesController = this.b.getMessagesController();

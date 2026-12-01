@@ -1,18 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class llc extends i33 {
-    public final m28 b;
-    public final m28 c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public int g;
+public final class llc extends Exception {
+    public final jq4 a;
 
-    public llc(a7c a7cVar) {
-        super(a7cVar);
-        this.b = new m28(kld.a);
-        this.c = new m28(4);
+    public llc(Exception exc, jq4 jq4Var) {
+        super(exc);
+        this.a = jq4Var;
     }
 }

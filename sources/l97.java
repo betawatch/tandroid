@@ -1,44 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l97 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ aa7 b;
+    public final /* synthetic */ z97 b;
+    public final /* synthetic */ EditText c;
 
-    public /* synthetic */ l97(aa7 aa7Var, byte b) {
+    public /* synthetic */ l97(z97 z97Var, EditText editText, byte b) {
         this.a = b;
-        this.b = aa7Var;
+        this.b = z97Var;
+        this.c = editText;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 0;
-        aa7 aa7Var = this.b;
+        EditText editText = this.c;
+        z97 z97Var = this.b;
         switch (b) {
             case 0:
-                aa7Var.l();
-                break;
-            case 1:
-                aa7Var.getClass();
-                kua.f(false);
-                kua kuaVar = aa7Var.i0;
-                if (kuaVar != null) {
-                    kuaVar.b(aa7Var.F);
+                byte b2 = 1;
+                if (!z97Var.t0) {
+                    try {
+                        Window window = z97Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        z97Var.t0 = true;
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                    }
                 }
-                gl.d3(new l97(aa7Var, b2));
-                break;
-            case 2:
-                kua.f(false);
-                kua kuaVar2 = aa7Var.i0;
-                if (kuaVar2 != null) {
-                    kuaVar2.b(aa7Var.F);
-                }
-                gl.d3(new l97(aa7Var, (byte) 3));
+                gl.e3(new l97(z97Var, editText, b2), 100L);
                 break;
             default:
-                aa7Var.k();
+                gl.F3(editText);
+                if (z97Var.W != null) {
+                    z97Var.b(z97Var.r0);
+                    z97Var.X.setScaleX(z97Var.W.getScaleX());
+                    z97Var.X.setScaleY(z97Var.W.getScaleY());
+                    break;
+                }
                 break;
         }
     }

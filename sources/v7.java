@@ -4,14 +4,14 @@ import android.content.Context;
 import android.os.Bundle;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class v7 extends w7 {
     public final u7 h0;
     public String i0;
 
-    public v7(Context context, ysb ysbVar) {
-        super(context, ysbVar);
+    public v7(Context context, atb atbVar) {
+        super(context, atbVar);
         this.i0 = null;
         setFocusable(true);
         setFocusableInTouchMode(true);

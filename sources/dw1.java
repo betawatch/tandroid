@@ -8,16 +8,16 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class dw1 implements am7, sk3 {
     public final /* synthetic */ ChatActivityEnterView a;
-    public final /* synthetic */ a87 b;
+    public final /* synthetic */ z77 b;
     public final /* synthetic */ TL_keyboard.TL_buttonTypeRequestPeer c;
 
-    public /* synthetic */ dw1(ChatActivityEnterView chatActivityEnterView, a87 a87Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer) {
+    public /* synthetic */ dw1(ChatActivityEnterView chatActivityEnterView, z77 z77Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer) {
         this.a = chatActivityEnterView;
-        this.b = a87Var;
+        this.b = z77Var;
         this.c = tL_buttonTypeRequestPeer;
     }
 
@@ -35,10 +35,10 @@ public final /* synthetic */ class dw1 implements am7, sk3 {
         TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
         ChatActivityEnterView chatActivityEnterView = this.a;
         fg7 s1 = fg7.s1(chatActivityEnterView.R);
-        a87 a87Var = this.b;
-        tL_messages_sendBotRequestedPeer.peer = s1.m1(a87Var.k.peer_id);
+        z77 z77Var = this.b;
+        tL_messages_sendBotRequestedPeer.peer = s1.m1(z77Var.k.peer_id);
         tL_messages_sendBotRequestedPeer.flags |= 1;
-        tL_messages_sendBotRequestedPeer.msg_id = a87Var.e1();
+        tL_messages_sendBotRequestedPeer.msg_id = z77Var.e1();
         tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
         int size = arrayList.size();
         int i2 = 0;
@@ -51,16 +51,16 @@ public final /* synthetic */ class dw1 implements am7, sk3 {
     }
 
     @Override // sk3
-    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, w4c w4cVar) {
+    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, y4c y4cVar) {
         int i3 = ChatActivityEnterView.X7;
         if (!arrayList.isEmpty()) {
             TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
             ChatActivityEnterView chatActivityEnterView = this.a;
             fg7 s1 = fg7.s1(chatActivityEnterView.R);
-            a87 a87Var = this.b;
-            tL_messages_sendBotRequestedPeer.peer = s1.m1(a87Var.k.peer_id);
+            z77 z77Var = this.b;
+            tL_messages_sendBotRequestedPeer.peer = s1.m1(z77Var.k.peer_id);
             tL_messages_sendBotRequestedPeer.flags |= 1;
-            tL_messages_sendBotRequestedPeer.msg_id = a87Var.e1();
+            tL_messages_sendBotRequestedPeer.msg_id = z77Var.e1();
             tL_messages_sendBotRequestedPeer.button_id = this.c.button_id;
             HashSet hashSet = new HashSet();
             int size = arrayList.size();

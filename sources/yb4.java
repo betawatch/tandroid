@@ -1,22 +1,32 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class yb4 implements iq4 {
-    @Override // iq4
-    public final void a() {
-        cc4.b = SystemClock.elapsedRealtime();
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yb4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ af b;
+
+    public /* synthetic */ yb4(af afVar, byte b) {
+        this.a = b;
+        this.b = afVar;
     }
 
-    @Override // iq4
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = cc4.b;
-        if (j != 0 && elapsedRealtime - j > 300000) {
-            cc4.c = elapsedRealtime;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        af afVar = this.b;
+        switch (b) {
+            case 0:
+                ((gc4) afVar.c).a(afVar.b, -4, (ArrayList) afVar.d);
+                break;
+            case 1:
+                ((gc4) afVar.c).a(afVar.b, -3, (ArrayList) afVar.d);
+                break;
+            default:
+                ((gc4) afVar.c).a(afVar.b, -4, (ArrayList) afVar.d);
+                break;
         }
-        cc4.b = 0L;
     }
 }

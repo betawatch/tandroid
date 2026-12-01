@@ -1,84 +1,54 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.MotionEvent;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class hw4 extends yx0 {
-    public final gw4 h1;
-    public ValueAnimator i1;
-    public tua j1;
-    public Boolean k1;
-    public shc l1;
+public final class hw4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final kv4 d;
+    public kv4[] e;
+    public int f;
+    public int g = -1;
 
-    public hw4(Context context, ysb ysbVar, String str, float f) {
-        super(1, ysbVar, context, false);
-        H(-14737633);
-        gw4 gw4Var = new gw4(bgc.t0, context, new d73(), f, str);
-        this.h1 = gw4Var;
-        gw4Var.H.setVisibility(8);
-        gw4Var.setMultipleOnClick(false);
-        gw4Var.setOnBackClickListener(new ew4(this, (byte) 0));
-        gw4Var.setOnSelectListener(new fw4((Object) this, (byte) 0));
-        vra vraVar = new vra(context, null);
-        this.b = vraVar;
-        int i = this.s0;
-        vraVar.setPadding(i, 0, i, 0);
-        this.b.addView(gw4Var);
+    /* JADX WARN: Multi-variable type inference failed */
+    public hw4(int i, int i2, String str, kv4 kv4Var, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = kv4Var;
+        this.e = new kv4[Math.max(1, i3)];
     }
 
-    @Override // yx0
-    public final boolean A() {
-        return !this.h1.x;
-    }
-
-    @Override // yx0, android.app.Dialog, android.content.DialogInterface, kg0
-    public final void dismiss() {
-        y0(false, new ew4(this, (byte) 1));
-        super.dismiss();
-    }
-
-    @Override // yx0, android.app.Dialog, android.view.Window.Callback
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.h1.h()) {
-            return super.dispatchTouchEvent(motionEvent);
+    public final void a(kv4 kv4Var) {
+        if (kv4Var.c && this.g < 0) {
+            this.g = this.f;
         }
-        dismiss();
-        return true;
-    }
-
-    @Override // yx0, android.app.Dialog
-    public final void show() {
-        super.show();
-        y0(true, null);
-    }
-
-    public final void y0(boolean z, ew4 ew4Var) {
-        gw4 gw4Var = this.h1;
-        float translationY = gw4Var.getTranslationY();
-        float height = z ? 0.0f : (this.b.getHeight() - gw4Var.h()) + (gl.n * 2.5f);
-        this.k1 = Boolean.valueOf(z);
-        if (z) {
-            tua tuaVar = new tua(gw4Var, tua.p, height);
-            this.j1 = tuaVar;
-            tuaVar.m.a(0.75f);
-            this.j1.m.b(350.0f);
-            this.j1.a(new jk(this, height, ew4Var));
-            this.j1.h();
-            return;
+        int i = this.f;
+        kv4[] kv4VarArr = this.e;
+        if (i == kv4VarArr.length) {
+            kv4VarArr = (kv4[]) Arrays.copyOf(kv4VarArr, i << 1);
+            this.e = kv4VarArr;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
-        this.i1 = ofFloat;
-        ofFloat.addUpdateListener(new dh4((Object) this, (byte) 7));
-        this.i1.addListener(new v5(this, ew4Var, (byte) 25));
-        this.i1.setDuration(450L);
-        this.i1.setInterpolator(q53.h);
-        this.i1.start();
+        int i2 = this.f;
+        this.f = i2 + 1;
+        kv4VarArr[i2] = kv4Var;
     }
 
-    public final /* synthetic */ void z0() {
-        super.dismiss();
+    public final hv4 b(boolean z) {
+        kv4[] kv4VarArr;
+        int i;
+        int i2;
+        if (!z || (i = this.g) <= 0 || i >= (i2 = this.f)) {
+            int i3 = this.f;
+            kv4[] kv4VarArr2 = this.e;
+            kv4VarArr = i3 == kv4VarArr2.length ? kv4VarArr2 : (kv4[]) Arrays.copyOf(kv4VarArr2, i3);
+        } else {
+            kv4[] kv4VarArr3 = this.e;
+            kv4VarArr = jw4.e(kv4VarArr3, i, kv4VarArr3, i, i2);
+        }
+        return new hv4(this.a, this.b, this.c, this.d, kv4VarArr);
     }
 }

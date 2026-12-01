@@ -1,68 +1,201 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.Window;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class l57 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, d67 {
-    public k57 a;
-    public id b;
-    public qa6 c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public class l57 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public boolean c;
+    public long d;
+    public float e;
+    public float f;
+    public int g;
+    public boolean h;
+    public final DecelerateInterpolator i;
+    public int j;
+    public int k;
+    public boolean l;
+    public float m;
+    public boolean n;
+    public int o;
 
-    @Override // d67
-    public final boolean L(k57 k57Var) {
-        return false;
+    public l57() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.h = true;
+        this.i = new DecelerateInterpolator();
+        this.o = or7.d4;
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint2.setStrokeWidth(gl.p * 1.66f);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStyle(Paint.Style.STROKE);
+        this.m = 1.0f;
     }
 
-    @Override // d67
-    public final void f(k57 k57Var, boolean z) {
-        id idVar;
-        if ((z || k57Var == this.a) && (idVar = this.b) != null) {
-            idVar.dismiss();
+    public final void a(boolean z, float f) {
+        this.d = 0L;
+        float f2 = this.f;
+        if (f2 == 1.0f) {
+            this.c = true;
+        } else if (f2 == 0.0f) {
+            this.c = false;
         }
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        k57 k57Var = this.a;
-        qa6 qa6Var = this.c;
-        pa6 pa6Var = qa6Var.f;
-        if (pa6Var == null) {
-            pa6Var = new pa6(qa6Var);
-            qa6Var.f = pa6Var;
+        this.d = 0L;
+        if (z) {
+            if (f2 < f) {
+                this.g = (int) (f2 * 200.0f);
+            } else {
+                this.g = (int) ((1.0f - f2) * 200.0f);
+            }
+            this.d = SystemClock.elapsedRealtime();
+            this.e = f;
+        } else {
+            this.f = f;
+            this.e = f;
         }
-        k57Var.q(pa6Var.getItem(i), null, 0);
+        invalidateSelf();
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        this.c.f(this.a, true);
-    }
-
-    @Override // android.content.DialogInterface.OnKeyListener
-    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
-        Window window;
-        View decorView;
-        KeyEvent.DispatcherState keyDispatcherState;
-        View decorView2;
-        KeyEvent.DispatcherState keyDispatcherState2;
-        k57 k57Var = this.a;
-        if (i == 82 || i == 4) {
-            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
-                Window window2 = this.b.getWindow();
-                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
-                    keyDispatcherState2.startTracking(keyEvent, this);
-                    return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float abs;
+        float M;
+        float abs2;
+        float abs3;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.d;
+        long j2 = elapsedRealtime - j;
+        float f = this.f;
+        float f2 = this.e;
+        if (f != f2) {
+            if (j != 0) {
+                int i = (int) (this.g + j2);
+                this.g = i;
+                if (i >= 200) {
+                    this.f = f2;
+                } else {
+                    DecelerateInterpolator decelerateInterpolator = this.i;
+                    float f3 = i / 200.0f;
+                    if (f < f2) {
+                        this.f = decelerateInterpolator.getInterpolation(f3) * this.e;
+                    } else {
+                        this.f = 1.0f - decelerateInterpolator.getInterpolation(f3);
+                    }
                 }
-            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
-                k57Var.c(true);
-                dialogInterface.dismiss();
-                return true;
+            }
+            invalidateSelf();
+        }
+        float f4 = this.m;
+        if (f4 < 1.0f) {
+            float f5 = (j2 / 200.0f) + f4;
+            this.m = f5;
+            if (f5 > 1.0f) {
+                this.m = 1.0f;
+            }
+            invalidateSelf();
+        }
+        this.d = elapsedRealtime;
+        canvas.save();
+        canvas.translate(((gl.M(24.0f) / 2) - gl.M(9.0f)) - (gl.M(1.0f) * this.f), gl.M(24.0f) / 2);
+        int i2 = this.j;
+        if (i2 == 0) {
+            i2 = etb.w0(null, etb.v8, false);
+        }
+        int i3 = this.k;
+        if (i3 == 0) {
+            i3 = etb.w0(null, etb.s8, false);
+        }
+        boolean z = this.h;
+        float f6 = this.f;
+        boolean z2 = this.c;
+        Paint paint = this.a;
+        if (z) {
+            canvas.rotate(f6 * (z2 ? -180 : or7.J2), gl.M(9.0f), 0.0f);
+            paint.setColor(i2);
+            paint.setAlpha(this.o);
+            canvas.drawLine(this.l ? nf4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, gl.M(0.5f) * this.f) : 0.0f, 0.0f, ((gl.M(18.0f) - (gl.M(3.0f) * this.f)) - 0.0f) - (this.l ? (1.0f - this.f) * (paint.getStrokeWidth() / 2.0f) : 0.0f), 0.0f, paint);
+            abs = ((1.0f - Math.abs(this.f)) * gl.M(5.0f)) - (Math.abs(this.f) * gl.M(0.5f));
+            M = gl.M(18.0f) - (Math.abs(this.f) * gl.M(2.5f));
+            abs2 = (Math.abs(this.f) * gl.M(2.0f)) + gl.M(5.0f);
+            abs3 = Math.abs(this.f) * gl.M(7.5f);
+            if (this.l) {
+                abs3 = nf4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, abs3);
+                float M2 = (gl.M(0.5f) * this.f) + abs;
+                M -= ((1.0f - this.f) * (paint.getStrokeWidth() / 2.0f)) + (gl.M(0.5f) * this.f);
+                abs2 -= gl.M(0.25f) * this.f;
+                abs = (gl.M(0.25f) * this.f) + M2;
+            }
+        } else {
+            canvas.rotate(f6 * (z2 ? -225 : 135), gl.M(9.0f), 0.0f);
+            if (this.n) {
+                paint.setColor(i2);
+                paint.setAlpha(this.o);
+                canvas.drawLine((gl.M(1.0f) * this.f) + ((1.0f - Math.abs(this.f)) * gl.O(2.0f)), 0.0f, ((gl.M(17.0f) * this.f) + ((1.0f - this.f) * gl.O(16.0f))) - 0.0f, 0.0f, paint);
+                abs = ((1.0f - Math.abs(this.f)) * gl.O(5.0f)) - (Math.abs(this.f) * gl.O(0.5f));
+                M = (Math.abs(this.f) * gl.O(9.0f)) + ((1.0f - Math.abs(this.f)) * gl.O(16.0f));
+                abs2 = (Math.abs(this.f) * gl.O(3.0f)) + gl.O(5.0f);
+                abs3 = (Math.abs(this.f) * gl.O(7.0f)) + gl.O(2.0f);
+            } else {
+                int w0 = etb.w0(null, etb.y8, false);
+                gl.S0(this.f, 1.0f, i3, etb.w0(null, etb.w8, false));
+                paint.setColor(gl.S0(this.f, 1.0f, i2, w0));
+                paint.setAlpha(this.o);
+                canvas.drawLine(this.f * gl.M(1.0f), 0.0f, (gl.M(18.0f) - (gl.M(1.0f) * this.f)) - 0.0f, 0.0f, paint);
+                abs = ((1.0f - Math.abs(this.f)) * gl.M(5.0f)) - (Math.abs(this.f) * gl.M(0.5f));
+                M = gl.M(18.0f) - (Math.abs(this.f) * gl.M(9.0f));
+                abs2 = (Math.abs(this.f) * gl.M(3.0f)) + gl.M(5.0f);
+                abs3 = Math.abs(this.f) * gl.M(9.0f);
             }
         }
-        return k57Var.performShortcut(i, keyEvent, 0);
+        float f7 = abs3;
+        float f8 = abs2;
+        float f9 = abs;
+        float f10 = M;
+        if (this.n) {
+            canvas.drawLine(f7, -f8, f10, -f9, paint);
+            canvas.drawLine(f7, f8, f10, f9, paint);
+        } else {
+            canvas.drawLine(f7, -f8, f10 - 0.0f, -f9, paint);
+            canvas.drawLine(f7, f8, f10, f9, paint);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return gl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return gl.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.o != i) {
+            this.o = i;
+            this.a.setAlpha(i);
+            this.b.setAlpha(i);
+            invalidateSelf();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

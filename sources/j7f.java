@@ -1,13 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class j7f {
-    public final s7f a;
-    public final rpd b;
+import java.util.Map;
 
-    public /* synthetic */ j7f(pob pobVar) {
-        this.a = (s7f) pobVar.b;
-        this.b = (rpd) pobVar.c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class j7f {
+    public static wbc a(wbc wbcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (wbcVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (wbc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                wbc wbcVar2 = new wbc();
+                int length = strArr.length;
+                while (i < length) {
+                    wbcVar2.a((wbc) map.get(strArr[i]));
+                    i++;
+                }
+                return wbcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                wbcVar.a((wbc) map.get(strArr[0]));
+                return wbcVar;
+            }
+            if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    wbcVar.a((wbc) map.get(strArr[i]));
+                    i++;
+                }
+            }
+        }
+        return wbcVar;
     }
 }

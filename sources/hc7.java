@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hc7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,7 +36,7 @@ public final /* synthetic */ class hc7 implements Runnable {
                     int B = fg7Var.getMessagesController().h4.B(i, j2, j, true);
                     if (B >= 0) {
                         fg7Var.getMessagesStorage().j2(B, j2, j, true);
-                        fg7Var.getNotificationCenter().k(nr7.c5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(B), arrayList);
+                        fg7Var.getNotificationCenter().k(or7.c5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(B), arrayList);
                         break;
                     }
                 } else {
@@ -48,7 +48,7 @@ public final /* synthetic */ class hc7 implements Runnable {
                             dialog.unread_poll_votes_count = 0;
                         }
                         fg7Var.getMessagesStorage().j2(dialog.unread_poll_votes_count, j2, 0L, false);
-                        fg7Var.getNotificationCenter().k(nr7.c5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(dialog.unread_poll_votes_count), arrayList);
+                        fg7Var.getNotificationCenter().k(or7.c5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(dialog.unread_poll_votes_count), arrayList);
                         break;
                     } else {
                         fg7Var.getMessagesStorage().S1(j2, i, true, false);
@@ -65,7 +65,7 @@ public final /* synthetic */ class hc7 implements Runnable {
                     if (C >= 0) {
                         fg7Var.getMessagesStorage().k2(C, j4, j3, true);
                         if (fg7Var.v2(j4) || fg7Var.B2(j4) || j4 > 0) {
-                            fg7Var.getNotificationCenter().k(nr7.b5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(C), arrayList);
+                            fg7Var.getNotificationCenter().k(or7.b5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(C), arrayList);
                             break;
                         }
                     }
@@ -79,7 +79,7 @@ public final /* synthetic */ class hc7 implements Runnable {
                         }
                         fg7Var.getMessagesStorage().k2(dialog2.unread_reactions_count, j4, 0L, false);
                         if (fg7Var.v2(j4) || fg7Var.B2(j4) || j4 > 0) {
-                            fg7Var.getNotificationCenter().k(nr7.b5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(dialog2.unread_reactions_count), arrayList);
+                            fg7Var.getNotificationCenter().k(or7.b5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(dialog2.unread_reactions_count), arrayList);
                             break;
                         }
                     } else {
@@ -89,59 +89,59 @@ public final /* synthetic */ class hc7 implements Runnable {
                 }
                 break;
             case 2:
-                v3c v3cVar = fg7Var.getMessagesController().h4;
+                x3c x3cVar = fg7Var.getMessagesController().h4;
                 int i5 = this.e;
                 long j5 = this.c;
                 long j6 = this.d;
-                v3cVar.C(i5, j5, j6, false);
+                x3cVar.C(i5, j5, j6, false);
                 fg7Var.getMessagesStorage().k2(i5, j5, j6, false);
-                fg7Var.getNotificationCenter().k(nr7.b5, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i5), arrayList);
+                fg7Var.getNotificationCenter().k(or7.b5, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i5), arrayList);
                 break;
             case 3:
-                v3c v3cVar2 = fg7Var.getMessagesController().h4;
+                x3c x3cVar2 = fg7Var.getMessagesController().h4;
                 int i6 = this.e;
                 long j7 = this.c;
                 long j8 = this.d;
-                v3cVar2.B(i6, j7, j8, false);
+                x3cVar2.B(i6, j7, j8, false);
                 fg7Var.getMessagesStorage().j2(i6, j7, j8, false);
-                fg7Var.getNotificationCenter().k(nr7.c5, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i6), arrayList);
+                fg7Var.getNotificationCenter().k(or7.c5, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i6), arrayList);
                 break;
             case 4:
-                gl6 gl6Var = fg7Var.R;
+                fl6 fl6Var = fg7Var.R;
                 long j9 = this.c;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) gl6Var.f(j9);
+                TLRPC.Dialog dialog3 = (TLRPC.Dialog) fl6Var.f(j9);
                 int i7 = this.e;
                 if (dialog3 != null) {
                     dialog3.unread_poll_votes_count = i7;
                     vi7 messagesStorage = fg7Var.getMessagesStorage();
                     long j10 = this.d;
                     messagesStorage.j2(i7, j9, j10, false);
-                    fg7Var.getNotificationCenter().k(nr7.c5, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i7), arrayList);
+                    fg7Var.getNotificationCenter().k(or7.c5, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i7), arrayList);
                     break;
                 } else {
                     fg7Var.getMessagesStorage().S1(j9, i7, false, false);
                     break;
                 }
             case 5:
-                v3c v3cVar3 = fg7Var.getMessagesController().h4;
+                x3c x3cVar3 = fg7Var.getMessagesController().h4;
                 int i8 = this.e;
                 long j11 = this.c;
                 long j12 = this.d;
-                v3cVar3.C(i8, j11, j12, false);
+                x3cVar3.C(i8, j11, j12, false);
                 fg7Var.getMessagesStorage().k2(i8, j11, j12, false);
-                fg7Var.getNotificationCenter().k(nr7.b5, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i8), arrayList);
+                fg7Var.getNotificationCenter().k(or7.b5, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i8), arrayList);
                 break;
             default:
-                gl6 gl6Var2 = fg7Var.R;
+                fl6 fl6Var2 = fg7Var.R;
                 long j13 = this.c;
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) gl6Var2.f(j13);
+                TLRPC.Dialog dialog4 = (TLRPC.Dialog) fl6Var2.f(j13);
                 int i9 = this.e;
                 if (dialog4 != null) {
                     dialog4.unread_reactions_count = i9;
                     vi7 messagesStorage2 = fg7Var.getMessagesStorage();
                     long j14 = this.d;
                     messagesStorage2.k2(i9, j13, j14, false);
-                    fg7Var.getNotificationCenter().k(nr7.b5, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i9), arrayList);
+                    fg7Var.getNotificationCenter().k(or7.b5, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i9), arrayList);
                     break;
                 } else {
                     fg7Var.getMessagesStorage().S1(j13, i9, false, true);

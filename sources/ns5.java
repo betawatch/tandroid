@@ -1,36 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class ns5 extends pr5 {
-    public final /* synthetic */ yr5 c;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-    public ns5(yr5 yr5Var) {
-        this.c = yr5Var;
-    }
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class ns5 {
+    public long a;
+    public float b;
+    public float c;
+    public boolean d;
+    public float e;
+    public final RectF f = new RectF();
+    public int g;
+    public final Paint h;
+    public final int i;
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        yr5 yr5Var = this.c;
-        switch (yr5Var.d) {
-            case 0:
-                dv7 dv7Var = ((ie9) yr5Var.e).e;
-                x1f.j(i, dv7Var.c);
-                return new cv7(dv7Var, i);
-            default:
-                dv7 dv7Var2 = ((ie9) yr5Var.e).e;
-                x1f.j(i, dv7Var2.c);
-                return dv7Var2.a[i];
-        }
-    }
-
-    @Override // jr5
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.size();
+    public ns5(int i) {
+        this.i = i;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 }

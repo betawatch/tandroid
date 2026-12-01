@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yh7 implements Runnable {
     public final /* synthetic */ int E;
@@ -14,7 +14,7 @@ public final /* synthetic */ class yh7 implements Runnable {
     public final /* synthetic */ int K;
     public final /* synthetic */ boolean L;
     public final /* synthetic */ boolean M;
-    public final /* synthetic */ txb N;
+    public final /* synthetic */ vxb N;
     public final /* synthetic */ vi7 a;
     public final /* synthetic */ TLRPC.TL_messages_messages b;
     public final /* synthetic */ int c;
@@ -29,7 +29,7 @@ public final /* synthetic */ class yh7 implements Runnable {
     public final /* synthetic */ int x;
     public final /* synthetic */ int y;
 
-    public /* synthetic */ yh7(vi7 vi7Var, TLRPC.TL_messages_messages tL_messages_messages, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, txb txbVar) {
+    public /* synthetic */ yh7(vi7 vi7Var, TLRPC.TL_messages_messages tL_messages_messages, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, vxb vxbVar) {
         this.a = vi7Var;
         this.b = tL_messages_messages;
         this.c = i;
@@ -52,7 +52,7 @@ public final /* synthetic */ class yh7 implements Runnable {
         this.K = i13;
         this.L = z3;
         this.M = z4;
-        this.N = txbVar;
+        this.N = vxbVar;
     }
 
     @Override // java.lang.Runnable

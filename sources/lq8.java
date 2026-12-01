@@ -1,35 +1,149 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lq8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nq8 b;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ lq8(nq8 nq8Var, byte b) {
-        this.a = b;
-        this.b = nq8Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class lq8 {
+    public final TLRPC.TL_premiumSubscriptionOption a;
+    public int b;
+    public long c;
+    public long d;
+    public long e;
+    public pt8 f;
+    public ot8 g;
+    public int h;
+
+    public lq8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
+        this.a = tL_premiumSubscriptionOption;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nq8 nq8Var = this.b;
-        switch (b) {
-            case 0:
-                String str = "https://t.me/giftcode/" + nq8Var.I2;
-                yk3 yk3Var = new yk3(of4.j(3, "onlySelect", "dialogsType", true));
-                yk3Var.E2 = new vc8(nq8Var, str, (byte) 9);
-                nq8Var.n1.presentFragment(yk3Var);
-                nq8Var.dismiss();
-                break;
-            default:
-                aq8 aq8Var = new aq8(nq8Var.n1, bgc.t0, null, null, null, nq8Var.H0);
-                aq8Var.A2 = true;
-                aq8Var.B2 = true;
-                aq8Var.T1 = true;
-                nq8Var.n1.showDialog(aq8Var);
-                break;
+    public final void a() {
+        pt8 pt8Var = this.f;
+        if (pt8Var == null || this.g != null) {
+            return;
         }
+        ArrayList arrayList = pt8Var.h;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ot8 ot8Var = (ot8) obj;
+            String str = ((nt8) ot8Var.b.a.get(0)).d;
+            int i2 = this.a.months;
+            if (i2 != 12) {
+                Locale locale = Locale.ROOT;
+                if (str.equals("P" + i2 + "M")) {
+                    this.g = ot8Var;
+                    return;
+                }
+            } else if (str.equals("P1Y")) {
+                this.g = ot8Var;
+                return;
+            }
+        }
+    }
+
+    public final String b() {
+        boolean b = r11.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (b || tL_premiumSubscriptionOption.store_product == null) {
+            return tL_premiumSubscriptionOption.currency;
+        }
+        if (this.f == null) {
+            return "";
+        }
+        a();
+        ot8 ot8Var = this.g;
+        return ot8Var == null ? "" : ((nt8) ot8Var.b.a.get(0)).c;
+    }
+
+    public final int c() {
+        if (this.b == 0) {
+            if (h() == 0) {
+                return 0;
+            }
+            if (this.e != 0) {
+                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
+                this.b = i;
+                if (i == 0) {
+                    this.b = -1;
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public final String d() {
+        if (r11.b() || this.a.store_product == null) {
+            return ni0.h().e(g(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        ni0.h();
+        return ni0.f(b(), 6, g(), false);
+    }
+
+    public final String e() {
+        if (r11.b() || this.a.store_product == null) {
+            return ni0.h().e(h(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        ni0.h();
+        return ni0.f(b(), 6, h(), false);
+    }
+
+    public final String f() {
+        if (r11.b() || this.a.store_product == null) {
+            return ni0.h().e(i(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        ni0.h();
+        return ni0.f(b(), 6, i(), false);
+    }
+
+    public final long g() {
+        boolean b = r11.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (b || tL_premiumSubscriptionOption.store_product == null) {
+            return tL_premiumSubscriptionOption.amount;
+        }
+        if (this.f == null) {
+            return 0L;
+        }
+        a();
+        ot8 ot8Var = this.g;
+        if (ot8Var == null) {
+            return 0L;
+        }
+        return ((nt8) ot8Var.b.a.get(0)).b;
+    }
+
+    public final long h() {
+        if (this.c == 0) {
+            long g = g();
+            if (g != 0) {
+                this.c = g / this.a.months;
+            }
+        }
+        return this.c;
+    }
+
+    public final long i() {
+        if (this.d == 0) {
+            long g = g();
+            if (g != 0) {
+                this.d = (long) ((g / this.a.months) * 12.0d);
+            }
+        }
+        return this.d;
     }
 }

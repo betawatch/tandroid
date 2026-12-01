@@ -1,20 +1,55 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class scd extends apb {
-    public final /* synthetic */ zob d;
+public final class scd extends jbd implements z25, a35 {
+    public static final ru5 l = xcd.a;
+    public final Context c;
+    public final vd9 d;
+    public final ru5 e;
+    public final Set f;
+    public final df4 i;
+    public ypa j;
+    public gcd k;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public scd(zob zobVar, ha4[] ha4VarArr, boolean z, int i) {
-        super(ha4VarArr, z, i);
-        this.d = zobVar;
+    public scd(Context context, vd9 vd9Var, df4 df4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = vd9Var;
+        this.i = df4Var;
+        this.f = (Set) df4Var.b;
+        this.e = l;
     }
 
-    @Override // apb
-    public final void c(t25 t25Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(t25Var, taskCompletionSource);
+    @Override // jbd
+    public final void U(mdd mddVar) {
+        this.d.post(new ewd((Object) this, (Object) mddVar, false, (byte) 13));
+    }
+
+    @Override // z25
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
+    }
+
+    @Override // a35
+    public final void onConnectionFailed(zt2 zt2Var) {
+        this.k.b(zt2Var);
+    }
+
+    @Override // z25
+    public final void onConnectionSuspended(int i) {
+        gcd gcdVar = this.k;
+        ecd ecdVar = (ecd) gcdVar.f.s.get(gcdVar.b);
+        if (ecdVar != null) {
+            if (ecdVar.k) {
+                ecdVar.k(new zt2(17, null, null));
+            } else {
+                ecdVar.onConnectionSuspended(i);
+            }
+        }
     }
 }

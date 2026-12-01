@@ -4,27 +4,27 @@ import android.app.Activity;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class zh1 extends sb9 {
+public final class zh1 extends tb9 {
     public final /* synthetic */ Activity c;
-    public final /* synthetic */ ysb d;
+    public final /* synthetic */ atb d;
     public final /* synthetic */ int e;
     public final /* synthetic */ bi1 f;
 
-    public zh1(bi1 bi1Var, Activity activity, ysb ysbVar, int i) {
+    public zh1(bi1 bi1Var, Activity activity, atb atbVar, int i) {
         this.f = bi1Var;
         this.c = activity;
-        this.d = ysbVar;
+        this.d = atbVar;
         this.e = i;
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
         return true;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         wf7 wf7Var = fg7.s1(this.e).F3;
         if (wf7Var == null) {
@@ -33,10 +33,10 @@ public final class zh1 extends sb9 {
         return wf7Var.c.size();
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
-        ai1 ai1Var = (ai1) yc9Var.a;
-        aub.h(ctb.d6, this.d, ai1Var);
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
+        ai1 ai1Var = (ai1) zc9Var.a;
+        cub.h(etb.d6, this.d, ai1Var);
         boolean z = i == this.f.e;
         ai1Var.s = z;
         ai1Var.w.f(z, true);
@@ -51,8 +51,8 @@ public final class zh1 extends sb9 {
         }
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        return new db9(new ai1(this.f, this.c));
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        return new eb9(new ai1(this.f, this.c));
     }
 }

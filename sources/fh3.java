@@ -5,14 +5,14 @@ import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class fh3 extends FrameLayout {
     public e a;
     public FrameLayout b;
     public a c;
-    public tb9 d;
-    public b1a e;
+    public ub9 d;
+    public c1a e;
     public int f;
     public final /* synthetic */ gh3 h;
 

@@ -2,18 +2,18 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class qa1 extends fh0 {
     public final ya3 K;
-    public final m28 L;
-    public v74 M;
+    public final n28 L;
+    public u74 M;
     public long N;
 
     public qa1() {
         super(6);
         this.K = new ya3(1, 0);
-        this.L = new m28();
+        this.L = new n28();
     }
 
     @Override // fh0
@@ -33,18 +33,18 @@ public final class qa1 extends fh0 {
             if (this.M != null && !z) {
                 ya3Var.c();
                 ByteBuffer byteBuffer = ya3Var.c;
-                String str = jhc.a;
+                String str = mhc.a;
                 if (byteBuffer.remaining() != 16) {
                     fArr = null;
                 } else {
                     byte[] array = byteBuffer.array();
                     int limit = byteBuffer.limit();
-                    m28 m28Var = this.L;
-                    m28Var.L(limit, array);
-                    m28Var.N(byteBuffer.arrayOffset() + 4);
+                    n28 n28Var = this.L;
+                    n28Var.L(limit, array);
+                    n28Var.N(byteBuffer.arrayOffset() + 4);
                     float[] fArr2 = new float[3];
                     for (int i = 0; i < 3; i++) {
-                        fArr2[i] = Float.intBitsToFloat(m28Var.o());
+                        fArr2[i] = Float.intBitsToFloat(n28Var.o());
                     }
                     fArr = fArr2;
                 }
@@ -55,27 +55,27 @@ public final class qa1 extends fh0 {
         }
     }
 
-    @Override // fh0, zk8
+    @Override // fh0, bl8
     public final void d(int i, Object obj) {
         if (i == 8) {
-            this.M = (v74) obj;
+            this.M = (u74) obj;
         }
     }
 
     @Override // fh0
     public final void q() {
-        v74 v74Var = this.M;
-        if (v74Var != null) {
-            v74Var.c();
+        u74 u74Var = this.M;
+        if (u74Var != null) {
+            u74Var.c();
         }
     }
 
     @Override // fh0
     public final void s(long j, boolean z, boolean z2) {
         this.N = Long.MIN_VALUE;
-        v74 v74Var = this.M;
-        if (v74Var != null) {
-            v74Var.c();
+        u74 u74Var = this.M;
+        if (u74Var != null) {
+            u74Var.c();
         }
     }
 }

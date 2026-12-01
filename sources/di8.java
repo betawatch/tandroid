@@ -1,76 +1,236 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import android.view.MotionEvent;
+import android.view.View;
+import android.webkit.WebView;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class di8 implements ej7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final byte[] h;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public abstract class di8 extends FrameLayout {
+    public TLRPC.WebPage E;
+    public float F;
+    public boolean G;
+    public boolean H;
+    public int I;
+    public int J;
+    public float K;
+    public boolean L;
+    public f58 M;
+    public int a;
+    public PhotoViewer b;
+    public LinearLayout c;
+    public TextView d;
+    public TextView e;
+    public nw3 f;
+    public sb h;
+    public RadialProgressView n;
+    public a8 r;
+    public String s;
+    public ArrayList w;
+    public String x;
+    public boolean y;
 
-    public di8(int i, String str, String str2, int i2, int i3, int i4, int i5, byte[] bArr) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = bArr;
-    }
-
-    public static di8 d(m28 m28Var) {
-        int m = m28Var.m();
-        String n = pj7.n(m28Var.y(m28Var.m(), StandardCharsets.US_ASCII));
-        String y = m28Var.y(m28Var.m(), StandardCharsets.UTF_8);
-        int m2 = m28Var.m();
-        int m3 = m28Var.m();
-        int m4 = m28Var.m();
-        int m5 = m28Var.m();
-        int m6 = m28Var.m();
-        byte[] bArr = new byte[m6];
-        m28Var.k(0, m6, bArr);
-        return new di8(m, n, y, m2, m3, m4, m5, bArr);
-    }
-
-    @Override // ej7
-    public final kq4 a() {
-        return null;
-    }
-
-    @Override // ej7
-    public final void b(pw6 pw6Var) {
-        pw6Var.a(this.a, this.h);
-    }
-
-    @Override // ej7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(boolean z) {
+        f58 f58Var = this.M;
+        boolean z2 = this.H;
+        if (z) {
+            if (z2) {
+                return;
+            }
+            gl.r(f58Var);
+        } else if (z2) {
+            gl.e3(f58Var, 500L);
         }
-        if (obj == null || di8.class != obj.getClass()) {
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0047 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0040  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String b(int i) {
+        float f;
+        int i2;
+        ArrayList arrayList = this.w;
+        int videoDuration = getVideoDuration() / 1000;
+        if (videoDuration > 100) {
+            if (videoDuration <= 250) {
+                i2 = ((int) (i / 2.0f)) / 25;
+            } else if (videoDuration <= 500) {
+                i2 = ((int) (i / 4.0f)) / 25;
+            } else if (videoDuration <= 1000) {
+                i2 = ((int) (i / 5.0f)) / 25;
+            } else {
+                f = i / 10.0f;
+            }
+            if (i2 >= arrayList.size()) {
+                return (String) arrayList.get(i2);
+            }
+            return null;
+        }
+        f = i;
+        i2 = (int) (f / 25.0f);
+        if (i2 >= arrayList.size()) {
+        }
+    }
+
+    public final boolean c() {
+        return this.y && "inapp".equals(fg7.s1(this.a).l4.R0.f);
+    }
+
+    public final boolean d() {
+        if (this.n.getVisibility() != 0) {
+            cj8 a = ld3.b().a();
+            if (a != null) {
+                a.b();
+                gl.e3(new zh8(this, (byte) 0), 300L);
+                return true;
+            }
+            this.h.setVisibility(0);
+            PhotoViewer photoViewer = this.b;
+            if (photoViewer.E != null && photoViewer.g0 != null) {
+                photoViewer.W();
+                photoViewer.V8.i(photoViewer.E, null, true);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.L) {
             return false;
         }
-        di8 di8Var = (di8) obj;
-        return this.a == di8Var.a && this.b.equals(di8Var.b) && this.c.equals(di8Var.c) && this.d == di8Var.d && this.e == di8Var.e && this.f == di8Var.f && this.g == di8Var.g && Arrays.equals(this.h, di8Var.h);
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.h) + ((((((((et2.j(et2.j((527 + this.a) * 31, 31, this.b), 31, this.c) + this.d) * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31);
+    public final void e() {
+        if (this.H && this.y) {
+            h("pauseVideo();");
+            this.H = false;
+            a(true);
+        }
     }
 
-    public final String toString() {
-        return "Picture: mimeType=" + this.b + ", description=" + this.c;
+    public final void f() {
+        if (this.H || !this.y) {
+            return;
+        }
+        h("playVideo();");
+        this.H = true;
+        a(false);
+    }
+
+    public final void g(String str) {
+        int videoDuration = getVideoDuration() / 1000;
+        ArrayList arrayList = this.w;
+        arrayList.clear();
+        if (videoDuration > 15) {
+            String[] split = str.split("\\|");
+            String k = m00.k(new StringBuilder(), split[0].split("\\$")[0], "2/");
+            String str2 = split[0].split("\\$N")[1];
+            String str3 = split.length == 3 ? split[2].split("M#")[1] : split.length == 2 ? split[1].split("t#")[1] : split[3].split("M#")[1];
+            int ceil = (int) (videoDuration <= 100 ? Math.ceil(videoDuration / 25.0f) : videoDuration <= 250 ? Math.ceil((videoDuration / 2.0f) / 25.0f) : videoDuration <= 500 ? Math.ceil((videoDuration / 4.0f) / 25.0f) : videoDuration <= 1000 ? Math.ceil((videoDuration / 5.0f) / 25.0f) : Math.ceil((videoDuration / 10.0f) / 25.0f));
+            for (int i = 0; i < ceil; i++) {
+                Locale locale = Locale.ROOT;
+                arrayList.add(k + "M" + i + str2 + "&sigh=" + str3);
+            }
+        }
+    }
+
+    public float getBufferedPosition() {
+        return this.K;
+    }
+
+    public int getCurrentPosition() {
+        return this.J;
+    }
+
+    public int getEmbedHeight() {
+        TLRPC.WebPage webPage = this.E;
+        if (webPage != null) {
+            return webPage.embed_height;
+        }
+        return 0;
+    }
+
+    public int getEmbedWidth() {
+        TLRPC.WebPage webPage = this.E;
+        if (webPage != null) {
+            return webPage.embed_width;
+        }
+        return 0;
+    }
+
+    public int getVideoDuration() {
+        return this.I;
+    }
+
+    public WebView getWebView() {
+        return this.f;
+    }
+
+    public final void h(String str) {
+        this.f.evaluateJavascript(str, null);
+    }
+
+    public final void i(long j) {
+        boolean z = this.H;
+        this.J = (int) j;
+        if (z) {
+            e();
+            gl.e3(new ht((Object) this, j, (byte) 25), 100L);
+        } else {
+            h("seekTo(" + Math.round(j / 1000.0f) + ", true);");
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        nw3 nw3Var = this.f;
+        if (nw3Var.getParent() == this) {
+            TLRPC.WebPage webPage = this.E;
+            int i3 = webPage.embed_width;
+            if (i3 == 0) {
+                i3 = 100;
+            }
+            int i4 = webPage.embed_height;
+            int i5 = i4 != 0 ? i4 : 100;
+            int size = View.MeasureSpec.getSize(i);
+            int size2 = View.MeasureSpec.getSize(i2);
+            float f = i3;
+            float f2 = i5;
+            float min = Math.min(size / f, size2 / f2);
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) nw3Var.getLayoutParams();
+            int i6 = (int) (f * min);
+            layoutParams.width = i6;
+            int i7 = (int) (f2 * min);
+            layoutParams.height = i7;
+            layoutParams.topMargin = (size2 - i7) / 2;
+            layoutParams.leftMargin = (size - i6) / 2;
+        }
+        super.onMeasure(i, i2);
+    }
+
+    public void setPlaybackSpeed(float f) {
+        this.F = f;
+        if (this.n.getVisibility() == 0) {
+            this.G = true;
+        } else if (this.y) {
+            h("setPlaybackSpeed(" + f + ");");
+        }
+    }
+
+    public void setTouchDisabled(boolean z) {
+        this.L = z;
     }
 }

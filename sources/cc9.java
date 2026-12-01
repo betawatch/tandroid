@@ -1,41 +1,143 @@
 // default package
 
-import android.database.Observable;
+import android.content.Context;
+import android.os.Trace;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class cc9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public abstract class cc9 {
+    public final dc9 a = new dc9();
+    public boolean b = false;
+
+    public void B(ec9 ec9Var) {
+        this.a.registerObserver(ec9Var);
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((dc9) ((Observable) this).mObservers.get(size)).a();
+    public final void C(boolean z) {
+        if (this.a.a()) {
+            rmb.g("Cannot change whether this adapter has stable IDs while the adapter has registered observers.");
+        } else {
+            this.b = z;
         }
     }
 
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((dc9) ((Observable) this).mObservers.get(size)).e(i, i2);
+    public final zc9 a(ViewGroup viewGroup, int i) {
+        try {
+            int i2 = s6c.a;
+            Trace.beginSection("RV CreateView");
+            zc9 x = x(viewGroup, i);
+            if (x.a.getParent() != null) {
+                throw new IllegalStateException("ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)");
+            }
+            x.f = i;
+            Trace.endSection();
+            return x;
+        } catch (Throwable th) {
+            int i3 = s6c.a;
+            Trace.endSection();
+            throw th;
         }
     }
 
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((dc9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
-        }
+    public int b() {
+        return 14;
     }
 
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((dc9) ((Observable) this).mObservers.get(size)).d(i, i2);
-        }
+    public long c(int i) {
+        return -1L;
     }
 
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((dc9) ((Observable) this).mObservers.get(size)).f(i, i2);
-        }
+    public int d(int i) {
+        return 0;
+    }
+
+    public int e() {
+        return b();
+    }
+
+    public void f() {
+        this.a.b();
+    }
+
+    public void g(int i) {
+        this.a.d(i, 1, null);
+    }
+
+    public final void h(int i, Object obj) {
+        this.a.d(i, 1, obj);
+    }
+
+    public void i(int i) {
+        this.a.e(i, 1);
+    }
+
+    public void j(int i, int i2) {
+        this.a.c(i, i2);
+    }
+
+    public void l(int i, int i2) {
+        this.a.d(i, i2, null);
+    }
+
+    public void n(int i, int i2, Object obj) {
+        this.a.d(i, i2, obj);
+    }
+
+    public void p(int i, int i2) {
+        this.a.e(i, i2);
+    }
+
+    public void q(int i, int i2) {
+        this.a.f(i, i2);
+    }
+
+    public void s(int i) {
+        this.a.f(i, 1);
+    }
+
+    public void v(zc9 zc9Var, int i, List list) {
+        t(zc9Var, i);
+    }
+
+    public zc9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        np0 np0Var = new np0(context);
+        np0Var.setOrientation(0);
+        np0Var.setPadding(gl.M(16.0f), gl.M(8.0f), gl.M(16.0f), gl.M(8.0f));
+        wb wbVar = new wb(context, (byte) 13);
+        np0Var.b = wbVar;
+        or7.i(wbVar);
+        wbVar.setTextSize(1, 16.0f);
+        int i2 = etb.G6;
+        cub.X(wbVar, i2, null);
+        wbVar.setTag(Integer.valueOf(i2));
+        wbVar.setMaxLines(2);
+        wbVar.setEllipsize(TextUtils.TruncateAt.END);
+        np0Var.addView(wbVar, vxe.q(-1, -2, 1.0f, 16, 0, 0, gl.M(8.0f), 0));
+        TextView textView = new TextView(context);
+        np0Var.a = textView;
+        textView.setTextSize(1, 14.0f);
+        int i3 = etb.y6;
+        cub.X(textView, i3, null);
+        textView.setTag(Integer.valueOf(i3));
+        np0Var.addView(textView, vxe.p(-2, -2, 0.0f, 16));
+        np0Var.setLayoutParams(new lc9(-1, -2));
+        return new eb9(np0Var);
+    }
+
+    public void A(zc9 zc9Var) {
+    }
+
+    public void y(zc9 zc9Var) {
+    }
+
+    public void z(zc9 zc9Var) {
+    }
+
+    public void t(zc9 zc9Var, int i) {
     }
 }

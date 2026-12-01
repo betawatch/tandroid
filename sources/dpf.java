@@ -1,210 +1,176 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class dpf extends snf implements RandomAccess, fpf, wqf {
-    public static final dpf d = new dpf(new int[0], 0, false);
-    public int[] b;
-    public int c;
+public abstract class dpf extends rnf {
+    private static final Map zzb = new ConcurrentHashMap();
+    protected krf zzc;
+    private int zzd;
 
-    public dpf(int[] iArr, int i, boolean z) {
-        super(z);
-        this.b = iArr;
-        this.c = i;
+    public dpf() {
+        this.zza = 0;
+        this.zzd = -1;
+        this.zzc = krf.e;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        int intValue = ((Integer) obj).intValue();
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            et3.g(m00.h(i, this.c, "Index:", ", Size:"));
-            return;
-        }
-        int i3 = i + 1;
-        int[] iArr = this.b;
-        if (i2 < iArr.length) {
-            System.arraycopy(iArr, i, iArr, i3, i2 - i);
-        } else {
-            int[] iArr2 = new int[sw6.z(i2, 3, 2, 1)];
-            System.arraycopy(iArr, 0, iArr2, 0, i);
-            System.arraycopy(this.b, i, iArr2, i3, this.c - i);
-            this.b = iArr2;
-        }
-        this.b[i] = intValue;
-        this.c++;
-        ((AbstractList) this).modCount++;
+    public static lpf b(lpf lpfVar) {
+        int size = lpfVar.size();
+        return lpfVar.zzg(size == 0 ? 10 : size << 1);
     }
 
-    @Override // snf, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        h();
-        Charset charset = lpf.a;
-        collection.getClass();
-        if (!(collection instanceof dpf)) {
-            return super.addAll(collection);
+    public static Object c(Method method, dpf dpfVar, Object... objArr) {
+        try {
+            return method.invoke(dpfVar, objArr);
+        } catch (IllegalAccessException e) {
+            nic.g("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            if (cause instanceof Error) {
+                throw ((Error) cause);
+            }
+            nic.g("Unexpected exception thrown by generated accessor method.", cause);
+            return null;
         }
-        dpf dpfVar = (dpf) collection;
-        int i = dpfVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
-            throw new OutOfMemoryError();
-        }
-        int i3 = i2 + i;
-        int[] iArr = this.b;
-        if (i3 > iArr.length) {
-            iArr = Arrays.copyOf(iArr, i3);
-            this.b = iArr;
-        }
-        System.arraycopy(dpfVar.b, 0, iArr, this.c, dpfVar.c);
-        this.c = i3;
-        ((AbstractList) this).modCount++;
-        return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) != -1;
+    public static void e(Class cls, dpf dpfVar) {
+        dpfVar.d();
+        zzb.put(cls, dpfVar);
     }
 
-    @Override // snf, java.util.AbstractList, java.util.Collection, java.util.List
+    public static dpf k(Class cls) {
+        Map map = zzb;
+        dpf dpfVar = (dpf) map.get(cls);
+        if (dpfVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                dpfVar = (dpf) map.get(cls);
+            } catch (ClassNotFoundException e) {
+                dt3.f("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (dpfVar != null) {
+            return dpfVar;
+        }
+        try {
+            dpf dpfVar2 = (dpf) ((dpf) orf.a.allocateInstance(cls)).h(6, null);
+            if (dpfVar2 != null) {
+                map.put(cls, dpfVar2);
+                return dpfVar2;
+            }
+            rmb.c();
+            return null;
+        } catch (InstantiationException e2) {
+            wka.k(e2);
+            return null;
+        }
+    }
+
+    @Override // rnf
+    public final int a(brf brfVar) {
+        if (g()) {
+            int d = brfVar.d(this);
+            if (d >= 0) {
+                return d;
+            }
+            rmb.g(nm9.j(d, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (i != Integer.MAX_VALUE) {
+            return i;
+        }
+        int d2 = brfVar.d(this);
+        if (d2 >= 0) {
+            this.zzd = (this.zzd & TLObject.FLAG_31) | d2;
+            return d2;
+        }
+        rmb.g(nm9.j(d2, "serialized size must be non-negative, was "));
+        return 0;
+    }
+
+    public final void d() {
+        this.zzd &= ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof dpf)) {
-            return super.equals(obj);
-        }
-        dpf dpfVar = (dpf) obj;
-        if (this.c != dpfVar.c) {
+        if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        int[] iArr = dpfVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != iArr[i]) {
-                return false;
-            }
-        }
-        return true;
+        return yqf.c.a(getClass()).b(this, (dpf) obj);
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        i(i);
-        return Integer.valueOf(this.b[i]);
+    public final void f() {
+        this.zzd = (this.zzd & TLObject.FLAG_31) | ConnectionsManager.DEFAULT_DATACENTER_ID;
     }
 
-    @Override // snf, java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean g() {
+        return (this.zzd & TLObject.FLAG_31) != 0;
+    }
+
+    public abstract Object h(int i, dpf dpfVar);
+
     public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            i = (i * 31) + this.b[i2];
+        if (g()) {
+            return yqf.c.a(getClass()).e(this);
         }
-        return i;
+        int i = this.zza;
+        if (i != 0) {
+            return i;
+        }
+        int e = yqf.c.a(getClass()).e(this);
+        this.zza = e;
+        return e;
     }
 
-    public final void i(int i) {
-        if (i < 0 || i >= this.c) {
-            et3.g(m00.h(i, this.c, "Index:", ", Size:"));
-        }
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return -1;
-        }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == intValue) {
-                return i2;
+    public final int i() {
+        if (g()) {
+            int d = yqf.c.a(getClass()).d(this);
+            if (d >= 0) {
+                return d;
             }
+            rmb.g(nm9.j(d, "serialized size must be non-negative, was "));
+            return 0;
         }
-        return -1;
-    }
-
-    @Override // snf, java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
-        h();
-        i(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
+        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (i != Integer.MAX_VALUE) {
+            return i;
         }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Integer.valueOf(i2);
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        h();
-        if (i2 < i) {
-            et3.g("toIndex < fromIndex");
-            return;
+        int d2 = yqf.c.a(getClass()).d(this);
+        if (d2 >= 0) {
+            this.zzd = (this.zzd & TLObject.FLAG_31) | d2;
+            return d2;
         }
-        int[] iArr = this.b;
-        System.arraycopy(iArr, i2, iArr, i, this.c - i2);
-        this.c -= i2 - i;
-        ((AbstractList) this).modCount++;
+        rmb.g(nm9.j(d2, "serialized size must be non-negative, was "));
+        return 0;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
-        int intValue = ((Integer) obj).intValue();
-        h();
-        i(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        iArr[i] = intValue;
-        return Integer.valueOf(i2);
+    public final cpf j() {
+        return (cpf) h(5, null);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // kpf
-    public final kpf zzg(int i) {
-        if (i >= this.c) {
-            return new dpf(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        ze8.d();
-        return null;
-    }
-
-    public final void zzh(int i) {
-        h();
-        int i2 = this.c;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int[] iArr2 = new int[sw6.z(i2, 3, 2, 1)];
-            System.arraycopy(iArr, 0, iArr2, 0, i2);
-            this.b = iArr2;
-            iArr = iArr2;
-        }
-        int i3 = this.c;
-        this.c = i3 + 1;
-        iArr[i3] = i;
-    }
-
-    @Override // snf, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        zzh(((Integer) obj).intValue());
-        return true;
+    public final String toString() {
+        String obj = super.toString();
+        char[] cArr = mqf.a;
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        mqf.c(this, sb, 0);
+        return sb.toString();
     }
 }

@@ -1,21 +1,32 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class xp8 extends uz3 {
-    public final /* synthetic */ aq8 M1;
+public final /* synthetic */ class xp8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bq8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xp8(aq8 aq8Var, cv0 cv0Var, Context context, ysb ysbVar, ArrayList arrayList) {
-        super(cv0Var, context, ysbVar, arrayList);
-        this.M1 = aq8Var;
+    public /* synthetic */ xp8(bq8 bq8Var, byte b) {
+        this.a = b;
+        this.b = bq8Var;
     }
 
-    @Override // uz3
-    public final void B0() {
-        this.M1.dismiss();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        bq8 bq8Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bq8Var.E2.getLayoutParams().height = gl.V1(floatValue, bq8Var.F2[0].getHeight(), bq8Var.F2[1].getHeight());
+                bq8Var.E2.requestLayout();
+                break;
+            default:
+                bq8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bq8Var.c.invalidate();
+                break;
+        }
     }
 }

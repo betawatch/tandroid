@@ -1,99 +1,355 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public abstract class hjd {
-    public static final int[] a = {4, 6, 6, 8, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12};
+import j$.util.Objects;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-    public static void a(ck0 ck0Var, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3 += 2) {
-            int i4 = i - i3;
-            int i5 = i4;
-            while (true) {
-                int i6 = i + i3;
-                if (i5 <= i6) {
-                    ck0Var.c(i5, i4);
-                    ck0Var.c(i5, i6);
-                    ck0Var.c(i4, i5);
-                    ck0Var.c(i6, i5);
-                    i5++;
-                }
-            }
-        }
-        int i7 = i - i2;
-        ck0Var.c(i7, i7);
-        int i8 = i7 + 1;
-        ck0Var.c(i8, i7);
-        ck0Var.c(i7, i8);
-        int i9 = i + i2;
-        ck0Var.c(i9, i7);
-        ck0Var.c(i9, i8);
-        ck0Var.c(i9, i9 - 1);
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class hjd extends rhd {
+    public static final hjd n = new hjd(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
+
+    public hjd(Object obj, Object[] objArr, int i) {
+        super((byte) 0);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
     }
 
-    public static bk0 b(bk0 bk0Var, int i, int i2) {
-        ax4 ax4Var;
-        int i3 = bk0Var.b / i2;
-        if (i2 == 4) {
-            ax4Var = ax4.k;
-        } else if (i2 == 6) {
-            ax4Var = ax4.j;
-        } else if (i2 == 8) {
-            ax4Var = ax4.m;
-        } else if (i2 == 10) {
-            ax4Var = ax4.i;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x01bc  */
+    /* JADX WARN: Type inference failed for: r16v10 */
+    /* JADX WARN: Type inference failed for: r16v11 */
+    /* JADX WARN: Type inference failed for: r16v12 */
+    /* JADX WARN: Type inference failed for: r16v13 */
+    /* JADX WARN: Type inference failed for: r16v4 */
+    /* JADX WARN: Type inference failed for: r4v6 */
+    /* JADX WARN: Type inference failed for: r4v8, types: [java.lang.Object[]] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static hjd c(int i, Object[] objArr, jp jpVar) {
+        int i2;
+        boolean z;
+        int i3;
+        char c;
+        Object obj;
+        char c2;
+        short[] sArr;
+        boolean z2;
+        int i4;
+        ?? r16;
+        boolean z3;
+        boolean z4;
+        int i5 = i;
+        Object[] objArr2 = objArr;
+        if (i5 == 0) {
+            return n;
+        }
+        Object obj2 = null;
+        boolean z5 = false;
+        int i6 = 1;
+        if (i5 == 1) {
+            Objects.requireNonNull(objArr2[0]);
+            Objects.requireNonNull(objArr2[1]);
+            return new hjd(null, objArr2, 1);
+        }
+        cff.b(i5, objArr2.length >> 1);
+        char c3 = 2;
+        int max = Math.max(i5, 2);
+        if (max < 751619276) {
+            i2 = Integer.highestOneBit(max - 1) << 1;
+            while (i2 * 0.7d < max) {
+                i2 <<= 1;
+            }
         } else {
-            if (i2 != 12) {
-                ue6.j(mm9.j(i2, "Unsupported word size "));
+            i2 = TLObject.FLAG_30;
+            if (max >= 1073741824) {
+                te6.i("collection too large");
                 return null;
             }
-            ax4Var = ax4.h;
         }
-        ap4 ap4Var = new ap4(ax4Var);
-        int i4 = i / i2;
-        int[] iArr = new int[i4];
-        int i5 = bk0Var.b / i2;
-        for (int i6 = 0; i6 < i5; i6++) {
-            int i7 = 0;
-            for (int i8 = 0; i8 < i2; i8++) {
-                i7 |= bk0Var.d((i6 * i2) + i8) ? 1 << ((i2 - i8) - 1) : 0;
+        if (i5 == 1) {
+            Objects.requireNonNull(objArr2[0]);
+            Objects.requireNonNull(objArr2[1]);
+            z4 = false;
+            i5 = 1;
+            i3 = 1;
+        } else {
+            int i7 = i2 - 1;
+            if (i2 <= 128) {
+                byte[] bArr = new byte[i2];
+                Arrays.fill(bArr, (byte) -1);
+                int i8 = 0;
+                int i9 = 0;
+                while (i8 < i5) {
+                    int i10 = i9 << 1;
+                    int i11 = i8 << 1;
+                    Object obj3 = objArr2[i11];
+                    Objects.requireNonNull(obj3);
+                    Object obj4 = objArr2[i11 ^ i6];
+                    Objects.requireNonNull(obj4);
+                    int a = pgf.a(obj3.hashCode());
+                    while (true) {
+                        int i12 = a & i7;
+                        z2 = z5;
+                        i4 = i6;
+                        int i13 = bArr[i12] & 255;
+                        if (i13 == 255) {
+                            bArr[i12] = (byte) i10;
+                            if (i9 < i8) {
+                                objArr2[i10] = obj3;
+                                objArr2[i10 ^ 1] = obj4;
+                            }
+                            i9++;
+                        } else {
+                            if (obj3.equals(objArr2[i13])) {
+                                int i14 = i13 ^ 1;
+                                Object obj5 = objArr2[i14];
+                                Objects.requireNonNull(obj5);
+                                obj2 = new hhd(obj3, obj4, obj5);
+                                objArr2[i14] = obj4;
+                                break;
+                            }
+                            a = i12 + 1;
+                            z5 = z2;
+                            i6 = i4;
+                        }
+                    }
+                    i8++;
+                    z5 = z2;
+                    i6 = i4;
+                }
+                z = z5;
+                i3 = i6;
+                if (i9 == i5) {
+                    c = 2;
+                    obj = bArr;
+                    r16 = z;
+                    z3 = obj instanceof Object[];
+                    Object obj6 = obj;
+                    if (z3) {
+                        Object[] objArr3 = (Object[]) obj;
+                        hhd hhdVar = (hhd) objArr3[c];
+                        if (jpVar == null) {
+                            throw hhdVar.a();
+                        }
+                        jpVar.d = hhdVar;
+                        Object obj7 = objArr3[r16];
+                        int intValue = ((Integer) objArr3[i3]).intValue();
+                        objArr2 = Arrays.copyOf(objArr2, intValue << 1);
+                        obj6 = obj7;
+                        i5 = intValue;
+                    }
+                    return new hjd(obj6, objArr2, i5);
+                }
+                sArr = new Object[3];
+                sArr[z ? 1 : 0] = bArr;
+                sArr[i3] = Integer.valueOf(i9);
+                sArr[2] = obj2;
+                obj2 = sArr;
+                z4 = z;
+            } else {
+                z = false;
+                i3 = 1;
+                if (i2 > 32768) {
+                    int[] iArr = new int[i2];
+                    Arrays.fill(iArr, -1);
+                    int i15 = 0;
+                    int i16 = 0;
+                    while (i15 < i5) {
+                        int i17 = i16 << 1;
+                        int i18 = i15 << 1;
+                        Object obj8 = objArr2[i18];
+                        Objects.requireNonNull(obj8);
+                        Object obj9 = objArr2[i18 ^ 1];
+                        Objects.requireNonNull(obj9);
+                        int a2 = pgf.a(obj8.hashCode());
+                        while (true) {
+                            int i19 = a2 & i7;
+                            int i20 = iArr[i19];
+                            if (i20 == -1) {
+                                iArr[i19] = i17;
+                                if (i16 < i15) {
+                                    objArr2[i17] = obj8;
+                                    objArr2[i17 ^ 1] = obj9;
+                                }
+                                i16++;
+                                c2 = c3;
+                            } else {
+                                c2 = c3;
+                                if (obj8.equals(objArr2[i20])) {
+                                    int i21 = i20 ^ 1;
+                                    Object obj10 = objArr2[i21];
+                                    Objects.requireNonNull(obj10);
+                                    obj2 = new hhd(obj8, obj9, obj10);
+                                    objArr2[i21] = obj9;
+                                    break;
+                                }
+                                a2 = i19 + 1;
+                                c3 = c2;
+                            }
+                        }
+                        i15++;
+                        c3 = c2;
+                    }
+                    c = c3;
+                    if (i16 == i5) {
+                        obj = iArr;
+                        r16 = z;
+                    } else {
+                        Object[] objArr4 = new Object[3];
+                        objArr4[0] = iArr;
+                        objArr4[1] = Integer.valueOf(i16);
+                        objArr4[c] = obj2;
+                        obj = objArr4;
+                        r16 = z;
+                    }
+                    z3 = obj instanceof Object[];
+                    Object obj62 = obj;
+                    if (z3) {
+                    }
+                    return new hjd(obj62, objArr2, i5);
+                }
+                sArr = new short[i2];
+                Arrays.fill(sArr, (short) -1);
+                int i22 = 0;
+                for (int i23 = 0; i23 < i5; i23++) {
+                    int i24 = i22 << 1;
+                    int i25 = i23 << 1;
+                    Object obj11 = objArr2[i25];
+                    Objects.requireNonNull(obj11);
+                    Object obj12 = objArr2[i25 ^ 1];
+                    Objects.requireNonNull(obj12);
+                    int a3 = pgf.a(obj11.hashCode());
+                    while (true) {
+                        int i26 = a3 & i7;
+                        char c4 = (char) sArr[i26];
+                        if (c4 == 65535) {
+                            sArr[i26] = (short) i24;
+                            if (i22 < i23) {
+                                objArr2[i24] = obj11;
+                                objArr2[i24 ^ 1] = obj12;
+                            }
+                            i22++;
+                        } else {
+                            if (obj11.equals(objArr2[c4])) {
+                                int i27 = c4 ^ 1;
+                                Object obj13 = objArr2[i27];
+                                Objects.requireNonNull(obj13);
+                                obj2 = new hhd(obj11, obj12, obj13);
+                                objArr2[i27] = obj12;
+                                break;
+                            }
+                            a3 = i26 + 1;
+                        }
+                    }
+                }
+                if (i22 != i5) {
+                    obj2 = new Object[]{sArr, Integer.valueOf(i22), obj2};
+                    z4 = z;
+                }
+                obj2 = sArr;
+                z4 = z;
             }
-            iArr[i6] = i7;
         }
-        ap4Var.S(iArr, i4 - i3);
-        bk0 bk0Var2 = new bk0();
-        bk0Var2.b(0, i % i2);
-        for (int i9 = 0; i9 < i4; i9++) {
-            bk0Var2.b(iArr[i9], i2);
+        c = 2;
+        obj = obj2;
+        r16 = z4;
+        z3 = obj instanceof Object[];
+        Object obj622 = obj;
+        if (z3) {
         }
-        return bk0Var2;
+        return new hjd(obj622, objArr2, i5);
     }
 
-    public static bk0 c(bk0 bk0Var, int i) {
-        bk0 bk0Var2 = new bk0();
-        int i2 = bk0Var.b;
-        int i3 = (1 << i) - 2;
-        int i4 = 0;
-        while (i4 < i2) {
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                int i7 = i4 + i6;
-                if (i7 >= i2 || bk0Var.d(i7)) {
-                    i5 |= 1 << ((i - 1) - i6);
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0096 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0095 A[RETURN] */
+    @Override // rhd, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            int i = this.h;
+            Object[] objArr = this.f;
+            if (i == 1) {
+                Object obj3 = objArr[0];
+                Objects.requireNonNull(obj3);
+                if (obj3.equals(obj)) {
+                    obj2 = objArr[1];
+                    Objects.requireNonNull(obj2);
+                }
+            } else {
+                Object obj4 = this.e;
+                if (obj4 != null) {
+                    if (obj4 instanceof byte[]) {
+                        byte[] bArr = (byte[]) obj4;
+                        int length = bArr.length - 1;
+                        int a = pgf.a(obj.hashCode());
+                        while (true) {
+                            int i2 = a & length;
+                            int i3 = bArr[i2] & 255;
+                            if (i3 == 255) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i3])) {
+                                obj2 = objArr[i3 ^ 1];
+                                break;
+                            }
+                            a = i2 + 1;
+                        }
+                    } else if (obj4 instanceof short[]) {
+                        short[] sArr = (short[]) obj4;
+                        int length2 = sArr.length - 1;
+                        int a2 = pgf.a(obj.hashCode());
+                        while (true) {
+                            int i4 = a2 & length2;
+                            char c = (char) sArr[i4];
+                            if (c == 65535) {
+                                break;
+                            }
+                            if (obj.equals(objArr[c])) {
+                                obj2 = objArr[c ^ 1];
+                                break;
+                            }
+                            a2 = i4 + 1;
+                        }
+                    } else {
+                        int[] iArr = (int[]) obj4;
+                        int length3 = iArr.length - 1;
+                        int a3 = pgf.a(obj.hashCode());
+                        while (true) {
+                            int i5 = a3 & length3;
+                            int i6 = iArr[i5];
+                            if (i6 == -1) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i6])) {
+                                obj2 = objArr[i6 ^ 1];
+                                break;
+                            }
+                            a3 = i5 + 1;
+                        }
+                    }
                 }
             }
-            int i8 = i5 & i3;
-            if (i8 == i3) {
-                bk0Var2.b(i8, i);
-            } else if (i8 == 0) {
-                bk0Var2.b(i5 | 1, i);
-            } else {
-                bk0Var2.b(i5, i);
-                i4 += i;
+            if (obj2 != null) {
+                return null;
             }
-            i4--;
-            i4 += i;
+            return obj2;
         }
-        return bk0Var2;
+        obj2 = null;
+        if (obj2 != null) {
+        }
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return this.h;
     }
 }

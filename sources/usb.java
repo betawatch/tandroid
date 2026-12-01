@@ -1,99 +1,124 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.Color;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import android.graphics.drawable.shapes.RoundRectShape;
-import android.util.StateSet;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class usb {
-    public static final int a = ctb.d6;
-    public static float[] b;
+public final class usb extends Drawable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public Object d;
 
-    public static float[] a(float... fArr) {
-        return fArr.length == 0 ? new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f} : fArr.length == 1 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0])} : fArr.length == 2 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[1])} : fArr.length == 3 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[2])} : fArr.length < 8 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[3]), gl.M(fArr[3])} : new float[]{gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[3]), gl.M(fArr[4]), gl.M(fArr[5]), gl.M(fArr[6]), gl.M(fArr[7])};
+    public usb(int i, int i2, int i3) {
+        this.b = i;
+        this.c = i3;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(i);
+        paint.setColor(i2);
     }
 
-    public static int b(int i) {
-        float[] fArr = b;
-        if (fArr == null) {
-            fArr = new float[3];
-            b = fArr;
-        }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = b;
-        float f = fArr2[1];
-        if (f > 0.01f) {
-            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f + (ctb.I.o() ? 0.25f : -0.25f)));
-            float[] fArr3 = b;
-            fArr3[2] = Math.min(1.0f, Math.max(0.0f, fArr3[2] + (ctb.I.o() ? 0.05f : -0.05f)));
-        } else {
-            fArr2[2] = Math.min(1.0f, Math.max(0.0f, fArr2[2] + (ctb.I.o() ? 0.1f : -0.1f)));
-        }
-        return Color.HSVToColor(nr7.K1, b);
-    }
-
-    public static rf0 c(eu9 eu9Var, int i) {
-        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
-        eu9 eu9Var2 = new eu9((byte) 1);
-        if (eu9.c == null) {
-            Paint paint = new Paint(1);
-            eu9.c = paint;
-            paint.setColor(-1);
-        }
-        eu9Var2.b = eu9.c;
-        return new rf0(colorStateList, eu9Var, eu9Var2);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static rf0 d(int i, int i2, float... fArr) {
-        ColorDrawable colorDrawable;
-        ShapeDrawable shapeDrawable;
-        if (i != 0) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= Math.min(8, fArr.length)) {
-                    colorDrawable = new ColorDrawable(i);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int i;
+        byte b = this.a;
+        int i2 = this.c;
+        switch (b) {
+            case 0:
+                Rect bounds = getBounds();
+                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
+                break;
+            default:
+                Rect bounds2 = getBounds();
+                int i3 = this.b;
+                if (i3 != 7) {
+                    if (i3 == 1 || i3 == 6) {
+                        if (i2 <= 0) {
+                            i2 = gl.M(20.0f);
+                        }
+                        i = i2;
+                    } else {
+                        i = i3 == 3 ? Math.max(bounds2.width(), bounds2.height()) / 2 : (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
+                    }
+                    canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, etb.z);
+                    break;
+                } else {
+                    RectF rectF = (RectF) this.d;
+                    if (rectF == null) {
+                        rectF = new RectF();
+                        this.d = rectF;
+                    }
+                    rectF.set(bounds2);
+                    float M = i2 <= 0 ? gl.M(6.0f) : i2;
+                    canvas.drawRoundRect((RectF) this.d, M, M, etb.z);
                     break;
                 }
-                if (fArr[i3] > 0.0f) {
-                    ShapeDrawable shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
-                    shapeDrawable2.getPaint().setColor(i);
-                    colorDrawable = shapeDrawable2;
-                    break;
-                }
-                i3++;
-            }
-        } else {
-            colorDrawable = null;
         }
-        int i4 = 0;
-        while (true) {
-            if (i4 >= Math.min(8, fArr.length)) {
-                shapeDrawable = new ShapeDrawable(new RectShape());
-                shapeDrawable.getPaint().setColor(-1);
-                break;
-            }
-            if (fArr[i4] > 0.0f) {
-                shapeDrawable = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
-                shapeDrawable.getPaint().setColor(-1);
-                break;
-            }
-            i4++;
-        }
-        return new rf0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), colorDrawable, shapeDrawable);
     }
 
-    public static rf0 e(int i, float... fArr) {
-        return d(i, b(i), fArr);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return this.c + this.b;
+            default:
+                return super.getIntrinsicHeight();
+        }
     }
 
-    public static rf0 f(int i, float... fArr) {
-        return e(ctb.w0(null, i, false), fArr);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return this.c + this.b;
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            default:
+                return 0;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                ((Paint) this.d).setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                ((Paint) this.d).setColorFilter(colorFilter);
+                break;
+        }
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public usb(int i, int i2) {
+        this.b = i;
+        this.c = i2;
     }
 }

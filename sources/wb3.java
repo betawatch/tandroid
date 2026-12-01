@@ -8,19 +8,19 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class wb3 implements n83 {
     public final Context a;
     public final ArrayList b;
     public final n83 c;
-    public uc4 d;
+    public tc4 d;
     public jx e;
     public xw2 f;
     public n83 h;
-    public odc n;
+    public qdc n;
     public g83 r;
-    public n79 s;
+    public p79 s;
     public n83 w;
 
     public wb3(Context context, n83 n83Var) {
@@ -30,9 +30,9 @@ public final class wb3 implements n83 {
         this.b = new ArrayList();
     }
 
-    public static void f(n83 n83Var, y7c y7cVar) {
+    public static void f(n83 n83Var, a8c a8cVar) {
         if (n83Var != null) {
-            n83Var.addTransferListener(y7cVar);
+            n83Var.addTransferListener(a8cVar);
         }
     }
 
@@ -43,23 +43,23 @@ public final class wb3 implements n83 {
             if (i >= arrayList.size()) {
                 return;
             }
-            n83Var.addTransferListener((y7c) arrayList.get(i));
+            n83Var.addTransferListener((a8c) arrayList.get(i));
             i++;
         }
     }
 
     @Override // n83
-    public final void addTransferListener(y7c y7cVar) {
-        y7cVar.getClass();
-        this.c.addTransferListener(y7cVar);
-        this.b.add(y7cVar);
-        f(this.d, y7cVar);
-        f(this.e, y7cVar);
-        f(this.f, y7cVar);
-        f(this.h, y7cVar);
-        f(this.n, y7cVar);
-        f(this.r, y7cVar);
-        f(this.s, y7cVar);
+    public final void addTransferListener(a8c a8cVar) {
+        a8cVar.getClass();
+        this.c.addTransferListener(a8cVar);
+        this.b.add(a8cVar);
+        f(this.d, a8cVar);
+        f(this.e, a8cVar);
+        f(this.f, a8cVar);
+        f(this.h, a8cVar);
+        f(this.n, a8cVar);
+        f(this.r, a8cVar);
+        f(this.s, a8cVar);
     }
 
     @Override // n83
@@ -92,10 +92,10 @@ public final class wb3 implements n83 {
     @Override // n83
     public final long open(t83 t83Var) {
         n83 n83Var;
-        x1f.p(this.w == null);
+        y1f.p(this.w == null);
         Uri uri = t83Var.a;
         String scheme = uri.getScheme();
-        String str = jhc.a;
+        String str = mhc.a;
         String scheme2 = uri.getScheme();
         boolean isEmpty = TextUtils.isEmpty(scheme2);
         Context context = this.a;
@@ -103,9 +103,9 @@ public final class wb3 implements n83 {
             String path = uri.getPath();
             if (path == null || !path.startsWith("/android_asset/")) {
                 if (this.d == null) {
-                    uc4 uc4Var = new uc4(false);
-                    this.d = uc4Var;
-                    a(uc4Var);
+                    tc4 tc4Var = new tc4(false);
+                    this.d = tc4Var;
+                    a(tc4Var);
                 }
                 n83Var = this.d;
                 this.w = n83Var;
@@ -145,9 +145,9 @@ public final class wb3 implements n83 {
                         this.h = n83Var3;
                         a(n83Var3);
                     } catch (ClassNotFoundException unused) {
-                        ald.f("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
+                        bld.f("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
                     } catch (Exception e) {
-                        kic.g("Error instantiating RTMP extension", e);
+                        nic.g("Error instantiating RTMP extension", e);
                         return 0L;
                     }
                     n83 n83Var4 = this.h;
@@ -161,9 +161,9 @@ public final class wb3 implements n83 {
                 this.w = n83Var;
             } else if ("udp".equals(scheme)) {
                 if (this.n == null) {
-                    odc odcVar = new odc();
-                    this.n = odcVar;
-                    a(odcVar);
+                    qdc qdcVar = new qdc();
+                    this.n = qdcVar;
+                    a(qdcVar);
                 }
                 n83Var = this.n;
                 this.w = n83Var;
@@ -177,9 +177,9 @@ public final class wb3 implements n83 {
                 this.w = n83Var;
             } else if ("rawresource".equals(scheme) || "android.resource".equals(scheme)) {
                 if (this.s == null) {
-                    n79 n79Var = new n79(context);
-                    this.s = n79Var;
-                    a(n79Var);
+                    p79 p79Var = new p79(context);
+                    this.s = p79Var;
+                    a(p79Var);
                 }
                 n83Var = this.s;
                 this.w = n83Var;

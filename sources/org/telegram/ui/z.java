@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.CheckBox;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class z extends FrameLayout {
     public final /* synthetic */ PhotoViewer a;
@@ -29,7 +29,7 @@ public final class z extends FrameLayout {
         super.dispatchDraw(canvas);
         ov1 ov1Var = this.a.k4;
         if (ov1Var != null) {
-            ov1Var.h6();
+            ov1Var.i6();
             UndoView undoView = ov1Var.N3;
             if (undoView == null || undoView.getVisibility() != 0) {
                 return;
@@ -92,8 +92,8 @@ public final class z extends FrameLayout {
                     if (actionMasked != 5) {
                     }
                 }
-                a87 a87Var = photoViewer.S4;
-                if (a87Var == null || !a87Var.q4()) {
+                z77 z77Var = photoViewer.S4;
+                if (z77Var == null || !z77Var.q4()) {
                     photoViewer.A1();
                 }
             }
@@ -148,8 +148,8 @@ public final class z extends FrameLayout {
         Canvas canvas2;
         PhotoViewer photoViewer = this.a;
         Paint paint = photoViewer.N0;
-        cg8 cg8Var = photoViewer.r5;
-        if (cg8Var != null && cg8Var.getVisibility() == 0) {
+        dg8 dg8Var = photoViewer.r5;
+        if (dg8Var != null && dg8Var.getVisibility() == 0) {
             View view = (View) photoViewer.r5.getParent();
             float min = Math.min(photoViewer.r5.getAlpha(), view != null ? view.getAlpha() : 1.0f);
             if (min > 0.0f) {
@@ -192,7 +192,7 @@ public final class z extends FrameLayout {
             }
             CheckBox checkBox = photoViewer.O0;
             if (checkBox != null) {
-                checkBox.post(new a78(this, (byte) 22));
+                checkBox.post(new f58(this, (byte) 25));
             }
         }
         if (photoViewer.T5) {

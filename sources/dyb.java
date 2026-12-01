@@ -1,12 +1,18 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
+import android.content.Context;
+import android.content.ContextWrapper;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public interface dyb {
-    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
+public abstract class dyb extends ContextWrapper {
+    public static final Object a = null;
 
-    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
+    public static void a(Context context) {
+        if (context.getResources() instanceof eyb) {
+            return;
+        }
+        context.getResources();
+        int i = zic.a;
+    }
 }

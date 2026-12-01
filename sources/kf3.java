@@ -2,27 +2,27 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class kf3 extends xqa implements ljb {
+public final class kf3 extends yqa implements mjb {
     public final String r;
-    public final ujb s;
+    public final vjb s;
 
-    public kf3(String str, ujb ujbVar) {
-        super(new qjb[2], new rjb[2]);
+    public kf3(String str, vjb vjbVar) {
+        super(new rjb[2], new sjb[2]);
         this.r = str;
         q(1024);
-        this.s = ujbVar;
+        this.s = vjbVar;
     }
 
-    @Override // xqa
+    @Override // yqa
     public final ya3 f() {
-        return new qjb();
+        return new rjb();
     }
 
-    @Override // xqa
+    @Override // yqa
     public final ab3 g() {
-        return new cra(this);
+        return new dra(this);
     }
 
     @Override // ta3
@@ -30,41 +30,41 @@ public final class kf3 extends xqa implements ljb {
         return this.r;
     }
 
-    @Override // xqa
+    @Override // yqa
     public final wa3 h(Throwable th) {
-        return new mjb("Unexpected decode error", th);
+        return new njb("Unexpected decode error", th);
     }
 
-    @Override // xqa
+    @Override // yqa
     public final wa3 i(ya3 ya3Var, ab3 ab3Var, boolean z) {
-        qjb qjbVar = (qjb) ya3Var;
-        rjb rjbVar = (rjb) ab3Var;
+        rjb rjbVar = (rjb) ya3Var;
+        sjb sjbVar = (sjb) ab3Var;
         try {
-            ByteBuffer byteBuffer = qjbVar.c;
+            ByteBuffer byteBuffer = rjbVar.c;
             byteBuffer.getClass();
             byte[] array = byteBuffer.array();
             int limit = byteBuffer.limit();
-            ujb ujbVar = this.s;
+            vjb vjbVar = this.s;
             if (z) {
-                ujbVar.reset();
+                vjbVar.reset();
             }
-            kjb s = ujbVar.s(0, limit, array);
-            long j = qjbVar.e;
-            long j2 = qjbVar.r;
-            rjbVar.timeUs = j;
-            rjbVar.a = s;
+            ljb s = vjbVar.s(0, limit, array);
+            long j = rjbVar.e;
+            long j2 = rjbVar.r;
+            sjbVar.timeUs = j;
+            sjbVar.a = s;
             if (j2 != Long.MAX_VALUE) {
                 j = j2;
             }
-            rjbVar.b = j;
-            rjbVar.shouldBeSkipped = false;
+            sjbVar.b = j;
+            sjbVar.shouldBeSkipped = false;
             return null;
-        } catch (mjb e) {
+        } catch (njb e) {
             return e;
         }
     }
 
-    @Override // ljb
+    @Override // mjb
     public final void b(long j) {
     }
 }

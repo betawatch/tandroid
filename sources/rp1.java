@@ -8,25 +8,25 @@ import android.util.Property;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class rp1 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ ne0 c;
     public final /* synthetic */ nv1 d;
-    public final /* synthetic */ dra e;
+    public final /* synthetic */ era e;
     public final /* synthetic */ boolean f;
     public final /* synthetic */ cv1 h;
     public final /* synthetic */ ov1 n;
 
-    public rp1(ov1 ov1Var, boolean z, boolean z2, ne0 ne0Var, nv1 nv1Var, dra draVar, boolean z3, cv1 cv1Var) {
+    public rp1(ov1 ov1Var, boolean z, boolean z2, ne0 ne0Var, nv1 nv1Var, era eraVar, boolean z3, cv1 cv1Var) {
         this.n = ov1Var;
         this.a = z;
         this.b = z2;
         this.c = ne0Var;
         this.d = nv1Var;
-        this.e = draVar;
+        this.e = eraVar;
         this.f = z3;
         this.h = cv1Var;
     }
@@ -57,7 +57,7 @@ public final class rp1 extends AnimatorListenerAdapter {
                 arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<nv1, Float>) View.TRANSLATION_Y, 0.0f));
             }
             if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<dra, Float>) View.TRANSLATION_Y, 0.0f));
+                arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<era, Float>) View.TRANSLATION_Y, 0.0f));
             }
             if (this.f) {
                 arrayList.add(ObjectAnimator.ofFloat(this.h, (Property<cv1, Float>) View.TRANSLATION_Y, 0.0f));

@@ -1,45 +1,68 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Bitmap;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y39 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ shc c;
-    public final /* synthetic */ e d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d49 b;
 
-    public /* synthetic */ y39(String str, shc shcVar, e eVar) {
-        this.b = str;
-        this.c = shcVar;
-        this.d = eVar;
+    public /* synthetic */ y39(d49 d49Var, byte b) {
+        this.a = b;
+        this.b = d49Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        e eVar = this.d;
-        shc shcVar = this.c;
-        String str = this.b;
+        d49 d49Var = this.b;
         switch (b) {
             case 0:
-                a49.p(eVar, 0, new y39(str, shcVar, eVar));
+                d49Var.g();
+                d49Var.a.j(d49Var);
+                break;
+            case 1:
+                kf0 kf0Var = d49Var.j0;
+                if (kf0Var != null) {
+                    kf0Var.d();
+                    d49Var.j0 = null;
+                }
+                Bitmap bitmap = d49Var.l0;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    d49Var.l0 = null;
+                }
+                d49Var.g0.quitSafely();
+                break;
+            case 2:
+                try {
+                    Context context = a.b;
+                    j2f j2fVar = new j2f();
+                    j2fVar.a = 256;
+                    d49Var.j0 = new kf0(new vld(context, j2fVar));
+                } catch (Throwable th) {
+                    zd4.g(th, true);
+                }
+                d49Var.k0 = new eo3((byte) 28);
                 break;
             default:
-                if (str == null) {
-                    p31.b0(eVar).N(ve6.M0(2131745581, null), ve6.M0(2131751062, null)).j();
-                    break;
-                } else {
-                    shcVar.a(str);
+                if (!d49Var.W && !d49Var.V && d49Var.b == null && CameraView.isCameraAllowed()) {
+                    CameraController.getInstance().initCamera(null);
+                    CameraView cameraView = new CameraView(d49Var.getContext(), false);
+                    cameraView.setUseMaxPreview(true);
+                    cameraView.setOptimizeForBarcode(true);
+                    cameraView.setAlpha(0.0f);
+                    cameraView.setDelegate(new wc8((Object) d49Var, (Object) cameraView, (byte) 17));
+                    d49Var.b = cameraView;
+                    d49Var.addView(cameraView, 0, vxe.c(-1.0f, -1));
                     break;
                 }
+                break;
         }
-    }
-
-    public /* synthetic */ y39(e eVar, String str, shc shcVar) {
-        this.d = eVar;
-        this.b = str;
-        this.c = shcVar;
     }
 }

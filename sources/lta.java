@@ -1,115 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioFormat;
-import android.media.AudioManager;
 import android.media.Spatializer;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import j$.util.Objects;
-import java.util.List;
+import android.media.Spatializer$OnSpatializerStateChangedListener;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class lta {
-    public final Spatializer a;
-    public final boolean b;
-    public final Handler c;
-    public final kta d;
+public final class lta implements Spatializer$OnSpatializerStateChangedListener {
+    public final /* synthetic */ Runnable a;
 
-    public lta(Context context, Runnable runnable, Boolean bool) {
-        AudioManager e = context == null ? null : t00.e(context);
-        if (e == null || (bool != null && bool.booleanValue())) {
-            this.a = null;
-            this.b = false;
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        Spatializer spatializer = e.getSpatializer();
-        this.a = spatializer;
-        this.b = spatializer.getImmersiveAudioLevel() != 0;
-        Looper myLooper = Looper.myLooper();
-        myLooper.getClass();
-        Handler handler = new Handler(myLooper);
-        this.c = handler;
-        kta ktaVar = new kta(runnable);
-        this.d = ktaVar;
-        spatializer.addOnSpatializerStateChangedListener(new r40(handler, (byte) 0), ktaVar);
+    public lta(Runnable runnable) {
+        this.a = runnable;
     }
 
-    public final boolean a(a00 a00Var, kq4 kq4Var) {
-        int i;
-        if (this.a == null || !this.b || !c() || !d()) {
-            return false;
-        }
-        String str = kq4Var.t;
-        int i2 = kq4Var.N;
-        if (Objects.equals(str, "audio/eac3-joc")) {
-            if (i2 == 16) {
-                i = 12;
-            }
-            i = i2;
-        } else if (Objects.equals(str, "audio/iamf")) {
-            if (i2 == -1) {
-                i = 6;
-            }
-            i = i2;
-        } else {
-            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
-                i = 24;
-            }
-            i = i2;
-        }
-        int i3 = kq4Var.O;
-        if (i3 == -1 || i2 != i) {
-            i3 = jhc.t(i);
-        }
-        if (i3 == 0) {
-            return false;
-        }
-        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
-        int i4 = kq4Var.P;
-        if (i4 != -1) {
-            channelMask.setSampleRate(i4);
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.canBeSpatialized(a00Var.b(), channelMask.build());
+    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
     }
 
-    public final List b() {
-        if (this.a == null || !this.b || !c() || !d()) {
-            nr5 nr5Var = pr5.b;
-            return ce9.e;
-        }
-        if (Build.VERSION.SDK_INT < 36) {
-            return pr5.u(Integer.valueOf(nr7.a4));
-        }
-        Spatializer spatializer = this.a;
-        spatializer.getClass();
-        return spatializer.getSpatializedChannelMasks();
-    }
-
-    public final boolean c() {
-        Spatializer spatializer = this.a;
-        return spatializer != null && spatializer.isAvailable();
-    }
-
-    public final boolean d() {
-        Spatializer spatializer = this.a;
-        return spatializer != null && spatializer.isEnabled();
-    }
-
-    public final void e() {
-        kta ktaVar;
-        Handler handler;
-        Spatializer spatializer = this.a;
-        if (spatializer == null || (ktaVar = this.d) == null || (handler = this.c) == null) {
-            return;
-        }
-        spatializer.removeOnSpatializerStateChangedListener(ktaVar);
-        handler.removeCallbacksAndMessages(null);
+    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
     }
 }

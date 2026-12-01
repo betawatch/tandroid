@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ng implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -47,21 +47,21 @@ public final /* synthetic */ class ng implements DialogInterface.OnClickListener
                 p pVar = (p) obj4;
                 ArrayList arrayList = (ArrayList) obj2;
                 ArrayList arrayList2 = (ArrayList) obj;
-                y68 y68Var = new y68(pVar, (Runnable) obj3);
+                a78 a78Var = new a78(pVar, (Runnable) obj3);
                 TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard = pVar.z0;
                 int i3 = (tL_paymentSavedCredentialsCard == null && pVar.y0 == null) ? 0 : 1;
                 if ((tL_paymentSavedCredentialsCard == null && pVar.y0 == null) || i != 0) {
                     if (i >= i3 && i < arrayList.size() + i3) {
                         TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard2 = (TLRPC.TL_paymentSavedCredentialsCard) arrayList.get(i - i3);
                         pVar.z0 = tL_paymentSavedCredentialsCard2;
-                        y68Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
+                        a78Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
                         break;
                     } else if (i >= arrayList2.size() - 1) {
                         if (i == arrayList2.size() - 1) {
                             p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
                             pVar2.d1 = pVar.d1;
                             pVar2.e1 = pVar.e1;
-                            pVar2.U = y68Var;
+                            pVar2.U = a78Var;
                             pVar.presentFragment(pVar2);
                             break;
                         }
@@ -71,7 +71,7 @@ public final /* synthetic */ class ng implements DialogInterface.OnClickListener
                         pVar3.d1 = pVar.d1;
                         pVar3.e1 = pVar.e1;
                         pVar3.G0 = tL_paymentFormMethod;
-                        pVar3.U = y68Var;
+                        pVar3.U = a78Var;
                         pVar.presentFragment(pVar3);
                         break;
                     }

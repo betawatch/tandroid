@@ -1,18 +1,14 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class inc {
-    public final e a;
-    public boolean b;
-    public boolean c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class inc extends ViewGroup.LayoutParams {
+    public boolean a;
+    public int b;
+    public float c;
     public boolean d;
-    public boolean e;
-    public float f;
-
-    public inc(e eVar) {
-        this.a = eVar;
-    }
+    public int e;
+    public int f;
 }

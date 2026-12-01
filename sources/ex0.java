@@ -5,14 +5,14 @@ import android.graphics.Point;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class ex0 extends kp0 {
     public final /* synthetic */ ix0 s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ex0(ix0 ix0Var, Context context, ysb ysbVar) {
-        super(context, ysbVar);
+    public ex0(ix0 ix0Var, Context context, atb atbVar) {
+        super(context, atbVar);
         this.s = ix0Var;
     }
 

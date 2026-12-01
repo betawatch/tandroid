@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class q38 extends Dialog {
     public final FrameLayout a;
@@ -23,12 +23,12 @@ public final class q38 extends Dialog {
         gl.T(getWindow());
         FrameLayout frameLayout = new FrameLayout(launchActivity);
         this.a = frameLayout;
-        at7 at7Var = new at7((byte) 21);
-        WeakHashMap weakHashMap = lmc.a;
-        dmc.i(frameLayout, at7Var);
+        bt7 bt7Var = new bt7((byte) 21);
+        WeakHashMap weakHashMap = pmc.a;
+        hmc.i(frameLayout, bt7Var);
         p38 p38Var = new p38(this, launchActivity);
         this.b = p38Var;
-        frameLayout.addView(p38Var, uxe.e(-1, -1, nr7.D1));
+        frameLayout.addView(p38Var, vxe.e(-1, -1, or7.D1));
     }
 
     @Override // android.app.Dialog, android.content.DialogInterface
@@ -72,7 +72,7 @@ public final class q38 extends Dialog {
         WindowManager.LayoutParams attributes = window.getAttributes();
         attributes.width = -1;
         attributes.height = -1;
-        attributes.gravity = nr7.D1;
+        attributes.gravity = or7.D1;
         attributes.dimAmount = 0.0f;
         int i = attributes.flags & (-3);
         attributes.flags = i;

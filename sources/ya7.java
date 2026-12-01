@@ -7,11 +7,11 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ya7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jr7 b;
+    public final /* synthetic */ kr7 b;
     public final /* synthetic */ Cloneable c;
     public final /* synthetic */ Cloneable d;
     public final /* synthetic */ Cloneable e;
@@ -72,24 +72,24 @@ public final /* synthetic */ class ya7 implements Runnable {
         Cloneable cloneable6 = this.w;
         Cloneable cloneable7 = this.d;
         Cloneable cloneable8 = this.c;
-        jr7 jr7Var = this.b;
+        kr7 kr7Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new ya7((fg7) jr7Var, (LongSparseIntArray) cloneable8, (LongSparseIntArray) cloneable7, (SparseIntArray) cloneable5, (gl6) cloneable4, (gl6) cloneable3, (gl6) cloneable2, (gl6) cloneable, (gl6) obj, (LongSparseIntArray) cloneable6, (byte) 1));
+                gl.d3(new ya7((fg7) kr7Var, (LongSparseIntArray) cloneable8, (LongSparseIntArray) cloneable7, (SparseIntArray) cloneable5, (fl6) cloneable4, (fl6) cloneable3, (fl6) cloneable2, (fl6) cloneable, (fl6) obj, (LongSparseIntArray) cloneable6, (byte) 1));
                 break;
             case 1:
-                fg7 fg7Var = (fg7) jr7Var;
+                fg7 fg7Var = (fg7) kr7Var;
                 LongSparseIntArray longSparseIntArray3 = (LongSparseIntArray) cloneable8;
                 LongSparseIntArray longSparseIntArray4 = (LongSparseIntArray) cloneable7;
                 SparseIntArray sparseIntArray = (SparseIntArray) cloneable5;
-                gl6 gl6Var = (gl6) cloneable4;
-                gl6 gl6Var2 = (gl6) cloneable3;
-                gl6 gl6Var3 = (gl6) cloneable2;
-                gl6 gl6Var4 = (gl6) cloneable;
-                gl6 gl6Var5 = (gl6) obj;
+                fl6 fl6Var = (fl6) cloneable4;
+                fl6 fl6Var2 = (fl6) cloneable3;
+                fl6 fl6Var3 = (fl6) cloneable2;
+                fl6 fl6Var4 = (fl6) cloneable;
+                fl6 fl6Var5 = (fl6) obj;
                 LongSparseIntArray longSparseIntArray5 = (LongSparseIntArray) cloneable6;
-                gl6 gl6Var6 = fg7Var.R;
-                gl6 gl6Var7 = fg7Var.S;
+                fl6 fl6Var6 = fg7Var.R;
+                fl6 fl6Var7 = fg7Var.S;
                 if (longSparseIntArray3 == null && longSparseIntArray4 == null) {
                     longSparseIntArray = longSparseIntArray5;
                     i = 0;
@@ -111,13 +111,13 @@ public final /* synthetic */ class ya7 implements Runnable {
                                 int i11 = size;
                                 int valueAt = longSparseIntArray3.valueAt(i9);
                                 LongSparseIntArray longSparseIntArray6 = longSparseIntArray3;
-                                TLRPC.Dialog dialog = (TLRPC.Dialog) gl6Var6.f(keyAt);
+                                TLRPC.Dialog dialog = (TLRPC.Dialog) fl6Var6.f(keyAt);
                                 int i12 = i9;
-                                if (dialog != null && (i4 = dialog.top_message) > 0 && i4 <= valueAt && (arrayList2 = (ArrayList) gl6Var7.f(dialog.id)) != null) {
+                                if (dialog != null && (i4 = dialog.top_message) > 0 && i4 <= valueAt && (arrayList2 = (ArrayList) fl6Var7.f(dialog.id)) != null) {
                                     for (int i13 = 0; i13 < arrayList2.size(); i13++) {
-                                        a87 a87Var = (a87) arrayList2.get(i13);
-                                        if (a87Var != null && !a87Var.N3()) {
-                                            a87Var.H5();
+                                        z77 z77Var = (z77) arrayList2.get(i13);
+                                        if (z77Var != null && !z77Var.N3()) {
+                                            z77Var.H5();
                                             i10 = 256;
                                         }
                                     }
@@ -148,16 +148,16 @@ public final /* synthetic */ class ya7 implements Runnable {
                             LongSparseIntArray longSparseIntArray7 = longSparseIntArray2;
                             long keyAt2 = longSparseIntArray7.keyAt(i15);
                             int valueAt2 = longSparseIntArray7.valueAt(i15);
-                            TLRPC.Dialog dialog2 = (TLRPC.Dialog) gl6Var6.f(keyAt2);
+                            TLRPC.Dialog dialog2 = (TLRPC.Dialog) fl6Var6.f(keyAt2);
                             if (dialog2 != null && valueAt2 > dialog2.read_outbox_max_id) {
                                 dialog2.read_outbox_max_id = valueAt2;
                                 i14 = 256;
                             }
-                            if (dialog2 != null && (i3 = dialog2.top_message) > 0 && i3 <= valueAt2 && (arrayList = (ArrayList) gl6Var7.f(dialog2.id)) != null) {
+                            if (dialog2 != null && (i3 = dialog2.top_message) > 0 && i3 <= valueAt2 && (arrayList = (ArrayList) fl6Var7.f(dialog2.id)) != null) {
                                 for (int i16 = 0; i16 < arrayList.size(); i16++) {
-                                    a87 a87Var2 = (a87) arrayList.get(i16);
-                                    if (a87Var2 != null && a87Var2.N3()) {
-                                        a87Var2.H5();
+                                    z77 z77Var2 = (z77) arrayList.get(i16);
+                                    if (z77Var2 != null && z77Var2.N3()) {
+                                        z77Var2.H5();
                                         i14 = 256;
                                     }
                                 }
@@ -175,7 +175,7 @@ public final /* synthetic */ class ya7 implements Runnable {
                     while (i18 < size3) {
                         int keyAt3 = sparseIntArray.keyAt(i18);
                         int valueAt3 = sparseIntArray.valueAt(i18);
-                        nr7 notificationCenter = fg7Var.getNotificationCenter();
+                        or7 notificationCenter = fg7Var.getNotificationCenter();
                         Integer valueOf = Integer.valueOf(keyAt3);
                         Integer valueOf2 = Integer.valueOf(valueAt3);
                         SparseIntArray sparseIntArray2 = sparseIntArray;
@@ -185,11 +185,11 @@ public final /* synthetic */ class ya7 implements Runnable {
                         objArr[1] = valueOf2;
                         notificationCenter.k(37, objArr);
                         long E = bh3.E(keyAt3);
-                        if (((TLRPC.Dialog) gl6Var6.f(E)) != null && (arrayList4 = (ArrayList) gl6Var7.f(E)) != null) {
+                        if (((TLRPC.Dialog) fl6Var6.f(E)) != null && (arrayList4 = (ArrayList) fl6Var7.f(E)) != null) {
                             for (int i20 = i; i20 < arrayList4.size(); i20++) {
-                                a87 a87Var3 = (a87) arrayList4.get(i20);
-                                if (a87Var3 != null && a87Var3.k.date <= valueAt3) {
-                                    a87Var3.H5();
+                                z77 z77Var3 = (z77) arrayList4.get(i20);
+                                if (z77Var3 != null && z77Var3.k.date <= valueAt3) {
+                                    z77Var3.H5();
                                     i17 = 256;
                                 }
                             }
@@ -201,12 +201,12 @@ public final /* synthetic */ class ya7 implements Runnable {
                     i2 = i17;
                 }
                 boolean z = true;
-                if (gl6Var != null) {
-                    int m = gl6Var.m();
+                if (fl6Var != null) {
+                    int m = fl6Var.m();
                     for (int i21 = i; i21 < m; i21++) {
-                        long j3 = gl6Var.j(i21);
-                        ArrayList arrayList5 = (ArrayList) gl6Var.n(i21);
-                        nr7 notificationCenter2 = fg7Var.getNotificationCenter();
+                        long j3 = fl6Var.j(i21);
+                        ArrayList arrayList5 = (ArrayList) fl6Var.n(i21);
+                        or7 notificationCenter2 = fg7Var.getNotificationCenter();
                         Object[] objArr2 = new Object[2];
                         objArr2[i] = Long.valueOf(j3);
                         objArr2[1] = arrayList5;
@@ -215,14 +215,14 @@ public final /* synthetic */ class ya7 implements Runnable {
                 }
                 int i22 = 3;
                 int i23 = 7;
-                if (gl6Var2 != null) {
-                    int m2 = gl6Var2.m();
+                if (fl6Var2 != null) {
+                    int m2 = fl6Var2.m();
                     int i24 = i;
                     while (i24 < m2) {
-                        long j4 = gl6Var2.j(i24);
-                        ArrayList arrayList6 = (ArrayList) gl6Var2.n(i24);
+                        long j4 = fl6Var2.j(i24);
+                        ArrayList arrayList6 = (ArrayList) fl6Var2.n(i24);
                         if (arrayList6 != null) {
-                            nr7 notificationCenter3 = fg7Var.getNotificationCenter();
+                            or7 notificationCenter3 = fg7Var.getNotificationCenter();
                             boolean z2 = z;
                             ArrayList arrayList7 = arrayList6;
                             Long valueOf3 = Long.valueOf(-j4);
@@ -236,15 +236,15 @@ public final /* synthetic */ class ya7 implements Runnable {
                                 int i25 = i;
                                 while (i25 < size4) {
                                     ArrayList arrayList8 = arrayList7;
-                                    a87 a87Var4 = (a87) fg7Var.V.get(((Integer) arrayList8.get(i25)).intValue());
-                                    if (a87Var4 != null) {
+                                    z77 z77Var4 = (z77) fg7Var.V.get(((Integer) arrayList8.get(i25)).intValue());
+                                    if (z77Var4 != null) {
                                         if (r11.a) {
                                             i8 = i22;
-                                            ae4.b("mark messages " + a87Var4.e1() + " deleted");
+                                            zd4.b("mark messages " + z77Var4.e1() + " deleted");
                                         } else {
                                             i8 = i22;
                                         }
-                                        a87Var4.Z = z2;
+                                        z77Var4.Z = z2;
                                     } else {
                                         i8 = i22;
                                     }
@@ -255,18 +255,18 @@ public final /* synthetic */ class ya7 implements Runnable {
                                 }
                             } else {
                                 i7 = i22;
-                                ArrayList arrayList9 = (ArrayList) gl6Var7.f(j4);
+                                ArrayList arrayList9 = (ArrayList) fl6Var7.f(j4);
                                 if (arrayList9 != null) {
                                     int i26 = i;
                                     while (i26 < arrayList9.size()) {
-                                        a87 a87Var5 = (a87) arrayList9.get(i26);
-                                        if (a87Var5 != null) {
+                                        z77 z77Var5 = (z77) arrayList9.get(i26);
+                                        if (z77Var5 != null) {
                                             int size5 = arrayList7.size();
                                             int i27 = i;
                                             while (i27 < size5) {
                                                 arrayList3 = arrayList9;
-                                                if (a87Var5.e1() == ((Integer) arrayList7.get(i27)).intValue()) {
-                                                    a87Var5.Z = true;
+                                                if (z77Var5.e1() == ((Integer) arrayList7.get(i27)).intValue()) {
+                                                    z77Var5.Z = true;
                                                     i26++;
                                                     arrayList9 = arrayList3;
                                                 } else {
@@ -294,29 +294,29 @@ public final /* synthetic */ class ya7 implements Runnable {
                     }
                     i5 = i22;
                     j = 0;
-                    fg7Var.getNotificationsController().M(gl6Var2, i);
+                    fg7Var.getNotificationsController().M(fl6Var2, i);
                 } else {
                     i5 = 3;
                     j = 0;
                 }
-                if (gl6Var3 != null) {
-                    int m3 = gl6Var3.m();
+                if (fl6Var3 != null) {
+                    int m3 = fl6Var3.m();
                     for (int i28 = 0; i28 < m3; i28++) {
-                        long j5 = gl6Var3.j(i28);
-                        ArrayList arrayList10 = (ArrayList) gl6Var3.n(i28);
+                        long j5 = fl6Var3.j(i28);
+                        ArrayList arrayList10 = (ArrayList) fl6Var3.n(i28);
                         if (arrayList10 != null) {
-                            fg7Var.getNotificationCenter().k(nr7.G1, arrayList10, Long.valueOf(j5));
+                            fg7Var.getNotificationCenter().k(or7.G1, arrayList10, Long.valueOf(j5));
                         }
                     }
                 }
-                if (gl6Var4 != null) {
-                    int m4 = gl6Var4.m();
+                if (fl6Var4 != null) {
+                    int m4 = fl6Var4.m();
                     for (int i29 = 0; i29 < m4; i29++) {
-                        long j6 = gl6Var4.j(i29);
-                        ArrayList arrayList11 = (ArrayList) gl6Var4.n(i29);
+                        long j6 = fl6Var4.j(i29);
+                        ArrayList arrayList11 = (ArrayList) fl6Var4.n(i29);
                         if (arrayList11 != null) {
-                            ArrayList arrayList12 = gl6Var5 != null ? (ArrayList) gl6Var5.f(j6) : null;
-                            nr7 notificationCenter4 = fg7Var.getNotificationCenter();
+                            ArrayList arrayList12 = fl6Var5 != null ? (ArrayList) fl6Var5.f(j6) : null;
+                            or7 notificationCenter4 = fg7Var.getNotificationCenter();
                             if (bh3.y(j6)) {
                                 j2 = -j6;
                                 break;
@@ -346,29 +346,29 @@ public final /* synthetic */ class ya7 implements Runnable {
                             int valueAt4 = longSparseIntArray8.valueAt(i30);
                             long j7 = -keyAt4;
                             fg7Var.getNotificationCenter().k(8, Long.valueOf(j7), Integer.valueOf(valueAt4));
-                            ArrayList arrayList13 = (ArrayList) gl6Var7.f(j7);
+                            ArrayList arrayList13 = (ArrayList) fl6Var7.f(j7);
                             if (arrayList13 != null) {
                                 int i31 = 0;
                                 while (true) {
                                     if (i31 >= arrayList13.size()) {
                                         break;
                                     }
-                                    a87 a87Var6 = (a87) arrayList13.get(i31);
-                                    if (a87Var6 == null || a87Var6.e1() > valueAt4) {
+                                    z77 z77Var6 = (z77) arrayList13.get(i31);
+                                    if (z77Var6 == null || z77Var6.e1() > valueAt4) {
                                         i31++;
                                     } else {
-                                        a87Var6.Z = true;
+                                        z77Var6.Z = true;
                                     }
                                 }
                             }
                             i30++;
                             longSparseIntArray = longSparseIntArray8;
                         } else {
-                            ot7 notificationsController = fg7Var.getNotificationsController();
+                            pt7 notificationsController = fg7Var.getNotificationsController();
                             notificationsController.getClass();
                             c = 0;
                             i6 = 1;
-                            ot7.l0.c(new gt7(notificationsController, longSparseIntArray8, new ArrayList(0), 1 == true ? 1 : 0));
+                            pt7.l0.c(new ht7(notificationsController, longSparseIntArray8, new ArrayList(0), 1 == true ? 1 : 0));
                         }
                     }
                 } else {
@@ -376,7 +376,7 @@ public final /* synthetic */ class ya7 implements Runnable {
                     i6 = 1;
                 }
                 if (i2 != 0) {
-                    nr7 notificationCenter5 = fg7Var.getNotificationCenter();
+                    or7 notificationCenter5 = fg7Var.getNotificationCenter();
                     Object[] objArr5 = new Object[i6];
                     objArr5[c] = Integer.valueOf(i2);
                     notificationCenter5.k(2, objArr5);
@@ -384,22 +384,22 @@ public final /* synthetic */ class ya7 implements Runnable {
                 }
                 break;
             default:
-                ((NotificationsSettingsActivity) jr7Var).C0((ArrayList) cloneable8, (ArrayList) cloneable7, (ArrayList) cloneable6, (ArrayList) cloneable5, (ArrayList) cloneable4, (ArrayList) cloneable3, (ArrayList) cloneable2, (ArrayList) cloneable, (ew2) obj);
+                ((NotificationsSettingsActivity) kr7Var).D0((ArrayList) cloneable8, (ArrayList) cloneable7, (ArrayList) cloneable6, (ArrayList) cloneable5, (ArrayList) cloneable4, (ArrayList) cloneable3, (ArrayList) cloneable2, (ArrayList) cloneable, (ew2) obj);
                 break;
         }
     }
 
-    public /* synthetic */ ya7(fg7 fg7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, gl6 gl6Var, gl6 gl6Var2, gl6 gl6Var3, gl6 gl6Var4, gl6 gl6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
+    public /* synthetic */ ya7(fg7 fg7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, fl6 fl6Var, fl6 fl6Var2, fl6 fl6Var3, fl6 fl6Var4, fl6 fl6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
         this.a = b;
         this.b = fg7Var;
         this.c = longSparseIntArray;
         this.d = longSparseIntArray2;
         this.e = sparseIntArray;
-        this.f = gl6Var;
-        this.h = gl6Var2;
-        this.n = gl6Var3;
-        this.r = gl6Var4;
-        this.s = gl6Var5;
+        this.f = fl6Var;
+        this.h = fl6Var2;
+        this.n = fl6Var3;
+        this.r = fl6Var4;
+        this.s = fl6Var5;
         this.w = longSparseIntArray3;
     }
 }

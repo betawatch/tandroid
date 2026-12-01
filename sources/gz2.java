@@ -10,7 +10,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class gz2 extends Drawable {
     public final /* synthetic */ byte a = 0;
@@ -21,12 +21,12 @@ public final class gz2 extends Drawable {
     public final Paint f;
     public final Object g;
 
-    public gz2(xv9 xv9Var) {
-        this.g = xv9Var;
+    public gz2(yv9 yv9Var) {
+        this.g = yv9Var;
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
         this.f = new Paint(1);
-        String M0 = ve6.M0(2131743118, null);
+        String M0 = ue6.M0(2131743116, null);
         this.c = M0;
         this.d = new RectF();
         textPaint.setTextSize(gl.M(11.0f));
@@ -62,13 +62,13 @@ public final class gz2 extends Drawable {
                 float f = bounds2.top;
                 int M2 = gl.M(6.0f) + bounds2.left;
                 float f2 = this.e;
-                rectF.set(M, f, mm9.v(16.0f, (int) Math.ceil(f2), M2), bounds2.bottom);
-                xv9 xv9Var = (xv9) obj;
-                paint.setColor(yn2.f(xv9Var.x0, -12761513, -1163700));
+                rectF.set(M, f, nm9.v(16.0f, (int) Math.ceil(f2), M2), bounds2.bottom);
+                yv9 yv9Var = (yv9) obj;
+                paint.setColor(yn2.f(yv9Var.x0, -12761513, -1163700));
                 canvas.drawRoundRect(rectF, gl.M(9.0f), gl.M(9.0f), paint);
                 Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
                 canvas.drawText(this.c, rectF.centerX() - (f2 / 2.0f), et2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, rectF.centerY()), textPaint);
-                if (xv9Var.w0) {
+                if (yv9Var.w0) {
                     paint.setColor(-1163700);
                     canvas.drawCircle(rectF.right + gl.M(10.0f), rectF.centerY(), gl.M(4.0f), paint);
                     break;
@@ -90,7 +90,7 @@ public final class gz2 extends Drawable {
             case 0:
                 return (int) (gl.M(23.0f) + this.e);
             default:
-                return mm9.v(16.0f, (int) Math.ceil(this.e), gl.M(6.0f)) + (((xv9) this.g).w0 ? gl.M(14.0f) : 0);
+                return nm9.v(16.0f, (int) Math.ceil(this.e), gl.M(6.0f)) + (((yv9) this.g).w0 ? gl.M(14.0f) : 0);
         }
     }
 

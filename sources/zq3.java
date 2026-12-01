@@ -1,39 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class zq3 extends wg0 {
-    public er3 d;
+public final class zq3 extends cl1 {
+    public float[] l;
 
-    @Override // wg0
-    public final bc9 a() {
-        er3 er3Var = new er3(bgc.t0, this.a);
-        this.d = er3Var;
-        er3Var.r = this;
-        return er3Var;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        er3 er3Var = this.d;
-        Context context = getContext();
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        ArrayList arrayList = er3Var.f;
-        gr3 gr3Var = new gr3(context, er3Var.c);
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            gr3Var.a((fr3) arrayList.get(i4));
-            gr3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_31));
-            ((fr3) arrayList.get(i4)).e = i3;
-            i3 += gr3Var.getMeasuredHeight();
+    @Override // cl1
+    public final void e() {
+        super.e();
+        int size = this.d.size();
+        long j = 0;
+        for (int i = 0; i < size; i++) {
+            long j2 = ((bl1) this.d.get(i)).e;
+            if (j2 > j) {
+                j = j2;
+            }
         }
-        er3Var.n = i3;
+        this.l = new float[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            long j3 = ((bl1) this.d.get(i2)).e;
+            float[] fArr = this.l;
+            if (j == j3) {
+                fArr[i2] = 1.0f;
+            } else {
+                fArr[i2] = j / j3;
+            }
+        }
     }
 }

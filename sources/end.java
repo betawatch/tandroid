@@ -1,78 +1,8 @@
 // default package
 
-import android.os.Bundle;
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
 public abstract class end {
-    public static final dk7 a = new dk7((byte) 25);
-    public static final mge b = new mge();
-    public static final qi5 c = new qi5(25);
-
-    public static final hy9 a(i33 i33Var) {
-        i33Var.getClass();
-        oy9 oy9Var = (oy9) i33Var.b(a);
-        if (oy9Var == null) {
-            ue6.j("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
-            return null;
-        }
-        vmc vmcVar = (vmc) i33Var.b(b);
-        if (vmcVar == null) {
-            ue6.j("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
-            return null;
-        }
-        Bundle bundle = (Bundle) i33Var.b(c);
-        String str = (String) i33Var.b(q9f.e);
-        if (str == null) {
-            ue6.j("CreationExtras must have a value by `VIEW_MODEL_KEY`");
-            return null;
-        }
-        ny9 d = oy9Var.g().d();
-        jy9 jy9Var = d instanceof jy9 ? (jy9) d : null;
-        if (jy9Var == null) {
-            qmb.g("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
-            return null;
-        }
-        LinkedHashMap linkedHashMap = c(vmcVar).b;
-        hy9 hy9Var = (hy9) linkedHashMap.get(str);
-        if (hy9Var != null) {
-            return hy9Var;
-        }
-        Class[] clsArr = hy9.f;
-        jy9Var.a();
-        Bundle bundle2 = jy9Var.c;
-        Bundle bundle3 = bundle2 != null ? bundle2.getBundle(str) : null;
-        Bundle bundle4 = jy9Var.c;
-        if (bundle4 != null) {
-            bundle4.remove(str);
-        }
-        Bundle bundle5 = jy9Var.c;
-        if (bundle5 != null && bundle5.isEmpty()) {
-            jy9Var.c = null;
-        }
-        hy9 a2 = e4f.a(bundle3, bundle);
-        linkedHashMap.put(str, a2);
-        return a2;
-    }
-
-    public static final void b(oy9 oy9Var) {
-        c66 c66Var = oy9Var.m().b;
-        if (c66Var != c66.b && c66Var != c66.c) {
-            ue6.j("Failed requirement.");
-        } else if (oy9Var.g().d() == null) {
-            jy9 jy9Var = new jy9(oy9Var.g(), (vmc) oy9Var);
-            oy9Var.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", jy9Var);
-            oy9Var.m().a(new pa9(jy9Var, (byte) 2));
-        }
-    }
-
-    public static final ky9 c(vmc vmcVar) {
-        q9f q9fVar = new q9f((byte) 25);
-        umc f = vmcVar.f();
-        i33 d = vmcVar instanceof ph5 ? ((ph5) vmcVar).d() : g33.b;
-        f.getClass();
-        d.getClass();
-        return (ky9) new gs9(f, q9fVar, d).p(ld9.a(ky9.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
-    }
+    public static final float[][] a = {new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 33.0f, 3.8f, 1.0f, -1.0f, 1.0f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 27.0f, 0.79f, 23.0f, 0.86f, 33.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 2.0f, 3.0f}, new float[]{1.1f, 27.0f, 1.05f, 23.0f, 1.15f, 18.0f, 3.8f, 1.0f, -1.0f, 1.2f, 1.0f, 2.0f, 3.0f}, new float[]{0.83f, 13.0f, 0.79f, 11.0f, 0.86f, 16.0f, 3.8f, 1.0f, -1.0f, 0.6f, 1.0f, 1.0f, 1.5f}};
+    public static final float[] b = {20.0f, 10.0f, 17.5f, 6.0f, 85.0f, 55.0f, 26.0f, 50.0f, 40.0f, 5.0f, 7.0f, 9.0f, 33.0f, 46.0f, 24.0f, 0.0f, 30.0f, 45.0f, 67.0f, 15.0f, 70.0f, 139.0f, 100.0f, 61.0f, 193.0f, 4.0f, 2.0f, 100.0f, 55.0f, 0.3f, 100.0f, 30.0f, 1.5f, 2.5f, 0.0f, 1.0f, 1.3f, 200.0f, 0.7f, 207.0f, 0.0f, 0.0f, 3.5f, 0.0f, 1.5f, 2.5f, 34.0f, 27.0f, 360.0f, 780.0f, 1.1f, 920.0f, 1.0f, 10.0f};
 }

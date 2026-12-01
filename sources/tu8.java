@@ -1,54 +1,48 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import android.view.View;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class tu8 extends b86 {
-    public final /* synthetic */ ProfileActivity I;
+public final class tu8 extends fd3 {
+    public int F = -1;
+    public final /* synthetic */ ProfileActivity G;
 
     public tu8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
+        this.G = profileActivity;
     }
 
-    @Override // b86, jc9
-    public final int n0(int i, qi2 qi2Var, vc9 vc9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.G0) {
-            int top = m.getTop() - profileActivity.c2();
-            if (profileActivity.p2) {
-                if (i >= top) {
-                    profileActivity.p2 = false;
-                    i = top;
-                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
-                    i /= 2;
-                }
-            } else if (top > i) {
-                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !gl.B1() && ((!profileActivity.o2 && !gl.P1()) || profileActivity.J0)) {
-                    profileActivity.p2 = profileActivity.K2 == null;
-                }
-                i = top;
-            }
-        }
-        if (!profileActivity.O1 || profileActivity.a.Q0) {
-            return super.n0(i, qi2Var, vc9Var);
-        }
-        return 0;
+    @Override // fd3
+    public final long K(long j, long j2, long j3) {
+        return 0L;
     }
 
-    @Override // b86, jc9
-    public final boolean x0() {
-        return this.I.r0 != null;
+    @Override // fd3
+    public final void N() {
+        gl.d3(new bj8(this, (byte) 11));
     }
 
-    @Override // b86
-    public final void y0(vc9 vc9Var, int[] iArr) {
-        super.y0(vc9Var, iArr);
-        int i = iArr[0];
+    @Override // fd3
+    public final void P(zc9 zc9Var) {
         RectF rectF = ProfileActivity.Z6;
-        iArr[0] = Math.max(i, this.I.b2());
+        this.G.J3();
+    }
+
+    @Override // fd3, hc9
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat.addUpdateListener(new ws7(this, (byte) 19));
+            ofFloat.setDuration(this.e);
+            ofFloat.start();
+            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+        }
+        super.m();
     }
 }

@@ -18,7 +18,7 @@ import java.util.logging.Level;
 import java.util.zip.GZIPOutputStream;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class yn7 implements Closeable {
     public final int a;
@@ -83,37 +83,37 @@ public final class yn7 implements Closeable {
                     i = 101;
                     break;
                 case 2:
-                    i = nr7.d3;
+                    i = or7.d3;
                     break;
                 case 3:
-                    i = nr7.e3;
+                    i = or7.e3;
                     break;
                 case 4:
-                    i = nr7.f3;
+                    i = or7.f3;
                     break;
                 case 5:
-                    i = nr7.h3;
+                    i = or7.h3;
                     break;
                 case 6:
-                    i = nr7.j3;
+                    i = or7.j3;
                     break;
                 case 7:
-                    i = nr7.k3;
+                    i = or7.k3;
                     break;
                 case 8:
-                    i = nr7.X4;
+                    i = or7.X4;
                     break;
                 case 9:
-                    i = nr7.Y4;
+                    i = or7.Y4;
                     break;
                 case 10:
-                    i = nr7.Z4;
+                    i = or7.Z4;
                     break;
                 case 11:
-                    i = nr7.a5;
+                    i = or7.a5;
                     break;
                 case 12:
-                    i = nr7.d5;
+                    i = or7.d5;
                     break;
                 case 13:
                     i = 400;
@@ -166,7 +166,7 @@ public final class yn7 implements Closeable {
                 case 29:
                     i = 500;
                     break;
-                case nr7.S /* 30 */:
+                case or7.S /* 30 */:
                     i = 501;
                     break;
                 case 31:
@@ -180,7 +180,7 @@ public final class yn7 implements Closeable {
             }
             sb.append(i);
             sb.append(" ");
-            sb.append(sw6.b(i2));
+            sb.append(rw6.b(i2));
             append.append(sb.toString()).append(" \r\n");
             if (str != null) {
                 c(printWriter, "Content-Type", str);

@@ -1,9 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ose extends hfd {
-    @Override // hfd
-    public final void U() {
+public final class ose extends mce {
+    private static final ose zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private int zzg;
+    private int zzh;
+
+    static {
+        ose oseVar = new ose();
+        zzb = oseVar;
+        mce.k(ose.class, oseVar);
+    }
+
+    public static void o(ose oseVar, nue nueVar) {
+        oseVar.zzh = nueVar.a;
+        oseVar.zzd |= 2;
+    }
+
+    public static /* synthetic */ void p(ose oseVar, pye pyeVar) {
+        oseVar.zzf = pyeVar;
+        oseVar.zze = 4;
+    }
+
+    public static /* synthetic */ void q(ose oseVar, n1f n1fVar) {
+        oseVar.zzf = n1fVar;
+        oseVar.zze = 3;
+    }
+
+    public static /* synthetic */ void r(ose oseVar, int i) {
+        oseVar.zzg = i - 1;
+        oseVar.zzd |= 1;
+    }
+
+    public static wre s() {
+        return (wre) zzb.f();
+    }
+
+    @Override // mce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new ele(zzb, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"zzf", "zze", "zzd", "zzg", h1e.c, vwe.class, n1f.class, pye.class, "zzh", h1e.e});
+        }
+        if (i2 == 3) {
+            return new ose();
+        }
+        if (i2 == 4) {
+            return new wre(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
+    }
+
+    public final pye n() {
+        return this.zze == 4 ? (pye) this.zzf : pye.o();
     }
 }

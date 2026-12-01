@@ -1,163 +1,87 @@
 // default package
 
-import java.util.NoSuchElementException;
+import java.io.Serializable;
+import java.util.concurrent.CancellationException;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class rse {
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0034  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0021  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x007c A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x007d  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0030  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static final Object a(mo4 mo4Var, ey2 ey2Var) {
-        dp4 dp4Var;
+    public static final Serializable a(lo4 lo4Var, mo4 mo4Var, dy2 dy2Var) {
+        to4 to4Var;
         int i;
-        yd3 yd3Var;
-        id9 id9Var;
-        j1 e;
-        cp4 cp4Var;
-        Object obj;
-        if (ey2Var instanceof dp4) {
-            dp4Var = (dp4) ey2Var;
-            int i2 = dp4Var.d;
+        jd9 jd9Var;
+        Throwable th;
+        gy5 gy5Var;
+        CancellationException cancellationException;
+        if (dy2Var instanceof to4) {
+            to4Var = (to4) dy2Var;
+            int i2 = to4Var.c;
             if ((i2 & TLObject.FLAG_31) != 0) {
-                dp4Var.d = i2 - TLObject.FLAG_31;
-                Object obj2 = dp4Var.c;
-                i = dp4Var.d;
-                yd3Var = cmd.a;
+                to4Var.c = i2 - TLObject.FLAG_31;
+                Object obj = to4Var.b;
+                i = to4Var.c;
                 if (i != 0) {
-                    l3f.b(obj2);
-                    id9 id9Var2 = new id9();
-                    id9Var2.a = yd3Var;
-                    cp4 cp4Var2 = new cp4(id9Var2, (byte) 0);
+                    m3f.b(obj);
+                    jd9 jd9Var2 = new jd9();
                     try {
-                        dp4Var.a = id9Var2;
-                        dp4Var.b = cp4Var2;
-                        dp4Var.d = 1;
-                        Object k = mo4Var.k(cp4Var2, dp4Var);
-                        Object obj3 = zy2.a;
-                        if (k == obj3) {
-                            return obj3;
+                        mo4 vo4Var = new vo4(mo4Var, jd9Var2);
+                        to4Var.a = jd9Var2;
+                        to4Var.c = 1;
+                        Object k = lo4Var.k(vo4Var, to4Var);
+                        zy2 zy2Var = zy2.a;
+                        if (k == zy2Var) {
+                            return zy2Var;
                         }
-                        id9Var = id9Var2;
-                    } catch (j1 e2) {
-                        id9Var = id9Var2;
-                        e = e2;
-                        cp4Var = cp4Var2;
-                        if (e.a != cp4Var) {
-                            throw e;
+                    } catch (Throwable th2) {
+                        th = th2;
+                        jd9Var = jd9Var2;
+                        th = (Throwable) jd9Var.a;
+                        if (th == null) {
                         }
-                        obj = id9Var.a;
-                        if (obj == yd3Var) {
+                        if (th != null) {
                         }
                     }
                 } else {
                     if (i != 1) {
-                        qmb.g("call to 'resume' before 'invoke' with coroutine");
+                        rmb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    cp4Var = dp4Var.b;
-                    id9Var = dp4Var.a;
+                    jd9Var = to4Var.a;
                     try {
-                        l3f.b(obj2);
-                    } catch (j1 e3) {
-                        e = e3;
-                        if (e.a != cp4Var) {
+                        m3f.b(obj);
+                    } catch (Throwable th3) {
+                        th = th3;
+                        th = (Throwable) jd9Var.a;
+                        if ((th == null && th.equals(th)) || ((gy5Var = (gy5) to4Var.getContext().get(pi5.c)) != null && gy5Var.isCancelled() && (cancellationException = gy5Var.getCancellationException()) != null && cancellationException.equals(th))) {
+                            throw th;
                         }
-                        obj = id9Var.a;
-                        if (obj == yd3Var) {
+                        if (th != null) {
+                            return th;
                         }
+                        if (th instanceof CancellationException) {
+                            iqe.a(th, th);
+                            throw th;
+                        }
+                        iqe.a(th, th);
+                        throw th;
                     }
                 }
-                obj = id9Var.a;
-                if (obj == yd3Var) {
-                    return obj;
-                }
-                throw new NoSuchElementException("Expected at least one element");
+                return null;
             }
         }
-        dp4Var = new dp4(ey2Var);
-        Object obj22 = dp4Var.c;
-        i = dp4Var.d;
-        yd3Var = cmd.a;
+        to4Var = new to4(dy2Var);
+        Object obj2 = to4Var.b;
+        i = to4Var.c;
         if (i != 0) {
         }
-        obj = id9Var.a;
-        if (obj == yd3Var) {
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object b(mo4 mo4Var, ey2 ey2Var) {
-        ep4 ep4Var;
-        int i;
-        id9 id9Var;
-        j1 e;
-        cp4 cp4Var;
-        if (ey2Var instanceof ep4) {
-            ep4Var = (ep4) ey2Var;
-            int i2 = ep4Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                ep4Var.d = i2 - TLObject.FLAG_31;
-                Object obj = ep4Var.c;
-                i = ep4Var.d;
-                if (i != 0) {
-                    l3f.b(obj);
-                    id9 id9Var2 = new id9();
-                    cp4 cp4Var2 = new cp4(id9Var2, (byte) 1);
-                    try {
-                        ep4Var.a = id9Var2;
-                        ep4Var.b = cp4Var2;
-                        ep4Var.d = 1;
-                        Object k = mo4Var.k(cp4Var2, ep4Var);
-                        Object obj2 = zy2.a;
-                        if (k == obj2) {
-                            return obj2;
-                        }
-                        id9Var = id9Var2;
-                    } catch (j1 e2) {
-                        id9Var = id9Var2;
-                        e = e2;
-                        cp4Var = cp4Var2;
-                        if (e.a != cp4Var) {
-                        }
-                        return id9Var.a;
-                    }
-                } else {
-                    if (i != 1) {
-                        qmb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    cp4Var = ep4Var.b;
-                    id9Var = ep4Var.a;
-                    try {
-                        l3f.b(obj);
-                    } catch (j1 e3) {
-                        e = e3;
-                        if (e.a != cp4Var) {
-                            throw e;
-                        }
-                        return id9Var.a;
-                    }
-                }
-                return id9Var.a;
-            }
-        }
-        ep4Var = new ep4(ey2Var);
-        Object obj3 = ep4Var.c;
-        i = ep4Var.d;
-        if (i != 0) {
-        }
-        return id9Var.a;
+        return null;
     }
 }

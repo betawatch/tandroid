@@ -1,27 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class w0e extends c4 {
-    public static final Parcelable.Creator<w0e> CREATOR = new zzd((byte) 2);
-    public final int a;
-    public final ArrayList b;
+public final class w0e extends mce {
+    private static final w0e zzb;
+    private int zzd;
+    private String zze = "";
 
-    public w0e(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    static {
+        w0e w0eVar = new w0e();
+        zzb = w0eVar;
+        mce.k(w0e.class, w0eVar);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        x3f.p(parcel, 3, this.b);
-        x3f.s(parcel, r);
+    @Override // mce
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new ele(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+        }
+        if (i2 == 3) {
+            return new w0e();
+        }
+        if (i2 == 4) {
+            return new nzd(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

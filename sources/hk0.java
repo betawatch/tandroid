@@ -6,9 +6,9 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hk0 extends xqa {
+public final class hk0 extends yqa {
     public final Context r;
     public final int s;
 
@@ -18,7 +18,7 @@ public final class hk0 extends xqa {
         this.s = -1;
     }
 
-    @Override // xqa
+    @Override // yqa
     public final ab3 g() {
         return new fk0(this);
     }
@@ -28,28 +28,28 @@ public final class hk0 extends xqa {
         return "BitmapFactoryImageDecoder";
     }
 
-    @Override // xqa
+    @Override // yqa
     public final wa3 i(ya3 ya3Var, ab3 ab3Var, boolean z) {
         fk0 fk0Var = (fk0) ab3Var;
         ByteBuffer byteBuffer = ya3Var.c;
         byteBuffer.getClass();
-        x1f.p(byteBuffer.hasArray());
-        x1f.f(byteBuffer.arrayOffset() == 0);
+        y1f.p(byteBuffer.hasArray());
+        y1f.f(byteBuffer.arrayOffset() == 0);
         try {
             int i = this.s;
             if (i == -1) {
                 Context context = this.r;
                 if (context != null) {
-                    Point y = jhc.y(context);
+                    Point y = mhc.y(context);
                     int i2 = y.x;
                     int i3 = y.y;
-                    kq4 kq4Var = ya3Var.a;
-                    if (kq4Var != null) {
-                        int i4 = kq4Var.V;
+                    jq4 jq4Var = ya3Var.a;
+                    if (jq4Var != null) {
+                        int i4 = jq4Var.V;
                         if (i4 != -1) {
                             i2 *= i4;
                         }
-                        int i5 = kq4Var.W;
+                        int i5 = jq4Var.W;
                         if (i5 != -1) {
                             i3 *= i5;
                         }
@@ -62,10 +62,10 @@ public final class hk0 extends xqa {
             fk0Var.a = hy.h(byteBuffer.remaining(), i, byteBuffer.array());
             fk0Var.timeUs = ya3Var.e;
             return null;
-        } catch (p28 e) {
-            return new fp5("Could not decode image data with BitmapFactory.", e);
+        } catch (q28 e) {
+            return new ep5("Could not decode image data with BitmapFactory.", e);
         } catch (IOException e2) {
-            return new fp5(e2);
+            return new ep5(e2);
         }
     }
 }

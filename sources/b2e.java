@@ -1,50 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class b2e extends v1e {
-    public static final b2e e = new b2e(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public abstract class b2e {
+    protected int zza;
 
-    public b2e(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public final byte[] a() {
+        try {
+            mce mceVar = (mce) this;
+            int e = mceVar.e();
+            byte[] bArr = new byte[e];
+            m6e m6eVar = new m6e(e, bArr);
+            kle a = ske.c.a(mceVar.getClass());
+            bc9 bc9Var = m6eVar.a;
+            if (bc9Var == null) {
+                bc9Var = new bc9(m6eVar);
+            }
+            a.c(mceVar, bc9Var);
+            if (e - m6eVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            nic.g(rw6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        vbf.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // v1e, i1e
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // i1e
-    public final int i() {
-        return this.d;
-    }
-
-    @Override // i1e
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // i1e
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
-    }
+    public abstract int b(kle kleVar);
 }

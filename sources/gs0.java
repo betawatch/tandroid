@@ -10,7 +10,7 @@ import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gs0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -37,7 +37,7 @@ public final /* synthetic */ class gs0 implements Runnable {
                 }
                 break;
             case 2:
-                ((gv3) obj).requestFocus();
+                ((fv3) obj).requestFocus();
                 break;
             case 3:
                 y01.u(((uv0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
@@ -58,7 +58,7 @@ public final /* synthetic */ class gs0 implements Runnable {
                     yx0Var.F();
                     break;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 7:
@@ -66,7 +66,7 @@ public final /* synthetic */ class gs0 implements Runnable {
                     ((rx0) obj).b.F();
                     break;
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return;
                 }
             case 8:
@@ -102,7 +102,7 @@ public final /* synthetic */ class gs0 implements Runnable {
                 p61 p61Var = (p61) obj;
                 p61Var.d.clear();
                 p61Var.getMessagesController().i4.h(p61Var.e, p61Var.d);
-                p61Var.Y();
+                p61Var.Z();
                 p61Var.finishFragment();
                 break;
             case 14:
@@ -110,11 +110,11 @@ public final /* synthetic */ class gs0 implements Runnable {
                 ArrayList d1 = gl.d1();
                 File file = (File) d1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(vja.e0)) {
+                if (!TextUtils.isEmpty(wja.e0)) {
                     int size = d1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) d1.get(i);
-                        if (file2.getAbsolutePath().startsWith(vja.e0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(wja.e0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
@@ -124,14 +124,14 @@ public final /* synthetic */ class gs0 implements Runnable {
                     gl.d3(new kq0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), o92Var));
                     break;
                 } catch (Exception e3) {
-                    ae4.g(e3, true);
+                    zd4.g(e3, true);
                     return;
                 }
             case 15:
                 ((c71) obj).dismiss();
                 break;
             case 16:
-                ((w91) ((r8) obj).b).k0(true);
+                ((w91) ((r8) obj).b).l0(true);
                 break;
             case 17:
                 ((CameraController) obj).lambda$initCamera$1();
@@ -145,7 +145,7 @@ public final /* synthetic */ class gs0 implements Runnable {
                 }
                 CameraView cameraView2 = za1Var.d;
                 if (cameraView2 != null) {
-                    za1Var.g0(cameraView2.getTextureView().getBitmap());
+                    za1Var.h0(cameraView2.getTextureView().getBitmap());
                     break;
                 }
                 break;
@@ -189,7 +189,7 @@ public final /* synthetic */ class gs0 implements Runnable {
                 String str = jf1Var.r;
                 if (str == null || str.length() > 0) {
                     jf1Var.n = true;
-                    jf1Var.c0(jf1Var.w.size() <= 0);
+                    jf1Var.d0(jf1Var.w.size() <= 0);
                     jf1Var.n = false;
                     break;
                 }
@@ -201,7 +201,7 @@ public final /* synthetic */ class gs0 implements Runnable {
                     bg1Var.W = -1;
                 }
                 if (r11.a) {
-                    ae4.b("admin logs chatItemAnimator enable notifications");
+                    zd4.b("admin logs chatItemAnimator enable notifications");
                     break;
                 }
                 break;

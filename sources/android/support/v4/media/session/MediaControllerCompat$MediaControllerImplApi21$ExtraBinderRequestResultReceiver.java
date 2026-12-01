@@ -6,14 +6,14 @@ import android.os.IInterface;
 import android.os.ResultReceiver;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 class MediaControllerCompat$MediaControllerImplApi21$ExtraBinderRequestResultReceiver extends ResultReceiver {
     public WeakReference a;
 
     @Override // android.os.ResultReceiver
     public final void onReceiveResult(int i, Bundle bundle) {
-        pn5 pn5Var;
+        on5 on5Var;
         a aVar = (a) this.a.get();
         if (aVar == null || bundle == null) {
             return;
@@ -23,19 +23,19 @@ class MediaControllerCompat$MediaControllerImplApi21$ExtraBinderRequestResultRec
             IBinder binder = bundle.getBinder("android.support.v4.media.session.EXTRA_BINDER");
             int i2 = d.b;
             if (binder == null) {
-                pn5Var = null;
+                on5Var = null;
             } else {
                 IInterface queryLocalInterface = binder.queryLocalInterface("android.support.v4.media.session.IMediaSession");
-                if (queryLocalInterface == null || !(queryLocalInterface instanceof pn5)) {
-                    nn5 nn5Var = new nn5();
-                    nn5Var.a = binder;
-                    pn5Var = nn5Var;
+                if (queryLocalInterface == null || !(queryLocalInterface instanceof on5)) {
+                    mn5 mn5Var = new mn5();
+                    mn5Var.a = binder;
+                    on5Var = mn5Var;
                 } else {
-                    pn5Var = (pn5) queryLocalInterface;
+                    on5Var = (on5) queryLocalInterface;
                 }
             }
-            mediaSessionCompat$Token.b(pn5Var);
-            aVar.e.c(k28.b(bundle));
+            mediaSessionCompat$Token.b(on5Var);
+            aVar.e.c(l28.b(bundle));
             aVar.a();
         }
     }

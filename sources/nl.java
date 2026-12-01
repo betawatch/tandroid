@@ -13,7 +13,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nl implements Runnable {
     public final /* synthetic */ byte a;
@@ -61,7 +61,7 @@ public final /* synthetic */ class nl implements Runnable {
                                     hashSet.remove(Long.valueOf(TLdeserialize.id));
                                 }
                             } catch (Exception e) {
-                                ae4.g(e, true);
+                                zd4.g(e, true);
                             }
                             if (byteBufferValue != null) {
                                 byteBufferValue.reuse();
@@ -76,7 +76,7 @@ public final /* synthetic */ class nl implements Runnable {
                                 ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCustomEmojiDocuments, new pl(rlVar, arrayList3, objArr2 == true ? 1 : 0));
                             }
                         } else {
-                            nr7.f(i).d(new ol(rlVar, arrayList2, hashSet, objArr == true ? 1 : 0));
+                            or7.f(i).d(new ol(rlVar, arrayList2, hashSet, objArr == true ? 1 : 0));
                         }
                         queryFinalized.dispose();
                         break;
@@ -120,7 +120,7 @@ public final /* synthetic */ class nl implements Runnable {
                     executeFast.dispose();
                     break;
                 } catch (SQLiteException e5) {
-                    ae4.g(e5, true);
+                    zd4.g(e5, true);
                 }
         }
     }

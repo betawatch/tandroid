@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class t12 implements ura {
+public final class t12 implements vra {
     public final /* synthetic */ j22 a;
 
     public t12(j22 j22Var) {
         this.a = j22Var;
     }
 
-    @Override // ura
-    public final void L(int i, boolean z) {
+    @Override // vra
+    public final void M(int i, boolean z) {
         j22 j22Var = this.a;
         x12 x12Var = j22Var.H1;
         if (x12Var == j22Var.w1) {

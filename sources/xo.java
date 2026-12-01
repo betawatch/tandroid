@@ -5,7 +5,7 @@ import android.content.IntentFilter;
 import android.util.SparseIntArray;
 import android.view.MenuItem;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class xo {
     public Object a;
@@ -32,22 +32,22 @@ public abstract class xo {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (!(menuItem instanceof wkb)) {
+        if (!(menuItem instanceof xkb)) {
             return menuItem;
         }
-        wkb wkbVar = (wkb) menuItem;
-        uqa uqaVar = (uqa) this.b;
-        if (uqaVar == null) {
-            uqaVar = new uqa(0);
-            this.b = uqaVar;
+        xkb xkbVar = (xkb) menuItem;
+        vqa vqaVar = (vqa) this.b;
+        if (vqaVar == null) {
+            vqaVar = new vqa(0);
+            this.b = vqaVar;
         }
-        MenuItem menuItem2 = (MenuItem) uqaVar.get(wkbVar);
+        MenuItem menuItem2 = (MenuItem) vqaVar.get(xkbVar);
         if (menuItem2 != null) {
             return menuItem2;
         }
-        s57 s57Var = new s57((Context) this.a, wkbVar);
-        ((uqa) this.b).put(wkbVar, s57Var);
-        return s57Var;
+        r57 r57Var = new r57((Context) this.a, xkbVar);
+        ((vqa) this.b).put(xkbVar, r57Var);
+        return r57Var;
     }
 
     public final int g(int i, int i2) {

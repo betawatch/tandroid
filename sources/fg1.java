@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class fg1 implements ol1 {
     public final /* synthetic */ hg1 a;
@@ -34,11 +34,11 @@ public final class fg1 implements ol1 {
             return;
         }
         i = ((e) kg1Var).currentAccount;
-        if (j != bgc.h(i).e()) {
-            Bundle k = sw6.k(j, "user_id");
-            kg1Var.I0(k, j);
+        if (j != dgc.h(i).e()) {
+            Bundle k = rw6.k(j, "user_id");
+            kg1Var.J0(k, j);
             ProfileActivity profileActivity = new ProfileActivity(k, null);
-            profileActivity.x3(0);
+            profileActivity.y3(0);
             kg1Var.presentFragment(profileActivity);
         }
     }
@@ -62,13 +62,13 @@ public final class fg1 implements ol1 {
     public final boolean j0(rl1 rl1Var, float f, float f2) {
         kg1 kg1Var = this.a.n;
         int i = kg1.R0;
-        return kg1Var.L0(rl1Var, 0.0f, 0.0f);
+        return kg1Var.M0(rl1Var, 0.0f, 0.0f);
     }
 
     @Override // ol1
     public final void o(rl1 rl1Var) {
         kg1 kg1Var = this.a.n;
-        a87 messageObject = rl1Var.getMessageObject();
+        z77 messageObject = rl1Var.getMessageObject();
         if (messageObject.D == 22) {
             ki1 ki1Var = new ki1(a());
             ki1Var.m0 = kg1Var;
@@ -76,11 +76,11 @@ public final class fg1 implements ol1 {
             return;
         }
         PhotoViewer.r0().T1(null, kg1Var, null);
-        TLRPC.PhotoSize x = vd4.x(messageObject.p0, 640, false, null, false);
+        TLRPC.PhotoSize x = ud4.x(messageObject.p0, 640, false, null, false);
         if (x == null) {
             PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, kg1Var.D0);
         } else {
-            PhotoViewer.r0().k1(x.location, jq5.i(x, messageObject.k.action.photo), kg1Var.D0);
+            PhotoViewer.r0().k1(x.location, iq5.i(x, messageObject.k.action.photo), kg1Var.D0);
         }
     }
 
@@ -99,7 +99,7 @@ public final class fg1 implements ol1 {
         Object obj = kg1Var.A0.containsKey(tL_chatInviteExported.link) ? kg1Var.A0.get(tL_chatInviteExported.link) : null;
         if (obj != null) {
             if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
-                kg1Var.d1((TLRPC.TL_messages_exportedChatInvite) obj, kg1Var.B0);
+                kg1Var.e1((TLRPC.TL_messages_exportedChatInvite) obj, kg1Var.B0);
                 return;
             } else {
                 et2.u(null, 2131748659, p31.b0(kg1Var), R.raw.linkbroken, 36);

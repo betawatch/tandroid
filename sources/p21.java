@@ -5,19 +5,19 @@ import android.view.MotionEvent;
 import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class p21 extends y89 {
+public final class p21 extends a99 {
     public final /* synthetic */ byte n1 = 0;
     public final /* synthetic */ Object o1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p21(vx2 vx2Var, Context context, int i, ysb ysbVar) {
-        super(4, i, ysbVar, context, null);
+    public p21(vx2 vx2Var, Context context, int i, atb atbVar) {
+        super(4, i, atbVar, context, null);
         this.o1 = vx2Var;
     }
 
-    @Override // y89, android.view.ViewGroup, android.view.View
+    @Override // a99, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         h31 h31Var;
         switch (this.n1) {
@@ -36,7 +36,7 @@ public final class p21 extends y89 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // y89
+    @Override // a99
     public final void g() {
         switch (this.n1) {
             case 1:
@@ -54,7 +54,7 @@ public final class p21 extends y89 {
                     ((WindowManager) vx2Var.w.getSystemService("window")).updateViewLayout(vx2Var.y, vx2Var.x);
                     break;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             default:
@@ -63,7 +63,7 @@ public final class p21 extends y89 {
         }
     }
 
-    @Override // y89
+    @Override // a99
     public final void j() {
         switch (this.n1) {
             case 0:
@@ -77,8 +77,8 @@ public final class p21 extends y89 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p21(s21 s21Var, e eVar, Context context, int i, ysb ysbVar) {
-        super(3, i, ysbVar, context, eVar);
+    public p21(s21 s21Var, e eVar, Context context, int i, atb atbVar) {
+        super(3, i, atbVar, context, eVar);
         this.o1 = s21Var;
     }
 }

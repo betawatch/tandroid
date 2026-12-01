@@ -1,21 +1,32 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class lgd {
-    public final long a;
-    public long b;
-    public long c;
-    public final AtomicInteger d;
-    public final byte e;
+public final class lgd extends c4 {
+    public static final Parcelable.Creator<lgd> CREATOR = new ffd((byte) 14);
+    public final boolean a;
 
-    public lgd(o00 o00Var) {
-        this.e = o00Var.a;
-        long currentTimeMillis = System.currentTimeMillis();
-        this.a = currentTimeMillis;
-        this.b = currentTimeMillis;
-        this.d = new AtomicInteger(1);
+    public lgd(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        return (obj instanceof lgd) && this.a == ((lgd) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        y3f.s(parcel, r);
     }
 }

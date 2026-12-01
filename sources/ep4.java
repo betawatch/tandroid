@@ -1,19 +1,10 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ep4 extends ey2 {
-    public id9 a;
-    public cp4 b;
-    public /* synthetic */ Object c;
-    public int d;
-
-    @Override // ag0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.d |= TLObject.FLAG_31;
-        return rse.b(null, this);
+public abstract class ep4 extends u2 implements p2 {
+    @Override // u2, java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.a instanceof i2;
     }
 }

@@ -1,49 +1,56 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ped extends ned {
-    public static final ped w = new ped(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
+public final class ped extends ug0 {
+    public final /* synthetic */ byte q;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ped(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ped(hcd hcdVar, byte b) {
+        super(z40.a, hcdVar);
+        this.q = b;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        m9f.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult, vg0
+    public final /* bridge */ /* synthetic */ void a(dj9 dj9Var) {
+        a(dj9Var);
     }
 
-    @Override // ned, t9d
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* bridge */ /* synthetic */ dj9 d(Status status) {
+        byte b = this.q;
+        return status;
     }
 
-    @Override // t9d
-    public final int m() {
-        return this.s ? 1 : 0;
-    }
-
-    @Override // t9d
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s ? 1 : 0;
+    @Override // ug0
+    public final void n(s25 s25Var) {
+        switch (this.q) {
+            case 0:
+                jed jedVar = (jed) s25Var;
+                ted tedVar = (ted) jedVar.k();
+                med medVar = new med(this, (byte) 0);
+                GoogleSignInOptions googleSignInOptions = jedVar.F;
+                Parcel e = tedVar.e();
+                int i = ged.a;
+                e.writeStrongBinder(medVar);
+                ged.c(e, googleSignInOptions);
+                tedVar.f(e, or7.m1);
+                break;
+            default:
+                jed jedVar2 = (jed) s25Var;
+                ted tedVar2 = (ted) jedVar2.k();
+                med medVar2 = new med(this, (byte) 1);
+                GoogleSignInOptions googleSignInOptions2 = jedVar2.F;
+                Parcel e2 = tedVar2.e();
+                int i2 = ged.a;
+                e2.writeStrongBinder(medVar2);
+                ged.c(e2, googleSignInOptions2);
+                tedVar2.f(e2, or7.n1);
+                break;
+        }
     }
 }

@@ -1,136 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class n85 extends FrameLayout implements vsb {
-    public static final /* synthetic */ int h = 0;
-    public final fm a;
-    public final ri b;
-    public final FrameLayout.LayoutParams c;
-    public final ysb d;
-    public int e;
-    public boolean f;
+public final /* synthetic */ class n85 implements ed, thc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o85 b;
 
-    public n85(int i, ysb ysbVar, Context context) {
-        super(context);
-        this.e = 32;
-        this.d = ysbVar;
-        aub.h(ctb.e7, ysbVar, this);
-        fm fmVar = new fm(getContext());
-        this.a = fmVar;
-        boolean z = true;
-        fmVar.setTextSize(1, 14.0f);
-        fmVar.setTypeface(gl.o());
-        int i2 = ctb.f7;
-        aub.X(fmVar, i2, ysbVar);
-        fmVar.setGravity((ve6.a0 ? 5 : 3) | 16);
-        float f = i;
-        addView(fmVar, uxe.d(-1, -1.0f, (ve6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
-        ri riVar = new ri(getContext(), z, z, z, (byte) 2);
-        this.b = riVar;
-        riVar.setPadding(gl.M(2.0f), 0, gl.M(2.0f), 0);
-        riVar.b(0.9f, 420L, q53.h);
-        riVar.setTextSize(gl.M(14.0f));
-        aub.U(riVar, i2, ysbVar);
-        riVar.setGravity(ve6.a0 ? 3 : 5);
-        FrameLayout.LayoutParams d = uxe.d(-2, -1.0f, (ve6.a0 ? 3 : 5) | 48, f, 0.0f, f, 0.0f);
-        this.c = d;
-        addView(riVar, d);
-        WeakHashMap weakHashMap = lmc.a;
-        new zlc(R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    public /* synthetic */ n85(o85 o85Var, byte b) {
+        this.a = b;
+        this.b = o85Var;
     }
 
-    public final void a(CharSequence charSequence, View.OnClickListener onClickListener) {
-        ri riVar = this.b;
-        riVar.c(charSequence, true, true);
-        riVar.setOnClickListener(onClickListener);
-        riVar.setVisibility(0);
+    @Override // thc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        hdc hdcVar = (hdc) obj;
+        o85 o85Var = this.b;
+        if (o85Var.c.h(hdcVar)) {
+            return;
+        }
+        int i = hdcVar.d;
+        if (i == 2 || hdcVar.a == 17) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", o85Var.getUserConfig().e());
+            bundle.putInt("chatMode", 5);
+            bundle.putString("quick_reply", "hello");
+            o85Var.presentFragment(new ov1(bundle));
+            return;
+        }
+        if (i == 1) {
+            o85Var.r = !o85Var.r;
+            o85Var.b.g3.O(true);
+            o85Var.Z(true);
+        } else {
+            if (i == 3) {
+                g51 g51Var = o85Var.c;
+                o85Var.s = true;
+                g51Var.h = true;
+                o85Var.b.g3.O(true);
+                o85Var.Z(true);
+                return;
+            }
+            if (i == 4) {
+                g51 g51Var2 = o85Var.c;
+                o85Var.s = false;
+                g51Var2.h = false;
+                o85Var.b.g3.O(true);
+                o85Var.Z(true);
+            }
+        }
     }
 
-    public final void b(CharSequence charSequence, CharSequence charSequence2, View.OnClickListener onClickListener) {
-        this.a.setText(charSequence);
-        ri riVar = this.b;
-        riVar.c(charSequence2, false, true);
-        riVar.setOnClickListener(onClickListener);
-        riVar.setVisibility(0);
-    }
-
-    public CharSequence getText() {
-        return this.a.getText();
-    }
-
-    public TextView getTextView() {
-        return this.a;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(this.e), TLObject.FLAG_30));
-    }
-
-    public void setLayerHeight(int i) {
-        this.e = i;
-        requestLayout();
-    }
-
-    public void setNoBackground(boolean z) {
-        this.f = z;
-        updateColors();
-    }
-
-    public void setRightText(CharSequence charSequence) {
-        ri riVar = this.b;
-        riVar.c(charSequence, true, true);
-        riVar.setVisibility(0);
-    }
-
-    public void setRightTextMargin(int i) {
-        float f = i;
-        int M = gl.M(f);
-        FrameLayout.LayoutParams layoutParams = this.c;
-        layoutParams.leftMargin = M;
-        layoutParams.rightMargin = gl.M(f);
-        this.b.setLayoutParams(layoutParams);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
-        ri riVar = this.b;
-        riVar.setVisibility(8);
-        riVar.setOnClickListener(null);
-    }
-
-    public void setTextColor(int i) {
-        fm fmVar = this.a;
-        ysb ysbVar = this.d;
-        aub.X(fmVar, i, ysbVar);
-        aub.U(this.b, i, ysbVar);
-    }
-
-    @Override // vsb
-    public final void updateColors() {
-        boolean z = this.f;
-        ysb ysbVar = this.d;
-        setBackgroundColor(z ? 0 : ctb.v0(ctb.e7, ysbVar));
-        int i = ctb.f7;
-        this.a.setTextColor(ctb.v0(i, ysbVar));
-        this.b.setTextColor(ctb.v0(i, ysbVar));
-    }
-
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public n85(Context context, ysb ysbVar) {
-        this(16, ysbVar, context);
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        o85 o85Var = this.b;
+        switch (b) {
+            case 0:
+                o85Var.c0();
+                break;
+            default:
+                o85Var.finishFragment();
+                break;
+        }
     }
 }

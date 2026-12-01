@@ -1,39 +1,25 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gsc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jsc b;
+public final class gsc extends View {
+    public wsa a;
+    public boolean b;
 
-    public /* synthetic */ gsc(jsc jscVar, byte b) {
-        this.a = b;
-        this.b = jscVar;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        wsa wsaVar;
+        if (this.b || (wsaVar = this.a) == null) {
+            return;
+        }
+        wsaVar.b(canvas, this);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jsc jscVar = this.b;
-        switch (b) {
-            case 0:
-                jscVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jscVar.invalidate();
-                break;
-            case 1:
-                jscVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                jscVar.invalidate();
-                break;
-            case 2:
-                jscVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                jscVar.invalidate();
-                break;
-            default:
-                jscVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                jscVar.invalidate();
-                break;
-        }
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

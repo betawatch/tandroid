@@ -1,36 +1,25 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import java.util.TimerTask;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class g58 extends View implements vsb {
-    public Paint a;
-    public Paint b;
-    public float c;
+public final class g58 extends TimerTask {
+    public final /* synthetic */ h58 a;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = (int) (getMeasuredWidth() * this.c);
-        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
-        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
+    public g58(h58 h58Var) {
+        this.a = h58Var;
     }
 
-    @Override // vsb
-    public final void updateColors() {
-        try {
-            this.a.setColor(ctb.w0(null, ctb.Xi, false));
-            this.b.setColor(ctb.w0(null, ctb.Yi, false));
-            invalidate();
-        } catch (Exception e) {
-            ae4.g(e, true);
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        h58 h58Var = this.a;
+        if (h58Var.w == null) {
+            return;
         }
-    }
-
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
+        double currentTimeMillis = System.currentTimeMillis();
+        h58Var.E = (int) (h58Var.E - (currentTimeMillis - h58Var.G));
+        h58Var.G = currentTimeMillis;
+        gl.d3(new f58(this, (byte) 1));
     }
 }

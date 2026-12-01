@@ -7,9 +7,9 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nf3 implements vhc, ib9, qi7 {
+public final /* synthetic */ class nf3 implements yhc, jb9, pi7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ sf3 b;
 
@@ -20,11 +20,11 @@ public final /* synthetic */ class nf3 implements vhc, ib9, qi7 {
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x0030  */
     /* JADX WARN: Removed duplicated region for block: B:153:0x018a  */
-    @Override // vhc
+    @Override // yhc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(int i, TLObject tLObject) {
+    public final void c(int i, TLObject tLObject) {
         long j;
         TLRPC.TL_chatBannedRights tL_chatBannedRights;
         byte b = this.a;
@@ -141,16 +141,16 @@ public final /* synthetic */ class nf3 implements vhc, ib9, qi7 {
         }
     }
 
-    @Override // ib9
+    @Override // jb9
     public final boolean f0(View view) {
         return false;
     }
 
-    @Override // ib9
+    @Override // jb9
     public final void h(float f, float f2, int i, View view) {
         boolean z;
         sf3 sf3Var = this.b;
-        fdc G = sf3Var.O1.G(i - 1);
+        hdc G = sf3Var.O1.G(i - 1);
         if (G != null) {
             rf3 rf3Var = sf3Var.b2;
             rf3 rf3Var2 = sf3Var.a2;
@@ -161,7 +161,7 @@ public final /* synthetic */ class nf3 implements vhc, ib9, qi7 {
             if (i2 == 103) {
                 boolean z2 = !sf3Var.g2;
                 sf3Var.g2 = z2;
-                ((ypb) view).setChecked(z2);
+                ((aqb) view).setChecked(z2);
                 return;
             }
             int i3 = G.a;
@@ -192,11 +192,11 @@ public final /* synthetic */ class nf3 implements vhc, ib9, qi7 {
                 if (i3 == 39) {
                     if (G.u) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(sf3Var.getContext());
-                        String M0 = ve6.M0(2131743366, null);
+                        String M0 = ue6.M0(2131743364, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = ve6.M0(2131743365, null);
-                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+                        hdVar.U = ue6.M0(2131743363, null);
+                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
                         hdVar.show();
                         return;
                     }
@@ -273,11 +273,11 @@ public final /* synthetic */ class nf3 implements vhc, ib9, qi7 {
             if (i3 == 35) {
                 if (G.u) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(sf3Var.getContext());
-                    String M02 = ve6.M0(2131743366, null);
+                    String M02 = ue6.M0(2131743364, null);
                     hd hdVar2 = alertDialog$Builder2.a;
                     hdVar2.S = M02;
-                    hdVar2.U = ve6.M0(2131743365, null);
-                    alertDialog$Builder2.j(ve6.M0(2131747550, null), null);
+                    hdVar2.U = ue6.M0(2131743363, null);
+                    alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
                     hdVar2.show();
                     return;
                 }
@@ -320,9 +320,9 @@ public final /* synthetic */ class nf3 implements vhc, ib9, qi7 {
                                     if (i6 >= sf3Var.O1.E.size()) {
                                         break;
                                     }
-                                    fdc G2 = sf3Var.O1.G(i6);
+                                    hdc G2 = sf3Var.O1.G(i6);
                                     if (G2.a == 39 && G2.d == 0) {
-                                        yc9 L = sf3Var.j1.L(i6 + 1);
+                                        zc9 L = sf3Var.j1.L(i6 + 1);
                                         if (L != null) {
                                             View view2 = L.a;
                                             float f3 = -sf3Var.w2;
@@ -360,7 +360,7 @@ public final /* synthetic */ class nf3 implements vhc, ib9, qi7 {
         }
     }
 
-    @Override // qi7
+    @Override // pi7
     public final void run(long j) {
         byte b = this.a;
         sf3 sf3Var = this.b;
@@ -368,21 +368,21 @@ public final /* synthetic */ class nf3 implements vhc, ib9, qi7 {
             case 5:
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
-                    Q.presentFragment(ov1.fa(j));
+                    Q.presentFragment(ov1.ga(j));
                 }
                 sf3Var.dismiss();
                 break;
             default:
                 e Q2 = LaunchActivity.Q();
                 if (Q2 != null) {
-                    Q2.presentFragment(ov1.fa(j));
+                    Q2.presentFragment(ov1.ga(j));
                 }
                 sf3Var.dismiss();
                 break;
         }
     }
 
-    @Override // ib9
+    @Override // jb9
     public final void H(View view, float f, float f2) {
     }
 }

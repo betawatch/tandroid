@@ -2,26 +2,26 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class kl7 {
-    public final s6c a;
-    public final b7c b;
-    public final a7c c;
-    public final ibc d;
+    public final u6c a;
+    public final d7c b;
+    public final c7c c;
+    public final lbc d;
     public final boolean e;
     public final boolean f;
     public int g;
-    public kq4 h;
+    public jq4 h;
 
-    public kl7(s6c s6cVar, b7c b7cVar, a7c a7cVar) {
-        this.a = s6cVar;
-        this.b = b7cVar;
-        this.c = a7cVar;
-        int i = s6cVar.b;
-        kq4 kq4Var = s6cVar.g;
+    public kl7(u6c u6cVar, d7c d7cVar, c7c c7cVar) {
+        this.a = u6cVar;
+        this.b = d7cVar;
+        this.c = c7cVar;
+        int i = u6cVar.b;
+        jq4 jq4Var = u6cVar.g;
         this.e = i == 2;
-        this.f = Objects.equals(kq4Var.t, "application/x-itut-t35");
-        this.d = "audio/true-hd".equals(kq4Var.t) ? new ibc() : null;
+        this.f = Objects.equals(jq4Var.t, "application/x-itut-t35");
+        this.d = "audio/true-hd".equals(jq4Var.t) ? new lbc() : null;
     }
 }

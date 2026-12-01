@@ -2,18 +2,18 @@ package com.google.android.recaptcha.internal;
 
 import android.app.Application;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zzu extends zzg {
     private final zzcz zza;
     private String zzb;
     private ye3 zzc;
-    private final k56 zzd;
+    private final j56 zzd;
 
-    public zzu(zzcz zzczVar, aa9 aa9Var) {
+    public zzu(zzcz zzczVar, ca9 ca9Var) {
         this.zza = zzczVar;
         int i = zzby.zza;
-        this.zzd = xxe.b(zzt.zza);
+        this.zzd = yxe.b(zzt.zza);
     }
 
     public static final /* synthetic */ Application zzl(zzu zzuVar) {
@@ -51,7 +51,7 @@ public final class zzu extends zzg {
         this(null, null, 3, null);
     }
 
-    public zzu(zzcz zzczVar, aa9 aa9Var, int i, sb3 sb3Var) {
-        this(new zzcz(z25.b), null);
+    public zzu(zzcz zzczVar, ca9 ca9Var, int i, sb3 sb3Var) {
+        this(new zzcz(y25.b), null);
     }
 }

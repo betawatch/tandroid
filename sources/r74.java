@@ -1,70 +1,38 @@
 // default package
 
-import android.os.Bundle;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r74 implements fb6, cx4, ru2, NativeLifecycleLock.NativePointerCallable, qu4 {
+public final /* synthetic */ class r74 implements fb6, r27 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ r74(byte b, boolean z) {
-        this.a = b;
-        this.b = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ r74(int i, sk8 sk8Var, sk8 sk8Var2) {
+        this.a = i;
+        this.b = sk8Var;
+        this.c = sk8Var2;
     }
 
-    @Override // qu4
-    public final h31 a(p31 p31Var) {
-        return p31Var.k(this.b);
-    }
-
-    @Override // ru2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        cl8 cl8Var = (cl8) obj;
-        switch (b) {
-            case 3:
-                cl8Var.V(z);
-                break;
-            case 4:
-                cl8Var.o0(z);
-                break;
-            default:
-                cl8Var.v(z);
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$setEnabled$3;
-        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
-        return lambda$setEnabled$3;
-    }
-
-    @Override // cx4
-    public final Object i(Object obj) {
-        Bundle l = et2.l("afterSignup", this.b);
-        mm6 mm6Var = new mm6();
-        mm6Var.s0(l);
-        return mm6Var;
+    @Override // r27
+    public final void a(a07 a07Var, int i) {
+        ((v27) this.b).S(a07Var, i, this.a, (s27) this.c);
     }
 
     @Override // fb6
     public final void invoke(Object obj) {
+        sk8 sk8Var = (sk8) this.b;
+        sk8 sk8Var2 = (sk8) this.c;
+        rk8 rk8Var = (rk8) obj;
         byte b = this.a;
-        boolean z = this.b;
-        pk8 pk8Var = (pk8) obj;
-        switch (b) {
-            case 0:
-                pk8Var.v(z);
-                break;
-            default:
-                pk8Var.i(z);
-                break;
-        }
+        rk8Var.e(b);
+        rk8Var.A(b, sk8Var, sk8Var2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ r74(v27 v27Var, int i, s27 s27Var) {
+        this.b = v27Var;
+        this.a = i;
+        this.c = s27Var;
     }
 }

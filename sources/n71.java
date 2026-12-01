@@ -5,7 +5,7 @@ import java.util.HashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class n71 {
     public final long a;
@@ -32,20 +32,20 @@ public abstract class n71 {
         return false;
     }
 
-    public final void c(int i, Object obj, shc shcVar) {
+    public final void c(int i, Object obj, vhc vhcVar) {
         Pair pair = new Pair(Integer.valueOf(i), obj);
         HashMap hashMap = this.c;
         byte b = 10;
         if (hashMap != null && hashMap.get(pair) != null) {
-            gl.d3(new fv0(this, pair, shcVar, b));
+            gl.d3(new fv0(this, pair, vhcVar, b));
             return;
         }
         HashMap hashMap2 = this.b;
         Object obj2 = hashMap2 == null ? null : hashMap2.get(pair);
         if (obj2 != null && !i(pair)) {
-            shcVar.a(obj2);
+            vhcVar.a(obj2);
         } else {
-            gl.d3(new fv0(this, pair, shcVar, b));
+            gl.d3(new fv0(this, pair, vhcVar, b));
             e(i, obj, new f((Object) this, (Object) pair, obj, i, (byte) 4));
         }
     }
@@ -60,8 +60,8 @@ public abstract class n71 {
         }
     }
 
-    public void e(int i, Object obj, lhc lhcVar) {
-        ((f) lhcVar).a(0L, null);
+    public void e(int i, Object obj, ohc ohcVar) {
+        ((f) ohcVar).a(0L, null);
     }
 
     public void f(int i, Object obj, long j, m71 m71Var) {

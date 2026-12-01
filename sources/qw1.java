@@ -5,9 +5,9 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qw1 implements nhc {
+public final /* synthetic */ class qw1 implements qhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -22,7 +22,7 @@ public final /* synthetic */ class qw1 implements nhc {
         this.e = obj4;
     }
 
-    @Override // nhc
+    @Override // qhc
     public final void a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
         Object obj4 = this.e;
@@ -33,7 +33,7 @@ public final /* synthetic */ class qw1 implements nhc {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
                 boolean[] zArr = (boolean[]) obj6;
-                ssc sscVar = (ssc) obj5;
+                usc uscVar = (usc) obj5;
                 String str = (String) obj4;
                 Boolean bool = (Boolean) obj;
                 Integer num = (Integer) obj2;
@@ -43,25 +43,25 @@ public final /* synthetic */ class qw1 implements nhc {
                 if (!zArr[0]) {
                     zArr[0] = true;
                     chatActivityEnterView.N0 = System.currentTimeMillis();
-                    sscVar.run();
-                    long M2 = chatActivityEnterView.M2(str, new po1(chatActivityEnterView, bool, num, num2, (byte) 4));
+                    uscVar.run();
+                    long N2 = chatActivityEnterView.N2(str, new po1(chatActivityEnterView, bool, num, num2, (byte) 4));
                     chatActivityEnterView.o6 = num.intValue() == 0;
                     gl.r(bw1Var);
-                    gl.e3(bw1Var, M2 + 500);
+                    gl.e3(bw1Var, N2 + 500);
                     break;
                 }
                 break;
             case 1:
                 c cVar = (c) obj7;
-                shc shcVar = (shc) obj6;
+                vhc vhcVar = (vhc) obj6;
                 byte[] bArr = (byte[]) obj5;
-                s55 s55Var = (s55) obj4;
+                r55 r55Var = (r55) obj4;
                 TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 int i2 = cVar.a;
                 if (tL_error == null) {
                     cVar.C0(walletState);
-                    new j65(i2, c.C(), cVar.y()).q(bgc.h(i2).e(), bArr, s55Var, shcVar);
+                    new i65(i2, c.C(), cVar.y()).q(dgc.h(i2).e(), bArr, r55Var, vhcVar);
                     cVar.c0();
                     break;
                 } else if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
@@ -69,22 +69,22 @@ public final /* synthetic */ class qw1 implements nhc {
                     if (str2 == null) {
                         str2 = "NULL_ERROR";
                     }
-                    shcVar.a(str2);
+                    vhcVar.a(str2);
                     break;
                 }
                 break;
             default:
-                vzc vzcVar = (vzc) obj7;
+                xzc xzcVar = (xzc) obj7;
                 c cVar2 = (c) obj6;
                 TLRPC.User user = (TLRPC.User) obj5;
                 String str3 = (String) obj4;
                 String str4 = (String) obj;
-                shc shcVar2 = (shc) obj3;
-                if (!c.b(vzcVar.f, cVar2.y())) {
-                    shcVar2.a("WALLET_CHANGED");
+                vhc vhcVar2 = (vhc) obj3;
+                if (!c.b(xzcVar.f, cVar2.y())) {
+                    vhcVar2.a("WALLET_CHANGED");
                     break;
                 } else {
-                    cVar2.q0(user, str3, 0L, str4, null, vzcVar.e, null, new yv9(vzcVar, shcVar2, (byte) 24), null);
+                    cVar2.q0(user, str3, 0L, str4, null, xzcVar.e, null, new zv9(xzcVar, vhcVar2, (byte) 24), null);
                     break;
                 }
         }

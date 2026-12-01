@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.ImageView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w6 implements View.OnKeyListener {
     public final /* synthetic */ byte a;
@@ -34,7 +34,7 @@ public final /* synthetic */ class w6 implements View.OnKeyListener {
                 ov1Var.getClass();
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
                 if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor.length() == 0) {
-                    ov1Var.Ia();
+                    ov1Var.Ja();
                     break;
                 }
                 break;
@@ -50,27 +50,27 @@ public final /* synthetic */ class w6 implements View.OnKeyListener {
                 }
                 break;
             case 3:
-                ly3 ly3Var = (ly3) obj;
-                if (i == 82 && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 1 && ly3Var.isShowing()) {
-                    ly3Var.dismiss();
+                ky3 ky3Var = (ky3) obj;
+                if (i == 82 && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 1 && ky3Var.isShowing()) {
+                    ky3Var.dismiss();
                     break;
                 }
                 break;
             case 4:
-                j58 j58Var = (j58) obj;
-                if (i == 67 && j58Var.Z[2].length() == 0) {
-                    j58Var.Z[1].requestFocus();
-                    EditTextBoldCursor editTextBoldCursor3 = j58Var.Z[1];
+                l58 l58Var = (l58) obj;
+                if (i == 67 && l58Var.Z[2].length() == 0) {
+                    l58Var.Z[1].requestFocus();
+                    EditTextBoldCursor editTextBoldCursor3 = l58Var.Z[1];
                     editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
-                    j58Var.Z[1].dispatchKeyEvent(keyEvent);
+                    l58Var.Z[1].dispatchKeyEvent(keyEvent);
                     break;
                 }
                 break;
             default:
-                im8 im8Var = (im8) obj;
+                jm8 jm8Var = (jm8) obj;
                 EditTextBoldCursor editTextBoldCursor4 = (EditTextBoldCursor) view;
                 if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor4.length() == 0) {
-                    ImageView imageView2 = im8Var.f;
+                    ImageView imageView2 = jm8Var.f;
                     if (imageView2 != null) {
                         imageView2.callOnClick();
                     }

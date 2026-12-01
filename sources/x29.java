@@ -1,72 +1,100 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class x29 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+public final /* synthetic */ class x29 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z29 b;
 
-    public x29() {
-        a();
+    public /* synthetic */ x29(z29 z29Var, byte b) {
+        this.a = b;
+        this.b = z29Var;
     }
 
-    public final void a() {
-        int M = gl.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, gl.O(4.98f));
-        this.a.lineTo(gl.O(4.95f), gl.O(9.0f));
-        this.a.lineTo(M - gl.O(4.95f), gl.O(9.0f));
-        this.a.lineTo(f, gl.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(gl.O(1.0f));
-        this.c = gl.p;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c != gl.p) {
-            a();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        z29 z29Var = this.b;
+        switch (b) {
+            case 0:
+                z29Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tg3 tg3Var = z29Var.H;
+                if (tg3Var != null) {
+                    tg3Var.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                z29Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tg3 tg3Var2 = z29Var.H;
+                if (tg3Var2 != null) {
+                    tg3Var2.invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                z29Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tg3 tg3Var3 = z29Var.H;
+                if (tg3Var3 != null) {
+                    tg3Var3.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                z29Var.getClass();
+                z29Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                tg3 tg3Var4 = z29Var.H;
+                if (tg3Var4 != null) {
+                    tg3Var4.invalidate();
+                    break;
+                }
+                break;
+            case 4:
+                z29Var.getClass();
+                z29Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z29Var.F = true;
+                tg3 tg3Var5 = z29Var.H;
+                if (tg3Var5 != null) {
+                    tg3Var5.invalidate();
+                    break;
+                }
+                break;
+            case 5:
+                z29Var.getClass();
+                z29Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z29Var.F = false;
+                tg3 tg3Var6 = z29Var.H;
+                if (tg3Var6 != null) {
+                    tg3Var6.invalidate();
+                    break;
+                }
+                break;
+            case 6:
+                z29Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tg3 tg3Var7 = z29Var.H;
+                if (tg3Var7 != null) {
+                    tg3Var7.invalidate();
+                }
+                dm0 dm0Var = z29Var.I;
+                if (dm0Var != null) {
+                    dm0Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                z29Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tg3 tg3Var8 = z29Var.H;
+                if (tg3Var8 != null) {
+                    tg3Var8.invalidate();
+                }
+                dm0 dm0Var2 = z29Var.I;
+                if (dm0Var2 != null) {
+                    dm0Var2.invalidate();
+                    break;
+                }
+                break;
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(gl.O(7.56f), gl.O(8.0f), gl.M(18.0f) - gl.O(7.56f), gl.O(11.1f), paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return gl.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return gl.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

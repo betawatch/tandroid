@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ao2 implements hu4 {
+public final /* synthetic */ class ao2 implements gu4 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ ao2(byte b) {
         this.a = b;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final Object invoke(Object obj, Object obj2) {
         bo2 bo2Var;
         switch (this.a) {
@@ -28,8 +28,8 @@ public final /* synthetic */ class ao2 implements hu4 {
                 qy2Var.getClass();
                 oy2Var2.getClass();
                 qy2 minusKey = qy2Var.minusKey(oy2Var2.getKey());
-                d44 d44Var = d44.a;
-                if (minusKey == d44Var) {
+                c44 c44Var = c44.a;
+                if (minusKey == c44Var) {
                     return oy2Var2;
                 }
                 tk2 tk2Var = tk2.b;
@@ -38,7 +38,7 @@ public final /* synthetic */ class ao2 implements hu4 {
                     bo2Var = new bo2(oy2Var2, minusKey);
                 } else {
                     qy2 minusKey2 = minusKey.minusKey(tk2Var);
-                    if (minusKey2 == d44Var) {
+                    if (minusKey2 == c44Var) {
                         return new bo2(ty2Var, oy2Var2);
                     }
                     bo2Var = new bo2(ty2Var, new bo2(oy2Var2, minusKey2));
@@ -58,10 +58,10 @@ public final /* synthetic */ class ao2 implements hu4 {
                 if (obj == null) {
                     return null;
                 }
-                kic.d();
+                nic.d();
                 return null;
             default:
-                return (hwb) obj;
+                return (jwb) obj;
         }
     }
 }

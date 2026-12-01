@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hw9 extends qp6 {
-    @Override // qp6, wp6
-    public final cb3 M(tp6 tp6Var, kq4 kq4Var, kq4 kq4Var2, boolean z) {
-        cb3 M = super.M(tp6Var, kq4Var, kq4Var2, z);
-        return M.d == 1 ? new cb3(tp6Var.a, kq4Var, kq4Var2, 3, 0) : M;
+public final class hw9 extends xq4 {
+    @Override // xq4, c7c
+    public final void g(jq4 jq4Var) {
+        iq4 a = jq4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = TLObject.FLAG_13;
+        super.g(new jq4(a));
     }
 }

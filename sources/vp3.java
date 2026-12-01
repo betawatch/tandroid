@@ -1,36 +1,50 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.io.EOFException;
+import org.telegram.tgnet.TLObject;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class vp3 implements Executor {
-    public static final vp3 a;
-    public static final /* synthetic */ vp3[] b;
+public final class vp3 implements c7c {
+    public final byte[] a = new byte[TLObject.FLAG_12];
 
-    static {
-        vp3 vp3Var = new vp3("INSTANCE", 0);
-        a = vp3Var;
-        b = new vp3[]{vp3Var};
+    @Override // c7c
+    public final void b(n28 n28Var, int i, int i2) {
+        n28Var.O(i);
     }
 
-    public static vp3 valueOf(String str) {
-        return (vp3) Enum.valueOf(vp3.class, str);
+    @Override // c7c
+    public final int c(f83 f83Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = f83Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read != -1) {
+            return read;
+        }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
     }
 
-    public static vp3[] values() {
-        return (vp3[]) b.clone();
+    @Override // c7c
+    public final /* synthetic */ void e(int i, n28 n28Var) {
+        psb.b(this, n28Var, i);
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    @Override // c7c
+    public final int f(f83 f83Var, int i, boolean z) {
+        return c(f83Var, i, z);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "DirectExecutor";
+    @Override // c7c
+    public final void d(long j) {
+    }
+
+    @Override // c7c
+    public final void g(jq4 jq4Var) {
+    }
+
+    @Override // c7c
+    public final void a(long j, int i, int i2, int i3, b7c b7cVar) {
     }
 }

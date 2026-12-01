@@ -1,44 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class q39 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final /* synthetic */ h49 c;
+public final class q39 extends ub9 {
+    public yz2 f3;
+    public f49 g3;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q39(h49 h49Var, Context context) {
-        super(context);
-        this.c = h49Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(h49Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(gl.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, uxe.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(gl.o());
-        textView2.setGravity(17);
-        textView2.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
-        textView2.setText(ve6.M0(2131743523, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(gl.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new gs8(this, (byte) 5));
-        addView(textView2, uxe.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+    @Override // ub9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        if (this.g3 != null) {
+            canvas2 = canvas;
+            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+        } else {
+            canvas2 = canvas;
+            i = -1;
+        }
+        yz2 yz2Var = this.f3;
+        if (yz2Var != null) {
+            yz2Var.x(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        f49 f49Var = this.g3;
+        if (f49Var != null) {
+            f49Var.x(canvas2);
+            canvas2.restoreToCount(i);
+        }
     }
 }

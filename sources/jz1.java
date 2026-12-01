@@ -19,7 +19,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class jz1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,25 +27,25 @@ public final class jz1 implements Runnable {
     public Object c;
     public Object d;
 
-    public /* synthetic */ jz1(nbf nbfVar, pob pobVar, String str) {
+    public /* synthetic */ jz1(obf obfVar, qob qobVar, String str) {
         this.a = (byte) 9;
-        this.b = nbfVar;
-        this.c = pobVar;
+        this.b = obfVar;
+        this.c = qobVar;
         this.d = str;
     }
 
     private final void a() {
-        oe9 oe9Var;
-        dpd dpdVar = (dpd) this.b;
-        HashMap hashMap = dpdVar.c.D;
+        pe9 pe9Var;
+        epd epdVar = (epd) this.b;
+        HashMap hashMap = epdVar.c.D;
         String str = (String) this.c;
         synchronized (hashMap) {
-            oe9Var = (oe9) dpdVar.c.D.get(str);
+            pe9Var = (pe9) epdVar.c.D.get(str);
         }
-        if (oe9Var != null) {
-            oe9Var.o((String) this.d);
+        if (pe9Var != null) {
+            pe9Var.o((String) this.d);
         } else {
-            kpd.H.b("Discarded message for unknown namespace '%s'", str);
+            lpd.H.b("Discarded message for unknown namespace '%s'", str);
         }
     }
 
@@ -77,14 +77,14 @@ public final class jz1 implements Runnable {
             }
             Context context = (Context) this.b;
             bundle.putBoolean("supports_message_handled", true);
-            pqf t = pqf.t(context);
+            qqf t = qqf.t(context);
             synchronized (t) {
                 i = t.a;
                 t.a = i + 1;
             }
-            u = t.u(new llf(i, 2, bundle, (byte) 0));
+            u = t.u(new mlf(i, 2, bundle, (byte) 0));
         }
-        u.addOnCompleteListener(up3.e, new nsd((CountDownLatch) this.d, b));
+        u.addOnCompleteListener(tp3.e, new osd((CountDownLatch) this.d, b));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:6:0x0024, code lost:
@@ -96,28 +96,28 @@ public final class jz1 implements Runnable {
     */
     private final void c() {
         String str;
-        rpf rpfVar;
-        nbf nbfVar = (nbf) this.b;
-        pob pobVar = (pob) this.c;
-        dwe dweVar = dwe.b;
+        spf spfVar;
+        obf obfVar = (obf) this.b;
+        qob qobVar = (qob) this.c;
+        ewe eweVar = ewe.b;
         String str2 = (String) this.d;
-        mxd mxdVar = (mxd) pobVar.b;
-        mxdVar.c = dweVar;
-        x6f x6fVar = (x6f) mxdVar.b;
-        if (x6fVar != null) {
-            str = x6fVar.d;
-            int i = n3e.a;
+        nxd nxdVar = (nxd) qobVar.b;
+        nxdVar.c = eweVar;
+        y6f y6fVar = (y6f) nxdVar.b;
+        if (y6fVar != null) {
+            str = y6fVar.d;
+            int i = o3e.a;
             if (str != null) {
             }
         }
         str = "NA";
-        y2f y2fVar = new y2f();
-        y2fVar.a = nbfVar.a;
-        y2fVar.b = nbfVar.b;
-        synchronized (nbf.class) {
-            rpfVar = nbf.j;
-            if (rpfVar == null) {
-                xe6 a = t4e.a(Resources.getSystem().getConfiguration());
+        z2f z2fVar = new z2f();
+        z2fVar.a = obfVar.a;
+        z2fVar.b = obfVar.b;
+        synchronized (obf.class) {
+            spfVar = obf.j;
+            if (spfVar == null) {
+                we6 a = u4e.a(Resources.getSystem().getConfiguration());
                 Object[] objArr = new Object[4];
                 int i2 = 0;
                 int i3 = 0;
@@ -142,25 +142,25 @@ public final class jz1 implements Runnable {
                     i2++;
                     i3 = i4;
                 }
-                bdf bdfVar = nhf.f;
-                rpfVar = i3 == 0 ? rpf.r : new rpf(i3, objArr);
-                nbf.j = rpfVar;
+                cdf cdfVar = ohf.f;
+                spfVar = i3 == 0 ? spf.r : new spf(i3, objArr);
+                obf.j = spfVar;
             }
         }
-        y2fVar.k = rpfVar;
-        y2fVar.g = Boolean.TRUE;
-        y2fVar.d = str;
-        y2fVar.c = str2;
-        y2fVar.e = nbfVar.f.isSuccessful() ? (String) nbfVar.f.getResult() : nbfVar.d.a();
-        y2fVar.i = 10;
-        y2fVar.j = Integer.valueOf(nbfVar.h);
-        pobVar.c = y2fVar;
-        nbfVar.c.a(pobVar);
+        z2fVar.k = spfVar;
+        z2fVar.g = Boolean.TRUE;
+        z2fVar.d = str;
+        z2fVar.c = str2;
+        z2fVar.e = obfVar.f.isSuccessful() ? (String) obfVar.f.getResult() : obfVar.d.a();
+        z2fVar.i = 10;
+        z2fVar.j = Integer.valueOf(obfVar.h);
+        qobVar.c = z2fVar;
+        obfVar.c.a(qobVar);
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        oe9 oe9Var;
+        pe9 pe9Var;
         Object obj = null;
         switch (this.a) {
             case 0:
@@ -184,14 +184,14 @@ public final class jz1 implements Runnable {
                 }
             case 2:
                 try {
-                    obj = ((xp4) this.b).call();
+                    obj = ((wp4) this.b).call();
                 } catch (Exception unused2) {
                 }
-                ((Handler) this.d).post(new wu4(this.c, obj, (byte) 10));
+                ((Handler) this.d).post(new vu4(this.c, obj, (byte) 10));
                 return;
             case 3:
-                kpa kpaVar = (kpa) this.d;
-                kpaVar.d.c.remove((String) this.b);
+                lpa lpaVar = (lpa) this.d;
+                lpaVar.d.c.remove((String) this.b);
                 ni9 ni9Var = (ni9) this.c;
                 if (ni9Var.a instanceof u3) {
                     return;
@@ -200,27 +200,27 @@ public final class jz1 implements Runnable {
                     ni9Var.get();
                     return;
                 } catch (Exception e) {
-                    kpaVar.c.l(e);
+                    lpaVar.c.l(e);
                     return;
                 }
             case 4:
-                f66 f66Var = (f66) this.b;
-                dj8 dj8Var = (dj8) this.d;
-                if (dj8Var.a > 0) {
-                    Bundle bundle = (Bundle) dj8Var.c;
-                    f66Var.onCreate(bundle != null ? bundle.getBundle((String) this.c) : null);
+                e66 e66Var = (e66) this.b;
+                fj8 fj8Var = (fj8) this.d;
+                if (fj8Var.a > 0) {
+                    Bundle bundle = (Bundle) fj8Var.c;
+                    e66Var.onCreate(bundle != null ? bundle.getBundle((String) this.c) : null);
                 }
-                if (dj8Var.a >= 2) {
-                    f66Var.onStart();
+                if (fj8Var.a >= 2) {
+                    e66Var.onStart();
                 }
-                if (dj8Var.a >= 3) {
-                    f66Var.onResume();
+                if (fj8Var.a >= 3) {
+                    e66Var.onResume();
                 }
-                if (dj8Var.a >= 4) {
-                    f66Var.onStop();
+                if (fj8Var.a >= 4) {
+                    e66Var.onStop();
                 }
-                if (dj8Var.a >= 5) {
-                    f66Var.onDestroy();
+                if (fj8Var.a >= 5) {
+                    e66Var.onDestroy();
                     return;
                 }
                 return;
@@ -228,7 +228,7 @@ public final class jz1 implements Runnable {
                 a();
                 return;
             case 6:
-                super/*fi0*/.c((qu8) this.c, (ng0) this.d);
+                super/*fi0*/.c((ru8) this.c, (ng0) this.d);
                 return;
             case 7:
                 super/*fi0*/.a((pu2) this.c, (qu2) this.d);
@@ -240,14 +240,14 @@ public final class jz1 implements Runnable {
                 c();
                 return;
             default:
-                synchronized (((frf) this.b).I) {
-                    oe9Var = (oe9) ((frf) this.b).I.get((String) this.c);
+                synchronized (((grf) this.b).I) {
+                    pe9Var = (pe9) ((grf) this.b).I.get((String) this.c);
                 }
-                if (oe9Var != null) {
-                    oe9Var.o((String) this.d);
+                if (pe9Var != null) {
+                    pe9Var.o((String) this.d);
                     return;
                 } else {
-                    frf.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
+                    grf.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
                     return;
                 }
         }

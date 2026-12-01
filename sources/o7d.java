@@ -1,37 +1,47 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class o7d {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+public final class o7d extends p7d {
+    public final WindowInsetsAnimation e;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public o7d(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+    public o7d(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    public long a() {
-        return this.d;
+    public static kt5 e(WindowInsetsAnimation.Bounds bounds) {
+        return kt5.c(bounds.getUpperBound());
     }
 
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        return interpolator != null ? interpolator.getInterpolation(f) : f;
+    public static kt5 f(WindowInsetsAnimation.Bounds bounds) {
+        return kt5.c(bounds.getLowerBound());
     }
 
-    public int c() {
-        return this.a;
+    public static void g(FrameLayout frameLayout, d7d d7dVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new n7d(d7dVar));
     }
 
-    public void d(float f) {
-        this.b = f;
+    @Override // p7d
+    public final long a() {
+        return this.e.getDurationMillis();
+    }
+
+    @Override // p7d
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override // p7d
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override // p7d
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

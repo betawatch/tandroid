@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class h82 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,13 +24,13 @@ public final /* synthetic */ class h82 implements Runnable {
         w82 w82Var = this.b;
         switch (b) {
             case 0:
-                hn9 hn9Var = w82Var.K;
-                View I1 = hn9Var.I1(xk0Var);
-                if (!(I1 instanceof yn9)) {
-                    hn9Var.g3.O(false);
+                in9 in9Var = w82Var.K;
+                View I1 = in9Var.I1(xk0Var);
+                if (!(I1 instanceof zn9)) {
+                    in9Var.g3.O(false);
                     break;
                 } else {
-                    ((yn9) I1).g(xk0Var, hn9Var.getMapDelegate());
+                    ((zn9) I1).g(xk0Var, in9Var.getMapDelegate());
                     break;
                 }
             case 1:
@@ -49,18 +49,18 @@ public final /* synthetic */ class h82 implements Runnable {
                 w82Var.K.e5(xk0Var, new TL_iv.pageBlockParagraph());
                 break;
             case 6:
-                hn9 hn9Var2 = w82Var.K;
-                ArrayList arrayList = hn9.A4;
+                in9 in9Var2 = w82Var.K;
+                ArrayList arrayList = in9.A4;
                 TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
                 pageblockblockquote.caption = new TL_iv.textEmpty();
-                hn9Var2.d5(this.c, pageblockblockquote, 0, 0, false, false);
+                in9Var2.d5(this.c, pageblockblockquote, 0, 0, false, false);
                 break;
             case 7:
-                hn9 hn9Var3 = w82Var.K;
-                ArrayList arrayList2 = hn9.A4;
+                in9 in9Var3 = w82Var.K;
+                ArrayList arrayList2 = in9.A4;
                 TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
                 pageblockpullquote.caption = new TL_iv.textEmpty();
-                hn9Var3.d5(this.c, pageblockpullquote, 0, 0, false, false);
+                in9Var3.d5(this.c, pageblockpullquote, 0, 0, false, false);
                 break;
             case 8:
                 w82Var.K.e5(xk0Var, new TL_iv.pageBlockPreformatted());

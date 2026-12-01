@@ -1,20 +1,22 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Vector;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class r58 {
-    public double a;
-    public Vector b;
-    public int c;
-    public float d;
-    public h11 e;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class r58 extends TwoStepVerificationActivity {
+    public final /* synthetic */ k44 e0;
 
-    public r58(kl8[] kl8VarArr) {
-        Vector vector = new Vector();
-        this.b = vector;
-        vector.addAll(Arrays.asList(kl8VarArr));
+    public r58(k44 k44Var) {
+        this.e0 = k44Var;
+    }
+
+    @Override // org.telegram.ui.TwoStepVerificationActivity, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        k44 k44Var = this.e0;
+        if ((((lj4) k44Var.c) != null || ((v45) k44Var.d) != null) && !k44Var.b) {
+            k44Var.f();
+        }
+        super.onFragmentDestroy();
     }
 }

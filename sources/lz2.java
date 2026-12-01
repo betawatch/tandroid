@@ -17,9 +17,9 @@ import java.util.Iterator;
 import java.util.Locale;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class lz2 extends ob9 {
+public final class lz2 extends pb9 {
     public final Context r;
     public final HashMap s = new HashMap();
     public final ArrayList w = new ArrayList();
@@ -70,11 +70,11 @@ public final class lz2 extends ob9 {
                 bufferedReader.close();
                 open.close();
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         }
         if (Build.VERSION.SDK_INT >= 24) {
-            Collator collator = Collator.getInstance(ve6.D0().y != null ? ve6.D0().y : Locale.getDefault());
+            Collator collator = Collator.getInstance(ue6.D0().y != null ? ue6.D0().y : Locale.getDefault());
             Objects.requireNonNull(collator);
             saVar = new vn0(collator, (byte) 0);
         } else {
@@ -87,7 +87,7 @@ public final class lz2 extends ob9 {
         }
     }
 
-    @Override // bb9
+    @Override // cb9
     public final String F(int i) {
         int S = S(i);
         ArrayList arrayList = this.w;
@@ -97,54 +97,54 @@ public final class lz2 extends ob9 {
         return (String) arrayList.get(S);
     }
 
-    @Override // bb9
-    public final void G(tb9 tb9Var, float f, int[] iArr) {
+    @Override // cb9
+    public final void G(ub9 ub9Var, float f, int[] iArr) {
         iArr[0] = (int) (b() * f);
         iArr[1] = 0;
     }
 
-    @Override // ob9
+    @Override // pb9
     public final int M(int i) {
         ArrayList arrayList = this.w;
         int size = ((ArrayList) this.s.get(arrayList.get(i))).size();
         return i != arrayList.size() + (-1) ? size + 1 : size;
     }
 
-    @Override // ob9
+    @Override // pb9
     public final int P(int i, int i2) {
         return i2 < ((ArrayList) this.s.get(this.w.get(i))).size() ? 0 : 1;
     }
 
-    @Override // ob9
+    @Override // pb9
     public final int R() {
         return this.w.size();
     }
 
-    @Override // ob9
+    @Override // pb9
     public final View T(int i, View view) {
         return null;
     }
 
-    @Override // ob9
-    public final boolean V(int i, int i2, yc9 yc9Var) {
+    @Override // pb9
+    public final boolean V(int i, int i2, zc9 zc9Var) {
         return i2 < ((ArrayList) this.s.get(this.w.get(i))).size();
     }
 
-    @Override // ob9
-    public final void W(int i, int i2, yc9 yc9Var) {
-        if (yc9Var.f == 0) {
+    @Override // pb9
+    public final void W(int i, int i2, zc9 zc9Var) {
+        if (zc9Var.f == 0) {
             kz2 kz2Var = (kz2) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
-            trb trbVar = (trb) yc9Var.a;
+            vrb vrbVar = (vrb) zc9Var.a;
             String str = null;
-            CharSequence m = zw3.m(oz2.Z(kz2Var), trbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+            CharSequence m = yw3.m(oz2.a0(kz2Var), vrbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
             if (this.x.h) {
                 str = "+" + kz2Var.c;
             }
-            trbVar.c(m, str, false, false);
+            vrbVar.c(m, str, false, false);
         }
     }
 
-    @Override // ob9
+    @Override // pb9
     /* renamed from: Y, reason: merged with bridge method [inline-methods] */
     public final kz2 O(int i, int i2) {
         if (i >= 0) {
@@ -159,16 +159,16 @@ public final class lz2 extends ob9 {
         return null;
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        View Y;
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        View Z;
         Context context = this.r;
         if (i != 0) {
-            Y = new oq3(context, null);
-            Y.setPadding(gl.M(24.0f), gl.M(8.0f), gl.M(24.0f), gl.M(8.0f));
+            Z = new nq3(context, null);
+            Z.setPadding(gl.M(24.0f), gl.M(8.0f), gl.M(24.0f), gl.M(8.0f));
         } else {
-            Y = oz2.Y(context);
+            Z = oz2.Z(context);
         }
-        return new db9(Y);
+        return new eb9(Z);
     }
 }

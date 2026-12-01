@@ -1,51 +1,61 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class e1a implements TextView.OnEditorActionListener {
-    public final /* synthetic */ d1a a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TLRPC.Reaction c;
-    public final /* synthetic */ hd[] d;
-    public final /* synthetic */ View e;
+public final class e1a extends EditTextBoldCursor {
+    public final kl N1;
+    public int O1;
+    public final gn P1;
+    public final /* synthetic */ atb Q1;
 
-    public e1a(d1a d1aVar, int i, TLRPC.Reaction reaction, hd[] hdVarArr, View view) {
-        this.a = d1aVar;
-        this.b = i;
-        this.c = reaction;
-        this.d = hdVarArr;
-        this.e = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e1a(Context context, atb atbVar) {
+        super(context);
+        this.Q1 = atbVar;
+        this.N1 = new kl(this);
+        gn gnVar = new gn(false, true, true);
+        this.P1 = gnVar;
+        gnVar.n(0.2f, 160L, q53.h);
+        gnVar.w(gl.M(15.33f));
+        gnVar.setCallback(this);
+        gnVar.b = 5;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.N1.a(etb.v0(this.O1 < 0 ? etb.p7 : etb.P5, this.Q1), false);
+        gn gnVar = this.P1;
+        gnVar.u(a);
+        gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        gnVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), TLObject.FLAG_30));
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, jv3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        gn gnVar = this.P1;
+        if (gnVar != null) {
+            this.O1 = 12 - charSequence.length();
+            gnVar.a();
+            gnVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
         }
-        d1a d1aVar = this.a;
-        String obj = d1aVar.getText().toString();
-        if (obj.length() > 12) {
-            gl.A3(d1aVar);
-            return true;
-        }
-        fg7.s1(this.b).w4(m99.d(this.c), obj);
-        hd[] hdVarArr = this.d;
-        hd hdVar = hdVarArr[0];
-        if (hdVar != null) {
-            hdVar.dismiss();
-        }
-        if (hdVarArr[0] == j1a.I) {
-            j1a.I = null;
-        }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.P1 || super.verifyDrawable(drawable);
     }
 }

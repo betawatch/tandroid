@@ -1,87 +1,57 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class w8a extends hnc {
-    public boolean x0;
-    public final /* synthetic */ b9a y0;
-    public final /* synthetic */ b9a z0;
+public final class w8a extends d8a {
+    public final /* synthetic */ ohb O;
+    public final /* synthetic */ c9a P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w8a(b9a b9aVar, Context context) {
+    public w8a(c9a c9aVar, ohb ohbVar, Context context) {
         super(context);
-        this.z0 = b9aVar;
-        this.y0 = b9aVar;
+        this.P = c9aVar;
+        this.O = ohbVar;
+        this.x = -1;
+        this.F = new ArrayList();
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.J = new GestureDetector(new b8a(this));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, yn2.o(-16777216, or7.p2)});
     }
 
-    public final boolean A(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
+    @Override // d8a
+    public final void b(int i) {
+        khb khbVar;
+        c9a c9aVar = this.P;
+        x8a x8aVar = c9aVar.F;
+        if (c9aVar.x) {
+            return;
         }
-        if (this.x0 && this.y0.y <= 0) {
+        if (x8aVar.getCurrentItem() != i) {
             try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception unused) {
+                x8aVar.x(i, false);
+            } catch (Throwable th) {
+                zd4.g(th, true);
+                x8aVar.getAdapter().g();
+                x8aVar.x(i, false);
             }
         }
-        return false;
-    }
-
-    public final boolean B(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
+        ohb ohbVar = this.O;
+        if (ohbVar.O0 == null || (khbVar = ohbVar.u0) == null) {
+            return;
         }
-        if (!this.x0 || this.y0.y > 0) {
-            return false;
+        if (i < 10) {
+            khbVar.j(false);
+        } else if (i >= this.F.size() - 10) {
+            ohbVar.u0.j(true);
         }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float y = motionEvent.getY();
-        currentTopOffset = this.z0.getCurrentTopOffset();
-        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // hnc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        b9a b9aVar = this.z0;
-        currentTopOffset = b9aVar.getCurrentTopOffset();
-        if (y < currentTopOffset) {
-            return false;
-        }
-        currentTopOffset2 = b9aVar.getCurrentTopOffset();
-        if (Math.abs(currentTopOffset2 - b9aVar.d) > gl.M(1.0f)) {
-            return false;
-        }
-        return A(motionEvent);
-    }
-
-    @Override // hnc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        b9a b9aVar = this.z0;
-        currentTopOffset = b9aVar.getCurrentTopOffset();
-        if (y < currentTopOffset) {
-            return false;
-        }
-        currentTopOffset2 = b9aVar.getCurrentTopOffset();
-        if (Math.abs(currentTopOffset2 - b9aVar.d) > gl.M(1.0f)) {
-            return false;
-        }
-        return B(motionEvent);
     }
 }

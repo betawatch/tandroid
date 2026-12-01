@@ -9,7 +9,7 @@ import android.text.Editable;
 import android.text.TextUtils;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class d {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -41,20 +41,20 @@ public final class d {
         if (ix1Var != null) {
             ix1Var.invalidate();
         }
-        chatActivityEnterView.z2(chatActivityEnterView.l7);
-        io3 io3Var = chatActivityEnterView.j1;
-        boolean z = io3Var != null && io3Var.q();
+        chatActivityEnterView.A2(chatActivityEnterView.l7);
+        ho3 ho3Var = chatActivityEnterView.j1;
+        boolean z = ho3Var != null && ho3Var.q();
         iy1 iy1Var = chatActivityEnterView.F0;
         Editable text = iy1Var == null ? null : iy1Var.getText();
         iy1 iy1Var2 = chatActivityEnterView.F0;
-        chatActivityEnterView.k2((iy1Var2 == null || iy1Var2.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) ? false : true);
+        chatActivityEnterView.l2((iy1Var2 == null || iy1Var2.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) ? false : true);
         chatActivityEnterView.w6 = z;
         ov1 ov1Var = chatActivityEnterView.E3;
         if (ov1Var != null) {
-            ov1Var.bd();
-            ckb ckbVar = ov1Var.s1;
-            if (ckbVar != null) {
-                ckbVar.e();
+            ov1Var.cd();
+            dkb dkbVar = ov1Var.s1;
+            if (dkbVar != null) {
+                dkbVar.e();
             }
         }
     }
@@ -63,7 +63,7 @@ public final class d {
         ChatActivityEnterView chatActivityEnterView = this.a;
         ix1 ix1Var = chatActivityEnterView.R0;
         SparseArray sparseArray = chatActivityEnterView.C1;
-        int i2 = ctb.Nl;
+        int i2 = etb.Nl;
         int i3 = ChatActivityEnterView.X7;
         int J0 = chatActivityEnterView.J0(i2);
         if (f <= 0.004f) {
@@ -105,12 +105,12 @@ public final class d {
         chatActivityEnterView.y1 = f;
         if (f >= 1.0f || f <= 0.0f) {
             Editable text = chatActivityEnterView.F0.getText();
-            chatActivityEnterView.d2((chatActivityEnterView.F0.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) ? false : true);
+            chatActivityEnterView.e2((chatActivityEnterView.F0.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) ? false : true);
         }
-        chatActivityEnterView.x2();
-        qtb qtbVar = chatActivityEnterView.e2;
-        if (qtbVar != null) {
-            qtbVar.invalidate();
+        chatActivityEnterView.y2();
+        stb stbVar = chatActivityEnterView.e2;
+        if (stbVar != null) {
+            stbVar.invalidate();
         }
         kx1 kx1Var = chatActivityEnterView.g2;
         if (kx1Var != null) {

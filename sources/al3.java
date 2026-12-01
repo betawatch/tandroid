@@ -9,7 +9,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class al3 extends View {
     public final Paint a;
@@ -34,7 +34,7 @@ public final class al3 extends View {
         if (this.d != i) {
             this.d = i;
             int alpha = Color.alpha(i);
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{yn2.o(i, (alpha * nr7.H3) / nr7.d4), yn2.o(i, (alpha * nr7.V2) / nr7.d4), yn2.o(i, (alpha * nr7.Z1) / nr7.d4), yn2.o(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
+            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{yn2.o(i, (alpha * or7.H3) / or7.d4), yn2.o(i, (alpha * or7.V2) / or7.d4), yn2.o(i, (alpha * or7.Z1) / or7.d4), yn2.o(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
             this.c = linearGradient;
             this.a.setShader(linearGradient);
             this.c.setLocalMatrix(this.b);

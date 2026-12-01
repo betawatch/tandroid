@@ -24,11 +24,11 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class u92 extends e implements jr7 {
+public final class u92 extends e implements kr7 {
     public final Paint E;
-    public tec F;
+    public vec F;
     public final ArrayList G;
     public final ArrayList H;
     public final LinkedHashMap I;
@@ -55,12 +55,12 @@ public final class u92 extends e implements jr7 {
     public final m92 b0;
     public yc c;
     public td0 d;
-    public zpb e;
-    public lqb f;
+    public bqb e;
+    public nqb f;
     public r92 h;
-    public asa n;
-    public zpb r;
-    public pfc s;
+    public bsa n;
+    public bqb r;
+    public rfc s;
     public FrameLayout w;
     public ImageView x;
     public int y;
@@ -82,12 +82,12 @@ public final class u92 extends e implements jr7 {
         this.S = chatFull;
     }
 
-    public final void a0(View view, boolean z) {
+    public final void b0(View view, boolean z) {
         this.G.add(view);
         this.H.add(Boolean.valueOf(z));
     }
 
-    public final void b0(gm gmVar) {
+    public final void c0(gm gmVar) {
         Editable text = this.h.getText();
         Layout layout = this.h.getLayout();
         int lineForOffset = layout.getLineForOffset(text.getSpanStart(gmVar)) + 1;
@@ -99,73 +99,9 @@ public final class u92 extends e implements jr7 {
         }
     }
 
-    public final boolean c0(boolean z) {
-        final byte b = 1;
-        boolean z2 = !this.I.keySet().equals(this.K.keySet());
-        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.X;
-        final byte b2 = 0;
-        if (tL_premium_boostsStatus != null && tL_premium_boostsStatus.level < this.Y) {
-            z2 = false;
-        }
-        if (this.M != this.a) {
-            z2 = true;
-        }
-        if (z && z2) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = ve6.M0(2131743482, "UnsavedChanges");
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.S = M0;
-            hdVar.U = ve6.M0(2131746126, "ReactionApplyChangesDialog");
-            alertDialog$Builder.j(ve6.M0(2131754201, "ApplyTheme"), new ed(this) { // from class: l92
-                public final /* synthetic */ u92 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ed
-                public final void r(hd hdVar2, int i) {
-                    byte b3 = b2;
-                    u92 u92Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            u92Var.s.performClick();
-                            break;
-                        default:
-                            u92Var.finishFragment();
-                            break;
-                    }
-                }
-            });
-            alertDialog$Builder.g(ve6.M0(2131751363, null), new ed(this) { // from class: l92
-                public final /* synthetic */ u92 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ed
-                public final void r(hd hdVar2, int i) {
-                    byte b3 = b;
-                    u92 u92Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            u92Var.s.performClick();
-                            break;
-                        default:
-                            u92Var.finishFragment();
-                            break;
-                    }
-                }
-            });
-            alertDialog$Builder.o();
-        }
-        return z2;
-    }
-
     @Override // org.telegram.ui.ActionBar.e
     public final boolean canBeginSlide() {
-        if (c0(true)) {
+        if (d0(true)) {
             return false;
         }
         return super.canBeginSlide();
@@ -191,24 +127,24 @@ public final class u92 extends e implements jr7 {
         SpannableStringBuilder spannableStringBuilder3;
         setHasOwnBackground(true);
         TLRPC.Document document = null;
-        this.simpleActionBar.setTitle(ve6.M0(2131746106, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131746104, null));
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 23));
         final byte b = 0;
-        tec tecVar = new tec(this, new o92(this, b), null, null);
-        this.F = tecVar;
-        tecVar.setSections(true);
+        vec vecVar = new vec(this, new o92(this, b), null, null);
+        this.F = vecVar;
+        vecVar.setSections(true);
         this.F.setSectionsDrawBackground(true);
         rt rtVar = new rt(this, context);
         rtVar.setFocusableInTouchMode(true);
         rtVar.requestFocus();
-        zpb zpbVar = new zpb(context);
-        this.e = zpbVar;
-        zpbVar.setHeight(56);
-        zpb zpbVar2 = this.e;
-        aub.h(zpbVar2.e.h ? ctb.f6 : ctb.e6, null, zpbVar2);
+        bqb bqbVar = new bqb(context);
+        this.e = bqbVar;
+        bqbVar.setHeight(56);
+        bqb bqbVar2 = this.e;
+        cub.h(bqbVar2.e.h ? etb.f6 : etb.e6, null, bqbVar2);
         this.e.setTypeface(gl.o());
-        this.e.d(ctb.g6, ctb.O6, ctb.P6, ctb.Q6, ctb.R6);
+        this.e.d(etb.g6, etb.O6, etb.P6, etb.Q6, etb.R6);
         this.e.setOnClickListener(new View.OnClickListener(this) { // from class: p92
             public final /* synthetic */ u92 b;
 
@@ -218,24 +154,24 @@ public final class u92 extends e implements jr7 {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                zpb zpbVar3;
+                bqb bqbVar3;
                 byte b2 = b;
                 boolean z2 = false;
                 byte b3 = 2;
                 u92 u92Var = this.b;
                 switch (b2) {
                     case 0:
-                        if (u92Var.e.e.h && (zpbVar3 = u92Var.r) != null && zpbVar3.e.h) {
-                            u92Var.j0();
+                        if (u92Var.e.e.h && (bqbVar3 = u92Var.r) != null && bqbVar3.e.h) {
+                            u92Var.k0();
                         }
                         if (!u92Var.e.e.h) {
                             z2 = u92Var.a;
                             b3 = 1;
                         }
-                        u92Var.h0(b3, z2, true);
+                        u92Var.i0(b3, z2, true);
                         break;
                     case 1:
-                        u92Var.j0();
+                        u92Var.k0();
                         break;
                     default:
                         if (!u92Var.s.R) {
@@ -244,56 +180,56 @@ public final class u92 extends e implements jr7 {
                                 int i4 = tL_premium_boostsStatus.level;
                                 int i5 = u92Var.Y;
                                 if (i4 < i5) {
-                                    p99.f(-u92Var.T, i5, tL_premium_boostsStatus);
+                                    r99.f(-u92Var.T, i5, tL_premium_boostsStatus);
                                     break;
                                 }
                             }
-                            zpb zpbVar4 = u92Var.r;
-                            Boolean valueOf = (zpbVar4 == null || !u92Var.S.paid_media_allowed) ? null : Boolean.valueOf(zpbVar4.e.h);
+                            bqb bqbVar4 = u92Var.r;
+                            Boolean valueOf = (bqbVar4 == null || !u92Var.S.paid_media_allowed) ? null : Boolean.valueOf(bqbVar4.e.h);
                             u92Var.s.setLoading(true);
                             u92Var.N = u92Var.Z;
                             fg7 messagesController = u92Var.getMessagesController();
                             long j = u92Var.T;
                             int i6 = u92Var.Z;
-                            ArrayList g0 = u92Var.g0(false);
+                            ArrayList h0 = u92Var.h0(false);
                             int i7 = u92Var.V;
                             u92Var.U = i7;
-                            messagesController.T4(j, i6, g0, i7, valueOf, new n92(u92Var, b3), new m92(u92Var, (byte) 2));
+                            messagesController.T4(j, i6, h0, i7, valueOf, new n92(u92Var, b3), new m92(u92Var, (byte) 2));
                             break;
                         }
                         break;
                 }
             }
         });
-        lqb lqbVar = new lqb(12, this.resourceProvider, context);
-        this.f = lqbVar;
-        t96 textView = lqbVar.getTextView();
-        int i4 = ctb.B6;
-        aub.X(textView, i4, null);
+        nqb nqbVar = new nqb(12, this.resourceProvider, context);
+        this.f = nqbVar;
+        t96 textView = nqbVar.getTextView();
+        int i4 = etb.B6;
+        cub.X(textView, i4, null);
         this.f.setTopPadding(12);
         this.f.setBottomPadding(16);
-        this.f.setText(ve6.M0(2131746128, null));
-        mi5 mi5Var = new mi5(context);
-        mi5Var.setText(ve6.M0(2131753744, null));
-        aub.h(ctb.d6, null, mi5Var);
-        mi5Var.setTextSize(15.0f);
-        mi5Var.setTopMargin(14);
-        a0(mi5Var, false);
-        ysb resourceProvider = getResourceProvider();
+        this.f.setText(ue6.M0(2131746126, null));
+        li5 li5Var = new li5(context);
+        li5Var.setText(ue6.M0(2131753744, null));
+        cub.h(etb.d6, null, li5Var);
+        li5Var.setTextSize(15.0f);
+        li5Var.setTopMargin(14);
+        b0(li5Var, false);
+        atb resourceProvider = getResourceProvider();
         int i5 = this.O;
         r92 r92Var = new r92(this, context, resourceProvider, i5);
         this.h = r92Var;
         byte b2 = 3;
         r92Var.setOnFocused(new m92(this, b2));
-        a0(this.h, false);
-        lqb lqbVar2 = new lqb(12, this.resourceProvider, context);
-        aub.X(lqbVar2.getTextView(), i4, null);
-        lqbVar2.setText(gl.O2(ve6.M0(2131746125, null), ctb.Xc, 0, new m92(this, (byte) 4), getResourceProvider()));
-        a0(lqbVar2, true);
-        mi5 mi5Var2 = new mi5(context, this.resourceProvider);
-        mi5Var2.setText(ve6.M0(2131748413, null));
-        a0(mi5Var2, false);
-        this.n = new asa(context, this.resourceProvider);
+        b0(this.h, false);
+        nqb nqbVar2 = new nqb(12, this.resourceProvider, context);
+        cub.X(nqbVar2.getTextView(), i4, null);
+        nqbVar2.setText(gl.O2(ue6.M0(2131746123, null), etb.Xc, 0, new m92(this, (byte) 4), getResourceProvider()));
+        b0(nqbVar2, true);
+        li5 li5Var2 = new li5(context, this.resourceProvider);
+        li5Var2.setText(ue6.M0(2131748413, null));
+        b0(li5Var2, false);
+        this.n = new bsa(context, this.resourceProvider);
         TLRPC.ChatFull chatFull = this.S;
         if (!(chatFull instanceof TLRPC.TL_chatFull) ? (chatFull.flags2 & TLObject.FLAG_13) != 0 : (chatFull.flags & TLObject.FLAG_20) != 0) {
             i = getMessagesController().l4.s3.f();
@@ -304,25 +240,25 @@ public final class u92 extends e implements jr7 {
             this.V = i;
             this.U = i;
         }
-        asa asaVar = this.n;
+        bsa bsaVar = this.n;
         int f = getMessagesController().l4.s3.f();
-        zra zraVar = new zra();
-        zraVar.a = 1;
-        zraVar.b = f;
+        asa asaVar = new asa();
+        asaVar.a = 1;
+        asaVar.b = f;
         byte b3 = 5;
-        zraVar.e = new vka((byte) 5);
-        asaVar.d(i, zraVar, new n92(this, b2));
-        a0(this.n, false);
-        lqb lqbVar3 = new lqb(12, this.resourceProvider, context);
-        lqbVar3.setTopPadding(12);
-        lqbVar3.setBottomPadding(16);
-        lqbVar3.setText(ve6.M0(2131748412, null));
-        a0(lqbVar3, true);
+        asaVar.e = new wka((byte) 5);
+        bsaVar.d(i, asaVar, new n92(this, b2));
+        b0(this.n, false);
+        nqb nqbVar3 = new nqb(12, this.resourceProvider, context);
+        nqbVar3.setTopPadding(12);
+        nqbVar3.setBottomPadding(16);
+        nqbVar3.setText(ue6.M0(2131748412, null));
+        b0(nqbVar3, true);
         if (chatFull.paid_media_allowed) {
-            zpb zpbVar3 = new zpb(context);
-            this.r = zpbVar3;
-            zpbVar3.f(ve6.M0(2131752375, null), false, false);
-            a0(this.r, false);
+            bqb bqbVar3 = new bqb(context);
+            this.r = bqbVar3;
+            bqbVar3.f(ue6.M0(2131752375, null), false, false);
+            b0(this.r, false);
             final byte b4 = 1;
             this.r.setOnClickListener(new View.OnClickListener(this) { // from class: p92
                 public final /* synthetic */ u92 b;
@@ -333,24 +269,24 @@ public final class u92 extends e implements jr7 {
 
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    zpb zpbVar32;
+                    bqb bqbVar32;
                     byte b22 = b4;
                     boolean z2 = false;
                     byte b32 = 2;
                     u92 u92Var = this.b;
                     switch (b22) {
                         case 0:
-                            if (u92Var.e.e.h && (zpbVar32 = u92Var.r) != null && zpbVar32.e.h) {
-                                u92Var.j0();
+                            if (u92Var.e.e.h && (bqbVar32 = u92Var.r) != null && bqbVar32.e.h) {
+                                u92Var.k0();
                             }
                             if (!u92Var.e.e.h) {
                                 z2 = u92Var.a;
                                 b32 = 1;
                             }
-                            u92Var.h0(b32, z2, true);
+                            u92Var.i0(b32, z2, true);
                             break;
                         case 1:
-                            u92Var.j0();
+                            u92Var.k0();
                             break;
                         default:
                             if (!u92Var.s.R) {
@@ -359,53 +295,53 @@ public final class u92 extends e implements jr7 {
                                     int i42 = tL_premium_boostsStatus.level;
                                     int i52 = u92Var.Y;
                                     if (i42 < i52) {
-                                        p99.f(-u92Var.T, i52, tL_premium_boostsStatus);
+                                        r99.f(-u92Var.T, i52, tL_premium_boostsStatus);
                                         break;
                                     }
                                 }
-                                zpb zpbVar4 = u92Var.r;
-                                Boolean valueOf = (zpbVar4 == null || !u92Var.S.paid_media_allowed) ? null : Boolean.valueOf(zpbVar4.e.h);
+                                bqb bqbVar4 = u92Var.r;
+                                Boolean valueOf = (bqbVar4 == null || !u92Var.S.paid_media_allowed) ? null : Boolean.valueOf(bqbVar4.e.h);
                                 u92Var.s.setLoading(true);
                                 u92Var.N = u92Var.Z;
                                 fg7 messagesController = u92Var.getMessagesController();
                                 long j = u92Var.T;
                                 int i6 = u92Var.Z;
-                                ArrayList g0 = u92Var.g0(false);
+                                ArrayList h0 = u92Var.h0(false);
                                 int i7 = u92Var.V;
                                 u92Var.U = i7;
-                                messagesController.T4(j, i6, g0, i7, valueOf, new n92(u92Var, b32), new m92(u92Var, (byte) 2));
+                                messagesController.T4(j, i6, h0, i7, valueOf, new n92(u92Var, b32), new m92(u92Var, (byte) 2));
                                 break;
                             }
                             break;
                     }
                 }
             });
-            lqb lqbVar4 = new lqb(12, this.resourceProvider, context);
-            aub.X(lqbVar4.getTextView(), i4, null);
-            lqbVar4.setTopPadding(12);
-            lqbVar4.setBottomPadding(70);
-            lqbVar4.setText(gl.Y3(ve6.M0(2131752374, null), new m92(this, b3)));
-            a0(lqbVar4, true);
+            nqb nqbVar4 = new nqb(12, this.resourceProvider, context);
+            cub.X(nqbVar4.getTextView(), i4, null);
+            nqbVar4.setTopPadding(12);
+            nqbVar4.setBottomPadding(70);
+            nqbVar4.setText(gl.Y3(ue6.M0(2131752374, null), new m92(this, b3)));
+            b0(nqbVar4, true);
         } else {
-            lqbVar3.setBottomPadding(70);
+            nqbVar3.setBottomPadding(70);
         }
         this.w = new FrameLayout(context);
         ImageView imageView = new ImageView(context);
         this.x = imageView;
         imageView.setImageResource(R.drawable.gradient_bottom);
         this.x.setScaleType(ImageView.ScaleType.FIT_XY);
-        aub.s(this.x, ctb.a7, this.resourceProvider, PorterDuff.Mode.SRC_ATOP);
-        this.w.addView(this.x, uxe.e(-1, -1, nr7.D1));
-        pfc pfcVar = new pfc(getResourceProvider(), context, true);
-        this.s = pfcVar;
-        pfcVar.f();
-        pfc pfcVar2 = this.s;
-        pfcVar2.getClass();
-        pfcVar2.i(new SpannableStringBuilder(ve6.M0(2131746107, null)), false, true);
-        pfcVar2.m0 = new SpannableStringBuilder("l");
+        cub.s(this.x, etb.a7, this.resourceProvider, PorterDuff.Mode.SRC_ATOP);
+        this.w.addView(this.x, vxe.e(-1, -1, or7.D1));
+        rfc rfcVar = new rfc(getResourceProvider(), context, true);
+        this.s = rfcVar;
+        rfcVar.f();
+        rfc rfcVar2 = this.s;
+        rfcVar2.getClass();
+        rfcVar2.i(new SpannableStringBuilder(ue6.M0(2131746105, null)), false, true);
+        rfcVar2.m0 = new SpannableStringBuilder("l");
         zn2 zn2Var = new zn2(R.drawable.mini_switch_lock, 0);
         zn2Var.n = 1;
-        pfcVar2.m0.setSpan(zn2Var, 0, 1, 33);
+        rfcVar2.m0.setSpan(zn2Var, 0, 1, 33);
         final byte b5 = 2;
         this.s.setOnClickListener(new View.OnClickListener(this) { // from class: p92
             public final /* synthetic */ u92 b;
@@ -416,24 +352,24 @@ public final class u92 extends e implements jr7 {
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                zpb zpbVar32;
+                bqb bqbVar32;
                 byte b22 = b5;
                 boolean z2 = false;
                 byte b32 = 2;
                 u92 u92Var = this.b;
                 switch (b22) {
                     case 0:
-                        if (u92Var.e.e.h && (zpbVar32 = u92Var.r) != null && zpbVar32.e.h) {
-                            u92Var.j0();
+                        if (u92Var.e.e.h && (bqbVar32 = u92Var.r) != null && bqbVar32.e.h) {
+                            u92Var.k0();
                         }
                         if (!u92Var.e.e.h) {
                             z2 = u92Var.a;
                             b32 = 1;
                         }
-                        u92Var.h0(b32, z2, true);
+                        u92Var.i0(b32, z2, true);
                         break;
                     case 1:
-                        u92Var.j0();
+                        u92Var.k0();
                         break;
                     default:
                         if (!u92Var.s.R) {
@@ -442,21 +378,21 @@ public final class u92 extends e implements jr7 {
                                 int i42 = tL_premium_boostsStatus.level;
                                 int i52 = u92Var.Y;
                                 if (i42 < i52) {
-                                    p99.f(-u92Var.T, i52, tL_premium_boostsStatus);
+                                    r99.f(-u92Var.T, i52, tL_premium_boostsStatus);
                                     break;
                                 }
                             }
-                            zpb zpbVar4 = u92Var.r;
-                            Boolean valueOf = (zpbVar4 == null || !u92Var.S.paid_media_allowed) ? null : Boolean.valueOf(zpbVar4.e.h);
+                            bqb bqbVar4 = u92Var.r;
+                            Boolean valueOf = (bqbVar4 == null || !u92Var.S.paid_media_allowed) ? null : Boolean.valueOf(bqbVar4.e.h);
                             u92Var.s.setLoading(true);
                             u92Var.N = u92Var.Z;
                             fg7 messagesController = u92Var.getMessagesController();
                             long j = u92Var.T;
                             int i6 = u92Var.Z;
-                            ArrayList g0 = u92Var.g0(false);
+                            ArrayList h0 = u92Var.h0(false);
                             int i7 = u92Var.V;
                             u92Var.U = i7;
-                            messagesController.T4(j, i6, g0, i7, valueOf, new n92(u92Var, b32), new m92(u92Var, (byte) 2));
+                            messagesController.T4(j, i6, h0, i7, valueOf, new n92(u92Var, b32), new m92(u92Var, (byte) 2));
                             break;
                         }
                         break;
@@ -464,16 +400,16 @@ public final class u92 extends e implements jr7 {
             }
         });
         rtVar.addView(this.F);
-        rtVar.addView(this.w, uxe.d(-1, 74.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        this.w.addView(this.s, uxe.d(-1, 48.0f, 80, 13.0f, 13.0f, 13.0f, 13.0f));
-        k0();
+        rtVar.addView(this.w, vxe.d(-1, 74.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.w.addView(this.s, vxe.d(-1, 48.0f, 80, 13.0f, 13.0f, 13.0f, 13.0f));
+        l0();
         yc ycVar = new yc(this, context);
         this.c = ycVar;
         ycVar.setVisibility(4);
-        rtVar.addView(this.c, uxe.e(-1, -2, 80));
-        this.R = new qm0(0, new m25(this), q53.f, 350L, false);
-        l0();
+        rtVar.addView(this.c, vxe.e(-1, -2, 80));
+        this.R = new qm0(0, new l25(this), q53.f, 350L, false);
         m0();
+        n0();
         TLRPC.ChatReactions chatReactions = chatFull.available_reactions;
         boolean z2 = chatReactions instanceof TLRPC.TL_chatReactionsAll;
         ArrayList arrayList3 = this.L;
@@ -505,7 +441,7 @@ public final class u92 extends e implements jr7 {
                             TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = (TLRPC.TL_reactionCustomEmoji) reaction2;
                             s92 s92Var = this.b;
                             i3 = i7;
-                            gm e = p99.e(document, Long.valueOf(tL_reactionCustomEmoji.document_id), this.h.getFontMetricsInt());
+                            gm e = r99.e(document, Long.valueOf(tL_reactionCustomEmoji.document_id), this.h.getFontMetricsInt());
                             linkedHashMap.put(Long.valueOf(tL_reactionCustomEmoji.document_id), e);
                             arrayList.add(Long.valueOf(tL_reactionCustomEmoji.document_id));
                             SpannableString spannableString = new SpannableString("e");
@@ -529,7 +465,7 @@ public final class u92 extends e implements jr7 {
                     } else {
                         TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) getMediaDataController().r.get(((TLRPC.TL_reactionEmoji) reaction2).emoticon);
                         if (tL_availableReaction != null) {
-                            p99.a(tL_availableReaction, linkedHashMap4, arrayList5, spannableStringBuilder4, this.b, this.h.getFontMetricsInt());
+                            r99.a(tL_availableReaction, linkedHashMap4, arrayList5, spannableStringBuilder4, this.b, this.h.getFontMetricsInt());
                             linkedHashMap = linkedHashMap4;
                             arrayList = arrayList5;
                             spannableStringBuilder2 = spannableStringBuilder4;
@@ -544,7 +480,7 @@ public final class u92 extends e implements jr7 {
                     }
                 }
                 this.h.append(spannableStringBuilder2);
-                h0(1, this.a, false);
+                i0(1, this.a, false);
                 z = true;
                 i2 = 2;
             } else {
@@ -553,7 +489,7 @@ public final class u92 extends e implements jr7 {
                 boolean z3 = chatReactions instanceof TLRPC.TL_chatReactionsNone;
                 if (z3 && chatFull.paid_media_allowed && chatFull.paid_reactions_available) {
                     i2 = 2;
-                    h0(2, this.a, false);
+                    i0(2, this.a, false);
                 } else if (z3) {
                     SpannableStringBuilder spannableStringBuilder5 = new SpannableStringBuilder();
                     int size2 = arrayList3.size();
@@ -568,7 +504,7 @@ public final class u92 extends e implements jr7 {
                         Object obj = arrayList3.get(i9);
                         i9++;
                         ArrayList arrayList8 = arrayList7;
-                        p99.a((TLRPC.TL_availableReaction) obj, linkedHashMap, arrayList8, spannableStringBuilder5, this.b, this.h.getFontMetricsInt());
+                        r99.a((TLRPC.TL_availableReaction) obj, linkedHashMap, arrayList8, spannableStringBuilder5, this.b, this.h.getFontMetricsInt());
                         spannableStringBuilder = spannableStringBuilder5;
                         z = true;
                         i8++;
@@ -580,15 +516,15 @@ public final class u92 extends e implements jr7 {
                     }
                     this.h.append(spannableStringBuilder);
                     i2 = 2;
-                    h0(2, this.a, false);
+                    i0(2, this.a, false);
                 } else {
                     i2 = 2;
                 }
             }
-            this.e.f(ve6.M0(2131751110, null), (this.Z == i2 || this.a) ? z : false, false);
+            this.e.f(ue6.M0(2131751110, null), (this.Z == i2 || this.a) ? z : false, false);
             this.h.J();
             if (chatFull.paid_media_allowed && chatFull.paid_reactions_available) {
-                j0();
+                k0();
             }
             this.K.putAll(linkedHashMap);
             this.M = this.a;
@@ -610,7 +546,7 @@ public final class u92 extends e implements jr7 {
             i11++;
             ArrayList arrayList9 = arrayList4;
             linkedHashMap2 = linkedHashMap3;
-            p99.a((TLRPC.TL_availableReaction) obj2, linkedHashMap2, arrayList9, spannableStringBuilder6, this.b, this.h.getFontMetricsInt());
+            r99.a((TLRPC.TL_availableReaction) obj2, linkedHashMap2, arrayList9, spannableStringBuilder6, this.b, this.h.getFontMetricsInt());
             spannableStringBuilder3 = spannableStringBuilder6;
             i10++;
             if (i10 >= i5) {
@@ -621,14 +557,14 @@ public final class u92 extends e implements jr7 {
             arrayList4 = arrayList9;
         }
         this.h.append(spannableStringBuilder3);
-        h0(0, this.a, false);
+        i0(0, this.a, false);
         i2 = 2;
         linkedHashMap = linkedHashMap2;
         z = true;
-        this.e.f(ve6.M0(2131751110, null), (this.Z == i2 || this.a) ? z : false, false);
+        this.e.f(ue6.M0(2131751110, null), (this.Z == i2 || this.a) ? z : false, false);
         this.h.J();
         if (chatFull.paid_media_allowed) {
-            j0();
+            k0();
         }
         this.K.putAll(linkedHashMap);
         this.M = this.a;
@@ -637,30 +573,75 @@ public final class u92 extends e implements jr7 {
         return rtVar;
     }
 
-    public final void d0(boolean z) {
-        if (this.X == null) {
-            return;
+    public final boolean d0(boolean z) {
+        final byte b = 1;
+        boolean z2 = !this.I.keySet().equals(this.K.keySet());
+        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.X;
+        final byte b2 = 0;
+        if (tL_premium_boostsStatus != null && tL_premium_boostsStatus.level < this.Y) {
+            z2 = false;
         }
-        if (this.Z == 0) {
-            this.Z = 1;
+        if (this.M != this.a) {
+            z2 = true;
         }
-        int size = g0(true).size();
-        this.Y = size;
-        if (this.X.level >= size) {
-            this.s.g(null, true);
-            return;
+        if (z && z2) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
+            String M0 = ue6.M0(2131743480, "UnsavedChanges");
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = M0;
+            hdVar.U = ue6.M0(2131746124, "ReactionApplyChangesDialog");
+            alertDialog$Builder.j(ue6.M0(2131754201, "ApplyTheme"), new ed(this) { // from class: l92
+                public final /* synthetic */ u92 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // ed
+                public final void r(hd hdVar2, int i) {
+                    byte b3 = b2;
+                    u92 u92Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            u92Var.s.performClick();
+                            break;
+                        default:
+                            u92Var.finishFragment();
+                            break;
+                    }
+                }
+            });
+            alertDialog$Builder.g(ue6.M0(2131751363, null), new ed(this) { // from class: l92
+                public final /* synthetic */ u92 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // ed
+                public final void r(hd hdVar2, int i) {
+                    byte b3 = b;
+                    u92 u92Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            u92Var.s.performClick();
+                            break;
+                        default:
+                            u92Var.finishFragment();
+                            break;
+                    }
+                }
+            });
+            alertDialog$Builder.o();
         }
-        if (z) {
-            p31.b0(this).Q(R.raw.chats_infotip, 36, gl.T2(ve6.G(size, "ReactionReachLvlForReactionShort", Integer.valueOf(size)))).j();
-        }
-        this.s.setLvlRequiredState(this.Y);
+        return z2;
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.y1 && ((Long) objArr[0]).longValue() == (-this.T)) {
-            xn5 xn5Var = this.parentLayout;
-            if (xn5Var == null || xn5Var.getLastFragment() != this) {
+        if (i == or7.y1 && ((Long) objArr[0]).longValue() == (-this.T)) {
+            wn5 wn5Var = this.parentLayout;
+            if (wn5Var == null || wn5Var.getLastFragment() != this) {
                 removeSelfFromStack();
             } else {
                 finishFragment();
@@ -668,7 +649,26 @@ public final class u92 extends e implements jr7 {
         }
     }
 
-    public final void e0() {
+    public final void e0(boolean z) {
+        if (this.X == null) {
+            return;
+        }
+        if (this.Z == 0) {
+            this.Z = 1;
+        }
+        int size = h0(true).size();
+        this.Y = size;
+        if (this.X.level >= size) {
+            this.s.g(null, true);
+            return;
+        }
+        if (z) {
+            p31.b0(this).Q(R.raw.chats_infotip, 36, gl.T2(ue6.G(size, "ReactionReachLvlForReactionShort", Integer.valueOf(size)))).j();
+        }
+        this.s.setLvlRequiredState(this.Y);
+    }
+
+    public final void f0() {
         if (this.P) {
             this.P = false;
             if (!Build.MODEL.toLowerCase().startsWith("zte") || Build.VERSION.SDK_INT > 28) {
@@ -677,13 +677,13 @@ public final class u92 extends e implements jr7 {
                 this.F.setFocusableInTouchMode(true);
                 this.F.requestFocus();
             }
-            nr7.e().k(nr7.j1, 512);
+            or7.e().k(or7.j1, 512);
             this.c.setLayerType(2, null);
             this.R.a(false, true);
         }
     }
 
-    public final boolean f0() {
+    public final boolean g0() {
         int editTextSelectionEnd = this.h.getEditTextSelectionEnd();
         int editTextSelectionStart = this.h.getEditTextSelectionStart();
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.h.getText());
@@ -697,11 +697,16 @@ public final class u92 extends e implements jr7 {
             this.b.A(Long.valueOf(gmVar.documentId));
         }
         this.h.dispatchKeyEvent(new KeyEvent(0, 67));
-        d0(false);
+        e0(false);
         return true;
     }
 
-    public final ArrayList g0(boolean z) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final ub9 getListViewForSimpleGlass() {
+        return this.F;
+    }
+
+    public final ArrayList h0(boolean z) {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = this.J;
@@ -738,12 +743,7 @@ public final class u92 extends e implements jr7 {
         return z ? arrayList2 : arrayList;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final tb9 getListViewForSimpleGlass() {
-        return this.F;
-    }
-
-    public final void h0(int i, boolean z, boolean z2) {
+    public final void i0(int i, boolean z, boolean z2) {
         if (this.Z == i && this.a == z) {
             return;
         }
@@ -751,14 +751,14 @@ public final class u92 extends e implements jr7 {
         byte b = 1;
         boolean z3 = i == 1 || i == 0 || z;
         this.e.setChecked(z3);
-        int w0 = ctb.w0(null, z3 ? ctb.f6 : ctb.e6, false);
-        zpb zpbVar = this.e;
+        int w0 = etb.w0(null, z3 ? etb.f6 : etb.e6, false);
+        bqb bqbVar = this.e;
         if (!z2) {
-            aub.h(z3 ? ctb.f6 : ctb.e6, null, zpbVar);
+            cub.h(z3 ? etb.f6 : etb.e6, null, bqbVar);
         } else if (z3) {
-            zpbVar.b(w0, true);
+            bqbVar.b(w0, true);
         } else {
-            zpbVar.setBackgroundColorAnimatedReverse(w0);
+            bqbVar.setBackgroundColorAnimatedReverse(w0);
         }
         this.Z = i;
         if (i != 1 && i != 0 && !z) {
@@ -768,7 +768,7 @@ public final class u92 extends e implements jr7 {
                 this.F.g3.O(false);
                 return;
             } else {
-                e0();
+                f0();
                 this.w.animate().setListener(null).cancel();
                 this.w.animate().alpha(0.0f).setDuration(350L).setInterpolator(q53.f).setListener(new n81((Object) this, (byte) 22)).start();
                 this.h.setFocusableInTouchMode(false);
@@ -793,7 +793,7 @@ public final class u92 extends e implements jr7 {
                 int i3 = 0;
                 while (i3 < size) {
                     int i4 = i3 + 1;
-                    p99.a((TLRPC.TL_availableReaction) arrayList.get(i3), linkedHashMap, this.J, spannableStringBuilder, this.b, this.h.getFontMetricsInt());
+                    r99.a((TLRPC.TL_availableReaction) arrayList.get(i3), linkedHashMap, this.J, spannableStringBuilder, this.b, this.h.getFontMetricsInt());
                     i2++;
                     if (i2 >= this.O) {
                         break;
@@ -803,24 +803,13 @@ public final class u92 extends e implements jr7 {
                 }
                 this.h.append(spannableStringBuilder);
                 this.h.J();
-                g5a g5aVar = this.b.q0;
-                if (g5aVar != null) {
-                    g5aVar.f();
+                h5a h5aVar = this.b.q0;
+                if (h5aVar != null) {
+                    h5aVar.f();
                 }
-                d0(false);
+                e0(false);
             }
         }
-    }
-
-    public final void i0(float f) {
-        float a = aze.a(f, 0.0f, 1.0f);
-        yc ycVar = this.c;
-        if (ycVar != null && this.w != null) {
-            ycVar.setTranslationY((1.0f - a) * ycVar.getMeasuredHeight());
-            this.w.setTranslationY((-a) * this.c.getMeasuredHeight());
-        }
-        k0();
-        m0();
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -828,26 +817,37 @@ public final class u92 extends e implements jr7 {
         return true;
     }
 
-    public final void j0() {
-        zpb zpbVar = this.r;
-        boolean z = zpbVar.e.h;
+    public final void j0(float f) {
+        float a = bze.a(f, 0.0f, 1.0f);
+        yc ycVar = this.c;
+        if (ycVar != null && this.w != null) {
+            ycVar.setTranslationY((1.0f - a) * ycVar.getMeasuredHeight());
+            this.w.setTranslationY((-a) * this.c.getMeasuredHeight());
+        }
+        l0();
+        n0();
+    }
+
+    public final void k0() {
+        bqb bqbVar = this.r;
+        boolean z = bqbVar.e.h;
         int i = this.O;
         LinkedHashMap linkedHashMap = this.I;
         ArrayList arrayList = this.J;
         if (z) {
-            zpbVar.setChecked(false);
+            bqbVar.setChecked(false);
             arrayList.remove((Object) (-1L));
             gm gmVar = (gm) linkedHashMap.remove(-1L);
             if (gmVar != null) {
                 gmVar.setRemoved(new sy1(this, gmVar, (byte) 21));
             }
-            b0(gmVar);
+            c0(gmVar);
             this.b.x(-1L, true);
-            d0(false);
+            e0(false);
             this.h.setMaxLength(i);
-            h0(this.Z, this.a, true);
+            i0(this.Z, this.a, true);
         } else {
-            zpbVar.setChecked(true);
+            bqbVar.setChecked(true);
             try {
                 this.h.setMaxLength(i + 1);
                 SpannableString spannableString = new SpannableString("b");
@@ -859,17 +859,17 @@ public final class u92 extends e implements jr7 {
                 spannableString.setSpan(t92Var, 0, spannableString.length(), 33);
                 this.h.getText().insert(0, spannableString);
                 this.b.x(-1L, true);
-                d0(true);
-                b0(t92Var);
+                e0(true);
+                c0(t92Var);
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
-            h0(this.Z, true, true);
+            i0(this.Z, true, true);
         }
         this.h.k(true);
     }
 
-    public final void k0() {
+    public final void l0() {
         if (this.w == null || this.s == null) {
             return;
         }
@@ -883,33 +883,33 @@ public final class u92 extends e implements jr7 {
         this.s.setLayoutParams(layoutParams2);
     }
 
-    public final void l0() {
+    public final void m0() {
         if (this.c != null) {
-            this.E.setColor(ctb.v0(ctb.d6, this.resourceProvider));
+            this.E.setColor(etb.v0(etb.d6, this.resourceProvider));
             this.c.setPadding(0, 0, 0, this.y);
             this.c.invalidate();
         }
     }
 
-    public final void m0() {
+    public final void n0() {
         if (this.F == null) {
             return;
         }
         qm0 qm0Var = this.R;
         int V1 = gl.V1(qm0Var != null ? qm0Var.e : 0.0f, gl.M(72.0f), gl.M(12.0f) + Math.max(0, this.c.getMeasuredHeight() - this.mSystemInsets.d));
-        tec tecVar = this.F;
-        lt5 lt5Var = this.mSystemInsets;
-        pg0.i(tecVar, lt5Var.b, lt5Var.d, a.getCurrentActionBarHeight(), V1);
+        vec vecVar = this.F;
+        kt5 kt5Var = this.mSystemInsets;
+        pg0.i(vecVar, kt5Var.b, kt5Var.d, a.getCurrentActionBarHeight(), V1);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onBackPressed(boolean z) {
         if (this.P) {
             if (z) {
-                e0();
+                f0();
                 return false;
             }
-        } else if (!c0(z)) {
+        } else if (!d0(z)) {
             return super.onBackPressed(z);
         }
         return false;
@@ -932,10 +932,10 @@ public final class u92 extends e implements jr7 {
         }
         if (this.S != null) {
             getMessagesController().G0().a(-j, new n92(this, b));
-            getNotificationCenter().b(this, nr7.Y4);
+            getNotificationCenter().b(this, or7.Y4);
             this.L.addAll(getMediaDataController().n);
-            nr7.e().k(nr7.j1, 512);
-            getNotificationCenter().b(this, nr7.y1);
+            or7.e().k(or7.j1, 512);
+            getNotificationCenter().b(this, or7.y1);
             return super.onFragmentCreate();
         }
         return false;
@@ -946,18 +946,18 @@ public final class u92 extends e implements jr7 {
         super.onFragmentDestroy();
         gl.r(this.b0);
         if (this.Z == 2 && (this.V != this.U || (this.N != 2 && !this.M && !this.a))) {
-            getMessagesController().T4(this.T, this.Z, g0(false), this.V, null, null, null);
+            getMessagesController().T4(this.T, this.Z, h0(false), this.V, null, null, null);
         }
-        getNotificationCenter().n(this, nr7.Y4);
-        getNotificationCenter().n(this, nr7.y1);
+        getNotificationCenter().n(this, or7.Y4);
+        getNotificationCenter().n(this, or7.y1);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onInsets(int i, int i2, int i3, int i4) {
         this.y = i4;
-        k0();
         l0();
         m0();
+        n0();
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -985,14 +985,14 @@ public final class u92 extends e implements jr7 {
     public final void onThemeColorsChanged() {
         try {
             super.onThemeColorsChanged();
-            zpb zpbVar = this.e;
-            if (zpbVar == null || !(zpbVar.getBackground() instanceof ColorDrawable)) {
+            bqb bqbVar = this.e;
+            if (bqbVar == null || !(bqbVar.getBackground() instanceof ColorDrawable)) {
                 return;
             }
-            zpb zpbVar2 = this.e;
-            zpbVar2.setBackgroundColor(ctb.w0(null, zpbVar2.e.h ? ctb.f6 : ctb.e6, false));
+            bqb bqbVar2 = this.e;
+            bqbVar2.setBackgroundColor(etb.w0(null, bqbVar2.e.h ? etb.f6 : etb.e6, false));
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -1011,16 +1011,16 @@ public final class u92 extends e implements jr7 {
                 return;
             }
             if (this.b == null) {
-                s92 s92Var = new s92(this, this, getParentActivity(), getResourceProvider(), ctb.v0(ctb.G6, getResourceProvider()));
+                s92 s92Var = new s92(this, this, getParentActivity(), getResourceProvider(), etb.v0(etb.G6, getResourceProvider()));
                 this.b = s92Var;
                 s92Var.setAnimationsEnabled(false);
                 this.b.setClipChildren(false);
-                aub.h(ctb.d6, null, this.b);
-                this.c.addView(this.b, uxe.e(-1, -2, 80));
+                cub.h(etb.d6, null, this.b);
+                this.c.addView(this.b, vxe.e(-1, -2, 80));
                 td0 td0Var = new td0(getParentActivity(), getResourceProvider());
                 this.d = td0Var;
                 td0Var.setOnBackspace(new n92(this, b));
-                this.c.addView(this.d, uxe.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
+                this.c.addView(this.d, vxe.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
                 ArrayList arrayList = this.J;
                 int size = arrayList.size();
                 int i = 0;

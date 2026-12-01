@@ -1,65 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kf6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bg6 b;
+    public final /* synthetic */ ag6 b;
+    public final /* synthetic */ xm5 c;
 
-    public /* synthetic */ kf6(bg6 bg6Var, byte b) {
+    public /* synthetic */ kf6(ag6 ag6Var, xm5 xm5Var, byte b) {
         this.a = b;
-        this.b = bg6Var;
+        this.b = ag6Var;
+        this.c = xm5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        bg6 bg6Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                bg6Var.t0();
-                break;
-            case 1:
-                tm5 tm5Var = bg6Var.G;
-                if (tm5Var != null) {
-                    bg6Var.F.h(tm5Var);
-                    bg6Var.G = null;
-                    break;
-                }
-                break;
-            case 2:
-                bg6Var.w0();
-                break;
-            case 3:
-                bg6Var.getLocationController().o(0, bg6Var.m0, true);
-                bg6Var.y = false;
-                break;
-            case 4:
-                n35 n35Var = bg6Var.F;
-                if (n35Var != null) {
-                    n35Var.n(gl.M(70.0f), 0, gl.M(70.0f), bg6Var.n0());
-                }
-                if (!bg6Var.O.getRadiusSet()) {
-                    double d = bg6Var.M;
-                    jl4 jl4Var = bg6Var.L;
-                    if (d > 0.0d) {
-                        jl4Var.C(d);
-                    } else if (jl4Var != null) {
-                        jl4Var.z();
-                        bg6Var.L = null;
+                ag6 ag6Var = this.b;
+                xm5 xm5Var = this.c;
+                if (ag6Var.H != null && ag6Var.getParentActivity() != null) {
+                    try {
+                        ((dn2) xm5Var).t();
+                        ((r9f) a.j()).initializeMaps(a.b);
+                        ((dn2) ag6Var.H).l(new fw(ag6Var, (byte) 9));
+                        ag6Var.x0 = true;
+                        if (ag6Var.y0) {
+                            ((dn2) ag6Var.H).B();
+                            break;
+                        }
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                        return;
                     }
                 }
-                bg6Var.O = null;
-                break;
-            case 5:
-                bg6Var.C0();
-                break;
-            case 6:
-                bg6Var.C0();
                 break;
             default:
-                gl.d3(new kf6(bg6Var, b2));
+                ag6 ag6Var2 = this.b;
+                xm5 xm5Var2 = this.c;
+                try {
+                    ((dn2) xm5Var2).t();
+                } catch (Exception unused) {
+                }
+                gl.d3(new kf6(ag6Var2, xm5Var2, (byte) 0));
                 break;
         }
     }

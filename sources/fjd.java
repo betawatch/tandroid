@@ -1,130 +1,57 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
+import android.text.TextUtils;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class fjd extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oq2 b;
+public abstract class fjd {
+    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
 
-    public /* synthetic */ fjd(oq2 oq2Var, byte b) {
-        this.a = b;
-        this.b = oq2Var;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                oq2Var.clear();
-                break;
-            default:
-                oq2Var.clear();
-                break;
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = oq2Var.n();
-                if (n != null) {
-                    return n.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int x = oq2Var.x(entry.getKey());
-                    if (x != -1) {
-                        Object[] objArr = oq2Var.e;
-                        objArr.getClass();
-                        if (oef.a(objArr[x], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return oq2Var.containsKey(obj);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = oq2Var.n();
-                return n != null ? n.entrySet().iterator() : new uid(oq2Var, (byte) 1);
-            default:
-                Map n2 = oq2Var.n();
-                return n2 != null ? n2.keySet().iterator() : new uid(oq2Var, (byte) 0);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = oq2Var.n();
-                if (n == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!oq2Var.t()) {
-                            int w = oq2Var.w();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = oq2Var.b;
-                            obj2.getClass();
-                            int[] iArr = oq2Var.c;
-                            iArr.getClass();
-                            Object[] objArr = oq2Var.d;
-                            objArr.getClass();
-                            Object[] objArr2 = oq2Var.e;
-                            objArr2.getClass();
-                            int a = aaf.a(key, value, w, obj2, iArr, objArr, objArr2);
-                            if (a != -1) {
-                                oq2Var.r(a, w);
-                                oq2Var.h--;
-                                oq2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                Map n2 = oq2Var.n();
-                if (n2 == null) {
-                    if (oq2Var.z(obj) == oq2.y) {
+    public static boolean a() {
+        File file = new File("/proc/bus/input/devices");
+        ArrayList arrayList = null;
+        if (file.canRead()) {
+            try {
+                ArrayList arrayList2 = new ArrayList();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
                         break;
                     }
-                } else {
-                    break;
+                    if (readLine.startsWith("N: Name=\"")) {
+                        String substring = readLine.substring(9, readLine.length() - 1);
+                        if (!TextUtils.isEmpty(substring)) {
+                            arrayList2.add(substring);
+                        }
+                    }
                 }
-                break;
+                bufferedReader.close();
+                arrayList = arrayList2;
+            } catch (IOException e) {
+                zd4.g(e, true);
+            }
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                for (int i2 = 0; i2 < 3; i2++) {
+                    if (str.toLowerCase().contains(a[i2])) {
+                        return true;
+                    }
+                }
+            }
         }
         return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-        }
-        return oq2Var.size();
     }
 }

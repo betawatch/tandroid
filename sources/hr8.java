@@ -1,40 +1,30 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class hr8 {
-    public static final SparseArray a = new SparseArray();
-    public static final HashMap b;
+public final class hr8 {
+    public static final hr8 a;
+    public static final hr8 b;
+    public static final hr8 c;
+    public static final /* synthetic */ hr8[] d;
 
     static {
-        HashMap hashMap = new HashMap();
-        b = hashMap;
-        hashMap.put(gr8.a, 0);
-        hashMap.put(gr8.b, 1);
-        hashMap.put(gr8.c, 2);
-        for (gr8 gr8Var : hashMap.keySet()) {
-            a.append(((Integer) b.get(gr8Var)).intValue(), gr8Var);
-        }
+        hr8 hr8Var = new hr8("DEFAULT", 0);
+        a = hr8Var;
+        hr8 hr8Var2 = new hr8("VERY_LOW", 1);
+        b = hr8Var2;
+        hr8 hr8Var3 = new hr8("HIGHEST", 2);
+        c = hr8Var3;
+        d = new hr8[]{hr8Var, hr8Var2, hr8Var3};
     }
 
-    public static int a(gr8 gr8Var) {
-        Integer num = (Integer) b.get(gr8Var);
-        if (num != null) {
-            return num.intValue();
-        }
-        kk4.h(gr8Var, "PriorityMapping is missing known Priority value ");
-        return 0;
+    public static hr8 valueOf(String str) {
+        return (hr8) Enum.valueOf(hr8.class, str);
     }
 
-    public static gr8 b(int i) {
-        gr8 gr8Var = (gr8) a.get(i);
-        if (gr8Var != null) {
-            return gr8Var;
-        }
-        ue6.j(mm9.j(i, "Unknown Priority for value "));
-        return null;
+    public static hr8[] values() {
+        return (hr8[]) d.clone();
     }
 }

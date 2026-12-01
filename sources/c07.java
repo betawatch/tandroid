@@ -1,32 +1,25 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class c07 {
-    public final pr5 a;
-    public final int b;
-    public final long c;
+    public static final Object c = new Object();
+    public static final HashMap d = new HashMap();
+    public final b17 a;
+    public yz6 b;
 
-    public c07(List list, int i, long j) {
-        this.a = pr5.q(list);
-        this.b = i;
-        this.c = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public c07(Context context, String str, tk8 tk8Var, de9 de9Var, de9 de9Var2, de9 de9Var3, kpf kpfVar, Bundle bundle, Bundle bundle2, ik0 ik0Var) {
+        synchronized (c) {
+            HashMap hashMap = d;
+            if (hashMap.containsKey(str)) {
+                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
+            }
+            hashMap.put(str, this);
         }
-        if (!(obj instanceof c07)) {
-            return false;
-        }
-        c07 c07Var = (c07) obj;
-        return this.a.equals(c07Var.a) && this.b == c07Var.b && this.c == c07Var.c;
-    }
-
-    public final int hashCode() {
-        return sye.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+        this.a = new b17(this, context, str, tk8Var, de9Var, de9Var2, de9Var3, kpfVar, bundle, bundle2, ik0Var);
     }
 }

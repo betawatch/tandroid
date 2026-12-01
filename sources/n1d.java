@@ -1,34 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import android.util.LongSparseArray;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class n1d extends View {
-    public int a;
-    public final /* synthetic */ WallpapersListActivity b;
+public final class n1d extends d6 {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n1d(WallpapersListActivity wallpapersListActivity, Context context) {
-        super(context);
-        this.b = wallpapersListActivity;
+    public n1d(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        WallpapersListActivity wallpapersListActivity = this.b;
-        wallpapersListActivity.s.setColor(this.a);
-        canvas.drawCircle(gl.M(25.0f), gl.M(31.0f), gl.M(18.0f), wallpapersListActivity.s);
-        if (this.a == ctb.w0(null, ctb.d6, false)) {
-            canvas.drawCircle(gl.M(25.0f), gl.M(31.0f), gl.M(18.0f), wallpapersListActivity.w);
+    @Override // d6
+    public final void b(int i) {
+        lqa lqaVar;
+        lqa lqaVar2;
+        WallpapersListActivity wallpapersListActivity = this.a;
+        LongSparseArray longSparseArray = wallpapersListActivity.f0;
+        if (i == -1) {
+            lqaVar = ((e) wallpapersListActivity).simpleActionBar;
+            if (!lqaVar.N()) {
+                wallpapersListActivity.finishFragment();
+                return;
+            }
+            longSparseArray.clear();
+            lqaVar2 = ((e) wallpapersListActivity).simpleActionBar;
+            lqaVar2.M();
+            wallpapersListActivity.I0();
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(gl.M(50.0f), gl.M(62.0f));
+        if (i != 4) {
+            if (i == 3) {
+                yk3 yk3Var = new yk3(nf4.j(3, "onlySelect", "dialogsType", true));
+                yk3Var.E2 = new m1d(this);
+                wallpapersListActivity.presentFragment(yk3Var);
+                return;
+            }
+            return;
+        }
+        if (wallpapersListActivity.getParentActivity() != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(wallpapersListActivity.getParentActivity());
+            String G = ue6.G(longSparseArray.size(), "DeleteBackground", new Object[0]);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = G;
+            hdVar.U = ue6.a0("DeleteChatBackgroundsAlert", null, 2131751511, new Object[0]);
+            alertDialog$Builder.j(ue6.M0(2131751555, null), new m1d(this));
+            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+            wallpapersListActivity.showDialog(hdVar);
+            TextView textView = (TextView) hdVar.c(-1);
+            if (textView != null) {
+                cub.X(textView, etb.q7, null);
+            }
+        }
     }
 }

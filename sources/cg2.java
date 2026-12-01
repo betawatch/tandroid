@@ -2,9 +2,9 @@
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class cg2 implements np6 {
+public final class cg2 implements mp6 {
     public long a;
     public long b;
     public boolean c;
@@ -14,7 +14,7 @@ public final class cg2 implements np6 {
     public final void a(long j) {
         this.a = j;
         if (this.c) {
-            ((xlb) this.d).getClass();
+            ((ylb) this.d).getClass();
             this.b = SystemClock.elapsedRealtime();
         }
     }
@@ -23,36 +23,36 @@ public final class cg2 implements np6 {
         if (this.c) {
             return;
         }
-        ((xlb) this.d).getClass();
+        ((ylb) this.d).getClass();
         this.b = SystemClock.elapsedRealtime();
         this.c = true;
     }
 
-    @Override // np6
-    public final void c(ck8 ck8Var) {
+    @Override // mp6
+    public final void c(ek8 ek8Var) {
         if (this.c) {
             a(j());
         }
-        this.e = ck8Var;
+        this.e = ek8Var;
     }
 
-    @Override // np6
-    public final ck8 i() {
-        return (ck8) this.e;
+    @Override // mp6
+    public final ek8 i() {
+        return (ek8) this.e;
     }
 
-    @Override // np6
+    @Override // mp6
     public final long j() {
         long j = this.a;
         if (!this.c) {
             return j;
         }
-        ((xlb) this.d).getClass();
+        ((ylb) this.d).getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-        return (((ck8) this.e).a == 1.0f ? jhc.T(elapsedRealtime) : elapsedRealtime * r6.c) + j;
+        return (((ek8) this.e).a == 1.0f ? mhc.T(elapsedRealtime) : elapsedRealtime * r6.c) + j;
     }
 
-    @Override // np6
+    @Override // mp6
     public final boolean k() {
         return false;
     }

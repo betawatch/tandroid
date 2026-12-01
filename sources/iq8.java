@@ -1,247 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Path;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class iq8 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final FrameLayout c;
-    public final pa4 d;
-    public final fq8 e;
-    public boolean f;
-    public boolean h;
-    public final /* synthetic */ PremiumPreviewFragment n;
+public final class iq8 extends tb9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ jq8 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iq8(PremiumPreviewFragment premiumPreviewFragment, Context context) {
-        super(context);
-        this.n = premiumPreviewFragment;
-        setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        boolean z = premiumPreviewFragment.h0;
-        int i = z ? nr7.E2 : nr7.T2;
-        addView(frameLayout, uxe.r(i, i, 1));
-        pa4 pa4Var = new pa4(this, context, premiumPreviewFragment.i0 ? 1 : 0, z ? 1 : 0, context);
-        this.d = pa4Var;
-        frameLayout.addView(pa4Var, uxe.c(-1.0f, -1));
-        frameLayout.setClipChildren(false);
-        setClipChildren(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 22.0f);
-        textView.setTypeface(gl.o());
-        textView.setGravity(1);
-        addView(textView, uxe.q(-2, -2, 0.0f, 1, 16, z ? 8 : 20, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setLineSpacing(gl.M(2.0f), 1.0f);
-        textView2.setGravity(1);
-        addView(textView2, uxe.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
-        fq8 fq8Var = new fq8(this, context);
-        this.e = fq8Var;
-        fq8Var.setOverScrollMode(2);
-        fq8Var.setLayoutManager(new b86());
-        fq8Var.setAdapter(new hq8(this, context));
-        fq8Var.setOnItemClickListener(new bj4(this, (byte) 22));
-        fq8Var.setSelectorTransformer(new ov0(this, new Path(), new float[8], (byte) 2));
-        setClipChildren(false);
-        setClipToPadding(false);
-        addView(fq8Var, uxe.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
-        a();
-        b();
+    public iq8(jq8 jq8Var, Context context) {
+        this.d = jq8Var;
+        this.c = context;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x00c0, code lost:
-    
-        if (j$.util.Objects.equals(r5, (r7 == null || (r7 = r7.transaction) == null) ? null : r7.replaceAll("^(.*?)(?:\\.\\.\\d*|)$", "$1")) != false) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x00cc, code lost:
-    
-        r2.clear();
-        r1.f = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x00ca, code lost:
-    
-        if (r5.a.months == 12) goto L50;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a() {
-        long j;
-        PremiumPreviewFragment premiumPreviewFragment = this.n;
-        ArrayList arrayList = premiumPreviewFragment.d;
-        arrayList.clear();
-        premiumPreviewFragment.e = -1;
-        premiumPreviewFragment.f = null;
-        if (premiumPreviewFragment.getMediaDataController().E != null) {
-            ArrayList<TLRPC.TL_premiumSubscriptionOption> arrayList2 = premiumPreviewFragment.getMediaDataController().E.period_options;
-            int size = arrayList2.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = arrayList2.get(i);
-                i++;
-                TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption2 = tL_premiumSubscriptionOption;
-                if (premiumPreviewFragment.getUserConfig().p() && !tL_premiumSubscriptionOption2.can_purchase_upgrade && !tL_premiumSubscriptionOption2.current) {
-                }
-                kq8 kq8Var = new kq8(tL_premiumSubscriptionOption2);
-                arrayList.add(kq8Var);
-                if (premiumPreviewFragment.k0 && tL_premiumSubscriptionOption2.months == 12) {
-                    premiumPreviewFragment.e = arrayList.size() - 1;
-                }
-                if (tL_premiumSubscriptionOption2.current) {
-                    premiumPreviewFragment.f = kq8Var;
-                }
-                if (r11.b() && kq8Var.i() > j) {
-                    j = kq8Var.i();
-                }
-            }
-        } else {
-            j = 0;
-        }
-        if (r11.b() && premiumPreviewFragment.getUserConfig().p()) {
-            arrayList.clear();
-            premiumPreviewFragment.f = null;
-        } else {
-            if (!r11.b() && premiumPreviewFragment.f != null) {
-                String str = ni0.h().e;
-                TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption3 = premiumPreviewFragment.f.a;
-            }
-            kq8 kq8Var2 = premiumPreviewFragment.f;
-            if (kq8Var2 != null) {
-            }
-        }
-        if (r11.b()) {
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((kq8) obj).e = j;
-            }
-        } else if (ni0.h().j() && ni0.l != null) {
-            int size3 = arrayList.size();
-            boolean z = false;
-            int i3 = 0;
-            long j2 = 0;
-            while (i3 < size3) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                kq8 kq8Var3 = (kq8) obj2;
-                kq8Var3.f = ni0.l;
-                if (kq8Var3.i() > j2) {
-                    j2 = kq8Var3.i();
-                }
-                kq8Var3.a();
-                if (kq8Var3.g != null) {
-                    z = true;
-                }
-            }
-            if (z) {
-                int i4 = 0;
-                while (i4 < arrayList.size()) {
-                    kq8 kq8Var4 = (kq8) arrayList.get(i4);
-                    kq8Var4.a();
-                    if (kq8Var4.g == null) {
-                        arrayList.remove(i4);
-                        i4--;
-                    }
-                    i4++;
-                }
-            }
-            int size4 = arrayList.size();
-            int i5 = 0;
-            while (i5 < size4) {
-                Object obj3 = arrayList.get(i5);
-                i5++;
-                ((kq8) obj3).e = j2;
-            }
-        }
-        if (premiumPreviewFragment.e == -1) {
-            int i6 = 0;
-            while (true) {
-                if (i6 >= arrayList.size()) {
-                    break;
-                }
-                if (((kq8) arrayList.get(i6)).a.months == 12) {
-                    premiumPreviewFragment.e = i6;
-                    break;
-                }
-                i6++;
-            }
-            if (premiumPreviewFragment.e == -1) {
-                premiumPreviewFragment.e = 0;
-            }
-        }
-        premiumPreviewFragment.x0(false);
-        this.e.getAdapter().f();
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
+        return !((lq8) this.d.n.d.get(zc9Var.b())).a.current;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00e2  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b() {
-        boolean z;
-        boolean z2;
-        fq8 fq8Var;
-        PremiumPreviewFragment premiumPreviewFragment = this.n;
-        boolean z3 = premiumPreviewFragment.h0;
-        TextView textView = this.a;
-        TextView textView2 = this.b;
-        if (!z3) {
-            textView.setText(ve6.M0(premiumPreviewFragment.q0 ? 2131743873 : 2131743876, null));
-            textView2.setText(gl.T2(ve6.M0((premiumPreviewFragment.getUserConfig().p() || premiumPreviewFragment.q0) ? 2131743874 : 2131743872, null)));
-        } else if (z3) {
-            textView.setText(ve6.M0(premiumPreviewFragment.q0 ? 2131743873 : 2131743897, null));
-            textView2.setText(gl.T2(ve6.M0((premiumPreviewFragment.getUserConfig().p() || premiumPreviewFragment.q0) ? 2131743895 : 2131743892, null)));
-        }
-        textView2.getLayoutParams().width = Math.min(gl.q.x - gl.M(42.0f), lj5.a(textView2.getText(), textView2.getPaint()));
-        if (!premiumPreviewFragment.q0) {
-            boolean z4 = r11.a;
-            if (premiumPreviewFragment.d.size() > 1) {
-                z = false;
-                z2 = this.f;
-                fq8Var = this.e;
-                if (z2 || !z) {
-                    fq8Var.setVisibility(z ? 8 : 0);
-                    this.f = true;
-                } else if (fq8Var.getVisibility() == 0 && z && this.h == z) {
-                    ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(250L);
-                    duration.addUpdateListener(new mk(this, fq8Var, duration, (byte) 5));
-                    duration.addListener(new ji8((Object) this, (Object) fq8Var, (byte) 3));
-                    duration.setInterpolator(q53.f);
-                    duration.start();
-                }
-                this.h = !z;
-            }
-        }
-        z = true;
-        z2 = this.f;
-        fq8Var = this.e;
-        if (z2) {
-        }
-        fq8Var.setVisibility(z ? 8 : 0);
-        this.f = true;
-        this.h = !z;
+    @Override // cc9
+    public final int b() {
+        return this.d.n.d.size();
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
+        wq8 wq8Var = (wq8) zc9Var.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
+        wq8Var.a((lq8) premiumPreviewFragment.d.get(i), i != b() - 1);
+        wq8Var.c(premiumPreviewFragment.e == i, false);
+    }
+
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        hq8 hq8Var = new hq8(this, this.c);
+        hq8Var.setCirclePaintProvider(new wc8((Object) this, (Object) hq8Var, (byte) 8));
+        return new eb9(hq8Var);
     }
 }

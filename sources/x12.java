@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class x12 extends FrameLayout {
     public boolean E;
@@ -22,9 +22,9 @@ public abstract class x12 extends FrameLayout {
     public final w12 I;
     public CharSequence a;
     public int b;
-    public final ysb c;
+    public final atb c;
     public final j22 d;
-    public tb9 e;
+    public ub9 e;
     public int f;
     public int h;
     public boolean n;
@@ -34,7 +34,7 @@ public abstract class x12 extends FrameLayout {
     public final RectF x;
     public View y;
 
-    public x12(j22 j22Var, ysb ysbVar, Context context) {
+    public x12(j22 j22Var, atb atbVar, Context context) {
         super(context);
         this.s = new ArrayList();
         this.w = new ArrayList();
@@ -42,7 +42,7 @@ public abstract class x12 extends FrameLayout {
         this.G = new w12(this, (byte) 0);
         this.H = new w12(this, (byte) 1);
         this.I = new w12(this, (byte) 2);
-        this.c = ysbVar;
+        this.c = atbVar;
         this.d = j22Var;
     }
 
@@ -68,10 +68,10 @@ public abstract class x12 extends FrameLayout {
         return !(this instanceof g82);
     }
 
-    public final void a(tb9 tb9Var) {
+    public final void a(ub9 ub9Var) {
         j22 j22Var = this.d;
         if (j22Var.H4 != null) {
-            j22Var.e.b(tb9Var);
+            j22Var.e.b(ub9Var);
         }
     }
 
@@ -193,7 +193,7 @@ public abstract class x12 extends FrameLayout {
         return gl.M(4.0f);
     }
 
-    public ArrayList<cub> getThemeDescriptions() {
+    public ArrayList<eub> getThemeDescriptions() {
         return null;
     }
 
@@ -225,9 +225,9 @@ public abstract class x12 extends FrameLayout {
     }
 
     public void j(ArrayList arrayList) {
-        tb9 tb9Var = this.e;
-        if (tb9Var != null) {
-            arrayList.add(tb9Var);
+        ub9 ub9Var = this.e;
+        if (ub9Var != null) {
+            arrayList.add(ub9Var);
         }
     }
 
@@ -259,12 +259,12 @@ public abstract class x12 extends FrameLayout {
         return false;
     }
 
-    public void setBlur3Capture(tb9 tb9Var) {
+    public void setBlur3Capture(ub9 ub9Var) {
         j22 j22Var = this.d;
         if (j22Var.H4 != null) {
-            j22Var.e.b(tb9Var);
+            j22Var.e.b(ub9Var);
         }
-        this.e = tb9Var;
+        this.e = ub9Var;
     }
 
     public final void setHeaderBackIcon(int i) {
@@ -289,16 +289,10 @@ public abstract class x12 extends FrameLayout {
         return true;
     }
 
-    public void A(boolean z) {
-    }
-
     public void B() {
     }
 
     public void C() {
-    }
-
-    public void E(float f) {
     }
 
     public void F() {
@@ -307,43 +301,22 @@ public abstract class x12 extends FrameLayout {
     public void H() {
     }
 
-    public void I(boolean z) {
-    }
-
-    public void J(int i) {
-    }
-
     public void K() {
     }
 
-    public void M() {
+    public void L() {
     }
 
     public void O() {
     }
 
-    public void P(int i) {
-    }
-
-    public void R(ky kyVar) {
-    }
-
     public void S() {
-    }
-
-    public void T(x12 x12Var) {
     }
 
     public void U() {
     }
 
     public void V() {
-    }
-
-    public void b0(hq hqVar) {
-    }
-
-    public void c(Editable editable) {
     }
 
     public void i() {
@@ -359,6 +332,33 @@ public abstract class x12 extends FrameLayout {
     }
 
     public void w() {
+    }
+
+    public void A(boolean z) {
+    }
+
+    public void E(float f) {
+    }
+
+    public void I(boolean z) {
+    }
+
+    public void J(int i) {
+    }
+
+    public void P(int i) {
+    }
+
+    public void R(ky kyVar) {
+    }
+
+    public void T(x12 x12Var) {
+    }
+
+    public void b0(hq hqVar) {
+    }
+
+    public void c(Editable editable) {
     }
 
     public void y(int i) {

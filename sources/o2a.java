@@ -1,41 +1,59 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class o2a implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q2a b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ r2a b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ hd d;
 
-    public /* synthetic */ o2a(q2a q2aVar, ArrayList arrayList, byte b) {
+    public /* synthetic */ o2a(r2a r2aVar, Activity activity, hd hdVar, byte b) {
         this.a = b;
-        this.b = q2aVar;
-        this.c = arrayList;
+        this.b = r2aVar;
+        this.c = activity;
+        this.d = hdVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        q2a q2aVar = this.b;
+        hd hdVar = this.d;
+        Activity activity = this.c;
+        r2a r2aVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    a87 a87Var = new a87(q2aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    a87Var.C0 = true;
-                    q2aVar.getSendMessagesHelper().j0(0L, a87Var, true);
+                r2aVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        hdVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                        return;
+                    }
                 }
                 break;
             default:
-                q2aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    a87 a87Var2 = (a87) q2aVar.getMessagesController().T.f(((Long) arrayList.get(i2)).longValue());
-                    if (a87Var2 != null) {
-                        a87Var2.Z = true;
+                if (!activity.isFinishing()) {
+                    r2aVar.n = false;
+                    try {
+                        hdVar.dismiss();
+                    } catch (Exception e2) {
+                        zd4.g(e2, true);
                     }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = ue6.M0(R.string.AppName, null);
+                    hd hdVar2 = alertDialog$Builder.a;
+                    hdVar2.S = M0;
+                    hdVar2.U = ue6.M0(2131751707, null);
+                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    break;
                 }
                 break;
         }

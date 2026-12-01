@@ -1,16 +1,44 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class obf {
-    public static /* synthetic */ boolean a(Unsafe unsafe, kud kudVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(kudVar, j, obj, obj2)) {
-            if (unsafe.getObject(kudVar, j) != obj && unsafe.getObject(kudVar, j) != obj) {
-                return false;
-            }
-        }
-        return true;
+public final class obf {
+    public static spf j;
+    public static final isf k;
+    public final String a;
+    public final String b;
+    public final fbf c;
+    public final loa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new isf(objArr);
+    }
+
+    public obf(Context context, loa loaVar, fbf fbfVar) {
+        this.a = context.getPackageName();
+        this.b = ko2.a(context);
+        this.d = loaVar;
+        this.c = fbfVar;
+        rcf.O3();
+        this.g = "vision-common";
+        xl6.I0();
+        this.e = xl6.O0(new fk7(this, (byte) 6));
+        xl6.I0();
+        loaVar.getClass();
+        this.f = xl6.O0(new r7f(loaVar, (byte) 1));
+        isf isfVar = k;
+        this.h = isfVar.containsKey("vision-common") ? du3.d(context, (String) isfVar.get("vision-common"), false) : -1;
     }
 }

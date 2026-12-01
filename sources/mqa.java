@@ -2,7 +2,7 @@
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class mqa {
     public static final mqa a;
@@ -10,9 +10,9 @@ public final class mqa {
     public static final /* synthetic */ mqa[] c;
 
     static {
-        mqa mqaVar = new mqa("GLASS", 0);
+        mqa mqaVar = new mqa("ICON", 0);
         a = mqaVar;
-        mqa mqaVar2 = new mqa("ACCENT", 1);
+        mqa mqaVar2 = new mqa("TEXT", 1);
         b = mqaVar2;
         c = new mqa[]{mqaVar, mqaVar2};
     }

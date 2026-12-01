@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzck extends alb implements hu4 {
+final class zzck extends blb implements gu4 {
     public zzck(dy2 dy2Var) {
         super(2, dy2Var);
     }
@@ -12,15 +12,15 @@ final class zzck extends alb implements hu4 {
         return new zzck(dy2Var);
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzck) create((yy2) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzck) create((yy2) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     @Override // ag0
     public final Object invokeSuspend(Object obj) {
-        l3f.b(obj);
+        m3f.b(obj);
         Thread.currentThread().setPriority(8);
-        return jec.a;
+        return lec.a;
     }
 }

@@ -4,7 +4,7 @@ import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ak3 extends UndoView {
     public final /* synthetic */ yk3 k0;
@@ -34,7 +34,7 @@ public final class ak3 extends UndoView {
     public final void g(int i, long j) {
         if (i == 1 || i == 27) {
             yk3 yk3Var = this.k0;
-            yk3Var.T4(true, true);
+            yk3Var.U4(true, true);
             if (yk3Var.T1 != null) {
                 int i2 = 0;
                 while (true) {
@@ -50,12 +50,12 @@ public final class ak3 extends UndoView {
                 if (i2 >= 0) {
                     TLRPC.Dialog dialog = (TLRPC.Dialog) yk3Var.T1.remove(i2);
                     yk3Var.f0[0].d.f();
-                    gl.d3(new mi7(this, i2, dialog, (byte) 18));
+                    gl.d3(new li7(this, i2, dialog, (byte) 18));
                 } else {
-                    yk3Var.T4(false, true);
+                    yk3Var.U4(false, true);
                 }
             }
-            yk3Var.H2();
+            yk3Var.I2();
         }
     }
 
@@ -68,7 +68,7 @@ public final class ak3 extends UndoView {
             UndoView undoView = undoViewArr[1];
             if (undoView == null || undoView.getVisibility() != 0) {
                 yk3Var.w1 = Math.max(0.0f, (gl.M(8.0f) + getMeasuredHeight()) - f);
-                yk3Var.t5();
+                yk3Var.u5();
             }
         }
     }

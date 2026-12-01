@@ -1,225 +1,31 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.os.Environment;
-import android.os.Looper;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import org.telegram.messenger.CallReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xj6 implements Runnable {
-    public final /* synthetic */ byte a;
+public final class xj6 extends dl2 {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ ak6 n;
 
-    public /* synthetic */ xj6(ns8 ns8Var, Long l) {
-        this.a = (byte) 15;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xj6(ak6 ak6Var, Context context, byte b) {
+        super(context);
+        this.h = b;
+        this.n = ak6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        p31 b0;
-        e Q;
-        switch (this.a) {
+    @Override // dl2
+    public final void a() {
+        byte b = this.h;
+        ak6 ak6Var = this.n;
+        switch (b) {
             case 0:
-                CallReceiver.a();
-                return;
-            case 1:
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            case 2:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                ow4.a().b(0);
-                return;
-            case 3:
-                try {
-                    mpa.n(a.b);
-                    return;
-                } catch (Exception e) {
-                    ae4.g(e, true);
-                    return;
-                }
-            case 4:
-                ctb.E(false);
-                return;
-            case 5:
-                nr7.e().k(nr7.m5, new Object[0]);
-                return;
-            case 6:
-                p31.Y().N(ve6.M0(2131745581, null), ve6.M0(2131751062, null)).j();
-                return;
-            case 7:
-                p31.Y().N(ve6.M0(2131745581, null), ve6.M0(2131751062, null)).j();
-                return;
-            case 8:
-                nr7.e().k(nr7.g4, new Object[0]);
-                return;
-            case 9:
-                h31 t = cx7.h().t(ve6.M0(2131749514, null), null);
-                t.u = true;
-                t.j();
-                return;
-            case 10:
-                OpusDred.downloadEnded();
-                return;
-            case 11:
-                d08.c();
-                return;
-            case 12:
-                Looper myLooper2 = Looper.myLooper();
-                if (myLooper2 != null) {
-                    myLooper2.quit();
-                    return;
-                }
-                return;
-            case 13:
-                return;
-            case 14:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return;
-            case 15:
-                throw null;
-            case 16:
-                throw null;
-            case 17:
-                p31.Y().N(ve6.M0(2131745581, null), ve6.M0(2131751062, null)).j();
-                return;
-            case 18:
-                qz4.a1(false, null);
-                return;
-            case 19:
-                e S = LaunchActivity.S();
-                if (S == null || (b0 = p31.b0(S)) == null) {
-                    return;
-                }
-                h31 I = b0.I(R.raw.msg_antispam, ve6.M0(2131745941, null), ve6.M0(2131745904, null));
-                I.j = 5000;
-                I.j();
-                return;
-            case 20:
-                return;
-            case 21:
-                cw9.m();
-                return;
-            case 22:
-                nr7.e().k(nr7.E2, new Object[0]);
-                return;
-            case 23:
-                return;
-            case 24:
-                e Q2 = LaunchActivity.Q();
-                if (Q2 != null) {
-                    lg0 lg0Var = new lg0();
-                    lg0Var.a = true;
-                    Q2.showAsSheet(new PremiumPreviewFragment(0, "noncontacts"), lg0Var);
-                    return;
-                }
-                return;
-            case 25:
-                vja.x();
-                return;
-            case 26:
-                try {
-                    File file = new File(Environment.getExternalStorageDirectory(), "Telegram");
-                    File file2 = new File(file, "Telegram Images");
-                    file2.mkdir();
-                    File file3 = new File(file, "Telegram Video");
-                    file3.mkdir();
-                    if (r11.b) {
-                        if (file2.isDirectory()) {
-                            gl.H(new File(file2, ".nomedia"));
-                        }
-                        if (file3.isDirectory()) {
-                            gl.H(new File(file3, ".nomedia"));
-                            return;
-                        }
-                        return;
-                    }
-                    if (file2.isDirectory()) {
-                        new File(file2, ".nomedia").delete();
-                    }
-                    if (file3.isDirectory()) {
-                        new File(file3, ".nomedia").delete();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th) {
-                    ae4.g(th, true);
-                    return;
-                }
-            case 27:
-                if (vja.a || (Q = LaunchActivity.Q()) == null || Q.getParentActivity() == null) {
-                    return;
-                }
-                vja.e0 = null;
-                vja.x();
-                iq5.z().e(new jc((byte) 10));
-                vja.a = true;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(Q.getParentActivity());
-                alertDialog$Builder.a.S = ve6.M0(2131745558, null);
-                alertDialog$Builder.a.T = ve6.M0(2131745557, null);
-                alertDialog$Builder.j(ve6.M0(2131751312, null), new dw9((byte) 27));
-                hd hdVar = alertDialog$Builder.a;
-                hdVar.setCanceledOnTouchOutside(false);
-                hdVar.show();
-                return;
-            case 28:
-                return;
+                ak6Var.h(null);
+                break;
             default:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    cwc cwcVar = new cwc();
-                    wyc wycVar = cwcVar.o0;
-                    if (wycVar != null) {
-                        wycVar.b(false);
-                    }
-                    if (cwcVar.l0) {
-                        cwcVar.N0 = false;
-                        cwcVar.k0 = 1;
-                        vr1 vr1Var = cwcVar.x0;
-                        if (vr1Var != null) {
-                            vr1Var.setPosition(1);
-                        }
-                    } else {
-                        cwcVar.N0 = true;
-                    }
-                    S2.presentFragment(cwcVar);
-                    return;
-                }
-                return;
+                ak6Var.h(null);
+                break;
         }
-    }
-
-    public /* synthetic */ xj6(byte b) {
-        this.a = b;
-    }
-
-    public /* synthetic */ xj6(Object obj, byte b) {
-        this.a = b;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ug9 {
     public static final /* synthetic */ Throwable a;
@@ -28,13 +28,13 @@ public final class ug9 {
             stringBuffer2.append(th);
             stringBuffer = stringBuffer2.toString();
         }
-        qq7 qq7Var = new qq7(stringBuffer);
-        qq7Var.a = th;
-        throw qq7Var;
+        rq7 rq7Var = new rq7(stringBuffer);
+        rq7Var.a = th;
+        throw rq7Var;
     }
 
-    public static void b(d4d d4dVar) {
-        Object obj = d4dVar.c;
+    public static void b(e4d e4dVar) {
+        Object obj = e4dVar.c;
         if (obj instanceof z1) {
             if (((z1) obj).isParsed()) {
                 return;

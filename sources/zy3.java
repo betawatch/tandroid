@@ -1,81 +1,17 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class zy3 {
-    public static final ThreadLocal d = new ThreadLocal();
-    public final int a;
-    public final rda b;
-    public volatile byte c = 0;
+public abstract class zy3 {
+    public static final az3 a;
 
-    public zy3(rda rdaVar, int i) {
-        this.b = rdaVar;
-        this.a = i;
-    }
-
-    public final int a(int i) {
-        jj7 b = b();
-        int a = b.a(16);
-        if (a == 0) {
-            return 0;
+    static {
+        try {
+            a = new az3();
+        } catch (IOException e) {
+            dt3.f("Unable to open emoji.pack", e);
         }
-        ByteBuffer byteBuffer = b.b;
-        int i2 = a + b.a;
-        return byteBuffer.getInt(byteBuffer.getInt(i2) + i2 + 4 + (i << 2));
-    }
-
-    public final jj7 b() {
-        ThreadLocal threadLocal = d;
-        jj7 jj7Var = (jj7) threadLocal.get();
-        if (jj7Var == null) {
-            jj7Var = new jj7();
-            threadLocal.set(jj7Var);
-        }
-        kj7 kj7Var = (kj7) this.b.a;
-        int a = kj7Var.a(6);
-        if (a != 0) {
-            int i = a + kj7Var.a;
-            int i2 = kj7Var.b.getInt(i) + i + 4 + (this.a << 2);
-            int i3 = kj7Var.b.getInt(i2) + i2;
-            ByteBuffer byteBuffer = kj7Var.b;
-            jj7Var.b = byteBuffer;
-            if (byteBuffer != null) {
-                jj7Var.a = i3;
-                int i4 = i3 - byteBuffer.getInt(i3);
-                jj7Var.c = i4;
-                jj7Var.d = jj7Var.b.getShort(i4);
-                return jj7Var;
-            }
-            jj7Var.a = 0;
-            jj7Var.c = 0;
-            jj7Var.d = 0;
-        }
-        return jj7Var;
-    }
-
-    public final String toString() {
-        int i;
-        StringBuilder sb = new StringBuilder();
-        sb.append(super.toString());
-        sb.append(", id:");
-        jj7 b = b();
-        int a = b.a(4);
-        sb.append(Integer.toHexString(a != 0 ? b.b.getInt(a + b.a) : 0));
-        sb.append(", codepoints:");
-        jj7 b2 = b();
-        int a2 = b2.a(16);
-        if (a2 != 0) {
-            int i2 = a2 + b2.a;
-            i = b2.b.getInt(b2.b.getInt(i2) + i2);
-        } else {
-            i = 0;
-        }
-        for (int i3 = 0; i3 < i; i3++) {
-            sb.append(Integer.toHexString(a(i3)));
-            sb.append(" ");
-        }
-        return sb.toString();
     }
 }

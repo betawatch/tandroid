@@ -1,16 +1,23 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class cqd {
-    public static final tpd a = new tpd();
-    public static final tpd b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        tpd tpdVar = null;
-        try {
-            tpdVar = (tpd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = tpdVar;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class cqd extends c4 {
+    public static final Parcelable.Creator<cqd> CREATOR = new vjd((byte) 27);
+    public final int a;
+
+    public cqd(int i) {
+        this.a = i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        y3f.s(parcel, r);
     }
 }

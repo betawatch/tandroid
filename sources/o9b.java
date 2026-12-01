@@ -1,23 +1,34 @@
 // default package
 
-import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class o9b extends x7b {
-    public final /* synthetic */ p9b P;
+public final class o9b extends FrameLayout implements xsb {
+    public atb a;
+    public ShapeDrawable b;
+    public View c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o9b(p9b p9bVar, Context context, ysb ysbVar) {
-        super(ysbVar, context, false);
-        this.P = p9bVar;
+    @Override // xsb
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                etb.A1(etb.p1(0.12f, etb.v0(etb.Ef, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        t9b t9bVar = this.P.r;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(t9bVar.E1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(t9bVar.E1, TLObject.FLAG_30));
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

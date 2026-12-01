@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public interface uj {
-    void h(nw6 nw6Var);
+    void h(mw6 mw6Var);
 
     void j(va3 va3Var);
 
-    void k(z74 z74Var, u07 u07Var);
+    void k(y74 y74Var, t07 t07Var);
 
     void n(tj tjVar, int i, long j);
 
@@ -15,11 +15,11 @@ public interface uj {
 
     void onSeekStarted(tj tjVar);
 
-    void s(klc klcVar);
+    void s(nlc nlcVar);
 
-    void u(l74 l74Var);
+    void u(k74 k74Var);
 
-    void w(tj tjVar, nw6 nw6Var);
+    void w(tj tjVar, mw6 mw6Var);
 
     void y(tj tjVar, int i);
 }

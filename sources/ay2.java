@@ -7,9 +7,9 @@ import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ay2 extends View implements vsb {
+public final class ay2 extends View implements xsb {
     public final Paint a;
     public final Paint b;
     public final RectF c;
@@ -35,17 +35,17 @@ public final class ay2 extends View implements vsb {
         paint2.setStrokeWidth(gl.M(2.0f));
         paint2.setStrokeCap(Paint.Cap.ROUND);
         if (i == 0) {
-            this.f = ctb.B7;
-            this.h = ctb.C7;
+            this.f = etb.B7;
+            this.h = etb.C7;
         } else if (i == 1) {
-            this.f = ctb.D7;
-            this.h = ctb.E7;
+            this.f = etb.D7;
+            this.h = etb.E7;
         } else if (i == 2) {
-            this.f = ctb.F7;
-            this.h = ctb.G7;
+            this.f = etb.F7;
+            this.h = etb.G7;
         } else if (i == 3) {
-            this.f = ctb.H7;
-            this.h = ctb.I7;
+            this.f = etb.H7;
+            this.h = etb.I7;
         }
         updateColors();
     }
@@ -94,26 +94,26 @@ public final class ay2 extends View implements vsb {
         invalidate();
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         int i = this.f;
         Paint paint = this.a;
         if (i >= 0) {
-            paint.setColor(ctb.w0(null, i, false));
+            paint.setColor(etb.w0(null, i, false));
         } else {
             paint.setColor(this.n);
         }
         int i2 = this.h;
         Paint paint2 = this.b;
         if (i2 >= 0) {
-            paint2.setColor(ctb.w0(null, i2, false));
+            paint2.setColor(etb.w0(null, i2, false));
         } else {
             paint2.setColor(this.r);
         }
         invalidate();
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

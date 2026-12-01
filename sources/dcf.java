@@ -1,38 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class dcf {
     public static void a(int i, int i2) {
         String a;
         if (i < 0 || i >= i2) {
             if (i < 0) {
-                a = lcf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+                a = gcf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
             } else {
                 if (i2 < 0) {
-                    ue6.j(mm9.j(i2, "negative size: "));
+                    te6.i(nm9.j(i2, "negative size: "));
                     return;
                 }
-                a = lcf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+                a = gcf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
             throw new IndexOutOfBoundsException(a);
         }
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : lcf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    public static void b(int i, int i2) {
+        if (i < 0 || i > i2) {
+            dt3.g(d(i, i2, "index"));
         }
     }
 
-    public static String c(int i, int i2, String str) {
+    public static void c(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : gcf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
+    }
+
+    public static String d(int i, int i2, String str) {
         if (i < 0) {
-            return lcf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+            return gcf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
         if (i2 >= 0) {
-            return lcf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+            return gcf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        ue6.j(mm9.j(i2, "negative size: "));
+        te6.i(nm9.j(i2, "negative size: "));
         return null;
     }
 }

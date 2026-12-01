@@ -1,84 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lr6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nr6 b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public abstract class lr6 {
-    public kr6 A;
-    public CharSequence a;
-    public boolean b;
-    public String c;
-    public long d;
-    public TLRPC.Photo e;
-    public a87 f;
-    public String g;
-    public String h;
-    public String i;
-    public String j;
-    public String k;
-    public String l;
-    public long m;
-    public ArrayList n;
-    public ur6 o;
-    public ArrayList p;
-    public ArrayList q;
-    public ArrayList r;
-    public sjc s;
-    public long t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public long y;
-    public Boolean z;
+    public /* synthetic */ lr6(nr6 nr6Var, int i, byte b) {
+        this.a = b;
+        this.b = nr6Var;
+        this.c = i;
+    }
 
-    public abstract String a();
-
-    public final boolean b() {
-        ArrayList arrayList;
-        if (!this.b) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        nr6 nr6Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    nr6Var.b.n(i);
+                    break;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    return;
+                }
+            case 1:
+                try {
+                    nr6Var.b.n(i);
+                    break;
+                } catch (Exception e2) {
+                    zd4.g(e2, true);
+                    return;
+                }
+            case 2:
+                try {
+                    nr6Var.b.n(i);
+                    break;
+                } catch (Exception e3) {
+                    zd4.g(e3, true);
+                    return;
+                }
+            default:
+                try {
+                    nr6Var.b.n(i);
+                    break;
+                } catch (Exception e4) {
+                    zd4.g(e4, true);
+                }
         }
-        sjc sjcVar = this.s;
-        if (sjcVar != null && (sjcVar.t || sjcVar.a > 0 || sjcVar.b > 0)) {
-            return true;
-        }
-        kr6 kr6Var = this.A;
-        return ((kr6Var == null || kr6Var.b()) && this.o == null && this.j == null && ((arrayList = this.p) == null || arrayList.isEmpty()) && this.g == null) ? false : true;
-    }
-
-    public final boolean c() {
-        Boolean bool = this.z;
-        return bool == null ? vja.d1 : bool.booleanValue();
-    }
-
-    public boolean d() {
-        return (this instanceof sr6) && ((sr6) this).d();
-    }
-
-    public void e() {
-        this.a = null;
-        this.g = null;
-        this.e = null;
-        this.f = null;
-        this.c = null;
-        this.i = null;
-        this.h = null;
-        this.j = null;
-        this.l = null;
-        this.k = null;
-        this.u = false;
-        this.v = false;
-        this.w = false;
-        this.x = 0;
-        this.p = null;
-        this.s = null;
-        this.n = null;
-        this.o = null;
-        this.r = null;
-        this.A = null;
-        this.z = null;
     }
 }

@@ -1,14 +1,85 @@
 // default package
 
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class i3d extends TLRPC.Photo {
-    public j3d a;
-    public String b;
-    public final HashSet c = new HashSet();
-    public int d;
-    public int e;
+public final class i3d {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e;
+    public boolean f;
+    public boolean g;
+    public TLRPC.WebPage h;
+    public boolean i;
+    public TLRPC.TL_webPage j;
+    public int k;
+    public cn1 l;
+    public final ArrayList m = new ArrayList();
+
+    public i3d(int i) {
+        this.a = i;
+    }
+
+    public final void a() {
+        cn1 cn1Var;
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        if (!this.g) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+        }
+        if (this.i || (cn1Var = this.l) == null) {
+            return;
+        }
+        cn1Var.run();
+    }
+
+    public final TLRPC.WebPage b() {
+        TLRPC.WebPage webPage;
+        if (!wja.t0 && (webPage = this.h) != null) {
+            return webPage;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            return tL_webPage;
+        }
+        return null;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+    }
+
+    public final void d(yv0 yv0Var) {
+        if (this.c) {
+            return;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            k3d.o(tL_webPage);
+            this.j = null;
+        }
+        this.i = false;
+        this.d = yv0Var.getUrl();
+        this.e = yv0Var.getProgress();
+        this.f = yv0Var.b;
+        cn1 cn1Var = this.l;
+        if (cn1Var != null) {
+            cn1Var.run();
+        }
+        this.l = k3d.e(yv0Var, new h3d(this, (byte) 1));
+    }
 }

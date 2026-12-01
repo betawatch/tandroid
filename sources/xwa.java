@@ -1,48 +1,30 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xwa implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ wza b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class xwa implements ed {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xza b;
 
-    public /* synthetic */ xwa(wza wzaVar, long j, long j2, shc shcVar, long j3) {
-        this.b = wzaVar;
-        this.c = j;
-        this.d = j2;
-        this.f = shcVar;
-        this.e = j3;
+    public /* synthetic */ xwa(xza xzaVar, byte b) {
+        this.a = b;
+        this.b = xzaVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // ed
+    public final void r(hd hdVar, int i) {
         byte b = this.a;
-        Object obj = this.f;
+        xza xzaVar = this.b;
         switch (b) {
             case 0:
-                wza wzaVar = this.b;
-                wzaVar.getClass();
-                gl.d3(new dxa(wzaVar, (hd) obj, tLObject, this.c, this.d, this.e, tL_error));
+                xzaVar.S1();
+                break;
+            case 1:
+                dwc.O0(xzaVar.a, xzaVar.H0, xzaVar.getContext());
                 break;
             default:
-                gl.d3(new dxa(this.b, tLObject, this.c, this.d, (shc) obj, tL_error, this.e));
+                xzaVar.S1();
                 break;
         }
-    }
-
-    public /* synthetic */ xwa(wza wzaVar, hd hdVar, long j, long j2, long j3) {
-        this.b = wzaVar;
-        this.f = hdVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
     }
 }

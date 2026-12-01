@@ -5,9 +5,9 @@ import android.graphics.drawable.Drawable;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class tf0 extends ViewGroup implements sra {
+public abstract class tf0 extends ViewGroup implements tra {
     public boolean a;
     public qf0 b;
     public int c;
@@ -43,7 +43,7 @@ public abstract class tf0 extends ViewGroup implements sra {
         drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
     }
 
-    @Override // sra
+    @Override // tra
     public final void d(Runnable runnable) {
         this.e = runnable;
     }

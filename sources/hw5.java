@@ -1,132 +1,123 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hw5 extends sb9 {
-    public final /* synthetic */ nw5 c;
+public final /* synthetic */ class hw5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iw5 b;
+    public final /* synthetic */ String c;
 
-    public hw5(nw5 nw5Var) {
-        this.c = nw5Var;
+    public /* synthetic */ hw5(iw5 iw5Var, String str, byte b) {
+        this.a = b;
+        this.b = iw5Var;
+        this.c = str;
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
-        int i = yc9Var.f;
-        return i == 3 || i == 1;
-    }
-
-    public final TLObject E(int i) {
-        nw5 nw5Var = this.c;
-        if (nw5Var.c2 == null) {
-            return (TLObject) nw5Var.U1.get(i - nw5Var.O1);
-        }
-        TLRPC.Dialog dialog = (TLRPC.Dialog) nw5Var.d2.get(i - nw5Var.O1);
-        boolean D = bh3.D(dialog.id);
-        int i2 = nw5Var.a;
-        return D ? fg7.s1(i2).X1(Long.valueOf(dialog.id)) : fg7.s1(i2).M0(Long.valueOf(-dialog.id));
-    }
-
-    @Override // bc9
-    public final int b() {
-        return this.c.S1;
-    }
-
-    @Override // bc9
-    public final int d(int i) {
-        nw5 nw5Var = this.c;
-        if (i == nw5Var.N1) {
-            return 1;
-        }
-        if (i == 0) {
-            return 2;
-        }
-        if (i >= nw5Var.O1 && i < nw5Var.P1) {
-            return 3;
-        }
-        if (i == nw5Var.R1) {
-            return 4;
-        }
-        return i == nw5Var.Q1 ? 5 : 0;
-    }
-
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
-        int i2 = yc9Var.f;
-        View view = yc9Var.a;
-        if (i2 == 2) {
-            view.requestLayout();
-            return;
-        }
-        if (i2 == 3) {
-            bg5 bg5Var = (bg5) view;
-            TLObject E = E(i);
-            Object object = bg5Var.getObject();
-            long j = object instanceof TLRPC.User ? ((TLRPC.User) object).id : object instanceof TLRPC.Chat ? -((TLRPC.Chat) object).id : 0L;
-            nw5 nw5Var = this.c;
-            bg5Var.e(E, null, null, i != nw5Var.P1);
-            long j2 = E instanceof TLRPC.User ? ((TLRPC.User) E).id : E instanceof TLRPC.Chat ? -((TLRPC.Chat) E).id : 0L;
-            if (j2 != 0) {
-                gl6 gl6Var = nw5Var.J1;
-                if (gl6Var == null || gl6Var.h(j2) < 0) {
-                    bg5Var.c(nw5Var.V1.h(j2) >= 0, j == j2);
-                    bg5Var.setCheckBoxEnabled(true);
-                } else {
-                    bg5Var.c(true, false);
-                    bg5Var.setCheckBoxEnabled(false);
-                }
-            }
-        }
-    }
-
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2;
-        Context context = viewGroup.getContext();
-        if (i != 2) {
-            nw5 nw5Var = this.c;
-            int i2 = 0;
-            if (i != 3) {
-                if (i != 4) {
-                    View view3 = null;
-                    boolean z = false;
-                    if (i != 5) {
-                        pm6 pm6Var = new pm6(context);
-                        pm6Var.b(R.drawable.msg_link, 7, ve6.M0(2131743034, null), true);
-                        int i3 = ctb.n5;
-                        pm6Var.a(i3, i3);
-                        view2 = pm6Var;
-                    } else {
-                        pf5 pf5Var = new pf5(context, view3, i2, z ? 1 : 0, (byte) 1);
-                        pf5Var.setLayoutParams(new kc9(-1, -1));
-                        pf5Var.e.setVisibility(8);
-                        pv3 pv3Var = nw5Var.c2;
-                        rua ruaVar = pf5Var.d;
-                        if (pv3Var != null) {
-                            ruaVar.setText(ve6.M0(2131750683, null));
-                        } else {
-                            ruaVar.setText(ve6.M0(2131747946, null));
-                        }
-                        pf5Var.setAnimateLayoutChange(true);
-                        view2 = pf5Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v0, types: [ue6] */
+    /* JADX WARN: Type inference failed for: r2v0 */
+    /* JADX WARN: Type inference failed for: r2v3, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r2v6 */
+    /* JADX WARN: Type inference failed for: r8v1 */
+    /* JADX WARN: Type inference failed for: r8v2 */
+    /* JADX WARN: Type inference failed for: r8v7 */
+    /* JADX WARN: Type inference failed for: r8v9 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        String K;
+        ?? r2 = 0;
+        byte b = 1;
+        byte b2 = 2;
+        switch (this.a) {
+            case 0:
+                iw5 iw5Var = this.b;
+                String str2 = this.c;
+                iw5Var.getClass();
+                gl.d3(new hw5(iw5Var, str2, b));
+                break;
+            case 1:
+                iw5 iw5Var2 = this.b;
+                String str3 = this.c;
+                m0a m0aVar = iw5Var2.e;
+                ov3 ov3Var = iw5Var2.n.c2;
+                m0aVar.g(str3, true, ov3Var != null, true, ov3Var != null, 0L, false, 0, 0);
+                zp3 zp3Var = Utilities.g;
+                hw5 hw5Var = new hw5(iw5Var2, str3, (byte) 2);
+                iw5Var2.h = hw5Var;
+                zp3Var.c(hw5Var);
+                break;
+            default:
+                iw5 iw5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = iw5Var3.n.U1;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() != 0) {
+                    String S0 = ue6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
                     }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        boolean z = tLObject instanceof TLRPC.User;
+                        if (z) {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            str = pw2.m(r2, user.first_name, user.last_name).toLowerCase();
+                            K = rgc.p(user);
+                        } else {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            str = chat.title;
+                            K = ae2.K(chat, r2);
+                        }
+                        String S02 = ue6.D0().S0(str, true, r2);
+                        if (str.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z2 = r2;
+                        int i3 = r2;
+                        while (true) {
+                            if (i3 < i) {
+                                String str5 = strArr[i3];
+                                ?? r8 = (str.startsWith(str5) || nm9.s(" ", str5, str) || (S02 != null && (S02.startsWith(str5) || nm9.s(" ", str5, S02)))) ? 1 : (K == null || !K.startsWith(str5)) ? z2 : 2;
+                                if (r8 != 0) {
+                                    if (r8 != 1) {
+                                        arrayList3.add(gl.s0(m00.i("@", K), null, "@" + str5));
+                                    } else if (z) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(gl.s0(user2.first_name, user2.last_name, str5));
+                                    } else {
+                                        arrayList3.add(gl.s0(((TLRPC.Chat) tLObject).title, null, str5));
+                                    }
+                                    arrayList2.add(tLObject);
+                                } else {
+                                    z2 = r8;
+                                    i3++;
+                                }
+                            }
+                        }
+                        i2++;
+                        r2 = 0;
+                    }
+                    gl.d3(new uv5(iw5Var3, arrayList2, arrayList3, (byte) 2));
+                    break;
                 } else {
-                    view2 = new View(context);
+                    gl.d3(new uv5(iw5Var3, new ArrayList(), new ArrayList(), b2));
+                    break;
                 }
-                return new db9(view2);
-            }
-            view = new bg5(context, 1, 0, nw5Var.c2 != null);
-        } else {
-            view = new sb((byte) 17, context, this);
         }
-        view2 = view;
-        return new db9(view2);
     }
 }

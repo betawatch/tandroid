@@ -8,7 +8,7 @@ import org.json.JSONObject;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bf implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final /* synthetic */ class bf implements DialogInterface.OnDismissListen
                 }
                 break;
             case 1:
-                ((shc) obj3).a(Integer.valueOf(((ai) obj).getValue() + (((yh) obj2).getValue() * 60)));
+                ((vhc) obj3).a(Integer.valueOf(((ai) obj).getValue() + (((yh) obj2).getValue() * 60)));
                 break;
             case 2:
                 e eVar2 = (e) obj2;
@@ -84,26 +84,26 @@ public final /* synthetic */ class bf implements DialogInterface.OnDismissListen
                 ((ChatActivityEnterView) obj3).M0 = null;
                 break;
             case 6:
-                xk6 xk6Var = (xk6) obj3;
+                wk6 wk6Var = (wk6) obj3;
                 boolean[] zArr2 = (boolean[]) obj;
-                if (xk6Var.d0 == ((hd) obj2)) {
-                    xk6Var.d0 = null;
+                if (wk6Var.d0 == ((hd) obj2)) {
+                    wk6Var.d0 = null;
                 }
-                if (!zArr2[0] && xk6Var.o()) {
-                    xk6Var.t(false);
+                if (!zArr2[0] && wk6Var.o()) {
+                    wk6Var.t(false);
                     break;
                 }
                 break;
             case 7:
-                gl.u1((hy8) obj2);
-                gl.W2((Activity) obj, ((wy8) obj3).a.getClassGuid());
+                gl.u1((iy8) obj2);
+                gl.W2((Activity) obj, ((xy8) obj3).a.getClassGuid());
                 break;
             default:
                 boolean[] zArr3 = (boolean[]) obj2;
-                shc shcVar = (shc) obj;
+                vhc vhcVar = (vhc) obj;
                 if (!((boolean[]) obj3)[0] && !zArr3[0]) {
                     zArr3[0] = true;
-                    shcVar.a("USER_DECLINED");
+                    vhcVar.a("USER_DECLINED");
                     break;
                 }
                 break;

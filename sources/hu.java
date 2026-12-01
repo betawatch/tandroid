@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class hu extends xo {
     public final /* synthetic */ lu c;
@@ -12,6 +12,6 @@ public final class hu extends xo {
     @Override // xo
     public final int i(int i) {
         lu luVar = this.c;
-        return ((s77) luVar.w.b.get(luVar.s.items.get((r0.size() - i) - 1))).i;
+        return ((r77) luVar.w.b.get(luVar.s.items.get((r0.size() - i) - 1))).i;
     }
 }

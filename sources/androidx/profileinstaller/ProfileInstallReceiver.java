@@ -10,7 +10,7 @@ import android.os.Process;
 import android.util.Log;
 import java.io.File;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class ProfileInstallReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -19,7 +19,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
         if (intent != null) {
             String action = intent.getAction();
             if ("androidx.profileinstaller.action.INSTALL_PROFILE".equals(action)) {
-                tmd.b(context, new hc((byte) 1), new wm8(this, (byte) 3), true);
+                umd.b(context, new hc((byte) 1), new xm8(this, (byte) 3), true);
                 return;
             }
             if ("androidx.profileinstaller.action.SKIP_FILE".equals(action)) {
@@ -35,26 +35,26 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
                         }
                         return;
                     }
-                    wm8 wm8Var = new wm8(this, (byte) 3);
+                    xm8 xm8Var = new xm8(this, (byte) 3);
                     try {
-                        tmd.a(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
-                        wm8Var.f(10, null);
+                        umd.a(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
+                        xm8Var.f(10, null);
                         return;
                     } catch (PackageManager.NameNotFoundException e) {
-                        wm8Var.f(7, e);
+                        xm8Var.f(7, e);
                         return;
                     }
                 }
                 return;
             }
             if ("androidx.profileinstaller.action.SAVE_PROFILE".equals(action)) {
-                wm8 wm8Var2 = new wm8(this, (byte) 3);
+                xm8 xm8Var2 = new xm8(this, (byte) 3);
                 if (Build.VERSION.SDK_INT < 24) {
-                    wm8Var2.f(13, null);
+                    xm8Var2.f(13, null);
                     return;
                 } else {
                     Process.sendSignal(Process.myPid(), 10);
-                    wm8Var2.f(12, null);
+                    xm8Var2.f(12, null);
                     return;
                 }
             }
@@ -62,15 +62,15 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
                 return;
             }
             String string2 = extras.getString("EXTRA_BENCHMARK_OPERATION");
-            wm8 wm8Var3 = new wm8(this, (byte) 3);
+            xm8 xm8Var3 = new xm8(this, (byte) 3);
             if (!"DROP_SHADER_CACHE".equals(string2)) {
-                wm8Var3.f(16, null);
+                xm8Var3.f(16, null);
                 return;
             }
-            if (nyd.a(Build.VERSION.SDK_INT >= 24 ? vh0.h(context) : context.getCodeCacheDir())) {
-                wm8Var3.f(14, null);
+            if (oyd.a(Build.VERSION.SDK_INT >= 24 ? vh0.h(context) : context.getCodeCacheDir())) {
+                xm8Var3.f(14, null);
             } else {
-                wm8Var3.f(15, null);
+                xm8Var3.f(15, null);
             }
         }
     }

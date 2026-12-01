@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class za0 {
     public final String a;
@@ -13,22 +13,22 @@ public final class za0 {
     /* JADX WARN: Multi-variable type inference failed */
     public za0(String str, String str2, String str3, String str4, int i, ni2 ni2Var) {
         if (str == null) {
-            s5d.j("Null appIdentifier");
+            u5d.j("Null appIdentifier");
             throw null;
         }
         this.a = str;
         if (str2 == null) {
-            s5d.j("Null versionCode");
+            u5d.j("Null versionCode");
             throw null;
         }
         this.b = str2;
         if (str3 == null) {
-            s5d.j("Null versionName");
+            u5d.j("Null versionName");
             throw null;
         }
         this.c = str3;
         if (str4 == null) {
-            s5d.j("Null installUuid");
+            u5d.j("Null installUuid");
             throw null;
         }
         this.d = str4;

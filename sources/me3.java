@@ -5,9 +5,9 @@ import android.util.SparseBooleanArray;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class me3 extends e7c {
+public final class me3 extends g7c {
     public final boolean J;
     public final boolean K;
     public final boolean L;
@@ -36,18 +36,18 @@ public final class me3 extends e7c {
         this.R = ne3Var.E0.clone();
     }
 
-    @Override // e7c
-    public final void a(c7c c7cVar) {
-        this.H.put(c7cVar.a, c7cVar);
+    @Override // g7c
+    public final void a(e7c e7cVar) {
+        this.H.put(e7cVar.a, e7cVar);
     }
 
-    @Override // e7c
-    public final f7c b() {
+    @Override // g7c
+    public final h7c b() {
         return new ne3(this);
     }
 
-    @Override // e7c
-    public final e7c c() {
+    @Override // g7c
+    public final g7c c() {
         super.c();
         return this;
     }

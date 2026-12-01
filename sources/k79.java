@@ -1,79 +1,48 @@
 // default package
 
-import android.media.Rating;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class k79 implements Parcelable {
-    public static final Parcelable.Creator<k79> CREATOR = new q07((byte) 12);
-    public final int a;
-    public final float b;
-    public Rating c;
+public abstract class k79 {
+    public static final String a;
 
-    public k79(int i, float f) {
-        this.a = i;
-        this.b = f;
+    static {
+        String str = mhc.a;
+        a = "0";
     }
 
-    public static k79 c(float f) {
-        if (f >= 0.0f && f <= 100.0f) {
-            return new k79(6, f);
+    public static k79 a(Bundle bundle) {
+        String str = a;
+        int i = bundle.getInt(str, -1);
+        if (i == 0) {
+            String str2 = ui5.d;
+            y1f.f(bundle.getInt(str, -1) == 0);
+            return bundle.getBoolean(ui5.d, false) ? new ui5(bundle.getBoolean(ui5.e, false)) : new ui5();
         }
-        ald.c("Rating", "Invalid percentage-based rating value");
-        return null;
-    }
-
-    public static k79 d(float f, int i) {
-        float f2;
-        if (i == 3) {
-            f2 = 3.0f;
-        } else if (i == 4) {
-            f2 = 4.0f;
-        } else {
-            if (i != 5) {
-                ald.c("Rating", "Invalid rating style (" + i + ") for a star rating");
-                return null;
-            }
-            f2 = 5.0f;
+        if (i == 1) {
+            String str3 = eb8.c;
+            y1f.f(bundle.getInt(str, -1) == 1);
+            float f = bundle.getFloat(eb8.c, -1.0f);
+            return f == -1.0f ? new eb8() : new eb8(f);
         }
-        if (f >= 0.0f && f <= f2) {
-            return new k79(i, f);
+        if (i == 2) {
+            String str4 = f0b.d;
+            y1f.f(bundle.getInt(str, -1) == 2);
+            int i2 = bundle.getInt(f0b.d, 5);
+            float f2 = bundle.getFloat(f0b.e, -1.0f);
+            return f2 == -1.0f ? new f0b(i2) : new f0b(i2, f2);
         }
-        ald.c("Rating", "Trying to set out of range star-based rating");
-        return null;
-    }
-
-    public final float a() {
-        int i = this.a;
-        if ((i == 3 || i == 4 || i == 5) && b()) {
-            return this.b;
+        if (i != 3) {
+            te6.i(nm9.j(i, "Unknown RatingType: "));
+            return null;
         }
-        return -1.0f;
+        String str5 = owb.d;
+        y1f.f(bundle.getInt(str, -1) == 3);
+        return bundle.getBoolean(owb.d, false) ? new owb(bundle.getBoolean(owb.e, false)) : new owb();
     }
 
-    public final boolean b() {
-        return this.b >= 0.0f;
-    }
+    public abstract boolean b();
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return this.a;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Rating:style=");
-        sb.append(this.a);
-        sb.append(" rating=");
-        float f = this.b;
-        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeFloat(this.b);
-    }
+    public abstract Bundle c();
 }

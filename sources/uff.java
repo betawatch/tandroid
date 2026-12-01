@@ -1,121 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum uff implements csd {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(nr7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(nr7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(nr7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(nr7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(nr7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.A1),
-    c(nr7.e3),
-    d(nr7.f3),
-    e(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(nr7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(nr7.j3),
-    f(nr7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF452(nr7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF465(nr7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF478(nr7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF491(nr7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF504(nr7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF517(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF530(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF543(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF556(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF569(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF582(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF595(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF608(407),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF621(500),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF634(501),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF647(600),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF660(601),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF673(602),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF686(603),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF699(9999);
+public abstract class uff {
+    public static g9f a;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    uff(int i) {
-        this.a = i;
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String sb;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = zo8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
+            }
+            objArr[i2] = sb;
+            i2++;
+        }
+        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb2.append((CharSequence) str, i3, indexOf);
+            sb2.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
+        }
+        sb2.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 
-    @Override // csd
-    public final int zza() {
-        return this.a;
+    public static synchronized ief b(qdf qdfVar) {
+        ief iefVar;
+        synchronized (uff.class) {
+            g9f g9fVar = a;
+            if (g9fVar == null) {
+                g9fVar = new g9f((byte) 2);
+                a = g9fVar;
+            }
+            iefVar = (ief) g9fVar.c(qdfVar);
+        }
+        return iefVar;
+    }
+
+    public static synchronized ief c() {
+        ief b;
+        synchronized (uff.class) {
+            b = b(new qdf());
+        }
+        return b;
     }
 }

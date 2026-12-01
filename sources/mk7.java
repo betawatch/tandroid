@@ -9,7 +9,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.RunnableFuture;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class mk7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
     public final ExecutorService a;
@@ -50,7 +50,7 @@ public class mk7 extends AbstractExecutorService implements AutoCloseable, Execu
 
     @Override // java.util.concurrent.AbstractExecutorService
     public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new kbc(Executors.callable(runnable, obj));
+        return new nbc(Executors.callable(runnable, obj));
     }
 
     @Override // java.util.concurrent.ExecutorService
@@ -84,6 +84,6 @@ public class mk7 extends AbstractExecutorService implements AutoCloseable, Execu
 
     @Override // java.util.concurrent.AbstractExecutorService
     public final RunnableFuture newTaskFor(Callable callable) {
-        return new kbc(callable);
+        return new nbc(callable);
     }
 }

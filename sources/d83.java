@@ -7,9 +7,9 @@ import java.io.File;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class d83 extends alb implements tt4 {
+public final class d83 extends blb implements st4 {
     public final /* synthetic */ byte a;
     public boolean b;
     public final /* synthetic */ Object c;
@@ -27,20 +27,20 @@ public final class d83 extends alb implements tt4 {
         Object obj = this.c;
         switch (b) {
             case 0:
-                return new d83((noa) obj, dy2Var, (byte) 0);
+                return new d83((ooa) obj, dy2Var, (byte) 0);
             default:
                 return new d83((q93) obj, dy2Var, (byte) 1);
         }
     }
 
-    @Override // tt4
+    @Override // st4
     public final Object invoke(Object obj) {
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         dy2 dy2Var = (dy2) obj;
         switch (b) {
         }
-        return ((d83) create(dy2Var)).invokeSuspend(jecVar);
+        return ((d83) create(dy2Var)).invokeSuspend(lecVar);
     }
 
     @Override // ag0
@@ -51,20 +51,20 @@ public final class d83 extends alb implements tt4 {
         switch (b) {
             case 0:
                 boolean z = this.b;
-                jec jecVar = jec.a;
+                lec lecVar = lec.a;
                 if (z) {
                     if (z) {
-                        l3f.b(obj);
-                        return jecVar;
+                        m3f.b(obj);
+                        return lecVar;
                     }
-                    qmb.g("call to 'resume' before 'invoke' with coroutine");
+                    rmb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                l3f.b(obj);
-                noa noaVar = (noa) obj2;
+                m3f.b(obj);
+                ooa ooaVar = (ooa) obj2;
                 this.b = true;
-                SharedPreferences.Editor edit = ((SharedPreferences) noaVar.e.getValue()).edit();
-                LinkedHashSet linkedHashSet = noaVar.f;
+                SharedPreferences.Editor edit = ((SharedPreferences) ooaVar.e.getValue()).edit();
+                LinkedHashSet linkedHashSet = ooaVar.f;
                 if (linkedHashSet == null) {
                     edit.clear();
                 } else {
@@ -74,14 +74,14 @@ public final class d83 extends alb implements tt4 {
                     }
                 }
                 if (!edit.commit()) {
-                    et3.d("Unable to delete migrated keys from SharedPreferences.");
+                    dt3.e("Unable to delete migrated keys from SharedPreferences.");
                     return null;
                 }
-                if (((SharedPreferences) noaVar.e.getValue()).getAll().isEmpty()) {
-                    Context context = noaVar.c;
-                    String str = noaVar.d;
+                if (((SharedPreferences) ooaVar.e.getValue()).getAll().isEmpty()) {
+                    Context context = ooaVar.c;
+                    String str = ooaVar.d;
                     if (Build.VERSION.SDK_INT >= 24) {
-                        loa.a(context, str);
+                        moa.a(context, str);
                     } else {
                         File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str.concat(".xml"));
                         File file2 = new File(file.getPath() + ".bak");
@@ -92,23 +92,23 @@ public final class d83 extends alb implements tt4 {
                 if (linkedHashSet != null) {
                     linkedHashSet.clear();
                 }
-                if (jecVar == zy2Var) {
+                if (lecVar == zy2Var) {
                     return zy2Var;
                 }
-                return jecVar;
+                return lecVar;
             default:
                 boolean z2 = this.b;
                 if (!z2) {
-                    l3f.b(obj);
+                    m3f.b(obj);
                     this.b = true;
                     Object invoke = ((q93) obj2).invoke(this);
                     return invoke == zy2Var ? zy2Var : invoke;
                 }
                 if (z2) {
-                    l3f.b(obj);
+                    m3f.b(obj);
                     return obj;
                 }
-                qmb.g("call to 'resume' before 'invoke' with coroutine");
+                rmb.g("call to 'resume' before 'invoke' with coroutine");
                 return null;
         }
     }

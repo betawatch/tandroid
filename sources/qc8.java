@@ -1,51 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class qc8 extends qn {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ tc8 c;
+public final class qc8 extends e {
+    public Bitmap a;
+    public BitmapDrawable b;
+    public yq5 c;
+    public pc8 d;
+    public boolean e;
+    public boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qc8(tc8 tc8Var, byte b) {
-        super("thumbAnimationProgress", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = tc8Var;
-                super("thumbImageVisibleProgress", (byte) 0);
-                break;
-            default:
-                this.c = tc8Var;
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackgroundColor(-13421773);
+        this.actionBar.K(-12763843, false);
+        this.actionBar.setTitleColor(-1);
+        this.actionBar.L(-1, false);
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(ue6.M0(2131751655, null));
+        this.actionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 19));
+        this.actionBar.x().h(1, R.drawable.ic_ab_done, gl.M(56.0f), ue6.M0(2131751311, null));
+        pc8 pc8Var = new pc8(this, context);
+        this.d = pc8Var;
+        this.fragmentView = pc8Var;
+        pc8Var.H = getArguments().getBoolean("freeform", false);
+        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        return this.fragmentView;
     }
 
-    @Override // qn
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        tc8 tc8Var = this.c;
-        switch (b) {
-            case 0:
-                tc8Var.r = f;
-                ((tc8) obj).invalidate();
-                break;
-            default:
-                tc8Var.n = f;
-                ((tc8) obj).invalidate();
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return false;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        tc8 tc8Var = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(tc8Var.r);
-            default:
-                return Float.valueOf(tc8Var.n);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        int max;
+        if (this.a == null) {
+            String string = getArguments().getString("photoPath");
+            Uri uri = (Uri) getArguments().getParcelable("photoUri");
+            if (string == null) {
+                if (uri == null) {
+                    return false;
+                }
+            } else if (!pp1.t(string)) {
+                return false;
+            }
+            if (gl.P1()) {
+                max = gl.M(520.0f);
+            } else {
+                Point point = gl.q;
+                max = Math.max(point.x, point.y);
+            }
+            float f = max;
+            Bitmap G = hq5.G(string, uri, f, f, true);
+            this.a = G;
+            if (G == null) {
+                return false;
+            }
         }
+        this.b = new BitmapDrawable(this.a);
+        super.onFragmentCreate();
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !this.e) {
+            bitmap.recycle();
+            this.a = null;
+        }
+        this.b = null;
     }
 }

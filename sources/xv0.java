@@ -7,7 +7,7 @@ import android.widget.TextView;
 import java.util.List;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class xv0 implements DownloadListener {
     public final /* synthetic */ yv0 a;
@@ -26,8 +26,8 @@ public final class xv0 implements DownloadListener {
     */
     public final void onDownloadStart(String str, String str2, String str3, String str4, long j) {
         String guessFileName;
-        StringBuilder m = nsb.m("onDownloadStart ", str, " ", str2, " ");
-        sw6.v(m, str3, " ", str4, " ");
+        StringBuilder m = psb.m("onDownloadStart ", str, " ", str2, " ");
+        rw6.v(m, str3, " ", str4, " ");
         m.append(j);
         String sb = m.toString();
         yv0 yv0Var = this.a;
@@ -47,22 +47,22 @@ public final class xv0 implements DownloadListener {
             guessFileName = URLUtil.guessFileName(str, str3, str4);
             String V = gl.V(guessFileName);
             wd7 wd7Var = new wd7((Object) this, (Object) str, (Object) str4, (Object) str2, (Object) V, (byte) 9);
-            if (tr3.q(bgc.t0).c(8, j)) {
+            if (sr3.q(dgc.t0).c(8, j)) {
                 wd7Var.run();
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yv0Var.getContext());
             hd hdVar = alertDialog$Builder.a;
-            hdVar.S = ve6.M0(2131742480, null);
-            hdVar.U = gl.T2(j > 0 ? ve6.a0(null, null, 2131742481, V, gl.j0(j, false, false)) : ve6.a0(null, null, 2131742482, V));
-            alertDialog$Builder.j(ve6.M0(2131742479, null), new ng0(wd7Var, (byte) 15));
-            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+            hdVar.S = ue6.M0(2131742478, null);
+            hdVar.U = gl.T2(j > 0 ? ue6.a0(null, null, 2131742479, V, gl.j0(j, false, false)) : ue6.a0(null, null, 2131742480, V));
+            alertDialog$Builder.j(ue6.M0(2131742477, null), new ng0(wd7Var, (byte) 15));
+            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             TextView textView = (TextView) alertDialog$Builder.o().c(-2);
             if (textView != null) {
-                aub.X(textView, ctb.q7, null);
+                cub.X(textView, etb.q7, null);
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 }

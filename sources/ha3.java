@@ -9,25 +9,25 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class ha3 {
     public static void a(SQLiteDatabase sQLiteDatabase, String str) {
         try {
             sQLiteDatabase.executeFast(str).stepThis().dispose();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
     public static void b(SQLiteDatabase sQLiteDatabase, String str) {
         long currentTimeMillis = System.currentTimeMillis();
         sQLiteDatabase.executeFast(str).stepThis().dispose();
-        ae4.b("db migration: " + (System.currentTimeMillis() - currentTimeMillis) + "ms " + str);
+        zd4.b("db migration: " + (System.currentTimeMillis() - currentTimeMillis) + "ms " + str);
     }
 
     public static boolean c(SQLiteDatabase sQLiteDatabase, String str, String str2) {
-        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sw6.o("PRAGMA table_info(", str, ")"), new Object[0]);
+        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(rw6.o("PRAGMA table_info(", str, ")"), new Object[0]);
         while (queryFinalized.next()) {
             try {
                 if (str2.equals(queryFinalized.stringValue(1))) {
@@ -54,7 +54,7 @@ public abstract class ha3 {
         SQLiteCursor sQLiteCursor7;
         SQLiteCursor sQLiteCursor8;
         SQLiteDatabase sQLiteDatabase2 = sQLiteDatabase;
-        aq3 aq3Var = vi7Var.a;
+        zp3 zp3Var = vi7Var.a;
         byte b = 2;
         int i4 = 4;
         int i5 = i;
@@ -64,7 +64,7 @@ public abstract class ha3 {
             et2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS user_phones_v6(uid INTEGER, phone TEXT, sphone TEXT, deleted INTEGER, PRIMARY KEY (uid, phone))", "CREATE INDEX IF NOT EXISTS sphone_deleted_idx_user_phones ON user_phones_v6(sphone, deleted);", "CREATE INDEX IF NOT EXISTS mid_idx_randoms ON randoms(mid);", "CREATE TABLE IF NOT EXISTS sent_files_v2(uid TEXT, type INTEGER, data BLOB, PRIMARY KEY (uid, type))");
             et2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS download_queue(uid INTEGER, type INTEGER, date INTEGER, data BLOB, PRIMARY KEY (uid, type));", "CREATE INDEX IF NOT EXISTS type_date_idx_download_queue ON download_queue(type, date);", "CREATE TABLE IF NOT EXISTS dialog_settings(did INTEGER PRIMARY KEY, flags INTEGER);", "CREATE INDEX IF NOT EXISTS unread_count_idx_dialogs ON dialogs(unread_count);");
             sQLiteDatabase2.executeFast("UPDATE messages SET send_state = 2 WHERE mid < 0 AND send_state = 1").stepThis().dispose();
-            aq3Var.c(new sg7(vi7Var, b));
+            zp3Var.c(new rg7(vi7Var, b));
             sQLiteDatabase2.executeFast("PRAGMA user_version = 4").stepThis().dispose();
             i5 = 4;
         }
@@ -248,7 +248,7 @@ public abstract class ha3 {
             i5 = 40;
         }
         if (i5 == 40) {
-            aq3Var.c(new sg7(vi7Var, b));
+            zp3Var.c(new rg7(vi7Var, b));
             sQLiteDatabase2.executeFast("PRAGMA user_version = 41").stepThis().dispose();
             i5 = 41;
         }
@@ -441,7 +441,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor8 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, send_state, date, data, ttl, replydata FROM scheduled_messages_v2 WHERE 1", new Object[0]);
             } catch (Exception e) {
-                ae4.f(e);
+                zd4.f(e);
                 sQLiteCursor8 = null;
             }
             if (sQLiteCursor8 != null) {
@@ -502,7 +502,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor7 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, date, type, data FROM media_v2 WHERE 1", new Object[0]);
             } catch (Exception e2) {
-                ae4.f(e2);
+                zd4.f(e2);
                 sQLiteCursor7 = null;
             }
             if (sQLiteCursor7 != null) {
@@ -545,7 +545,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor3 = sQLiteDatabase2.queryFinalized("SELECT r.random_id, r.mid, m.uid FROM randoms as r INNER JOIN messages as m ON r.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e3) {
-                ae4.f(e3);
+                zd4.f(e3);
                 sQLiteCursor3 = null;
             }
             if (sQLiteCursor3 != null) {
@@ -569,7 +569,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor4 = sQLiteDatabase2.queryFinalized("SELECT p.mid, m.uid, p.id FROM polls as p INNER JOIN messages as m ON p.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e4) {
-                ae4.f(e4);
+                zd4.f(e4);
                 sQLiteCursor4 = null;
             }
             if (sQLiteCursor4 != null) {
@@ -593,7 +593,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor5 = sQLiteDatabase2.queryFinalized("SELECT wp.id, wp.mid, m.uid FROM webpage_pending as wp INNER JOIN messages as m ON wp.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e5) {
-                ae4.f(e5);
+                zd4.f(e5);
                 sQLiteCursor5 = null;
             }
             if (sQLiteCursor5 != null) {
@@ -617,7 +617,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor6 = sQLiteDatabase2.queryFinalized("SELECT et.mid, m.uid, et.date, et.media FROM enc_tasks_v3 as et INNER JOIN messages as m ON et.mid = m.mid WHERE 1", new Object[0]);
             } catch (Exception e6) {
-                ae4.f(e6);
+                zd4.f(e6);
                 sQLiteCursor6 = null;
             }
             if (sQLiteCursor6 != null) {
@@ -658,7 +658,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, read_state, send_state, date, data, out, ttl, media, replydata, imp, mention, forwards, replies_data, thread_reply_id FROM messages WHERE 1", new Object[0]);
             } catch (Exception e7) {
-                ae4.f(e7);
+                zd4.f(e7);
                 sQLiteCursor2 = null;
             }
             if (sQLiteCursor2 != null) {
@@ -848,7 +848,7 @@ public abstract class ha3 {
             try {
                 sQLiteCursor = sQLiteDatabase2.queryFinalized("SELECT mid, uid, date, type, data FROM media_v3 WHERE 1", new Object[0]);
             } catch (Exception e8) {
-                ae4.f(e8);
+                zd4.f(e8);
                 sQLiteCursor = null;
             }
             if (sQLiteCursor != null) {
@@ -941,7 +941,7 @@ public abstract class ha3 {
         }
         if (i5 == 101) {
             et2.A(sQLiteDatabase2, "ALTER TABLE messages_v2 ADD COLUMN group_id INTEGER default NULL", "ALTER TABLE dialogs ADD COLUMN last_mid_group INTEGER default NULL", "CREATE INDEX IF NOT EXISTS uid_mid_groupid_messages_v2 ON messages_v2(uid, mid, group_id);", "PRAGMA user_version = 102");
-            i5 = nr7.m1;
+            i5 = or7.m1;
         }
         if (i5 == 102) {
             et2.A(sQLiteDatabase2, "CREATE TABLE messages_holes_topics(uid INTEGER, topic_id INTEGER, start INTEGER, end INTEGER, PRIMARY KEY(uid, topic_id, start));", "CREATE INDEX IF NOT EXISTS uid_end_messages_holes ON messages_holes_topics(uid, topic_id, end);", "CREATE TABLE messages_topics(mid INTEGER, uid INTEGER, topic_id INTEGER, read_state INTEGER, send_state INTEGER, date INTEGER, data BLOB, out INTEGER, ttl INTEGER, media INTEGER, replydata BLOB, imp INTEGER, mention INTEGER, forwards INTEGER, replies_data BLOB, thread_reply_id INTEGER, is_channel INTEGER, reply_to_message_id INTEGER, custom_params BLOB, PRIMARY KEY(mid, topic_id, uid))", "CREATE INDEX IF NOT EXISTS uid_mid_read_out_idx_messages_topics ON messages_topics(uid, mid, read_state, out);");
@@ -949,72 +949,72 @@ public abstract class ha3 {
             et2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_mention_idx_messages_topics ON messages_topics(uid, mention, read_state);", "CREATE INDEX IF NOT EXISTS is_channel_idx_messages_topics ON messages_topics(mid, is_channel);", "CREATE INDEX IF NOT EXISTS reply_to_idx_messages_topics ON messages_topics(mid, reply_to_message_id);", "CREATE INDEX IF NOT EXISTS mid_uid_messages_topics ON messages_topics(mid, uid);");
             et2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS mid_uid_topic_id_messages_topics ON messages_topics(mid, topic_id, uid);", "CREATE TABLE media_topics(mid INTEGER, uid INTEGER, topic_id INTEGER, date INTEGER, type INTEGER, data BLOB, PRIMARY KEY(mid, uid, topic_id, type))", "CREATE INDEX IF NOT EXISTS uid_mid_type_date_idx_media_topics ON media_topics(uid, topic_id, mid, type, date);", "CREATE TABLE media_holes_topics(uid INTEGER, topic_id INTEGER, type INTEGER, start INTEGER, end INTEGER, PRIMARY KEY(uid, topic_id, type, start));");
             et2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_end_media_holes_topics ON media_holes_topics(uid, topic_id, type, end);", "CREATE TABLE topics(did INTEGER, topic_id INTEGER, data BLOB, top_message INTEGER, topic_message BLOB, unread_count INTEGER, max_read_id INTEGER, unread_mentions INTEGER, unread_reactions INTEGER, PRIMARY KEY(did, topic_id));", "CREATE INDEX IF NOT EXISTS did_top_message_topics ON topics(did, top_message);", "PRAGMA user_version = 103");
-            i5 = nr7.n1;
+            i5 = or7.n1;
         }
         if (i5 == 103) {
             et2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS media_counts_topics(uid INTEGER, topic_id INTEGER, type INTEGER, count INTEGER, old INTEGER, PRIMARY KEY(uid, topic_id, type))", "CREATE TABLE IF NOT EXISTS reaction_mentions_topics(message_id INTEGER, state INTEGER, dialog_id INTEGER, topic_id INTEGER, PRIMARY KEY(message_id, dialog_id, topic_id))", "CREATE INDEX IF NOT EXISTS reaction_mentions_topics_did ON reaction_mentions_topics(dialog_id, topic_id);", "PRAGMA user_version = 104");
-            i5 = nr7.o1;
+            i5 = or7.o1;
         }
         if (i5 == 104) {
             et2.y(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN read_outbox INTEGER default 0", "PRAGMA user_version = 105");
-            i5 = nr7.p1;
+            i5 = or7.p1;
         }
         if (i5 == 105) {
             et2.y(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN pinned INTEGER default 0", "PRAGMA user_version = 106");
-            i5 = nr7.q1;
+            i5 = or7.q1;
         }
         if (i5 == 106) {
             et2.A(sQLiteDatabase2, "DROP INDEX IF EXISTS uid_mid_read_out_idx_messages_topics", "DROP INDEX IF EXISTS uid_mention_idx_messages_topics", "CREATE INDEX IF NOT EXISTS uid_mid_read_out_idx_messages_topics ON messages_topics(uid, topic_id, mid, read_state, out);", "CREATE INDEX IF NOT EXISTS uid_mention_idx_messages_topics ON messages_topics(uid, topic_id, mention, read_state);");
             et2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_topic_id_messages_topics ON messages_topics(uid, topic_id);", "CREATE INDEX IF NOT EXISTS uid_topic_id_date_mid_messages_topics ON messages_topics(uid, topic_id, date, mid);", "CREATE INDEX IF NOT EXISTS uid_topic_id_mid_messages_topics ON messages_topics(uid, topic_id, mid);", "CREATE INDEX IF NOT EXISTS did_topics ON topics(did);");
             et2.x(sQLiteDatabase2, "PRAGMA user_version = 107");
-            i5 = nr7.r1;
+            i5 = or7.r1;
         }
         if (i5 == 107) {
             et2.y(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN total_messages_count INTEGER default 0", "PRAGMA user_version = 108");
-            i5 = nr7.s1;
+            i5 = or7.s1;
         }
         if (i5 == 108) {
             et2.y(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN hidden INTEGER default 0", "PRAGMA user_version = 109");
-            i5 = nr7.t1;
+            i5 = or7.t1;
         }
         if (i5 == 109) {
             et2.y(sQLiteDatabase2, "ALTER TABLE dialogs ADD COLUMN ttl_period INTEGER default 0", "PRAGMA user_version = 110");
-            i5 = nr7.u1;
+            i5 = or7.u1;
         }
         if (i5 == 110) {
             et2.y(sQLiteDatabase2, "CREATE TABLE stickersets(id INTEGER PRIMATE KEY, data BLOB, hash INTEGER);", "PRAGMA user_version = 111");
-            i5 = nr7.v1;
+            i5 = or7.v1;
         }
         if (i5 == 111) {
             et2.y(sQLiteDatabase2, "CREATE TABLE emoji_groups(type INTEGER PRIMARY KEY, data BLOB)", "PRAGMA user_version = 112");
-            i5 = nr7.w1;
+            i5 = or7.w1;
         }
         if (i5 == 112) {
             et2.y(sQLiteDatabase2, "CREATE TABLE app_config(data BLOB)", "PRAGMA user_version = 113");
-            i5 = nr7.x1;
+            i5 = or7.x1;
         }
         if (i5 == 113) {
             vi7Var.t1();
             sQLiteDatabase2.executeFast("PRAGMA user_version = 114").stepThis().dispose();
-            i5 = nr7.y1;
+            i5 = or7.y1;
         }
         if (i5 == 114) {
             et2.z(sQLiteDatabase2, "CREATE TABLE bot_keyboard_topics(uid INTEGER, tid INTEGER, mid INTEGER, info BLOB, PRIMARY KEY(uid, tid))", "CREATE INDEX IF NOT EXISTS bot_keyboard_topics_idx_mid_v2 ON bot_keyboard_topics(mid, uid, tid);", "PRAGMA user_version = 115");
-            i5 = nr7.z1;
+            i5 = or7.z1;
         }
         if (i5 == 115) {
             et2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS idx_to_reply_messages_v2 ON messages_v2(reply_to_message_id, mid);", "CREATE INDEX IF NOT EXISTS idx_to_reply_scheduled_messages_v2 ON scheduled_messages_v2(reply_to_message_id, mid);", "CREATE INDEX IF NOT EXISTS idx_to_reply_messages_topics ON messages_topics(reply_to_message_id, mid);", "PRAGMA user_version = 117");
-            i5 = nr7.B1;
+            i5 = or7.B1;
         }
         if (i5 == 116 || i5 == 117 || i5 == 118) {
             et2.A(sQLiteDatabase2, "DROP TABLE IF EXISTS stories", "DROP TABLE IF EXISTS stories_counter", "CREATE TABLE stories (dialog_id INTEGER, story_id INTEGER, data BLOB, local_path TEXT, local_thumb_path TEXT, PRIMARY KEY (dialog_id, story_id));", "CREATE TABLE stories_counter (dialog_id INTEGER PRIMARY KEY, count INTEGER, max_read INTEGER);");
             sQLiteDatabase2.executeFast("PRAGMA user_version = 119").stepThis().dispose();
             vi7Var.getMessagesController().O1().p();
-            i5 = nr7.D1;
+            i5 = or7.D1;
         }
         if (i5 == 119) {
             et2.z(sQLiteDatabase2, "ALTER TABLE messages_v2 ADD COLUMN reply_to_story_id INTEGER default 0", "ALTER TABLE messages_topics ADD COLUMN reply_to_story_id INTEGER default 0", "PRAGMA user_version = 120");
-            i5 = nr7.E1;
+            i5 = or7.E1;
         }
         if (i5 == 120) {
             et2.z(sQLiteDatabase2, "CREATE TABLE profile_stories (dialog_id INTEGER, story_id INTEGER, data BLOB, PRIMARY KEY(dialog_id, story_id));", "CREATE TABLE archived_stories (story_id INTEGER PRIMARY KEY, data BLOB);", "PRAGMA user_version = 121");
@@ -1022,27 +1022,27 @@ public abstract class ha3 {
         }
         if (i5 == 121) {
             et2.y(sQLiteDatabase2, "CREATE TABLE story_drafts (id INTEGER PRIMARY KEY, date INTEGER, data BLOB);", "PRAGMA user_version = 122");
-            i5 = nr7.F1;
+            i5 = or7.F1;
         }
         if (i5 == 122) {
             et2.y(sQLiteDatabase2, "ALTER TABLE chat_settings_v2 ADD COLUMN participants_count INTEGER default 0", "PRAGMA user_version = 123");
-            i5 = nr7.G1;
+            i5 = or7.G1;
         }
         if (i5 == 123) {
             et2.y(sQLiteDatabase2, "CREATE TABLE story_pushes (uid INTEGER PRIMARY KEY, minId INTEGER, maxId INTEGER, date INTEGER, localName TEXT);", "PRAGMA user_version = 124");
-            i5 = nr7.H1;
+            i5 = or7.H1;
         }
         if (i5 == 124) {
             et2.z(sQLiteDatabase2, "DROP TABLE IF EXISTS story_pushes;", "CREATE TABLE story_pushes (uid INTEGER, sid INTEGER, date INTEGER, localName TEXT, PRIMARY KEY(uid, sid));", "PRAGMA user_version = 125");
-            i5 = nr7.I1;
+            i5 = or7.I1;
         }
         if (i5 == 125) {
             et2.y(sQLiteDatabase2, "ALTER TABLE story_pushes ADD COLUMN flags INTEGER default 0", "PRAGMA user_version = 126");
-            i5 = nr7.J1;
+            i5 = or7.J1;
         }
         if (i5 == 126) {
             et2.y(sQLiteDatabase2, "ALTER TABLE story_pushes ADD COLUMN expire_date INTEGER default 0", "PRAGMA user_version = 127");
-            i5 = nr7.K1;
+            i5 = or7.K1;
         }
         if (i5 == 127) {
             et2.y(sQLiteDatabase2, "ALTER TABLE stories ADD COLUMN custom_params BLOB default NULL", "PRAGMA user_version = 128");
@@ -1050,23 +1050,23 @@ public abstract class ha3 {
         }
         if (i5 == 128) {
             et2.y(sQLiteDatabase2, "ALTER TABLE story_drafts ADD COLUMN type INTEGER default 0", "PRAGMA user_version = 129");
-            i5 = nr7.M1;
+            i5 = or7.M1;
         }
         if (i5 == 129) {
             et2.y(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS stickers_featured_emoji_index ON stickers_featured(emoji);", "PRAGMA user_version = 130");
-            i5 = nr7.N1;
+            i5 = or7.N1;
         }
         if (i5 == 130) {
             et2.z(sQLiteDatabase2, "DROP TABLE archived_stories", "ALTER TABLE profile_stories ADD COLUMN type INTEGER default 0", "PRAGMA user_version = 131");
-            i5 = nr7.O1;
+            i5 = or7.O1;
         }
         if (i5 == 131) {
             et2.z(sQLiteDatabase2, "ALTER TABLE stories DROP COLUMN local_path", "ALTER TABLE stories DROP COLUMN local_thumb_path", "PRAGMA user_version = 132");
-            i5 = nr7.P1;
+            i5 = or7.P1;
         }
         if (i5 == 132) {
             et2.y(sQLiteDatabase2, "CREATE TABLE unconfirmed_auth (data BLOB);", "PRAGMA user_version = 133");
-            i5 = nr7.Q1;
+            i5 = or7.Q1;
         }
         if (i5 == 133) {
             et2.y(sQLiteDatabase2, "ALTER TABLE unread_push_messages ADD COLUMN topicId INTEGER default 0", "PRAGMA user_version = 134");
@@ -1081,177 +1081,177 @@ public abstract class ha3 {
             sQLiteDatabase2.executeFast("CREATE TABLE stickersets2(id INTEGER PRIMATE KEY, data BLOB, hash INTEGER, date INTEGER);").stepThis().dispose();
             sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS stickersets2_id_index ON stickersets2(id);").stepThis().dispose();
             sQLiteDatabase2.executeFast("PRAGMA user_version = 136").stepThis().dispose();
-            i5 = nr7.R1;
+            i5 = or7.R1;
         }
         if (i5 == 136) {
             et2.A(sQLiteDatabase2, "CREATE TABLE saved_dialogs(did INTEGER PRIMARY KEY, date INTEGER, last_mid INTEGER, pinned INTEGER, flags INTEGER, folder_id INTEGER, last_mid_group INTEGER, count INTEGER)", "CREATE INDEX IF NOT EXISTS date_idx_dialogs ON saved_dialogs(date);", "CREATE INDEX IF NOT EXISTS last_mid_idx_dialogs ON saved_dialogs(last_mid);", "CREATE INDEX IF NOT EXISTS folder_id_idx_dialogs ON saved_dialogs(folder_id);");
             et2.y(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS flags_idx_dialogs ON saved_dialogs(flags);", "PRAGMA user_version = 137");
-            i5 = nr7.S1;
+            i5 = or7.S1;
         }
         if (i5 == 137) {
             et2.y(sQLiteDatabase2, "ALTER TABLE unread_push_messages ADD COLUMN is_reaction INTEGER default 0", "PRAGMA user_version = 138");
-            i5 = nr7.T1;
+            i5 = or7.T1;
         }
         if (i5 == 138 || i5 == 139 || i5 == 140 || i5 == 141) {
             et2.A(sQLiteDatabase2, "DROP TABLE IF EXISTS tag_message_id;", "CREATE TABLE tag_message_id(mid INTEGER, topic_id INTEGER, tag INTEGER, text TEXT);", "CREATE INDEX IF NOT EXISTS tag_idx_tag_message_id ON tag_message_id(tag);", "CREATE INDEX IF NOT EXISTS tag_text_idx_tag_message_id ON tag_message_id(tag, text COLLATE NOCASE);");
             et2.z(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS tag_topic_idx_tag_message_id ON tag_message_id(topic_id, tag);", "CREATE INDEX IF NOT EXISTS tag_topic_text_idx_tag_message_id ON tag_message_id(topic_id, tag, text COLLATE NOCASE);", "PRAGMA user_version = 142");
-            i5 = nr7.X1;
+            i5 = or7.X1;
         }
         if (i5 == 142) {
             et2.z(sQLiteDatabase2, "DROP TABLE IF EXISTS saved_reaction_tags;", "CREATE TABLE saved_reaction_tags (topic_id INTEGER PRIMARY KEY, data BLOB);", "PRAGMA user_version = 143");
-            i5 = nr7.Y1;
+            i5 = or7.Y1;
         }
         if (i5 == 143) {
             et2.y(sQLiteDatabase2, "ALTER TABLE dialog_filter ADD COLUMN color INTEGER default -1", "PRAGMA user_version = 144");
-            i5 = nr7.Z1;
+            i5 = or7.Z1;
         }
         if (i5 == 144) {
             et2.x(sQLiteDatabase2, "PRAGMA user_version = 145");
-            i5 = nr7.a2;
+            i5 = or7.a2;
         }
         if (i5 == 145) {
             et2.y(sQLiteDatabase2, "CREATE TABLE business_replies(topic_id INTEGER PRIMARY KEY, name TEXT, order_value INTEGER);", "PRAGMA user_version = 146");
-            i5 = nr7.b2;
+            i5 = or7.b2;
         }
         if (i5 == 146) {
             et2.A(sQLiteDatabase2, "CREATE TABLE quick_replies_messages(mid INTEGER, topic_id INTEGER, send_state INTEGER, date INTEGER, data BLOB, ttl INTEGER, replydata BLOB, reply_to_message_id INTEGER, PRIMARY KEY(mid, topic_id))", "CREATE INDEX IF NOT EXISTS send_state_idx_quick_replies_messages ON quick_replies_messages(mid, send_state, date);", "CREATE INDEX IF NOT EXISTS topic_date_idx_quick_replies_messages ON quick_replies_messages(topic_id, date);", "CREATE INDEX IF NOT EXISTS reply_to_idx_quick_replies_messages ON quick_replies_messages(mid, reply_to_message_id);");
             et2.y(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS idx_to_reply_quick_replies_messages ON quick_replies_messages(reply_to_message_id, mid);", "PRAGMA user_version = 147");
-            i5 = nr7.c2;
+            i5 = or7.c2;
         }
         if (i5 == 147) {
             et2.y(sQLiteDatabase2, "ALTER TABLE business_replies ADD COLUMN count INTEGER default 0", "PRAGMA user_version = 148");
-            i5 = nr7.d2;
+            i5 = or7.d2;
         }
         if (i5 == 148) {
             et2.y(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN edit_date INTEGER default 0", "PRAGMA user_version = 149");
-            i5 = nr7.e2;
+            i5 = or7.e2;
         }
         if (i5 == 149) {
             et2.z(sQLiteDatabase2, "ALTER TABLE stickersets2 ADD COLUMN short_name TEXT;", "CREATE INDEX IF NOT EXISTS stickersets2_id_short_name ON stickersets2(id, short_name);", "PRAGMA user_version = 150");
-            i5 = nr7.f2;
+            i5 = or7.f2;
         }
         if (i5 == 150) {
             et2.y(sQLiteDatabase2, "CREATE TABLE business_links(data BLOB, order_value INTEGER);", "PRAGMA user_version = 151");
-            i5 = nr7.g2;
+            i5 = or7.g2;
         }
         if (i5 == 151) {
             et2.y(sQLiteDatabase2, "ALTER TABLE profile_stories ADD COLUMN seen INTEGER default 0;", "PRAGMA user_version = 152");
-            i5 = nr7.h2;
+            i5 = or7.h2;
         }
         if (i5 == 152) {
             et2.y(sQLiteDatabase2, "ALTER TABLE profile_stories ADD COLUMN pin INTEGER default 0;", "PRAGMA user_version = 153");
-            i5 = nr7.i2;
+            i5 = or7.i2;
         }
         if (i5 == 153) {
             et2.y(sQLiteDatabase2, "CREATE TABLE effects(data BLOB)", "PRAGMA user_version = 154");
-            i5 = nr7.j2;
+            i5 = or7.j2;
         }
         if (i5 == 154) {
             et2.y(sQLiteDatabase2, "CREATE TABLE fact_checks(hash INTEGER PRIMARY KEY, data BLOB, expires INTEGER);", "PRAGMA user_version = 155");
-            i5 = nr7.k2;
+            i5 = or7.k2;
         }
         if (i5 == 155) {
             et2.y(sQLiteDatabase2, "CREATE TABLE popular_bots(uid INTEGER PRIMARY KEY, time INTEGER, offset TEXT);", "PRAGMA user_version = 156");
-            i5 = nr7.l2;
+            i5 = or7.l2;
         }
         if (i5 == 156 || i5 == 157) {
             et2.y(sQLiteDatabase2, "CREATE TABLE star_gifts2(id INTEGER PRIMARY KEY, data BLOB, hash INTEGER, time INTEGER);", "PRAGMA user_version = 158");
-            i5 = nr7.n2;
+            i5 = or7.n2;
         }
         if (i5 == 158) {
             et2.z(sQLiteDatabase2, "DELETE FROM star_gifts2", "ALTER TABLE star_gifts2 ADD COLUMN pos INTEGER default 0;", "PRAGMA user_version = 159");
-            i5 = nr7.o2;
+            i5 = or7.o2;
         }
         if (i5 == 159) {
             et2.y(sQLiteDatabase2, "ALTER TABLE dialog_filter ADD COLUMN entities BLOB", "PRAGMA user_version = 160");
-            i5 = nr7.p2;
+            i5 = or7.p2;
         }
         if (i5 == 160) {
             et2.y(sQLiteDatabase2, "ALTER TABLE dialog_filter ADD COLUMN noanimate INTEGER", "PRAGMA user_version = 161");
-            i5 = nr7.q2;
+            i5 = or7.q2;
         }
         if (i5 == 161) {
             et2.z(sQLiteDatabase2, "DELETE FROM popular_bots", "ALTER TABLE popular_bots ADD COLUMN pos INTEGER", "PRAGMA user_version = 162");
-            i5 = nr7.r2;
+            i5 = or7.r2;
         }
         if (i5 == 162) {
             et2.A(sQLiteDatabase2, "DROP TABLE saved_dialogs", "CREATE TABLE saved_dialogs(did INTEGER, date INTEGER, last_mid INTEGER, pinned INTEGER, flags INTEGER, folder_id INTEGER, last_mid_group INTEGER, count INTEGER, forumChatId INTEGER, PRIMARY KEY (did, forumChatId))", "CREATE INDEX IF NOT EXISTS date_idx_dialogs ON saved_dialogs(date);", "CREATE INDEX IF NOT EXISTS last_mid_idx_dialogs ON saved_dialogs(last_mid);");
             et2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS folder_id_idx_dialogs ON saved_dialogs(folder_id);", "CREATE INDEX IF NOT EXISTS flags_idx_dialogs ON saved_dialogs(flags);", "CREATE INDEX IF NOT EXISTS forum_idx_dialogs ON saved_dialogs(forumChatId);", "PRAGMA user_version = 163");
-            i5 = nr7.s2;
+            i5 = or7.s2;
         }
         if (i5 == 163) {
             et2.A(sQLiteDatabase2, "DROP TABLE saved_dialogs", "CREATE TABLE saved_dialogs(did INTEGER, date INTEGER, last_mid INTEGER, pinned INTEGER, flags INTEGER, folder_id INTEGER, last_mid_group INTEGER, count INTEGER, forumChatId INTEGER, unread_count INTEGER, max_read_id INTEGER, read_outbox INTEGER, PRIMARY KEY (did, forumChatId))", "CREATE INDEX IF NOT EXISTS date_idx_dialogs ON saved_dialogs(date);", "CREATE INDEX IF NOT EXISTS last_mid_idx_dialogs ON saved_dialogs(last_mid);");
             et2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS folder_id_idx_dialogs ON saved_dialogs(folder_id);", "CREATE INDEX IF NOT EXISTS flags_idx_dialogs ON saved_dialogs(flags);", "CREATE INDEX IF NOT EXISTS forum_idx_dialogs ON saved_dialogs(forumChatId);", "PRAGMA user_version = 164");
-            i5 = nr7.t2;
+            i5 = or7.t2;
         }
         if (i5 == 164) {
             et2.y(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN nopaid_messages_exception INTEGER default 0;", "PRAGMA user_version = 165");
-            i5 = nr7.u2;
+            i5 = or7.u2;
         }
         if (i5 == 165) {
             et2.z(sQLiteDatabase2, "CREATE TABLE profile_stories_albums (dialog_id INTEGER, album_id INTEGER, order_index INTEGER, data BLOB, PRIMARY KEY(dialog_id, album_id));", "CREATE TABLE profile_stories_albums_links (dialog_id INTEGER, album_id INTEGER, story_id INTEGER, order_index INTEGER, PRIMARY KEY (dialog_id, album_id, story_id));", "PRAGMA user_version = 166");
-            i5 = nr7.v2;
+            i5 = or7.v2;
         }
         if (i5 == 166) {
             et2.z(sQLiteDatabase2, "DROP TABLE profile_stories", "CREATE TABLE profile_stories (dialog_id INTEGER, story_id INTEGER, data BLOB, type INTEGER, seen INTEGER, pin INTEGER, PRIMARY KEY(dialog_id, story_id, type));", "PRAGMA user_version = 167");
-            i5 = nr7.w2;
+            i5 = or7.w2;
         }
         if (i5 == 167) {
             et2.y(sQLiteDatabase2, "CREATE TABLE gift_themes (slug TEXT PRIMARY KEY, data BLOB);", "PRAGMA user_version = 168");
-            i5 = nr7.x2;
+            i5 = or7.x2;
         }
         if (i5 == 168) {
             et2.y(sQLiteDatabase2, "ALTER TABLE dialogs ADD COLUMN unread_poll_votes INTEGER default 0", "PRAGMA user_version = 169");
-            i5 = nr7.y2;
+            i5 = or7.y2;
         }
         if (i5 == 169) {
             et2.y(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN unread_poll_votes INTEGER default 0", "PRAGMA user_version = 170");
-            i5 = nr7.z2;
+            i5 = or7.z2;
         }
         if (i5 == 170) {
             et2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS poll_votes_mentions(message_id INTEGER, state INTEGER, dialog_id INTEGER, PRIMARY KEY(message_id, dialog_id))", "CREATE INDEX IF NOT EXISTS poll_votes_mentions_did ON poll_votes_mentions(dialog_id);", "CREATE TABLE IF NOT EXISTS poll_votes_mentions_topics(message_id INTEGER, state INTEGER, dialog_id INTEGER, topic_id INTEGER, PRIMARY KEY(message_id, dialog_id, topic_id))", "CREATE INDEX IF NOT EXISTS poll_votes_mentions_topics_did ON poll_votes_mentions_topics(dialog_id, topic_id);");
             et2.x(sQLiteDatabase2, "PRAGMA user_version = 171");
-            i5 = nr7.A2;
+            i5 = or7.A2;
         }
         if (i5 == 171) {
             et2.z(sQLiteDatabase2, "DROP TABLE story_pushes", "CREATE TABLE story_pushes (uid INTEGER, sid INTEGER, date INTEGER, localName TEXT, flags INTEGER, expire_date INTEGER, live INTEGER, PRIMARY KEY(uid, sid));", "PRAGMA user_version = 172");
-            i5 = nr7.B2;
+            i5 = or7.B2;
         }
         if (i5 == 172) {
             et2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_end_messages_holes_4_dialogs ON messages_holes(uid, end);", "CREATE INDEX IF NOT EXISTS uid_end_messages_holes_4_topics ON messages_holes_topics(uid, topic_id, end);", "CREATE INDEX IF NOT EXISTS date_idx_4_saved_dialogs ON saved_dialogs(date);", "CREATE INDEX IF NOT EXISTS date_idx_4_dialogs ON dialogs(date);");
             et2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS last_mid_idx_4_saved_dialogs ON saved_dialogs(last_mid);", "CREATE INDEX IF NOT EXISTS last_mid_idx_4_dialogs ON dialogs(last_mid);", "CREATE INDEX IF NOT EXISTS folder_id_idx_4_saved_dialogs ON saved_dialogs(folder_id);", "CREATE INDEX IF NOT EXISTS folder_id_idx_4_dialogs ON dialogs(folder_id);");
             et2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS flags_idx_4_saved_dialogs ON saved_dialogs(flags);", "CREATE INDEX IF NOT EXISTS flags_idx_4_dialogs ON dialogs(flags);", "DROP INDEX IF EXISTS uid_end_messages_holes;", "DROP INDEX IF EXISTS date_idx_dialogs;");
             et2.A(sQLiteDatabase2, "DROP INDEX IF EXISTS last_mid_idx_dialogs;", "DROP INDEX IF EXISTS folder_id_idx_dialogs;", "DROP INDEX IF EXISTS flags_idx_dialogs;", "PRAGMA user_version = 173");
-            i5 = nr7.C2;
+            i5 = or7.C2;
         }
         if (i5 == 173) {
             et2.y(sQLiteDatabase2, "CREATE TABLE web_browser_settings(data BLOB)", "PRAGMA user_version = 174");
-            i5 = nr7.D2;
+            i5 = or7.D2;
         }
         if (i5 == 174) {
             et2.y(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_type_date_mid_idx_media_v4 ON media_v4(uid, type, date DESC, mid DESC);", "PRAGMA user_version = 175");
-            i5 = nr7.E2;
+            i5 = or7.E2;
         }
         if (i5 == 175) {
             et2.z(sQLiteDatabase2, "CREATE TABLE ephemeral_messages (id INTEGER, dialog_id INTEGER, topic_id INTEGER, date INTEGER, data BLOB, PRIMARY KEY(dialog_id, id));", "CREATE INDEX IF NOT EXISTS ephemeral_messages_date_idx ON ephemeral_messages(date);", "PRAGMA user_version = 176");
-            i5 = nr7.F2;
+            i5 = or7.F2;
         }
         if (i5 == 176) {
             et2.A(sQLiteDatabase2, "CREATE TABLE welcome_messages(mid INTEGER, dialog_id INTEGER, send_state INTEGER, date INTEGER, data BLOB, ttl INTEGER, replydata BLOB, reply_to_message_id INTEGER, PRIMARY KEY(mid, dialog_id))", "CREATE INDEX IF NOT EXISTS send_state_idx_welcome_messages ON welcome_messages(mid, send_state, date);", "CREATE INDEX IF NOT EXISTS dialog_date_idx_welcome_messages ON welcome_messages(dialog_id, date);", "CREATE INDEX IF NOT EXISTS reply_to_idx_welcome_messages ON welcome_messages(mid, reply_to_message_id);");
             et2.y(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS idx_to_reply_welcome_messages ON welcome_messages(reply_to_message_id, mid);", "PRAGMA user_version = 177");
-            i5 = nr7.G2;
+            i5 = or7.G2;
         }
         if (i5 == 177) {
             et2.y(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS media_v4_music_browse_idx ON media_v4(uid, date DESC, mid DESC) WHERE type = 4 AND mid > 0 AND uid != 0;", "PRAGMA user_version = 178");
-            i5 = nr7.H2;
+            i5 = or7.H2;
         }
         if (i5 == 178) {
             et2.y(sQLiteDatabase2, "DELETE FROM downloading_documents", "PRAGMA user_version = 179");
-            i5 = nr7.I2;
+            i5 = or7.I2;
         }
         if (i5 == 179) {
             et2.z(sQLiteDatabase2, "CREATE TABLE widget_state(uid INTEGER, mid INTEGER, local TEXT, PRIMARY KEY(uid, mid));", "CREATE TABLE widget_heights(uid INTEGER, mid INTEGER, width INTEGER, height INTEGER, date INTEGER, PRIMARY KEY(uid, mid, width));", "PRAGMA user_version = 180");
-            i5 = nr7.J2;
+            i5 = or7.J2;
         }
         if (i5 == 180) {
             if (c(sQLiteDatabase2, "widget_state", "height")) {
@@ -1262,22 +1262,26 @@ public abstract class ha3 {
                 et2.x(sQLiteDatabase2, "ALTER TABLE widget_heights ADD COLUMN anchor INTEGER default 0");
             }
             et2.x(sQLiteDatabase2, "PRAGMA user_version = 181");
-            i5 = nr7.K2;
+            i5 = or7.K2;
         }
         if (i5 == 181) {
             et2.y(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS onchain_offer_intents(slug TEXT, amount INTEGER, duration INTEGER, random_id INTEGER, used_at INTEGER, PRIMARY KEY(slug, amount, duration));", "PRAGMA user_version = 182");
-            i5 = nr7.L2;
+            i5 = or7.L2;
         }
         if (i5 == 182) {
             b(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS folder_pinned_date_idx_dialogs ON dialogs(folder_id, pinned, date);");
             sQLiteDatabase2.executeFast("PRAGMA user_version = 183").stepThis().dispose();
-            i5 = nr7.M2;
+            i5 = or7.M2;
         }
-        if (i5 != 183) {
+        if (i5 == 183) {
+            b(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS stickersets2_short_name ON stickersets2(short_name);");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 184").stepThis().dispose();
+            i5 = or7.N2;
+        }
+        if (i5 != 184) {
             return i5;
         }
-        b(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS stickersets2_short_name ON stickersets2(short_name);");
-        sQLiteDatabase2.executeFast("PRAGMA user_version = 184").stepThis().dispose();
-        return nr7.N2;
+        et2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS news_feed_messages(feed_type INTEGER, pos INTEGER, uid INTEGER, mid INTEGER, date INTEGER, data BLOB, PRIMARY KEY(feed_type, pos));", "CREATE TABLE IF NOT EXISTS news_feed_state(feed_type INTEGER PRIMARY KEY, offset_pos BLOB, read_pos BLOB, updated_at INTEGER);", "PRAGMA user_version = 185");
+        return or7.O2;
     }
 }

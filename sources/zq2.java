@@ -2,17 +2,17 @@
 
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zq2 {
     public final Object a;
     public final fb1 b;
-    public final ju4 c;
+    public final iu4 c;
     public final Object d;
     public final Throwable e;
 
-    public /* synthetic */ zq2(Object obj, fb1 fb1Var, ju4 ju4Var, CancellationException cancellationException, int i) {
-        this(obj, (i & 2) != 0 ? null : fb1Var, (i & 4) != 0 ? null : ju4Var, (Object) null, (i & 16) != 0 ? null : cancellationException);
+    public /* synthetic */ zq2(Object obj, fb1 fb1Var, iu4 iu4Var, CancellationException cancellationException, int i) {
+        this(obj, (i & 2) != 0 ? null : fb1Var, (i & 4) != 0 ? null : iu4Var, (Object) null, (i & 16) != 0 ? null : cancellationException);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -23,13 +23,13 @@ public final class zq2 {
             fb1Var = zq2Var.b;
         }
         fb1 fb1Var2 = fb1Var;
-        ju4 ju4Var = zq2Var.c;
+        iu4 iu4Var = zq2Var.c;
         Object obj2 = zq2Var.d;
         CancellationException cancellationException2 = cancellationException;
         if ((i & 16) != 0) {
             cancellationException2 = zq2Var.e;
         }
-        return new zq2(obj, fb1Var2, ju4Var, obj2, cancellationException2);
+        return new zq2(obj, fb1Var2, iu4Var, obj2, cancellationException2);
     }
 
     public final boolean equals(Object obj) {
@@ -40,7 +40,7 @@ public final class zq2 {
             return false;
         }
         zq2 zq2Var = (zq2) obj;
-        return vu5.a(this.a, zq2Var.a) && vu5.a(this.b, zq2Var.b) && vu5.a(this.c, zq2Var.c) && vu5.a(this.d, zq2Var.d) && vu5.a(this.e, zq2Var.e);
+        return uu5.a(this.a, zq2Var.a) && uu5.a(this.b, zq2Var.b) && uu5.a(this.c, zq2Var.c) && uu5.a(this.d, zq2Var.d) && uu5.a(this.e, zq2Var.e);
     }
 
     public final int hashCode() {
@@ -48,8 +48,8 @@ public final class zq2 {
         int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
         fb1 fb1Var = this.b;
         int hashCode2 = (hashCode + (fb1Var == null ? 0 : fb1Var.hashCode())) * 31;
-        ju4 ju4Var = this.c;
-        int hashCode3 = (hashCode2 + (ju4Var == null ? 0 : ju4Var.hashCode())) * 31;
+        iu4 iu4Var = this.c;
+        int hashCode3 = (hashCode2 + (iu4Var == null ? 0 : iu4Var.hashCode())) * 31;
         Object obj2 = this.d;
         int hashCode4 = (hashCode3 + (obj2 == null ? 0 : obj2.hashCode())) * 31;
         Throwable th = this.e;
@@ -60,10 +60,10 @@ public final class zq2 {
         return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
     }
 
-    public zq2(Object obj, fb1 fb1Var, ju4 ju4Var, Object obj2, Throwable th) {
+    public zq2(Object obj, fb1 fb1Var, iu4 iu4Var, Object obj2, Throwable th) {
         this.a = obj;
         this.b = fb1Var;
-        this.c = ju4Var;
+        this.c = iu4Var;
         this.d = obj2;
         this.e = th;
     }

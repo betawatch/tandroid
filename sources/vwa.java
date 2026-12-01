@@ -1,37 +1,37 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vwa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a2b b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+    public final /* synthetic */ xza b;
+    public final /* synthetic */ vy4 c;
 
-    public /* synthetic */ vwa(a2b a2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public /* synthetic */ vwa(xza xzaVar, vy4 vy4Var, byte b) {
         this.a = b;
-        this.b = a2bVar;
-        this.c = tL_starGiftUnique;
+        this.b = xzaVar;
+        this.c = vy4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        a2b a2bVar = this.b;
+        vy4 vy4Var = this.c;
+        xza xzaVar = this.b;
         switch (b) {
             case 0:
-                if (a2bVar instanceof zh9) {
-                    ((zh9) a2bVar).q(tL_starGiftUnique);
-                    break;
+                if (vy4Var != null) {
+                    vy4Var.dismiss();
+                    xzaVar.M0 = true;
                 }
+                xzaVar.dismiss();
                 break;
             default:
-                if (a2bVar instanceof zh9) {
-                    ((zh9) a2bVar).q(tL_starGiftUnique);
-                    break;
+                if (vy4Var != null) {
+                    vy4Var.dismiss();
+                    xzaVar.M0 = true;
                 }
+                xzaVar.dismiss();
                 break;
         }
     }

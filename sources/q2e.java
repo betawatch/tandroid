@@ -1,32 +1,22 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class q2e {
-    public final uff a;
-    public final Boolean b;
-    public final vmf c;
-
-    public /* synthetic */ q2e(mxd mxdVar) {
-        this.a = (uff) mxdVar.b;
-        this.b = (Boolean) mxdVar.c;
-        this.c = (vmf) mxdVar.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+public abstract class q2e {
+    public static int a(int i) {
+        if (i == 0) {
+            return 0;
         }
-        if (!(obj instanceof q2e)) {
-            return false;
+        if (i == 90) {
+            return 1;
         }
-        q2e q2eVar = (q2e) obj;
-        return r0f.a(this.a, q2eVar.a) && r0f.a(this.b, q2eVar.b) && r0f.a(null, null) && r0f.a(this.c, q2eVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        if (i == 180) {
+            return 2;
+        }
+        if (i == 270) {
+            return 3;
+        }
+        te6.i(nm9.j(i, "Invalid rotation: "));
+        return 0;
     }
 }

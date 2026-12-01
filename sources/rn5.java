@@ -1,21 +1,27 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class rn5 extends ActionBarLayout {
-    public final /* synthetic */ m0 z1;
+public final class rn5 {
+    public static final rn5 a;
+    public static final rn5 b;
+    public static final /* synthetic */ rn5[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rn5(Activity activity, m0 m0Var) {
-        super(activity, false);
-        this.z1 = m0Var;
+    static {
+        rn5 rn5Var = new rn5("BACK", 0);
+        a = rn5Var;
+        rn5 rn5Var2 = new rn5("MENU", 1);
+        b = rn5Var2;
+        c = new rn5[]{rn5Var, rn5Var2};
     }
 
-    @Override // org.telegram.ui.ActionBar.ActionBarLayout, xn5
-    public final yx0 getBottomSheet() {
-        return ((yx0[]) this.z1.b)[0];
+    public static rn5 valueOf(String str) {
+        return (rn5) Enum.valueOf(rn5.class, str);
+    }
+
+    public static rn5[] values() {
+        return (rn5[]) c.clone();
     }
 }

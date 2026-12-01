@@ -1,38 +1,32 @@
 // default package
 
-import android.view.KeyEvent;
 import android.view.View;
-import android.widget.TextView;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lv9 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hd b;
+public final /* synthetic */ class lv9 implements ed, vv7 {
+    public final /* synthetic */ yv9 a;
 
-    public /* synthetic */ lv9(hd hdVar, byte b) {
-        this.a = b;
-        this.b = hdVar;
+    public /* synthetic */ lv9(yv9 yv9Var) {
+        this.a = yv9Var;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        hd hdVar = this.b;
-        switch (b) {
-            case 0:
-                gl.u1(textView);
-                View c = hdVar.c(-1);
-                if (c != null) {
-                    c.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                hdVar.c(-1).callOnClick();
-                return true;
+    @Override // vv7
+    public final f8d q0(View view, f8d f8dVar) {
+        kt5 g = f8dVar.a.g(647);
+        yv9 yv9Var = this.a;
+        yv9Var.R = g;
+        yv9Var.f.requestLayout();
+        return f8d.b;
+    }
+
+    @Override // ed
+    public final void r(hd hdVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
         }
+        this.a.dismiss();
+        or7.e().k(or7.u2, new Object[0]);
     }
 }

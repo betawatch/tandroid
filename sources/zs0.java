@@ -4,58 +4,58 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zs0 implements z94, spa, upa, ed, qhc {
+public final /* synthetic */ class zs0 implements y94, tpa, vpa, ed, thc {
     public final /* synthetic */ mt0 a;
 
     public /* synthetic */ zs0(mt0 mt0Var) {
         this.a = mt0Var;
     }
 
-    @Override // spa
-    public final int b() {
+    @Override // vpa
+    public final float b(RecyclerView recyclerView) {
+        return xpa.j(recyclerView);
+    }
+
+    @Override // tpa
+    public final int c() {
         return this.a.n;
     }
 
-    @Override // upa
-    public final float d(RecyclerView recyclerView) {
-        return wpa.j(recyclerView);
+    @Override // thc
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.v0((hdc) obj);
     }
 
-    @Override // upa
-    public final RecyclerView f(View view) {
+    @Override // vpa
+    public final RecyclerView i(View view) {
         mt0 mt0Var = this.a;
         if (mt0Var.a) {
             return ((lt0) view).c;
         }
         mt0Var.L.getClass();
-        return ((i4b) view).a;
+        return ((j4b) view).a;
     }
 
-    @Override // qhc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.u0((fdc) obj);
-    }
-
-    @Override // upa
+    @Override // vpa
     public final /* synthetic */ void p(RecyclerView recyclerView) {
-        mm9.d(recyclerView);
+        nm9.d(recyclerView);
     }
 
     @Override // ed
     public final void r(hd hdVar, int i) {
         mt0 mt0Var = this.a;
         mt0Var.getClass();
-        mt0Var.presentFragment(new scc(6, null));
+        mt0Var.presentFragment(new ucc(6, null));
     }
 
-    @Override // z94
-    public final void v(int i, float f, float f2, aa4 aa4Var) {
-        this.a.x0();
+    @Override // y94
+    public final void v(int i, float f, float f2, z94 z94Var) {
+        this.a.y0();
     }
 
-    @Override // z94
+    @Override // y94
     public final void D(float f, int i) {
     }
 }

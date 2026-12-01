@@ -1,30 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class p16 extends w8b {
-    public final /* synthetic */ z16 A0;
+public final class p16 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y16 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p16(z16 z16Var, Context context, PointF pointF, float f, float f2, pra praVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, praVar, document, obj);
-        this.A0 = z16Var;
+    public /* synthetic */ p16(y16 y16Var, byte b) {
+        this.a = b;
+        this.b = y16Var;
     }
 
-    @Override // w8b
-    public final void q(r69 r69Var) {
-        PhotoViewer photoViewer = ((tg8) this.A0).j2;
-        okc okcVar = photoViewer.G2;
-        if (okcVar == null) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        y16 y16Var = this.b;
+        switch (b) {
+            case 0:
+                y16Var.Z1.setTranslationY(0.0f);
+                break;
+            default:
+                y16Var.c2 = false;
+                y16Var.Z1.setTranslationY(0.0f);
+                y16Var.j0();
+                break;
         }
-        long S = okcVar.S();
-        long j = photoViewer.s8;
-        r69Var.P(S - (j > 0 ? j / 1000 : 0L));
     }
 }

@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vu2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,21 +25,21 @@ public final /* synthetic */ class vu2 implements Runnable {
             case 0:
                 if (user != null && fv2Var.N == null && fv2Var.O == null) {
                     if (user.phone == null && (str = fv2Var.M) != null) {
-                        user.phone = ob8.h(str, false);
+                        user.phone = pb8.h(str, false);
                     }
                     fv2Var.b.setText(user.first_name);
-                    hv3 hv3Var = fv2Var.b.d;
-                    hv3Var.setSelection(hv3Var.length());
+                    gv3 gv3Var = fv2Var.b.d;
+                    gv3Var.setSelection(gv3Var.length());
                     fv2Var.c.setText(user.last_name);
                 }
                 TLRPC.UserFull Y1 = fv2Var.getMessagesController().Y1(fv2Var.I);
                 if (Y1 != null) {
                     TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
-                    iv3 iv3Var = fv2Var.d;
+                    hv3 hv3Var = fv2Var.d;
                     if (tL_textWithEntities != null) {
-                        iv3Var.setText(tL_textWithEntities);
+                        hv3Var.setText(tL_textWithEntities);
                     } else {
-                        iv3Var.setText("");
+                        hv3Var.setText("");
                     }
                 }
                 if (fv2Var.K) {
@@ -49,7 +49,7 @@ public final /* synthetic */ class vu2 implements Runnable {
                 }
                 break;
             default:
-                fv2Var.c0(user);
+                fv2Var.d0(user);
                 break;
         }
     }

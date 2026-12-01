@@ -3,16 +3,16 @@
 import android.content.Context;
 import android.net.Uri;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class p83 implements ik0 {
-    public static final okb d = j5f.a(new v40((byte) 1));
+    public static final pkb d = k5f.a(new v40((byte) 1));
     public final mk7 a;
-    public final u07 b;
+    public final t07 b;
     public final int c;
 
     public p83(dd ddVar) {
-        this.b = new u07((Context) ddVar.c, (byte) 20);
+        this.b = new t07((Context) ddVar.c, (byte) 20);
         mk7 mk7Var = (mk7) d.get();
         mk7Var.getClass();
         this.a = mk7Var;
@@ -20,12 +20,12 @@ public final class p83 implements ik0 {
     }
 
     @Override // ik0
-    public final bb6 G(rw6 rw6Var) {
-        byte[] bArr = rw6Var.k;
+    public final bb6 G(qw6 qw6Var) {
+        byte[] bArr = qw6Var.k;
         if (bArr != null) {
             return O(bArr);
         }
-        Uri uri = rw6Var.n;
+        Uri uri = qw6Var.n;
         if (uri == null) {
             return null;
         }

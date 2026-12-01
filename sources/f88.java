@@ -1,62 +1,52 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class f88 extends h6a {
-    public final /* synthetic */ i88 f2;
-    public final /* synthetic */ x5a[] g2;
-    public final /* synthetic */ j88 h2;
+public final class f88 extends xvb {
+    public final /* synthetic */ byte I = 1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f88(j88 j88Var, e eVar, Context context, Integer num, int i, ysb ysbVar, int i2, int i3, i88 i88Var, x5a[] x5aVarArr) {
-        super(eVar, context, true, num, i, true, ysbVar, i2, i3);
-        this.h2 = j88Var;
-        this.f2 = i88Var;
-        this.g2 = x5aVarArr;
+    public /* synthetic */ f88(Context context, wn5 wn5Var, int i) {
+        super(context, wn5Var, i);
     }
 
-    @Override // h6a
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
+    public final /* synthetic */ void b(Canvas canvas) {
+        super.draw(canvas);
     }
 
-    @Override // h6a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        j88 j88Var = this.h2;
-        if (tL_starGiftUnique != null) {
-            if (j88Var.n0) {
-                j88Var.s = null;
-                j88Var.r = fg7.p0(tL_starGiftUnique);
-            } else {
-                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
-                if (!(peerColor instanceof TLRPC.TL_peerColorCollectible)) {
-                    return;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.I) {
+            case 0:
+                if (!canvas.isHardwareAccelerated()) {
+                    fnc.a(canvas, this, new vl7(this, (byte) 11));
+                    break;
+                } else {
+                    super.draw(canvas);
+                    break;
                 }
-                j88Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
-                j88Var.r = null;
-            }
-            j88Var.J = null;
-            j88Var.h = -1;
-        } else {
-            j88Var.n = l == null ? 0L : l.longValue();
-            j88Var.r = null;
-            j88Var.s = null;
-            j88Var.J = null;
+            default:
+                super.draw(canvas);
+                break;
         }
-        this.f2.b(true);
-        j88Var.j(true);
-        j88Var.i();
-        j88Var.f(true);
-        x5a x5aVar = this.g2[0];
-        if (x5aVar != null) {
-            j88Var.p0 = null;
-            x5aVar.dismiss();
+    }
+
+    @Override // xvb, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.I) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
         }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    public /* synthetic */ f88(Context context, wn5 wn5Var, int i, long j, atb atbVar) {
+        super(context, wn5Var, i, j, atbVar);
     }
 }

@@ -1,78 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ls5 implements t3a {
-    public final dd a;
-    public final dd b;
-    public long c;
+public final class ls5 implements z3a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final ks5 d;
 
-    public ls5(long j, long[] jArr, long[] jArr2) {
-        dd ddVar;
-        dd ddVar2;
-        x1f.f(jArr.length == jArr2.length);
-        int length = jArr2.length;
-        if (length <= 0 || jArr2[0] <= 0) {
-            ddVar = new dd(length, (byte) 9);
-            this.a = ddVar;
-            ddVar2 = new dd(length, (byte) 9);
-            this.b = ddVar2;
-        } else {
-            int i = length + 1;
-            ddVar = new dd(i, (byte) 9);
-            this.a = ddVar;
-            ddVar2 = new dd(i, (byte) 9);
-            this.b = ddVar2;
-            ddVar.Y(0L);
-            ddVar2.Y(0L);
-        }
-        ddVar.Z(jArr);
-        ddVar2.Z(jArr2);
-        this.c = j;
+    public ls5(long j, long j2, long j3) {
+        this.d = new ks5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = b0f.a(j3 - j2, j);
     }
 
-    @Override // t3a
+    @Override // z3a
+    public final long a() {
+        return this.b;
+    }
+
+    @Override // z3a
+    public final long b() {
+        return this.a;
+    }
+
+    @Override // u3a
     public final boolean c() {
-        return this.b.b > 0;
+        return this.d.c();
     }
 
-    @Override // t3a
+    @Override // u3a
     public final boolean d() {
         return false;
     }
 
-    @Override // t3a
-    public final s3a e(long j) {
-        dd ddVar = this.b;
-        if (ddVar.b == 0) {
-            v3a v3aVar = v3a.c;
-            return new s3a(v3aVar, v3aVar);
-        }
-        int c = jhc.c(ddVar, j);
-        long h0 = ddVar.h0(c);
-        dd ddVar2 = this.a;
-        v3a v3aVar2 = new v3a(h0, ddVar2.h0(c));
-        if (h0 == j || c == ddVar.b - 1) {
-            return new s3a(v3aVar2, v3aVar2);
-        }
-        int i = c + 1;
-        return new s3a(v3aVar2, new v3a(ddVar.h0(i), ddVar2.h0(i)));
+    @Override // u3a
+    public final t3a e(long j) {
+        return this.d.e(j);
     }
 
-    @Override // t3a
-    public final long h() {
+    @Override // z3a
+    public final long f(long j) {
+        ks5 ks5Var = this.d;
+        dd ddVar = ks5Var.b;
+        if (ddVar.b == 0) {
+            return -9223372036854775807L;
+        }
+        return ddVar.h0(mhc.c(ks5Var.a, j));
+    }
+
+    @Override // z3a
+    public final int g() {
         return this.c;
     }
 
-    public final void i(long j, long j2) {
-        dd ddVar = this.b;
-        int i = ddVar.b;
-        dd ddVar2 = this.a;
-        if (i == 0 && j > 0) {
-            ddVar2.Y(0L);
-            ddVar.Y(0L);
-        }
-        ddVar2.Y(j2);
-        ddVar.Y(j);
+    @Override // u3a
+    public final long h() {
+        return this.d.c;
     }
 }

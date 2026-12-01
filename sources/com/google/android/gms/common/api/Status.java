@@ -10,7 +10,7 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class Status extends c4 implements dj9, ReflectedParcelable {
     public final int a;
@@ -22,7 +22,7 @@ public final class Status extends c4 implements dj9, ReflectedParcelable {
     public static final Status h = new Status(8, null, null, null);
     public static final Status n = new Status(15, null, null, null);
     public static final Status r = new Status(16, null, null, null);
-    public static final Parcelable.Creator<Status> CREATOR = new zzd(19);
+    public static final Parcelable.Creator<Status> CREATOR = new a0e(19);
 
     public Status(int i, String str, PendingIntent pendingIntent, zt2 zt2Var) {
         this.a = i;
@@ -39,7 +39,7 @@ public final class Status extends c4 implements dj9, ReflectedParcelable {
         PendingIntent pendingIntent = this.c;
         if (pendingIntent != null) {
             Bundle bundle = Build.VERSION.SDK_INT >= 34 ? ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(1).toBundle() : null;
-            w1f.h(pendingIntent);
+            x1f.h(pendingIntent);
             activity.startIntentSenderForResult(pendingIntent.getIntentSender(), i, null, 0, 0, 0, bundle);
         }
     }
@@ -49,7 +49,7 @@ public final class Status extends c4 implements dj9, ReflectedParcelable {
             return false;
         }
         Status status = (Status) obj;
-        return this.a == status.a && r0f.a(this.b, status.b) && r0f.a(this.c, status.c) && r0f.a(this.d, status.d);
+        return this.a == status.a && s0f.a(this.b, status.b) && s0f.a(this.c, status.c) && s0f.a(this.d, status.d);
     }
 
     public final int hashCode() {
@@ -57,25 +57,25 @@ public final class Status extends c4 implements dj9, ReflectedParcelable {
     }
 
     public final String toString() {
-        ap4 ap4Var = new ap4(this);
+        zo4 zo4Var = new zo4(this);
         String str = this.b;
         if (str == null) {
-            str = h3e.a(this.a);
+            str = i3e.a(this.a);
         }
-        ap4Var.a(str, "statusCode");
-        ap4Var.a(this.c, "resolution");
-        return ap4Var.toString();
+        zo4Var.a(str, "statusCode");
+        zo4Var.a(this.c, "resolution");
+        return zo4Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r2 = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
+        int r2 = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        x3f.l(parcel, 2, this.b);
-        x3f.k(parcel, 3, this.c, i);
-        x3f.k(parcel, 4, this.d, i);
-        x3f.s(parcel, r2);
+        y3f.l(parcel, 2, this.b);
+        y3f.k(parcel, 3, this.c, i);
+        y3f.k(parcel, 4, this.d, i);
+        y3f.s(parcel, r2);
     }
 
     @Override // dj9

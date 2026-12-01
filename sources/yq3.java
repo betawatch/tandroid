@@ -1,42 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class yq3 implements m19 {
-    public static final Object c = new Object();
-    public volatile m19 a;
-    public volatile Object b;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-    public static m19 a(m19 m19Var) {
-        if (m19Var instanceof yq3) {
-            return m19Var;
-        }
-        yq3 yq3Var = new yq3();
-        yq3Var.b = c;
-        yq3Var.a = m19Var;
-        return yq3Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class yq3 extends wg0 {
+    public dr3 d;
+
+    @Override // wg0
+    public final cc9 a() {
+        dr3 dr3Var = new dr3(dgc.t0, this.a);
+        this.d = dr3Var;
+        dr3Var.r = this;
+        return dr3Var;
     }
 
-    @Override // m19
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        dr3 dr3Var = this.d;
+        Context context = getContext();
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ArrayList arrayList = dr3Var.f;
+        fr3 fr3Var = new fr3(context, dr3Var.c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            fr3Var.a((er3) arrayList.get(i4));
+            fr3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_31));
+            ((er3) arrayList.get(i4)).e = i3;
+            i3 += fr3Var.getMeasuredHeight();
         }
-        synchronized (this) {
-            obj = this.b;
-            if (obj == obj3) {
-                obj = this.a.get();
-                Object obj4 = this.b;
-                if (obj4 != obj3 && obj4 != obj) {
-                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                }
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
+        dr3Var.n = i3;
     }
 }

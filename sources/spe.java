@@ -1,23 +1,15 @@
 // default package
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class spe {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return ou3.b(edgeEffect);
-        }
-        return 0.0f;
-    }
+public final class spe {
+    public final Long a;
+    public final kre b;
+    public final Boolean c;
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return ou3.c(edgeEffect, f, f2);
-        }
-        nu3.a(edgeEffect, f, f2);
-        return f;
+    public /* synthetic */ spe(nxd nxdVar) {
+        this.a = (Long) nxdVar.b;
+        this.b = (kre) nxdVar.c;
+        this.c = (Boolean) nxdVar.d;
     }
 }

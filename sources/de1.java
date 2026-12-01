@@ -3,7 +3,7 @@
 import android.database.ContentObserver;
 import android.os.Handler;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class de1 extends ContentObserver {
     public final /* synthetic */ byte a;
@@ -21,7 +21,7 @@ public final class de1 extends ContentObserver {
                 fo.C(fo.g());
                 break;
             default:
-                xrf.e.set(true);
+                yrf.e.set(true);
                 break;
         }
     }

@@ -8,29 +8,29 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class qma extends sb9 {
+public final class qma extends tb9 {
     public final Context c;
     public final ArrayList d = new ArrayList();
     public int e;
-    public final /* synthetic */ eoa f;
+    public final /* synthetic */ foa f;
 
-    public qma(eoa eoaVar, Context context) {
-        this.f = eoaVar;
+    public qma(foa foaVar, Context context) {
+        this.f = foaVar;
         this.c = context;
         E(false);
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
         return true;
     }
 
     public final void E(boolean z) {
-        eoa eoaVar = this.f;
-        long j = eoaVar.m1;
-        e eVar = eoaVar.y1;
+        foa foaVar = this.f;
+        long j = foaVar.m1;
+        e eVar = foaVar.y1;
         if (eVar != null) {
             if (bh3.y(j)) {
                 TLRPC.Chat M0 = fg7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
@@ -55,7 +55,7 @@ public final class qma extends sb9 {
                     }
                 }
             }
-            if (!arrayList.isEmpty() && !bgc.h(eVar.getCurrentAccount()).p()) {
+            if (!arrayList.isEmpty() && !dgc.h(eVar.getCurrentAccount()).p()) {
                 i = L0.c;
             }
             this.e = i;
@@ -65,53 +65,53 @@ public final class qma extends sb9 {
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         return this.d.size();
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int d(int i) {
         return (this.e <= 0 || i != this.d.size() + (-1)) ? 17 : 18;
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
-        tz8 tz8Var;
-        int i2 = yc9Var.f;
-        View view = yc9Var.a;
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
+        uz8 uz8Var;
+        int i2 = zc9Var.f;
+        View view = zc9Var.a;
         if (i2 == 17) {
-            if (!(view instanceof tz8)) {
+            if (!(view instanceof uz8)) {
                 return;
             } else {
-                tz8Var = (tz8) view;
+                uz8Var = (uz8) view;
             }
         } else if (i2 != 18) {
-            tz8Var = null;
+            uz8Var = null;
         } else if (!(view instanceof cna)) {
             return;
         } else {
-            tz8Var = ((cna) view).b;
+            uz8Var = ((cna) view).b;
         }
-        tz8 tz8Var2 = tz8Var;
-        if (tz8Var2 != null) {
+        uz8 uz8Var2 = uz8Var;
+        if (uz8Var2 != null) {
             ArrayList arrayList = this.d;
-            tz8Var2.y(arrayList.get(i), null, null, null, false, false);
-            tz8Var2.N = i != arrayList.size() - 1;
+            uz8Var2.y(arrayList.get(i), null, null, null, false, false);
+            uz8Var2.N = i != arrayList.size() - 1;
         }
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        View tz8Var;
-        eoa eoaVar = this.f;
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        View uz8Var;
+        foa foaVar = this.f;
         if (i == 18) {
-            e eVar = eoaVar.y1;
-            tz8Var = new cna(eVar == null ? bgc.t0 : eVar.getCurrentAccount(), this.c, eoaVar.m1 > 0, eoaVar.I1, new w0a(this, (byte) 26));
+            e eVar = foaVar.y1;
+            uz8Var = new cna(eVar == null ? dgc.t0 : eVar.getCurrentAccount(), this.c, foaVar.m1 > 0, foaVar.I1, new n0a(this, (byte) 28));
         } else {
-            tz8Var = new tz8(this.c, eoaVar.I1);
+            uz8Var = new uz8(this.c, foaVar.I1);
         }
-        tz8Var.setLayoutParams(new kc9(-1, -2));
-        return new db9(tz8Var);
+        uz8Var.setLayoutParams(new lc9(-1, -2));
+        return new eb9(uz8Var);
     }
 }

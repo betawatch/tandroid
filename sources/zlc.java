@@ -1,126 +1,79 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class zlc {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final /* synthetic */ byte e;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class zlc extends View implements om4 {
+    public Paint a;
+    public Paint b;
+    public gn c;
+    public boolean d;
+    public lm e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zlc(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+    public final void a(long j, boolean z) {
+        long j2 = j % 60;
+        long j3 = (j - j2) / 60;
+        StringBuilder sb = new StringBuilder(5);
+        if (j3 < 10) {
+            sb.append('0');
+        }
+        sb.append(j3);
+        sb.append(':');
+        if (j2 < 10) {
+            sb.append('0');
+        }
+        sb.append(j2);
+        this.c.t(sb, z, true);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a0, code lost:
-    
-        r2 = !r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x009f, code lost:
-    
-        r2 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(View view, Object obj) {
-        Object tag;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i = Build.VERSION.SDK_INT;
-        byte b = this.e;
-        byte b2 = this.c;
-        if (i >= b2) {
-            switch (b) {
-                case 0:
-                    gmc.f(view, ((Boolean) obj).booleanValue());
-                    break;
-                case 1:
-                    gmc.e(view, (CharSequence) obj);
-                    break;
-                default:
-                    gmc.d(view, ((Boolean) obj).booleanValue());
-                    break;
-            }
-            return;
+    public final void b(boolean z, boolean z2) {
+        this.d = z;
+        if (!z2) {
+            this.e.e(true, z ? 1.0f : 0.0f);
         }
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = this.a;
-        if (i2 >= b2) {
-            switch (b) {
-                case 0:
-                    tag = Boolean.valueOf(gmc.c(view));
-                    break;
-                case 1:
-                    tag = gmc.a(view);
-                    break;
-                default:
-                    tag = Boolean.valueOf(gmc.b(view));
-                    break;
-            }
-        } else {
-            tag = view.getTag(i3);
-            if (!this.b.isInstance(tag)) {
-                tag = null;
-            }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.b;
+        gn gnVar = this.c;
+        super.onDraw(canvas);
+        float e = this.e.e(false, this.d ? 1.0f : 0.0f);
+        float M = gl.M(12.66f) * e;
+        float c = gnVar.c() + M;
+        RectF rectF = gl.P;
+        rectF.set(((getWidth() - c) / 2.0f) - gl.M(8.0f), gl.M(18.0f), ((getWidth() + c) / 2.0f) + gl.M(8.0f), gl.M(40.0f));
+        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), this.a);
+        if (e > 0.0f) {
+            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
+            invalidate();
+            canvas.drawCircle(rectF.left + gl.M(10.66f), rectF.centerY(), gl.M(4.0f) * e, paint);
         }
-        boolean z4 = false;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) tag;
-                Boolean bool2 = (Boolean) obj;
-                boolean z5 = bool != null && bool.booleanValue();
-                if (bool2 != null && bool2.booleanValue()) {
-                    z = true;
-                    break;
-                } else {
-                    z = false;
-                    break;
-                }
-                break;
-            case 1:
-                z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
-                break;
-            default:
-                Boolean bool3 = (Boolean) tag;
-                Boolean bool4 = (Boolean) obj;
-                boolean z6 = bool3 != null && bool3.booleanValue();
-                if (bool4 != null && bool4.booleanValue()) {
-                    z3 = true;
-                    break;
-                } else {
-                    z3 = false;
-                    break;
-                }
-        }
-        if (z2) {
-            View.AccessibilityDelegate e = lmc.e(view);
-            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
-            if (r4Var == null) {
-                r4Var = new r4();
-            }
-            lmc.l(view, r4Var);
-            view.setTag(i3, obj);
-            lmc.h(this.d, view);
-        }
+        gnVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - gl.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        gnVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(45.0f), TLObject.FLAG_30));
+    }
+
+    @Override // om4
+    public void setInvert(float f) {
+        this.a.setColor(yn2.f(f, 1056964608, TLObject.FLAG_28));
+        this.c.u(yn2.f(f, -1, -16777216));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

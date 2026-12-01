@@ -1,30 +1,50 @@
 // default package
 
 import android.net.Uri;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class vv6 {
-    public static final String b;
-    public final Uri a;
+    public String a;
+    public Uri b;
+    public final wv6 c = new wv6();
+    public final zv6 d = new zv6();
+    public final List e = Collections.EMPTY_LIST;
+    public final or5 f;
+    public final long g;
+    public final bw6 h;
+    public ew6 i;
 
-    static {
-        String str = jhc.a;
-        b = "0";
+    public vv6() {
+        mr5 mr5Var = or5.b;
+        this.f = de9.e;
+        this.h = new bw6();
+        this.i = ew6.d;
+        this.g = -9223372036854775807L;
     }
 
-    public vv6(mi4 mi4Var) {
-        this.a = (Uri) mi4Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            return (obj instanceof vv6) && this.a.equals(((vv6) obj).a);
+    public final iw6 a() {
+        dw6 dw6Var;
+        zv6 zv6Var = this.d;
+        y1f.p(zv6Var.b == null || zv6Var.a != null);
+        Uri uri = this.b;
+        if (uri != null) {
+            dw6Var = new dw6(uri, null, zv6Var.a != null ? new aw6(zv6Var) : null, null, this.e, null, this.f, this.g);
+        } else {
+            dw6Var = null;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+        String str = this.a;
+        if (str == null) {
+            str = "";
+        }
+        String str2 = str;
+        wv6 wv6Var = this.c;
+        wv6Var.getClass();
+        yv6 yv6Var = new yv6(wv6Var);
+        bw6 bw6Var = this.h;
+        bw6Var.getClass();
+        return new iw6(str2, yv6Var, dw6Var, new cw6(bw6Var), qw6.M, this.i);
     }
 }

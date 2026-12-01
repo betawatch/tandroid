@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class hvd implements gv7 {
-    public static final hvd a = new hvd();
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class hvd extends kxe {
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ owd c;
+
+    public hvd(TaskCompletionSource taskCompletionSource, owd owdVar) {
+        this.b = taskCompletionSource;
+        this.c = owdVar;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // q2f
+    public final void t(gge ggeVar) {
+        r5f.a(ggeVar.a, null, this.b);
+    }
+
+    @Override // q2f
+    public final void zze() {
+        this.c.T();
     }
 }

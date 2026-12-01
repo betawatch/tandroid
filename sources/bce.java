@@ -1,58 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class bce extends wxe {
-    private static final bce zzj;
-    private static volatile l6f zzk;
+public final class bce extends xxe {
+    private static final bce zzi;
+    private static volatile m6f zzj;
     private int zzc;
+    private int zzd;
     private long zze;
-    private hbe zzf;
-    private ube zzh;
-    private jbe zzi;
-    private String zzd = "";
-    private String zzg = "";
+    private long zzf;
+    private long zzg;
+    private long zzh;
 
     static {
         bce bceVar = new bce();
-        zzj = bceVar;
-        wxe.g(bce.class, bceVar);
+        zzi = bceVar;
+        xxe.g(bce.class, bceVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, l6f] */
-    @Override // wxe
+    public static ace j() {
+        return (ace) ((txe) zzi.d(5));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, m6f] */
+    @Override // xxe
     public final Object d(int i) {
-        l6f l6fVar;
-        switch (uce.a[i - 1]) {
+        m6f m6fVar;
+        switch (vce.a[i - 1]) {
             case 1:
                 return new bce();
             case 2:
-                return new ibe(zzj);
+                return new ace(zzi);
             case 3:
-                return new a7f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+                return new b7f(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004ဂ\u0004\u0005ဂ\u0003", new Object[]{"zzc", "zzd", lde.g, "zze", "zzf", "zzh", "zzg"});
             case 4:
-                return zzj;
+                return zzi;
             case 5:
-                l6f l6fVar2 = zzk;
-                if (l6fVar2 != null) {
-                    return l6fVar2;
+                m6f m6fVar2 = zzj;
+                if (m6fVar2 != null) {
+                    return m6fVar2;
                 }
                 synchronized (bce.class) {
-                    l6f l6fVar3 = zzk;
-                    l6fVar = l6fVar3;
-                    if (l6fVar3 == null) {
-                        ?? rxeVar = new rxe();
-                        zzk = rxeVar;
-                        l6fVar = rxeVar;
+                    m6f m6fVar3 = zzj;
+                    m6fVar = m6fVar3;
+                    if (m6fVar3 == null) {
+                        ?? sxeVar = new sxe();
+                        zzj = sxeVar;
+                        m6fVar = sxeVar;
                     }
                 }
-                return l6fVar;
+                return m6fVar;
             case 6:
                 return (byte) 1;
             default:
-                s5d.b();
+                u5d.b();
             case 7:
                 return null;
         }
+    }
+
+    public final void k(long j) {
+        this.zzc |= 2;
+        this.zze = j;
+    }
+
+    public final void l(long j) {
+        this.zzc |= 4;
+        this.zzf = j;
+    }
+
+    public final void m(long j) {
+        this.zzc |= 8;
+        this.zzg = j;
+    }
+
+    public final void n(long j) {
+        this.zzc |= 16;
+        this.zzh = j;
     }
 }

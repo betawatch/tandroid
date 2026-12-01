@@ -3,7 +3,7 @@
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i41 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class i41 implements Runnable {
                 disablepeerconnectedbot.peer = fg7.s1(i).j1(j41Var.s);
                 ConnectionsManager.getInstance(i).sendRequest(disablepeerconnectedbot, null);
                 fg7.s1(i).X3.edit().remove("dialog_botid" + j41Var.s).remove("dialog_boturl" + j41Var.s).remove("dialog_botflags" + j41Var.s).apply();
-                nr7.f(i).k(80, Long.valueOf(j41Var.s));
+                or7.f(i).k(80, Long.valueOf(j41Var.s));
                 k41.a(i).f = false;
                 break;
             default:

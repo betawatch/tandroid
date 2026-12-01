@@ -1,51 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class m16 implements n18 {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final float c;
+public final class m16 extends iy3 {
+    public final /* synthetic */ y16 z1;
 
-    public /* synthetic */ m16(Object obj, float f, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m16(y16 y16Var, Context context, z06 z06Var) {
+        super(z06Var, context, false, false);
+        this.z1 = y16Var;
     }
 
-    @Override // n18
-    public final void F(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                vqb vqbVar = (vqb) obj;
-                vqbVar.B0 = true;
-                vqbVar.setBaseFontSize((int) (f2 * f));
-                break;
-            default:
-                vqb vqbVar2 = (vqb) obj;
-                vqbVar2.B0 = true;
-                vqbVar2.setBaseFontSize((int) (f2 * f));
-                break;
+    @Override // iy3
+    public final boolean z0(Integer num) {
+        if (num.intValue() != 6) {
+            return num.intValue() == 2;
         }
-    }
-
-    @Override // n18
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = ((vqb) this.b).getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = ((vqb) this.b).getBaseFontSize();
-                f = this.c;
-                break;
-        }
-        return baseFontSize / f;
+        tc1 tc1Var = this.z1.P1;
+        return tc1Var != null && tc1Var.c();
     }
 }

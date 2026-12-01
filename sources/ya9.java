@@ -1,314 +1,85 @@
 // default package
 
 import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.util.Property;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.HorizontalScrollView;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Stack;
-import org.telegram.ui.SecretMediaViewer;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ya9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ya9 {
+    public final ub9 a;
+    public boolean d;
+    public final boolean e;
+    public final SparseArray b = new SparseArray();
+    public final HashSet c = new HashSet();
+    public final boolean f = true;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public ya9(gma gmaVar, jc9 jc9Var) {
-        this.a = (byte) 15;
-        this.b = gmaVar;
+    public ya9(ub9 ub9Var, boolean z) {
+        this.a = ub9Var;
+        this.e = z;
+        ub9Var.setItemsEnterAnimator(this);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 16:
-                foa foaVar = (foa) this.b;
-                AnimatorSet animatorSet = foaVar.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    foaVar.h = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        boolean z;
-        byte b = this.a;
+    public final void a() {
+        ArrayList arrayList = this.g;
         int i = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                tb9 tb9Var = (tb9) obj;
-                View view = tb9Var.b1;
-                if (view != null) {
-                    view.setVisibility(8);
-                }
-                if (tb9Var.g1()) {
-                    tb9Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                ((wo9) obj).w = null;
-                break;
-            case 2:
-                jt9 jt9Var = (jt9) obj;
-                if (jt9Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) jt9Var.getParent()).removeView(jt9Var);
-                    break;
-                }
-                break;
-            case 3:
-                qz9 qz9Var = (qz9) obj;
-                if (qz9Var.s != null) {
-                    qz9Var.j();
-                    qz9Var.s.invalidate();
-                    qz9Var.e.invalidate();
-                    qz9Var.invalidate();
-                    qz9Var.s = null;
-                    break;
-                }
-                break;
-            case 4:
-                ((vz9) obj).d = false;
-                break;
-            case 5:
-                ((i2a) obj).P0.setVisibility(8);
-                break;
-            case 6:
-                ((u2a) obj).d.Z.k0 = 1.0f;
-                break;
-            case 7:
-                SecretMediaViewer secretMediaViewer = ((u2a) obj).d;
-                secretMediaViewer.Z.setVisibility(4);
-                secretMediaViewer.Z.k0 = 1.0f;
-                break;
-            case 8:
-                h6a h6aVar = ((x4a) obj).e;
-                h6aVar.T0.H = 0.0f;
-                h6aVar.T0 = null;
-                h6aVar.i0.invalidate();
-                break;
-            case 9:
-                sl5.a();
-                h6a h6aVar2 = (h6a) obj;
-                e5a e5aVar = h6aVar2.i0;
-                e5a e5aVar2 = h6aVar2.i0;
-                e5aVar.setLayerType(0, null);
-                y4a y4aVar = h6aVar2.g0;
-                y4aVar.setLayerType(0, null);
-                h6aVar2.f0.setLayerType(0, null);
-                h6aVar2.c0.setLayerType(0, null);
-                u72 u72Var = h6aVar2.o0;
-                if (u72Var != null) {
-                    u72Var.setLayerType(0, null);
-                }
-                View view2 = h6aVar2.n0;
-                if (view2 != null) {
-                    view2.setLayerType(0, null);
-                }
-                y4aVar.a();
-                h6aVar2.e0.m(false);
-                nr7.e().k(100, 512);
-                h6aVar2.Y1.e();
-                gl.d3(new er7(nr7.e(), (byte) 3));
-                h6aVar2.f();
-                h6aVar2.E(1.0f);
-                for (int i2 = 0; i2 < e5aVar2.getChildCount(); i2++) {
-                    View childAt = e5aVar2.getChildAt(i2);
-                    childAt.setScaleX(1.0f);
-                    childAt.setScaleY(1.0f);
-                }
-                while (true) {
-                    int childCount = h6aVar2.e0.b.getChildCount();
-                    g04 g04Var = h6aVar2.e0;
-                    if (i >= childCount) {
-                        g04Var.b.invalidate();
-                        h6aVar2.l0.invalidate();
-                        e5aVar2.invalidate();
-                        break;
-                    } else {
-                        View childAt2 = g04Var.b.getChildAt(i);
-                        childAt2.setScaleX(1.0f);
-                        childAt2.setScaleY(1.0f);
-                        i++;
-                    }
-                }
-            case 10:
-                ((c8a) obj).N = null;
-                break;
-            case 11:
-                m8a m8aVar = (m8a) obj;
-                m8aVar.x = null;
-                m8aVar.r = 1.0f;
-                m8aVar.invalidate();
-                break;
-            case 12:
-                zca zcaVar = (zca) obj;
-                if (animator == zcaVar.h) {
-                    zcaVar.h = null;
-                    break;
-                }
-                break;
-            case 13:
-                ((wia) obj).f = null;
-                break;
-            case 14:
-                aw8 aw8Var = (aw8) obj;
-                if (aw8Var.getParent() != null) {
-                    ((ViewGroup) aw8Var.getParent()).removeView(aw8Var);
-                    break;
-                }
-                break;
-            case 15:
-                gma gmaVar = (gma) obj;
-                sm4 sm4Var = gmaVar.c;
-                sm4Var.setAlpha(1.0f);
-                jc9.w0(sm4Var);
-                gmaVar.a.removeView(sm4Var);
-                break;
-            case 16:
-                foa foaVar = (foa) obj;
-                AnimatorSet animatorSet = foaVar.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    foaVar.h = null;
-                    break;
-                }
-                break;
-            case 17:
-                ioa ioaVar = (ioa) obj;
-                ioaVar.n.P0 = true;
-                ioaVar.invalidate();
-                break;
-            case 18:
-                vqa vqaVar = (vqa) obj;
-                if (vqaVar.f == animator) {
-                    vqaVar.f = null;
-                    break;
-                }
-                break;
-            case 19:
-                lua luaVar = (lua) obj;
-                Stack stack = luaVar.c;
-                Iterator it = luaVar.h.iterator();
-                while (it.hasNext()) {
-                    hua huaVar = (hua) it.next();
-                    if (stack.size() < luaVar.d) {
-                        stack.push(huaVar);
-                    }
-                    it.remove();
-                }
-                Runnable runnable = luaVar.q;
-                if (runnable != null) {
-                    runnable.run();
-                    luaVar.q = null;
-                }
-                luaVar.r = null;
-                luaVar.invalidateSelf();
-                break;
-            case 20:
-                pya pyaVar = (pya) obj;
-                pyaVar.F = 1.0f;
-                pyaVar.G = -1;
-                oya oyaVar = pyaVar.I;
-                if (oyaVar != null && (z = oyaVar.l) && z) {
-                    oyaVar.l = false;
-                    oyaVar.b();
-                }
-                pyaVar.H = null;
-                break;
-            case 21:
-                th2 th2Var = ((a4b) obj).c;
-                th2Var.setScaleX(1.0f);
-                th2Var.setScaleY(1.0f);
-                break;
-            case 22:
-                ((v6b) obj).b0.setVisibility(8);
-                break;
-            case 23:
-                t7b t7bVar = (t7b) obj;
-                t7bVar.setCategoriesShownT(((Float) t7bVar.x3.getAnimatedValue()).floatValue());
-                t7bVar.x3 = null;
-                break;
-            case 24:
-                t9b t9bVar = (t9b) obj;
-                t9bVar.s1.setVisibility(8);
-                t9bVar.v1.setImageDrawable(null);
-                break;
-            case 25:
-                int i3 = 0;
-                while (true) {
-                    i65[] i65VarArr = (i65[]) obj;
-                    if (i3 >= i65VarArr.length) {
-                        break;
-                    } else {
-                        i65 i65Var = i65VarArr[i3];
-                        if (i65Var != null) {
-                            i65Var.c = false;
-                        }
-                        i3++;
-                    }
-                }
-            case 26:
-                super.onAnimationEnd(animator);
-                ((cab) obj).I = null;
-                break;
-            case 27:
-            default:
-                super.onAnimationEnd(animator);
-                break;
-            case 28:
-                gcb gcbVar = (gcb) obj;
-                gcbVar.J = false;
-                gcbVar.I = 0.0f;
-                gcbVar.invalidate();
-                gcbVar.requestLayout();
-                gcbVar.L.requestLayout();
-                break;
-            case 29:
-                ((teb) obj).O = false;
-                break;
+        if (!arrayList.isEmpty()) {
+            ArrayList arrayList2 = new ArrayList(arrayList);
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                ((AnimatorSet) arrayList2.get(i2)).end();
+                ((AnimatorSet) arrayList2.get(i2)).cancel();
+            }
+        }
+        arrayList.clear();
+        while (true) {
+            ArrayList arrayList3 = this.h;
+            int size = arrayList3.size();
+            ub9 ub9Var = this.a;
+            if (i >= size) {
+                arrayList3.clear();
+                this.b.clear();
+                ub9Var.invalidate();
+                this.d = true;
+                return;
+            }
+            ub9Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
+            i++;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 4:
-                vz9 vz9Var = (vz9) obj;
-                vz9Var.d = true;
-                if (vz9Var.getParent() instanceof HorizontalScrollView) {
-                    ((HorizontalScrollView) vz9Var.getParent()).requestDisallowInterceptTouchEvent(false);
-                    break;
-                }
-                break;
-            case 27:
-                super.onAnimationStart(animator);
-                mj9 mj9Var = (mj9) obj;
-                r69 r69Var = ((gbb) ((ArrayList) mj9Var.d).get(mj9Var.c)).c;
-                r69Var.M = 2;
-                r69Var.start();
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    public final void b(int i) {
+        ub9 ub9Var = this.a;
+        int childCount = ub9Var.getChildCount();
+        View view = null;
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = ub9Var.getChildAt(i2);
+            if (RecyclerView.S(childAt) >= 0 && (childAt instanceof rm4)) {
+                view = childAt;
+            }
         }
-    }
-
-    public /* synthetic */ ya9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+        kc9 layoutManager = ub9Var.getLayoutManager();
+        if (view != null && layoutManager != null) {
+            ub9Var.removeView(view);
+            this.c.add(view);
+            ub9Var.addView(view);
+            layoutManager.L(view);
+            Animator ofFloat = this.f ? ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, view.getAlpha(), 0.0f) : ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat.addListener(new ki8(this, (rm4) view, layoutManager));
+            ofFloat.start();
+            i--;
+        }
+        m42 m42Var = new m42(this, (rm4) view, i, (byte) 3);
+        this.h.add(m42Var);
+        ub9Var.getViewTreeObserver().addOnPreDrawListener(m42Var);
     }
 }

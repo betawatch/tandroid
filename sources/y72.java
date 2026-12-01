@@ -5,9 +5,9 @@ import android.content.Context;
 import android.view.ActionMode;
 import android.view.Menu;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class y72 extends om8 {
+public final class y72 extends pm8 {
     public final /* synthetic */ c30 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -16,31 +16,31 @@ public final class y72 extends om8 {
         this.G = c30Var;
     }
 
-    @Override // om8
+    @Override // pm8
     public final void h(bz bzVar, ActionMode actionMode) {
         if (bzVar.isFocused() && bzVar.hasSelection()) {
             Menu menu = actionMode.getMenu();
             if (menu.findItem(R.id.copy) != null) {
-                ov1.D6(menu, ((ov1) ((b82) this.G.e).d.k1).h, false, true, true, true);
+                ov1.E6(menu, ((ov1) ((b82) this.G.e).d.k1).h, false, true, true, true);
             }
         }
     }
 
-    @Override // om8
+    @Override // pm8
     public final void j(boolean z) {
         b82 b82Var = (b82) this.G.e;
         q53 q53Var = b82.E1;
         b82Var.p0(this, z);
     }
 
-    @Override // om8
-    public final void k(om8 om8Var) {
+    @Override // pm8
+    public final void k(pm8 pm8Var) {
         b82 b82Var = (b82) this.G.e;
         q53 q53Var = b82.E1;
-        b82Var.q0(om8Var);
+        b82Var.q0(pm8Var);
     }
 
-    @Override // om8
+    @Override // pm8
     public final void l(bz bzVar) {
         ((b82) this.G.e).d.A0(bzVar, true);
     }

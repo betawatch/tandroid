@@ -1,82 +1,51 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.util.TypedValue;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public class gj5 extends EditTextBoldCursor {
-    public final TextPaint N1;
-    public String O1;
-    public final Rect P1;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class gj5 extends View implements om4 {
+    public final gn a;
 
-    public gj5(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.N1 = textPaint;
-        this.P1 = new Rect();
-        textPaint.setColor(ctb.w0(null, ctb.H6, false));
+    public gj5(Activity activity) {
+        super(activity);
+        gn gnVar = new gn(true, true, true);
+        this.a = gnVar;
+        gnVar.n(0.35f, 300L, q53.h);
+        gnVar.u(-1);
+        gnVar.w(gl.M(14.0f));
+        gnVar.s(gl.M(1.4f), gl.M(0.4f), 1275068416);
+        gnVar.b = 1;
+        gnVar.setCallback(this);
+        gnVar.N = gl.q.x;
     }
 
-    public String getHintText() {
-        return this.O1;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        gn gnVar = this.a;
+        gnVar.setBounds(0, 0, width, height);
+        gnVar.draw(canvas);
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, kv3, android.widget.TextView, android.view.View
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.O1 != null && length() < this.O1.length()) {
-            int i = 0;
-            float f = 0.0f;
-            while (i < this.O1.length()) {
-                int length = length();
-                TextPaint textPaint = this.N1;
-                float measureText = i < length ? getPaint().measureText(getText(), i, i + 1) : textPaint.measureText(this.O1, i, i + 1);
-                if (i < length()) {
-                    f += measureText;
-                    canvas2 = canvas;
-                } else {
-                    int color = textPaint.getColor();
-                    canvas.save();
-                    String str = this.O1;
-                    textPaint.getTextBounds(str, 0, str.length(), this.P1);
-                    A(i);
-                    canvas2 = canvas;
-                    canvas2.drawText(this.O1, i, i + 1, f, (r5.height() + getHeight()) / 2.0f, (Paint) textPaint);
-                    f += measureText;
-                    canvas2.restore();
-                    textPaint.setColor(color);
-                }
-                i++;
-                canvas = canvas2;
-            }
-        }
-        super.onDraw(canvas);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.N = getMeasuredWidth();
     }
 
-    @Override // kv3, android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        invalidate();
+    @Override // om4
+    public void setInvert(float f) {
+        this.a.u(yn2.f(f, -1, -16777216));
     }
 
-    public void setHintText(String str) {
-        this.O1 = str;
-        invalidate();
-        setText(getText());
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView
-    public void setTextSize(int i, float f) {
-        super.setTextSize(i, f);
-        this.N1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
-    }
-
-    public void A(int i) {
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

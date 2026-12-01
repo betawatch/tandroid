@@ -1,45 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class sf6 extends View {
-    public final Drawable a;
-    public final ImageReceiver b;
+public final class sf6 implements tma {
+    public final /* synthetic */ ag6 a;
 
-    public sf6(ag6 ag6Var, Context context) {
-        super(context);
-        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
-        bc0 bc0Var = new bc0((ysb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        bc0Var.q(ag6Var.getUserConfig().f());
-        imageReceiver.U(ag6Var.getUserConfig().f(), bc0Var, null);
+    public sf6(ag6 ag6Var) {
+        this.a = ag6Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = gl.M(62.0f);
-        int M2 = gl.M(85.0f);
-        Drawable drawable = this.a;
-        drawable.setBounds(0, 0, M, M2);
-        drawable.draw(canvas);
-        int M3 = gl.M(62.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.q0(M3);
-        imageReceiver.i0(gl.M(6.0f), gl.M(6.0f), gl.M(50.0f), gl.M(50.0f));
-        imageReceiver.h(canvas, null);
+    @Override // tma
+    public final void W() {
+        ag6 ag6Var = this.a;
+        tf6 tf6Var = ag6Var.R0;
+        int W = tf6Var == null ? 0 : tf6Var.W(8);
+        ag6Var.S0.setText(ue6.G(W, "LocationStories", new Object[0]));
+        qf6 qf6Var = ag6Var.Q;
+        boolean z = W > 0;
+        if (qf6Var.a0 != z) {
+            qf6Var.a0 = z;
+            qf6Var.f();
+            ag6Var.R.A0(0, gl.M(200.0f), null);
+        }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(85.0f), TLObject.FLAG_30));
+    @Override // tma
+    public final boolean Y() {
+        return false;
+    }
+
+    @Override // tma
+    public final ub9 e() {
+        return this.a.R;
+    }
+
+    @Override // tma
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override // tma
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // tma
+    public final boolean t() {
+        return true;
+    }
+
+    @Override // tma
+    public final void J() {
     }
 }

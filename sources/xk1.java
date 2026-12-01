@@ -3,7 +3,7 @@
 import java.nio.charset.Charset;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public enum xk1 {
     /* JADX INFO: Fake field, exist only in values array */
@@ -53,7 +53,7 @@ public enum xk1 {
     /* JADX INFO: Fake field, exist only in values array */
     EF412(26, "UTF-8"),
     /* JADX INFO: Fake field, exist only in values array */
-    EF437(new int[]{27, nr7.z2}, "US-ASCII"),
+    EF437(new int[]{27, or7.z2}, "US-ASCII"),
     /* JADX INFO: Fake field, exist only in values array */
     EF457(new int[]{28}, new String[0]),
     /* JADX INFO: Fake field, exist only in values array */

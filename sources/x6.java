@@ -4,7 +4,7 @@ import android.view.View;
 import android.widget.PopupWindow;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x6 implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -43,7 +43,7 @@ public final /* synthetic */ class x6 implements PopupWindow.OnDismissListener {
                 ov1Var.n9 = null;
                 ov1Var.m9 = null;
                 ov1Var.C0.R = true;
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 as1 as1Var = ov1Var.a0;
                 if (as1Var != null && as1Var.getEditField() != null) {
                     ov1Var.a0.getEditField().setAllowDrawCursor(true);
@@ -59,7 +59,7 @@ public final /* synthetic */ class x6 implements PopupWindow.OnDismissListener {
                 ov1Var2.m9 = null;
                 ov1Var2.C0.R = true;
                 if (ov1Var2.j9) {
-                    ov1Var2.x6(false, true, 0.0f);
+                    ov1Var2.y6(false, true, 0.0f);
                 } else {
                     ov1Var2.j9 = true;
                 }
@@ -75,15 +75,15 @@ public final /* synthetic */ class x6 implements PopupWindow.OnDismissListener {
                 f9Var.a = false;
                 break;
             case 5:
-                ((z16) obj).I1.d();
+                ((y16) obj).I1.d();
                 break;
             case 6:
-                ((l18) obj).y1.d();
+                ((m18) obj).y1.d();
                 break;
             default:
-                p0d p0dVar = (p0d) obj;
-                p0dVar.getViewTreeObserver().removeOnGlobalLayoutListener(p0dVar.I);
-                p0dVar.getViewTreeObserver().removeOnScrollChangedListener(p0dVar.J);
+                q0d q0dVar = (q0d) obj;
+                q0dVar.getViewTreeObserver().removeOnGlobalLayoutListener(q0dVar.I);
+                q0dVar.getViewTreeObserver().removeOnScrollChangedListener(q0dVar.J);
                 break;
         }
     }

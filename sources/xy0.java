@@ -5,9 +5,9 @@ import android.view.KeyEvent;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class xy0 extends sb9 {
+public final class xy0 extends tb9 {
     public final /* synthetic */ byte c;
     public final Context d;
     public final Object e;
@@ -20,41 +20,41 @@ public final class xy0 extends sb9 {
         this.d = context;
     }
 
-    @Override // bc9
-    public final void B(dc9 dc9Var) {
+    @Override // cc9
+    public final void B(ec9 ec9Var) {
         switch (this.c) {
             case 0:
-                ((sb9) this.e).B(new wy0(this, dc9Var));
+                ((tb9) this.e).B(new wy0(this, ec9Var));
                 break;
             default:
-                super.B(dc9Var);
+                super.B(ec9Var);
                 break;
         }
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
         switch (this.c) {
             case 0:
-                return ((sb9) this.e).D(yc9Var);
+                return ((tb9) this.e).D(zc9Var);
             default:
-                return yc9Var.f == 0;
+                return zc9Var.f == 0;
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         byte b = this.c;
         Object obj = this.e;
         switch (b) {
             case 0:
-                return ((sb9) obj).b() + 1;
+                return ((tb9) obj).b() + 1;
             default:
                 return ((ArrayList) obj).size();
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int d(int i) {
         switch (this.c) {
             case 0:
@@ -62,14 +62,14 @@ public final class xy0 extends sb9 {
                 if (i == (zy0Var.F1 ? b() - 1 : 0)) {
                     return -1000;
                 }
-                return ((sb9) this.e).d(i - (!zy0Var.F1 ? 1 : 0));
+                return ((tb9) this.e).d(i - (!zy0Var.F1 ? 1 : 0));
             default:
                 return 0;
         }
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
         byte b = this.c;
         Object obj = this.e;
         KeyEvent.Callback callback = this.f;
@@ -77,37 +77,37 @@ public final class xy0 extends sb9 {
             case 0:
                 zy0 zy0Var = (zy0) callback;
                 if (i != (zy0Var.F1 ? b() - 1 : 0)) {
-                    ((sb9) obj).t(yc9Var, i - (!zy0Var.F1 ? 1 : 0));
+                    ((tb9) obj).t(zc9Var, i - (!zy0Var.F1 ? 1 : 0));
                     break;
                 }
                 break;
             default:
-                u0d u0dVar = (u0d) yc9Var.a;
-                u0dVar.d(1, false, false);
-                u0dVar.setSize(((h32) callback).K);
-                u0dVar.e(((ArrayList) obj).get(i), 1, 0, null);
+                v0d v0dVar = (v0d) zc9Var.a;
+                v0dVar.d(1, false, false);
+                v0dVar.setSize(((h32) callback).K);
+                v0dVar.e(((ArrayList) obj).get(i), 1, 0, null);
                 break;
         }
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
         byte b = this.c;
         Context context = this.d;
         switch (b) {
             case 0:
-                return i == -1000 ? new db9(new sb((zy0) this.f, context)) : ((sb9) this.e).x(viewGroup, i);
+                return i == -1000 ? new eb9(new sb((zy0) this.f, context)) : ((tb9) this.e).x(viewGroup, i);
             default:
                 g32 g32Var = new g32(this, context);
                 g32Var.b = false;
-                return new db9(g32Var);
+                return new eb9(g32Var);
         }
     }
 
-    public xy0(zy0 zy0Var, sb9 sb9Var, Context context) {
+    public xy0(zy0 zy0Var, tb9 tb9Var, Context context) {
         this.c = (byte) 0;
         this.f = zy0Var;
-        this.e = sb9Var;
+        this.e = tb9Var;
         this.d = context;
     }
 }

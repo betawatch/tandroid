@@ -4,7 +4,7 @@ import android.content.Context;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class FirebasePhoneNumberVerificationRegistrar implements ComponentRegistrar {
     /* JADX INFO: Access modifiers changed from: private */
@@ -16,19 +16,19 @@ public final class FirebasePhoneNumberVerificationRegistrar implements Component
         ik4Var.a();
         Context context2 = ik4Var.a;
         context2.getClass();
-        l9d l9dVar = new l9d(context2, fad.a, vn.g, w25.c);
+        m9d m9dVar = new m9d(context2, gad.a, vn.g, v25.c);
         ik4Var.a();
         Context context3 = ik4Var.a;
         context3.getClass();
         m33 m33Var = new m33(context3, (byte) 0);
-        jad jadVar = new jad();
+        kad kadVar = new kad();
         ik4Var.a();
         String str = ik4Var.c.b;
         str.getClass();
         ik4Var.a();
         String str2 = ik4Var.c.a;
         str2.getClass();
-        return new qad(context, l9dVar, m33Var, jadVar, str, str2);
+        return new rad(context, m9dVar, m33Var, kadVar, str, str2);
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar

@@ -1,68 +1,86 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.text.InputFilter;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.HashMap;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class wx7 extends yx0 {
-    public final long h1;
+    public static final int[] v1 = {21600, 43200, 86400, 129600, 172800, 259200};
+    public final TL_stars.TL_starGiftUnique h1;
     public final long i1;
-    public final EditTextBoldCursor j1;
-    public final TextView k1;
-    public final TextView l1;
-    public final o51 m1;
-    public final TextView n1;
-    public long o1;
-    public int p1;
-    public boolean q1;
-    public long r1;
-    public boolean s1;
-    public boolean t1;
+    public final iwa j1;
+    public final String k1;
+    public final long l1;
+    public final long m1;
+    public final EditTextBoldCursor n1;
+    public final TextView o1;
+    public final t96 p1;
+    public final TextView q1;
+    public final o51 r1;
+    public long s1;
+    public int t1;
+    public int u1;
 
-    public wx7(int i, ysb ysbVar, shc shcVar, Context context) {
-        super(1, ysbVar, context, true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wx7(int i, long j, iwa iwaVar, atb atbVar, Context context, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        super(1, atbVar, context, true);
+        byte b = 1;
+        this.t1 = 172800;
         this.a = i;
-        fr frVar = fg7.s1(i).l4;
-        this.h1 = Math.max(frVar.q.f(), 10000000L);
-        long f = frVar.r.f();
-        this.i1 = f;
+        this.h1 = tL_starGiftUnique;
+        this.i1 = j;
+        this.j1 = iwaVar;
+        this.k1 = qx7.i(tL_starGiftUnique);
+        HashMap hashMap = dx7.a;
+        long j2 = tL_starGiftUnique.offer_min_amount;
+        this.l1 = j2 <= 0 ? 1000000000L : j2;
+        this.m1 = 1000000000000000L;
         this.O0 = true;
         this.y = true;
-        int i2 = ctb.a7;
+        int i2 = etb.a7;
         p0(i2);
         I(i2);
         this.a0 = i2;
-        LinearLayout i3 = mm9.i(context, 1);
+        LinearLayout i3 = nm9.i(context, 1);
         TextView textView = new TextView(context);
-        this.n1 = textView;
-        textView.setText(ve6.M0(2131749469, null));
+        textView.setText(ue6.M0(2131749623, null));
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(gl.o());
         textView.setGravity(8388627);
-        aub.X(textView, ctb.G6, ysbVar);
-        i3.addView(textView, uxe.k(22.0f, 0.0f, 22.0f, 4.0f, -1, 52));
-        LinearLayout y0 = vx7.y0(context, ysbVar);
-        i3.addView(y0, uxe.k(12.0f, 0.0f, 12.0f, 0.0f, -1, -2));
+        int i4 = etb.G6;
+        cub.X(textView, i4, atbVar);
+        i3.addView(textView, vxe.k(22.0f, 0.0f, 22.0f, 4.0f, -1, 52));
+        LinearLayout y0 = y0(context, this.H0);
+        i3.addView(y0, vxe.k(12.0f, 0.0f, 12.0f, 0.0f, -1, -2));
         TextView textView2 = new TextView(context);
-        textView2.setText(ve6.M0(2131749475, null));
+        textView2.setText(ue6.M0(2131749545, null));
         textView2.setTextSize(1, 15.0f);
         textView2.setTypeface(gl.o());
-        aub.X(textView2, ctb.L6, ysbVar);
-        y0.addView(textView2, uxe.k(18.0f, 15.0f, 18.0f, 0.0f, -1, -2));
+        cub.X(textView2, etb.L6, atbVar);
+        y0.addView(textView2, vxe.k(18.0f, 15.0f, 18.0f, 0.0f, -1, -2));
         FrameLayout frameLayout = new FrameLayout(context);
-        y0.addView(frameLayout, uxe.k(0.0f, 2.0f, 0.0f, 4.0f, -1, 52));
+        y0.addView(frameLayout, vxe.k(0.0f, 2.0f, 0.0f, 4.0f, -1, 52));
         ImageView imageView = new ImageView(context);
         imageView.setImageResource(R.drawable.mini_gram_72);
-        frameLayout.addView(imageView, uxe.d(22, 22.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(imageView, vxe.d(22, 22.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.j1 = editTextBoldCursor;
+        this.n1 = editTextBoldCursor;
         editTextBoldCursor.setCursorSize(gl.M(22.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.setImeOptions(268435462);
@@ -72,79 +90,137 @@ public final class wx7 extends yx0 {
         editTextBoldCursor.setBackground(null);
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setInputType(8194);
-        editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(f / 1000000000).length() + 3)});
-        editTextBoldCursor.setCursorColor(ctb.v0(ctb.o6, ysbVar));
+        editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(10)});
+        int i5 = etb.o6;
+        editTextBoldCursor.setCursorColor(etb.v0(i5, atbVar));
         editTextBoldCursor.setHintText("0");
-        editTextBoldCursor.setHintColor(ctb.v0(ctb.H6, ysbVar));
-        frameLayout.addView(editTextBoldCursor, uxe.d(-1, -1.0f, nr7.D1, 50.0f, 0.0f, 120.0f, 0.0f));
+        editTextBoldCursor.setHintColor(etb.v0(etb.H6, atbVar));
+        frameLayout.addView(editTextBoldCursor, vxe.d(-1, -1.0f, or7.D1, 50.0f, 0.0f, 120.0f, 0.0f));
         TextView textView3 = new TextView(context);
-        this.k1 = textView3;
+        this.o1 = textView3;
         textView3.setTextSize(1, 17.0f);
         textView3.setGravity(21);
         textView3.setSingleLine(true);
-        aub.X(textView3, ctb.y6, ysbVar);
-        TextView l = yo8.l(frameLayout, textView3, uxe.d(-2, -1.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f), context);
-        this.l1 = l;
-        l.setTextSize(1, 14.0f);
-        i3.addView(l, uxe.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
-        o51 i4 = nsb.i(24, ysbVar, context, true);
-        this.m1 = i4;
-        i4.setOnClickListener(new xy5(this, shcVar, (byte) 14));
-        i3.addView(i4, uxe.k(12.0f, 22.0f, 12.0f, 12.0f, -1, 48));
+        int i6 = etb.y6;
+        cub.X(textView3, i6, atbVar);
+        frameLayout.addView(textView3, vxe.d(-2, -1.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        t96 t96Var = new t96(context, atbVar);
+        this.p1 = t96Var;
+        t96Var.setTextSize(1, 14.0f);
+        t96Var.setLinkTextColor(etb.v0(i5, atbVar));
+        i3.addView(t96Var, vxe.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
+        LinearLayout y02 = y0(context, this.H0);
+        y02.setOrientation(0);
+        y02.setGravity(16);
+        i3.addView(y02, vxe.k(12.0f, 20.0f, 12.0f, 0.0f, -1, 50));
+        TextView textView4 = new TextView(context);
+        nf4.v(16.0f, 2131749667, 1, textView4, null);
+        cub.X(textView4, i4, atbVar);
+        TextView m = zo8.m(y02, textView4, vxe.q(0, -2, 1.0f, 16, 18, 0, 8, 0), context);
+        this.q1 = m;
+        m.setTextSize(1, 16.0f);
+        m.setGravity(16);
+        m.setCompoundDrawablePadding(gl.M(4.0f));
+        cub.X(m, i5, atbVar);
+        y02.addView(m, vxe.t(-2, -1, 16, 0, 0, 14, 0));
+        y02.setOnClickListener(new sx7(this, (byte) 0));
+        TextView textView5 = new TextView(context);
+        nf4.v(14.0f, 2131749554, 1, textView5, null);
+        cub.X(textView5, i6, atbVar);
+        i3.addView(textView5, vxe.k(24.0f, 9.0f, 24.0f, 0.0f, -1, -2));
+        o51 i7 = psb.i(24, atbVar, context, true);
+        this.r1 = i7;
+        i7.setOnClickListener(new sx7(this, b));
+        i3.addView(i7, vxe.k(12.0f, 22.0f, 12.0f, 12.0f, -1, 48));
         this.N = i3;
-        se0 se0Var = new se0(context, i, oj.b, ysbVar);
+        se0 se0Var = new se0(context, i, oj.b, atbVar);
         se0Var.a();
-        f4f.a(se0Var);
-        se0Var.setOnClickListener(new i10((byte) 11));
-        this.c.addView(se0Var, uxe.d(-2, -2.0f, 49, 0.0f, (gl.m / gl.p) + 8.0f, 0.0f, 0.0f));
-        editTextBoldCursor.addTextChangedListener(new vk6(this, (byte) 4));
-        y0(0L);
+        g4f.a(se0Var);
+        se0Var.setOnClickListener(new i10((byte) 10));
+        this.c.addView(se0Var, vxe.d(-2, -2.0f, 49, 0.0f, (gl.m / gl.p) + 8.0f, 0.0f, 0.0f));
+        editTextBoldCursor.addTextChangedListener(new vx7(this));
+        A0(172800);
+        z0(0L);
+    }
+
+    public static LinearLayout y0(Context context, atb atbVar) {
+        LinearLayout i = nm9.i(context, 1);
+        int M = gl.M(16.0f);
+        int i2 = etb.d6;
+        ShapeDrawable b0 = etb.b0(M, etb.v0(i2, atbVar));
+        ytb M2 = cub.M(i2);
+        i.setBackground(b0);
+        cub.j(i, b0, M2, null, atbVar);
+        return i;
+    }
+
+    public final void A0(int i) {
+        this.t1 = i;
+        String G = ue6.G(i / 3600, "GiftOfferHours", new Object[0]);
+        TextView textView = this.q1;
+        textView.setText(G);
+        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrows_select).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(etb.v0(etb.o6, this.H0), PorterDuff.Mode.SRC_IN));
+        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, mutate, (Drawable) null);
     }
 
     @Override // yx0, android.app.Dialog
     public final void show() {
         super.show();
-        gl.e3(new gg7(this, (byte) 17), 50L);
+        gl.e3(new tx7(this, (byte) 0), 50L);
     }
 
-    public final void y0(long j) {
+    public final void z0(long j) {
         int i;
-        oj ojVar = oj.b;
-        this.o1 = j;
+        this.s1 = j;
         boolean z = false;
-        this.p1 = 0;
-        if (j > this.i1) {
-            this.p1 = 2;
+        this.u1 = 0;
+        long j2 = this.m1;
+        byte b = 2;
+        if (j > j2) {
+            this.u1 = 2;
             i = 2;
         } else {
             i = 0;
         }
-        if (j > 0 && j < this.h1) {
-            i |= 1;
-            this.p1 = i;
+        if (j > 0 && j < this.l1) {
+            this.u1 = i | 1;
         }
-        aub.X(this.j1, i == 0 ? ctb.G6 : ctb.q7, this.H0);
+        if (j > 0 && j <= j2 && c.D(this.a).A() < j) {
+            this.u1 |= 4;
+        }
+        cub.X(this.n1, this.u1 == 0 ? etb.G6 : etb.q7, this.H0);
         double d = (j / 1.0E9d) * fg7.s1(this.a).l4.k.i;
-        TextView textView = this.k1;
+        TextView textView = this.o1;
         ni0.h();
         textView.setText(ni0.f("USD", 2, (long) (d * 100.0d), false));
-        int i2 = this.p1;
-        int i3 = i2 & 2;
-        TextView textView2 = this.l1;
-        if (i3 != 0) {
-            mm9.q(null, null, 2131749474, new Object[]{nj.j(this.i1, ojVar).d()}, textView2);
+        oj ojVar = oj.b;
+        String str = this.k1;
+        t96 t96Var = this.p1;
+        t96Var.setOnClickListener(null);
+        int i2 = this.u1;
+        if ((i2 & 2) != 0) {
+            t96Var.setText(gl.T2(ue6.a0(null, null, 2131749548, nj.j(this.m1, ojVar).o(2).d(), str)));
         } else if ((i2 & 1) != 0) {
-            mm9.q(null, null, 2131749473, new Object[]{nj.j(this.h1, ojVar).d()}, textView2);
+            t96Var.setText(gl.T2(ue6.a0(null, null, 2131749546, nj.j(this.l1, ojVar).p().d(), str)));
+        } else if ((i2 & 4) != 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(gl.F2(ue6.M0(2131749542, null), true, gl.M(2.6666667f), gl.M(1.0f)));
+            int indexOf = spannableStringBuilder.toString().indexOf(46) + 1;
+            if (indexOf > 0 && indexOf < spannableStringBuilder.length()) {
+                spannableStringBuilder.setSpan(new ForegroundColorSpan(etb.v0(etb.o6, this.H0)), indexOf, spannableStringBuilder.length(), 33);
+            }
+            t96Var.setText(spannableStringBuilder);
+            t96Var.setOnClickListener(new sx7(this, b));
         } else {
-            textView2.setText(ve6.M0((this.q1 || this.t1) ? 2131749479 : 2131749480, null));
+            t96Var.setText(gl.T2(ue6.a0(null, null, 2131749547, str)));
         }
-        aub.X(this.l1, this.p1 == 0 ? ctb.y6 : ctb.q7, this.H0);
-        this.m1.i(ve6.a0(null, null, this.q1 ? 2131749607 : 2131749476, nj.j(j, ojVar).b()), true, true);
-        if (j > 0 && this.p1 == 0 && (!this.q1 || j != this.r1)) {
+        cub.X(t96Var, this.u1 == 0 ? etb.y6 : etb.q7, this.H0);
+        this.r1.i(ue6.a0(null, null, 2131749562, nj.j(j, ojVar).b()), true, true);
+        if (j > 0 && this.u1 == 0) {
             z = true;
         }
-        this.m1.setEnabled(z);
-        this.m1.setClickable(z);
-        yo8.s(this.m1.animate(), z ? 1.0f : 0.6f, 180L);
+        this.r1.setEnabled(z);
+        this.r1.setClickable(z);
+        zo8.s(this.r1.animate(), z ? 1.0f : 0.6f, 180L);
     }
 }

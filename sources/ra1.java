@@ -6,7 +6,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ra1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -46,19 +46,19 @@ public final /* synthetic */ class ra1 implements Runnable {
                     za1Var.Z.setDuration((long) (Math.abs(za1Var.a0 - za1Var.b0) * 300.0f));
                     za1Var.Z.setInterpolator(q53.f);
                     za1Var.Z.start();
-                    tua tuaVar = za1Var.c0;
-                    if (tuaVar != null) {
-                        tuaVar.d();
+                    uua uuaVar = za1Var.c0;
+                    if (uuaVar != null) {
+                        uuaVar.d();
                     }
                     boolean z = za1Var.P;
                     float f3 = za1Var.d0;
                     if (!z) {
                         f3 = 1.0f - f3;
                     }
-                    tua tuaVar2 = new tua(new wm4(f3 * 500.0f));
-                    za1Var.c0 = tuaVar2;
-                    tuaVar2.b(new ta1(za1Var, b3));
-                    za1Var.c0.m = new uua(500.0f);
+                    uua uuaVar2 = new uua(new vm4(f3 * 500.0f));
+                    za1Var.c0 = uuaVar2;
+                    uuaVar2.b(new ta1(za1Var, b3));
+                    za1Var.c0.m = new vua(500.0f);
                     za1Var.c0.m.a(1.0f);
                     za1Var.c0.m.b(500.0f);
                     za1Var.c0.h();
@@ -79,7 +79,7 @@ public final /* synthetic */ class ra1 implements Runnable {
             case 3:
                 CameraView cameraView2 = za1Var.d;
                 if (cameraView2 != null) {
-                    za1Var.g0(cameraView2.getTextureView().getBitmap());
+                    za1Var.h0(cameraView2.getTextureView().getBitmap());
                     break;
                 }
                 break;
@@ -94,14 +94,14 @@ public final /* synthetic */ class ra1 implements Runnable {
                 za1Var.finishFragment();
                 break;
             case 6:
-                za1Var.c0();
+                za1Var.d0();
                 break;
             case 7:
-                za1Var.W = new fo3((byte) 28);
+                za1Var.W = new eo3((byte) 28);
                 Context context = a.b;
-                i2f i2fVar = new i2f();
-                i2fVar.a = 256;
-                za1Var.X = new kf0(new uld(context, i2fVar));
+                j2f j2fVar = new j2f();
+                j2fVar.a = 256;
+                za1Var.X = new kf0(new vld(context, j2fVar));
                 break;
             default:
                 if (za1Var.h.getTag() != null) {

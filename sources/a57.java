@@ -1,36 +1,46 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class a57 extends xo {
-    public final /* synthetic */ g57 c;
+public final class a57 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ f57 b;
 
-    public a57(g57 g57Var) {
-        this.c = g57Var;
+    public a57(f57 f57Var, e eVar) {
+        this.b = f57Var;
+        this.a = eVar;
     }
 
-    @Override // xo
-    public final int i(int i) {
-        g57 g57Var = this.c;
-        w47 w47Var = g57Var.f;
-        if (i == 0) {
-            return 100;
+    public final void a(boolean z) {
+        f57 f57Var = this.b;
+        v47 v47Var = f57Var.f;
+        if (f57Var.getNeededLayoutManager() != f57Var.getCurrentLayoutManager() && f57Var.a()) {
+            if (v47Var.N0 > 0) {
+                f57Var.P = true;
+                f57Var.o(false);
+                return;
+            }
+            f57Var.b.setLayoutManager(f57Var.getNeededLayoutManager());
         }
-        int i2 = i - 1;
-        Object J = w47Var.J(i2);
-        if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-            return 100;
+        if (z && !f57Var.a()) {
+            z = false;
         }
-        if (J instanceof TLRPC.Document) {
-            return 20;
+        f57Var.o((!z || v47Var.K() > 0) ? z : false);
+    }
+
+    public final void b(boolean z) {
+        this.b.l(z);
+    }
+
+    public final void c() {
+        f57 f57Var = this.b;
+        f96 f96Var = f57Var.L;
+        if (f57Var.b.getLayoutManager() == f57Var.d || !f57Var.K) {
+            return;
         }
-        if (w47Var.I() != null || w47Var.V != null) {
-            i = i2;
-        }
-        z47 z47Var = g57Var.d;
-        z47Var.z1();
-        return z47Var.R.get(i);
+        gl.r(f96Var);
+        gl.e3(f96Var, this.a.getFragmentBeginToShow() ? 0L : 100L);
     }
 }

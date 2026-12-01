@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class lp6 extends ti2 {
-    public final long s;
+public interface lp6 {
+    public static final rcf z = new rcf((byte) 21);
 
-    public lp6(n83 n83Var, t83 t83Var, kq4 kq4Var, int i, Object obj, long j, long j2, long j3, String str) {
-        super(n83Var, t83Var, 1, kq4Var, i, obj, j, j2, str);
-        kq4Var.getClass();
-        this.s = j3;
-    }
+    long a();
 
-    public long b() {
-        long j = this.s;
-        if (j != -1) {
-            return j + 1;
-        }
-        return -1L;
-    }
+    long i();
 
-    public boolean c() {
-        throw null;
-    }
+    boolean next();
 }

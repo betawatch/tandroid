@@ -7,7 +7,7 @@ import java.util.Iterator;
 import org.telegram.messenger.AnimatedFileDrawableStream;
 import org.telegram.ui.Components.AnimatedFileNative;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class im implements Runnable {
     public final /* synthetic */ byte a;
@@ -60,22 +60,22 @@ public final /* synthetic */ class im implements Runnable {
                     return;
                 }
                 kmVar3.h0 = System.currentTimeMillis();
-                if (r69.U0 == null) {
-                    r69.U0 = new bq3("cache generator queue", true);
+                if (t69.U0 == null) {
+                    t69.U0 = new aq3("cache generator queue", true);
                 }
                 kmVar3.D0 = true;
                 kmVar3.e = null;
                 pk0.A++;
-                bq3 bq3Var = r69.U0;
+                aq3 aq3Var = t69.U0;
                 im imVar = new im(kmVar3, (byte) 9);
                 kmVar3.E0 = imVar;
-                bq3Var.postRunnable(imVar);
+                aq3Var.postRunnable(imVar);
                 return;
             case 6:
                 km kmVar4 = this.b;
                 kmVar4.k();
                 if (kmVar4.v0 != null && kmVar4.O) {
-                    vd4.H(kmVar4.K).b0(kmVar4.v0.c, false, false);
+                    ud4.H(kmVar4.K).b0(kmVar4.v0.c, false, false);
                 }
                 int i = kmVar4.P;
                 if (i <= 0) {
@@ -161,7 +161,7 @@ public final /* synthetic */ class im implements Runnable {
                 }
                 try {
                 } catch (Throwable th) {
-                    ae4.g(th, true);
+                    zd4.g(th, true);
                 }
                 if (kmVar5.A0 != null) {
                     if (kmVar5.w == null) {
@@ -226,7 +226,7 @@ public final /* synthetic */ class im implements Runnable {
                                 kmVar5.w = (hm) kmVar5.h.remove(0);
                             }
                         } catch (Throwable th2) {
-                            ae4.g(th2, true);
+                            zd4.g(th2, true);
                         }
                     }
                 }
@@ -272,14 +272,14 @@ public final /* synthetic */ class im implements Runnable {
                 return;
             case 8:
                 km kmVar6 = this.b;
-                kd9 kd9Var = kmVar6.t0;
-                Iterator it2 = kd9Var.iterator();
+                ld9 ld9Var = kmVar6.t0;
+                Iterator it2 = ld9Var.iterator();
                 while (it2.hasNext()) {
                     ((View) it2.next()).invalidate();
                 }
                 WeakReference weakReference = kmVar6.s0;
                 View view = weakReference != null ? (View) weakReference.get() : null;
-                if ((kd9Var.isEmpty() || kmVar6.S) && view != null) {
+                if ((ld9Var.isEmpty() || kmVar6.S) && view != null) {
                     view.invalidate();
                     return;
                 }

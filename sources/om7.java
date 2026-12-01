@@ -5,9 +5,9 @@ import java.io.Serializable;
 import java.util.concurrent.CancellationException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class om7 extends d26 implements tt4 {
+public final class om7 extends c26 implements st4 {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Serializable c;
     public final /* synthetic */ Object d;
@@ -20,25 +20,25 @@ public final class om7 extends d26 implements tt4 {
         this.d = obj;
     }
 
-    @Override // tt4
+    @Override // st4
     public final Object invoke(Object obj) {
         Object bk1Var;
         ek1 ek1Var;
-        jec jecVar;
+        lec lecVar;
         byte b = this.b;
         Object obj2 = this.d;
         Serializable serializable = this.c;
-        jec jecVar2 = jec.a;
+        lec lecVar2 = lec.a;
         dy2 dy2Var = null;
         switch (b) {
             case 0:
-                if (vu5.a((String) obj, ((File) serializable).getName())) {
-                    kt8 kt8Var = (kt8) obj2;
-                    Object d = kt8Var.d(jecVar2);
+                if (uu5.a((String) obj, ((File) serializable).getName())) {
+                    lt8 lt8Var = (lt8) obj2;
+                    Object d = lt8Var.d(lecVar2);
                     if (!(d instanceof ck1)) {
                         break;
                     } else {
-                        Object obj3 = ((dk1) e0e.a(new wi1(kt8Var, dy2Var, (byte) 2))).a;
+                        Object obj3 = ((dk1) f0e.a(new wi1(lt8Var, dy2Var, (byte) 2))).a;
                         break;
                     }
                 }
@@ -46,7 +46,7 @@ public final class om7 extends d26 implements tt4 {
             default:
                 Throwable th = (Throwable) obj;
                 ((r93) serializable).invoke(th);
-                l11 l11Var = (l11) ((d4d) obj2).d;
+                l11 l11Var = (l11) ((e4d) obj2).d;
                 l11Var.c(th, false);
                 do {
                     l11Var.getClass();
@@ -82,9 +82,9 @@ public final class om7 extends d26 implements tt4 {
                                     bk1Var = l11Var.C(ek1Var, i, andIncrement, obj4);
                                     ek1Var2 = ek1Var;
                                     if (bk1Var == n11.m) {
-                                        utc utcVar = obj4 instanceof utc ? (utc) obj4 : null;
-                                        if (utcVar != null) {
-                                            utcVar.a(ek1Var2, i);
+                                        wtc wtcVar = obj4 instanceof wtc ? (wtc) obj4 : null;
+                                        if (wtcVar != null) {
+                                            wtcVar.a(ek1Var2, i);
                                         }
                                         l11Var.F(andIncrement);
                                         ek1Var2.i();
@@ -95,7 +95,7 @@ public final class om7 extends d26 implements tt4 {
                                     } else if (bk1Var != n11.n) {
                                         ek1Var2.b();
                                     } else {
-                                        qmb.g("unexpected");
+                                        rmb.g("unexpected");
                                         bk1Var = null;
                                     }
                                 }
@@ -107,13 +107,13 @@ public final class om7 extends d26 implements tt4 {
                         bk1Var = null;
                     }
                     if (bk1Var != null) {
-                        ((p67) bk1Var).b.P(th == null ? new CancellationException("DataStore scope was cancelled before updateData could complete") : th);
-                        jecVar = jecVar2;
+                        ((o67) bk1Var).b.P(th == null ? new CancellationException("DataStore scope was cancelled before updateData could complete") : th);
+                        lecVar = lecVar2;
                     } else {
-                        jecVar = null;
+                        lecVar = null;
                     }
-                } while (jecVar != null);
+                } while (lecVar != null);
         }
-        return jecVar2;
+        return lecVar2;
     }
 }

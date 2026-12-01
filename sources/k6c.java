@@ -1,30 +1,51 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class k6c {
-    public static final k6c a;
-    public static final k6c b;
-    public static final k6c c;
-    public static final /* synthetic */ k6c[] d;
+public final class k6c extends gdc {
+    public static final /* synthetic */ int b = 0;
 
     static {
-        k6c k6cVar = new k6c("TOP", 0);
-        a = k6cVar;
-        k6c k6cVar2 = new k6c("LEFT", 1);
-        b = k6cVar2;
-        k6c k6cVar3 = new k6c("BOTTOM", 2);
-        c = k6cVar3;
-        d = new k6c[]{k6cVar, k6cVar2, k6cVar3};
+        gdc.h(new k6c());
     }
 
-    public static k6c valueOf(String str) {
-        return (k6c) Enum.valueOf(k6c.class, str);
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        l6c l6cVar = (l6c) view;
+        boolean z2 = false;
+        if (hdcVar.s) {
+            l6cVar.f();
+        } else {
+            Object obj = hdcVar.H;
+            if (obj == null) {
+                if (hdcVar.d == -2) {
+                    l6cVar.c();
+                } else {
+                    l6cVar.d((hdcVar.z & 1) != 0, hdcVar.r, hdcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z3 = hdcVar.J;
+                long j = hdcVar.y;
+                if (z3) {
+                    l6cVar.b(j, (TLRPC.TL_forumTopic) obj, hdcVar.e);
+                } else {
+                    l6cVar.g(j, (TLRPC.TL_forumTopic) obj, hdcVar.e);
+                }
+            }
+        }
+        l6cVar.M = bzd.a(hdcVar.z, 8) ? gl.M(10.0f) : 0;
+        if (vecVar != null && vecVar.k3 && l6cVar.s) {
+            z2 = true;
+        }
+        l6cVar.setReorder(z2);
     }
 
-    public static k6c[] values() {
-        return (k6c[]) d.clone();
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new l6c(i, atbVar, context);
     }
 }

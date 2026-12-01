@@ -5,9 +5,9 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ql0 extends ezd {
+public final class ql0 extends fzd {
     public final Paint a = new Paint(1);
     public final Paint b;
     public final /* synthetic */ ul0 c;
@@ -19,19 +19,19 @@ public final class ql0 extends ezd {
         paint.setColor(0);
     }
 
-    @Override // ezd
-    public final void b(Canvas canvas, c25 c25Var) {
+    @Override // fzd
+    public final void b(Canvas canvas, b25 b25Var) {
         ul0 ul0Var = this.c;
         tl0 tl0Var = ul0Var.S;
         int i = ul0Var.c;
         if (i != 0) {
-            int p1 = ctb.p1(i / 255.0f, ul0Var.y);
+            int p1 = etb.p1(i / 255.0f, ul0Var.y);
             if (Color.alpha(ul0Var.x) > 0 && i == 255) {
                 float f = ul0Var.X;
                 if (f > 0.0f) {
                     float f2 = ul0Var.V;
                     float f3 = ul0Var.W;
-                    int p12 = ctb.p1(f, ul0Var.x);
+                    int p12 = etb.p1(f, ul0Var.x);
                     Paint paint = this.b;
                     paint.setShadowLayer(f2, 0.0f, f3, p12);
                     tl0Var.d(canvas, paint, ul0Var.U);
@@ -56,7 +56,7 @@ public final class ql0 extends ezd {
             canvas.clipPath(tl0Var.k);
             canvas.translate(rect.left, rect.top);
             canvas.translate(-f6, -f9);
-            c25Var.e(f6, f9, f11, f13, canvas);
+            b25Var.e(f6, f9, f11, f13, canvas);
             canvas.restore();
             if (Color.alpha(p1) > 0) {
                 Paint paint2 = this.a;

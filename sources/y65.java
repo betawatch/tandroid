@@ -1,210 +1,48 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y65 implements lhc {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y65 implements Predicate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+    public final /* synthetic */ TL_wallet.tonConnectSession b;
 
-    public /* synthetic */ y65(y75 y75Var, a65 a65Var, s55 s55Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr) {
-        this.a = (byte) 3;
-        this.b = y75Var;
-        this.d = a65Var;
-        this.e = s55Var;
-        this.f = tonconnectsession;
-        this.c = str;
-        this.g = bArr;
+    public /* synthetic */ y65(TL_wallet.tonConnectSession tonconnectsession, byte b) {
+        this.a = b;
+        this.b = tonconnectsession;
     }
 
-    @Override // lhc
-    public final void a(Object obj, Object obj2) {
-        TL_wallet.tonConnectSession tonconnectsession;
-        int i = 0;
+    public final /* synthetic */ Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
         switch (this.a) {
             case 0:
-                y75 y75Var = (y75) this.b;
-                b96 b96Var = (b96) this.d;
-                String str = (String) this.c;
-                String str2 = (String) this.e;
-                String str3 = (String) this.f;
-                String str4 = (String) this.g;
-                TL_wallet.tonConnectSession tonconnectsession2 = (TL_wallet.tonConnectSession) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                y75Var.getClass();
-                if (tL_error != null || tonconnectsession2 == null) {
-                    b96Var.a(null, y75.z(tL_error, "createSession"));
-                    break;
-                } else {
-                    ArrayList arrayList = y75Var.d;
-                    int size = arrayList.size();
-                    while (i < size) {
-                        Object obj3 = arrayList.get(i);
-                        i++;
-                        TL_wallet.tonConnectSession tonconnectsession3 = (TL_wallet.tonConnectSession) obj3;
-                        if (tonconnectsession3.id == tonconnectsession2.id && (tonconnectsession3.manifest != null || tonconnectsession3.manifest_error != null || tonconnectsession3.closed || tonconnectsession3.closing)) {
-                            tonconnectsession = tonconnectsession3;
-                            y75Var.p(tonconnectsession);
-                            b96Var.a(new t75(tonconnectsession, str, str2, str3, str4), null);
-                            break;
-                        }
-                    }
-                    tonconnectsession = tonconnectsession2;
-                    y75Var.p(tonconnectsession);
-                    b96Var.a(new t75(tonconnectsession, str, str2, str3, str4), null);
-                }
-                break;
-            case 1:
-                y75 y75Var2 = (y75) this.b;
-                a65 a65Var = (a65) this.d;
-                TL_wallet.tonConnectSession tonconnectsession4 = (TL_wallet.tonConnectSession) this.e;
-                String str5 = (String) this.c;
-                byte[] bArr = (byte[]) this.f;
-                t75 t75Var = (t75) this.g;
-                s55 s55Var = (s55) obj;
-                String str6 = (String) obj2;
-                y75Var2.getClass();
-                if (str6 == null) {
-                    if (s55Var != null) {
-                        s55 b = s55Var.b();
-                        Utilities.e.c(new ce7((Object) y75Var2, (Object) b, (Object) tonconnectsession4, (Object) str5, (Object) bArr, (Object) t75Var, (Object) new a65(b, a65Var, (byte) 1), (byte) 8));
-                        break;
-                    } else {
-                        str6 = "Recovery phrase is unavailable";
-                    }
-                }
-                a65Var.a(str6);
-                break;
-            case 2:
-                y75 y75Var3 = (y75) this.b;
-                tf2 tf2Var = (tf2) this.d;
-                TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) this.e;
-                String str7 = (String) this.c;
-                byte[] bArr2 = (byte[]) this.f;
-                JSONArray jSONArray = (JSONArray) this.g;
-                TL_wallet.tonConnectSession tonconnectsession5 = (TL_wallet.tonConnectSession) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                c cVar = y75Var3.b;
-                if (tL_error2 == null && tonconnectsession5 != null) {
-                    if (tonconnectsession5.id != tL_urlAuthResultRequest.tc_session_id || !tL_urlAuthResultRequest.tc_client_id.equals(tonconnectsession5.dapp_client_id) || tonconnectsession5.closed || tonconnectsession5.closing || tonconnectsession5.nonce == null || !TextUtils.equals(str7, cVar.y()) || !Arrays.equals(bArr2, cVar.E())) {
-                        tf2Var.a(null, "Wallet or TON Connect session changed. Open the request again.");
-                        break;
-                    } else {
-                        cVar.F(true, false, false, new x65(y75Var3, tf2Var, tonconnectsession5, str7, bArr2, jSONArray, tL_urlAuthResultRequest));
-                        break;
-                    }
-                } else {
-                    tf2Var.a(null, y75.z(tL_error2, "createSession"));
-                    break;
-                }
-                break;
-            case 3:
-                y75 y75Var4 = (y75) this.b;
-                a65 a65Var2 = (a65) this.d;
-                s55 s55Var2 = (s55) this.e;
-                TL_wallet.tonConnectSession tonconnectsession6 = (TL_wallet.tonConnectSession) this.f;
-                String str8 = (String) this.c;
-                byte[] bArr3 = (byte[]) this.g;
-                TL_wallet.tonConnectNextEventId tonconnectnexteventid = (TL_wallet.tonConnectNextEventId) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                y75Var4.getClass();
-                if (tL_error3 == null && tonconnectnexteventid != null) {
-                    Utilities.e.c(new ce7((Object) y75Var4, (Object) s55Var2, (Object) tonconnectsession6, (Object) str8, (Object) bArr3, (Object) tonconnectnexteventid, (Object) a65Var2, (byte) 10));
-                    break;
-                } else {
-                    a65Var2.a(y75.z(tL_error3, "getNextEventId"));
-                    break;
-                }
-            case 4:
-                l85 l85Var = (l85) this.b;
-                int[] iArr = (int[]) this.d;
-                c cVar2 = (c) this.c;
-                TextView textView = (TextView) this.e;
-                x75 x75Var = (x75) this.f;
-                po1 po1Var = (po1) this.g;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                String str9 = (String) obj2;
-                if (!l85Var.e && !l85Var.d) {
-                    if (wallettransaction != null && wallettransaction.traceSucceeded && !wallettransaction.traceIncomplete) {
-                        iArr[0] = 1;
-                        SpannableStringBuilder r = c.r(wallettransaction.fee, true);
-                        CharSequence q = cVar2.q(wallettransaction.fee, true);
-                        textView.setText(TextUtils.isEmpty(q) ? ve6.V(null, null, 2131742762, r) : ve6.V(null, null, 2131742761, r, q));
-                    } else if (cVar2.A() < x75Var.c) {
-                        iArr[0] = 2;
-                        textView.setText(ve6.M0(2131742708, null));
-                    } else {
-                        iArr[0] = 3;
-                        textView.setText(ve6.M0(2131742550, null));
-                        if (str9 != null) {
-                            y75.m("widget preview", str9);
-                        }
-                    }
-                    po1Var.run();
-                    break;
+                if (tonconnectsession.id == this.b.id) {
                 }
                 break;
             default:
-                wza wzaVar = (wza) this.b;
-                boolean[] zArr = (boolean[]) this.d;
-                TextView textView2 = (TextView) this.c;
-                TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr = (TL_stars.starGiftDepositPayload[]) this.e;
-                Runnable[] runnableArr = (Runnable[]) this.f;
-                long[] jArr = (long[]) this.g;
-                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-                if (!zArr[0]) {
-                    if (stargiftdepositpayload != null) {
-                        stargiftdepositpayloadArr[0] = stargiftdepositpayload;
-                        if (c.D(wzaVar.a).A() >= stargiftdepositpayload.amount) {
-                            runnableArr[0] = c.D(wzaVar.a).j(stargiftdepositpayload, new td7(textView2, jArr, (byte) 11));
-                            break;
-                        } else {
-                            textView2.setVisibility(8);
-                            break;
-                        }
-                    } else {
-                        textView2.setVisibility(8);
-                        break;
-                    }
+                if (tonconnectsession.id == this.b.id) {
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ y65(y75 y75Var, Object obj, TLObject tLObject, String str, byte[] bArr, Object obj2, byte b) {
-        this.a = b;
-        this.b = y75Var;
-        this.d = obj;
-        this.e = tLObject;
-        this.c = str;
-        this.f = bArr;
-        this.g = obj2;
-    }
-
-    public /* synthetic */ y65(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.g = obj6;
+        return false;
     }
 }

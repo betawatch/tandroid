@@ -1,50 +1,12 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class wv6 {
-    public String a;
-    public Uri b;
-    public final xv6 c = new xv6();
-    public final aw6 d = new aw6();
-    public final List e = Collections.EMPTY_LIST;
-    public final pr5 f;
-    public final long g;
-    public final cw6 h;
-    public fw6 i;
-
-    public wv6() {
-        nr5 nr5Var = pr5.b;
-        this.f = ce9.e;
-        this.h = new cw6();
-        this.i = fw6.d;
-        this.g = -9223372036854775807L;
-    }
-
-    public final jw6 a() {
-        ew6 ew6Var;
-        aw6 aw6Var = this.d;
-        x1f.p(aw6Var.b == null || aw6Var.a != null);
-        Uri uri = this.b;
-        if (uri != null) {
-            ew6Var = new ew6(uri, null, aw6Var.a != null ? new bw6(aw6Var) : null, null, this.e, null, this.f, this.g);
-        } else {
-            ew6Var = null;
-        }
-        String str = this.a;
-        if (str == null) {
-            str = "";
-        }
-        String str2 = str;
-        xv6 xv6Var = this.c;
-        xv6Var.getClass();
-        zv6 zv6Var = new zv6(xv6Var);
-        cw6 cw6Var = this.h;
-        cw6Var.getClass();
-        return new jw6(str2, zv6Var, ew6Var, new dw6(cw6Var), rw6.M, this.i);
-    }
+    public long a;
+    public long b = Long.MIN_VALUE;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 }

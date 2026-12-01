@@ -1,53 +1,10 @@
 // default package
 
+import android.graphics.RectF;
 import android.view.View;
-import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class coc {
-    public final WeakReference a;
-
-    public coc(View view) {
-        this.a = new WeakReference(view);
-    }
-
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
-    }
-
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(foc focVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (focVar != null) {
-                view.animate().setListener(new ji8((Object) focVar, view, (byte) 21));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
-        }
-    }
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public interface coc {
+    void a(View view, RectF rectF);
 }

@@ -22,10 +22,10 @@ import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class sf3 extends zy0 {
-    public oec O1;
+    public qec O1;
     public final TLRPC.Chat P1;
     public final TLRPC.Chat Q1;
     public final boolean R1;
@@ -146,14 +146,14 @@ public final class sf3 extends zy0 {
         this.t2 = false;
         this.u2 = false;
         this.w2 = 10.0f;
-        o0(ctb.v0(ctb.a7, this.H0));
+        o0(etb.v0(etb.a7, this.H0));
         this.t1 = true;
         G();
         this.E1 = true;
         this.r2 = z;
-        tb9 tb9Var = this.j1;
+        ub9 ub9Var = this.j1;
         int i3 = this.s0;
-        tb9Var.setPadding(i3, this.w1, i3, gl.M(63.0f));
+        ub9Var.setPadding(i3, this.w1, i3, gl.M(63.0f));
         this.j1.setClipToPadding(false);
         this.j1.setOnItemClickListener(new nf3(this, (byte) 4));
         this.E1 = true;
@@ -166,9 +166,9 @@ public final class sf3 extends zy0 {
         this.j1.x1();
         o51 o51Var = new o51(this.H0, getContext(), true);
         o51Var.f();
-        o51Var.setText(ve6.M0(2131751470, null));
+        o51Var.setText(ue6.M0(2131751470, null));
         o51Var.setOnClickListener(new f91(this, (byte) 28));
-        this.b.addView(o51Var, uxe.f(48.0f, -1, 87, gl.M(10.0f) + this.s0, 0, gl.M(10.0f) + this.s0, gl.M(10.0f)));
+        this.b.addView(o51Var, vxe.f(48.0f, -1, 87, gl.M(10.0f) + this.s0, 0, gl.M(10.0f) + this.s0, gl.M(10.0f)));
         this.P1 = chat;
         this.R1 = ae2.c0(chat);
         this.S1 = arrayList;
@@ -354,18 +354,18 @@ public final class sf3 extends zy0 {
     }
 
     @Override // zy0
-    public final sb9 B0(tb9 tb9Var) {
-        oec oecVar = new oec(tb9Var, getContext(), this.a, this.n1.getClassGuid(), true, new lf3(this, (byte) 0), this.H0);
-        this.O1 = oecVar;
-        oecVar.r = false;
-        return oecVar;
+    public final tb9 B0(ub9 ub9Var) {
+        qec qecVar = new qec(ub9Var, getContext(), this.a, this.n1.getClassGuid(), true, new lf3(this, (byte) 0), this.H0);
+        this.O1 = qecVar;
+        qecVar.r = false;
+        return qecVar;
     }
 
     @Override // zy0
     public final CharSequence E0() {
         boolean[] zArr;
         if (this.r2) {
-            return this.t2 ? ve6.M0(2131751480, null) : this.u2 ? ve6.M0(2131751462, null) : ve6.G(1, "DeleteReactionOptionsTitle", new Object[0]);
+            return this.t2 ? ue6.M0(2131751480, null) : this.u2 ? ue6.M0(2131751462, null) : ue6.G(1, "DeleteReactionOptionsTitle", new Object[0]);
         }
         int[] iArr = new int[1];
         ArrayList arrayList = this.S1;
@@ -390,7 +390,7 @@ public final class sf3 extends zy0 {
                 }
             }
         }
-        return ve6.G(iArr[0], "DeleteOptionsTitle", new Object[0]);
+        return ue6.G(iArr[0], "DeleteOptionsTitle", new Object[0]);
     }
 
     public final boolean T0() {
@@ -406,7 +406,7 @@ public final class sf3 extends zy0 {
             boolean d = rf3Var.d();
             String str = rf3Var.b;
             if (!d) {
-                fdc A = fdc.A(b, str);
+                hdc A = hdc.A(b, str);
                 A.M(rf3Var.i > 0);
                 arrayList.add(A);
                 return;
@@ -416,14 +416,14 @@ public final class sf3 extends zy0 {
                 i2 = rf3Var.e != null ? rf3Var.h : i;
             }
             String valueOf = String.valueOf(i2);
-            fdc fdcVar = new fdc(36);
-            fdcVar.d = b;
-            fdcVar.m = str;
-            fdcVar.p = valueOf;
-            fdcVar.M(rf3Var.i > 0);
-            fdcVar.f = rf3Var.f;
-            fdcVar.E = new fc1((Object) this, (Object) rf3Var, (byte) 29);
-            arrayList.add(fdcVar);
+            hdc hdcVar = new hdc(36);
+            hdcVar.d = b;
+            hdcVar.m = str;
+            hdcVar.p = valueOf;
+            hdcVar.M(rf3Var.i > 0);
+            hdcVar.f = rf3Var.f;
+            hdcVar.E = new fc1((Object) this, (Object) rf3Var, (byte) 29);
+            arrayList.add(hdcVar);
             if (rf3Var.f) {
                 return;
             }
@@ -431,12 +431,12 @@ public final class sf3 extends zy0 {
                 boolean[] zArr = rf3Var.e;
                 if (zArr == null || zArr[i3]) {
                     TLObject tLObject = (TLObject) rf3Var.c.get(i3);
-                    fdc fdcVar2 = new fdc(37);
-                    fdcVar2.d = (b << 24) | i3;
-                    fdcVar2.H = tLObject;
-                    fdcVar2.M(rf3Var.d[i3]);
-                    fdcVar2.i = 1;
-                    arrayList.add(fdcVar2);
+                    hdc hdcVar2 = new hdc(37);
+                    hdcVar2.d = (b << 24) | i3;
+                    hdcVar2.H = tLObject;
+                    hdcVar2.M(rf3Var.d[i3]);
+                    hdcVar2.i = 1;
+                    arrayList.add(hdcVar2);
                 }
             }
         }
@@ -504,9 +504,9 @@ public final class sf3 extends zy0 {
     @Override // yx0
     public final void Y() {
         Rect rect = gl.Q;
-        tb9 tb9Var = this.j1;
-        rect.set(0, 0, tb9Var.getMeasuredWidth(), tb9Var.getMeasuredHeight() - gl.M(34.0f));
-        tb9Var.setClipBounds(rect);
+        ub9 ub9Var = this.j1;
+        rect.set(0, 0, ub9Var.getMeasuredWidth(), ub9Var.getMeasuredHeight() - gl.M(34.0f));
+        ub9Var.setClipBounds(rect);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -525,21 +525,21 @@ public final class sf3 extends zy0 {
         byte b4 = 0;
         if (z && this.g2 && (participantJoinedChats = this.i2) != null && !participantJoinedChats.creator_chat_ids.isEmpty()) {
             Context context = getContext();
-            ysb ysbVar = this.H0;
+            atb atbVar = this.H0;
             int i2 = this.a;
             ArrayList<Long> arrayList = this.i2.creator_chat_ids;
             nf3 nf3Var = new nf3(this, b3);
             mf3 mf3Var = new mf3(this, b4);
             Pattern pattern = ij.a;
-            LinearLayout i3 = mm9.i(context, 1);
+            LinearLayout i3 = nm9.i(context, 1);
             hd[] hdVarArr = new hd[1];
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context);
-            String M0 = ve6.M0(2131751912, null);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
+            String M0 = ue6.M0(2131751912, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = gl.T2(ve6.G(arrayList.size(), "CommunityBanWarningMessage", bh3.r(i2, j)));
-            alertDialog$Builder.j(ve6.M0(2131753714, null), new m0(mf3Var, (byte) 13));
-            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+            hdVar.U = gl.T2(ue6.G(arrayList.size(), "CommunityBanWarningMessage", bh3.r(i2, j)));
+            alertDialog$Builder.j(ue6.M0(2131753714, null), new m0(mf3Var, (byte) 13));
+            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             alertDialog$Builder.n(i3);
             int size = arrayList.size();
             int i4 = 0;
@@ -554,13 +554,13 @@ public final class sf3 extends zy0 {
                 if (M02 == null) {
                     hdVar = hdVar2;
                 } else {
-                    o81 o81Var = new o81(ysbVar, context, z3);
+                    o81 o81Var = new o81(atbVar, context, z3);
                     ((TextView) o81Var.c).setText(bh3.l(M02));
                     TextView textView = (TextView) o81Var.d;
                     if (N0 != null) {
                         i = size;
                         z2 = 0;
-                        str = ve6.G(N0.participants_count, "Members", new Object[0]);
+                        str = ue6.G(N0.participants_count, "Members", new Object[0]);
                     } else {
                         i = size;
                         z2 = 0;
@@ -568,9 +568,9 @@ public final class sf3 extends zy0 {
                     }
                     textView.setText(str);
                     ((ne0) o81Var.b).g(M02, new bc0(M02));
-                    o81Var.setBackground(ctb.L0(z2));
+                    o81Var.setBackground(etb.L0(z2));
                     o81Var.setOnClickListener(new cg(hdVarArr, nf3Var, longValue, (byte) 0));
-                    i3.addView(o81Var, uxe.o(-1, -2));
+                    i3.addView(o81Var, vxe.o(-1, -2));
                     hdVar = hdVar2;
                     b4 = z2;
                     z3 = true;
@@ -582,7 +582,7 @@ public final class sf3 extends zy0 {
             hdVar3.show();
             TextView textView2 = (TextView) hdVar3.c(-1);
             if (textView2 != null) {
-                aub.X(textView2, ctb.q7, null);
+                cub.X(textView2, etb.q7, null);
                 return;
             }
             return;
@@ -594,7 +594,7 @@ public final class sf3 extends zy0 {
         }
         rf3 rf3Var2 = this.Z1;
         int i5 = rf3Var2.i;
-        String G = i5 > 0 ? ve6.G(i5, "UsersReported", new Object[0]) : "";
+        String G = i5 > 0 ? ue6.G(i5, "UsersReported", new Object[0]) : "";
         rf3 rf3Var3 = this.c2;
         if (rf3Var3.i > 0) {
             if (!TextUtils.isEmpty(G)) {
@@ -602,7 +602,7 @@ public final class sf3 extends zy0 {
             }
             boolean z4 = this.X1;
             int i6 = rf3Var3.i;
-            G = z4 ? G.concat(ve6.G(i6, "UsersRestricted", new Object[0])) : G.concat(ve6.G(i6, "UsersBanned", new Object[0]));
+            G = z4 ? G.concat(ue6.G(i6, "UsersRestricted", new Object[0])) : G.concat(ue6.G(i6, "UsersBanned", new Object[0]));
         }
         boolean z5 = this.r2;
         boolean z6 = z5 && !this.t2;
@@ -610,9 +610,9 @@ public final class sf3 extends zy0 {
         boolean isEmpty = TextUtils.isEmpty(G);
         e eVar = this.n1;
         if (isEmpty) {
-            et2.u(null, z6 ? 2131746100 : 2131748206, p31.b0(eVar), i7, 36);
+            et2.u(null, z6 ? 2131746098 : 2131748206, p31.b0(eVar), i7, 36);
         } else {
-            p31.b0(eVar).I(i7, ve6.M0(z6 ? 2131746100 : 2131748206, null), G).j();
+            p31.b0(eVar).I(i7, ue6.M0(z6 ? 2131746098 : 2131748206, null), G).j();
         }
         if (j == 0 || !this.g2) {
             b = 0;
@@ -654,17 +654,17 @@ public final class sf3 extends zy0 {
             public final boolean test(Object obj) {
                 byte b5 = b;
                 sf3 sf3Var = this.b;
-                a87 a87Var = (a87) obj;
+                z77 z77Var = (z77) obj;
                 switch (b5) {
                     case 0:
                         long j3 = sf3Var.T1;
-                        TLRPC.Peer peer = a87Var.k.peer_id;
+                        TLRPC.Peer peer = z77Var.k.peer_id;
                         if ((peer != null && peer.chat_id != (-j3)) || j3 == 0) {
                             break;
                         }
                         break;
                     case 1:
-                        TLRPC.Peer peer2 = a87Var.k.peer_id;
+                        TLRPC.Peer peer2 = z77Var.k.peer_id;
                         if (peer2 != null) {
                             long j4 = peer2.chat_id;
                             long j5 = sf3Var.T1;
@@ -674,7 +674,7 @@ public final class sf3 extends zy0 {
                         }
                         break;
                     default:
-                        TLRPC.Peer peer3 = a87Var.k.peer_id;
+                        TLRPC.Peer peer3 = z77Var.k.peer_id;
                         if (peer3 != null && peer3.chat_id != (-sf3Var.T1)) {
                             break;
                         }
@@ -710,17 +710,17 @@ public final class sf3 extends zy0 {
             public final boolean test(Object obj) {
                 byte b52 = b5;
                 sf3 sf3Var = this.b;
-                a87 a87Var = (a87) obj;
+                z77 z77Var = (z77) obj;
                 switch (b52) {
                     case 0:
                         long j3 = sf3Var.T1;
-                        TLRPC.Peer peer = a87Var.k.peer_id;
+                        TLRPC.Peer peer = z77Var.k.peer_id;
                         if ((peer != null && peer.chat_id != (-j3)) || j3 == 0) {
                             break;
                         }
                         break;
                     case 1:
-                        TLRPC.Peer peer2 = a87Var.k.peer_id;
+                        TLRPC.Peer peer2 = z77Var.k.peer_id;
                         if (peer2 != null) {
                             long j4 = peer2.chat_id;
                             long j5 = sf3Var.T1;
@@ -730,7 +730,7 @@ public final class sf3 extends zy0 {
                         }
                         break;
                     default:
-                        TLRPC.Peer peer3 = a87Var.k.peer_id;
+                        TLRPC.Peer peer3 = z77Var.k.peer_id;
                         if (peer3 != null && peer3.chat_id != (-sf3Var.T1)) {
                             break;
                         }
@@ -792,17 +792,17 @@ public final class sf3 extends zy0 {
                     public final boolean test(Object obj) {
                         byte b52 = b2;
                         sf3 sf3Var = this.b;
-                        a87 a87Var = (a87) obj;
+                        z77 z77Var = (z77) obj;
                         switch (b52) {
                             case 0:
                                 long j3 = sf3Var.T1;
-                                TLRPC.Peer peer = a87Var.k.peer_id;
+                                TLRPC.Peer peer = z77Var.k.peer_id;
                                 if ((peer != null && peer.chat_id != (-j3)) || j3 == 0) {
                                     break;
                                 }
                                 break;
                             case 1:
-                                TLRPC.Peer peer2 = a87Var.k.peer_id;
+                                TLRPC.Peer peer2 = z77Var.k.peer_id;
                                 if (peer2 != null) {
                                     long j4 = peer2.chat_id;
                                     long j5 = sf3Var.T1;
@@ -812,7 +812,7 @@ public final class sf3 extends zy0 {
                                 }
                                 break;
                             default:
-                                TLRPC.Peer peer3 = a87Var.k.peer_id;
+                                TLRPC.Peer peer3 = z77Var.k.peer_id;
                                 if (peer3 != null && peer3.chat_id != (-sf3Var.T1)) {
                                     break;
                                 }
@@ -862,7 +862,7 @@ public final class sf3 extends zy0 {
     @Override // yx0
     public final void l0() {
         super.l0();
-        int v0 = ctb.v0(ctb.a7, this.H0);
+        int v0 = etb.v0(etb.a7, this.H0);
         if (v0 != this.x2) {
             this.x2 = v0;
             o0(v0);

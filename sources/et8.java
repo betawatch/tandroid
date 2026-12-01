@@ -1,36 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class et8 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+public final class et8 implements m19 {
+    public final /* synthetic */ byte a = 0;
+    public final m19 b;
+    public final eo3 c;
 
-    public et8(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public et8(eo3 eo3Var, m19 m19Var) {
+        this.c = eo3Var;
+        this.b = m19Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // n19
+    public final Object get() {
+        byte b = this.a;
+        eo3 eo3Var = this.c;
+        m19 m19Var = this.b;
+        switch (b) {
+            case 0:
+                return new dt8((Context) eo3Var.b, (bic) m19Var.get());
+            default:
+                return new we9((rr) m19Var.get(), (qy2) eo3Var.b);
         }
-        if (!(obj instanceof et8)) {
-            return false;
-        }
-        et8 et8Var = (et8) obj;
-        return this.a.equals(et8Var.a) && this.b == et8Var.b && this.c == et8Var.c && this.d == et8Var.d;
     }
 
-    public final int hashCode() {
-        return (((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + (this.d ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
+    public et8(m19 m19Var, eo3 eo3Var) {
+        this.b = m19Var;
+        this.c = eo3Var;
     }
 }

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzfq extends alb implements hu4 {
+final class zzfq extends blb implements gu4 {
     Object zza;
     double zzb;
     int zzc;
@@ -30,9 +30,9 @@ final class zzfq extends alb implements hu4 {
         return zzfqVar;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfq) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzfq) create((zzhk) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x011e, code lost:
@@ -71,7 +71,7 @@ final class zzfq extends alb implements hu4 {
         try {
             switch (i) {
                 case 0:
-                    l3f.b(obj);
+                    m3f.b(obj);
                     zzhkVar = (zzhk) this.zzh;
                     zzgb zzgbVar = this.zzd;
                     long j = this.zze;
@@ -145,7 +145,7 @@ final class zzfq extends alb implements hu4 {
                 case 1:
                     zzhkVar = (zzhk) this.zza;
                     zzhkVar2 = (zzhk) this.zzh;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     this.zzh = zzhkVar2;
                     this.zza = null;
                     this.zzc = 2;
@@ -155,7 +155,7 @@ final class zzfq extends alb implements hu4 {
                     return zy2Var;
                 case 2:
                     zzhkVar3 = (zzhk) this.zzh;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     double longValue2 = ((Number) obj).longValue();
                     zzfpVar = this.zzd.zza;
                     String str2 = this.zzf;
@@ -173,7 +173,7 @@ final class zzfq extends alb implements hu4 {
                     d = this.zzb;
                     zzhkVar3 = (zzhk) this.zza;
                     zzhkVar4 = (zzhk) this.zzh;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     this.zzh = zzhkVar4;
                     this.zza = null;
                     this.zzb = d;
@@ -185,7 +185,7 @@ final class zzfq extends alb implements hu4 {
                 case 4:
                     d = this.zzb;
                     zzhkVar5 = (zzhk) this.zzh;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     zzxx zzxxVar2 = (zzxx) obj;
                     zzgb zzgbVar22 = this.zzd;
                     zzfpVar2 = zzgbVar22.zza;
@@ -205,7 +205,7 @@ final class zzfq extends alb implements hu4 {
                 case 5:
                     zzhkVar5 = (zzhk) this.zza;
                     zzhkVar6 = (zzhk) this.zzh;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     this.zzh = zzhkVar6;
                     this.zza = null;
                     this.zzc = 6;
@@ -215,7 +215,7 @@ final class zzfq extends alb implements hu4 {
                     return zy2Var;
                 case 6:
                     zzhkVar7 = (zzhk) this.zzh;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     zzygVar = (zzyg) obj;
                     zzfpVar4 = this.zzd.zza;
                     this.zzh = zzygVar;
@@ -226,7 +226,7 @@ final class zzfq extends alb implements hu4 {
                 case 7:
                     zzhkVar7 = (zzhk) this.zza;
                     zzyg zzygVar3 = (zzyg) this.zzh;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     zzo = obj;
                     zzygVar = zzygVar3;
                     this.zzh = zzygVar;
@@ -239,7 +239,7 @@ final class zzfq extends alb implements hu4 {
                     return zy2Var;
                 default:
                     zzygVar2 = (zzyg) this.zzh;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     return zzygVar2.zzj();
             }
         } catch (zzcg e) {

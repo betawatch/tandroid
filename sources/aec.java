@@ -1,127 +1,145 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
+import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class aec extends FrameLayout implements vsb {
-    public final LinearLayout a;
-    public final TextView b;
-    public final TextView c;
-    public final zdc d;
-    public final zdc e;
-    public int f;
-    public int h;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class aec {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final wdc f = new wdc(this, 0);
 
-    public aec(Activity activity) {
-        super(activity);
-        setClickable(true);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setGravity(17);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(gl.o());
-        textView.setText(ve6.M0(2131743538, null));
-        linearLayout.addView(textView, uxe.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
-        TextView textView2 = new TextView(activity);
-        this.c = textView2;
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setLineSpacing(gl.O(2.0f), 1.0f);
-        linearLayout.addView(textView2, uxe.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
-        LinearLayout linearLayout2 = new LinearLayout(activity);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(17);
-        linearLayout2.addView(new Space(activity), uxe.p(-2, 1, 17.0f, 1));
-        zdc zdcVar = new zdc(activity);
-        this.d = zdcVar;
-        zdcVar.setPadding(gl.M(10.0f), gl.M(5.0f), gl.M(10.0f), gl.M(7.0f));
-        zdcVar.setTypeface(gl.o());
-        zdcVar.setTextSize(1, 14.22f);
-        zdcVar.setText(ve6.M0(2131743557, null));
-        linearLayout2.addView(zdcVar, uxe.o(-2, 30));
-        linearLayout2.addView(new Space(activity), uxe.p(-2, 1, 17.0f, 1));
-        zdc zdcVar2 = new zdc(activity);
-        this.e = zdcVar2;
-        zdcVar2.setPadding(gl.M(10.0f), gl.M(5.0f), gl.M(10.0f), gl.M(7.0f));
-        zdcVar2.setTypeface(gl.o());
-        zdcVar2.setTextSize(1, 14.22f);
-        zdcVar2.setText(ve6.M0(2131743547, null));
-        linearLayout2.addView(zdcVar2, uxe.o(-2, 30));
-        linearLayout2.addView(new Space(activity), uxe.p(-2, 1, 17.0f, 1));
-        linearLayout.addView(linearLayout2, uxe.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
-        addView(linearLayout, uxe.e(-1, -1, nr7.D1));
-        updateColors();
-    }
-
-    public static String a(xdc xdcVar) {
-        if (xdcVar == null) {
-            return "";
-        }
-        String str = xdcVar.f;
-        String valueOf = String.valueOf(xdcVar.e);
-        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
-            valueOf = valueOf.concat(", ");
-        }
-        return m00.i(valueOf, str);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (size <= 0) {
-            size = gl.q.x;
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(gl.q.y, TLObject.FLAG_31);
-        LinearLayout linearLayout = this.a;
-        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, TLObject.FLAG_30));
-    }
-
-    @Override // vsb
-    public final void updateColors() {
-        TextView textView;
-        zdc zdcVar;
-        zdc zdcVar2;
-        TextView textView2 = this.b;
-        if (textView2 == null || (textView = this.c) == null || (zdcVar = this.d) == null || (zdcVar2 = this.e) == null) {
+    public aec(int i) {
+        this.a = i;
+        if (this.c || this.d) {
             return;
         }
-        textView2.setTextColor(ctb.w0(null, ctb.G6, false));
-        textView.setTextColor(ctb.w0(null, ctb.y6, false));
-        int i = ctb.I6;
-        zdcVar.setTextColor(ctb.w0(null, i, false));
-        int p1 = ctb.p1(ctb.I.o() ? 0.3f : 0.15f, ctb.w0(null, i, false));
-        if (zdcVar.getBackground() == null) {
-            zdcVar.setBackground(ctb.f0(p1, 7, gl.M(8.0f)));
-        } else if (p1 != this.f) {
-            ctb.F1(zdcVar.getBackground(), p1, true);
-        }
-        int i2 = ctb.q7;
-        zdcVar2.setTextColor(ctb.w0(null, i2, false));
-        int p12 = ctb.p1(ctb.I.o() ? 0.3f : 0.15f, ctb.w0(null, i2, false));
-        if (zdcVar2.getBackground() == null) {
-            zdcVar2.setBackground(ctb.f0(p12, 7, gl.M(8.0f)));
-        } else if (p12 != this.h) {
-            ctb.F1(zdcVar2.getBackground(), p12, true);
-        }
-        this.f = p1;
-        this.h = p12;
+        this.d = true;
+        vi7.a0(i).a.c(new wdc(this, (byte) 2));
     }
 
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
+    public final void a() {
+        this.b.clear();
+        d();
+        or7.f(this.a).k(or7.e3, new Object[0]);
+        e();
+    }
+
+    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            zdc zdcVar = (zdc) arrayList.get(i);
+            if (zdcVar != null && !zdcVar.a && zdcVar.b == tL_updateNewAuthorization.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        if (tL_updateNewAuthorization.unconfirmed) {
+            arrayList.add(new zdc(this, tL_updateNewAuthorization));
+        }
+        or7.f(this.a).k(or7.e3, new Object[0]);
+        e();
+        d();
+    }
+
+    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                arrayList.add(new zdc(this, tL_updateNewBotConnection));
+                or7.f(this.a).k(or7.e3, new Object[0]);
+                e();
+                d();
+                return;
+            }
+            zdc zdcVar = (zdc) arrayList.get(i);
+            if (zdcVar != null && zdcVar.a && zdcVar.c == tL_updateNewBotConnection.bot_id) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+    }
+
+    public final void d() {
+        if (this.g) {
+            return;
+        }
+        byte b = 1;
+        if (this.d) {
+            this.e = true;
+        } else {
+            this.g = true;
+            vi7.a0(this.a).a.c(new wdc(this, b));
+        }
+    }
+
+    public final void e() {
+        wdc wdcVar = this.f;
+        gl.r(wdcVar);
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        long j = Long.MAX_VALUE;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            j = Math.min(j, ((zdc) obj).a());
+        }
+        if (j == Long.MAX_VALUE) {
+            return;
+        }
+        gl.e3(wdcVar, Math.max(0L, j * 1000));
+    }
+
+    public final void f(boolean z, ArrayList arrayList, vhc vhcVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        vhc[] vhcVarArr = new vhc[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            vhcVarArr[i] = new b42(zArr, i, z, (zdc) arrayList2.get(i));
+        }
+        Utilities.B(new ge7((Object) this, (Object) zArr, (Object) arrayList2, z, (Object) vhcVar, (byte) 24), vhcVarArr);
+        if (z) {
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((zdc) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
+                    break;
+                }
+                if (hashSet.contains(Long.valueOf(((zdc) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
+                }
+                i3++;
+            }
+            if (hashSet.isEmpty()) {
+                return;
+            }
+            d();
+            or7.f(this.a).k(or7.e3, new Object[0]);
+            e();
+        }
     }
 }

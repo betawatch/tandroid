@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e72 implements shc {
+public final /* synthetic */ class e72 implements vhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b82 b;
     public final /* synthetic */ int c;
@@ -13,17 +13,17 @@ public final /* synthetic */ class e72 implements shc {
         this.c = i;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         byte b = this.a;
         int i = this.c;
         b82 b82Var = this.b;
         switch (b) {
             case 0:
-                b82Var.v0(i, (ol8) obj);
+                b82Var.v0(i, (pl8) obj);
                 break;
             default:
-                b82Var.v0(i, new tl8((String) obj));
+                b82Var.v0(i, new ul8((String) obj));
                 break;
         }
     }

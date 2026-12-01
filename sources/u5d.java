@@ -1,56 +1,100 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Picture;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class u5d extends v5d {
-    public final Picture e;
-    public boolean f;
-
-    public u5d(int i, int i2, int i3, int i4) {
-        super(i, i2, i3, i4);
-        this.e = new Picture();
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class u5d implements Continuation {
+    public static /* synthetic */ void b() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // v5d
-    public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+    public static /* synthetic */ void c(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
     }
 
-    @Override // v5d
-    public final void b() {
-        if (this.f) {
-            d();
+    public static /* synthetic */ void d(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static /* synthetic */ void e(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
+    }
+
+    public static /* synthetic */ void f(int i, Object obj) {
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj.toString()));
+    }
+
+    public static /* synthetic */ void g(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static /* synthetic */ void h(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static /* synthetic */ void i(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
+    }
+
+    public static /* synthetic */ void j(String str) {
+        throw new NullPointerException(str);
+    }
+
+    public static /* synthetic */ void k(Throwable th) {
+        throw new cr2(th);
+    }
+
+    public static /* synthetic */ void l() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ void m(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    }
+
+    public static /* synthetic */ void n(String str) {
+        throw new dee(str);
+    }
+
+    public static /* synthetic */ void o(String str) {
+        throw new zzsx(str);
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        Task forException;
+        String message;
+        task.getClass();
+        we4 we4Var = we4.e;
+        boolean isSuccessful = task.isSuccessful();
+        wh0 wh0Var = rad.b;
+        if (isSuccessful) {
+            wh0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(we4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
         }
-    }
-
-    @Override // v5d
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (this.f || f <= 0.0f) {
-            return;
-        }
-        int i = this.b;
-        int i2 = this.a;
-        if (f < 1.0f) {
-            canvas2 = canvas;
-            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
+        Log.e(wh0Var.b, wh0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception == null || (message = exception.getMessage()) == null || hib.f(0, 2, message, "test_number_token is invalid") < 0) {
+            forException = Tasks.forException(new ek4(exception instanceof zn ? ((zn) exception).getStatus().a : 55501, "Failed to fetch the Verification Support Info"));
         } else {
-            canvas2 = canvas;
-            save = canvas2.save();
+            wh0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new ek4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
         }
-        canvas2.translate(i2, i);
-        canvas2.drawPicture(this.e);
-        canvas2.restoreToCount(save);
-    }
-
-    @Override // v5d
-    public final void d() {
-        this.e.endRecording();
-        this.f = false;
+        forException.getClass();
+        return forException;
     }
 }

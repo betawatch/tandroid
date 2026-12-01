@@ -1,24 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.util.Log;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class v7f {
-    public static final Object a(cz9 cz9Var, cz9 cz9Var2, hu4 hu4Var) {
-        Object br2Var;
-        Object C;
+    public static boolean a(Context context, int i) {
+        if (b(i, context, "com.google.android.gms")) {
+            try {
+                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
+                v35 a = v35.a(context);
+                if (packageInfo != null) {
+                    if (!v35.b(packageInfo, false)) {
+                        if (v35.b(packageInfo, true)) {
+                            if (!r35.b(a.a)) {
+                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
+                                return false;
+                            }
+                        }
+                    }
+                    return true;
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+                if (Log.isLoggable("UidVerifier", 3)) {
+                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean b(int i, Context context, String str) {
         try {
-            ucc.a(2, hu4Var);
-            br2Var = hu4Var.invoke(cz9Var2, cz9Var);
-        } catch (Throwable th) {
-            br2Var = new br2(th, false);
+            AppOpsManager appOpsManager = (AppOpsManager) b9d.a(context).a.getSystemService("appops");
+            if (appOpsManager == null) {
+                throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
+            }
+            appOpsManager.checkPackage(i, str);
+            return true;
+        } catch (SecurityException unused) {
+            return false;
         }
-        zy2 zy2Var = zy2.a;
-        if (br2Var == zy2Var || (C = cz9Var.C(br2Var)) == vkd.b) {
-            return zy2Var;
-        }
-        if (C instanceof br2) {
-            throw ((br2) C).a;
-        }
-        return vkd.a(C);
     }
 }

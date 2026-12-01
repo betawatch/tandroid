@@ -5,7 +5,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sc7 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -94,7 +94,7 @@ public final /* synthetic */ class sc7 implements RequestDelegate {
                     fg7Var.U3(messages_messages, messages_messages.messages.size(), j, this.i, i5, i3, i6, false, i4, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
                     break;
                 } else {
-                    gl.d3(new b76(fg7Var, i4, tL_messages_getSavedHistory, tL_error, (byte) 7));
+                    gl.d3(new a76(fg7Var, i4, tL_messages_getSavedHistory, tL_error, (byte) 7));
                     break;
                 }
             case 1:
@@ -102,7 +102,7 @@ public final /* synthetic */ class sc7 implements RequestDelegate {
                 fg7 fg7Var2 = this.b;
                 int i7 = this.j;
                 if (tLObject == null) {
-                    gl.d3(new b76(fg7Var2, i7, tL_messages_getReplies, tL_error, (byte) 6));
+                    gl.d3(new a76(fg7Var2, i7, tL_messages_getReplies, tL_error, (byte) 6));
                     break;
                 } else {
                     TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
@@ -183,7 +183,7 @@ public final /* synthetic */ class sc7 implements RequestDelegate {
                     fg7Var3.U3(messages_messages3, messages_messages3.messages.size(), j2, this.i, i15, i3, i16, false, i14, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
                     break;
                 } else {
-                    gl.d3(new b76(fg7Var3, i14, tL_messages_getHistory, tL_error, (byte) 9));
+                    gl.d3(new a76(fg7Var3, i14, tL_messages_getHistory, tL_error, (byte) 9));
                     break;
                 }
         }

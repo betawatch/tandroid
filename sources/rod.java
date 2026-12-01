@@ -1,16 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public abstract class rod {
-    public static final ha4 a;
-    public static final ha4[] b;
+import java.util.Iterator;
 
-    static {
-        ha4 ha4Var = new ha4("sms_code_autofill", 2L);
-        ha4 ha4Var2 = new ha4("sms_code_browser", 2L);
-        ha4 ha4Var3 = new ha4("sms_retrieve", 1L);
-        a = ha4Var3;
-        b = new ha4[]{ha4Var, ha4Var2, ha4Var3, new ha4("user_consent", 3L)};
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class rod extends hld {
+    public final transient xod h;
+    public final transient uod n;
+
+    public rod(xod xodVar, uod uodVar) {
+        super((byte) 0);
+        this.h = xodVar;
+        this.n = uodVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // jjd
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

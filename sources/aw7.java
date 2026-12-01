@@ -1,55 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.window.OnBackInvokedCallback;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class aw7 implements i66, gb1 {
-    public final d66 a;
-    public final bs4 b;
-    public bw7 c;
-    public final /* synthetic */ cw7 d;
+public final class aw7 {
+    public static final aw7 a = new aw7();
 
-    public aw7(cw7 cw7Var, d66 d66Var, bs4 bs4Var) {
-        bs4Var.getClass();
-        this.d = cw7Var;
-        this.a = d66Var;
-        this.b = bs4Var;
-        d66Var.a(this);
-    }
-
-    @Override // i66
-    public final void b(l66 l66Var, b66 b66Var) {
-        if (b66Var == b66.ON_START) {
-            cw7 cw7Var = this.d;
-            js jsVar = cw7Var.b;
-            bs4 bs4Var = this.b;
-            jsVar.addLast(bs4Var);
-            bw7 bw7Var = new bw7(cw7Var, bs4Var);
-            bs4Var.b.add(bw7Var);
-            cw7Var.c();
-            bs4Var.c = new m13(0, cw7Var, cw7.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
-            this.c = bw7Var;
-            return;
-        }
-        if (b66Var != b66.ON_STOP) {
-            if (b66Var == b66.ON_DESTROY) {
-                cancel();
-            }
-        } else {
-            bw7 bw7Var2 = this.c;
-            if (bw7Var2 != null) {
-                bw7Var2.cancel();
-            }
-        }
-    }
-
-    @Override // gb1
-    public final void cancel() {
-        this.a.b(this);
-        this.b.b.remove(this);
-        bw7 bw7Var = this.c;
-        if (bw7Var != null) {
-            bw7Var.cancel();
-        }
-        this.c = null;
+    public final OnBackInvokedCallback a(st4 st4Var, st4 st4Var2, qt4 qt4Var, qt4 qt4Var2) {
+        st4Var.getClass();
+        st4Var2.getClass();
+        qt4Var.getClass();
+        qt4Var2.getClass();
+        return new zv7(st4Var, st4Var2, qt4Var, qt4Var2);
     }
 }

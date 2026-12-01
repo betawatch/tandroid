@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mf3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -33,21 +33,21 @@ public final /* synthetic */ class mf3 implements Runnable {
                 break;
             default:
                 Context context2 = sf3Var.getContext();
-                ysb ysbVar = sf3Var.H0;
+                atb atbVar = sf3Var.H0;
                 int i = sf3Var.a;
                 long j = sf3Var.h2;
                 ArrayList<Long> arrayList = sf3Var.i2.joined_chat_ids;
                 nf3 nf3Var = new nf3(sf3Var, (byte) 5);
                 Pattern pattern = ij.a;
-                LinearLayout i2 = mm9.i(context2, 1);
+                LinearLayout i2 = nm9.i(context2, 1);
                 hd[] hdVarArr = new hd[1];
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context2);
-                String M0 = ve6.M0(2131751916, null);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context2);
+                String M0 = ue6.M0(2131751916, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = gl.T2(ve6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", bh3.r(i, j)));
-                alertDialog$Builder.j(ve6.M0(2131747550, null), null);
-                alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+                hdVar.U = gl.T2(ue6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", bh3.r(i, j)));
+                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.n(i2);
                 int size = arrayList.size();
                 int i3 = 0;
@@ -62,14 +62,14 @@ public final /* synthetic */ class mf3 implements Runnable {
                     if (M02 == null) {
                         hdVar = hdVar2;
                     } else {
-                        o81 o81Var = new o81(ysbVar, context2, z2);
+                        o81 o81Var = new o81(atbVar, context2, z2);
                         int i4 = size;
                         ((TextView) o81Var.c).setText(bh3.l(M02));
                         TextView textView = (TextView) o81Var.d;
                         if (N0 != null) {
                             context = context2;
                             z = false;
-                            charSequence = ve6.G(N0.participants_count, "Members", new Object[0]);
+                            charSequence = ue6.G(N0.participants_count, "Members", new Object[0]);
                         } else {
                             context = context2;
                             z = false;
@@ -77,9 +77,9 @@ public final /* synthetic */ class mf3 implements Runnable {
                         }
                         textView.setText(charSequence);
                         ((ne0) o81Var.b).g(M02, new bc0(M02));
-                        o81Var.setBackground(ctb.L0(z));
+                        o81Var.setBackground(etb.L0(z));
                         o81Var.setOnClickListener(new cg(hdVarArr, nf3Var, longValue, (byte) 1));
-                        i2.addView(o81Var, uxe.o(-1, -2));
+                        i2.addView(o81Var, vxe.o(-1, -2));
                         hdVar = hdVar2;
                         z2 = z;
                         context2 = context;

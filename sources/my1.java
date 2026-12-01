@@ -7,7 +7,7 @@ import android.text.style.ImageSpan;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class my1 implements TextWatcher {
     public boolean a;
@@ -38,7 +38,7 @@ public final class my1 implements TextWatcher {
         qx1 qx1Var;
         int i = ChatActivityEnterView.X7;
         ChatActivityEnterView chatActivityEnterView = this.f;
-        chatActivityEnterView.M();
+        chatActivityEnterView.L();
         if (this.d) {
             return;
         }
@@ -58,7 +58,7 @@ public final class my1 implements TextWatcher {
                 for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                     editable.removeSpan(imageSpan);
                 }
-                zw3.m(editable, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
+                yw3.m(editable, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
                 this.a = false;
             }
         }
@@ -84,7 +84,7 @@ public final class my1 implements TextWatcher {
                 chatActivityEnterView.c0.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
                 NumberTextView numberTextView2 = chatActivityEnterView.c0;
                 if (i3 >= 0) {
-                    numberTextView2.setTextColor(chatActivityEnterView.J0(ctb.y6));
+                    numberTextView2.setTextColor(chatActivityEnterView.J0(etb.y6));
                     z = true;
                     if (chatActivityEnterView.f4 != z) {
                         chatActivityEnterView.f4 = z;
@@ -99,11 +99,11 @@ public final class my1 implements TextWatcher {
                         if (this.e) {
                         }
                     }
-                    chatActivityEnterView.d2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+                    chatActivityEnterView.e2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
                     chatActivityEnterView.N(true);
-                    chatActivityEnterView.k2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+                    chatActivityEnterView.l2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
                 }
-                numberTextView2.setTextColor(chatActivityEnterView.J0(ctb.p7));
+                numberTextView2.setTextColor(chatActivityEnterView.J0(etb.p7));
                 z = false;
                 if (chatActivityEnterView.f4 != z && (qx1Var = chatActivityEnterView.u2) != null) {
                     chatActivityEnterView.f4 = z;
@@ -114,17 +114,17 @@ public final class my1 implements TextWatcher {
                     fy1Var.c();
                 }
                 chatActivityEnterView.J();
-                if (chatActivityEnterView.P2 && !chatActivityEnterView.p0 && !fg7.s1(chatActivityEnterView.R).M3() && !bgc.h(chatActivityEnterView.R).p() && chatActivityEnterView.e0 > fg7.s1(chatActivityEnterView.R).l4.p1.f() && chatActivityEnterView.e0 < fg7.s1(chatActivityEnterView.R).l4.q1.f()) {
+                if (chatActivityEnterView.P2 && !chatActivityEnterView.p0 && !fg7.s1(chatActivityEnterView.R).M3() && !dgc.h(chatActivityEnterView.R).p() && chatActivityEnterView.e0 > fg7.s1(chatActivityEnterView.R).l4.p1.f() && chatActivityEnterView.e0 < fg7.s1(chatActivityEnterView.R).l4.q1.f()) {
                     chatActivityEnterView.p0 = true;
                     if (this.e) {
-                        chatActivityEnterView.f2();
+                        chatActivityEnterView.g2();
                     } else {
                         gl.e3(new no1(this, (byte) 16), 300L);
                     }
                 }
-                chatActivityEnterView.d2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+                chatActivityEnterView.e2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
                 chatActivityEnterView.N(true);
-                chatActivityEnterView.k2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+                chatActivityEnterView.l2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
             }
         }
         NumberTextView numberTextView3 = chatActivityEnterView.c0;
@@ -140,9 +140,9 @@ public final class my1 implements TextWatcher {
         chatActivityEnterView.J();
         if (chatActivityEnterView.P2) {
         }
-        chatActivityEnterView.d2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+        chatActivityEnterView.e2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
         chatActivityEnterView.N(true);
-        chatActivityEnterView.k2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
+        chatActivityEnterView.l2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
     }
 
     @Override // android.text.TextWatcher
@@ -178,8 +178,8 @@ public final class my1 implements TextWatcher {
             }
             int lineCount = chatActivityEnterView.F0.getLineCount();
             chatActivityEnterView.U = lineCount;
-            chatActivityEnterView.d2((lineCount <= 2 || charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) ? false : true);
-            chatActivityEnterView.k2((chatActivityEnterView.U <= 2 || charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) ? false : true);
+            chatActivityEnterView.e2((lineCount <= 2 || charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) ? false : true);
+            chatActivityEnterView.l2((chatActivityEnterView.U <= 2 || charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) ? false : true);
         } else {
             this.e = false;
         }
@@ -209,6 +209,6 @@ public final class my1 implements TextWatcher {
                 mz1Var.j1();
             }
         }
-        chatActivityEnterView.J2();
+        chatActivityEnterView.K2();
     }
 }

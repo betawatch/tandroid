@@ -138,7 +138,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class gl {
     public static final byte C;
@@ -223,7 +223,7 @@ public abstract class gl {
             W = Pattern.compile("([\\u0300-\\u036f]{1,2})[\\u0300-\\u036f]+");
             S = Pattern.compile("((?:(http|https|Http|Https|ton|tg|tonsite):\\/\\/(?:(?:[a-zA-Z0-9\\$\\-\\_\\.\\+\\!\\*\\'\\(\\)\\,\\;\\?\\&\\=]|(?:\\%[a-fA-F0-9]{2})){1,64}(?:\\:(?:[a-zA-Z0-9\\$\\-\\_\\.\\+\\!\\*\\'\\(\\)\\,\\;\\?\\&\\=]|(?:\\%[a-fA-F0-9]{2})){1,25})?\\@)?)?(?:" + Pattern.compile("(([a-zA-Z0-9 -\ud7ff豈-﷏ﷰ-\uffef]([a-zA-Z0-9 -\ud7ff豈-﷏ﷰ-\uffef\\-]{0,61}[a-zA-Z0-9 -\ud7ff豈-﷏ﷰ-\uffef]){0,1}\\.)+[a-zA-Z -\ud7ff豈-﷏ﷰ-\uffef]{2,63}|" + Pattern.compile("((25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9])\\.(25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9]|0)\\.(25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9]|0)\\.(25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[0-9]))") + ")") + ")(?:\\:\\d{1,5})?)(\\/(?:(?:[a-zA-Z0-9 -\ud7ff豈-﷏ﷰ-\uffef\\;\\/\\?\\:\\@\\&\\=\\#\\~\\-\\.\\+\\!\\*\\'\\(\\)\\,\\_])|(?:\\%[a-fA-F0-9]{2}))*)?(?:\\b|$)");
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
         C = P1() ? (byte) 80 : (byte) 72;
         v(a.b, null);
@@ -325,7 +325,7 @@ public abstract class gl {
         }
         int M2 = M(f2);
         if (view.getTag(R.id.spring_tag) != null) {
-            ((tua) view.getTag(R.id.spring_tag)).d();
+            ((uua) view.getTag(R.id.spring_tag)).d();
         }
         Float f3 = (Float) view.getTag(R.id.spring_was_translation_x_tag);
         if (f3 != null) {
@@ -333,14 +333,14 @@ public abstract class gl {
         }
         view.setTag(R.id.spring_was_translation_x_tag, Float.valueOf(view.getTranslationX()));
         float translationX = view.getTranslationX();
-        tua tuaVar = new tua(view, tua.o, translationX);
-        uua uuaVar = new uua(translationX);
-        uuaVar.b(600.0f);
-        tuaVar.m = uuaVar;
-        tuaVar.a = (-M2) * 100;
-        tuaVar.a(new jk(translationX, view, runnable));
-        view.setTag(R.id.spring_tag, tuaVar);
-        tuaVar.h();
+        uua uuaVar = new uua(view, uua.o, translationX);
+        vua vuaVar = new vua(translationX);
+        vuaVar.b(600.0f);
+        uuaVar.m = vuaVar;
+        uuaVar.a = (-M2) * 100;
+        uuaVar.a(new jk(translationX, view, runnable));
+        view.setTag(R.id.spring_tag, uuaVar);
+        uuaVar.h();
     }
 
     public static CharSequence C(CharSequence... charSequenceArr) {
@@ -381,7 +381,7 @@ public abstract class gl {
             try {
                 E0.mkdirs();
             } catch (Exception e2) {
-                ae4.g(e2, true);
+                zd4.g(e2, true);
                 return null;
             }
         }
@@ -399,7 +399,7 @@ public abstract class gl {
             } finally {
             }
         } catch (Exception e3) {
-            ae4.g(e3, true);
+            zd4.g(e3, true);
             return null;
         }
     }
@@ -447,9 +447,9 @@ public abstract class gl {
                 str = "universal " + Build.CPU_ABI + " " + Build.CPU_ABI2;
             }
             Locale locale = Locale.US;
-            return ve6.a0("TelegramVersion", null, 2131743855, "v" + packageInfo.versionName + " (" + i3 + ") " + str);
+            return ue6.a0("TelegramVersion", null, 2131743853, "v" + packageInfo.versionName + " (" + i3 + ") " + str);
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return null;
         }
     }
@@ -483,14 +483,14 @@ public abstract class gl {
 
     /* JADX WARN: Code restructure failed: missing block: B:9:0x001a, code lost:
     
-        if ((!v0f.a() ? 0 : v0f.b) != 40000) goto L12;
+        if ((!w0f.a() ? 0 : w0f.b) != 40000) goto L12;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static boolean D3() {
         int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 && v0f.a()) {
+        if (i2 >= 31 && w0f.a()) {
         }
         return i2 < 32;
     }
@@ -516,7 +516,7 @@ public abstract class gl {
             } finally {
             }
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return false;
         }
     }
@@ -526,20 +526,20 @@ public abstract class gl {
         try {
             str = Environment.getExternalStorageState();
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             str = null;
         }
         if (str == null || str.startsWith("mounted")) {
-            ae4.b("external dir mounted");
+            zd4.b("external dir mounted");
             try {
                 File[] externalCacheDirs = a.b.getExternalCacheDirs();
                 int i2 = 0;
                 File file = externalCacheDirs[0];
-                if (!TextUtils.isEmpty(vja.e0)) {
+                if (!TextUtils.isEmpty(wja.e0)) {
                     while (true) {
                         if (i2 < externalCacheDirs.length) {
                             File file2 = externalCacheDirs[i2];
-                            if (file2 != null && file2.getAbsolutePath().startsWith(vja.e0)) {
+                            if (file2 != null && file2.getAbsolutePath().startsWith(wja.e0)) {
                                 file = externalCacheDirs[i2];
                                 break;
                             }
@@ -553,15 +553,15 @@ public abstract class gl {
                 sb.append("check dir ");
                 sb.append(file != null ? file.getPath() : null);
                 sb.append(" ");
-                ae4.b(sb.toString());
+                zd4.b(sb.toString());
                 if (file != null && ((file.exists() || file.mkdirs()) && file.canWrite())) {
                     return file;
                 }
                 if (file != null) {
-                    ae4.b("check dir file exist " + file.exists() + " can write " + file.canWrite());
+                    zd4.b("check dir file exist " + file.exists() + " can write " + file.canWrite());
                 }
             } catch (Exception e3) {
-                ae4.g(e3, true);
+                zd4.g(e3, true);
             }
         }
         try {
@@ -570,7 +570,7 @@ public abstract class gl {
                 return cacheDir;
             }
         } catch (Exception e4) {
-            ae4.g(e4, true);
+            zd4.g(e4, true);
         }
         try {
             File filesDir = a.b.getFilesDir();
@@ -603,7 +603,7 @@ public abstract class gl {
         try {
             return w(Uri.parse(str).getHost());
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return false;
         }
     }
@@ -612,7 +612,7 @@ public abstract class gl {
         try {
             E(file, file2);
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 
@@ -646,7 +646,7 @@ public abstract class gl {
         try {
             return ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 1);
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return false;
         }
     }
@@ -675,7 +675,7 @@ public abstract class gl {
         try {
             activity.startActivity(putExtra);
         } catch (Throwable th) {
-            ae4.g(th, true);
+            zd4.g(th, true);
         }
     }
 
@@ -702,14 +702,14 @@ public abstract class gl {
             if (!TextUtils.isEmpty(str)) {
                 return new String[]{str.replace('_', '-')};
             }
-            String Q0 = ve6.Q0();
-            se6 se6Var = ve6.D0().B;
-            String str3 = se6Var.e;
+            String Q0 = ue6.Q0();
+            re6 re6Var = ue6.D0().B;
+            String str3 = re6Var.e;
             String replace = str3 == null ? "" : str3.replace("_", "-");
             boolean isEmpty = TextUtils.isEmpty(replace);
             String str4 = replace;
             if (isEmpty) {
-                str4 = se6Var.c();
+                str4 = re6Var.c();
             }
             if (!Q0.contains(str4) && !str4.contains(Q0)) {
                 str2 = str4;
@@ -758,58 +758,58 @@ public abstract class gl {
         return J2(J22, spannableString3, "<");
     }
 
-    public static void G3(LaunchActivity launchActivity, b29 b29Var) {
-        if (b29Var.g()) {
-            String str = b29Var.b;
-            int i2 = b29Var.c;
-            String str2 = b29Var.d;
-            String str3 = b29Var.e;
-            String str4 = b29Var.f;
-            yx0 yx0Var = new yx0(1, (ysb) null, (Context) launchActivity, false);
+    public static void G3(LaunchActivity launchActivity, c29 c29Var) {
+        if (c29Var.g()) {
+            String str = c29Var.b;
+            int i2 = c29Var.c;
+            String str2 = c29Var.d;
+            String str3 = c29Var.e;
+            String str4 = c29Var.f;
+            yx0 yx0Var = new yx0(1, (atb) null, (Context) launchActivity, false);
             yx0Var.G();
             yx0Var.t0 = false;
             yx0Var.u0 = false;
             LinearLayout linearLayout = new LinearLayout(launchActivity);
             linearLayout.setOrientation(1);
             yx0Var.N = linearLayout;
-            TextView b2 = u5f.b(launchActivity, 20.0f, ctb.j5, true, null);
-            b2.setText(ve6.M0(2131743422, null));
-            linearLayout.addView(b2, uxe.t(-1, -2, 55, 22, 18, 22, 0));
-            kob kobVar = new kob(launchActivity, null);
-            linearLayout.addView(kobVar, uxe.t(-1, -2, 55, 14, 18, 14, 0));
+            TextView b2 = v5f.b(launchActivity, 20.0f, etb.j5, true, null);
+            b2.setText(ue6.M0(2131743420, null));
+            linearLayout.addView(b2, vxe.t(-1, -2, 55, 22, 18, 22, 0));
+            lob lobVar = new lob(launchActivity, null);
+            linearLayout.addView(lobVar, vxe.t(-1, -2, 55, 14, 18, 14, 0));
             if (!TextUtils.isEmpty(str)) {
-                kobVar.g(ve6.M0(2131743438, null), str, null, null);
+                lobVar.g(ue6.M0(2131743436, null), str, null, null);
             }
             if (i2 != 0) {
-                kobVar.g(ve6.M0(2131743433, null), Integer.toString(i2), null, null);
+                lobVar.g(ue6.M0(2131743431, null), Integer.toString(i2), null, null);
             }
             if (!TextUtils.isEmpty(str4)) {
-                kobVar.g(ve6.M0(2131743431, null), str4, null, null);
+                lobVar.g(ue6.M0(2131743429, null), str4, null, null);
             }
             if (!TextUtils.isEmpty(str2)) {
-                kobVar.g(ve6.M0(2131743421, null), str2, null, null);
+                lobVar.g(ue6.M0(2131743419, null), str2, null, null);
             }
             if (!TextUtils.isEmpty(str3)) {
-                kobVar.g(ve6.M0(2131743434, null), str3, null, null);
+                lobVar.g(ue6.M0(2131743432, null), str3, null, null);
             }
             k51[] k51VarArr = new k51[1];
-            kobVar.g(ve6.M0(2131746319, null), "", null, k51VarArr);
+            lobVar.g(ue6.M0(2131746317, null), "", null, k51VarArr);
             ((View) k51VarArr[0].getParent()).setPadding(0, 0, 0, 0);
             k51VarArr[0].setDisablePaddingsOffsetY(true);
             k51VarArr[0].setPadding(M(12.66f), M(9.33f), M(12.66f), M(9.33f));
-            k51VarArr[0].setText(L2(ve6.M0(2131746328, null), ctb.w0(null, ctb.Xc, false), new yc7(new boolean[1], k51VarArr, b29Var, launchActivity, (byte) 8)));
+            k51VarArr[0].setText(L2(ue6.M0(2131746326, null), etb.w0(null, etb.Xc, false), new yc7(new boolean[1], k51VarArr, c29Var, launchActivity, (byte) 8)));
             if (!TextUtils.isEmpty(str4)) {
-                iob b3 = kobVar.b(ve6.M0(2131743423, null));
+                job b3 = lobVar.b(ue6.M0(2131743421, null));
                 b3.setFilled(true);
-                rua ruaVar = (rua) b3.getChildAt(0);
-                ruaVar.setTextSize(1, 11.0f);
-                ruaVar.setGravity(17);
+                sua suaVar = (sua) b3.getChildAt(0);
+                suaVar.setTextSize(1, 11.0f);
+                suaVar.setGravity(17);
             }
             o51 o51Var = new o51(null, launchActivity, true);
             o51Var.setRoundRadius(24);
-            o51Var.setText(ve6.M0(2131751765, null));
-            o51Var.setOnClickListener(new c0(b29Var, launchActivity, yx0Var.w0, (byte) 5));
-            linearLayout.addView(o51Var, uxe.t(-1, 48, 55, 14, 18, 14, 14));
+            o51Var.setText(ue6.M0(2131751765, null));
+            o51Var.setOnClickListener(new c0(c29Var, launchActivity, yx0Var.w0, (byte) 5));
+            linearLayout.addView(o51Var, vxe.t(-1, 48, 55, 14, 18, 14, 14));
             yx0Var.show();
         }
     }
@@ -823,7 +823,7 @@ public abstract class gl {
             fileWriter.flush();
             fileWriter.close();
         } catch (Throwable th) {
-            ae4.g(th, false);
+            zd4.g(th, false);
         }
     }
 
@@ -959,7 +959,7 @@ public abstract class gl {
                     i2 += 2;
                     byteArrayOutputStream.write((char) ((digit << 4) + Character.digit((char) bArr[i2], 16)));
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                     return null;
                 }
             } else {
@@ -972,16 +972,16 @@ public abstract class gl {
             byteArrayOutputStream.close();
             return byteArray;
         } catch (Exception e3) {
-            ae4.g(e3, true);
+            zd4.g(e3, true);
             return byteArray;
         }
     }
 
-    public static lt5 I0(e8d e8dVar, boolean z2) {
-        lt5 g2 = e8dVar.a.g(647);
-        b8d b8dVar = e8dVar.a;
-        lt5 a2 = lt5.a(g2, b8dVar.f(647));
-        return z2 ? lt5.a(a2, b8dVar.f(8)) : a2;
+    public static kt5 I0(f8d f8dVar, boolean z2) {
+        kt5 g2 = f8dVar.a.g(647);
+        c8d c8dVar = f8dVar.a;
+        kt5 a2 = kt5.a(g2, c8dVar.f(647));
+        return z2 ? kt5.a(a2, c8dVar.f(8)) : a2;
     }
 
     public static boolean I1(e eVar) {
@@ -997,15 +997,15 @@ public abstract class gl {
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
             a.j();
-            alertDialog$Builder.a.U = ve6.M0(2131748942, null);
-            alertDialog$Builder.j(ve6.M0(2131747550, null), new ye(b2, str, eVar));
-            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+            alertDialog$Builder.a.U = ue6.M0(2131748942, null);
+            alertDialog$Builder.j(ue6.M0(2131747548, null), new ye(b2, str, eVar));
+            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             eVar.showDialog(alertDialog$Builder.a);
             return false;
         }
     }
 
-    public static SpannableStringBuilder I2(String str, ysb ysbVar, hi0 hi0Var) {
+    public static SpannableStringBuilder I2(String str, atb atbVar, hi0 hi0Var) {
         if (e0 == null) {
             e0 = Pattern.compile("\\[(.+?)\\]\\((.+?)\\)");
         }
@@ -1018,7 +1018,7 @@ public abstract class gl {
             String group = matcher.group(1);
             String group2 = matcher.group(2);
             spannableStringBuilder.append((CharSequence) group);
-            spannableStringBuilder.setSpan(new tk(hi0Var, group2, ysbVar, b2), spannableStringBuilder.length() - group.length(), spannableStringBuilder.length(), 33);
+            spannableStringBuilder.setSpan(new tk(hi0Var, group2, atbVar, b2), spannableStringBuilder.length() - group.length(), spannableStringBuilder.length(), 33);
             i2 = matcher.end();
         }
         spannableStringBuilder.append((CharSequence) str, i2, str.length());
@@ -1065,7 +1065,7 @@ public abstract class gl {
         if (i2 == 0) {
             return 0;
         }
-        return Color.argb(nr7.d4, i3 / i2, i4 / i2, i5 / i2);
+        return Color.argb(or7.d4, i3 / i2, i4 / i2, i5 / i2);
     }
 
     public static boolean J1(char c2) {
@@ -1102,15 +1102,15 @@ public abstract class gl {
                 return "";
             }
         }
-        String S0 = ve6.D0().S0(str, true, false);
+        String S0 = ue6.D0().S0(str, true, false);
         return S0 == null ? "" : S0;
     }
 
-    public static void K(tb9 tb9Var, Runnable runnable) {
-        if (tb9Var == null) {
+    public static void K(ub9 ub9Var, Runnable runnable) {
+        if (ub9Var == null) {
             runnable.run();
         } else {
-            tb9Var.addOnLayoutChangeListener(new sk(tb9Var, runnable));
+            ub9Var.addOnLayoutChangeListener(new sk(ub9Var, runnable));
         }
     }
 
@@ -1231,17 +1231,17 @@ public abstract class gl {
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static Pair L0(f74 f74Var) {
+    public static Pair L0(e74 e74Var) {
         int i2;
         int i3 = 0;
         try {
             int i4 = 2;
-            switch (f74Var.c()) {
+            switch (e74Var.c()) {
                 case 2:
                     i4 = 1;
                     break;
                 case 3:
-                    i2 = nr7.J2;
+                    i2 = or7.J2;
                     i4 = 0;
                     i3 = i2;
                     break;
@@ -1269,7 +1269,7 @@ public abstract class gl {
             }
             return new Pair(Integer.valueOf(i3), Integer.valueOf(i4));
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return new Pair(0, 0);
         }
     }
@@ -1319,7 +1319,7 @@ public abstract class gl {
                     f = -10;
                 }
             } catch (Exception e2) {
-                ae4.g(e2, true);
+                zd4.g(e2, true);
             }
         }
     }
@@ -1333,9 +1333,9 @@ public abstract class gl {
 
     public static Pair M0(File file) {
         try {
-            return L0(new f74(file));
+            return L0(new e74(file));
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return new Pair(0, 0);
         }
     }
@@ -1379,9 +1379,9 @@ public abstract class gl {
 
     public static Pair N0(InputStream inputStream) {
         try {
-            return L0(new f74(inputStream));
+            return L0(new e74(inputStream));
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return new Pair(0, 0);
         }
     }
@@ -1396,7 +1396,7 @@ public abstract class gl {
         return bool.booleanValue();
     }
 
-    public static SpannableStringBuilder N2(String str, int i2, ysb ysbVar, Runnable runnable, boolean z2) {
+    public static SpannableStringBuilder N2(String str, int i2, atb atbVar, Runnable runnable, boolean z2) {
         int i3;
         int i4;
         int indexOf = str.indexOf("**");
@@ -1411,10 +1411,10 @@ public abstract class gl {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(replace);
         if (indexOf >= 0) {
             if (runnable != null) {
-                spannableStringBuilder.setSpan(new al(z2, i2, ysbVar, runnable), indexOf, i3 + indexOf, 0);
+                spannableStringBuilder.setSpan(new al(z2, i2, atbVar, runnable), indexOf, i3 + indexOf, 0);
                 return spannableStringBuilder;
             }
-            spannableStringBuilder.setSpan(new bl(z2, i2, ysbVar), indexOf, i3 + indexOf, 0);
+            spannableStringBuilder.setSpan(new bl(z2, i2, atbVar), indexOf, i3 + indexOf, 0);
         }
         return spannableStringBuilder;
     }
@@ -1437,7 +1437,7 @@ public abstract class gl {
 
     public static Pair O0(String str) {
         try {
-            return L0(new f74(str));
+            return L0(new e74(str));
         } catch (Exception unused) {
             return new Pair(0, 0);
         }
@@ -1448,7 +1448,7 @@ public abstract class gl {
         return ((float) Math.min(point.x, point.y)) / p <= 690.0f;
     }
 
-    public static SpannableStringBuilder O2(String str, int i2, int i3, Runnable runnable, ysb ysbVar) {
+    public static SpannableStringBuilder O2(String str, int i2, int i3, Runnable runnable, atb atbVar) {
         int i4;
         int i5;
         int indexOf = str.indexOf("**");
@@ -1468,23 +1468,23 @@ public abstract class gl {
                 spannableStringBuilder.replace(indexOf, i6, (CharSequence) J2(spannableStringBuilder.subSequence(indexOf, i6), " ", " "));
             }
             if (i3 != 0 && i3 != 3 && i3 != 2 && i3 != 4) {
-                spannableStringBuilder.setSpan(new yk(ysbVar, b2), indexOf, i4 + indexOf, 0);
+                spannableStringBuilder.setSpan(new yk(atbVar, b2), indexOf, i4 + indexOf, 0);
                 return spannableStringBuilder;
             }
-            spannableStringBuilder.setSpan(new xk(i3, i2, ysbVar, runnable), indexOf, i4 + indexOf, 0);
+            spannableStringBuilder.setSpan(new xk(i3, i2, atbVar, runnable), indexOf, i4 + indexOf, 0);
         }
         return spannableStringBuilder;
     }
 
-    public static void O3(WindowManager windowManager, vub vubVar, WindowManager.LayoutParams layoutParams) {
-        if (windowManager == null || vubVar == null || vubVar.getParent() == null) {
+    public static void O3(WindowManager windowManager, xub xubVar, WindowManager.LayoutParams layoutParams) {
+        if (windowManager == null || xubVar == null || xubVar.getParent() == null) {
             return;
         }
-        windowManager.updateViewLayout(vubVar, layoutParams);
+        windowManager.updateViewLayout(xubVar, layoutParams);
     }
 
     public static void P(Canvas canvas, FrameLayout frameLayout, int i2, int i3, float f2) {
-        int p1 = ctb.p1(S1(0.0f, 0.75f, R0(i3)) * f2, i2);
+        int p1 = etb.p1(S1(0.0f, 0.75f, R0(i3)) * f2, i2);
         Paint paint = o0;
         paint.setColor(p1);
         canvas.drawRect(0.0f, (frameLayout.getY() + frameLayout.getMeasuredHeight()) - i3, frameLayout.getMeasuredWidth(), frameLayout.getY() + frameLayout.getMeasuredHeight(), paint);
@@ -1516,7 +1516,7 @@ public abstract class gl {
     }
 
     public static boolean P1() {
-        return Q1() && !vja.V;
+        return Q1() && !wja.V;
     }
 
     public static SpannableStringBuilder P2(String str, int i2, un1 un1Var) {
@@ -1540,7 +1540,7 @@ public abstract class gl {
                 return;
             }
             if (!z2) {
-                ViewPropertyAnimator withEndAction = view.animate().alpha(0.0f).scaleY(z3 ? 0.5f : 1.0f).scaleX(z3 ? 0.5f : 1.0f).setListener(new fh4(view)).setInterpolator(q53.h).setDuration(340L).withEndAction(null);
+                ViewPropertyAnimator withEndAction = view.animate().alpha(0.0f).scaleY(z3 ? 0.5f : 1.0f).scaleX(z3 ? 0.5f : 1.0f).setListener(new eh4(view)).setInterpolator(q53.h).setDuration(340L).withEndAction(null);
                 if (f2 != 0.0f) {
                     withEndAction.translationY(M(-16.0f) * f2);
                 }
@@ -1573,11 +1573,11 @@ public abstract class gl {
         Paint paint = Y;
         paint.setStyle(style);
         paint.setStrokeWidth(O2);
-        paint.setColor(ctb.p1(1.0f, 570425343));
+        paint.setColor(etb.p1(1.0f, 570425343));
         canvas.save();
         float f4 = rectF.left - f3;
         float f5 = rectF.top;
-        if (canvas.clipRect(f4, f5, rectF.right + f3, aze.a(f5 + max, f5, rectF.bottom))) {
+        if (canvas.clipRect(f4, f5, rectF.right + f3, bze.a(f5 + max, f5, rectF.bottom))) {
             canvas.drawRoundRect(rectF.left, rectF.top + f3, rectF.right, f3 + rectF.bottom, max, max, paint);
         }
         canvas.restore();
@@ -1587,11 +1587,11 @@ public abstract class gl {
         Paint paint2 = Z;
         paint2.setStyle(style);
         paint2.setStrokeWidth(O3);
-        paint2.setColor(ctb.p1(1.0f, 385875967));
+        paint2.setColor(etb.p1(1.0f, 385875967));
         canvas.save();
         float f7 = rectF.left - f6;
         float f8 = rectF.bottom;
-        if (canvas.clipRect(f7, aze.a(f8 - max2, rectF.top, f8), rectF.right + f6, rectF.bottom)) {
+        if (canvas.clipRect(f7, bze.a(f8 - max2, rectF.top, f8), rectF.right + f6, rectF.bottom)) {
             canvas.drawRoundRect(rectF.left, rectF.top - f6, rectF.right, rectF.bottom - f6, max2, max2, paint2);
         }
         canvas.restore();
@@ -1643,7 +1643,7 @@ public abstract class gl {
                 } catch (Exception e2) {
                     e = e2;
                     charSequence2 = subSequence2;
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return charSequence2;
                 }
             } else {
@@ -1706,7 +1706,7 @@ public abstract class gl {
             return charSequence2;
         } catch (Exception e4) {
             e = e4;
-            ae4.g(e, true);
+            zd4.g(e, true);
             return charSequence2;
         }
     }
@@ -1738,11 +1738,11 @@ public abstract class gl {
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
             for (int i2 = 0; i2 < arrayList.size() / 2; i2++) {
                 int i3 = i2 << 1;
-                spannableStringBuilder2.setSpan(new cdc(o()), ((Integer) arrayList.get(i3)).intValue(), ((Integer) arrayList.get(i3 + 1)).intValue(), 33);
+                spannableStringBuilder2.setSpan(new edc(o()), ((Integer) arrayList.get(i3)).intValue(), ((Integer) arrayList.get(i3 + 1)).intValue(), 33);
             }
             return spannableStringBuilder2;
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return spannableStringBuilder;
         }
     }
@@ -1763,11 +1763,11 @@ public abstract class gl {
         int red2 = Color.red(i2);
         int green2 = Color.green(i2);
         int blue2 = Color.blue(i2);
-        return Color.argb((int) nsb.A(alpha - r9, f2, Color.alpha(i2), f3), (int) (((red - red2) * f2) + red2), (int) (((green - green2) * f2) + green2), (int) (((blue - blue2) * f2) + blue2));
+        return Color.argb((int) psb.A(alpha - r9, f2, Color.alpha(i2), f3), (int) (((red - red2) * f2) + red2), (int) (((green - green2) * f2) + green2), (int) (((blue - blue2) * f2) + blue2));
     }
 
     public static float S1(float f2, float f3, float f4) {
-        return of4.A(f3, f2, f4, f2);
+        return nf4.A(f3, f2, f4, f2);
     }
 
     public static SpannableStringBuilder S2(CharSequence charSequence) {
@@ -1781,7 +1781,7 @@ public abstract class gl {
     public static void T(Window window) {
         Objects.requireNonNull(window);
         window.getDecorView();
-        v8f.a(window);
+        w8f.a(window);
         window.setStatusBarColor(0);
         window.setNavigationBarColor(0);
         int i2 = Build.VERSION.SDK_INT;
@@ -1845,7 +1845,7 @@ public abstract class gl {
             }
             return null;
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return null;
         }
     }
@@ -1915,11 +1915,11 @@ public abstract class gl {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(sb);
             for (int i2 = 0; i2 < arrayList.size() / 2; i2++) {
                 int i3 = i2 << 1;
-                spannableStringBuilder.setSpan(new cdc(o()), ((Integer) arrayList.get(i3)).intValue(), ((Integer) arrayList.get(i3 + 1)).intValue(), 33);
+                spannableStringBuilder.setSpan(new edc(o()), ((Integer) arrayList.get(i3)).intValue(), ((Integer) arrayList.get(i3 + 1)).intValue(), 33);
             }
             return spannableStringBuilder;
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return new SpannableStringBuilder(str);
         }
     }
@@ -1941,7 +1941,7 @@ public abstract class gl {
             if (!z2) {
                 if (view.getTag() != null) {
                     view.animate().setListener(null).cancel();
-                    view.animate().alpha(0.0f).scaleY(f2).scaleX(f2).setListener(new fh4(view, z3)).setDuration(150L).setUpdateListener(animatorUpdateListener).start();
+                    view.animate().alpha(0.0f).scaleY(f2).scaleX(f2).setListener(new eh4(view, z3)).setDuration(150L).setUpdateListener(animatorUpdateListener).start();
                     view.setTag(null);
                     return;
                 }
@@ -1974,7 +1974,7 @@ public abstract class gl {
             }
             throw null;
         } catch (Throwable th) {
-            ae4.g(th, true);
+            zd4.g(th, true);
         }
     }
 
@@ -1983,7 +1983,7 @@ public abstract class gl {
     }
 
     public static float U1(boolean z2, boolean z3, float f2) {
-        return of4.A(z3 ? 1.0f : 0.0f, z2 ? 1.0f : 0.0f, f2, z2 ? 1.0f : 0.0f);
+        return nf4.A(z3 ? 1.0f : 0.0f, z2 ? 1.0f : 0.0f, f2, z2 ? 1.0f : 0.0f);
     }
 
     public static CharSequence U2(CharSequence charSequence) {
@@ -2096,16 +2096,16 @@ public abstract class gl {
         N = i2;
     }
 
-    public static void V3(int i2, tb9 tb9Var) {
-        bc9 adapter;
-        yc9 U2;
-        if (tb9Var == null || (adapter = tb9Var.getAdapter()) == null) {
+    public static void V3(int i2, ub9 ub9Var) {
+        cc9 adapter;
+        zc9 U2;
+        if (ub9Var == null || (adapter = ub9Var.getAdapter()) == null) {
             return;
         }
-        for (int i3 = 0; i3 < tb9Var.getChildCount(); i3++) {
-            View childAt = tb9Var.getChildAt(i3);
+        for (int i3 = 0; i3 < ub9Var.getChildCount(); i3++) {
+            View childAt = ub9Var.getChildAt(i3);
             int S2 = RecyclerView.S(childAt);
-            if (S2 >= 0 && (U2 = tb9Var.U(childAt)) != null && !U2.r() && U2.b() == i2) {
+            if (S2 >= 0 && (U2 = ub9Var.U(childAt)) != null && !U2.r() && U2.b() == i2) {
                 adapter.t(U2, S2);
             }
         }
@@ -2152,16 +2152,16 @@ public abstract class gl {
         N = i2;
     }
 
-    public static void W3(tb9 tb9Var) {
-        bc9 adapter;
-        yc9 U2;
-        if (tb9Var == null || (adapter = tb9Var.getAdapter()) == null) {
+    public static void W3(ub9 ub9Var) {
+        cc9 adapter;
+        zc9 U2;
+        if (ub9Var == null || (adapter = ub9Var.getAdapter()) == null) {
             return;
         }
-        for (int i2 = 0; i2 < tb9Var.getChildCount(); i2++) {
-            View childAt = tb9Var.getChildAt(i2);
+        for (int i2 = 0; i2 < ub9Var.getChildCount(); i2++) {
+            View childAt = ub9Var.getChildAt(i2);
             int S2 = RecyclerView.S(childAt);
-            if (S2 >= 0 && (U2 = tb9Var.U(childAt)) != null && !U2.r()) {
+            if (S2 >= 0 && (U2 = ub9Var.U(childAt)) != null && !U2.r()) {
                 adapter.t(U2, S2);
             }
         }
@@ -2251,7 +2251,7 @@ public abstract class gl {
     }
 
     public static SpannableStringBuilder Y3(CharSequence charSequence, Runnable runnable) {
-        SpannableString spannableString = new SpannableString(ve6.M0(2131748755, null));
+        SpannableString spannableString = new SpannableString(ue6.M0(2131748755, null));
         spannableString.setSpan(new vk(runnable, (byte) 0), 0, spannableString.length(), 33);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
         spannableStringBuilder.append((CharSequence) " ");
@@ -2259,20 +2259,20 @@ public abstract class gl {
         return E2(spannableStringBuilder, true);
     }
 
-    public static boolean Z(ViewGroup viewGroup, float f2, float f3, xa8 xa8Var) {
+    public static boolean Z(ViewGroup viewGroup, float f2, float f3, ya8 ya8Var) {
         int i2;
         Rect rect;
         int i3 = 0;
         while (i3 < viewGroup.getChildCount()) {
             View childAt = viewGroup.getChildAt(i3);
-            if (childAt.getVisibility() == 0 && (!(childAt instanceof xa8) || childAt == xa8Var)) {
-                if (childAt instanceof tdb) {
-                    vdb vdbVar = (vdb) viewGroup;
-                    if (vdbVar.b == null || (f2 >= M(60.0f) && f2 <= viewGroup.getWidth() - M(60.0f))) {
+            if (childAt.getVisibility() == 0 && (!(childAt instanceof ya8) || childAt == ya8Var)) {
+                if (childAt instanceof udb) {
+                    wdb wdbVar = (wdb) viewGroup;
+                    if (wdbVar.b == null || (f2 >= M(60.0f) && f2 <= viewGroup.getWidth() - M(60.0f))) {
                         int i4 = 0;
-                        while (i4 < vdbVar.getChildCount()) {
-                            View childAt2 = vdbVar.getChildAt(i4);
-                            if (childAt2 instanceof cfb) {
+                        while (i4 < wdbVar.getChildCount()) {
+                            View childAt2 = wdbVar.getChildAt(i4);
+                            if (childAt2 instanceof dfb) {
                                 float translationX = childAt2.getTranslationX();
                                 float translationY = childAt2.getTranslationY();
                                 float measuredWidth = childAt2.getMeasuredWidth();
@@ -2282,14 +2282,14 @@ public abstract class gl {
                                 i2 = i3;
                                 double d3 = f3 - translationY;
                                 float cos = (float) ((Math.cos(radians) * d2) - (Math.sin(radians) * d3));
-                                float d4 = (float) yo8.d(radians, d3, Math.sin(radians) * d2);
+                                float d4 = (float) zo8.d(radians, d3, Math.sin(radians) * d2);
                                 if (cos >= (-measuredWidth) / 2.0f && cos <= measuredWidth / 2.0f && d4 >= (-measuredHeight) / 2.0f && d4 <= measuredHeight / 2.0f) {
                                     rect = Q;
                                     childAt.getHitRect(rect);
                                     if (!rect.contains((int) f2, (int) f3) && childAt.isClickable()) {
                                         return true;
                                     }
-                                    if ((childAt instanceof ViewGroup) && Z((ViewGroup) childAt, f2 - childAt.getX(), f3 - childAt.getY(), xa8Var)) {
+                                    if ((childAt instanceof ViewGroup) && Z((ViewGroup) childAt, f2 - childAt.getX(), f3 - childAt.getY(), ya8Var)) {
                                         return true;
                                     }
                                     i3 = i2 + 1;
@@ -2356,11 +2356,11 @@ public abstract class gl {
             L = Boolean.valueOf(Q1());
         }
         K = null;
-        if (vja.T0) {
+        if (wja.T0) {
             SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
             int i2 = sharedPreferences.getInt("fons_size", (!P1() || (a.b != null && a.b.getPackageManager().hasSystemFeature("android.hardware.sensor.hinge_angle"))) ? 16 : 18);
-            vja.S0 = i2;
-            vja.V0 = sharedPreferences.getInt("iv_font_size", i2);
+            wja.S0 = i2;
+            wja.V0 = sharedPreferences.getInt("iv_font_size", i2);
         }
     }
 
@@ -2372,7 +2372,7 @@ public abstract class gl {
             float floor = (f2 - ((float) Math.floor(f2))) * 6.0f;
             float floor2 = floor - ((float) Math.floor(floor));
             float f5 = (1.0f - f3) * f4;
-            float B2 = nsb.B(f3, floor2, 1.0f, f4);
+            float B2 = psb.B(f3, floor2, 1.0f, f4);
             float f6 = (1.0f - ((1.0f - floor2) * f3)) * f4;
             int i5 = (int) floor;
             if (i5 == 0) {
@@ -2400,18 +2400,18 @@ public abstract class gl {
                         i3 = (int) ((f4 * 255.0f) + 0.5f);
                         i4 = (int) ((f6 * 255.0f) + 0.5f);
                     }
-                    return ((i2 & nr7.d4) << 16) | (-16777216) | ((i3 & nr7.d4) << 8) | (i4 & nr7.d4);
+                    return ((i2 & or7.d4) << 16) | (-16777216) | ((i3 & or7.d4) << 8) | (i4 & or7.d4);
                 }
                 i2 = (int) ((B2 * 255.0f) + 0.5f);
                 i3 = (int) ((f4 * 255.0f) + 0.5f);
             }
             i4 = (int) ((f5 * 255.0f) + 0.5f);
-            return ((i2 & nr7.d4) << 16) | (-16777216) | ((i3 & nr7.d4) << 8) | (i4 & nr7.d4);
+            return ((i2 & or7.d4) << 16) | (-16777216) | ((i3 & or7.d4) << 8) | (i4 & or7.d4);
         }
         i2 = (int) ((f4 * 255.0f) + 0.5f);
         i3 = i2;
         i4 = i3;
-        return ((i2 & nr7.d4) << 16) | (-16777216) | ((i3 & nr7.d4) << 8) | (i4 & nr7.d4);
+        return ((i2 & or7.d4) << 16) | (-16777216) | ((i3 & or7.d4) << 8) | (i4 & or7.d4);
     }
 
     public static TLRPC.Document a0(long j2, List list) {
@@ -2520,14 +2520,14 @@ public abstract class gl {
 
     public static void b3(float[] fArr, int[] iArr) {
         if (fArr == null) {
-            s5d.j("percents or output is null");
+            u5d.j("percents or output is null");
             return;
         }
         if (iArr == null) {
             iArr = new int[fArr.length];
         }
         if (fArr.length != iArr.length) {
-            et3.g("percents.length != output.length");
+            dt3.g("percents.length != output.length");
             return;
         }
         float f2 = 0.0f;
@@ -2577,7 +2577,7 @@ public abstract class gl {
                     try {
                         future = newSingleThreadExecutor.submit(new lk(qkVar, 0 == true ? 1 : 0));
                     } catch (Exception e2) {
-                        ae4.g(e2, true);
+                        zd4.g(e2, true);
                         newSingleThreadExecutor.shutdownNow();
                         z4 = false;
                         if (z4) {
@@ -2623,7 +2623,7 @@ public abstract class gl {
             ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRealSize(point);
             return point;
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return point;
         }
     }
@@ -2650,19 +2650,19 @@ public abstract class gl {
             intent.setData(fromFile);
             a.b.sendBroadcast(intent);
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 
-    public static void d0(View view, shc shcVar) {
+    public static void d0(View view, vhc vhcVar) {
         if (!(view instanceof ViewGroup)) {
-            shcVar.a(view);
+            vhcVar.a(view);
             return;
         }
         ViewGroup viewGroup = (ViewGroup) view;
         for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-            shcVar.a(view);
-            d0(viewGroup.getChildAt(i2), shcVar);
+            vhcVar.a(view);
+            d0(viewGroup.getChildAt(i2), vhcVar);
         }
     }
 
@@ -2706,7 +2706,7 @@ public abstract class gl {
      */
     /* JADX WARN: Code restructure failed: missing block: B:194:0x02b8, code lost:
     
-        ae4.g(r0, r16);
+        zd4.g(r0, r16);
      */
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r16v0, types: [boolean] */
@@ -2897,7 +2897,7 @@ public abstract class gl {
             i3 = r16;
             arrayList2 = null;
             r1 = i3;
-            ae4.g(th, r1);
+            zd4.g(th, r1);
             return arrayList2;
         }
         InputStream inputStream2 = createInputStream;
@@ -2964,19 +2964,19 @@ public abstract class gl {
         d(new File(str));
     }
 
-    public static void e0(RecyclerView recyclerView, shc shcVar) {
+    public static void e0(RecyclerView recyclerView, vhc vhcVar) {
         if (recyclerView != null) {
             for (int i2 = 0; i2 < recyclerView.getChildCount(); i2++) {
-                shcVar.a(recyclerView.getChildAt(i2));
+                vhcVar.a(recyclerView.getChildAt(i2));
             }
             for (int i3 = 0; i3 < recyclerView.getCachedChildCount(); i3++) {
-                shcVar.a(recyclerView.Q(i3));
+                vhcVar.a(recyclerView.Q(i3));
             }
             for (int i4 = 0; i4 < recyclerView.getHiddenChildCount(); i4++) {
-                shcVar.a(recyclerView.X(i4));
+                vhcVar.a(recyclerView.X(i4));
             }
             for (int i5 = 0; i5 < recyclerView.getAttachedScrapChildCount(); i5++) {
-                shcVar.a(recyclerView.P(i5));
+                vhcVar.a(recyclerView.P(i5));
             }
         }
     }
@@ -3003,7 +3003,7 @@ public abstract class gl {
                     } catch (Throwable th) {
                         th = th;
                         try {
-                            ae4.g(th, true);
+                            zd4.g(th, true);
                             if (fileInputStream != null) {
                                 fileInputStream.close();
                             }
@@ -3013,7 +3013,7 @@ public abstract class gl {
                                 try {
                                     fileInputStream.close();
                                 } catch (Exception e2) {
-                                    ae4.g(e2, true);
+                                    zd4.g(e2, true);
                                 }
                             }
                         }
@@ -3021,7 +3021,7 @@ public abstract class gl {
                 }
                 i3 = options.outWidth;
             } catch (Exception e3) {
-                ae4.g(e3, true);
+                zd4.g(e3, true);
             }
         } catch (Throwable th2) {
             th = th2;
@@ -3111,7 +3111,7 @@ public abstract class gl {
                 activity.setRequestedOrientation(9);
             }
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 
@@ -3134,7 +3134,7 @@ public abstract class gl {
         try {
             ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newHtmlText("label", charSequence, str));
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 
@@ -3147,12 +3147,12 @@ public abstract class gl {
             return !TextUtils.isEmpty(str) ? z2 ? String.format(Locale.US, "https://maps.googleapis.com/maps/api/staticmap?center=%.6f,%.6f&zoom=%d&size=%dx%d&maptype=roadmap&scale=%d&markers=color:red%%7Csize:mid%%7C%.6f,%.6f&sensor=false&key=%s", Double.valueOf(d2), Double.valueOf(d3), Integer.valueOf(i5), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(min), Double.valueOf(d2), Double.valueOf(d3), str) : String.format(Locale.US, "https://maps.googleapis.com/maps/api/staticmap?center=%.6f,%.6f&zoom=%d&size=%dx%d&maptype=roadmap&scale=%d&key=%s", Double.valueOf(d2), Double.valueOf(d3), Integer.valueOf(i5), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(min), str) : z2 ? String.format(Locale.US, "https://maps.googleapis.com/maps/api/staticmap?center=%.6f,%.6f&zoom=%d&size=%dx%d&maptype=roadmap&scale=%d&markers=color:red%%7Csize:mid%%7C%.6f,%.6f&sensor=false", Double.valueOf(d2), Double.valueOf(d3), Integer.valueOf(i5), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(min), Double.valueOf(d2), Double.valueOf(d3)) : String.format(Locale.US, "https://maps.googleapis.com/maps/api/staticmap?center=%.6f,%.6f&zoom=%d&size=%dx%d&maptype=roadmap&scale=%d", Double.valueOf(d2), Double.valueOf(d3), Integer.valueOf(i5), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(min));
         }
         String[] strArr = {"ru_RU", "tr_TR"};
-        se6 se6Var = ve6.D0().B;
+        re6 re6Var = ue6.D0().B;
         String str2 = null;
         int i9 = 0;
         while (i9 < i7) {
             int i10 = i7;
-            if (strArr[i9].toLowerCase().contains(se6Var.c)) {
+            if (strArr[i9].toLowerCase().contains(re6Var.c)) {
                 str2 = strArr[i9];
             }
             i9++;
@@ -3222,7 +3222,7 @@ public abstract class gl {
             i = null;
             activity.setRequestedOrientation(1);
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 
@@ -3242,7 +3242,7 @@ public abstract class gl {
             clipboardManager.setPrimaryClip(ClipData.newPlainText("label", charSequence));
             return true;
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return false;
         }
     }
@@ -3272,23 +3272,23 @@ public abstract class gl {
     }
 
     public static File g1() {
-        return new File(vd4.A(4), "sharing/");
+        return new File(ud4.A(4), "sharing/");
     }
 
     public static void g2() {
-        ae4.b("[FLAG_SECURE]");
+        zd4.b("[FLAG_SECURE]");
     }
 
-    public static void g3(xn5 xn5Var, String str) {
-        if (xn5Var == null || str == null) {
+    public static void g3(wn5 wn5Var, String str) {
+        if (wn5Var == null || str == null) {
             return;
         }
-        e eVar = (e) xn5Var.getFragmentStack().get(xn5Var.getFragmentStack().size() - 1);
+        e eVar = (e) wn5Var.getFragmentStack().get(wn5Var.getFragmentStack().size() - 1);
         try {
             Field declaredField = eVar.getClass().getDeclaredField("listView");
             declaredField.setAccessible(true);
-            tb9 tb9Var = (tb9) declaredField.get(eVar);
-            tb9Var.j1(new he((Object) eVar, (Object) str, (Object) tb9Var, (byte) 3), 700, true);
+            ub9 ub9Var = (ub9) declaredField.get(eVar);
+            ub9Var.j1(new he((Object) eVar, (Object) str, (Object) ub9Var, (byte) 3), 700, true);
             declaredField.setAccessible(false);
         } catch (Throwable unused) {
         }
@@ -3374,9 +3374,9 @@ public abstract class gl {
         Canvas canvas = new Canvas(createBitmap);
         float f3 = 1.0f / f2;
         canvas.scale(f3, f3);
-        canvas.drawColor(ctb.w0(null, ctb.d6, false));
+        canvas.drawColor(etb.w0(null, etb.d6, false));
         view.draw(canvas);
-        Utilities.stackBlurBitmap(createBitmap, Math.max(i2, Math.max(width, height) / nr7.J2));
+        Utilities.stackBlurBitmap(createBitmap, Math.max(i2, Math.max(width, height) / or7.J2));
         return createBitmap;
     }
 
@@ -3404,7 +3404,7 @@ public abstract class gl {
             }
             return arrayList;
         } catch (Exception e2) {
-            ae4.e("allGlobalViews()", e2);
+            zd4.e("allGlobalViews()", e2);
             return null;
         }
     }
@@ -3515,7 +3515,7 @@ public abstract class gl {
         float f5 = (array[3] * f4) + (array[2] * blue) + (array[1] * f3) + (array[0] * f2) + array[4];
         float f6 = (array[8] * f4) + (array[7] * blue) + (array[6] * f3) + (array[5] * f2) + array[9];
         float f7 = (array[13] * f4) + (array[12] * blue) + (array[11] * f3) + (array[10] * f2) + array[14];
-        return Color.argb(aze.b(Math.round((array[18] * f4) + (array[17] * blue) + (array[16] * f3) + (array[15] * f2) + array[19]), 0, nr7.d4), aze.b(Math.round(f5), 0, nr7.d4), aze.b(Math.round(f6), 0, nr7.d4), aze.b(Math.round(f7), 0, nr7.d4));
+        return Color.argb(bze.b(Math.round((array[18] * f4) + (array[17] * blue) + (array[16] * f3) + (array[15] * f2) + array[19]), 0, or7.d4), bze.b(Math.round(f5), 0, or7.d4), bze.b(Math.round(f6), 0, or7.d4), bze.b(Math.round(f7), 0, or7.d4));
     }
 
     public static String k0(int i2) {
@@ -3533,14 +3533,14 @@ public abstract class gl {
         }
     }
 
-    public static void k2(shc shcVar, float f2) {
-        l2(shcVar, f2, (int) f2, null);
+    public static void k2(vhc vhcVar, float f2) {
+        l2(vhcVar, f2, (int) f2, null);
     }
 
     public static void k3(View view, boolean z2) {
         int systemUiVisibility;
         int b2;
-        if (view == null || Build.VERSION.SDK_INT < 26 || systemUiVisibility == (b2 = azd.b((systemUiVisibility = view.getSystemUiVisibility()), 16, z2))) {
+        if (view == null || Build.VERSION.SDK_INT < 26 || systemUiVisibility == (b2 = bzd.b((systemUiVisibility = view.getSystemUiVisibility()), 16, z2))) {
             return;
         }
         view.setSystemUiVisibility(b2);
@@ -3569,10 +3569,10 @@ public abstract class gl {
         return Math.max(M(320.0f), (((i2 - i3) - i4) * 35) / 100) + i3;
     }
 
-    public static void l2(shc shcVar, float f2, int i2, ArrayList arrayList) {
+    public static void l2(vhc vhcVar, float f2, int i2, ArrayList arrayList) {
         List j2 = j();
         if (j2 == null) {
-            shcVar.a(null);
+            vhcVar.a(null);
             return;
         }
         m0 = true;
@@ -3586,10 +3586,10 @@ public abstract class gl {
                 Canvas canvas = new Canvas(createBitmap);
                 float f3 = 1.0f / f2;
                 canvas.scale(f3, f3);
-                canvas.drawColor(ctb.w0(null, ctb.d6, false));
+                canvas.drawColor(etb.w0(null, etb.d6, false));
                 for (int i5 = 0; i5 < j2.size(); i5++) {
                     View view = (View) j2.get(i5);
-                    if (!(view instanceof wn4) && (arrayList == null || !arrayList.contains(view))) {
+                    if (!(view instanceof vn4) && (arrayList == null || !arrayList.contains(view))) {
                         ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
                         if (layoutParams instanceof WindowManager.LayoutParams) {
                             WindowManager.LayoutParams layoutParams2 = (WindowManager.LayoutParams) layoutParams;
@@ -3603,16 +3603,16 @@ public abstract class gl {
                         try {
                             view.draw(canvas);
                         } catch (Exception e2) {
-                            ae4.g(e2, true);
+                            zd4.g(e2, true);
                         }
                         canvas.restore();
                     }
                 }
-                Utilities.stackBlurBitmap(createBitmap, Math.max(i2, Math.max(i3, i4) / nr7.J2));
-                shcVar.a(createBitmap);
+                Utilities.stackBlurBitmap(createBitmap, Math.max(i2, Math.max(i3, i4) / or7.J2));
+                vhcVar.a(createBitmap);
             } catch (Exception e3) {
-                ae4.g(e3, true);
-                shcVar.a(null);
+                zd4.g(e3, true);
+                vhcVar.a(null);
             }
         } finally {
             m0 = false;
@@ -3632,11 +3632,11 @@ public abstract class gl {
         }
     }
 
-    public static SpannableStringBuilder m0(CharSequence charSequence, cx4 cx4Var, CharSequence... charSequenceArr) {
+    public static SpannableStringBuilder m0(CharSequence charSequence, bx4 bx4Var, CharSequence... charSequenceArr) {
         String charSequence2 = charSequence.toString();
         SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(charSequence);
         for (int i2 = 0; i2 < charSequenceArr.length; i2++) {
-            String str = (String) cx4Var.i(Integer.valueOf(i2));
+            String str = (String) bx4Var.j(Integer.valueOf(i2));
             int indexOf = charSequence2.indexOf(str);
             if (indexOf != -1) {
                 valueOf.replace(indexOf, str.length() + indexOf, charSequenceArr[i2]);
@@ -3712,7 +3712,7 @@ public abstract class gl {
     public static void n3(View view, boolean z2) {
         int systemUiVisibility;
         int b2;
-        if (view == null || Build.VERSION.SDK_INT < 26 || systemUiVisibility == (b2 = azd.b((systemUiVisibility = view.getSystemUiVisibility()), TLObject.FLAG_13, z2))) {
+        if (view == null || Build.VERSION.SDK_INT < 26 || systemUiVisibility == (b2 = bzd.b((systemUiVisibility = view.getSystemUiVisibility()), TLObject.FLAG_13, z2))) {
             return;
         }
         view.setSystemUiVisibility(b2);
@@ -3723,7 +3723,7 @@ public abstract class gl {
         if (typeface != null) {
             return typeface;
         }
-        if (!vja.R0 || Build.VERSION.SDK_INT < 28) {
+        if (!wja.R0 || Build.VERSION.SDK_INT < 28) {
             Typeface o1 = o1("fonts/rmedium.ttf");
             a = o1;
             return o1;
@@ -3776,7 +3776,7 @@ public abstract class gl {
                     hashtable.put(str, createFromAsset);
                 } catch (Exception e2) {
                     if (r11.a) {
-                        ae4.d("Could not get typeface '" + str + "' because " + e2.getMessage());
+                        zd4.d("Could not get typeface '" + str + "' because " + e2.getMessage());
                     }
                     return null;
                 }
@@ -3799,14 +3799,14 @@ public abstract class gl {
             tr.f.b = false;
         }
         int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
-        if (r11.a && z2 && vja.r.length() > 0) {
-            ae4.b("wasInBackground = " + z3 + " appLocked = " + vja.w + " autoLockIn = " + vja.x + " lastPauseTime = " + vja.A + " uptime = " + elapsedRealtime);
+        if (r11.a && z2 && wja.r.length() > 0) {
+            zd4.b("wasInBackground = " + z3 + " appLocked = " + wja.w + " autoLockIn = " + wja.x + " lastPauseTime = " + wja.A + " uptime = " + elapsedRealtime);
         }
-        if (vja.r.length() > 0 && z3) {
-            if (vja.w) {
+        if (wja.r.length() > 0 && z3) {
+            if (wja.w) {
                 return true;
             }
-            if ((vja.x != 0 && vja.A != 0 && !vja.w && vja.A + vja.x <= elapsedRealtime) || elapsedRealtime + 5 < vja.A) {
+            if ((wja.x != 0 && wja.A != 0 && !wja.w && wja.A + wja.x <= elapsedRealtime) || elapsedRealtime + 5 < wja.A) {
                 return true;
             }
         }
@@ -3816,7 +3816,7 @@ public abstract class gl {
     public static void o3(Window window, boolean z2) {
         View decorView = window.getDecorView();
         int systemUiVisibility = decorView.getSystemUiVisibility();
-        int b2 = azd.b(systemUiVisibility, TLObject.FLAG_13, z2);
+        int b2 = bzd.b(systemUiVisibility, TLObject.FLAG_13, z2);
         if (systemUiVisibility != b2) {
             decorView.setSystemUiVisibility(b2);
         }
@@ -3838,7 +3838,7 @@ public abstract class gl {
                     return pixel;
                 }
             } catch (Exception e2) {
-                ae4.g(e2, true);
+                zd4.g(e2, true);
                 return 0;
             }
         }
@@ -3876,7 +3876,7 @@ public abstract class gl {
             return String.format(Locale.ENGLISH, "%.1f%s", Float.valueOf(f4 / 10.0f), strArr[i4]);
         }
         Locale locale = Locale.ENGLISH;
-        return of4.p(g0((int) f2), strArr[i4]);
+        return nf4.p(g0((int) f2), strArr[i4]);
     }
 
     public static int p1(View view) {
@@ -3890,7 +3890,7 @@ public abstract class gl {
                         return rootWindowInsets.getStableInsetBottom();
                     }
                 } catch (Exception e2) {
-                    ae4.g(e2, true);
+                    zd4.g(e2, true);
                 }
             }
         }
@@ -3940,17 +3940,17 @@ public abstract class gl {
                 return iArr;
             }
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
-        double[] a3 = a3((i2 >> 16) & nr7.d4, (i2 >> 8) & nr7.d4, i2 & nr7.d4);
+        double[] a3 = a3((i2 >> 16) & or7.d4, (i2 >> 8) & or7.d4, i2 & or7.d4);
         double d2 = a3[1];
         a3[1] = Math.min(1.0d, ((1.0d - d2) * 0.1d) + 0.05d + d2);
         int[] x1 = x1(a3[0], a3[1], Math.max(0.0d, a3[2] * 0.65d));
-        iArr[0] = Color.argb(nr7.m1, x1[0], x1[1], x1[2]);
-        iArr[1] = Color.argb(nr7.R1, x1[0], x1[1], x1[2]);
+        iArr[0] = Color.argb(or7.m1, x1[0], x1[1], x1[2]);
+        iArr[1] = Color.argb(or7.R1, x1[0], x1[1], x1[2]);
         int[] x12 = x1(a3[0], a3[1], Math.max(0.0d, a3[2] * 0.72d));
-        iArr[2] = Color.argb(nr7.m1, x12[0], x12[1], x12[2]);
-        iArr[3] = Color.argb(nr7.R1, x12[0], x12[1], x12[2]);
+        iArr[2] = Color.argb(or7.m1, x12[0], x12[1], x12[2]);
+        iArr[3] = Color.argb(or7.R1, x12[0], x12[1], x12[2]);
         return iArr;
     }
 
@@ -3959,9 +3959,9 @@ public abstract class gl {
         date.setTime(System.currentTimeMillis() + Utilities.b.nextInt(1000) + 1);
         String format = new SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(date);
         if (i2 != 0) {
-            return sw6.o("VID_", format, ".mp4");
+            return rw6.o("VID_", format, ".mp4");
         }
-        StringBuilder p2 = yo8.p("IMG_", format, ".");
+        StringBuilder p2 = zo8.p("IMG_", format, ".");
         if (TextUtils.isEmpty(str)) {
             str = "jpg";
         }
@@ -3976,7 +3976,7 @@ public abstract class gl {
             return;
         }
         while (view != viewGroup) {
-            if (!(view.getParent() instanceof hnc)) {
+            if (!(view.getParent() instanceof lnc)) {
                 fArr[0] = view.getX() + fArr[0];
                 fArr[1] = view.getY() + fArr[1];
             }
@@ -4039,16 +4039,16 @@ public abstract class gl {
 
     public static File r0(String str, boolean z2) {
         try {
-            File A2 = vd4.A(100);
+            File A2 = ud4.A(100);
             return (z2 || A2 == null) ? new File(a.b.getExternalFilesDir(Environment.DIRECTORY_PICTURES), q0(0, str)) : new File(A2, q0(0, str));
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return null;
         }
     }
 
     public static int r1(int i2, boolean z2) {
-        int i3 = z2 ? i2 + nr7.J2 : i2 - 180;
+        int i3 = z2 ? i2 + or7.J2 : i2 - 180;
         while (i3 >= 360) {
             i3 -= 360;
         }
@@ -4058,39 +4058,39 @@ public abstract class gl {
         return i3;
     }
 
-    public static void r2(a87 a87Var, Activity activity, e eVar) {
+    public static void r2(z77 z77Var, Activity activity, e eVar) {
         TLRPC.Document F0;
         char c2;
         String str;
-        if (a87Var == null || (F0 = a87Var.F0()) == null) {
+        if (z77Var == null || (F0 = z77Var.F0()) == null) {
             return;
         }
-        String s2 = a87Var.k.media != null ? vd4.s(null, F0) : "";
-        String str2 = a87Var.k.attachPath;
-        File file = (str2 == null || str2.length() == 0) ? null : new File(a87Var.k.attachPath);
+        String s2 = z77Var.k.media != null ? ud4.s(null, F0) : "";
+        String str2 = z77Var.k.attachPath;
+        File file = (str2 == null || str2.length() == 0) ? null : new File(z77Var.k.attachPath);
         if (file == null || !file.exists()) {
-            vd4.H(bgc.t0);
-            file = vd4.O(a87Var.k, false, true);
+            ud4.H(dgc.t0);
+            file = ud4.O(z77Var.k, false, true);
         }
         if (file == null || !file.exists()) {
             return;
         }
         if (eVar != null && file.getName().toLowerCase().endsWith("attheme")) {
-            btb u2 = ctb.u(file, a87Var.I0(), null, true);
+            dtb u2 = etb.u(file, z77Var.I0(), null, true);
             if (u2 != null) {
-                eVar.presentFragment(new svb(u2));
+                eVar.presentFragment(new uvb(u2));
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
             HashMap hashMap = new HashMap();
-            int i2 = ctb.L5;
+            int i2 = etb.L5;
             hashMap.put("info1", Integer.valueOf(eVar.getThemedColor(i2)));
             hashMap.put("info2", Integer.valueOf(eVar.getThemedColor(i2)));
             alertDialog$Builder.l(R.raw.not_available, 52, eVar.getThemedColor(i2), hashMap);
             hd hdVar = alertDialog$Builder.a;
             hdVar.X = true;
-            hdVar.U = ve6.M0(2131748946, null);
-            alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+            hdVar.U = ue6.M0(2131748946, null);
+            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
             eVar.showDialog(hdVar);
             return;
         }
@@ -4129,16 +4129,16 @@ public abstract class gl {
                 if (activity != null) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(activity);
                     HashMap hashMap2 = new HashMap();
-                    int i3 = ctb.L5;
+                    int i3 = etb.L5;
                     hashMap2.put("info1", Integer.valueOf(eVar.getThemedColor(i3)));
                     hashMap2.put("info2", Integer.valueOf(eVar.getThemedColor(i3)));
                     alertDialog$Builder2.l(R.raw.not_available, 52, eVar.getThemedColor(i3), hashMap2);
                     hd hdVar2 = alertDialog$Builder2.a;
                     hdVar2.X = true;
-                    alertDialog$Builder2.j(ve6.M0(2131747550, null), null);
+                    alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
                     Object[] objArr = new Object[1];
-                    objArr[c2] = a87Var.F0().mime_type;
-                    hdVar2.U = ve6.a0("NoHandleAppInstalled", null, 2131747928, objArr);
+                    objArr[c2] = z77Var.F0().mime_type;
+                    hdVar2.U = ue6.a0("NoHandleAppInstalled", null, 2131747926, objArr);
                     eVar.showDialog(hdVar2);
                 }
             }
@@ -4158,7 +4158,7 @@ public abstract class gl {
         try {
             launchActivity.setPictureInPictureParams(pictureInPictureParams);
         } catch (Throwable th) {
-            ae4.g(th, true);
+            zd4.g(th, true);
         }
     }
 
@@ -4167,7 +4167,7 @@ public abstract class gl {
             return f2;
         }
         float min = Math.min(f5, f4) * (1.0f / f4);
-        return aze.a((f2 - ((1.0f - min) * (f3 / f4))) / min, 0.0f, 1.0f);
+        return bze.a((f2 - ((1.0f - min) * (f3 / f4))) / min, 0.0f, 1.0f);
     }
 
     public static CharSequence s0(String str, String str2, String str3) {
@@ -4178,7 +4178,7 @@ public abstract class gl {
         if (str == null || str.length() == 0) {
             str = str2;
         } else if (str2 != null && str2.length() != 0) {
-            str = sw6.o(str, " ", str2);
+            str = rw6.o(str, " ", str2);
         }
         if (str == null) {
             return "";
@@ -4207,7 +4207,7 @@ public abstract class gl {
             String trim2 = substring.trim();
             int length2 = spannableStringBuilder.length();
             spannableStringBuilder.append((CharSequence) trim2);
-            spannableStringBuilder.setSpan(new hq4(ctb.q6, null), length2, trim2.length() + length2, 33);
+            spannableStringBuilder.setSpan(new gq4(etb.q6, null), length2, trim2.length() + length2, 33);
             i2 = length;
         }
         if (i2 != -1 && i2 < trim.length()) {
@@ -4218,12 +4218,12 @@ public abstract class gl {
 
     public static boolean s1(LaunchActivity launchActivity, Intent intent) {
         Uri data;
-        b29 d2;
+        c29 d2;
         if (intent == null) {
             return false;
         }
         try {
-            if ((intent.getFlags() & TLObject.FLAG_20) != 0 || (data = intent.getData()) == null || (d2 = b29.d(data)) == null || !d2.g()) {
+            if ((intent.getFlags() & TLObject.FLAG_20) != 0 || (data = intent.getData()) == null || (d2 = c29.d(data)) == null || !d2.g()) {
                 return false;
             }
             G3(launchActivity, d2);
@@ -4233,16 +4233,16 @@ public abstract class gl {
         }
     }
 
-    public static boolean s2(a87 a87Var, Activity activity, ysb ysbVar, boolean z2) {
-        String str = a87Var.k.attachPath;
-        File file = (str == null || str.length() == 0) ? null : new File(a87Var.k.attachPath);
+    public static boolean s2(z77 z77Var, Activity activity, atb atbVar, boolean z2) {
+        String str = z77Var.k.attachPath;
+        File file = (str == null || str.length() == 0) ? null : new File(z77Var.k.attachPath);
         if (file == null || !file.exists()) {
-            vd4.H(a87Var.K1);
-            file = vd4.O(a87Var.k, false, true);
+            ud4.H(z77Var.K1);
+            file = ud4.O(z77Var.k, false, true);
         }
         File file2 = file;
-        int i2 = a87Var.D;
-        return t2(file2, a87Var.S0(), (i2 == 9 || i2 == 0) ? a87Var.t1() : null, activity, ysbVar, z2);
+        int i2 = z77Var.D;
+        return t2(file2, z77Var.S0(), (i2 == 9 || i2 == 0) ? z77Var.t1() : null, activity, atbVar, z2);
     }
 
     public static void s3(Window window) {
@@ -4256,7 +4256,7 @@ public abstract class gl {
         try {
             windowManager.updateViewLayout(window.getDecorView(), attributes);
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 
@@ -4295,7 +4295,7 @@ public abstract class gl {
             }
             return new File(w0, "VID_" + simpleDateFormat.format(date) + ".mp4");
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
             return null;
         }
     }
@@ -4323,7 +4323,7 @@ public abstract class gl {
                         continue;
                     }
                 }
-                if (!(view instanceof cd) && !(view instanceof wn4)) {
+                if (!(view instanceof cd) && !(view instanceof vn4)) {
                     break;
                 }
             }
@@ -4350,7 +4350,7 @@ public abstract class gl {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static boolean t2(File file, String str, String str2, Activity activity, ysb ysbVar, boolean z2) {
+    public static boolean t2(File file, String str, String str2, Activity activity, atb atbVar, boolean z2) {
         if (file == null || !file.exists()) {
             return false;
         }
@@ -4527,7 +4527,7 @@ public abstract class gl {
             if (str2 != null && str2.equals("application/vnd.android.package-archive")) {
                 if (!z2) {
                     if (Build.VERSION.SDK_INT >= 26 && !a.b.getPackageManager().canRequestPackageInstalls()) {
-                        ij.j(activity, ysbVar).show();
+                        ij.j(activity, atbVar).show();
                         return true;
                     }
                 }
@@ -4578,7 +4578,7 @@ public abstract class gl {
             try {
                 windowManager.updateViewLayout(view, layoutParams);
             } catch (Exception e2) {
-                ae4.g(e2, true);
+                zd4.g(e2, true);
             }
         }
     }
@@ -4587,19 +4587,19 @@ public abstract class gl {
         if (context == null) {
             return;
         }
-        context.setTheme((ctb.I.o() && z2) ? R.style.Theme_TMessages_Dark : R.style.Theme_TMessages);
+        context.setTheme((etb.I.o() && z2) ? R.style.Theme_TMessages_Dark : R.style.Theme_TMessages);
     }
 
     public static int u0() {
-        if (bgc.h(bgc.t0).o() && !ConnectionsManager.getInstance(bgc.t0).isTestBackend()) {
-            return bgc.t0;
+        if (dgc.h(dgc.t0).o() && !ConnectionsManager.getInstance(dgc.t0).isTestBackend()) {
+            return dgc.t0;
         }
         for (int i2 = 0; i2 < 4; i2++) {
-            if (bgc.h(i2).o() && !ConnectionsManager.getInstance(i2).isTestBackend()) {
+            if (dgc.h(i2).o() && !ConnectionsManager.getInstance(i2).isTestBackend()) {
                 return i2;
             }
         }
-        return bgc.t0;
+        return dgc.t0;
     }
 
     public static void u1(View view) {
@@ -4610,7 +4610,7 @@ public abstract class gl {
                     inputMethodManager.hideSoftInputFromWindow(view.getWindowToken(), 0);
                 }
             } catch (Exception e2) {
-                ae4.g(e2, true);
+                zd4.g(e2, true);
             }
         }
     }
@@ -4627,9 +4627,9 @@ public abstract class gl {
             return false;
         }
         String str = null;
-        String s2 = vd4.s(null, tLObject);
-        vd4.H(bgc.t0);
-        File L2 = vd4.L(tLObject, null, true, true);
+        String s2 = ud4.s(null, tLObject);
+        ud4.H(dgc.t0);
+        File L2 = ud4.L(tLObject, null, true, true);
         if (L2 == null || !L2.exists()) {
             return false;
         }
@@ -4692,7 +4692,7 @@ public abstract class gl {
                 edgeEffect2.setColor(i2);
             }
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 
@@ -4702,17 +4702,17 @@ public abstract class gl {
             float f2 = p;
             p = context.getResources().getDisplayMetrics().density;
             if (o && Math.abs(f2 - r3) > 0.001d) {
-                if (ctb.m3 != null) {
-                    ctb.m3 = null;
-                    ctb.J(context, false);
+                if (etb.m3 != null) {
+                    etb.m3 = null;
+                    etb.J(context, false);
                 }
-                if (ctb.A0 != null) {
-                    ctb.A0 = null;
-                    ctb.S(context);
+                if (etb.A0 != null) {
+                    etb.A0 = null;
+                    etb.S(context);
                 }
-                if (ctb.Q1 != null) {
-                    ctb.Q1 = null;
-                    ctb.X(context);
+                if (etb.Q1 != null) {
+                    etb.Q1 = null;
+                    etb.X(context);
                 }
             }
             o = true;
@@ -4764,12 +4764,12 @@ public abstract class gl {
                 x = M(2.0f);
             }
             if (r11.a) {
-                ae4.d("density = " + p + " display size = " + point.x + " " + point.y + " " + displayMetrics.xdpi + "x" + displayMetrics.ydpi + ", screen layout: " + configuration.screenLayout + ", statusbar height: " + m + ", navbar height: " + n);
+                zd4.d("density = " + p + " display size = " + point.x + " " + point.y + " " + displayMetrics.xdpi + "x" + displayMetrics.ydpi + ", screen layout: " + configuration.screenLayout + ", statusbar height: " + m + ", navbar height: " + n);
             }
             e = ViewConfiguration.get(context).getScaledTouchSlop();
             M = null;
         } catch (Exception e2) {
-            ae4.g(e2, true);
+            zd4.g(e2, true);
         }
     }
 
@@ -4781,7 +4781,7 @@ public abstract class gl {
         return (X2 == null || X2.isFinishing()) ? X(a.b) : X2;
     }
 
-    public static SpannableStringBuilder v1(CharSequence charSequence, String str, ysb ysbVar) {
+    public static SpannableStringBuilder v1(CharSequence charSequence, String str, atb atbVar) {
         if (TextUtils.isEmpty(str) || TextUtils.isEmpty(charSequence)) {
             return null;
         }
@@ -4790,9 +4790,9 @@ public abstract class gl {
         int indexOf = lowerCase.indexOf(str);
         while (indexOf >= 0) {
             try {
-                valueOf.setSpan(new hq4(ctb.q6, ysbVar), indexOf, Math.min(str.length() + indexOf, charSequence.length()), 0);
+                valueOf.setSpan(new gq4(etb.q6, atbVar), indexOf, Math.min(str.length() + indexOf, charSequence.length()), 0);
             } catch (Exception e2) {
-                ae4.g(e2, true);
+                zd4.g(e2, true);
             }
             indexOf = lowerCase.indexOf(str, indexOf + 1);
         }
@@ -4851,7 +4851,7 @@ public abstract class gl {
                     }
                 } catch (Exception e2) {
                     e = e2;
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return !z2 ? false : false;
                 }
             }
@@ -4868,7 +4868,7 @@ public abstract class gl {
     public static File w0(boolean z2) {
         int i2;
         if (z2 || !r11.b || (((i2 = Build.VERSION.SDK_INT) >= 33 && a.b.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") != 0) || (i2 <= 33 && a.b.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0))) {
-            return vd4.A(0);
+            return ud4.A(0);
         }
         if ("mounted".equals(Environment.getExternalStorageState())) {
             File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Telegram");
@@ -4876,20 +4876,20 @@ public abstract class gl {
                 return file;
             }
             if (r11.a) {
-                ae4.b("failed to create directory");
+                zd4.b("failed to create directory");
                 return null;
             }
         } else if (r11.a) {
-            ae4.b("External storage is not mounted READ/WRITE.");
+            zd4.b("External storage is not mounted READ/WRITE.");
         }
         return null;
     }
 
-    public static CharSequence w1(CharSequence charSequence, ArrayList arrayList, ysb ysbVar) {
+    public static CharSequence w1(CharSequence charSequence, ArrayList arrayList, atb atbVar) {
         if (arrayList != null) {
             int i2 = 0;
             for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                SpannableStringBuilder v1 = v1(charSequence, (String) arrayList.get(i3), ysbVar);
+                SpannableStringBuilder v1 = v1(charSequence, (String) arrayList.get(i3), atbVar);
                 if (v1 != null) {
                     charSequence = v1;
                 } else {
@@ -4978,7 +4978,7 @@ public abstract class gl {
     public static boolean x(String str, String str2) {
         if (!TextUtils.isEmpty(str) && !str.equals("*")) {
             String[] split = str.split("\\*");
-            String h2 = ob8.h(str2, false);
+            String h2 = pb8.h(str2, false);
             int i2 = 0;
             for (String str3 : split) {
                 if (!TextUtils.isEmpty(str3)) {
@@ -4999,7 +4999,7 @@ public abstract class gl {
         int green = Color.green(i2);
         int green2 = Color.green(i3);
         int blue = Color.blue(i2);
-        return Color.argb(nr7.d4, (red2 / 2) + (red / 2), (green2 / 2) + (green / 2), (Color.blue(i3) / 2) + (blue / 2));
+        return Color.argb(or7.d4, (red2 / 2) + (red / 2), (green2 / 2) + (green / 2), (Color.blue(i3) / 2) + (blue / 2));
     }
 
     public static int[] x1(double d2, double d3, double d4) {
@@ -5045,17 +5045,17 @@ public abstract class gl {
         y2(Collections.singletonList(bitmap));
     }
 
-    public static void x3(hnc hncVar, int i2) {
+    public static void x3(lnc lncVar, int i2) {
         try {
-            Field declaredField = hnc.class.getDeclaredField("g0");
+            Field declaredField = lnc.class.getDeclaredField("g0");
             declaredField.setAccessible(true);
-            EdgeEffect edgeEffect = (EdgeEffect) declaredField.get(hncVar);
+            EdgeEffect edgeEffect = (EdgeEffect) declaredField.get(lncVar);
             if (edgeEffect != null) {
                 edgeEffect.setColor(i2);
             }
-            Field declaredField2 = hnc.class.getDeclaredField("h0");
+            Field declaredField2 = lnc.class.getDeclaredField("h0");
             declaredField2.setAccessible(true);
-            EdgeEffect edgeEffect2 = (EdgeEffect) declaredField2.get(hncVar);
+            EdgeEffect edgeEffect2 = (EdgeEffect) declaredField2.get(lncVar);
             if (edgeEffect2 != null) {
                 edgeEffect2.setColor(i2);
             }
@@ -5197,14 +5197,14 @@ public abstract class gl {
             j = z2;
             if (z2) {
                 try {
-                    oc4 oc4Var = new oc4(a.b, oc4.q, vn.g, w25.c);
-                    zob b2 = apb.b();
-                    b2.a = new rmd();
-                    b2.c = new ha4[]{rod.a};
+                    nc4 nc4Var = new nc4(a.b, nc4.q, vn.g, v25.c);
+                    apb b2 = bpb.b();
+                    b2.a = new smd();
+                    b2.c = new ga4[]{sod.a};
                     b2.d = (char) 1567;
-                    oc4Var.e(1, b2.a()).addOnSuccessListener(new ag((byte) 23));
+                    nc4Var.e(1, b2.a()).addOnSuccessListener(new ag((byte) 23));
                 } catch (Throwable th) {
-                    ae4.g(th, true);
+                    zd4.g(th, true);
                 }
             }
         }

@@ -9,7 +9,7 @@ import org.telegram.ui.Components.RadioButton;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class us implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -180,7 +180,7 @@ public final /* synthetic */ class us implements View.OnClickListener {
                 if (awVar != null) {
                     gl.g(awVar.d.getText());
                     if (gl.D3()) {
-                        Toast.makeText(oVar.M, ve6.M0(2131743839, null), 0).show();
+                        Toast.makeText(oVar.M, ue6.M0(2131743837, null), 0).show();
                     }
                 }
                 m8 m8Var = oVar.I;

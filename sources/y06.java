@@ -1,31 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class y06 implements Comparable {
-    public static final y06 b = new y06();
-    public final int a = 131594;
+import android.view.View;
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        y06 y06Var = (y06) obj;
-        y06Var.getClass();
-        return this.a - y06Var.a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y06 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y16 b;
+
+    public /* synthetic */ y06(y16 y16Var, byte b) {
+        this.a = b;
+        this.b = y16Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        byte b2 = 0;
+        byte b3 = 1;
+        y16 y16Var = this.b;
+        switch (b) {
+            case 0:
+                if (!y16Var.J0) {
+                    y16Var.E0(0);
+                    break;
+                } else {
+                    y16Var.t0(null, true);
+                    break;
+                }
+            case 1:
+                int i = y16Var.W0;
+                y16Var.E0(1);
+                y16Var.postDelayed(new c16(y16Var, b3), 350L);
+                m16 m16Var = new m16(y16Var, y16Var.getContext(), y16Var.G1);
+                y16Var.Q1 = m16Var;
+                m16Var.u1 = new f16(y16Var);
+                m16Var.E0(new l22(y16Var, (byte) 4));
+                m16Var.setOnDismissListener(new h16(y16Var, m16Var, i, b2));
+                m16Var.show();
+                y16Var.q0(true);
+                break;
+            case 2:
+                y16Var.g0();
+                m8 m8Var = y16Var.H1;
+                if (m8Var != null && m8Var.isShowing()) {
+                    y16Var.H1.d(true);
+                    break;
+                }
+                break;
+            case 3:
+                y16Var.n0();
+                break;
+            default:
+                y16Var.E0(2);
+                if (!(y16Var.I0 instanceof xqb)) {
+                    y16Var.f0(true);
+                    break;
+                }
+                break;
         }
-        y06 y06Var = obj instanceof y06 ? (y06) obj : null;
-        return y06Var != null && this.a == y06Var.a;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "2.2.10";
     }
 }

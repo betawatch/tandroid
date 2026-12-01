@@ -1,10 +1,9 @@
 // default package
 
-import android.os.BadParcelableException;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class krd {
     public static final /* synthetic */ int a = 0;
@@ -18,12 +17,5 @@ public abstract class krd {
             return null;
         }
         return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(mm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
-        }
     }
 }

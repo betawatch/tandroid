@@ -4,7 +4,7 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cz1 implements gj, ed {
     public final /* synthetic */ String a;
@@ -15,13 +15,13 @@ public final /* synthetic */ class cz1 implements gj, ed {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ cz1(fz1 fz1Var, View view, Object obj, String str, Object obj2, sr6 sr6Var, boolean z) {
+    public /* synthetic */ cz1(fz1 fz1Var, View view, Object obj, String str, Object obj2, rr6 rr6Var, boolean z) {
         this.c = fz1Var;
         this.d = view;
         this.e = obj;
         this.a = str;
         this.f = obj2;
-        this.h = sr6Var;
+        this.h = rr6Var;
         this.b = z;
     }
 
@@ -33,12 +33,12 @@ public final /* synthetic */ class cz1 implements gj, ed {
         TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
         TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
         eh2Var.getClass();
-        eh2Var.w0(user.id, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, eh2Var.e1 == 1 ? 0 : 1, false);
+        eh2Var.x0(user.id, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, eh2Var.e1 == 1 ? 0 : 1, false);
     }
 
     @Override // gj
     public final void y(int i, int i2, boolean z) {
-        ((fz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (sr6) this.h, this.b);
+        ((fz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (rr6) this.h, this.b);
     }
 
     public /* synthetic */ cz1(eh2 eh2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {

@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class id2 {
     public final ov1 a;
@@ -27,7 +27,7 @@ public final class id2 {
         final id2 id2Var = this;
         ArrayList G = xt1Var.G();
         ov1 ov1Var = id2Var.a;
-        if (ov1Var.V7() || i < 0 || i2 < 0) {
+        if (ov1Var.W7() || i < 0 || i2 < 0) {
             return;
         }
         int i3 = xt1Var.K;
@@ -47,21 +47,21 @@ public final class id2 {
         ArrayList arrayList3 = id2Var.d;
         arrayList3.clear();
         while (i4 < i5) {
-            a87 a87Var = (a87) G.get(i4);
-            if (ov1Var.m4 != a87Var && a87Var.e1() > 0 && ((a87Var.k.action == null || a87Var.z()) && j - a87Var.E > 15000)) {
-                a87Var.E = j;
-                arrayList.add(a87Var);
+            z77 z77Var = (z77) G.get(i4);
+            if (ov1Var.m4 != z77Var && z77Var.e1() > 0 && ((z77Var.k.action == null || z77Var.z()) && j - z77Var.E > 15000)) {
+                z77Var.E = j;
+                arrayList.add(z77Var);
             }
-            if (ov1Var.m4 != a87Var && a87Var.e1() > 0 && ((a87Var.q2() || ((messageMedia = a87Var.k.media) != null && (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) && !messageMedia.extended_media.isEmpty() && (a87Var.k.media.extended_media.get(0) instanceof TLRPC.TL_messageExtendedMediaPreview))) && j - a87Var.F > 30000)) {
-                a87Var.F = j;
-                arrayList2.add(a87Var);
+            if (ov1Var.m4 != z77Var && z77Var.e1() > 0 && ((z77Var.q2() || ((messageMedia = z77Var.k.media) != null && (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) && !messageMedia.extended_media.isEmpty() && (z77Var.k.media.extended_media.get(0) instanceof TLRPC.TL_messageExtendedMediaPreview))) && j - z77Var.F > 30000)) {
+                z77Var.F = j;
+                arrayList2.add(z77Var);
             }
-            int i6 = a87Var.D;
-            if (i6 == 23 || i6 == 24 || a87Var.k.replyStory != null) {
-                TL_stories.StoryItem storyItem2 = (i6 == 23 || i6 == 24) ? a87Var.k.media.storyItem : a87Var.k.replyStory;
+            int i6 = z77Var.D;
+            if (i6 == 23 || i6 == 24 || z77Var.k.replyStory != null) {
+                TL_stories.StoryItem storyItem2 = (i6 == 23 || i6 == 24) ? z77Var.k.media.storyItem : z77Var.k.replyStory;
                 if (storyItem2 != null && !(storyItem2 instanceof TL_stories.TL_storyItemDeleted) && j - storyItem2.lastUpdateTime > 300000) {
                     storyItem2.lastUpdateTime = j;
-                    arrayList3.add(a87Var);
+                    arrayList3.add(z77Var);
                 }
             }
             i4++;
@@ -71,7 +71,7 @@ public final class id2 {
             TLRPC.TL_messages_getMessagesReactions tL_messages_getMessagesReactions = new TLRPC.TL_messages_getMessagesReactions();
             tL_messages_getMessagesReactions.peer = ov1Var.getMessagesController().j1(a);
             for (int i7 = 0; i7 < arrayList.size(); i7++) {
-                tL_messages_getMessagesReactions.id.add(Integer.valueOf(((a87) arrayList.get(i7)).e1()));
+                tL_messages_getMessagesReactions.id.add(Integer.valueOf(((z77) arrayList.get(i7)).e1()));
             }
             final byte b2 = 1;
             Integer valueOf = Integer.valueOf(ov1Var.getConnectionsManager().sendRequest(tL_messages_getMessagesReactions, new RequestDelegate(id2Var) { // from class: hd2
@@ -120,7 +120,7 @@ public final class id2 {
             TLRPC.TL_messages_getExtendedMedia tL_messages_getExtendedMedia = new TLRPC.TL_messages_getExtendedMedia();
             tL_messages_getExtendedMedia.peer = ov1Var.getMessagesController().j1(a2);
             for (int i8 = 0; i8 < arrayList2.size(); i8++) {
-                tL_messages_getExtendedMedia.id.add(Integer.valueOf(((a87) arrayList2.get(i8)).e1()));
+                tL_messages_getExtendedMedia.id.add(Integer.valueOf(((z77) arrayList2.get(i8)).e1()));
             }
             arrayList5.add(Integer.valueOf(ov1Var.getConnectionsManager().sendRequest(tL_messages_getExtendedMedia, new RequestDelegate(id2Var) { // from class: hd2
                 public final /* synthetic */ id2 b;
@@ -165,16 +165,16 @@ public final class id2 {
         int i9 = 0;
         while (i9 < arrayList3.size()) {
             TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
-            a87 a87Var2 = (a87) arrayList3.get(i9);
+            z77 z77Var2 = (z77) arrayList3.get(i9);
             new TL_stories.TL_storyItem();
-            int i10 = a87Var2.D;
+            int i10 = z77Var2.D;
             if (i10 == 23 || i10 == 24) {
-                TLRPC.MessageMedia messageMedia2 = a87Var2.k.media;
+                TLRPC.MessageMedia messageMedia2 = z77Var2.k.media;
                 TL_stories.StoryItem storyItem3 = messageMedia2.storyItem;
                 storyItem3.dialogId = messageMedia2.user_id;
                 storyItem = storyItem3;
             } else {
-                TLRPC.Message message = a87Var2.k;
+                TLRPC.Message message = z77Var2.k;
                 TLRPC.MessageReplyHeader messageReplyHeader = message.reply_to;
                 if (messageReplyHeader != null) {
                     storyItem = message.replyStory;
@@ -187,7 +187,7 @@ public final class id2 {
             long j2 = storyItem.dialogId;
             tL_stories_getStoriesByID.peer = ov1Var.getMessagesController().j1(j2);
             tL_stories_getStoriesByID.id.add(Integer.valueOf(storyItem.id));
-            arrayList5.add(Integer.valueOf(ov1Var.getConnectionsManager().sendRequest(tL_stories_getStoriesByID, new fg((Object) id2Var, storyItem.id, (Object) a87Var2, j2, (byte) 2))));
+            arrayList5.add(Integer.valueOf(ov1Var.getConnectionsManager().sendRequest(tL_stories_getStoriesByID, new fg((Object) id2Var, storyItem.id, (Object) z77Var2, j2, (byte) 2))));
             i9++;
             id2Var = this;
         }

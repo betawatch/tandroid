@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class nd1 {
     public static final String[] o = {"34", "37"};
@@ -34,29 +34,29 @@ public final class nd1 {
     public final Object n;
 
     public nd1(String str, Integer num, Integer num2, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11, String str12, String str13, String str14, String str15) {
-        this.a = h5f.e(str == null ? null : str.trim().replaceAll("\\s+|-", ""));
+        this.a = i5f.e(str == null ? null : str.trim().replaceAll("\\s+|-", ""));
         this.m = num;
         this.n = num2;
-        this.b = h5f.e(str2);
-        this.c = h5f.e(str3);
-        this.d = h5f.e(str4);
-        this.e = h5f.e(str5);
-        this.f = h5f.e(str6);
-        this.g = h5f.e(str7);
-        this.h = h5f.e(str8);
-        this.i = h5f.e(str9);
-        this.k = h5f.a(str10) == null ? c() : str10;
-        this.j = h5f.e(str11) == null ? d() : str11;
-        h5f.e(str12);
-        h5f.b(str13);
-        h5f.e(str14);
-        this.l = h5f.e(str15);
+        this.b = i5f.e(str2);
+        this.c = i5f.e(str3);
+        this.d = i5f.e(str4);
+        this.e = i5f.e(str5);
+        this.f = i5f.e(str6);
+        this.g = i5f.e(str7);
+        this.h = i5f.e(str8);
+        this.i = i5f.e(str9);
+        this.k = i5f.a(str10) == null ? c() : str10;
+        this.j = i5f.e(str11) == null ? d() : str11;
+        i5f.e(str12);
+        i5f.b(str13);
+        i5f.e(str14);
+        this.l = i5f.e(str15);
     }
 
     public final void a(uc1 uc1Var) {
-        v07.y();
-        v07.y();
-        ((u07) this.d).B();
+        u07.y();
+        u07.y();
+        ((t07) this.d).B();
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", "Initialization marker file was created.", null);
         }
@@ -83,7 +83,7 @@ public final class nd1 {
     }
 
     public final void b(uc1 uc1Var) {
-        Future<?> submit = ((l13) ((v07) this.n).b).a.submit(new c03(this, uc1Var, (byte) 1));
+        Future<?> submit = ((l13) ((u07) this.n).b).a.submit(new c03(this, uc1Var, (byte) 1));
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "Crashlytics detected incomplete initialization on previous app launch. Will initialize synchronously.", null);
         }
@@ -101,15 +101,15 @@ public final class nd1 {
 
     public final String c() {
         String str = (String) this.a;
-        if (h5f.d((String) this.k) && !h5f.d(str)) {
-            this.k = h5f.c(str, o) ? "American Express" : h5f.c(str, p) ? "Discover" : h5f.c(str, q) ? "JCB" : h5f.c(str, r) ? "Diners Club" : h5f.c(str, s) ? "Visa" : h5f.c(str, t) ? "MasterCard" : "Unknown";
+        if (i5f.d((String) this.k) && !i5f.d(str)) {
+            this.k = i5f.c(str, o) ? "American Express" : i5f.c(str, p) ? "Discover" : i5f.c(str, q) ? "JCB" : i5f.c(str, r) ? "Diners Club" : i5f.c(str, s) ? "Visa" : i5f.c(str, t) ? "MasterCard" : "Unknown";
         }
         return (String) this.k;
     }
 
     public final String d() {
         String str = (String) this.a;
-        if (!h5f.d((String) this.j)) {
+        if (!i5f.d((String) this.j)) {
             return (String) this.j;
         }
         if (str == null || str.length() <= 4) {
@@ -121,11 +121,11 @@ public final class nd1 {
     }
 
     public final void e() {
-        v07.y();
+        u07.y();
         try {
-            u07 u07Var = (u07) this.d;
-            ef4 ef4Var = (ef4) u07Var.c;
-            if (new File((File) ef4Var.c, (String) u07Var.b).delete()) {
+            t07 t07Var = (t07) this.d;
+            df4 df4Var = (df4) t07Var.c;
+            if (new File((File) df4Var.c, (String) t07Var.b).delete()) {
                 return;
             }
             Log.w("FirebaseCrashlytics", "Initialization marker file was not properly removed.", null);
@@ -134,18 +134,18 @@ public final class nd1 {
         }
     }
 
-    public nd1(ik4 ik4Var, zo5 zo5Var, d03 d03Var, v73 v73Var, rj rjVar, rj rjVar2, ef4 ef4Var, xz2 xz2Var, wm8 wm8Var, v07 v07Var) {
+    public nd1(ik4 ik4Var, yo5 yo5Var, d03 d03Var, v73 v73Var, rj rjVar, rj rjVar2, df4 df4Var, xz2 xz2Var, xm8 xm8Var, u07 u07Var) {
         this.b = v73Var;
         ik4Var.a();
         this.a = ik4Var.a;
-        this.g = zo5Var;
+        this.g = yo5Var;
         this.l = d03Var;
         this.i = rjVar;
         this.j = rjVar2;
-        this.h = ef4Var;
+        this.h = df4Var;
         this.k = xz2Var;
-        this.m = wm8Var;
-        this.n = v07Var;
+        this.m = xm8Var;
+        this.n = u07Var;
         System.currentTimeMillis();
         this.c = new jl4((byte) 13);
     }

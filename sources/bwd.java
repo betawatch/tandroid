@@ -1,88 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class bwd {
-    public abstract void a(uk0 uk0Var);
+public final class bwd implements hv7 {
+    public static final bwd a = new bwd();
 
-    public abstract void b(s11 s11Var);
-
-    public void c(al2 al2Var) {
-        v(al2Var);
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public void d(m63 m63Var) {
-        v(m63Var);
-    }
-
-    public void e(y34 y34Var) {
-        v(y34Var);
-    }
-
-    public void f(mc4 mc4Var) {
-        v(mc4Var);
-    }
-
-    public void g(oi5 oi5Var) {
-        v(oi5Var);
-    }
-
-    public void h(fl5 fl5Var) {
-        v(fl5Var);
-    }
-
-    public void i(ep5 ep5Var) {
-        v(ep5Var);
-    }
-
-    public void j(ks5 ks5Var) {
-        v(ks5Var);
-    }
-
-    public abstract void k(ga6 ga6Var);
-
-    public void l(na6 na6Var) {
-        v(na6Var);
-    }
-
-    public abstract void m(ky7 ky7Var);
-
-    public abstract void n(i28 i28Var);
-
-    public void o(tpb tpbVar) {
-        v(tpbVar);
-    }
-
-    public void p(lsb lsbVar) {
-        v(lsbVar);
-    }
-
-    public void q(al2 al2Var) {
-        v(al2Var);
-    }
-
-    public void r(y34 y34Var) {
-        v(y34Var);
-    }
-
-    public void s(ep5 ep5Var) {
-        v(ep5Var);
-    }
-
-    public void t(y34 y34Var) {
-        v(y34Var);
-    }
-
-    public void u(y34 y34Var) {
-        v(y34Var);
-    }
-
-    public final void v(fm6 fm6Var) {
-        fm6 fm6Var2 = (fm6) fm6Var.c;
-        while (fm6Var2 != null) {
-            fm6 fm6Var3 = (fm6) fm6Var2.f;
-            fm6Var2.a(this);
-            fm6Var2 = fm6Var3;
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

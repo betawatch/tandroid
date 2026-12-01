@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public class jy0 {
     public boolean A;
@@ -20,7 +20,7 @@ public class jy0 {
     public o J;
     public is0 K;
     public boolean L;
-    public x4d a;
+    public z4d a;
     public yv0 b;
     public m c;
     public Object d;
@@ -59,15 +59,15 @@ public class jy0 {
                 oVar.p();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
     public String b() {
         if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? ve6.M0(2131742476, null) : this.E;
+            return TextUtils.isEmpty(this.E) ? ue6.M0(2131742474, null) : this.E;
         }
-        x4d x4dVar = this.a;
-        return x4dVar == null ? "" : x4dVar.g == 6 ? x4dVar.e : ogc.r(fg7.s1(x4dVar.a).X1(Long.valueOf(this.a.c)));
+        z4d z4dVar = this.a;
+        return z4dVar == null ? "" : z4dVar.g == 6 ? z4dVar.e : rgc.r(fg7.s1(z4dVar.a).X1(Long.valueOf(this.a.c)));
     }
 }

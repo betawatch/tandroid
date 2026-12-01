@@ -1,33 +1,42 @@
 // default package
 
-import com.google.android.recaptcha.internal.zzqv;
-import java.util.ArrayList;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class tte {
-    public static int a(int i, int i2, int i3) {
-        return ute.t(i) + i2 + i3;
+public abstract class tte {
+    public static nc4 a(Context context, GoogleSignInOptions googleSignInOptions) {
+        x1f.h(googleSignInOptions);
+        return new nc4(context, z40.a, googleSignInOptions, new v25(new mof((byte) 13), Looper.getMainLooper()));
     }
 
-    public static int b(int i, int i2, int i3, int i4) {
-        return ute.t(i) + i2 + i3 + i4;
-    }
-
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return (ute.m(i) * i2) + i3;
-    }
-
-    public static int e(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
-    }
-
-    public static int f(int i, int i2, int i3) {
-        return oof.o(i) + i2 + i3;
+    public static Task b(Intent intent) {
+        u35 u35Var;
+        GoogleSignInAccount googleSignInAccount;
+        wh0 wh0Var = red.a;
+        Status status = Status.h;
+        if (intent == null) {
+            u35Var = new u35(null, status);
+        } else {
+            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
+            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
+            if (googleSignInAccount2 == null) {
+                if (status2 != null) {
+                    status = status2;
+                }
+                u35Var = new u35(null, status);
+            } else {
+                u35Var = new u35(googleSignInAccount2, Status.e);
+            }
+        }
+        Status status3 = u35Var.a;
+        return (!status3.b() || (googleSignInAccount = u35Var.b) == null) ? Tasks.forException(rwd.a(status3)) : Tasks.forResult(googleSignInAccount);
     }
 }

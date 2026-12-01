@@ -1,54 +1,13 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class b4a extends qs2 implements wq7 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(b4a.class, "cleanedAndPointers$volatile");
-    public static final /* synthetic */ long f = dx.a.objectFieldOffset(b4a.class.getDeclaredField("cleanedAndPointers$volatile"));
-    private volatile /* synthetic */ int cleanedAndPointers$volatile;
-    public final long d;
-
-    public b4a(long j, b4a b4aVar, int i) {
-        super(b4aVar);
-        this.d = j;
-        this.cleanedAndPointers$volatile = i << 16;
-    }
-
-    @Override // qs2
-    public final boolean d() {
-        return dx.a.getIntVolatile(this, f) == g() && c() != null;
-    }
-
-    public final boolean f() {
-        return e.addAndGet(this, -65536) == g() && c() != null;
-    }
-
-    public abstract int g();
-
-    public abstract void h(int i, qy2 qy2Var);
-
-    public final void i() {
-        if (e.incrementAndGet(this) == g()) {
-            e();
-        }
-    }
-
-    public final boolean j() {
-        while (true) {
-            Unsafe unsafe = dx.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == this.g() && this.c() != null) {
-                return false;
-            }
-            b4a b4aVar = this;
-            if (unsafe.compareAndSwapInt(b4aVar, j, intVolatile, intVolatile + 65536)) {
-                return true;
-            }
-            this = b4aVar;
-        }
-    }
+public final class b4a {
+    public static final zo4 d = new zo4(new ru8(new qk1(':', (byte) 0), (byte) 15));
+    public static final zo4 e = new zo4(new ru8(new qk1('*', (byte) 0), (byte) 15));
+    public final ArrayList a = new ArrayList();
+    public byte b = 0;
+    public int c;
 }

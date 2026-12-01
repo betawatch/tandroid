@@ -10,7 +10,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class wb0 extends ne0 {
     public final /* synthetic */ byte H;
@@ -63,21 +63,21 @@ public final class wb0 extends ne0 {
                 super.invalidate();
                 break;
             case 4:
-                if (!sl5.b(this)) {
+                if (!rl5.b(this)) {
                     super.invalidate();
-                    ((d04) obj).f();
+                    ((c04) obj).f();
                     break;
                 }
                 break;
             case 5:
-                m81 m81Var3 = ((yf5) obj).e;
+                m81 m81Var3 = ((xf5) obj).e;
                 if (m81Var3 != null) {
                     m81Var3.invalidate();
                 }
                 super.invalidate();
                 break;
             case 7:
-                m81 m81Var4 = ((kj6) obj).h;
+                m81 m81Var4 = ((jj6) obj).h;
                 if (m81Var4 != null) {
                     m81Var4.invalidate();
                 }
@@ -107,48 +107,48 @@ public final class wb0 extends ne0 {
                 if (this.a.R0) {
                     RectF rectF = gl.P;
                     rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                    ((ua8) obj).a(1.0f, canvas, rectF, true);
+                    ((va8) obj).a(1.0f, canvas, rectF, true);
                 }
                 super.onDraw(canvas);
                 break;
             case 9:
-                xja xjaVar = (xja) obj;
-                wb0 wb0Var = xjaVar.b;
+                yja yjaVar = (yja) obj;
+                wb0 wb0Var = yjaVar.b;
                 float f = wb0Var.getImageReceiver().B() ? 1.0f - wb0Var.getImageReceiver().i1 : 1.0f;
-                xjaVar.d.setAlpha(f);
-                xjaVar.a.setAlpha(f);
+                yjaVar.d.setAlpha(f);
+                yjaVar.a.setAlpha(f);
                 super.onDraw(canvas);
                 break;
             case 10:
-                yfc yfcVar = (yfc) obj;
-                b92 b92Var = yfcVar.U;
-                if (!yfcVar.G) {
+                agc agcVar = (agc) obj;
+                b92 b92Var = agcVar.U;
+                if (!agcVar.G) {
                     super.onDraw(canvas);
                     break;
                 } else {
                     b92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                    tbb.h(yfcVar.V, canvas, this.a, b92Var);
+                    vbb.h(agcVar.V, canvas, this.a, b92Var);
                     break;
                 }
             case 11:
                 super.onDraw(canvas);
-                t0d t0dVar = (t0d) obj;
-                u0d u0dVar = t0dVar.s;
-                Object obj2 = t0dVar.h;
-                if ((obj2 instanceof o1d) || (obj2 instanceof p1d)) {
-                    canvas.drawLine(1.0f, 0.0f, getMeasuredWidth() - 1, 0.0f, u0dVar.n);
-                    canvas.drawLine(0.0f, 0.0f, 0.0f, getMeasuredHeight(), u0dVar.n);
-                    canvas.drawLine(getMeasuredWidth() - 1, 0.0f, getMeasuredWidth() - 1, getMeasuredHeight(), u0dVar.n);
-                    canvas.drawLine(1.0f, getMeasuredHeight() - 1, getMeasuredWidth() - 1, getMeasuredHeight() - 1, u0dVar.n);
+                u0d u0dVar = (u0d) obj;
+                v0d v0dVar = u0dVar.s;
+                Object obj2 = u0dVar.h;
+                if ((obj2 instanceof p1d) || (obj2 instanceof q1d)) {
+                    canvas.drawLine(1.0f, 0.0f, getMeasuredWidth() - 1, 0.0f, v0dVar.n);
+                    canvas.drawLine(0.0f, 0.0f, 0.0f, getMeasuredHeight(), v0dVar.n);
+                    canvas.drawLine(getMeasuredWidth() - 1, 0.0f, getMeasuredWidth() - 1, getMeasuredHeight(), v0dVar.n);
+                    canvas.drawLine(1.0f, getMeasuredHeight() - 1, getMeasuredWidth() - 1, getMeasuredHeight() - 1, v0dVar.n);
                 }
-                if (t0dVar.e) {
-                    u0dVar.r.setColor(ctb.b0);
+                if (u0dVar.e) {
+                    v0dVar.r.setColor(etb.b0);
                     int measuredWidth = getMeasuredWidth() / 2;
                     int measuredHeight = getMeasuredHeight() / 2;
-                    canvas.drawCircle(measuredWidth, measuredHeight, gl.M(20.0f), u0dVar.r);
-                    Drawable drawable = u0dVar.w;
-                    drawable.setBounds(pp1.A(2, measuredWidth, drawable), pp1.y(2, measuredHeight, u0dVar.w), pp1.w(2, measuredWidth, u0dVar.w), pp1.i(2, measuredHeight, u0dVar.w));
-                    u0dVar.w.draw(canvas);
+                    canvas.drawCircle(measuredWidth, measuredHeight, gl.M(20.0f), v0dVar.r);
+                    Drawable drawable = v0dVar.w;
+                    drawable.setBounds(pp1.A(2, measuredWidth, drawable), pp1.y(2, measuredHeight, v0dVar.w), pp1.w(2, measuredWidth, v0dVar.w), pp1.i(2, measuredHeight, v0dVar.w));
+                    v0dVar.w.draw(canvas);
                     break;
                 }
                 break;
@@ -174,7 +174,7 @@ public final class wb0 extends ne0 {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.H) {
             case 10:
-                if (!((yfc) this.I).U.a(this, motionEvent)) {
+                if (!((agc) this.I).U.a(this, motionEvent)) {
                     break;
                 }
                 break;
@@ -186,7 +186,7 @@ public final class wb0 extends ne0 {
     public final boolean verifyDrawable(Drawable drawable) {
         switch (this.H) {
             case 6:
-                return drawable == ((ag6) this.I).n || super.verifyDrawable(drawable);
+                return drawable == ((zf6) this.I).n || super.verifyDrawable(drawable);
             default:
                 return super.verifyDrawable(drawable);
         }
@@ -241,20 +241,20 @@ public final class wb0 extends ne0 {
                 super.invalidate(i, i2, i3, i4);
                 break;
             case 4:
-                if (!sl5.b(this)) {
+                if (!rl5.b(this)) {
                     super.invalidate(i, i2, i3, i4);
                     break;
                 }
                 break;
             case 5:
-                m81 m81Var3 = ((yf5) obj).e;
+                m81 m81Var3 = ((xf5) obj).e;
                 if (m81Var3 != null) {
                     m81Var3.invalidate();
                 }
                 super.invalidate(i, i2, i3, i4);
                 break;
             case 7:
-                m81 m81Var4 = ((kj6) obj).h;
+                m81 m81Var4 = ((jj6) obj).h;
                 if (m81Var4 != null) {
                     m81Var4.invalidate();
                 }

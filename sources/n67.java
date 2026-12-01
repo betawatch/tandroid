@@ -1,185 +1,167 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
 import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class n67 extends fs2 {
-    public static final jw6 s;
-    public final ch0[] k;
-    public final ArrayList l;
-    public final cxb[] m;
-    public final ArrayList n;
-    public final dk7 o;
-    public int p;
-    public long[][] q;
-    public zl2 r;
+public final class n67 implements ux9 {
+    public final t09 a;
+    public final t09 b;
+    public final jl4 c = new jl4((byte) 3, false);
+    public final ya3 d = new ya3(1, 0);
+    public final LongSparseArray e = new LongSparseArray();
+    public final int f;
+    public byte[] h;
+    public long n;
+    public boolean r;
+    public boolean s;
 
-    static {
-        wv6 wv6Var = new wv6();
-        wv6Var.a = "MergingMediaSource";
-        s = wv6Var.a();
+    public n67(t09 t09Var, t09 t09Var2, jq4 jq4Var) {
+        this.a = t09Var;
+        this.b = t09Var2;
+        int i = jq4Var.v;
+        this.f = i != -1 ? i + 2 : 18;
+        this.n = -9223372036854775807L;
     }
 
-    public n67(ch0... ch0VarArr) {
-        dk7 dk7Var = new dk7((byte) 17);
-        this.k = ch0VarArr;
-        this.o = dk7Var;
-        this.n = new ArrayList(Arrays.asList(ch0VarArr));
-        this.p = -1;
-        this.l = new ArrayList(ch0VarArr.length);
-        for (int i = 0; i < ch0VarArr.length; i++) {
-            this.l.add(new ArrayList());
+    @Override // ux9
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override // ux9
+    public final void g() {
+        this.a.g();
+        if (this.r) {
+            return;
         }
-        this.m = new cxb[ch0VarArr.length];
-        this.q = new long[0][];
-        e2e.b(8, "expectedKeys");
-        e2e.b(2, "expectedValuesPerKey");
-        oq2 c = oq2.c(8);
-        qm7 qm7Var = new qm7();
-        e2e.b(2, "expectedValuesPerKey");
-        new rm7(c).h = qm7Var;
+        this.b.g();
     }
 
-    @Override // ch0
-    public final boolean a(jw6 jw6Var) {
-        ch0[] ch0VarArr = this.k;
-        return ch0VarArr.length > 0 && ch0VarArr[0].a(jw6Var);
+    @Override // ux9
+    public final boolean i() {
+        return this.a.i();
     }
 
-    @Override // ch0
-    public final cx6 c(z27 z27Var, v07 v07Var, long j) {
-        ch0[] ch0VarArr = this.k;
-        int length = ch0VarArr.length;
-        cx6[] cx6VarArr = new cx6[length];
-        cxb[] cxbVarArr = this.m;
-        int b = cxbVarArr[0].b(z27Var.a);
-        for (int i = 0; i < length; i++) {
-            z27 a = z27Var.a(cxbVarArr[i].l(b));
-            cx6VarArr[i] = ch0VarArr[i].c(a, v07Var, j - this.q[b][i]);
-            ((List) this.l.get(i)).add(new m67(a, cx6VarArr[i]));
-        }
-        return new l67(this.o, this.q[b], cx6VarArr);
+    @Override // ux9
+    public final int m(long j) {
+        return this.a.m(j);
     }
 
-    @Override // ch0
-    public final jw6 i() {
-        ch0[] ch0VarArr = this.k;
-        return ch0VarArr.length > 0 ? ch0VarArr[0].i() : s;
-    }
-
-    @Override // fs2, ch0
-    public final void k() {
-        zl2 zl2Var = this.r;
-        if (zl2Var != null) {
-            throw zl2Var;
-        }
-        super.k();
-    }
-
-    @Override // ch0
-    public final void m(y7c y7cVar) {
-        this.j = jhc.q(null);
-        int i = 0;
-        while (true) {
-            ch0[] ch0VarArr = this.k;
-            if (i >= ch0VarArr.length) {
-                return;
-            }
-            y(Integer.valueOf(i), ch0VarArr[i]);
-            i++;
-        }
-    }
-
-    @Override // ch0
-    public final void o(cx6 cx6Var) {
-        l67 l67Var = (l67) cx6Var;
-        int i = 0;
-        while (true) {
-            ch0[] ch0VarArr = this.k;
-            if (i >= ch0VarArr.length) {
-                return;
-            }
-            List list = (List) this.l.get(i);
-            boolean[] zArr = l67Var.b;
-            cx6[] cx6VarArr = l67Var.a;
-            cx6 cx6Var2 = zArr[i] ? ((twb) cx6VarArr[i]).a : cx6VarArr[i];
-            int i2 = 0;
-            while (true) {
-                if (i2 >= list.size()) {
-                    break;
+    @Override // ux9
+    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
+        byte[] bArr;
+        boolean z;
+        int i2;
+        int i3;
+        int p = this.a.p(jl4Var, ya3Var, i);
+        if (p == -4 && !ya3Var.isEndOfStream() && (i & 4) == 0) {
+            boolean z2 = true;
+            if ((i & 1) == 0 && !this.r) {
+                long j = ya3Var.e;
+                boolean z3 = this.s;
+                byte[] bArr2 = null;
+                LongSparseArray longSparseArray = this.e;
+                if (!z3) {
+                    while (true) {
+                        ya3 ya3Var2 = this.d;
+                        ya3Var2.clear();
+                        t09 t09Var = this.b;
+                        jl4 jl4Var2 = this.c;
+                        int p2 = t09Var.p(jl4Var2, ya3Var2, 0);
+                        if (p2 == -3) {
+                            break;
+                        }
+                        if (p2 != -5) {
+                            if (ya3Var2.isEndOfStream()) {
+                                this.s = z2;
+                                break;
+                            }
+                            long j2 = ya3Var2.e;
+                            long j3 = this.n;
+                            if (j3 != -9223372036854775807L && j2 < j3) {
+                                this.r = z2;
+                                longSparseArray.clear();
+                                this.h = bArr2;
+                            }
+                            this.n = j2;
+                            ByteBuffer byteBuffer = ya3Var2.c;
+                            if (this.r || byteBuffer == null) {
+                                z = z2;
+                            } else {
+                                ya3Var2.c();
+                                jq4 jq4Var = (jq4) jl4Var2.c;
+                                if (jq4Var != null) {
+                                    List list = jq4Var.w;
+                                    z = z2;
+                                    i2 = 0;
+                                    for (int i4 = 0; i4 < list.size(); i4++) {
+                                        i2 += ((byte[]) list.get(i4)).length;
+                                    }
+                                } else {
+                                    z = z2;
+                                    i2 = 0;
+                                }
+                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
+                                if (jq4Var != null) {
+                                    List list2 = jq4Var.w;
+                                    i3 = 0;
+                                    for (int i5 = 0; i5 < list2.size(); i5++) {
+                                        byte[] bArr4 = (byte[]) list2.get(i5);
+                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+                                        i3 += bArr4.length;
+                                    }
+                                } else {
+                                    i3 = 0;
+                                }
+                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
+                                longSparseArray.put(j2, bArr3);
+                                while (longSparseArray.size() > this.f) {
+                                    longSparseArray.removeAt(0);
+                                }
+                            }
+                            if (j2 > j) {
+                                break;
+                            }
+                            z2 = z;
+                            bArr2 = null;
+                        }
+                    }
                 }
-                if (((m67) list.get(i2)).b.equals(cx6Var2)) {
-                    list.remove(i2);
-                    break;
+                long j4 = ya3Var.e;
+                int size = longSparseArray.size() - 1;
+                while (true) {
+                    if (size < 0) {
+                        bArr = null;
+                        break;
+                    }
+                    if (longSparseArray.keyAt(size) <= j4) {
+                        bArr = (byte[]) longSparseArray.valueAt(size);
+                        break;
+                    }
+                    size--;
                 }
-                i2++;
-            }
-            ch0VarArr[i].o(l67Var.b[i] ? ((twb) cx6VarArr[i]).a : cx6VarArr[i]);
-            i++;
-        }
-    }
-
-    @Override // fs2, ch0
-    public final void q() {
-        super.q();
-        Arrays.fill(this.m, (Object) null);
-        this.p = -1;
-        this.r = null;
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        Collections.addAll(arrayList, this.k);
-    }
-
-    @Override // ch0
-    public final void t(jw6 jw6Var) {
-        this.k[0].t(jw6Var);
-    }
-
-    @Override // fs2
-    public final z27 u(Integer num, z27 z27Var) {
-        int intValue = num.intValue();
-        ArrayList arrayList = this.l;
-        List list = (List) arrayList.get(intValue);
-        for (int i = 0; i < list.size(); i++) {
-            if (((m67) list.get(i)).a.equals(z27Var)) {
-                return ((m67) ((List) arrayList.get(0)).get(i)).a;
-            }
-        }
-        return null;
-    }
-
-    @Override // fs2
-    public final void x(Integer num, ch0 ch0Var, cxb cxbVar) {
-        int i;
-        if (this.r == null) {
-            if (this.p == -1) {
-                i = cxbVar.h();
-                this.p = i;
-            } else {
-                int h = cxbVar.h();
-                int i2 = this.p;
-                if (h != i2) {
-                    this.r = new zl2();
-                    return;
+                if (bArr != null) {
+                    this.h = bArr;
                 }
-                i = i2;
-            }
-            int length = this.q.length;
-            cxb[] cxbVarArr = this.m;
-            if (length == 0) {
-                this.q = (long[][]) Array.newInstance((Class<?>) Long.TYPE, i, cxbVarArr.length);
-            }
-            ArrayList arrayList = this.n;
-            arrayList.remove(ch0Var);
-            cxbVarArr[num.intValue()] = cxbVar;
-            if (arrayList.isEmpty()) {
-                n(cxbVarArr[0]);
+                byte[] bArr5 = this.h;
+                if (bArr5 != null) {
+                    int length = bArr5.length;
+                    ByteBuffer byteBuffer2 = ya3Var.f;
+                    if (byteBuffer2 == null || byteBuffer2.capacity() < length) {
+                        ya3Var.f = ByteBuffer.allocate(length);
+                    } else {
+                        ya3Var.f.clear();
+                    }
+                    ya3Var.f.put(bArr5);
+                    ya3Var.addFlag(TLObject.FLAG_28);
+                    return p;
+                }
             }
         }
+        return p;
     }
 }

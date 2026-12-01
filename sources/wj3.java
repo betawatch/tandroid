@@ -6,7 +6,7 @@ import android.app.Activity;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class wj3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -58,7 +58,7 @@ public final class wj3 extends AnimatorListenerAdapter {
             case 0:
                 yk3Var.r3.e();
                 if (yk3Var.y1 == animator) {
-                    yk3Var.T4(false, true);
+                    yk3Var.U4(false, true);
                     if (z) {
                         yk3Var.f0[0].a.h1();
                         nj3 nj3Var = yk3Var.F0;
@@ -104,7 +104,7 @@ public final class wj3 extends AnimatorListenerAdapter {
                     if (view != null) {
                         view.requestLayout();
                     }
-                    yk3Var.W4(z ? 1.0f : 0.0f);
+                    yk3Var.X4(z ? 1.0f : 0.0f);
                     yk3Var.f0[0].a.setVerticalScrollBarEnabled(true);
                     fk3 fk3Var3 = yk3Var.D0;
                     if (fk3Var3 != null) {
@@ -129,9 +129,9 @@ public final class wj3 extends AnimatorListenerAdapter {
                 }
                 if (z) {
                     yk3Var.A3 = -gl.M(81.0f);
-                    yk3Var.V4(-yk3Var.q3());
+                    yk3Var.W4(-yk3Var.r3());
                 } else {
-                    yk3Var.V4(0.0f);
+                    yk3Var.W4(0.0f);
                     yk3Var.A3 = gl.M(81.0f);
                 }
                 while (true) {

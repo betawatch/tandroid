@@ -2,7 +2,7 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class xr1 extends we2 {
     public final /* synthetic */ ov1 f;
@@ -16,19 +16,19 @@ public final class xr1 extends we2 {
     @Override // we2
     public final void a(boolean z) {
         ov1 ov1Var = this.f;
-        ov1Var.E5();
-        ov1Var.C5();
         ov1Var.F5();
+        ov1Var.D5();
         ov1Var.G5();
+        ov1Var.H5();
         us1 us1Var = ov1Var.Qb;
         if (us1Var != null) {
             us1Var.setTranslationY(ov1Var.V9 + getCurrentHeight());
         }
         if (!z) {
-            ov1Var.M7();
+            ov1Var.N7();
         } else {
             ov1Var.ca = true;
-            ov1Var.Pc();
+            ov1Var.Qc();
         }
     }
 }

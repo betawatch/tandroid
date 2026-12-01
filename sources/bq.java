@@ -8,7 +8,7 @@ import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class bq extends wa6 implements dq {
     public CharSequence T;
@@ -51,20 +51,20 @@ public final class bq extends wa6 implements dq {
         s();
         mpVar.setInputMethodMode(2);
         h();
-        dt3 dt3Var = this.c;
+        ct3 ct3Var = this.c;
         byte b = 1;
-        dt3Var.setChoiceMode(1);
-        vp.d(dt3Var, i);
-        vp.c(dt3Var, i2);
+        ct3Var.setChoiceMode(1);
+        vp.d(ct3Var, i);
+        vp.c(ct3Var, i2);
         eq eqVar = this.X;
         int selectedItemPosition = eqVar.getSelectedItemPosition();
-        dt3 dt3Var2 = this.c;
+        ct3 ct3Var2 = this.c;
         byte b2 = 0;
-        if (mpVar.isShowing() && dt3Var2 != null) {
-            dt3Var2.setListSelectionHidden(false);
-            dt3Var2.setSelection(selectedItemPosition);
-            if (dt3Var2.getChoiceMode() != 0) {
-                dt3Var2.setItemChecked(selectedItemPosition, true);
+        if (mpVar.isShowing() && ct3Var2 != null) {
+            ct3Var2.setListSelectionHidden(false);
+            ct3Var2.setSelection(selectedItemPosition);
+            if (ct3Var2.getChoiceMode() != 0) {
+                ct3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (isShowing || (viewTreeObserver = eqVar.getViewTreeObserver()) == null) {
@@ -89,7 +89,7 @@ public final class bq extends wa6 implements dq {
         Rect rect = eqVar.n;
         if (background != null) {
             background.getPadding(rect);
-            i = ioc.a(eqVar) ? rect.right : -rect.left;
+            i = moc.a(eqVar) ? rect.right : -rect.left;
         } else {
             i = 0;
             rect.right = 0;
@@ -111,6 +111,6 @@ public final class bq extends wa6 implements dq {
         } else {
             r(i2);
         }
-        this.f = ioc.a(eqVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
+        this.f = moc.a(eqVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
     }
 }

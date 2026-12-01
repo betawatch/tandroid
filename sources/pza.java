@@ -1,39 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pza implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class pza implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sza b;
+    public final /* synthetic */ tza b;
 
-    public /* synthetic */ pza(sza szaVar, byte b) {
+    public /* synthetic */ pza(tza tzaVar, byte b) {
         this.a = b;
-        this.b = szaVar;
+        this.b = tzaVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
         byte b = this.a;
-        sza szaVar = this.b;
+        tza tzaVar = this.b;
         switch (b) {
             case 0:
-                szaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                szaVar.d(szaVar.b0);
-                break;
-            case 1:
-                float x = m00.x((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                szaVar.A0 = x;
-                FrameLayout frameLayout = szaVar.b;
-                frameLayout.setScaleX(x);
-                frameLayout.setScaleY(szaVar.A0);
-                szaVar.invalidate();
+                CharSequence text = tzaVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        break;
+                    }
+                }
                 break;
             default:
-                szaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                szaVar.d(szaVar.b0);
+                if (tzaVar.P.getVisibility() == 0 && (onClickListener = tzaVar.a0) != null) {
+                    onClickListener.onClick(view);
+                    break;
+                }
                 break;
         }
     }

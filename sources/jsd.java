@@ -1,20 +1,19 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class jsd {
-    public static final jsd a;
-    public static final /* synthetic */ jsd[] b;
+public final class jsd implements hv7 {
+    public static final jsd a = new jsd();
 
     static {
-        jsd jsdVar = new jsd("DEFAULT", 0);
-        a = jsdVar;
-        b = new jsd[]{jsdVar, new jsd("SIGNED", 1), new jsd("FIXED", 2)};
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
     }
 
-    public static jsd[] values() {
-        return (jsd[]) b.clone();
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

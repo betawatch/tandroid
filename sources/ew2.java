@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ew2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final /* synthetic */ class ew2 implements Runnable {
     public final /* synthetic */ Serializable e;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ew2(byte b, int i, Serializable serializable, Object obj, Object obj2) {
+    public /* synthetic */ ew2(Object obj, Object obj2, int i, Serializable serializable, byte b) {
         this.a = b;
         this.c = obj;
         this.d = obj2;
@@ -49,7 +49,7 @@ public final /* synthetic */ class ew2 implements Runnable {
     /* JADX WARN: Removed duplicated region for block: B:9:0x004f  */
     /* JADX WARN: Type inference failed for: r1v19, types: [i96] */
     /* JADX WARN: Type inference failed for: r6v2, types: [j$.util.concurrent.ConcurrentHashMap] */
-    /* JADX WARN: Type inference failed for: r7v6, types: [eq3] */
+    /* JADX WARN: Type inference failed for: r7v6, types: [dq3] */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -64,7 +64,7 @@ public final /* synthetic */ class ew2 implements Runnable {
                 final byte b = this.b;
                 final ArrayList arrayList4 = (ArrayList) this.e;
                 pw2Var.getMessagesController().j4(arrayList3, b == 1);
-                final gl6 gl6Var = new gl6();
+                final fl6 fl6Var = new fl6();
                 final boolean isEmpty = arrayList4.isEmpty();
                 if (b == 2 && !pw2Var.f0.isEmpty()) {
                     int i = 0;
@@ -80,7 +80,7 @@ public final /* synthetic */ class ew2 implements Runnable {
                 for (int i2 = 0; i2 < arrayList4.size(); i2++) {
                     TLRPC.User X1 = pw2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) arrayList4.get(i2)).user_id));
                     if (X1 != null) {
-                        gl6Var.k(X1.id, X1);
+                        fl6Var.k(X1.id, X1);
                     }
                 }
                 Utilities.d.c(new Runnable() { // from class: gw2
@@ -98,7 +98,7 @@ public final /* synthetic */ class ew2 implements Runnable {
                         final pw2 pw2Var2 = pw2.this;
                         ArrayList arrayList6 = pw2Var2.x;
                         if (r11.a) {
-                            ae4.b("done loading contacts");
+                            zd4.b("done loading contacts");
                         }
                         final byte b2 = b;
                         ArrayList arrayList7 = arrayList4;
@@ -115,10 +115,10 @@ public final /* synthetic */ class ew2 implements Runnable {
                             while (i6 < size) {
                                 if (i6 == -1) {
                                     j2 = j3;
-                                    r = ov6.r(j4, pw2Var2.getUserConfig().h);
+                                    r = nv6.r(j4, pw2Var2.getUserConfig().h);
                                 } else {
                                     j2 = j3;
-                                    r = ov6.r(j4, ((TLRPC.TL_contact) arrayList8.get(i6)).user_id);
+                                    r = nv6.r(j4, ((TLRPC.TL_contact) arrayList8.get(i6)).user_id);
                                 }
                                 j4 = r;
                                 i6++;
@@ -151,8 +151,8 @@ public final /* synthetic */ class ew2 implements Runnable {
                             pw2Var2.getMessagesStorage().d1(arrayList7, b2 != 2);
                         }
                         Collator u = pw2.u();
-                        gl6 gl6Var2 = gl6Var;
-                        Collections.sort(arrayList7, new aw2(gl6Var2, u, (byte) 1));
+                        fl6 fl6Var2 = fl6Var;
+                        Collections.sort(arrayList7, new aw2(fl6Var2, u, (byte) 1));
                         ConcurrentHashMap concurrentHashMap2 = new ConcurrentHashMap(20, 1.0f, 2);
                         final HashMap hashMap3 = new HashMap();
                         final HashMap hashMap4 = new HashMap();
@@ -169,7 +169,7 @@ public final /* synthetic */ class ew2 implements Runnable {
                             TLRPC.TL_contact tL_contact2 = (TLRPC.TL_contact) arrayList7.get(i5);
                             boolean z2 = z;
                             ArrayList arrayList11 = arrayList6;
-                            TLRPC.User user = (TLRPC.User) gl6Var2.f(tL_contact2.user_id);
+                            TLRPC.User user = (TLRPC.User) fl6Var2.f(tL_contact2.user_id);
                             if (user == null) {
                                 arrayList5 = arrayList7;
                                 concurrentHashMap = concurrentHashMap2;
@@ -186,7 +186,7 @@ public final /* synthetic */ class ew2 implements Runnable {
                                     i4 = 0;
                                     hashMap.put(user.phone.substring(Math.max(0, r11.length() - 7)), tL_contact2);
                                 }
-                                String k = ogc.k(user, true);
+                                String k = rgc.k(user, true);
                                 concurrentHashMap = concurrentHashMap2;
                                 if (k.length() > 1) {
                                     k = k.substring(i4, 1);
@@ -253,7 +253,7 @@ public final /* synthetic */ class ew2 implements Runnable {
                                 }
                                 Utilities.h.c(new dw2(pw2Var3, new ArrayList(pw2Var3.f0), b4));
                                 pw2Var3.N();
-                                pw2Var3.getNotificationCenter().k(nr7.N, new Object[0]);
+                                pw2Var3.getNotificationCenter().k(or7.N, new Object[0]);
                                 if (b3 == 1 || z4) {
                                     pw2Var3.J(false);
                                 } else {
@@ -277,67 +277,67 @@ public final /* synthetic */ class ew2 implements Runnable {
                 });
                 break;
             case 1:
-                iq5 iq5Var = (iq5) this.c;
+                hq5 hq5Var = (hq5) this.c;
                 String str = (String) this.d;
                 byte b2 = this.b;
                 File file = (File) this.e;
-                ?? r6 = iq5Var.i;
-                HashMap hashMap = iq5Var.g;
-                HashMap hashMap2 = iq5Var.l;
-                gq5 gq5Var = (gq5) hashMap2.get(str);
-                if (gq5Var != null && gq5Var.a != null) {
-                    iq5Var.r(b2, file, gq5Var);
+                ?? r6 = hq5Var.i;
+                HashMap hashMap = hq5Var.g;
+                HashMap hashMap2 = hq5Var.l;
+                fq5 fq5Var = (fq5) hashMap2.get(str);
+                if (fq5Var != null && fq5Var.a != null) {
+                    hq5Var.r(b2, file, fq5Var);
                     hashMap2.remove(str);
                 }
-                wp5 wp5Var = (wp5) hashMap.get(str);
-                if (wp5Var != null) {
-                    ArrayList arrayList5 = wp5Var.v;
+                vp5 vp5Var = (vp5) hashMap.get(str);
+                if (vp5Var != null) {
+                    ArrayList arrayList5 = vp5Var.v;
                     hashMap.remove(str);
-                    iq5Var.h.remove(str);
+                    hq5Var.h.remove(str);
                     ArrayList arrayList6 = new ArrayList();
                     for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                        String str2 = (String) wp5Var.x.get(i3);
-                        String str3 = (String) wp5Var.y.get(i3);
-                        int intValue = ((Integer) wp5Var.z.get(i3)).intValue();
+                        String str2 = (String) vp5Var.x.get(i3);
+                        String str3 = (String) vp5Var.y.get(i3);
+                        int intValue = ((Integer) vp5Var.z.get(i3)).intValue();
                         ImageReceiver imageReceiver = (ImageReceiver) arrayList5.get(i3);
-                        int intValue2 = ((Integer) wp5Var.w.get(i3)).intValue();
-                        wp5 wp5Var2 = (wp5) r6.get(str2);
-                        if (wp5Var2 == null) {
-                            wp5Var2 = new wp5(iq5Var);
-                            wp5Var2.a = wp5Var.a;
-                            wp5Var2.h = wp5Var.h;
-                            wp5Var2.o = wp5Var.o;
-                            wp5Var2.p = file;
-                            wp5Var2.j = wp5Var.j;
-                            wp5Var2.c = wp5Var.c;
-                            wp5Var2.d = str2;
-                            wp5Var2.n = wp5Var.n;
-                            wp5Var2.i = wp5Var.i;
-                            wp5Var2.m = intValue;
-                            wp5Var2.g = wp5Var.g;
-                            wp5Var2.r = wp5Var.r;
-                            wp5Var2.u = new xp5(iq5Var, wp5Var2);
-                            wp5Var2.f = str3;
-                            wp5Var2.l = wp5Var.l;
-                            r6.put(str2, wp5Var2);
-                            iq5Var.j.add(iq5.j(str2));
-                            arrayList6.add(wp5Var2.u);
+                        int intValue2 = ((Integer) vp5Var.w.get(i3)).intValue();
+                        vp5 vp5Var2 = (vp5) r6.get(str2);
+                        if (vp5Var2 == null) {
+                            vp5Var2 = new vp5(hq5Var);
+                            vp5Var2.a = vp5Var.a;
+                            vp5Var2.h = vp5Var.h;
+                            vp5Var2.o = vp5Var.o;
+                            vp5Var2.p = file;
+                            vp5Var2.j = vp5Var.j;
+                            vp5Var2.c = vp5Var.c;
+                            vp5Var2.d = str2;
+                            vp5Var2.n = vp5Var.n;
+                            vp5Var2.i = vp5Var.i;
+                            vp5Var2.m = intValue;
+                            vp5Var2.g = vp5Var.g;
+                            vp5Var2.r = vp5Var.r;
+                            vp5Var2.u = new wp5(hq5Var, vp5Var2);
+                            vp5Var2.f = str3;
+                            vp5Var2.l = vp5Var.l;
+                            r6.put(str2, vp5Var2);
+                            hq5Var.j.add(hq5.j(str2));
+                            arrayList6.add(vp5Var2.u);
                         }
-                        wp5Var2.a(imageReceiver, str2, str3, intValue, intValue2);
+                        vp5Var2.a(imageReceiver, str2, str3, intValue, intValue2);
                     }
                     for (int i4 = 0; i4 < arrayList6.size(); i4++) {
-                        xp5 xp5Var = (xp5) arrayList6.get(i4);
-                        wp5 wp5Var3 = xp5Var.c;
-                        if (wp5Var3.m == 1) {
-                            iq5Var.q.c(xp5Var);
+                        wp5 wp5Var = (wp5) arrayList6.get(i4);
+                        vp5 vp5Var3 = wp5Var.c;
+                        if (vp5Var3.m == 1) {
+                            hq5Var.q.c(wp5Var);
                         } else {
-                            wx2 wx2Var = iq5Var.p;
-                            boolean z = wp5Var3.a;
+                            wx2 wx2Var = hq5Var.p;
+                            boolean z = vp5Var3.a;
                             if (!z) {
                                 wx2Var.getClass();
-                                xp5Var = new eq3(z ? 1 : 0, xp5Var);
+                                wp5Var = new dq3(z ? 1 : 0, wp5Var);
                             }
-                            ((dq3) wx2Var.b).execute(xp5Var);
+                            ((cq3) wx2Var.b).execute(wp5Var);
                         }
                     }
                     break;
@@ -363,7 +363,7 @@ public final /* synthetic */ class ew2 implements Runnable {
                     }
                     NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = new NotificationsCustomSettingsActivity(b3, arrayList7, arrayList2, false);
                     notificationsCustomSettingsActivity.H = true;
-                    notificationsCustomSettingsActivity.p0(false);
+                    notificationsCustomSettingsActivity.q0(false);
                     r1.u(notificationsCustomSettingsActivity, false);
                     if ("show".equalsIgnoreCase(str4)) {
                         r1.x("showRow");
@@ -415,7 +415,7 @@ public final /* synthetic */ class ew2 implements Runnable {
                 arrayList2 = null;
                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity2 = new NotificationsCustomSettingsActivity(b3, arrayList7, arrayList2, false);
                 notificationsCustomSettingsActivity2.H = true;
-                notificationsCustomSettingsActivity2.p0(false);
+                notificationsCustomSettingsActivity2.q0(false);
                 r1.u(notificationsCustomSettingsActivity2, false);
                 if ("show".equalsIgnoreCase(str4)) {
                 }

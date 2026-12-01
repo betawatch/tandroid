@@ -1,69 +1,44 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rz4 implements z94, h15, mi0 {
-    public final /* synthetic */ n05 a;
+public final /* synthetic */ class rz4 implements vhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m05 b;
 
-    public /* synthetic */ rz4(n05 n05Var) {
-        this.a = n05Var;
+    public /* synthetic */ rz4(m05 m05Var, byte b) {
+        this.a = b;
+        this.b = m05Var;
     }
 
-    @Override // mi0
-    public final void b(ri0 ri0Var, List list) {
-        int i;
-        n05 n05Var = this.a;
-        ArrayList arrayList = n05Var.c2;
-        Iterator it = list.iterator();
-        long j = 0;
-        while (true) {
-            i = 0;
-            if (!it.hasNext()) {
+    @Override // vhc
+    public final void a(Object obj) {
+        byte b = this.a;
+        m05 m05Var = this.b;
+        switch (b) {
+            case 0:
+                m05Var.q2.setTitleMinSideInset(gl.M(6.0f) + ((Integer) obj).intValue());
                 break;
-            }
-            ot8 ot8Var = (ot8) it.next();
-            int size = arrayList.size();
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ez4 ez4Var = (ez4) obj;
-                    if (ez4Var.h() != null && ez4Var.h().equals(ot8Var.c)) {
-                        ez4Var.h = ot8Var;
-                        if (ez4Var.f() > j) {
-                            j = ez4Var.f();
+            default:
+                List list = (List) obj;
+                if (m05Var.getContext() != null && !m05Var.I) {
+                    ArrayList c = zn0.c(1, list);
+                    m05Var.Q1 = c;
+                    List d = zn0.d(c);
+                    m05Var.Q1 = d;
+                    if (!((ArrayList) d).isEmpty()) {
+                        m05Var.W0();
+                        qec qecVar = m05Var.P1;
+                        if (qecVar != null) {
+                            qecVar.O(true);
+                            break;
                         }
                     }
                 }
-            }
+                break;
         }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            ((ez4) obj2).g = j;
-        }
-        gl.d3(new ql4(n05Var, (byte) 17));
-    }
-
-    @Override // h15
-    public final int g() {
-        return ctb.v0(ctb.b6, this.a.H0);
-    }
-
-    @Override // z94
-    public final void v(int i, float f, float f2, aa4 aa4Var) {
-        kqa kqaVar = this.a.q2;
-        if (kqaVar != null) {
-            kqaVar.setTitlesAlpha(f);
-        }
-    }
-
-    @Override // z94
-    public final void D(float f, int i) {
     }
 }

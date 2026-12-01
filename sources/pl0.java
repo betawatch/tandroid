@@ -9,9 +9,9 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class pl0 extends ezd {
+public final class pl0 extends fzd {
     public final Paint a;
     public final Paint b;
     public final Matrix c;
@@ -29,13 +29,13 @@ public final class pl0 extends ezd {
         paint.setFilterBitmap(true);
     }
 
-    @Override // ezd
-    public final void b(Canvas canvas, c25 c25Var) {
-        d25 d25Var = (d25) ul0.w(c25Var);
+    @Override // fzd
+    public final void b(Canvas canvas, b25 b25Var) {
+        c25 c25Var = (c25) ul0.w(b25Var);
         ul0 ul0Var = this.f;
         tl0 tl0Var = ul0Var.S;
         int i = ul0Var.c;
-        Bitmap bitmap = d25Var.d;
+        Bitmap bitmap = c25Var.d;
         Object obj = this.d.get();
         Paint paint = this.a;
         if (bitmap != obj) {
@@ -54,7 +54,7 @@ public final class pl0 extends ezd {
             ul0Var.e0.c(canvas, 0);
         }
         if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix matrix = d25Var.b;
+            Matrix matrix = c25Var.b;
             Matrix matrix2 = this.c;
             matrix2.set(matrix);
             matrix2.postTranslate(-ul0Var.d, -ul0Var.e);
@@ -62,7 +62,7 @@ public final class pl0 extends ezd {
             paint.setAlpha(i);
             tl0Var.c(canvas, paint);
         }
-        int p1 = ctb.p1(i / 255.0f, ul0Var.y);
+        int p1 = etb.p1(i / 255.0f, ul0Var.y);
         if (Color.alpha(p1) > 0) {
             Paint paint2 = this.b;
             paint2.setColor(p1);

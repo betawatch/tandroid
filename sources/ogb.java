@@ -1,41 +1,65 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class ogb extends pgb {
-    public final /* synthetic */ th3 g;
-    public final /* synthetic */ float h;
+public final class ogb extends qgb {
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ Object h;
 
-    public ogb(th3 th3Var, float f) {
-        this.g = th3Var;
-        this.h = f;
+    public /* synthetic */ ogb(Object obj, byte b) {
+        this.g = b;
+        this.h = obj;
     }
 
-    @Override // pgb
-    public final void a(Canvas canvas, float f) {
-        float pow = (float) Math.pow(f, 16.0d);
-        th3 th3Var = this.g;
-        float f2 = this.h;
-        th3Var.c(canvas, f2, f2, pow);
-    }
-
-    @Override // pgb
+    @Override // qgb
     public final void e() {
-        th3 th3Var = this.g;
-        th3Var.post(new sh3(th3Var, (byte) 1));
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                bv8 bv8Var = (bv8) obj;
+                bv8Var.R = false;
+                bv8Var.invalidate();
+                break;
+            case 1:
+                ya8 w = ((ohb) obj).w();
+                if (w != null) {
+                    w.c0(true);
+                    break;
+                }
+                break;
+            default:
+                ne0 ne0Var = (ne0) obj;
+                ne0Var.post(new pbb(ne0Var, (byte) 12));
+                break;
+        }
     }
 
-    @Override // pgb
+    @Override // qgb
     public final void f(boolean z) {
-        th3 th3Var = this.g;
-        th3Var.x = true;
-        th3Var.invalidate();
-        if (z) {
-            th3Var.getLocationInWindow(new int[2]);
-            LaunchActivity.a0((th3Var.getWidth() / 2.0f) + r5[0], (th3Var.getHeight() / 2.0f) + r5[1], 1.0f);
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                bv8 bv8Var = (bv8) obj;
+                bv8Var.R = true;
+                bv8Var.invalidate();
+                break;
+            case 1:
+                ya8 w = ((ohb) obj).w();
+                if (w != null) {
+                    w.c0(false);
+                }
+                da8 da8Var = this.f;
+                if (da8Var != null) {
+                    da8Var.setTranslationX(0.0f);
+                    this.f.setTranslationY(0.0f);
+                    break;
+                }
+                break;
+            default:
+                ((ne0) obj).setVisibility(0);
+                break;
         }
     }
 }

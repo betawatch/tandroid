@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wme implements gv7 {
-    public static final wme a = new wme();
-
-    static {
-        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class wme {
+    public static t83 a(pg9 pg9Var, String str, f79 f79Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = a8f.d(str, f79Var.c);
+        long j = f79Var.a;
+        long j2 = f79Var.b;
+        String a = pg9Var.a();
+        if (a == null) {
+            a = a8f.d(((hh0) pg9Var.b.get(0)).a, f79Var.c).toString();
         }
-        throw null;
+        String str2 = a;
+        y1f.l(d, "The uri must be set.");
+        return new t83(d, 1, null, ie9.h, j, j2, str2, i);
     }
 }

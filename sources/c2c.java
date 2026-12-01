@@ -1,161 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class c2c extends sb9 {
-    public int c;
-    public boolean d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public final /* synthetic */ f2c r;
+public final class c2c extends n7 {
+    public boolean a = false;
+    public final /* synthetic */ h2c b;
 
-    public c2c(f2c f2cVar) {
-        this.r = f2cVar;
+    public c2c(h2c h2cVar) {
+        this.b = h2cVar;
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
-        return yc9Var.b() >= this.f && yc9Var.b() < this.h;
+    @Override // n7
+    public final void h() {
+        h2c h2cVar = this.b;
+        byte b = 0;
+        if (h2cVar.a.getVisibility() != 0) {
+            h2cVar.a.setVisibility(0);
+            h2cVar.a.setAlpha(0.0f);
+        }
+        h2cVar.r.setVisibility(8);
+        h2cVar.d.f();
+        h2cVar.a.animate().alpha(1.0f).setDuration(150L).setListener(null).start();
+        h2cVar.s.animate().alpha(0.0f).setDuration(150L).setListener(new b2c(this, b)).start();
+        this.a = false;
     }
 
-    public final void E() {
-        this.e = -1;
-        this.f = -1;
-        this.h = -1;
-        this.n = -1;
-        this.c = 2;
-        this.d = true;
-        ArrayList arrayList = this.r.f;
-        if (arrayList.isEmpty()) {
+    @Override // n7
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        String obj = editTextBoldCursor.getText().toString();
+        g2c g2cVar = this.b.e;
+        if (g2cVar.e != null) {
+            Utilities.g.a(g2cVar.e);
+            g2cVar.e = null;
+        }
+        byte b = 0;
+        byte b2 = 1;
+        if (TextUtils.isEmpty(obj)) {
+            g2cVar.c.clear();
+            g2cVar.d.clear();
+            g2cVar.f();
+            g2cVar.h.r.setVisibility(8);
+        } else {
+            int i = g2cVar.f + 1;
+            g2cVar.f = i;
+            zp3 zp3Var = Utilities.g;
+            f2c f2cVar = new f2c(g2cVar, obj, i, b);
+            g2cVar.e = f2cVar;
+            zp3Var.d(f2cVar, 300L);
+        }
+        if (this.a || TextUtils.isEmpty(obj)) {
+            if (this.a && TextUtils.isEmpty(obj)) {
+                h();
+                return;
+            }
             return;
         }
-        int i = this.c;
-        int i2 = i + 1;
-        this.e = i;
-        int i3 = i + 2;
-        this.c = i3;
-        this.f = i2;
-        int size = (arrayList.size() - 1) + i3;
-        this.h = size;
-        this.c = size + 1;
-        this.n = size;
-    }
-
-    @Override // bc9
-    public final int b() {
-        return this.c;
-    }
-
-    @Override // bc9
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
+        if (this.b.s.getVisibility() != 0) {
+            this.b.s.setVisibility(0);
+            this.b.s.setAlpha(0.0f);
         }
-        if (i == this.d) {
-            return 2;
-        }
-        if (i == this.e) {
-            return 3;
-        }
-        return i == this.n ? 5 : 4;
-    }
-
-    @Override // bc9
-    public final void f() {
-        E();
-        super.f();
-    }
-
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
-        View view = yc9Var.a;
-        int i2 = this.e;
-        f2c f2cVar = this.r;
-        if (i < i2 || i2 <= 0) {
-            view.setAlpha(1.0f);
-        } else {
-            view.setAlpha(f2cVar.F);
-        }
-        if (d(i) == 4) {
-            bg5 bg5Var = (bg5) view;
-            TLRPC.Chat chat = (TLRPC.Chat) f2cVar.f.get(i - this.f);
-            bg5Var.e(chat, chat.title, (String) f2cVar.h.get(i - this.f), i != this.h - 1);
-            bg5Var.c(f2cVar.x.contains(Long.valueOf(chat.id)), false);
-        }
-    }
-
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        if (i == 1) {
-            Context context = viewGroup.getContext();
-            g2c g2cVar = new g2c(context);
-            ImageView imageView = new ImageView(context);
-            int i2 = ctb.m9;
-            aub.s(imageView, i2, null, PorterDuff.Mode.MULTIPLY);
-            TextView textView = new TextView(context);
-            of4.x(textView, i2, null, 1, 20.0f);
-            textView.setGravity(17);
-            g2cVar.addView(textView, uxe.d(-1, -2.0f, 51, 52.0f, 75.0f, 52.0f, 0.0f));
-            TextView textView2 = new TextView(context);
-            g2cVar.a = textView2;
-            aub.X(textView2, ctb.g9, null);
-            textView2.setTextSize(1, 14.0f);
-            textView2.setGravity(17);
-            g2cVar.addView(textView2, uxe.d(-1, -2.0f, 51, 36.0f, 110.0f, 36.0f, 0.0f));
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setColor(-1);
-            textPaint.setTextSize(gl.M(12.0f));
-            textPaint.setTypeface(gl.o());
-            o81 o81Var = new o81(context, new Paint(1), textPaint);
-            o81Var.setWillNotDraw(false);
-            o81Var.addView(imageView, uxe.e(-2, -2, 1));
-            g2cVar.addView(o81Var, uxe.d(-2, -2.0f, 49, 0.0f, 12.0f, 0.0f, 6.0f));
-            textView.setText(ve6.M0(2131743686, null));
-            imageView.setImageResource(R.drawable.groups_limit1);
-            f2c f2cVar = this.r;
-            f2cVar.y = g2cVar;
-            int i3 = f2cVar.H;
-            f2cVar.y.setMessageText(i3 == 0 ? ve6.M0(2131743683, null) : i3 == 1 ? ve6.M0(2131743684, null) : ve6.M0(2131743685, null));
-            kc9 kc9Var = new kc9(-1, -2);
-            ((ViewGroup.MarginLayoutParams) kc9Var).bottomMargin = gl.M(16.0f);
-            ((ViewGroup.MarginLayoutParams) kc9Var).topMargin = gl.M(23.0f);
-            f2cVar.y.setLayoutParams(kc9Var);
-            view = g2cVar;
-        } else if (i == 2) {
-            oha ohaVar = new oha(viewGroup.getContext(), (mm9) null);
-            Drawable W0 = ctb.W0(viewGroup.getContext(), R.drawable.greydivider, ctb.b7);
-            int i4 = ctb.a7;
-            ColorDrawable colorDrawable = new ColorDrawable(ctb.w0(null, i4, false));
-            co2 co2Var = new co2(colorDrawable, W0);
-            co2Var.x = true;
-            ohaVar.setBackground(co2Var);
-            aub.x(ohaVar, colorDrawable, i4, null, PorterDuff.Mode.SRC_IN);
-            view = ohaVar;
-        } else if (i != 3) {
-            view = i != 5 ? new bg5(viewGroup.getContext(), 1, 0, false) : new c44(viewGroup.getContext(), gl.M(12.0f));
-        } else {
-            mi5 mi5Var = new mi5(viewGroup.getContext(), ctb.L6, 21, 8, false, null);
-            mi5Var.setHeight(54);
-            mi5Var.setText(ve6.M0(2131748956, null));
-            view = mi5Var;
-        }
-        return new db9(view);
+        this.b.a.animate().alpha(0.0f).setDuration(150L).setListener(new b2c(this, b2)).start();
+        this.b.e.d.clear();
+        this.b.e.c.clear();
+        this.b.e.f();
+        this.b.s.animate().setListener(null).alpha(1.0f).setDuration(150L).start();
+        this.a = true;
     }
 }

@@ -31,7 +31,7 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.o;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qt implements Runnable {
     public final /* synthetic */ byte a;
@@ -54,19 +54,19 @@ public final /* synthetic */ class qt implements Runnable {
         this.n = tL_error;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:129:0x038d, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:129:0x038f, code lost:
     
         if (r12.chat.has_geo != false) goto L112;
      */
-    /* JADX WARN: Removed duplicated region for block: B:159:0x0489  */
-    /* JADX WARN: Removed duplicated region for block: B:161:0x0493  */
+    /* JADX WARN: Removed duplicated region for block: B:159:0x048b  */
+    /* JADX WARN: Removed duplicated region for block: B:161:0x0495  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
         c cVar;
-        ni8 ni8Var;
+        oi8 oi8Var;
         String h;
         JSONObject jSONObject;
         TL_wallet.tonConnectSession tonconnectsession;
@@ -74,7 +74,7 @@ public final /* synthetic */ class qt implements Runnable {
         p pVar;
         p31 b0;
         int i;
-        uj5 uj5Var;
+        tj5 tj5Var;
         LaunchActivity launchActivity;
         int i2;
         byte b = this.a;
@@ -161,7 +161,7 @@ public final /* synthetic */ class qt implements Runnable {
                     cw0.t(i3, yv0Var, aw0Var, "custom_method_invoked", jSONObject2);
                     break;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     cw0Var.Y(null);
                     return;
                 }
@@ -170,15 +170,15 @@ public final /* synthetic */ class qt implements Runnable {
                 hd hdVar = (hd) obj6;
                 Context context = (Context) obj4;
                 TL_phone.exportGroupCallInvite exportgroupcallinvite = (TL_phone.exportGroupCallInvite) obj3;
-                ysb ysbVar = (ysb) obj2;
-                hf5 hf5Var = (hf5) obj;
+                atb atbVar = (atb) obj2;
+                gf5 gf5Var = (gf5) obj;
                 if (tLObject3 instanceof TL_phone.exportedGroupCallInvite) {
                     hdVar.dismiss();
-                    w91.l0(context, this.d, exportgroupcallinvite.call, ((TL_phone.exportedGroupCallInvite) tLObject3).link, ysbVar, true, true);
+                    w91.m0(context, this.d, exportgroupcallinvite.call, ((TL_phone.exportedGroupCallInvite) tLObject3).link, atbVar, true, true);
                 } else {
                     hdVar.dismiss();
                 }
-                gl.d3(hf5Var);
+                gl.d3(gf5Var);
                 break;
             case 3:
                 TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
@@ -186,55 +186,55 @@ public final /* synthetic */ class qt implements Runnable {
                 togglegroupcallsettings.call = inputGroupCall;
                 togglegroupcallsettings.reset_invite_hash = true;
                 int i4 = this.d;
-                ConnectionsManager.getInstance(i4).sendRequest(togglegroupcallsettings, new i91(i4, inputGroupCall, (String[]) obj4, (FrameLayout) obj5, (t96) obj3, (yx0) obj2, (ysb) obj));
+                ConnectionsManager.getInstance(i4).sendRequest(togglegroupcallsettings, new i91(i4, inputGroupCall, (String[]) obj4, (FrameLayout) obj5, (t96) obj3, (yx0) obj2, (atb) obj));
                 break;
             case 4:
                 c cVar2 = (c) obj6;
-                atc atcVar = (atc) obj4;
+                ctc ctcVar = (ctc) obj4;
                 ArrayList arrayList = (ArrayList) obj3;
                 ArrayList arrayList2 = (ArrayList) obj2;
-                usc uscVar = (usc) obj;
+                wsc wscVar = (wsc) obj;
                 ChatActivityEnterView chatActivityEnterView = cVar2.a;
-                ni8 Z5 = chatActivityEnterView.E3.Z5(atcVar, (m25) obj5);
-                if (Z5 == null) {
-                    gl.C2(atcVar);
+                oi8 a6 = chatActivityEnterView.E3.a6(ctcVar, (l25) obj5);
+                if (a6 == null) {
+                    gl.C2(ctcVar);
                     break;
                 } else {
-                    int J0 = chatActivityEnterView.J0(ctb.E8);
+                    int J0 = chatActivityEnterView.J0(etb.E8);
                     int i5 = 0;
                     while (i5 < arrayList.size()) {
-                        wsc wscVar = i5 < arrayList2.size() ? (wsc) arrayList2.get(i5) : null;
-                        if (wscVar == null) {
+                        ysc yscVar = i5 < arrayList2.size() ? (ysc) arrayList2.get(i5) : null;
+                        if (yscVar == null) {
                             Context context2 = chatActivityEnterView.getContext();
                             CharSequence charSequence = (CharSequence) arrayList.get(i5);
                             boolean z = i5 == i3;
-                            q53 q53Var = io3.J0;
-                            Z5.f(new k7(context2, charSequence, null, J0, z), 44, new yd((Object) uscVar, i5, (byte) 22));
+                            q53 q53Var = ho3.J0;
+                            a6.f(new k7(context2, charSequence, null, J0, z), 44, new yd((Object) wscVar, i5, (byte) 22));
                             cVar = cVar2;
-                            ni8Var = Z5;
+                            oi8Var = a6;
                         } else {
                             Context context3 = chatActivityEnterView.getContext();
                             CharSequence charSequence2 = (CharSequence) arrayList.get(i5);
-                            String str3 = wscVar.a;
+                            String str3 = yscVar.a;
                             boolean z2 = i5 == i3;
-                            q53 q53Var2 = io3.J0;
+                            q53 q53Var2 = ho3.J0;
                             k7 k7Var = new k7(context3, charSequence2, str3, J0, z2);
-                            Z5.f(k7Var, 54, null);
+                            a6.f(k7Var, 54, null);
                             cVar = cVar2;
-                            ni8Var = Z5;
-                            k7Var.setOnClickListener(new hf((Object) cVar, (Object) wscVar, J0, (Object) ni8Var, (byte) 2));
+                            oi8Var = a6;
+                            k7Var.setOnClickListener(new hf((Object) cVar, (Object) yscVar, J0, (Object) oi8Var, (byte) 2));
                         }
                         i5++;
-                        Z5 = ni8Var;
+                        a6 = oi8Var;
                         cVar2 = cVar;
                     }
-                    ni8 ni8Var2 = Z5;
-                    ni8Var2.J = new no1(atcVar, (byte) 17);
+                    oi8 oi8Var2 = a6;
+                    oi8Var2.J = new no1(ctcVar, (byte) 17);
                     int[] iArr = new int[2];
                     chatActivityEnterView.getLocationInWindow(iArr);
-                    ni8Var2.F = iArr[1];
-                    ni8Var2.H = gl.M(316.0f);
-                    ni8Var2.m();
+                    oi8Var2.F = iArr[1];
+                    oi8Var2.H = gl.M(316.0f);
+                    oi8Var2.m();
                     break;
                 }
             case 5:
@@ -253,15 +253,15 @@ public final /* synthetic */ class qt implements Runnable {
                 }
                 break;
             case 6:
-                y75 y75Var = (y75) obj6;
-                u75 u75Var = (u75) obj4;
+                x75 x75Var = (x75) obj6;
+                t75 t75Var = (t75) obj4;
                 String str4 = (String) obj3;
-                s55 s55Var = (s55) obj2;
-                shc shcVar = (shc) obj;
+                r55 r55Var = (r55) obj2;
+                vhc vhcVar = (vhc) obj;
                 try {
                     JSONObject jSONObject3 = new JSONObject();
-                    String str5 = u75Var.d;
-                    tonconnectsession = u75Var.a;
+                    String str5 = t75Var.d;
+                    tonconnectsession = t75Var.a;
                     JSONObject put2 = jSONObject3.put("id", str5);
                     if (i3 < 0) {
                         put2.put("result", obj5);
@@ -271,17 +271,17 @@ public final /* synthetic */ class qt implements Runnable {
                         }
                         put2.put("error", new JSONObject().put("code", i3).put("message", str4));
                     }
-                    put = new JSONObject().put("body", WalletEngine2.tonConnectCrypto(s55Var, tonconnectsession, u75Var.h, u75Var.g, new JSONObject().put("encrypt", put2)).getString("body")).put("traceId", u75Var.i).put("disconnect", i3 < 0 && "disconnect".equals(u75Var.e));
+                    put = new JSONObject().put("body", WalletEngine2.tonConnectCrypto(r55Var, tonconnectsession, t75Var.h, t75Var.g, new JSONObject().put("encrypt", put2)).getString("body")).put("traceId", t75Var.i).put("disconnect", i3 < 0 && "disconnect".equals(t75Var.e));
                 } catch (Exception e2) {
-                    h = y75.h("encrypt response", e2);
+                    h = x75.h("encrypt response", e2);
                     jSONObject = null;
                 }
-                if (!fg7.s1(y75Var.a).Y3.edit().putString(y75.k(tonconnectsession.id, u75Var.b), put.toString()).commit()) {
+                if (!fg7.s1(x75Var.a).Y3.edit().putString(x75.k(tonconnectsession.id, t75Var.b), put.toString()).commit()) {
                     throw new IllegalStateException("Could not save TON Connect response");
                 }
                 jSONObject = put;
                 h = null;
-                gl.d3(new iz4((Object) y75Var, (Object) jSONObject, (Object) shcVar, (Object) h, (Object) u75Var, (byte) 4));
+                gl.d3(new hz4((Object) x75Var, (Object) jSONObject, (Object) vhcVar, (Object) h, (Object) t75Var, (byte) 4));
                 break;
                 break;
             case 7:
@@ -289,8 +289,8 @@ public final /* synthetic */ class qt implements Runnable {
                 Context context4 = (Context) obj4;
                 TLRPC.User user = (TLRPC.User) obj5;
                 JSONObject jSONObject4 = (JSONObject) obj3;
-                ysb ysbVar2 = (ysb) obj2;
-                j85 j85Var = (j85) obj;
+                atb atbVar2 = (atb) obj2;
+                i85 i85Var = (i85) obj;
                 if (!zArr[0]) {
                     zArr[0] = true;
                     int i6 = this.d;
@@ -298,32 +298,32 @@ public final /* synthetic */ class qt implements Runnable {
                     String y = D.y();
                     byte[] E = D.E();
                     if (y == null || E == null || D.b == null) {
-                        p31.c0(ve6.M0(2131742509, null));
-                        j85Var.a();
+                        p31.c0(ue6.M0(2131742507, null));
+                        i85Var.a();
                         break;
                     } else {
                         int currentTime = ConnectionsManager.getInstance(i6).getCurrentTime();
                         try {
                             if ("signData".equals(jSONObject4.optString("method"))) {
                                 JSONObject jSONObject5 = jSONObject4.getJSONObject("payload");
-                                y75.G(y, jSONObject5);
-                                m85.c(context4, i6, user, jSONObject5, y, (byte[]) E.clone(), ysbVar2, j85Var);
+                                x75.G(y, jSONObject5);
+                                l85.c(context4, i6, user, jSONObject5, y, (byte[]) E.clone(), atbVar2, i85Var);
                             } else {
                                 JSONObject jSONObject6 = jSONObject4.getJSONObject("transaction");
-                                y75.I(jSONObject6, y, currentTime);
-                                m85.d(context4, i6, user, new x75(jSONObject6), y, (byte[]) E.clone(), ysbVar2, j85Var);
+                                x75.I(jSONObject6, y, currentTime);
+                                l85.d(context4, i6, user, new w75(jSONObject6), y, (byte[]) E.clone(), atbVar2, i85Var);
                             }
                             break;
                         } catch (Exception e3) {
-                            p31.c0(y75.h("widget call", e3));
-                            j85Var.a();
+                            p31.c0(x75.h("widget call", e3));
+                            i85Var.a();
                             return;
                         }
                     }
                 }
                 break;
             case 8:
-                pe5.a((hd) obj6, (x01) obj4, (TLObject) obj5, this.d, (Activity) obj3, (TLRPC.TL_inputGroupCallSlug) obj2, (TLRPC.TL_error) obj);
+                oe5.a((hd) obj6, (x01) obj4, (TLObject) obj5, this.d, (Activity) obj3, (TLRPC.TL_inputGroupCallSlug) obj2, (TLRPC.TL_error) obj);
                 break;
             case 9:
                 LaunchActivity launchActivity2 = (LaunchActivity) obj6;
@@ -336,7 +336,7 @@ public final /* synthetic */ class qt implements Runnable {
                 if (tLObject5 instanceof TLRPC.User) {
                     TLRPC.User user2 = (TLRPC.User) tLObject5;
                     fg7Var.i4(user2, false, false);
-                    if (ogc.D(user2)) {
+                    if (rgc.D(user2)) {
                         if (x01Var != null) {
                             x01Var.b();
                         }
@@ -352,10 +352,10 @@ public final /* synthetic */ class qt implements Runnable {
                     }
                     StringBuilder sb = new StringBuilder("cant import contact token, err=");
                     sb.append(tL_error2 == null ? null : tL_error2.text);
-                    ae4.d(sb.toString());
+                    zd4.d(sb.toString());
                     e Q = LaunchActivity.Q();
                     if (Q != null) {
-                        nsb.y(null, 2131747857, p31.b0(Q), null);
+                        psb.y(null, 2131747855, p31.b0(Q), null);
                         break;
                     }
                 }
@@ -368,7 +368,7 @@ public final /* synthetic */ class qt implements Runnable {
                 String str8 = (String) obj3;
                 String str9 = LaunchActivity.C1;
                 if (((TLObject) obj5) instanceof TLRPC.TL_boolTrue) {
-                    ov6.d0(i3).H0(false, true, new iz4((Object) launchActivity3, (Object) yk3Var, (Object) eVar, (Object) user3, (Object) str8, (byte) 11));
+                    nv6.d0(i3).H0(false, true, new hz4((Object) launchActivity3, (Object) yk3Var, (Object) eVar, (Object) user3, (Object) str8, (byte) 11));
                     break;
                 }
                 break;
@@ -377,7 +377,7 @@ public final /* synthetic */ class qt implements Runnable {
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj4;
                 TLObject tLObject6 = (TLObject) obj5;
                 TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug = (TLRPC.TL_inputInvoiceSlug) obj2;
-                uj5 uj5Var2 = (uj5) obj;
+                tj5 tj5Var2 = (tj5) obj;
                 String str10 = (String) obj3;
                 String str11 = LaunchActivity.C1;
                 if (tL_error3 != null) {
@@ -385,17 +385,17 @@ public final /* synthetic */ class qt implements Runnable {
                     ArrayList arrayList5 = launchActivity4.e0;
                     if (equalsIgnoreCase) {
                         b0 = p31.b0((e) m00.g(1, arrayList5));
-                        i = 2131747114;
+                        i = 2131747112;
                     } else {
                         b0 = p31.b0((e) m00.g(1, arrayList5));
-                        i = 2131747115;
+                        i = 2131747113;
                     }
-                    nsb.y(null, i, b0, null);
+                    psb.y(null, i, b0, null);
                 } else if (!launchActivity4.isFinishing()) {
                     if (tLObject6 instanceof TLRPC.TL_payments_paymentFormStars) {
-                        m9a m9aVar = launchActivity4.Y0;
+                        n9a n9aVar = launchActivity4.Y0;
                         launchActivity4.Y0 = null;
-                        i2b.v(launchActivity4.P, false).X(null, tL_inputInvoiceSlug, (TLRPC.TL_payments_paymentFormStars) tLObject6, new e36(uj5Var2, c == true ? 1 : 0), new p36(m9aVar, b2));
+                        j2b.v(launchActivity4.P, false).X(null, tL_inputInvoiceSlug, (TLRPC.TL_payments_paymentFormStars) tLObject6, new d36(tj5Var2, c == true ? 1 : 0), new o36(n9aVar, b2));
                         break;
                     } else {
                         if (tLObject6 instanceof TLRPC.PaymentForm) {
@@ -406,20 +406,20 @@ public final /* synthetic */ class qt implements Runnable {
                             pVar = tLObject6 instanceof TLRPC.PaymentReceipt ? new p((TLRPC.PaymentReceipt) tLObject6) : null;
                         }
                         if (pVar != null) {
-                            m9a m9aVar2 = launchActivity4.Y0;
-                            if (m9aVar2 != null) {
+                            n9a n9aVar2 = launchActivity4.Y0;
+                            if (n9aVar2 != null) {
                                 launchActivity4.Y0 = null;
-                                pVar.a1 = new q36(m9aVar2, b2);
+                                pVar.a1 = new p36(n9aVar2, b2);
                             }
                             launchActivity4.t0(pVar);
                         }
                     }
                 }
                 try {
-                    uj5Var2.run();
+                    tj5Var2.run();
                     break;
                 } catch (Exception e4) {
-                    ae4.g(e4, true);
+                    zd4.g(e4, true);
                     return;
                 }
             case 12:
@@ -427,24 +427,24 @@ public final /* synthetic */ class qt implements Runnable {
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj4;
                 TLObject tLObject7 = (TLObject) obj5;
                 hd hdVar2 = (hd) obj2;
-                uj5 uj5Var3 = (uj5) obj;
+                tj5 tj5Var3 = (tj5) obj;
                 String str12 = (String) obj3;
                 String str13 = LaunchActivity.C1;
                 ArrayList arrayList6 = launchActivity5.e0;
                 if (!launchActivity5.isFinishing()) {
                     if (tL_error4 != null) {
-                        uj5Var = uj5Var3;
+                        tj5Var = tj5Var3;
                         launchActivity = launchActivity5;
                         if (tL_error4.text.startsWith("INVITE_HASH_EXPIRED") && LaunchActivity.S() != null) {
                             et2.u(null, 2131748898, p31.b0(LaunchActivity.S()), R.raw.linkbroken, 36);
                         }
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-                        String M0 = ve6.M0(R.string.AppName, null);
+                        String M0 = ue6.M0(R.string.AppName, null);
                         hd hdVar3 = alertDialog$Builder.a;
                         hdVar3.S = M0;
                         if (!tL_error4.text.startsWith("FLOOD_WAIT")) {
                         }
-                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
                         launchActivity.F0(alertDialog$Builder);
                     } else if (launchActivity5.p0 != null) {
                         TLRPC.ChatInvite chatInvite = (TLRPC.ChatInvite) tLObject7;
@@ -470,72 +470,72 @@ public final /* synthetic */ class qt implements Runnable {
                                 boolean[] zArr2 = new boolean[1];
                                 hdVar2.setOnCancelListener(new oo1(zArr2, c2 == true ? 1 : 0));
                                 if (!chatInvite.chat.forum) {
-                                    fg7.s1(i3).r0(-chatInvite.chat.id, 0, new y46(launchActivity5, uj5Var3, zArr2, bundle, chatInvite));
+                                    fg7.s1(i3).r0(-chatInvite.chat.id, 0, new x46(launchActivity5, tj5Var3, zArr2, bundle, chatInvite));
                                     break;
                                 } else {
                                     Bundle bundle2 = new Bundle();
                                     bundle2.putLong("chat_id", chatInvite.chat.id);
-                                    launchActivity5.t0(w4c.F0(launchActivity5, bundle2));
+                                    launchActivity5.t0(y4c.G0(launchActivity5, bundle2));
                                 }
                             }
-                            uj5Var = uj5Var3;
+                            tj5Var = tj5Var3;
                         }
-                        uj5Var = uj5Var3;
+                        tj5Var = tj5Var3;
                         TL_stars.TL_starsSubscriptionPricing tL_starsSubscriptionPricing = chatInvite.subscription_pricing;
                         if (tL_starsSubscriptionPricing == null || chatInvite.can_refulfill_subscription) {
                             e eVar2 = (e) m00.g(1, arrayList6);
-                            eVar2.showDialog(new mz5(launchActivity5, chatInvite, str12, eVar2, eVar2 instanceof ov1 ? ((ov1) eVar2).Da : null));
+                            eVar2.showDialog(new lz5(launchActivity5, chatInvite, str12, eVar2, eVar2 instanceof ov1 ? ((ov1) eVar2).Da : null));
                         } else {
                             long j = tL_starsSubscriptionPricing.amount;
                             fg7.s1(i3).a4(chatInvite.chat, false);
-                            i2b.v(launchActivity5.P, false).i0(str12, chatInvite, new vy((Object) launchActivity5, j, (byte) 3));
+                            j2b.v(launchActivity5.P, false).i0(str12, chatInvite, new vy((Object) launchActivity5, j, (byte) 3));
                         }
                     } else {
-                        uj5Var = uj5Var3;
+                        tj5Var = tj5Var3;
                         launchActivity = launchActivity5;
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(launchActivity);
-                        String M02 = ve6.M0(R.string.AppName, null);
+                        String M02 = ue6.M0(R.string.AppName, null);
                         hd hdVar32 = alertDialog$Builder2.a;
                         hdVar32.S = M02;
                         if (!tL_error4.text.startsWith("FLOOD_WAIT")) {
-                            hdVar32.U = ve6.M0(2131750639, null);
+                            hdVar32.U = ue6.M0(2131750639, null);
                         } else if (tL_error4.text.startsWith("INVITE_HASH_EXPIRED")) {
-                            hdVar32.S = ve6.M0(2131750832, null);
-                            hdVar32.U = ve6.M0(2131748898, null);
+                            hdVar32.S = ue6.M0(2131750832, null);
+                            hdVar32.U = ue6.M0(2131748898, null);
                         } else {
-                            hdVar32.U = ve6.M0(2131748821, null);
+                            hdVar32.U = ue6.M0(2131748821, null);
                         }
-                        alertDialog$Builder2.j(ve6.M0(2131747550, null), null);
+                        alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
                         launchActivity.F0(alertDialog$Builder2);
                     }
                     try {
-                        uj5Var.run();
+                        tj5Var.run();
                         break;
                     } catch (Exception e5) {
-                        ae4.g(e5, true);
+                        zd4.g(e5, true);
                         return;
                     }
                 }
                 break;
             case 13:
-                gk6 gk6Var = (gk6) obj6;
+                fk6 fk6Var = (fk6) obj6;
                 String str14 = (String) obj3;
                 ri0 ri0Var = (ri0) obj4;
                 List list = (List) obj5;
                 String str15 = (String) obj2;
                 String str16 = (String) obj;
-                yk6 yk6Var = gk6Var.w;
-                StringBuilder p = yo8.p("LoginBilling queried \"", str14, "\" product: ");
+                xk6 xk6Var = fk6Var.w;
+                StringBuilder p = zo8.p("LoginBilling queried \"", str14, "\" product: ");
                 p.append(ni0.i(ri0Var.a));
-                ae4.b(p.toString());
+                zd4.b(p.toString());
                 int i7 = ri0Var.a;
                 if (i7 != 0) {
-                    gk6Var.e = "BILLING_".concat(ni0.i(i7));
-                    new p31(yk6Var.a0, null).H(R.raw.error, ve6.a0(null, null, 2131743525, ni0.i(ri0Var.a)));
+                    fk6Var.e = "BILLING_".concat(ni0.i(i7));
+                    new p31(xk6Var.a0, null).H(R.raw.error, ue6.a0(null, null, 2131743523, ni0.i(ri0Var.a)));
                     break;
                 } else if (list != null && !list.isEmpty()) {
-                    ot8 ot8Var = (ot8) list.get(0);
-                    lt8 a = ot8Var.a();
+                    pt8 pt8Var = (pt8) list.get(0);
+                    mt8 a = pt8Var.a();
                     TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = new TLRPC.TL_inputStorePaymentAuthCode();
                     tL_inputStorePaymentAuthCode.currency = a.c;
                     tL_inputStorePaymentAuthCode.amount = (long) (Math.pow(10.0d, ni0.h().g(tL_inputStorePaymentAuthCode.currency)) * (a.b / 1000000.0d));
@@ -543,7 +543,7 @@ public final /* synthetic */ class qt implements Runnable {
                     tL_inputStorePaymentAuthCode.phone_number = str16;
                     int i8 = this.d;
                     tL_inputStorePaymentAuthCode.premium_days = i8;
-                    StringBuilder p2 = yo8.p("LoginBilling found \"", str14, "\" product, with currency=");
+                    StringBuilder p2 = zo8.p("LoginBilling found \"", str14, "\" product, with currency=");
                     p2.append(tL_inputStorePaymentAuthCode.currency);
                     p2.append(" amount=");
                     p2.append(tL_inputStorePaymentAuthCode.amount);
@@ -551,60 +551,59 @@ public final /* synthetic */ class qt implements Runnable {
                     p2.append(str16);
                     p2.append(", phone_code_hash=");
                     p2.append(str15);
-                    ae4.b(p2.toString());
+                    zd4.b(p2.toString());
                     TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLRPC.TL_payments_canPurchaseStore();
                     tL_payments_canPurchaseStore.purpose = tL_inputStorePaymentAuthCode;
-                    i2 = ((e) yk6Var).currentAccount;
-                    ConnectionsManager.getInstance(i2).sendRequest(tL_payments_canPurchaseStore, new i91(gk6Var, a, i8, ot8Var, tL_inputStorePaymentAuthCode, str14, tL_payments_canPurchaseStore, (byte) 3), 10);
+                    i2 = ((e) xk6Var).currentAccount;
+                    ConnectionsManager.getInstance(i2).sendRequest(tL_payments_canPurchaseStore, new i91(fk6Var, a, i8, pt8Var, tL_inputStorePaymentAuthCode, str14, tL_payments_canPurchaseStore, (byte) 3), 10);
                     break;
                 } else {
-                    gk6Var.e = "PRODUCT_NOT_FOUND";
-                    new p31(yk6Var.a0, null).H(R.raw.error, ve6.a0(null, null, 2131743525, "PRODUCT_NOT_FOUND"));
+                    fk6Var.e = "PRODUCT_NOT_FOUND";
+                    new p31(xk6Var.a0, null).H(R.raw.error, ue6.a0(null, null, 2131743523, "PRODUCT_NOT_FOUND"));
                     break;
                 }
-                break;
             case 14:
                 ArrayList arrayList8 = (ArrayList) obj4;
-                gl6 gl6Var = (gl6) obj3;
+                fl6 fl6Var = (fl6) obj3;
                 TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
                 TLObject tLObject8 = (TLObject) obj5;
                 fg7 fg7Var2 = (fg7) obj;
-                w47 w47Var = ((s47) obj6).h;
-                if (w47Var.k0 != 0 && i3 == w47Var.j0 && w47Var.E != null && w47Var.y != null) {
-                    w47Var.W(gl6Var, arrayList8, false);
+                v47 v47Var = ((r47) obj6).h;
+                if (v47Var.k0 != 0 && i3 == v47Var.j0 && v47Var.E != null && v47Var.y != null) {
+                    v47Var.W(fl6Var, arrayList8, false);
                     if (tL_error5 == null) {
                         TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject8;
                         fg7Var2.j4(tL_channels_channelParticipants.users, false);
                         fg7Var2.c4(tL_channels_channelParticipants.chats, false);
-                        w47Var.y.isEmpty();
+                        v47Var.y.isEmpty();
                         if (!tL_channels_channelParticipants.participants.isEmpty()) {
-                            long e6 = bgc.h(w47Var.f).e();
+                            long e6 = dgc.h(v47Var.f).e();
                             for (int i9 = 0; i9 < tL_channels_channelParticipants.participants.size(); i9++) {
-                                long B1 = a87.B1(tL_channels_channelParticipants.participants.get(i9).peer);
-                                if (w47Var.E.h(B1) < 0 && ((B1 != 0 || w47Var.E.h(e6) < 0) && (w47Var.l0 || (B1 != e6 && B1 != 0)))) {
+                                long B1 = z77.B1(tL_channels_channelParticipants.participants.get(i9).peer);
+                                if (v47Var.E.h(B1) < 0 && ((B1 != 0 || v47Var.E.h(e6) < 0) && (v47Var.l0 || (B1 != e6 && B1 != 0)))) {
                                     if (B1 < 0) {
                                         TLRPC.Chat M03 = fg7Var2.M0(Long.valueOf(-B1));
                                         if (M03 == null) {
                                             break;
                                         } else {
-                                            w47Var.y.add(M03);
+                                            v47Var.y.add(M03);
                                         }
                                     } else {
                                         TLRPC.User X1 = fg7Var2.X1(Long.valueOf(B1));
                                         if (X1 == null) {
                                             break;
                                         } else {
-                                            w47Var.y.add(X1);
+                                            v47Var.y.add(X1);
                                         }
                                     }
                                 }
                             }
                         }
                     }
-                    w47Var.f();
-                    w47Var.W.a(!w47Var.y.isEmpty());
+                    v47Var.f();
+                    v47Var.W.a(!v47Var.y.isEmpty());
                 }
-                w47Var.k0 = 0;
+                v47Var.k0 = 0;
                 break;
             case 15:
                 ProfileActivity profileActivity = (ProfileActivity) obj6;
@@ -615,28 +614,28 @@ public final /* synthetic */ class qt implements Runnable {
                 String str18 = (String) obj;
                 RectF rectF = ProfileActivity.Z6;
                 if (profileActivity.getParentActivity() != null) {
-                    ix5 K = ix5.K(profileActivity, view);
+                    hx5 K = hx5.K(profileActivity, view);
                     K.Z(profileActivity.a.Z0(view, false));
                     K.w = false;
-                    K.b(R.drawable.msg_copy, ve6.M0(2131751724, null), new k95((Object) profileActivity, (Object) str17, i3, (byte) 26), false);
-                    K.l(R.drawable.msg_translate, ve6.M0(2131743603, null), new s17(profileActivity, strArr, str18, str17, (byte) 28), zArr3[0]);
+                    K.b(R.drawable.msg_copy, ue6.M0(2131751724, null), new j95((Object) profileActivity, (Object) str17, i3, (byte) 27), false);
+                    K.l(R.drawable.msg_translate, ue6.M0(2131743601, null), new r17(profileActivity, strArr, str18, str17, (byte) 28), zArr3[0]);
                     K.c0();
                     break;
                 }
                 break;
             case 16:
                 StringBuilder sb2 = new StringBuilder();
-                sw6.v(sb2, fg7.s1(i3).N2, "/", (String) obj3, "/c/");
+                rw6.v(sb2, fg7.s1(i3).N2, "/", (String) obj3, "/c/");
                 sb2.append(((TL_stars.TL_starGiftCollection) obj4).collection_id);
                 String sb3 = sb2.toString();
-                new gy8((bla) obj6, (Context) obj5, sb3, sb3, (ysb) obj2, (e) obj).show();
+                new hy8((cla) obj6, (Context) obj5, sb3, sb3, (atb) obj2, (e) obj).show();
                 break;
             case 17:
-                nca ncaVar = (nca) obj6;
+                oca ocaVar = (oca) obj6;
                 TLObject tLObject9 = (TLObject) obj5;
                 TLRPC.InputFile inputFile = (TLRPC.InputFile) obj4;
                 TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = (TLRPC.TL_inputMediaUploadedDocument) obj2;
-                yba ybaVar = (yba) obj;
+                aca acaVar = (aca) obj;
                 String str19 = (String) obj3;
                 if (tLObject9 instanceof TLRPC.TL_messageMediaDocument) {
                     TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
@@ -653,24 +652,24 @@ public final /* synthetic */ class qt implements Runnable {
                     if (bArr == null) {
                         tL_inputDocument.file_reference = new byte[0];
                     }
-                    TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia = (TLRPC.TL_messages_sendMultiMedia) ybaVar.c;
+                    TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia = (TLRPC.TL_messages_sendMultiMedia) acaVar.c;
                     if (i3 >= 0 && i3 < tL_messages_sendMultiMedia.multi_media.size()) {
                         tL_messages_sendMultiMedia.multi_media.get(i3).media = tL_inputMediaUploadedPhoto;
                     }
-                    ArrayList arrayList9 = ybaVar.A;
+                    ArrayList arrayList9 = acaVar.A;
                     if (arrayList9 != null && i3 >= 0 && i3 < arrayList9.size()) {
-                        ybaVar.A.set(i3, tL_inputMediaUploadedPhoto);
+                        acaVar.A.set(i3, tL_inputMediaUploadedPhoto);
                     }
-                    ybaVar.j = null;
-                    ybaVar.i = null;
-                    HashMap hashMap = ybaVar.E;
+                    acaVar.j = null;
+                    acaVar.i = null;
+                    HashMap hashMap = acaVar.E;
                     if (hashMap != null) {
                         hashMap.remove(str19 + "_ct");
                     }
-                    ncaVar.z0(ybaVar, tL_inputMediaUploadedPhoto, null, str19);
+                    ocaVar.z0(acaVar, tL_inputMediaUploadedPhoto, null, str19);
                     break;
                 } else {
-                    ybaVar.c();
+                    acaVar.c();
                     break;
                 }
                 break;
@@ -682,15 +681,15 @@ public final /* synthetic */ class qt implements Runnable {
                 ((hd) obj6).dismiss();
                 if (tLObject10 instanceof TLRPC.TL_messages_stickerSet) {
                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject10;
-                    ov6.d0(i3).M1(tL_messages_stickerSet, true);
-                    if (!ov6.d0(i3).D0(tL_messages_stickerSet.set.id, true)) {
-                        ov6.d0(i3).i2(null, tLObject10, 2, null, false, false);
+                    nv6.d0(i3).M1(tL_messages_stickerSet, true);
+                    if (!nv6.d0(i3).D0(tL_messages_stickerSet.set.id, true)) {
+                        nv6.d0(i3).i2(null, tLObject10, 2, null, false, false);
                     }
-                    gl.e3(new y1b(tLObject10, document2), 250L);
+                    gl.e3(new w1b((Object) tLObject10, (Object) document2, (byte) 8), 250L);
                     break;
                 } else if (tL_error6 != null) {
-                    if (ve4.r(tL_error6.text)) {
-                        ve4.n(i3).u(new Object[]{tL_stickers_addStickerToSet}, obj2);
+                    if (ue4.r(tL_error6.text)) {
+                        ue4.n(i3).u(new Object[]{tL_stickers_addStickerToSet}, obj2);
                         break;
                     } else {
                         p31.e0(tL_error6);
@@ -723,9 +722,9 @@ public final /* synthetic */ class qt implements Runnable {
         this.n = aw0Var;
     }
 
-    public /* synthetic */ qt(gk6 gk6Var, String str, ri0 ri0Var, List list, String str2, String str3, int i) {
+    public /* synthetic */ qt(fk6 fk6Var, String str, ri0 ri0Var, List list, String str2, String str3, int i) {
         this.a = (byte) 13;
-        this.e = gk6Var;
+        this.e = fk6Var;
         this.b = str;
         this.f = ri0Var;
         this.c = list;
@@ -734,20 +733,20 @@ public final /* synthetic */ class qt implements Runnable {
         this.d = i;
     }
 
-    public /* synthetic */ qt(s47 s47Var, int i, ArrayList arrayList, gl6 gl6Var, TLRPC.TL_error tL_error, TLObject tLObject, fg7 fg7Var) {
+    public /* synthetic */ qt(r47 r47Var, int i, ArrayList arrayList, fl6 fl6Var, TLRPC.TL_error tL_error, TLObject tLObject, fg7 fg7Var) {
         this.a = (byte) 14;
-        this.e = s47Var;
+        this.e = r47Var;
         this.d = i;
         this.f = arrayList;
-        this.b = gl6Var;
+        this.b = fl6Var;
         this.h = tL_error;
         this.c = tLObject;
         this.n = fg7Var;
     }
 
-    public /* synthetic */ qt(jr7 jr7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
+    public /* synthetic */ qt(kr7 kr7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
         this.a = b;
-        this.e = jr7Var;
+        this.e = kr7Var;
         this.c = tLObject;
         this.f = obj;
         this.h = tLObject2;
@@ -756,14 +755,14 @@ public final /* synthetic */ class qt implements Runnable {
         this.b = str;
     }
 
-    public /* synthetic */ qt(bla blaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, ysb ysbVar, e eVar) {
+    public /* synthetic */ qt(cla claVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, atb atbVar, e eVar) {
         this.a = (byte) 16;
-        this.e = blaVar;
+        this.e = claVar;
         this.d = i;
         this.b = str;
         this.f = tL_starGiftCollection;
         this.c = context;
-        this.h = ysbVar;
+        this.h = atbVar;
         this.n = eVar;
     }
 
@@ -789,15 +788,15 @@ public final /* synthetic */ class qt implements Runnable {
         this.n = obj6;
     }
 
-    public /* synthetic */ qt(TLObject tLObject, hd hdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, ysb ysbVar, hf5 hf5Var) {
+    public /* synthetic */ qt(TLObject tLObject, hd hdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, atb atbVar, gf5 gf5Var) {
         this.a = (byte) 2;
         this.c = tLObject;
         this.e = hdVar;
         this.f = context;
         this.d = i;
         this.b = exportgroupcallinvite;
-        this.h = ysbVar;
-        this.n = hf5Var;
+        this.h = atbVar;
+        this.n = gf5Var;
     }
 
     public /* synthetic */ qt(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, co1 co1Var) {
@@ -811,15 +810,15 @@ public final /* synthetic */ class qt implements Runnable {
         this.n = co1Var;
     }
 
-    public /* synthetic */ qt(c cVar, atc atcVar, m25 m25Var, ArrayList arrayList, ArrayList arrayList2, int i, usc uscVar) {
+    public /* synthetic */ qt(c cVar, ctc ctcVar, l25 l25Var, ArrayList arrayList, ArrayList arrayList2, int i, wsc wscVar) {
         this.a = (byte) 4;
         this.e = cVar;
-        this.f = atcVar;
-        this.c = m25Var;
+        this.f = ctcVar;
+        this.c = l25Var;
         this.b = arrayList;
         this.h = arrayList2;
         this.d = i;
-        this.n = uscVar;
+        this.n = wscVar;
     }
 
     public /* synthetic */ qt(LaunchActivity launchActivity, TLObject tLObject, int i, yk3 yk3Var, e eVar, TLRPC.User user, String str) {
@@ -833,24 +832,24 @@ public final /* synthetic */ class qt implements Runnable {
         this.b = str;
     }
 
-    public /* synthetic */ qt(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, hd hdVar, uj5 uj5Var, String str) {
+    public /* synthetic */ qt(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, hd hdVar, tj5 tj5Var, String str) {
         this.a = (byte) 12;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.d = i;
         this.h = hdVar;
-        this.n = uj5Var;
+        this.n = tj5Var;
         this.b = str;
     }
 
-    public /* synthetic */ qt(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, uj5 uj5Var, int i, String str) {
+    public /* synthetic */ qt(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, tj5 tj5Var, int i, String str) {
         this.a = (byte) 11;
         this.e = launchActivity;
         this.f = tL_error;
         this.c = tLObject;
         this.h = tL_inputInvoiceSlug;
-        this.n = uj5Var;
+        this.n = tj5Var;
         this.d = i;
         this.b = str;
     }

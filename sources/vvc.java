@@ -1,60 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class vvc extends FrameLayout implements vsb {
-    public final ysb a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
+public final class vvc extends gdc {
+    public static final /* synthetic */ int b = 0;
 
-    public vvc(Context context, ysb ysbVar) {
-        super(context);
-        this.a = ysbVar;
-        setPadding(gl.M(36.0f), gl.M(8.0f), gl.M(36.0f), gl.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, uxe.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, uxe.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        et2.s(textView, 1, 14.0f);
-        TextView m = yo8.m(linearLayout, textView, uxe.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = m;
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, uxe.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
+    static {
+        gdc.h(new vvc());
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        ((wvc) view).a(hdcVar.k, hdcVar.m, hdcVar.n);
     }
 
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.z6));
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new wvc(context, atbVar);
     }
 
-    @Override // vsb
-    public final void updateColors() {
-        int i = ctb.G6;
-        ysb ysbVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(ctb.v0(i, ysbVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(ctb.v0(i, ysbVar));
-        this.d.setTextColor(ctb.v0(ctb.z6, ysbVar));
+    @Override // gdc
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // gdc
+    public final boolean g() {
+        return true;
     }
 }

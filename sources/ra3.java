@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class ra3 {
     public static final Object[] a = new Object[0];
@@ -96,8 +96,8 @@ public abstract class ra3 {
 
     public static final String d(dy2 dy2Var) {
         Object bj9Var;
-        if (dy2Var instanceof fq3) {
-            return ((fq3) dy2Var).toString();
+        if (dy2Var instanceof eq3) {
+            return ((eq3) dy2Var).toString();
         }
         try {
             bj9Var = dy2Var + '@' + a(dy2Var);

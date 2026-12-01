@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class fh0 implements zk8 {
+public abstract class fh0 implements bl8 {
     public boolean E;
     public boolean F;
-    public z27 H;
+    public y27 H;
     public se3 J;
     public final byte b;
-    public jf9 d;
+    public kf9 d;
     public int e;
-    public wk8 f;
-    public xlb h;
+    public yk8 f;
+    public ylb h;
     public byte n;
-    public tx9 r;
-    public kq4[] s;
+    public ux9 r;
+    public jq4[] s;
     public long w;
     public long x;
     public final Object a = new Object();
     public final jl4 c = new jl4((byte) 3, false);
     public long y = Long.MIN_VALUE;
-    public cxb G = cxb.a;
+    public exb G = exb.a;
     public long I = -9223372036854775807L;
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -30,9 +30,9 @@ public abstract class fh0 implements zk8 {
 
     public final int A(jl4 jl4Var, ya3 ya3Var, int i) {
         boolean z = (i & 1) != 0;
-        tx9 tx9Var = this.r;
-        tx9Var.getClass();
-        int p = tx9Var.p(jl4Var, ya3Var, i);
+        ux9 ux9Var = this.r;
+        ux9Var.getClass();
+        int p = ux9Var.p(jl4Var, ya3Var, i);
         if (p == -4) {
             if (ya3Var.isEndOfStream()) {
                 if (!z) {
@@ -47,13 +47,13 @@ public abstract class fh0 implements zk8 {
                 return p;
             }
         } else if (p == -5) {
-            kq4 kq4Var = (kq4) jl4Var.c;
-            kq4Var.getClass();
-            long j2 = kq4Var.y;
+            jq4 jq4Var = (jq4) jl4Var.c;
+            jq4Var.getClass();
+            long j2 = jq4Var.y;
             if (j2 != Long.MAX_VALUE) {
-                jq4 a = kq4Var.a();
+                iq4 a = jq4Var.a();
                 a.x = j2 + this.w;
-                jl4Var.c = new kq4(a);
+                jl4Var.c = new jq4(a);
             }
         }
         return p;
@@ -61,17 +61,17 @@ public abstract class fh0 implements zk8 {
 
     public abstract void B(long j, long j2);
 
-    public final void C(kq4[] kq4VarArr, tx9 tx9Var, long j, long j2, z27 z27Var) {
-        x1f.p(!this.E);
-        this.r = tx9Var;
-        this.H = z27Var;
+    public final void C(jq4[] jq4VarArr, ux9 ux9Var, long j, long j2, y27 y27Var) {
+        y1f.p(!this.E);
+        this.r = ux9Var;
+        this.H = y27Var;
         J();
         if (this.y == Long.MIN_VALUE) {
             this.y = j;
         }
-        this.s = kq4VarArr;
+        this.s = jq4VarArr;
         this.w = j2;
-        y(kq4VarArr, j, j2, z27Var);
+        y(jq4VarArr, j, j2, y27Var);
     }
 
     public final void D(long j, boolean z, boolean z2) {
@@ -85,13 +85,13 @@ public abstract class fh0 implements zk8 {
     }
 
     public final int F(long j) {
-        tx9 tx9Var = this.r;
-        tx9Var.getClass();
-        return tx9Var.m(j - this.w);
+        ux9 ux9Var = this.r;
+        ux9Var.getClass();
+        return ux9Var.m(j - this.w);
     }
 
-    public int G(kq4 kq4Var) {
-        return "application/x-camera-motion".equals(kq4Var.t) ? sw6.a(4, 0, 0, 0) : sw6.a(0, 0, 0, 0);
+    public int G(jq4 jq4Var) {
+        return "application/x-camera-motion".equals(jq4Var.t) ? rw6.a(4, 0, 0, 0) : rw6.a(0, 0, 0, 0);
     }
 
     public int H() {
@@ -103,23 +103,23 @@ public abstract class fh0 implements zk8 {
     }
 
     public final void J() {
-        z27 z27Var;
-        if (this.G.p() || (z27Var = this.H) == null) {
+        y27 y27Var;
+        if (this.G.p() || (y27Var = this.H) == null) {
             this.I = -9223372036854775807L;
             return;
         }
-        int b = this.G.b(z27Var.a);
+        int b = this.G.b(y27Var.a);
         if (b == -1) {
             this.I = -9223372036854775807L;
             return;
         }
-        this.I = this.G.f(b, new zwb(), false).d;
-        int i = z27Var.b;
+        this.I = this.G.f(b, new bxb(), false).d;
+        int i = y27Var.b;
         if (i != -1) {
-            this.I = da.c.a(i).e[z27Var.c];
+            this.I = da.c.a(i).e[y27Var.c];
             return;
         }
-        int i2 = z27Var.e;
+        int i2 = y27Var.e;
         if (i2 != -1) {
             da.c.a(i2).getClass();
             this.I = 0L;
@@ -131,20 +131,20 @@ public abstract class fh0 implements zk8 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final l74 e(Throwable th, kq4 kq4Var, boolean z, int i) {
+    public final k74 e(Throwable th, jq4 jq4Var, boolean z, int i) {
         int i2;
-        if (kq4Var != null && !this.F) {
+        if (jq4Var != null && !this.F) {
             this.F = true;
             try {
-                i2 = G(kq4Var) & 7;
-            } catch (l74 unused) {
+                i2 = G(jq4Var) & 7;
+            } catch (k74 unused) {
             } finally {
                 this.F = false;
             }
-            return new l74(1, th, i, l(), this.e, kq4Var, kq4Var != null ? 4 : i2, this.H, z);
+            return new k74(1, th, i, l(), this.e, jq4Var, jq4Var != null ? 4 : i2, this.H, z);
         }
         i2 = 4;
-        return new l74(1, th, i, l(), this.e, kq4Var, kq4Var != null ? 4 : i2, this.H, z);
+        return new k74(1, th, i, l(), this.e, jq4Var, jq4Var != null ? 4 : i2, this.H, z);
     }
 
     public long g(long j, long j2) {
@@ -154,7 +154,7 @@ public abstract class fh0 implements zk8 {
         return 10000L;
     }
 
-    public np6 h() {
+    public mp6 h() {
         return null;
     }
 
@@ -178,9 +178,9 @@ public abstract class fh0 implements zk8 {
         if (m()) {
             return this.E;
         }
-        tx9 tx9Var = this.r;
-        tx9Var.getClass();
-        return tx9Var.i();
+        ux9 ux9Var = this.r;
+        ux9Var.getClass();
+        return ux9Var.i();
     }
 
     public abstract void q();
@@ -218,13 +218,13 @@ public abstract class fh0 implements zk8 {
     public void E(float f, float f2) {
     }
 
-    @Override // zk8
+    @Override // bl8
     public void d(int i, Object obj) {
     }
 
     public void r(boolean z, boolean z2) {
     }
 
-    public void y(kq4[] kq4VarArr, long j, long j2, z27 z27Var) {
+    public void y(jq4[] jq4VarArr, long j, long j2, y27 y27Var) {
     }
 }

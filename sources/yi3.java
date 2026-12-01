@@ -4,7 +4,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yi3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,9 +28,9 @@ public final /* synthetic */ class yi3 implements Runnable {
                 yk3 yk3Var = xk3Var.L;
                 uk3 uk3Var = xk3Var.a;
                 if (uk3Var != null && uk3Var.getScrollState() == 0 && xk3Var.a.getChildCount() > 0 && xk3Var.a.getLayoutManager() != null) {
-                    boolean z = xk3Var.s == 0 && yk3Var.x3() && xk3Var.w == 2;
+                    boolean z = xk3Var.s == 0 && yk3Var.y3() && xk3Var.w == 2;
                     float f = yk3Var.O;
-                    b86 b86Var = (b86) xk3Var.a.getLayoutManager();
+                    a86 a86Var = (a86) xk3Var.a.getLayoutManager();
                     View view = null;
                     int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                     int i3 = -1;
@@ -54,7 +54,7 @@ public final /* synthetic */ class yi3 implements Runnable {
                             } else {
                                 i = i3;
                             }
-                            b86Var.g1(i, (int) top);
+                            a86Var.g1(i, (int) top);
                             break;
                         }
                     }

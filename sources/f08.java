@@ -1,71 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class f08 extends tb9 implements jr7 {
-    private Path f3;
-    public su2 g3;
-
-    public f08(Context context) {
-        super(context, null);
-        this.f3 = new Path();
-        setWillNotDraw(false);
-        setLayoutManager(new b86());
-        setAdapter(new e08());
-        setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
-        setClipToPadding(false);
-    }
-
+public final class f08 extends tb9 {
     @Override // tb9
-    public final Integer a1(int i) {
-        return 285212671;
+    public final boolean D(zc9 zc9Var) {
+        return true;
     }
 
-    @Override // jr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.F5) {
-            getAdapter().f();
+    @Override // cc9
+    public final int b() {
+        return e08.a().size();
+    }
+
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
+        uz7 uz7Var = (uz7) zc9Var.a;
+        e08 e08Var = (e08) e08.a().get(i);
+        uz7Var.getClass();
+        uz7Var.setTypeface(e08Var.b());
+        String str = e08Var.c;
+        if (str == null) {
+            str = ue6.N0(e08Var.b);
         }
+        uz7Var.setText(str);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        su2 su2Var = this.g3;
-        if (su2Var != null) {
-            su2Var.accept(this.f3);
-            canvas.save();
-            canvas.clipPath(this.f3);
-        }
-        super.draw(canvas);
-        if (this.g3 != null) {
-            canvas.restore();
-        }
-    }
-
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        nr7.e().b(this, nr7.F5);
-    }
-
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        nr7.e().n(this, nr7.F5);
-    }
-
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, yo8.E(16.0f, gl.M(48.0f) * Math.min(d08.a().size(), 6), TLObject.FLAG_30));
-    }
-
-    public void setMaskProvider(su2 su2Var) {
-        this.g3 = su2Var;
-        invalidate();
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        uz7 uz7Var = new uz7(viewGroup.getContext());
+        uz7Var.setLayoutParams(new lc9(-1, -2));
+        return new eb9(uz7Var);
     }
 }

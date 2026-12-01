@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class ag0 implements dy2, az2, Serializable {
     private final dy2 completion;
@@ -57,15 +57,15 @@ public abstract class ag0 implements dy2, az2, Serializable {
             i = -1;
         }
         int i2 = i >= 0 ? ma3Var.l()[i] : -1;
-        kk7 kk7Var = fld.b;
-        kk7 kk7Var2 = fld.a;
+        kk7 kk7Var = gld.b;
+        kk7 kk7Var2 = gld.a;
         if (kk7Var == null) {
             try {
                 kk7 kk7Var3 = new kk7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
-                fld.b = kk7Var3;
+                gld.b = kk7Var3;
                 kk7Var = kk7Var3;
             } catch (Exception unused2) {
-                fld.b = kk7Var2;
+                gld.b = kk7Var2;
                 kk7Var = kk7Var2;
             }
         }
@@ -85,8 +85,8 @@ public abstract class ag0 implements dy2, az2, Serializable {
     }
 
     public Object invokeSuspend(Object obj) {
-        l3f.b(obj);
-        return jec.a;
+        m3f.b(obj);
+        return lec.a;
     }
 
     /* JADX WARN: Multi-variable type inference failed */

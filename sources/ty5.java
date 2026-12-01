@@ -1,17 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ty5 extends tu4 implements ju4 {
-    public static final ty5 a = new ty5(3, vy5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+public final /* synthetic */ class ty5 extends su4 implements iu4 {
+    public static final ty5 a = new ty5(3, uy5.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-    @Override // ju4
+    @Override // iu4
     public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = vy5.c;
-        ((vy5) obj).getClass();
-        if (obj3 instanceof br2) {
-            throw ((br2) obj3).a;
+        Object v;
+        uy5 uy5Var = (uy5) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
         }
-        return obj3;
+        int i = uy5.c;
+        do {
+            v = uy5Var.v();
+            if (!(v instanceof gs5)) {
+                throw null;
+            }
+        } while (uy5Var.K(v) < 0);
+        fwe.c(uy5Var, true, new py5());
+        throw null;
     }
 }

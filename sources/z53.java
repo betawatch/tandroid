@@ -4,17 +4,17 @@ import android.database.ContentObserver;
 import android.database.Cursor;
 import android.os.Handler;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class z53 extends ContentObserver {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z53(ikb ikbVar) {
+    public z53(jkb jkbVar) {
         super(new Handler());
         this.a = (byte) 0;
-        this.b = ikbVar;
+        this.b = jkbVar;
     }
 
     @Override // android.database.ContentObserver
@@ -32,21 +32,21 @@ public final class z53 extends ContentObserver {
         Cursor cursor;
         switch (this.a) {
             case 0:
-                ikb ikbVar = (ikb) this.b;
-                if (!ikbVar.b || (cursor = ikbVar.c) == null || cursor.isClosed()) {
+                jkb jkbVar = (jkb) this.b;
+                if (!jkbVar.b || (cursor = jkbVar.c) == null || cursor.isClosed()) {
                     return;
                 }
-                ikbVar.a = ikbVar.c.requery();
+                jkbVar.a = jkbVar.c.requery();
                 return;
             case 1:
-                gl.d3(new ql4(this, (byte) 12));
+                gl.d3(new lj4(this, (byte) 14));
                 return;
             default:
-                agd agdVar = (agd) this.b;
-                synchronized (agdVar.d) {
-                    agdVar.e = null;
+                bgd bgdVar = (bgd) this.b;
+                synchronized (bgdVar.d) {
+                    bgdVar.e = null;
                 }
-                ((agd) this.b).b();
+                ((bgd) this.b).b();
                 return;
         }
     }

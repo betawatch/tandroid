@@ -41,7 +41,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener {
     public String A1;
@@ -65,13 +65,13 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
     public int S1;
     public boolean T1;
     public final LinearLayout h1;
-    public final qy7 i1;
-    public final qy7 j1;
+    public final ry7 i1;
+    public final ry7 j1;
     public final FrameLayout k1;
     public final View l1;
     public final o51 m1;
-    public final qy7 n1;
-    public final ry7 o1;
+    public final ry7 n1;
+    public final sy7 o1;
     public final t96 p1;
     public final ArrayList q1;
     public final HashMap r1;
@@ -119,20 +119,20 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         final byte b2 = 0;
         linearLayout.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
         this.h1.setOrientation(1);
-        scrollView.addView(this.h1, uxe.x(-1, -2, 51));
+        scrollView.addView(this.h1, vxe.x(-1, -2, 51));
         this.h1.setOnTouchListener(new q02((byte) 14));
         FrameLayout frameLayout = new FrameLayout(context2);
-        this.h1.addView(frameLayout, uxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        qy7 qy7Var = new qy7(context2);
-        this.i1 = qy7Var;
-        qy7Var.getEditText().setInputType(49152);
+        this.h1.addView(frameLayout, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        ry7 ry7Var = new ry7(context2);
+        this.i1 = ry7Var;
+        ry7Var.getEditText().setInputType(49152);
         this.i1.getEditText().setImeOptions(5);
-        this.i1.setHint(ve6.M0(2131750646, null));
+        this.i1.setHint(ue6.M0(2131750646, null));
         if (this.z1 != null) {
             this.i1.getEditText().setText(this.z1);
             this.z1 = null;
         }
-        frameLayout.addView(this.i1, uxe.d(-1, 58.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(this.i1, vxe.d(-1, 58.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         this.i1.getEditText().setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: zo7
             public final /* synthetic */ ep7 b;
 
@@ -186,17 +186,17 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                 return true;
             }
         });
-        qy7 qy7Var2 = new qy7(context2);
-        this.j1 = qy7Var2;
-        qy7Var2.setBackground(null);
+        ry7 ry7Var2 = new ry7(context2);
+        this.j1 = ry7Var2;
+        ry7Var2.setBackground(null);
         this.j1.getEditText().setInputType(49152);
         this.j1.getEditText().setImeOptions(5);
-        this.j1.setHint(ve6.M0(2131748778, null));
+        this.j1.setHint(ue6.M0(2131748778, null));
         if (this.A1 != null) {
             this.j1.getEditText().setText(this.A1);
             this.A1 = null;
         }
-        frameLayout.addView(this.j1, uxe.d(-1, 58.0f, 51, 0.0f, 68.0f, 0.0f, 0.0f));
+        frameLayout.addView(this.j1, vxe.d(-1, 58.0f, 51, 0.0f, 68.0f, 0.0f, 0.0f));
         final byte b3 = 2;
         this.j1.getEditText().setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: zo7
             public final /* synthetic */ ep7 b;
@@ -253,17 +253,17 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         });
         LinearLayout linearLayout2 = new LinearLayout(context2);
         linearLayout2.setOrientation(0);
-        ry7 ry7Var = new ry7(context2, null);
-        this.o1 = ry7Var;
-        ry7Var.addView(linearLayout2, uxe.d(-1, -2.0f, 16, 4.0f, 8.0f, 16.0f, 8.0f));
-        this.o1.setText(ve6.M0(2131747009, null));
-        this.h1.addView(this.o1, uxe.k(0.0f, 12.0f, 0.0f, 6.0f, -1, 58));
+        sy7 sy7Var = new sy7(context2, null);
+        this.o1 = sy7Var;
+        sy7Var.addView(linearLayout2, vxe.d(-1, -2.0f, 16, 4.0f, 8.0f, 16.0f, 8.0f));
+        this.o1.setText(ue6.M0(2131747007, null));
+        this.h1.addView(this.o1, vxe.k(0.0f, 12.0f, 0.0f, 6.0f, -1, 58));
         t96 t96Var = new t96(context2, null);
         this.p1 = t96Var;
         t96Var.setTextSize(1, 12.0f);
-        aub.X(this.p1, ctb.y6, this.H0);
-        aub.G(this.p1, ctb.Xc, this.H0);
-        this.h1.addView(this.p1, uxe.k(12.0f, 0.0f, 12.0f, 0.0f, -1, -2));
+        cub.X(this.p1, etb.y6, this.H0);
+        cub.G(this.p1, etb.Xc, this.H0);
+        this.h1.addView(this.p1, vxe.k(12.0f, 0.0f, 12.0f, 0.0f, -1, -2));
         FrameLayout frameLayout2 = new FrameLayout(context2);
         qx0 qx0Var = new qx0(context2, (byte) 5);
         this.L1 = qx0Var;
@@ -285,7 +285,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                 switch (b5) {
                     case 0:
                         ep7Var.dismiss();
-                        za1.i0(LaunchActivity.H1, 1, new uh4(ep7Var, (byte) 22));
+                        za1.j0(LaunchActivity.H1, 1, new th4(ep7Var, (byte) 22));
                         break;
                     case 1:
                         e eVar2 = ep7Var.B1;
@@ -297,7 +297,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                                             ep7Var.y0();
                                             break;
                                         } else {
-                                            j1f.c(R.raw.permission_request_contacts, 2131747026, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
+                                            k1f.c(R.raw.permission_request_contacts, 2131747024, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
                                             break;
                                         }
                                     } else {
@@ -328,7 +328,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                         break;
                     case 2:
                         oz2 oz2Var = new oz2(null, true);
-                        oz2Var.r = new tq3(ep7Var);
+                        oz2Var.r = new sq3(ep7Var);
                         ep7Var.B1.showAsSheet(oz2Var);
                         break;
                     default:
@@ -339,24 +339,24 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
             }
         });
         int M = gl.M(6.0f);
-        int i3 = ctb.i6;
-        int w0 = ctb.w0(null, i3, false);
-        rf0 i0 = ctb.i0(M, M, M, M, 0, w0, w0);
-        wtb M2 = aub.M(i3);
+        int i3 = etb.i6;
+        int w0 = etb.w0(null, i3, false);
+        rf0 i0 = etb.i0(M, M, M, M, 0, w0, w0);
+        ytb M2 = cub.M(i3);
         frameLayout2.setBackground(i0);
-        aub.j(frameLayout2, i0, null, M2, null);
-        frameLayout2.addView(this.L1, uxe.e(-1, -2, 16));
-        linearLayout2.addView(frameLayout2, uxe.o(42, -1));
+        cub.j(frameLayout2, i0, null, M2, null);
+        frameLayout2.addView(this.L1, vxe.e(-1, -2, 16));
+        linearLayout2.addView(frameLayout2, vxe.o(42, -1));
         TextView textView = new TextView(context2);
         this.P1 = textView;
         textView.setText("+");
         this.P1.setTextSize(1, 16.0f);
         this.P1.setFocusable(false);
-        linearLayout2.addView(this.P1, uxe.o(-2, -2));
+        linearLayout2.addView(this.P1, vxe.o(-2, -2));
         dp7 dp7Var = new dp7(this, context2, b2);
         this.D1 = dp7Var;
-        int i4 = ctb.G6;
-        aub.X(dp7Var, i4, null);
+        int i4 = etb.G6;
+        cub.X(dp7Var, i4, null);
         this.D1.setInputType(3);
         this.D1.setCursorSize(gl.M(20.0f));
         this.D1.setCursorWidth(1.5f);
@@ -366,9 +366,9 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         this.D1.setGravity(19);
         this.D1.setImeOptions(268435461);
         this.D1.setBackground(null);
-        this.D1.setContentDescription(ve6.M0(2131748486, null));
-        linearLayout2.addView(this.D1, uxe.k(-9.0f, 0.0f, 0.0f, 0.0f, 55, 36));
-        this.D1.addTextChangedListener(new vk6(this, (byte) 2));
+        this.D1.setContentDescription(ue6.M0(2131748486, null));
+        linearLayout2.addView(this.D1, vxe.k(-9.0f, 0.0f, 0.0f, 0.0f, 55, 36));
+        this.D1.addTextChangedListener(new uk6(this, (byte) 2));
         final byte b5 = 3;
         this.D1.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: zo7
             public final /* synthetic */ ep7 b;
@@ -424,12 +424,12 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
             }
         });
         this.E1 = new View(context2);
-        LinearLayout.LayoutParams k = uxe.k(4.0f, 8.0f, 12.0f, 8.0f, 0, -1);
+        LinearLayout.LayoutParams k = vxe.k(4.0f, 8.0f, 12.0f, 8.0f, 0, -1);
         k.width = Math.max(2, gl.M(0.5f));
         linearLayout2.addView(this.E1, k);
         dp7 dp7Var2 = new dp7(this, context2, b);
         this.F1 = dp7Var2;
-        aub.X(dp7Var2, i4, null);
+        cub.X(dp7Var2, i4, null);
         this.F1.setInputType(3);
         this.F1.setPadding(0, 0, 0, 0);
         this.F1.setCursorSize(gl.M(20.0f));
@@ -439,8 +439,8 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         this.F1.setGravity(19);
         this.F1.setImeOptions(268435461);
         this.F1.setBackground(null);
-        this.F1.setContentDescription(ve6.M0(2131747009, null));
-        linearLayout2.addView(this.F1, uxe.o(-1, 36));
+        this.F1.setContentDescription(ue6.M0(2131747007, null));
+        linearLayout2.addView(this.F1, vxe.o(-1, 36));
         this.F1.addTextChangedListener(new cl2(this, (byte) 2));
         this.F1.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: zo7
             public final /* synthetic */ ep7 b;
@@ -500,24 +500,24 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         imageView.setScaleX(0.5f);
         this.G1.setScaleY(0.5f);
         this.G1.setAlpha(0.0f);
-        this.o1.addView(this.G1, uxe.d(24, 24.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        this.o1.addView(this.G1, vxe.d(24, 24.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
         qh2 qh2Var = new qh2(21, this.H0, context2);
         this.H1 = qh2Var;
-        qh2Var.b(ctb.h7, ctb.j7, ctb.k7);
+        qh2Var.b(etb.h7, etb.j7, etb.k7);
         this.H1.setDrawUnchecked(true);
         this.H1.a(false, false);
         this.H1.setDrawBackgroundAsArc(10);
         TextView textView2 = new TextView(context2);
         this.I1 = textView2;
-        aub.X(textView2, i4, this.H0);
+        cub.X(textView2, i4, this.H0);
         this.I1.setTextSize(1, 14.0f);
-        this.I1.setText(ve6.M0(2131754438, null));
+        this.I1.setText(ue6.M0(2131754438, null));
         LinearLayout linearLayout3 = new LinearLayout(context2);
         this.J1 = linearLayout3;
         linearLayout3.setOrientation(0);
         this.J1.setPadding(gl.M(12.0f), gl.M(8.0f), gl.M(12.0f), gl.M(8.0f));
-        this.J1.addView(this.H1, uxe.t(21, 21, 16, 0, 0, 9, 0));
-        this.J1.addView(this.I1, uxe.r(-2, -2, 16));
+        this.J1.addView(this.H1, vxe.t(21, 21, 16, 0, 0, 9, 0));
+        this.J1.addView(this.I1, vxe.r(-2, -2, 16));
         final byte b6 = 3;
         this.J1.setOnClickListener(new View.OnClickListener(this) { // from class: yo7
             public final /* synthetic */ ep7 b;
@@ -533,7 +533,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                 switch (b52) {
                     case 0:
                         ep7Var.dismiss();
-                        za1.i0(LaunchActivity.H1, 1, new uh4(ep7Var, (byte) 22));
+                        za1.j0(LaunchActivity.H1, 1, new th4(ep7Var, (byte) 22));
                         break;
                     case 1:
                         e eVar2 = ep7Var.B1;
@@ -545,7 +545,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                                             ep7Var.y0();
                                             break;
                                         } else {
-                                            j1f.c(R.raw.permission_request_contacts, 2131747026, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
+                                            k1f.c(R.raw.permission_request_contacts, 2131747024, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
                                             break;
                                         }
                                     } else {
@@ -576,7 +576,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                         break;
                     case 2:
                         oz2 oz2Var = new oz2(null, true);
-                        oz2Var.r = new tq3(ep7Var);
+                        oz2Var.r = new sq3(ep7Var);
                         ep7Var.B1.showAsSheet(oz2Var);
                         break;
                     default:
@@ -588,24 +588,24 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         });
         this.J1.setTranslationY(gl.M(-21.33f));
         this.J1.setPivotX(0.0f);
-        f4f.b(this.J1, 0.0125f, 1.2f);
-        aub.R(this.J1, ctb.Y(ctb.v0(i3, this.H0), 6, 6), null, aub.M(i3), this.H0);
-        this.h1.addView(this.J1, uxe.k(0.0f, 5.0f, 0.0f, 0.0f, -2, -2));
+        g4f.b(this.J1, 0.0125f, 1.2f);
+        cub.R(this.J1, etb.Y(etb.v0(i3, this.H0), 6, 6), null, cub.M(i3), this.H0);
+        this.h1.addView(this.J1, vxe.k(0.0f, 5.0f, 0.0f, 0.0f, -2, -2));
         FrameLayout frameLayout3 = new FrameLayout(context2);
         this.k1 = frameLayout3;
         frameLayout3.setTranslationY(gl.M(-10.665f));
-        this.h1.addView(this.k1, uxe.k(0.0f, 6.0f, 0.0f, -6.0f, -1, -2));
+        this.h1.addView(this.k1, vxe.k(0.0f, 6.0f, 0.0f, -6.0f, -1, -2));
         View view = new View(context2);
         this.l1 = view;
-        aub.h(ctb.d7, this.H0, view);
-        this.k1.addView(this.l1, uxe.d(-1, 1.0f / gl.p, 48, 0.0f, 6.0f, 0.0f, 0.0f));
+        cub.h(etb.d7, this.H0, view);
+        this.k1.addView(this.l1, vxe.d(-1, 1.0f / gl.p, 48, 0.0f, 6.0f, 0.0f, 0.0f));
         o51 o51Var = new o51(this.H0, context2, false);
         this.m1 = o51Var;
         o51Var.f();
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("QR");
         spannableStringBuilder.setSpan(new zn2(R.drawable.header_qr_24, 0), 0, spannableStringBuilder.length(), 33);
         spannableStringBuilder.append((CharSequence) "  ");
-        spannableStringBuilder.append((CharSequence) ve6.M0(2131754441, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131754441, null));
         this.m1.i(spannableStringBuilder, false, true);
         this.m1.setOnClickListener(new View.OnClickListener(this) { // from class: yo7
             public final /* synthetic */ ep7 b;
@@ -621,7 +621,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                 switch (b52) {
                     case 0:
                         ep7Var.dismiss();
-                        za1.i0(LaunchActivity.H1, 1, new uh4(ep7Var, (byte) 22));
+                        za1.j0(LaunchActivity.H1, 1, new th4(ep7Var, (byte) 22));
                         break;
                     case 1:
                         e eVar2 = ep7Var.B1;
@@ -633,7 +633,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                                             ep7Var.y0();
                                             break;
                                         } else {
-                                            j1f.c(R.raw.permission_request_contacts, 2131747026, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
+                                            k1f.c(R.raw.permission_request_contacts, 2131747024, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
                                             break;
                                         }
                                     } else {
@@ -664,7 +664,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                         break;
                     case 2:
                         oz2 oz2Var = new oz2(null, true);
-                        oz2Var.r = new tq3(ep7Var);
+                        oz2Var.r = new sq3(ep7Var);
                         ep7Var.B1.showAsSheet(oz2Var);
                         break;
                     default:
@@ -674,14 +674,14 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                 }
             }
         });
-        this.k1.addView(this.m1, uxe.d(-1, 48.0f, 48, 0.0f, 12.0f, 0.0f, 0.0f));
-        qy7 qy7Var3 = new qy7(context2);
-        this.n1 = qy7Var3;
-        qy7Var3.setBackground(null);
+        this.k1.addView(this.m1, vxe.d(-1, 48.0f, 48, 0.0f, 12.0f, 0.0f, 0.0f));
+        ry7 ry7Var3 = new ry7(context2);
+        this.n1 = ry7Var3;
+        ry7Var3.setBackground(null);
         this.n1.getEditText().setInputType(49152);
         this.n1.getEditText().setImeOptions(5);
-        this.n1.setHint(ve6.M0(2131746369, null));
-        this.k1.addView(this.n1, uxe.d(-1, 58.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.n1.setHint(ue6.M0(2131746367, null));
+        this.k1.addView(this.n1, vxe.d(-1, 58.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
         this.n1.getEditText().setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: zo7
             public final /* synthetic */ ep7 b;
 
@@ -766,14 +766,14 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
             }
             bufferedReader.close();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         Collections.sort(this.q1, Comparator$-CC.comparing(new j00((byte) 15)));
         if (TextUtils.isEmpty(this.x1)) {
             try {
                 telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
             } catch (Exception e2) {
-                ae4.g(e2, true);
+                zd4.g(e2, true);
             }
             if (telephonyManager != null) {
                 str = telephonyManager.getSimCountryIso().toUpperCase();
@@ -842,24 +842,24 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         this.M1.setGravity(17);
         this.M1.setLines(1);
         this.M1.setSingleLine(true);
-        this.M1.setText(ve6.M0(2131751708, null));
+        this.M1.setText(ue6.M0(2131751708, null));
         TextView textView4 = this.M1;
         e eVar2 = this.B1;
-        int i5 = ctb.Ji;
+        int i5 = etb.Ji;
         textView4.setTextColor(eVar2.getThemedColor(i5));
         this.M1.setTextSize(1, 15.0f);
         this.M1.setTypeface(gl.o());
-        f4f.b(this.O1, 0.02f, 1.2f);
+        g4f.b(this.O1, 0.02f, 1.2f);
         RadialProgressView radialProgressView = new RadialProgressView(context2, null);
         this.N1 = radialProgressView;
         radialProgressView.setSize(gl.M(20.0f));
         this.N1.setProgressColor(this.B1.getThemedColor(i5));
-        this.O1.addView(this.M1, uxe.c(-1.0f, -1));
-        this.O1.addView(this.N1, uxe.e(40, 40, 17));
-        this.h1.addView(this.O1, uxe.t(-1, 48, 0, 0, 8, 0, 4));
+        this.O1.addView(this.M1, vxe.c(-1.0f, -1));
+        this.O1.addView(this.N1, vxe.e(40, 40, 17));
+        this.h1.addView(this.O1, vxe.t(-1, 48, 0, 0, 8, 0, 4));
         gl.U3(this.M1, true, 1.0f, true, false);
         gl.U3(this.N1, false, 1.0f, true, false);
-        this.O1.setBackground(usb.e(this.B1.getThemedColor(ctb.Fi), 24.0f));
+        this.O1.setBackground(wsb.e(this.B1.getThemedColor(etb.Fi), 24.0f));
         this.O1.setOnClickListener(new View.OnClickListener(this) { // from class: yo7
             public final /* synthetic */ ep7 b;
 
@@ -874,7 +874,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                 switch (b52) {
                     case 0:
                         ep7Var.dismiss();
-                        za1.i0(LaunchActivity.H1, 1, new uh4(ep7Var, (byte) 22));
+                        za1.j0(LaunchActivity.H1, 1, new th4(ep7Var, (byte) 22));
                         break;
                     case 1:
                         e eVar22 = ep7Var.B1;
@@ -886,7 +886,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                                             ep7Var.y0();
                                             break;
                                         } else {
-                                            j1f.c(R.raw.permission_request_contacts, 2131747026, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
+                                            k1f.c(R.raw.permission_request_contacts, 2131747024, new String[]{"android.permission.WRITE_CONTACTS"}, new String[]{"android.permission.WRITE_CONTACTS"}, new vl7(ep7Var, (byte) 3));
                                             break;
                                         }
                                     } else {
@@ -917,7 +917,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                         break;
                     case 2:
                         oz2 oz2Var = new oz2(null, true);
-                        oz2Var.r = new tq3(ep7Var);
+                        oz2Var.r = new sq3(ep7Var);
                         ep7Var.B1.showAsSheet(oz2Var);
                         break;
                     default:
@@ -927,10 +927,10 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
                 }
             }
         });
-        aub.X(this.P1, ctb.G6, null);
-        aub.h(ctb.k6, null, this.E1);
+        cub.X(this.P1, etb.G6, null);
+        cub.h(etb.k6, null, this.E1);
         this.N = scrollView;
-        this.O = ve6.M0(2131748022, null);
+        this.O = ue6.M0(2131748022, null);
         this.P = true;
     }
 
@@ -948,7 +948,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
             }
             bufferedReader.close();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         if (!str.startsWith("+")) {
             if (user == null || TextUtils.isEmpty(user.phone)) {
@@ -958,7 +958,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
             for (int i = 4; i >= 1; i--) {
                 String substring = str2.substring(0, i);
                 if (((String) hashMap.get(substring)) != null) {
-                    return sw6.o("+", substring, str);
+                    return rw6.o("+", substring, str);
                 }
             }
         }
@@ -994,12 +994,12 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
     public final void B0(String str, kz2 kz2Var) {
         int i;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        String E0 = ve6.E0(kz2Var.d);
+        String E0 = ue6.E0(kz2Var.d);
         if (E0 != null) {
             spannableStringBuilder.append((CharSequence) E0);
         }
         int i2 = 0;
-        A0(zw3.m(spannableStringBuilder, this.L1.getPaint().getFontMetricsInt(), false, null, 0));
+        A0(yw3.m(spannableStringBuilder, this.L1.getPaint().getFontMetricsInt(), false, null, 0));
         this.K1 = -1;
         dp7 dp7Var = this.F1;
         String replace = dp7Var.getText() != null ? dp7Var.getText().toString().replace(" ", "") : "";
@@ -1053,7 +1053,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         if (TextUtils.isEmpty(str)) {
             return;
         }
-        TLRPC.User f = bgc.h(this.a).f();
+        TLRPC.User f = dgc.h(this.a).f();
         if (this.x1.startsWith("+")) {
             this.D1.setText(this.x1.substring(1));
         } else if (this.y1 || f == null || TextUtils.isEmpty(f.phone)) {
@@ -1090,7 +1090,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
     public final void D0(boolean z) {
         ViewPropertyAnimator translationY = this.J1.animate().translationY(z ? -gl.M(21.33f) : 0.0f);
         q53 q53Var = q53.h;
-        yo8.t(translationY, q53Var, 420L);
+        zo8.t(translationY, q53Var, 420L);
         this.k1.animate().translationY(z ? -gl.M(10.665f) : 0.0f).setInterpolator(q53Var).setDuration(420L).start();
     }
 
@@ -1231,28 +1231,28 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         t96 t96Var = this.p1;
         ImageView imageView = this.G1;
         if (isEmpty) {
-            yo8.t(imageView.animate().scaleX(0.5f).scaleY(0.5f).alpha(0.0f), q53.h, 420L);
+            zo8.t(imageView.animate().scaleX(0.5f).scaleY(0.5f).alpha(0.0f), q53.h, 420L);
             t96Var.setText("");
             D0(true);
             return;
         }
-        yo8.t(imageView.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f), q53.h, 420L);
-        imageView.setImageDrawable(new fj2(gl.M(30.0f), gl.M(3.0f), ctb.v0(ctb.m5, this.H0)));
+        zo8.t(imageView.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f), q53.h, 420L);
+        imageView.setImageDrawable(new fj2(gl.M(30.0f), gl.M(3.0f), etb.v0(etb.m5, this.H0)));
         t96Var.setText("");
         D0(true);
-        a65 a65Var = new a65(this, str, (byte) 11);
+        z55 z55Var = new z55(this, str, (byte) 11);
         byte b = 0;
-        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) pw2.r(this.a).l0.get(ob8.h(str, false));
+        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) pw2.r(this.a).l0.get(pb8.h(str, false));
         if (tL_contact == null) {
             TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-            tL_contacts_resolvePhone.phone = ob8.h(str, false);
-            this.R1 = ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolvePhone, new bp7(this, a65Var, b));
+            tL_contacts_resolvePhone.phone = pb8.h(str, false);
+            this.R1 = ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolvePhone, new bp7(this, z55Var, b));
         } else {
             TLRPC.User X1 = fg7.s1(this.a).X1(Long.valueOf(tL_contact.user_id));
             if (X1 != null) {
-                a65Var.a(X1);
+                z55Var.a(X1);
             } else {
-                vi7.a0(this.a).a.c(new zg7(this, tL_contact, a65Var, (byte) 7));
+                vi7.a0(this.a).a.c(new ah7(this, tL_contact, z55Var, (byte) 8));
             }
         }
     }
@@ -1301,16 +1301,16 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
     @Override // yx0
     public final ArrayList P() {
         ArrayList arrayList = new ArrayList();
-        int i = ctb.G6;
-        arrayList.add(new cub(this.i1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
-        arrayList.add(new cub(this.j1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
-        int i2 = ctb.k6;
-        arrayList.add(new cub(this.D1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i2));
-        int i3 = ctb.l6;
-        arrayList.add(new cub(this.D1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i3));
-        arrayList.add(new cub(this.F1, TLObject.FLAG_23, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.H6));
-        arrayList.add(new cub(this.F1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i2));
-        arrayList.add(new cub(this.F1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i3));
+        int i = etb.G6;
+        arrayList.add(new eub(this.i1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i));
+        arrayList.add(new eub(this.j1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i));
+        int i2 = etb.k6;
+        arrayList.add(new eub(this.D1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i2));
+        int i3 = etb.l6;
+        arrayList.add(new eub(this.D1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i3));
+        arrayList.add(new eub(this.F1, TLObject.FLAG_23, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.H6));
+        arrayList.add(new eub(this.F1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i2));
+        arrayList.add(new eub(this.F1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, i3));
         return arrayList;
     }
 
@@ -1328,24 +1328,24 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
             RadialProgressView radialProgressView = this.N1;
             e eVar = this.B1;
             if (radialProgressView != null && eVar != null) {
-                radialProgressView.setProgressColor(eVar.getThemedColor(ctb.Ji));
+                radialProgressView.setProgressColor(eVar.getThemedColor(etb.Ji));
             }
             FrameLayout frameLayout = this.O1;
-            if (frameLayout != null && eVar != null && ((themedColor = eVar.getThemedColor(ctb.Fi)) != this.S1 || this.T1 != ctb.I.o())) {
-                this.T1 = ctb.I.o();
+            if (frameLayout != null && eVar != null && ((themedColor = eVar.getThemedColor(etb.Fi)) != this.S1 || this.T1 != etb.I.o())) {
+                this.T1 = etb.I.o();
                 this.S1 = themedColor;
-                ctb.F1(frameLayout.getBackground(), themedColor, false);
-                ctb.F1(frameLayout.getBackground(), usb.b(themedColor), true);
+                etb.F1(frameLayout.getBackground(), themedColor, false);
+                etb.F1(frameLayout.getBackground(), wsb.b(themedColor), true);
                 frameLayout.invalidate();
             }
             ImageView imageView = this.G1;
             if (imageView == null || !(imageView.getDrawable() instanceof fj2)) {
                 return;
             }
-            ((fj2) imageView.getDrawable()).b(ctb.v0(ctb.m5, this.H0));
+            ((fj2) imageView.getDrawable()).b(etb.v0(etb.m5, this.H0));
             imageView.invalidate();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
@@ -1370,10 +1370,10 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
 
     @Override // yx0
     public final void y(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.E7));
-        hashSet.add(Integer.valueOf(ctb.D7));
-        hashSet.add(Integer.valueOf(ctb.l6));
-        hashSet.add(Integer.valueOf(ctb.H6));
+        hashSet.add(Integer.valueOf(etb.E7));
+        hashSet.add(Integer.valueOf(etb.D7));
+        hashSet.add(Integer.valueOf(etb.l6));
+        hashSet.add(Integer.valueOf(etb.H6));
     }
 
     public final void y0() {
@@ -1383,8 +1383,8 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
         String str = "+" + this.D1.getText().toString() + this.F1.getText().toString();
         String obj = this.i1.getEditText().getText().toString();
         String obj2 = this.j1.getEditText().getText().toString();
-        qy7 qy7Var = this.n1;
-        String obj3 = qy7Var.getVisibility() == 0 ? qy7Var.getEditText().getText().toString() : "";
+        ry7 ry7Var = this.n1;
+        String obj3 = ry7Var.getVisibility() == 0 ? ry7Var.getEditText().getText().toString() : "";
         TLRPC.TL_contacts_importContacts tL_contacts_importContacts = new TLRPC.TL_contacts_importContacts();
         TLRPC.TL_inputPhoneContact tL_inputPhoneContact = new TLRPC.TL_inputPhoneContact();
         tL_inputPhoneContact.first_name = obj;
@@ -1397,7 +1397,7 @@ public final class ep7 extends yx0 implements AdapterView.OnItemSelectedListener
             tL_textWithEntities.text = obj3;
         }
         tL_contacts_importContacts.contacts.add(tL_inputPhoneContact);
-        ConnectionsManager.getInstance(this.a).bindRequestToGuid(ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_importContacts, new l95(this, tL_inputPhoneContact, tL_contacts_importContacts, (byte) 23), 2), this.C1);
+        ConnectionsManager.getInstance(this.a).bindRequestToGuid(ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_importContacts, new k95(this, tL_inputPhoneContact, tL_contacts_importContacts, (byte) 23), 2), this.C1);
         if (this.H1.a.q) {
             Context context = getContext();
             ArrayList<ContentProviderOperation> arrayList = new ArrayList<>();

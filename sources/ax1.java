@@ -3,16 +3,16 @@
 import android.content.DialogInterface;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ax1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ jr7 c;
+    public final /* synthetic */ kr7 c;
 
-    public /* synthetic */ ax1(jr7 jr7Var, boolean z, byte b) {
+    public /* synthetic */ ax1(kr7 kr7Var, boolean z, byte b) {
         this.a = b;
-        this.c = jr7Var;
+        this.c = kr7Var;
         this.b = z;
     }
 
@@ -20,10 +20,10 @@ public final /* synthetic */ class ax1 implements DialogInterface.OnDismissListe
     public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
         boolean z = this.b;
-        jr7 jr7Var = this.c;
+        kr7 kr7Var = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) jr7Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) kr7Var;
                 int i = ChatActivityEnterView.X7;
                 boolean z2 = ec.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null;
                 if (z2 || z) {
@@ -31,11 +31,11 @@ public final /* synthetic */ class ax1 implements DialogInterface.OnDismissListe
                     break;
                 }
             default:
-                ugb ugbVar = (ugb) jr7Var;
-                ugbVar.B2 = false;
-                ugbVar.Y0.x(7, true);
+                vgb vgbVar = (vgb) kr7Var;
+                vgbVar.B2 = false;
+                vgbVar.Y0.x(7, true);
                 if (z) {
-                    ugbVar.p(true);
+                    vgbVar.p(true);
                     break;
                 }
                 break;

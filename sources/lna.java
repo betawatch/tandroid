@@ -10,17 +10,17 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class lna implements sc2 {
     public final /* synthetic */ int a;
-    public final /* synthetic */ ysb b;
+    public final /* synthetic */ atb b;
     public final /* synthetic */ nna c;
 
-    public lna(nna nnaVar, int i, ysb ysbVar) {
+    public lna(nna nnaVar, int i, atb atbVar) {
         this.c = nnaVar;
         this.a = i;
-        this.b = ysbVar;
+        this.b = atbVar;
     }
 
     public static TLRPC.TL_message a(TLRPC.Message message) {
@@ -127,7 +127,7 @@ public final class lna implements sc2 {
     }
 
     @Override // sc2
-    public final ri8 M1() {
+    public final si8 M1() {
         return null;
     }
 
@@ -167,7 +167,7 @@ public final class lna implements sc2 {
     }
 
     @Override // sc2
-    public final boolean U1(a87 a87Var) {
+    public final boolean U1(z77 z77Var) {
         return true;
     }
 
@@ -198,7 +198,7 @@ public final class lna implements sc2 {
 
     @Override // sc2
     public final void b1(yc2 yc2Var, ArrayList arrayList, int i, int i2, int i3) {
-        nca.B(this.a).v0(yc2Var.getMessageObject(), arrayList, null);
+        oca.B(this.a).v0(yc2Var.getMessageObject(), arrayList, null);
     }
 
     @Override // sc2
@@ -232,23 +232,23 @@ public final class lna implements sc2 {
         TLRPC.Document document2;
         TLRPC.Document document3;
         TLRPC.TL_textWithEntities tL_textWithEntities;
-        eoa eoaVar = this.c.s;
-        a87 messageObject = yc2Var.getMessageObject();
-        TLRPC.MessageMedia m1 = a87.m1(messageObject);
+        foa foaVar = this.c.s;
+        z77 messageObject = yc2Var.getMessageObject();
+        TLRPC.MessageMedia m1 = z77.m1(messageObject);
         if (messageMedia == null || messageObject == null || !(m1 instanceof TLRPC.TL_messageMediaPoll)) {
             return;
         }
         TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) m1;
         TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        ysb ysbVar = this.b;
+        atb atbVar = this.b;
         int i4 = this.a;
         if (geoPoint != null) {
-            if (gl.I1(eoaVar.y1)) {
+            if (gl.I1(foaVar.y1)) {
                 fna fnaVar = new fna(3);
-                fnaVar.setResourceProvider(ysbVar);
+                fnaVar.setResourceProvider(atbVar);
                 TLRPC.TL_message tL_message = new TLRPC.TL_message();
                 tL_message.local_id = -1;
-                tL_message.peer_id = fg7.s1(i4).y1(eoaVar.m1);
+                tL_message.peer_id = fg7.s1(i4).y1(foaVar.m1);
                 TLRPC.TL_messageMediaGeo tL_messageMediaGeo = new TLRPC.TL_messageMediaGeo();
                 tL_messageMediaGeo.geo = messageMedia.geo;
                 String str = messageMedia.address;
@@ -258,25 +258,25 @@ public final class lna implements sc2 {
                 tL_messageMediaGeo.address = str;
                 tL_message.media = tL_messageMediaGeo;
                 fnaVar.V0 = false;
-                fnaVar.F0(new a87(bgc.t0, tL_message, false, false));
-                eoaVar.y1.presentFragment(fnaVar);
+                fnaVar.G0(new z77(dgc.t0, tL_message, false, false));
+                foaVar.y1.presentFragment(fnaVar);
                 return;
             }
             return;
         }
-        if (a87.N2(messageMedia.document)) {
-            vx2.e().m(eoaVar.y1.getParentActivity());
+        if (z77.N2(messageMedia.document)) {
+            vx2.e().m(foaVar.y1.getParentActivity());
             vx2.e().l(new gna(this, tL_messageMediaPoll, pollAnswer, yc2Var));
             vx2 e = vx2.e();
             TLRPC.Document document4 = messageMedia.document;
-            e.j(document4, null, "", null, null, a87.H2(document4) ? 2 : 0, false, yc2Var.getMessageObject(), this.b, nr7.d3);
+            e.j(document4, null, "", null, null, z77.H2(document4) ? 2 : 0, false, yc2Var.getMessageObject(), this.b, or7.d3);
             return;
         }
         TLRPC.Message message2 = messageObject.k;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         TLRPC.MessageMedia messageMedia3 = tL_messageMediaPoll.attached_media;
-        if (messageMedia3 != null && messageMedia3.geo == null && ((document3 = messageMedia3.document) == null || a87.J4(document3))) {
+        if (messageMedia3 != null && messageMedia3.geo == null && ((document3 = messageMedia3.document) == null || z77.J4(document3))) {
             i2 = messageMedia3 == messageMedia ? arrayList2.size() : -1;
             TLRPC.TL_message a = a(message2);
             a.media = messageMedia3;
@@ -285,7 +285,7 @@ public final class lna implements sc2 {
         } else {
             i2 = -1;
         }
-        if (messageObject.L0 && (pollResults = tL_messageMediaPoll.results) != null && (messageMedia2 = pollResults.solution_media) != null && messageMedia2.geo == null && ((document2 = messageMedia2.document) == null || a87.J4(document2))) {
+        if (messageObject.L0 && (pollResults = tL_messageMediaPoll.results) != null && (messageMedia2 = pollResults.solution_media) != null && messageMedia2.geo == null && ((document2 = messageMedia2.document) == null || z77.J4(document2))) {
             if (messageMedia2 == messageMedia) {
                 i2 = arrayList2.size();
             }
@@ -298,7 +298,7 @@ public final class lna implements sc2 {
             arrayList.add(-3);
         }
         int i5 = i4;
-        eyb.b(tL_messageMediaPoll.poll, bgc.h(i4).e());
+        gyb.b(tL_messageMediaPoll.poll, dgc.h(i4).e());
         TLRPC.Poll poll = tL_messageMediaPoll.poll;
         ArrayList<TLRPC.PollAnswer> arrayList3 = poll.shuffled_answers;
         if (arrayList3 == null) {
@@ -308,7 +308,7 @@ public final class lna implements sc2 {
         while (i6 < arrayList3.size()) {
             TLRPC.PollAnswer pollAnswer2 = arrayList3.get(i6);
             TLRPC.MessageMedia messageMedia4 = pollAnswer2.media;
-            if (messageMedia4 != null && messageMedia4.geo == null && ((document = messageMedia4.document) == null || a87.J4(document))) {
+            if (messageMedia4 != null && messageMedia4.geo == null && ((document = messageMedia4.document) == null || z77.J4(document))) {
                 if (pollAnswer2.unshuffled_index == i) {
                     i2 = arrayList2.size();
                 }
@@ -334,13 +334,13 @@ public final class lna implements sc2 {
             return;
         }
         messageObject.s0 = arrayList;
-        PhotoViewer.r0().T1(null, eoaVar.y1, ysbVar);
-        PhotoViewer.r0().n1(arrayList2, i2, eoaVar.m1, 0L, 0L, new kna(this));
+        PhotoViewer.r0().T1(null, foaVar.y1, atbVar);
+        PhotoViewer.r0().n1(arrayList2, i2, foaVar.m1, 0L, 0L, new kna(this));
     }
 
     @Override // sc2
-    public final /* synthetic */ boolean m1(a87 a87Var) {
-        return pp1.a(a87Var);
+    public final /* synthetic */ boolean m1(z77 z77Var) {
+        return pp1.a(z77Var);
     }
 
     @Override // sc2
@@ -354,7 +354,7 @@ public final class lna implements sc2 {
     }
 
     @Override // sc2
-    public final boolean n2(yc2 yc2Var, a87 a87Var) {
+    public final boolean n2(yc2 yc2Var, z77 z77Var) {
         return false;
     }
 
@@ -364,7 +364,7 @@ public final class lna implements sc2 {
     }
 
     @Override // sc2
-    public final frb p2() {
+    public final hrb p2() {
         return null;
     }
 
@@ -382,12 +382,12 @@ public final class lna implements sc2 {
     public final void t1(yc2 yc2Var, int i) {
         if (i == 80) {
             e eVar = this.c.s.y1;
-            a87 messageObject = yc2Var.getMessageObject();
-            pm pmVar = ln8.H1;
+            z77 messageObject = yc2Var.getMessageObject();
+            pm pmVar = mn8.H1;
             if (eVar == null || eVar.getParentActivity() == null) {
                 return;
             }
-            eVar.showDialog(new ln8(eVar.getContext(), eVar.getCurrentAccount(), messageObject, eVar.getResourceProvider()));
+            eVar.showDialog(new mn8(eVar.getContext(), eVar.getCurrentAccount(), messageObject, eVar.getResourceProvider()));
         }
     }
 
@@ -407,11 +407,39 @@ public final class lna implements sc2 {
     }
 
     @Override // sc2
-    public final void A(yc2 yc2Var) {
+    public final void C1() {
     }
 
     @Override // sc2
-    public final void C1() {
+    public final void T0() {
+    }
+
+    @Override // sc2
+    public final void d() {
+    }
+
+    @Override // sc2
+    public final void g2() {
+    }
+
+    @Override // sc2
+    public final void h() {
+    }
+
+    @Override // sc2
+    public final void o2() {
+    }
+
+    @Override // sc2
+    public final void q() {
+    }
+
+    @Override // sc2
+    public final void s0() {
+    }
+
+    @Override // sc2
+    public final void A(yc2 yc2Var) {
     }
 
     @Override // sc2
@@ -451,11 +479,7 @@ public final class lna implements sc2 {
     }
 
     @Override // sc2
-    public final void T(a87 a87Var) {
-    }
-
-    @Override // sc2
-    public final void T0() {
+    public final void T(z77 z77Var) {
     }
 
     @Override // sc2
@@ -475,19 +499,7 @@ public final class lna implements sc2 {
     }
 
     @Override // sc2
-    public final void d() {
-    }
-
-    @Override // sc2
-    public final void e0(a87 a87Var) {
-    }
-
-    @Override // sc2
-    public final void g2() {
-    }
-
-    @Override // sc2
-    public final void h() {
+    public final void e0(z77 z77Var) {
     }
 
     @Override // sc2
@@ -511,23 +523,11 @@ public final class lna implements sc2 {
     }
 
     @Override // sc2
-    public final void o2() {
-    }
-
-    @Override // sc2
-    public final void q() {
-    }
-
-    @Override // sc2
-    public final void q1(x77 x77Var) {
+    public final void q1(w77 w77Var) {
     }
 
     @Override // sc2
     public final void q2(yc2 yc2Var) {
-    }
-
-    @Override // sc2
-    public final void s0() {
     }
 
     @Override // sc2
@@ -551,7 +551,7 @@ public final class lna implements sc2 {
     }
 
     @Override // sc2
-    public final void P1(yc2 yc2Var, a88 a88Var) {
+    public final void P1(yc2 yc2Var, b88 b88Var) {
     }
 
     @Override // sc2
@@ -643,6 +643,6 @@ public final class lna implements sc2 {
     }
 
     @Override // sc2
-    public final void w1(a87 a87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void w1(z77 z77Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

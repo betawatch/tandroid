@@ -1,45 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class phf {
-    public Object a;
-    public pof b;
-    public mqf c;
-    public boolean d;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
 
-    public final void a(Object obj) {
-        this.d = true;
-        pof pofVar = this.b;
-        if (pofVar != null) {
-            bnf bnfVar = pofVar.b;
-            bnfVar.getClass();
-            if (obj == null) {
-                obj = gff.h;
-            }
-            if (gff.f.d(bnfVar, null, obj)) {
-                gff.d(bnfVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class phf implements Iterator {
+    public Map.Entry a;
+    public final /* synthetic */ Iterator b;
+
+    public phf(gaf gafVar, Iterator it) {
+        this.b = it;
     }
 
-    public final void finalize() {
-        mqf mqfVar;
-        pof pofVar = this.b;
-        if (pofVar != null) {
-            bnf bnfVar = pofVar.b;
-            if (!bnfVar.isDone()) {
-                if (gff.f.d(bnfVar, null, new ige(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    gff.d(bnfVar);
-                }
-            }
-        }
-        if (this.d || (mqfVar = this.c) == null) {
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Map.Entry entry = (Map.Entry) this.b.next();
+        this.a = entry;
+        return entry.getKey();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        Map.Entry entry = this.a;
+        if (!(entry != null)) {
+            rmb.g("no calls to next() since the last call to remove()");
             return;
         }
-        mqfVar.i(null);
+        Collection collection = (Collection) entry.getValue();
+        this.b.remove();
+        collection.size();
+        collection.clear();
+        this.a = null;
     }
 }

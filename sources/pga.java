@@ -1,52 +1,56 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class pga extends LinearLayout implements vsb {
-    public final ysb a;
-    public final t96 b;
-    public final t96 c;
-    public final o51 d;
-    public final o51 e;
-
-    public pga(Context context, ysb ysbVar) {
-        super(context);
-        this.a = ysbVar;
-        setOrientation(1);
-        int i = ctb.G6;
-        t96 a = u5f.a(context, 15.0f, i, true, ysbVar);
-        this.b = a;
-        a.setGravity(17);
-        addView(a, uxe.t(-1, -2, 55, 32, 20, 32, 0));
-        t96 a2 = u5f.a(context, 13.0f, i, false, ysbVar);
-        this.c = a2;
-        a2.setGravity(17);
-        addView(a2, uxe.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        o51 i2 = nsb.i(24, ysbVar, context, true);
-        this.d = i2;
-        o51 i3 = nsb.i(24, ysbVar, context, true);
-        this.e = i3;
-        linearLayout.addView(i2, uxe.q(0, 42, 1.0f, nr7.w1, 0, 0, 12, 0));
-        linearLayout.addView(i3, uxe.q(0, 42, 1.0f, nr7.w1, 0, 0, 0, 0));
-        addView(linearLayout, uxe.t(-1, -2, 55, 24, 18, 24, 16));
+public final class pga extends gdc {
+    static {
+        gdc.h(new pga());
     }
 
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.G6));
+    public static hdc i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
+        hdc L = hdc.L(pga.class);
+        L.m = str;
+        L.n = charSequence;
+        L.o = str2;
+        L.E = onClickListener;
+        L.p = charSequence2;
+        L.F = onClickListener2;
+        return L;
     }
 
-    @Override // vsb
-    public final void updateColors() {
-        int i = ctb.G6;
-        ysb ysbVar = this.a;
-        this.b.setTextColor(ctb.v0(i, ysbVar));
-        this.c.setTextColor(ctb.v0(i, ysbVar));
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        qga qgaVar = (qga) view;
+        CharSequence charSequence = hdcVar.m;
+        CharSequence charSequence2 = hdcVar.n;
+        CharSequence charSequence3 = hdcVar.o;
+        View.OnClickListener onClickListener = hdcVar.E;
+        CharSequence charSequence4 = hdcVar.p;
+        View.OnClickListener onClickListener2 = hdcVar.F;
+        o51 o51Var = qgaVar.e;
+        t96 t96Var = qgaVar.b;
+        t96Var.setText(yw3.m(charSequence, t96Var.getPaint().getFontMetricsInt(), false, null, 0));
+        t96 t96Var2 = qgaVar.c;
+        t96Var2.setText(yw3.m(charSequence2, t96Var2.getPaint().getFontMetricsInt(), false, null, 0));
+        o51 o51Var2 = qgaVar.d;
+        o51Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
+        o51Var2.setText(charSequence3);
+        o51Var2.setOnClickListener(onClickListener);
+        o51Var.setText(charSequence4);
+        o51Var.setOnClickListener(onClickListener2);
+    }
+
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new qga(context, atbVar);
+    }
+
+    @Override // gdc
+    public final boolean f() {
+        return false;
     }
 }

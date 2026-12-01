@@ -18,9 +18,9 @@ import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
+public abstract class sr2 extends rr2 implements zmc, oh5, py9 {
     public final CopyOnWriteArrayList E;
     public final CopyOnWriteArrayList F;
     public final CopyOnWriteArrayList G;
@@ -28,12 +28,12 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
     public boolean I;
     public boolean J;
     public final wx2 b;
-    public final vn3 c;
-    public final n66 d;
+    public final un3 c;
+    public final m66 d;
     public final px e;
-    public umc f;
-    public py9 h;
-    public cw7 n;
+    public ymc f;
+    public qy9 h;
+    public dw7 n;
     public final qr2 r;
     public final px s;
     public final AtomicInteger w;
@@ -43,9 +43,9 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
     public sr2() {
         wx2 wx2Var = new wx2();
         this.b = wx2Var;
-        this.c = new vn3(new od2(this, (byte) 11));
-        n66 n66Var = new n66(this);
-        this.d = n66Var;
+        this.c = new un3(new od2(this, (byte) 11));
+        m66 m66Var = new m66(this);
+        this.d = m66Var;
         px pxVar = new px(this);
         this.e = pxVar;
         this.n = null;
@@ -62,15 +62,15 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
         this.H = new CopyOnWriteArrayList();
         this.I = false;
         this.J = false;
-        n66Var.a(new nr2(this, b));
-        n66Var.a(new nr2(this, (byte) 1));
-        n66Var.a(new nr2(this, (byte) 2));
+        m66Var.a(new nr2(this, b));
+        m66Var.a(new nr2(this, (byte) 1));
+        m66Var.a(new nr2(this, (byte) 2));
         pxVar.f();
-        end.b(this);
+        fnd.b(this);
         if (Build.VERSION.SDK_INT <= 23) {
             nr2 nr2Var = new nr2();
             nr2Var.b = this;
-            n66Var.a(nr2Var);
+            m66Var.a(nr2Var);
         }
         ((no) pxVar.d).f("android:support:activity-result", new kr2(this, b));
         lr2 lr2Var = new lr2(this, b);
@@ -87,61 +87,61 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
         super.addContentView(view, layoutParams);
     }
 
-    @Override // ph5
-    public final tmc c() {
-        py9 py9Var = this.h;
-        if (py9Var == null) {
-            py9Var = new py9(getApplication(), this, getIntent() != null ? getIntent().getExtras() : null);
-            this.h = py9Var;
+    @Override // oh5
+    public final xmc c() {
+        qy9 qy9Var = this.h;
+        if (qy9Var == null) {
+            qy9Var = new qy9(getApplication(), this, getIntent() != null ? getIntent().getExtras() : null);
+            this.h = qy9Var;
         }
-        return py9Var;
+        return qy9Var;
     }
 
-    @Override // ph5
+    @Override // oh5
     public final an7 d() {
         an7 an7Var = new an7();
         LinkedHashMap linkedHashMap = (LinkedHashMap) an7Var.a;
         if (getApplication() != null) {
-            linkedHashMap.put(smc.I, getApplication());
+            linkedHashMap.put(wmc.I, getApplication());
         }
-        linkedHashMap.put(end.a, this);
-        linkedHashMap.put(end.b, this);
+        linkedHashMap.put(fnd.a, this);
+        linkedHashMap.put(fnd.b, this);
         if (getIntent() != null && getIntent().getExtras() != null) {
-            linkedHashMap.put(end.c, getIntent().getExtras());
+            linkedHashMap.put(fnd.c, getIntent().getExtras());
         }
         return an7Var;
     }
 
-    @Override // vmc
-    public final umc f() {
+    @Override // zmc
+    public final ymc f() {
         if (getApplication() == null) {
-            qmb.g("Your activity is not yet attached to the Application instance. You can't request ViewModel before onCreate call.");
+            rmb.g("Your activity is not yet attached to the Application instance. You can't request ViewModel before onCreate call.");
             return null;
         }
-        umc umcVar = this.f;
-        if (umcVar != null) {
-            return umcVar;
+        ymc ymcVar = this.f;
+        if (ymcVar != null) {
+            return ymcVar;
         }
         pr2 pr2Var = (pr2) getLastNonConfigurationInstance();
         if (pr2Var != null) {
             this.f = pr2Var.a;
         }
-        umc umcVar2 = this.f;
-        if (umcVar2 != null) {
-            return umcVar2;
+        ymc ymcVar2 = this.f;
+        if (ymcVar2 != null) {
+            return ymcVar2;
         }
-        umc umcVar3 = new umc();
-        this.f = umcVar3;
-        return umcVar3;
+        ymc ymcVar3 = new ymc();
+        this.f = ymcVar3;
+        return ymcVar3;
     }
 
-    @Override // oy9
+    @Override // py9
     public final no g() {
         return (no) this.e.d;
     }
 
-    @Override // l66
-    public final n66 m() {
+    @Override // k66
+    public final m66 m() {
         return this.d;
     }
 
@@ -195,7 +195,7 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
         getMenuInflater();
         Iterator it = ((CopyOnWriteArrayList) this.c.c).iterator();
         while (it.hasNext()) {
-            ((cs4) it.next()).a.k();
+            ((bs4) it.next()).a.k();
         }
         return true;
     }
@@ -208,7 +208,7 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
         if (i == 0) {
             Iterator it = ((CopyOnWriteArrayList) this.c.c).iterator();
             while (it.hasNext()) {
-                if (((cs4) it.next()).a.p()) {
+                if (((bs4) it.next()).a.p()) {
                     return true;
                 }
             }
@@ -247,7 +247,7 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
     public final void onPanelClosed(int i, Menu menu) {
         Iterator it = ((CopyOnWriteArrayList) this.c.c).iterator();
         while (it.hasNext()) {
-            ((cs4) it.next()).a.q();
+            ((bs4) it.next()).a.q();
         }
         super.onPanelClosed(i, menu);
     }
@@ -262,7 +262,7 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
             while (it.hasNext()) {
                 su2 su2Var = (su2) it.next();
                 configuration.getClass();
-                su2Var.accept(new ei8(z));
+                su2Var.accept(new fi8(z));
             }
         } catch (Throwable th) {
             this.J = false;
@@ -278,7 +278,7 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
         super.onPreparePanel(i, view, menu);
         Iterator it = ((CopyOnWriteArrayList) this.c.c).iterator();
         while (it.hasNext()) {
-            ((cs4) it.next()).a.t();
+            ((bs4) it.next()).a.t();
         }
         return true;
     }
@@ -294,24 +294,24 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
     @Override // android.app.Activity
     public final Object onRetainNonConfigurationInstance() {
         pr2 pr2Var;
-        umc umcVar = this.f;
-        if (umcVar == null && (pr2Var = (pr2) getLastNonConfigurationInstance()) != null) {
-            umcVar = pr2Var.a;
+        ymc ymcVar = this.f;
+        if (ymcVar == null && (pr2Var = (pr2) getLastNonConfigurationInstance()) != null) {
+            ymcVar = pr2Var.a;
         }
-        if (umcVar == null) {
+        if (ymcVar == null) {
             return null;
         }
         pr2 pr2Var2 = new pr2();
-        pr2Var2.a = umcVar;
+        pr2Var2.a = ymcVar;
         return pr2Var2;
     }
 
     @Override // rr2, android.app.Activity
     public void onSaveInstanceState(Bundle bundle) {
-        n66 n66Var = this.d;
-        if (n66Var != null) {
-            n66Var.d("setCurrentState");
-            n66Var.f(c66.c);
+        m66 m66Var = this.d;
+        if (m66Var != null) {
+            m66Var.d("setCurrentState");
+            m66Var.f(b66.c);
         }
         super.onSaveInstanceState(bundle);
         this.e.h(bundle);
@@ -326,9 +326,9 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
         }
     }
 
-    public final cw7 p() {
+    public final dw7 p() {
         if (this.n == null) {
-            this.n = new cw7(new p1(this, (byte) 20));
+            this.n = new dw7(new p1(this, (byte) 20));
             this.d.a(new nr2(this, (byte) 3));
         }
         return this.n;
@@ -355,8 +355,8 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
     @Override // android.app.Activity
     public final void reportFullyDrawn() {
         try {
-            if (d7f.b()) {
-                d7f.a("reportFullyDrawn() for ComponentActivity");
+            if (e7f.b()) {
+                e7f.a("reportFullyDrawn() for ComponentActivity");
             }
             super.reportFullyDrawn();
             px pxVar = this.s;
@@ -368,7 +368,7 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
                 while (i < size) {
                     Object obj = arrayList.get(i);
                     i++;
-                    ((rt4) obj).invoke();
+                    ((qt4) obj).invoke();
                 }
                 ((ArrayList) pxVar.d).clear();
             }
@@ -388,20 +388,20 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
         String str = "activity_rq#" + this.w.getAndIncrement();
         mr2 mr2Var = this.x;
         HashMap hashMap = mr2Var.c;
-        n66 n66Var = this.d;
-        if (n66Var.b.compareTo(c66.d) >= 0) {
+        m66 m66Var = this.d;
+        if (m66Var.b.compareTo(b66.d) >= 0) {
             StringBuilder sb = new StringBuilder("LifecycleOwner ");
             sb.append(this);
-            c66 c66Var = n66Var.b;
+            b66 b66Var = m66Var.b;
             sb.append(" is attempting to register while current state is ");
-            sb.append(c66Var);
+            sb.append(b66Var);
             sb.append(". LifecycleOwners must call register before they are STARTED.");
             throw new IllegalStateException(sb.toString());
         }
         mr2Var.d(str);
         w9 w9Var = (w9) hashMap.get(str);
         if (w9Var == null) {
-            w9Var = new w9(n66Var);
+            w9Var = new w9(m66Var);
         }
         t9 t9Var = new t9(mr2Var, str, r9Var, s9Var);
         w9Var.a.a(t9Var);
@@ -442,7 +442,7 @@ public abstract class sr2 extends rr2 implements vmc, ph5, oy9 {
         }
         Iterator it = this.H.iterator();
         while (it.hasNext()) {
-            ((su2) it.next()).accept(new ei8(z));
+            ((su2) it.next()).accept(new fi8(z));
         }
     }
 }

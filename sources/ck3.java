@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ck3 implements gj, ps4 {
+public final class ck3 implements gj, os4 {
     public final /* synthetic */ yk3 a;
 
     public /* synthetic */ ck3(yk3 yk3Var) {
@@ -26,7 +26,7 @@ public final class ck3 implements gj, ps4 {
                 fk3Var2.N0 = obj;
                 fk3Var2.P(currentView, fk3Var2.getCurrentPosition(), obj, z);
             }
-            yk3Var.s5(true, null, null, false, true);
+            yk3Var.t5(true, null, null, false, true);
             yk3Var.Z.a.l(yk3Var.Y.r);
         }
     }

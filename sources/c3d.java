@@ -1,91 +1,74 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Locale;
-import org.json.JSONException;
-import org.json.JSONObject;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class c3d extends c4 {
-    public static final Parcelable.Creator<c3d> CREATOR = new kbd((byte) 9);
-    public final int a;
-    public final Uri b;
-    public final int c;
-    public final int d;
+public final class c3d extends TLObject {
+    public static final /* synthetic */ int i = 0;
+    public String a;
+    public TLRPC.InputWebFileLocation b;
+    public ArrayList c;
+    public int d;
+    public String e;
+    public boolean f;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public c3d(JSONObject jSONObject) {
-        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
-        Uri uri = Uri.EMPTY;
-        if (jSONObject.has("url")) {
-            try {
-                uri = Uri.parse(jSONObject.getString("url"));
-            } catch (JSONException unused) {
-            }
+    public static c3d a(double d, double d2, long j, int i2, int i3, int i4, int i5) {
+        c3d c3dVar = new c3d();
+        TLRPC.TL_inputWebFileGeoPointLocation tL_inputWebFileGeoPointLocation = new TLRPC.TL_inputWebFileGeoPointLocation();
+        c3dVar.b = tL_inputWebFileGeoPointLocation;
+        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+        tL_inputWebFileGeoPointLocation.geo_point = tL_inputGeoPoint;
+        tL_inputWebFileGeoPointLocation.access_hash = j;
+        tL_inputGeoPoint.lat = d;
+        tL_inputGeoPoint._long = d2;
+        tL_inputWebFileGeoPointLocation.w = i2;
+        tL_inputWebFileGeoPointLocation.h = i3;
+        tL_inputWebFileGeoPointLocation.zoom = i4;
+        tL_inputWebFileGeoPointLocation.scale = i5;
+        c3dVar.e = "image/png";
+        c3dVar.a = String.format(Locale.US, "maps_%.6f_%.6f_%d_%d_%d_%d.png", Double.valueOf(d), Double.valueOf(d2), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5));
+        c3dVar.c = new ArrayList();
+        return c3dVar;
+    }
+
+    public static c3d b(TLRPC.GeoPoint geoPoint, int i2, int i3, int i4, int i5) {
+        return a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, i2, i3, i4, i5);
+    }
+
+    public static c3d c(TLRPC.WebDocument webDocument) {
+        if (webDocument instanceof TLRPC.TL_webDocument) {
+            c3d c3dVar = new c3d();
+            TLRPC.TL_webDocument tL_webDocument = (TLRPC.TL_webDocument) webDocument;
+            TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation = new TLRPC.TL_inputWebFileLocation();
+            c3dVar.b = tL_inputWebFileLocation;
+            String str = webDocument.url;
+            c3dVar.a = str;
+            tL_inputWebFileLocation.url = str;
+            tL_inputWebFileLocation.access_hash = tL_webDocument.access_hash;
+            c3dVar.d = tL_webDocument.size;
+            c3dVar.e = tL_webDocument.mime_type;
+            c3dVar.c = tL_webDocument.attributes;
+            return c3dVar;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (!(webDocument instanceof TLRPC.TL_webDocumentNoProxy)) {
+            return null;
         }
-        if (obj != null && (obj instanceof c3d)) {
-            c3d c3dVar = (c3d) obj;
-            if (r0f.a(this.b, c3dVar.b) && this.c == c3dVar.c && this.d == c3dVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        String uri = this.b.toString();
-        StringBuilder o = et2.o("Image ", this.c, "x", this.d, " ");
-        o.append(uri);
-        return o.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        x3f.k(parcel, 2, this.b, i);
-        x3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        x3f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        x3f.s(parcel, r);
-    }
-
-    public c3d(Uri uri, int i, int i2) {
-        this(1, uri, i, i2);
-        if (uri == null) {
-            ue6.j("url cannot be null");
-            throw null;
-        }
-        if (i < 0 || i2 < 0) {
-            ue6.j("width and height must not be negative");
-            throw null;
-        }
-    }
-
-    public c3d(int i, Uri uri, int i2, int i3) {
-        this.a = i;
-        this.b = uri;
-        this.c = i2;
-        this.d = i3;
+        c3d c3dVar2 = new c3d();
+        TLRPC.TL_webDocumentNoProxy tL_webDocumentNoProxy = (TLRPC.TL_webDocumentNoProxy) webDocument;
+        TLRPC.TL_inputWebFileLocation tL_inputWebFileLocation2 = new TLRPC.TL_inputWebFileLocation();
+        c3dVar2.b = tL_inputWebFileLocation2;
+        String str2 = webDocument.url;
+        c3dVar2.a = str2;
+        tL_inputWebFileLocation2.url = str2;
+        tL_inputWebFileLocation2.access_hash = tL_webDocumentNoProxy.access_hash;
+        c3dVar2.d = tL_webDocumentNoProxy.size;
+        c3dVar2.e = tL_webDocumentNoProxy.mime_type;
+        c3dVar2.c = tL_webDocumentNoProxy.attributes;
+        c3dVar2.f = true;
+        return c3dVar2;
     }
 }

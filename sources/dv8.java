@@ -1,47 +1,66 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class dv8 extends ProfileStoriesView {
-    public final /* synthetic */ Context u0;
-    public final /* synthetic */ ProfileActivity v0;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class dv8 extends jl {
+    public final /* synthetic */ ProfileActivity V0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dv8(ProfileActivity profileActivity, Context context, int i, long j, boolean z, g56 g56Var, av8 av8Var, ysb ysbVar, Context context2) {
-        super(context, i, j, z, g56Var, av8Var, ysbVar);
-        this.v0 = profileActivity;
-        this.u0 = context2;
+    public dv8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.V0 = profileActivity;
     }
 
-    @Override // org.telegram.ui.Stories.ProfileStoriesView
-    public final void e(mi4 mi4Var) {
-        TL_stories.PeerStories peerStories;
-        TL_stories.PeerStories peerStories2;
-        ProfileActivity profileActivity = this.v0;
-        long a = profileActivity.a();
-        dbb O1 = profileActivity.getMessagesController().O1();
-        boolean J = O1.J(a);
-        Context context = this.u0;
-        if (J || O1.L(a) || O1.P(a)) {
-            profileActivity.getOrCreateStoryViewer().H(context, a, mi4Var);
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        RectF rectF = ProfileActivity.Z6;
+        this.V0.I1();
+    }
+
+    @Override // era
+    public final void setTextColor(int i) {
+        int p1;
+        ProfileActivity profileActivity = this.V0;
+        profileActivity.K5 = i;
+        int f = yn2.f(profileActivity.G5, i, etb.v0(etb.y6, profileActivity.A0));
+        super.setTextColor(f);
+        zw8 zw8Var = profileActivity.F6;
+        if (zw8Var == null || zw8Var.c == (p1 = etb.p1(1.4f, etb.a(-0.02f, 0.15f, f)))) {
             return;
         }
-        TLRPC.UserFull userFull = profileActivity.w2;
-        if (userFull != null && (peerStories2 = userFull.stories) != null && !peerStories2.stories.isEmpty() && profileActivity.e1 != profileActivity.getUserConfig().n) {
-            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.w2.stories, mi4Var);
-            return;
+        zw8Var.c = p1;
+        zw8Var.invalidateSelf();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        super.setTranslationX(f);
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.V0;
+        profileActivity.l2();
+        j0b j0bVar = profileActivity.T;
+        if (j0bVar != null) {
+            j0bVar.setTranslationX(f - profileActivity.l2());
         }
-        TLRPC.ChatFull chatFull = profileActivity.v2;
-        if (chatFull == null || (peerStories = chatFull.stories) == null || peerStories.stories.isEmpty()) {
-            profileActivity.S1();
-        } else {
-            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.v2.stories, mi4Var);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.V0;
+        if (profileActivity.T != null) {
+            gl.M(3.0f);
+            profileActivity.T.getVisibilityFactor();
+        }
+        j0b j0bVar = profileActivity.T;
+        if (j0bVar != null) {
+            j0bVar.setTranslationY(f - gl.M(5.0f));
         }
     }
 }

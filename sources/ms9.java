@@ -1,25 +1,16 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.concurrent.atomic.AtomicLong;
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class ms9 {
-    public static final AtomicLong c = new AtomicLong(1);
-    public final long a = c.getAndIncrement();
-    public final long b = SystemClock.elapsedRealtime();
+    public final ByteBuffer a;
+    public final MediaCodec.BufferInfo b;
 
-    public final void a(String str, Throwable th) {
-        ae4.d(c() + str + ": " + th);
-        ae4.g(th, true);
-    }
-
-    public final void b(String str) {
-        ae4.b(c().concat(str));
-    }
-
-    public final String c() {
-        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
+    public ms9(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = byteBuffer;
+        this.b = bufferInfo;
     }
 }

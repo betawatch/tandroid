@@ -1,22 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class pwe {
-    public static qmc a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (qmc) newInstance;
-        } catch (IllegalAccessException e) {
-            dw9.g("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            dw9.g("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            dw9.g("Cannot create an instance of ", cls, e3);
-            return null;
-        }
+public final class pwe {
+    public final y6f a;
+    public final ewe b;
+    public final hve c;
+
+    public /* synthetic */ pwe(nxd nxdVar) {
+        this.a = (y6f) nxdVar.b;
+        this.b = (ewe) nxdVar.c;
+        this.c = (hve) nxdVar.d;
     }
 }

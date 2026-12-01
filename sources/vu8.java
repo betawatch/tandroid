@@ -1,23 +1,35 @@
 // default package
 
-import android.app.Activity;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class vu8 extends ija {
-    public final /* synthetic */ wu8 Q2;
+public final /* synthetic */ class vu8 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xu8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vu8(wu8 wu8Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.Q2 = wu8Var;
+    public /* synthetic */ vu8(xu8 xu8Var, byte b) {
+        this.a = b;
+        this.b = xu8Var;
     }
 
-    @Override // ija
-    public final void G0(gl6 gl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            gl.e3(new is8(this, gl6Var, i, (byte) 14), 250L);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        xu8 xu8Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                xu8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new vu8(xu8Var, b2));
+                break;
+            default:
+                xu8Var.c.getMessagesController().a3(true);
+                break;
         }
     }
 }

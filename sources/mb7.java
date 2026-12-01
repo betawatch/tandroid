@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class mb7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -61,12 +61,12 @@ public final /* synthetic */ class mb7 implements Runnable {
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((shc) obj).a(fg7Var.c5);
+                        ((vhc) obj).a(fg7Var.c5);
                     }
                     fg7Var.a5.clear();
                     fg7Var.a5 = null;
                 }
-                fg7Var.getNotificationCenter().k(nr7.U3, new Object[0]);
+                fg7Var.getNotificationCenter().k(or7.U3, new Object[0]);
                 break;
             case 2:
                 TLRPC.TL_help_recentMeUrls tL_help_recentMeUrls = (TLRPC.TL_help_recentMeUrls) tLObject;
@@ -167,7 +167,7 @@ public final /* synthetic */ class mb7 implements Runnable {
                 if (tLObject instanceof Vector) {
                     arrayList3.addAll(((Vector) tLObject).objects);
                 }
-                fg7Var.getNotificationCenter().k(nr7.R2, new Object[0]);
+                fg7Var.getNotificationCenter().k(or7.R2, new Object[0]);
                 break;
             default:
                 fg7Var.Y3((TLRPC.Updates) tLObject, false);

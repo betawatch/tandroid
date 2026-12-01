@@ -3,7 +3,7 @@
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ox3 implements tx2 {
     @Override // tx2
@@ -27,7 +27,7 @@ public final class ox3 implements tx2 {
     }
 
     @Override // tx2
-    public final ix5 J(ViewGroup viewGroup) {
+    public final hx5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -112,13 +112,29 @@ public final class ox3 implements tx2 {
     }
 
     @Override // tx2
-    public final a87 x() {
+    public final z77 x() {
         return null;
     }
 
     @Override // tx2
     public final boolean y() {
         return false;
+    }
+
+    @Override // tx2
+    public final void N() {
+    }
+
+    @Override // tx2
+    public final void P() {
+    }
+
+    @Override // tx2
+    public final void p() {
+    }
+
+    @Override // tx2
+    public final void q() {
     }
 
     @Override // tx2
@@ -130,15 +146,7 @@ public final class ox3 implements tx2 {
     }
 
     @Override // tx2
-    public final void K(gca gcaVar) {
-    }
-
-    @Override // tx2
-    public final void N() {
-    }
-
-    @Override // tx2
-    public final void P() {
+    public final void K(hca hcaVar) {
     }
 
     @Override // tx2
@@ -155,14 +163,6 @@ public final class ox3 implements tx2 {
 
     @Override // tx2
     public final void o(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void p() {
-    }
-
-    @Override // tx2
-    public final void q() {
     }
 
     @Override // tx2

@@ -1,311 +1,113 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.View;
 import android.view.ViewGroup;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class eg8 implements tx2 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ sjc b;
-    public final /* synthetic */ sr6 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ PhotoViewer n;
+public final class eg8 extends vc9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    public eg8(PhotoViewer photoViewer, String str, sjc sjcVar, sr6 sr6Var, boolean z, int i, int i2, boolean z2) {
-        this.n = photoViewer;
-        this.a = str;
-        this.b = sjcVar;
-        this.c = sr6Var;
-        this.d = z;
-        this.e = i;
-        this.f = i2;
-        this.h = z2;
+    public eg8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
     }
 
-    @Override // tx2
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean B(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // tx2
-    public final String D(boolean z) {
-        return null;
-    }
-
-    @Override // tx2
-    public final void E(CharSequence charSequence, String str, gy1 gy1Var) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.C7 = true;
-        v();
-        photoViewer.o5.p(this.a, this.b, str, charSequence, false, 0L, null, null, photoViewer.t0(), this.c.c, gy1Var, null);
-    }
-
-    @Override // tx2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // tx2
-    public final ix5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean M() {
-        return this.n.z7 != null;
-    }
-
-    @Override // tx2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // tx2
-    public final void S(String str) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.C7 = true;
-        v();
-        photoViewer.o5.p(this.a, this.b, str, null, true, 0L, null, null, photoViewer.t0(), this.c.c, null, null);
-    }
-
-    @Override // tx2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // tx2
-    public final long a() {
-        return this.n.D5;
-    }
-
-    @Override // tx2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // tx2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // tx2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // tx2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // tx2
-    public final boolean j(int i) {
-        return false;
-    }
-
-    @Override // tx2
-    public final void l(String str) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.C7 = true;
-        v();
-        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, null, null, photoViewer.t0(), this.c.c, null, photoViewer.D7);
-    }
-
-    @Override // tx2
-    public final boolean n() {
-        return true;
-    }
-
-    @Override // tx2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.C7 = true;
-        v();
-        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, stickerSet, photoViewer.z7, photoViewer.t0(), this.c.c, null, null);
-    }
-
-    @Override // tx2
-    public final boolean t() {
-        qh8 qh8Var;
-        TLRPC.Chat chat;
-        PhotoViewer photoViewer = this.n;
-        ov1 ov1Var = photoViewer.k4;
-        if ((ov1Var == null || (chat = ov1Var.e) == null || ae2.t(chat)) && (qh8Var = photoViewer.d) != null) {
-            return (qh8Var.Q() && photoViewer.k4 == null) ? false : true;
+    @Override // vc9
+    public final PointF a(int i) {
+        kc9 kc9Var = this.c;
+        if (kc9Var instanceof a86) {
+            return ((a86) kc9Var).D0(i);
         }
-        return false;
+        return null;
     }
 
-    public final void v() {
-        vx2 e = vx2.e();
-        ImageReceiver imageReceiver = e.A;
-        sr6 sr6Var = this.c;
-        if (sr6Var.c != null) {
-            try {
-                new File(sr6Var.c).delete();
-            } catch (Exception e2) {
-                ae4.g(e2, true);
+    @Override // vc9
+    public final void d(int i, int i2, uc9 uc9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                uc9Var.d = this.a;
+                h();
+            } else {
+                vc9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                uc9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
             }
-            sr6Var.c = null;
         }
-        Bitmap createBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        imageReceiver.setAlpha(1.0f);
-        imageReceiver.i0(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
-        imageReceiver.h(canvas, null);
-        if (e.C != null) {
-            canvas.save();
-            canvas.scale(createBitmap.getWidth() / e.C.getWidth(), createBitmap.getHeight() / e.C.getHeight());
-            e.C.setAlpha(1.0f);
-            Path path = new Path();
-            path.rewind();
-            RectF rectF = gl.P;
-            rectF.set(0.0f, 0.0f, e.C.getWidth(), e.C.getHeight());
-            path.addRoundRect(rectF, e.C.getWidth() / 8.0f, e.C.getHeight() / 8.0f, Path.Direction.CW);
-            canvas.clipPath(path);
-            e.C.draw(canvas);
-            canvas.restore();
-        }
-        Drawable[] drawableArr = PhotoViewer.e9;
-        PhotoViewer photoViewer = this.n;
-        TLRPC.PhotoSize V = iq5.V(createBitmap, photoViewer.e0(), 512.0f, 512.0f, 83);
-        vd4.H(photoViewer.U);
-        sr6Var.c = vd4.L(V, null, true, true).toString();
     }
 
-    @Override // tx2
-    public final void w(String str) {
-        PhotoViewer photoViewer = this.n;
-        qh8 qh8Var = photoViewer.d;
-        if (qh8Var != null) {
-            boolean Q = qh8Var.Q();
-            sr6 sr6Var = this.c;
-            if (Q) {
-                if (photoViewer.k4 == null) {
+    @Override // vc9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0038, code lost:
+    
+        if (r4 >= 0) goto L13;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:17:? A[RETURN, SYNTHETIC] */
+    @Override // vc9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, uc9 uc9Var) {
+        int i;
+        int ceil;
+        kc9 kc9Var = this.c;
+        if (kc9Var != null && kc9Var.d()) {
+            lc9 lc9Var = (lc9) view.getLayoutParams();
+            int w = kc9.w(view) - ((ViewGroup.MarginLayoutParams) lc9Var).leftMargin;
+            int x = kc9.x(view) + ((ViewGroup.MarginLayoutParams) lc9Var).rightMargin;
+            int C = kc9Var.C();
+            int D = kc9Var.m - kc9Var.D();
+            if (w <= C || x >= D) {
+                int i2 = x - w;
+                int i3 = (D - C) - i2;
+                int i4 = i2 + i3;
+                i = i3 - w;
+                if (i <= 0) {
+                    i = i4 - x;
+                }
+                ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+                if (Math.max(or7.J2, ceil) <= 0) {
+                    uc9Var.b(-i, 0, Math.max(400, ceil), this.j);
                     return;
                 }
-                photoViewer.C7 = true;
-                v();
-                photoViewer.o5.p(this.a, this.b, str, null, false, photoViewer.k4.a(), null, null, photoViewer.t0(), sr6Var.c, null, null);
                 return;
             }
-            photoViewer.C7 = true;
-            v();
-            sr6Var.h = this.a;
-            photoViewer.d.L(photoViewer.O4, this.b, this.d, this.e, this.f, this.h);
-            nr7.f(bgc.t0).m(nr7.t3, Boolean.TRUE);
+        }
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (Math.max(or7.J2, ceil) <= 0) {
         }
     }
 
-    @Override // tx2
-    public final a87 x() {
-        return null;
-    }
-
-    @Override // tx2
-    public final boolean y() {
-        return this.n.D7 != null;
-    }
-
-    @Override // tx2
-    public final void C(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void F(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void K(gca gcaVar) {
-    }
-
-    @Override // tx2
-    public final void N() {
-    }
-
-    @Override // tx2
-    public final void P() {
-    }
-
-    @Override // tx2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void p() {
-    }
-
-    @Override // tx2
-    public final void q() {
-    }
-
-    @Override // tx2
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // tx2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // tx2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // tx2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // vc9
+    public final void e() {
     }
 }

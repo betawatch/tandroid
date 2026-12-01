@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class xq3 implements l19 {
+public final class xq3 implements n19 {
     public static final Object c = new Object();
-    public volatile l19 a;
+    public volatile n19 a;
     public volatile Object b;
 
-    public static l19 a(l19 l19Var) {
-        if (l19Var instanceof xq3) {
-            return l19Var;
+    public static n19 a(n19 n19Var) {
+        if (n19Var instanceof xq3) {
+            return n19Var;
         }
         xq3 xq3Var = new xq3();
         xq3Var.b = c;
-        xq3Var.a = l19Var;
+        xq3Var.a = n19Var;
         return xq3Var;
     }
 
-    @Override // m19
+    @Override // n19
     public final Object get() {
         Object obj;
         Object obj2 = this.b;

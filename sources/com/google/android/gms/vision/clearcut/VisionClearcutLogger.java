@@ -4,7 +4,7 @@ import android.content.Context;
 import android.util.Log;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class VisionClearcutLogger {
     private final dk2 zza;
@@ -14,22 +14,22 @@ public class VisionClearcutLogger {
         this.zza = new dk2(context);
     }
 
-    public final void zza(int i, gce gceVar) {
-        ave aveVar;
-        gceVar.getClass();
+    public final void zza(int i, hce hceVar) {
+        bve bveVar;
+        hceVar.getClass();
         try {
-            int h = gceVar.h();
+            int h = hceVar.h();
             byte[] bArr = new byte[h];
-            ute uteVar = new ute(h, bArr);
-            n6f n6fVar = n6f.c;
-            n6fVar.getClass();
-            f7f a = n6fVar.a(gceVar.getClass());
-            yed yedVar = uteVar.a;
-            if (yedVar == null) {
-                yedVar = new yed(uteVar);
+            vte vteVar = new vte(h, bArr);
+            o6f o6fVar = o6f.c;
+            o6fVar.getClass();
+            g7f a = o6fVar.a(hceVar.getClass());
+            zed zedVar = vteVar.a;
+            if (zedVar == null) {
+                zedVar = new zed(vteVar);
             }
-            a.e(gceVar, yedVar);
-            if (uteVar.e() != 0) {
+            a.e(hceVar, zedVar);
+            if (vteVar.e() != 0) {
                 throw new IllegalStateException("Did not write as much data as expected.");
             }
             if (i < 0 || i > 3) {
@@ -45,37 +45,37 @@ public class VisionClearcutLogger {
                     dk2 dk2Var = this.zza;
                     dk2Var.getClass();
                     qe0 qe0Var = new qe0(dk2Var, bArr);
-                    ((bne) qe0Var.e).c = i;
+                    ((cne) qe0Var.e).c = i;
                     qe0Var.a();
                     return;
                 }
-                fce k = gce.k();
+                gce k = hce.k();
                 try {
-                    ave aveVar2 = ave.b;
-                    if (aveVar2 == null) {
-                        synchronized (ave.class) {
-                            aveVar = ave.b;
-                            if (aveVar == null) {
-                                aveVar = vwe.a();
-                                ave.b = aveVar;
+                    bve bveVar2 = bve.b;
+                    if (bveVar2 == null) {
+                        synchronized (bve.class) {
+                            bveVar = bve.b;
+                            if (bveVar == null) {
+                                bveVar = wwe.a();
+                                bve.b = bveVar;
                             }
                         }
-                        aveVar2 = aveVar;
+                        bveVar2 = bveVar;
                     }
-                    k.c(bArr, h, aveVar2);
+                    k.c(bArr, h, bveVar2);
                     String obj = k.toString();
                     if (Log.isLoggable("Vision", 6)) {
                         Log.e("Vision", "Would have logged:\n" + obj);
                     }
                 } catch (Exception e) {
-                    wwe.a(e, "Parsing error", new Object[0]);
+                    xwe.a(e, "Parsing error", new Object[0]);
                 }
             } catch (Exception e2) {
-                oae.a.a(e2);
-                wwe.a(e2, "Failed to log", new Object[0]);
+                pae.a.a(e2);
+                xwe.a(e2, "Failed to log", new Object[0]);
             }
         } catch (IOException e3) {
-            String name = gce.class.getName();
+            String name = hce.class.getName();
             StringBuilder sb = new StringBuilder(name.length() + 72);
             sb.append("Serializing ");
             sb.append(name);

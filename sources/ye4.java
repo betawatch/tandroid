@@ -1,46 +1,19 @@
 // default package
 
-import java.io.File;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ye4 extends d26 implements rt4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+public final class ye4 {
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final qda a;
+    public final st4 b;
+    public final qt4 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ye4(Object obj, byte b) {
-        super(0);
-        this.b = b;
-        this.c = obj;
-    }
-
-    @Override // rt4
-    public final Object invoke() {
-        switch (this.b) {
-            case 0:
-                Object obj = ze4.e;
-                File file = (File) this.c;
-                synchronized (obj) {
-                    ze4.d.remove(file.getAbsolutePath());
-                }
-                return jec.a;
-            case 1:
-                ((kh5) this.c).dispose();
-                return jec.a;
-            case 2:
-                File file2 = (File) ((oo8) this.c).invoke();
-                String name = file2.getName();
-                name.getClass();
-                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
-                if ((lastIndexOf != -1 ? name.substring(lastIndexOf + 1, name.length()) : "").equals("preferences_pb")) {
-                    File absoluteFile = file2.getAbsoluteFile();
-                    absoluteFile.getClass();
-                    return absoluteFile;
-                }
-                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
-            default:
-                return end.c((vmc) this.c);
-        }
+    public ye4(qda qdaVar, st4 st4Var, qt4 qt4Var) {
+        this.a = qdaVar;
+        this.b = st4Var;
+        this.c = qt4Var;
     }
 }

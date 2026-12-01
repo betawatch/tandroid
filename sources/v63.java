@@ -9,13 +9,13 @@ import android.os.Looper;
 import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class v63 extends Binder implements IInterface {
     public final /* synthetic */ byte a = 1;
     public final Object b;
 
-    public v63(q9f q9fVar) {
+    public v63(r9f r9fVar) {
         attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
         this.b = new Handler(Looper.getMainLooper());
     }
@@ -70,7 +70,7 @@ public final class v63 extends Binder implements IInterface {
                 } else if (super.onTransact(i, parcel, parcel2, i2)) {
                 }
                 if (i == 1) {
-                    ((pjf) this.b).a((Status) yqd.a(parcel, Status.CREATOR));
+                    ((qjf) this.b).a((Status) zqd.a(parcel, Status.CREATOR));
                     break;
                 } else if (i == 2) {
                     break;
@@ -82,8 +82,8 @@ public final class v63 extends Binder implements IInterface {
         return true;
     }
 
-    public v63(pjf pjfVar) {
+    public v63(qjf qjfVar) {
         attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = pjfVar;
+        this.b = qjfVar;
     }
 }

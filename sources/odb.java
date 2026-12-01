@@ -1,16 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class odb extends fd3 {
-    public final /* synthetic */ rdb F;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 
-    public odb(rdb rdbVar) {
-        this.F = rdbVar;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class odb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tdb b;
+
+    public /* synthetic */ odb(tdb tdbVar, byte b) {
+        this.a = b;
+        this.b = tdbVar;
     }
 
-    @Override // fd3
-    public final void P(yc9 yc9Var) {
-        this.F.b.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tdb tdbVar = this.b;
+        switch (b) {
+            case 0:
+                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
+                getwebpagepreview.message = tdbVar.P1.d.getText().toString();
+                tdbVar.Z1 = ConnectionsManager.getInstance(tdbVar.a).sendRequest(getwebpagepreview, new su9(tdbVar, (byte) 13));
+                break;
+            case 1:
+                tdbVar.X0();
+                break;
+            default:
+                hv3 hv3Var = tdbVar.P1;
+                if (tdbVar.isShowing()) {
+                    hv3Var.d.requestFocus();
+                    gl.F3(hv3Var.d);
+                    break;
+                }
+                break;
+        }
     }
 }

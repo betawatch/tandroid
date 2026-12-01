@@ -1,37 +1,22 @@
 // default package
 
-import android.graphics.Point;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class bvb extends jyd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jr7 b;
+public final class bvb extends AnimatorListenerAdapter {
+    public final /* synthetic */ uvb a;
 
-    public /* synthetic */ bvb(jr7 jr7Var, byte b) {
-        this.a = b;
-        this.b = jr7Var;
+    public bvb(uvb uvbVar) {
+        this.a = uvbVar;
     }
 
-    @Override // jyd
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((spc) this.b).w.invalidate();
-                break;
-        }
-    }
-
-    @Override // jyd
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                Point point = gl.q;
-                if ((point.x <= point.y) == (i <= i2)) {
-                    ((svb) this.b).z0.invalidate();
-                    break;
-                }
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        uvb uvbVar = this.a;
+        if (uvbVar.Y0 == null) {
+            uvbVar.L0[0].setVisibility(4);
         }
     }
 }

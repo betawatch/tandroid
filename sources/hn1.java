@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hn1 implements su2 {
     public final /* synthetic */ byte a;
@@ -19,12 +19,12 @@ public final /* synthetic */ class hn1 implements su2 {
                 int intValue = num.intValue();
                 ov1 ov1Var = this.b;
                 if (intValue != 0) {
-                    ov1Var.hd(true);
-                    ov1Var.J(num.intValue(), 0, 0, 0, false, true);
+                    ov1Var.id(true);
+                    ov1Var.K(num.intValue(), 0, 0, 0, false, true);
                     break;
                 } else {
                     ov1Var.A1 = 0;
-                    ov1Var.hd(true);
+                    ov1Var.id(true);
                     ov1Var.getMessagesController().B3(ov1Var.l6, ov1Var.c());
                     break;
                 }
@@ -38,12 +38,12 @@ public final /* synthetic */ class hn1 implements su2 {
                     if (i <= 0) {
                         ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
                     }
-                    ov1Var2.gd(true);
-                    ov1Var2.J(num2.intValue(), 0, 0, 0, false, true);
+                    ov1Var2.hd(true);
+                    ov1Var2.K(num2.intValue(), 0, 0, 0, false, true);
                     break;
                 } else {
                     ov1Var2.B1 = 0;
-                    ov1Var2.gd(true);
+                    ov1Var2.hd(true);
                     ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
                     break;
                 }
@@ -52,7 +52,7 @@ public final /* synthetic */ class hn1 implements su2 {
                 ov1 ov1Var3 = this.b;
                 ov1Var3.x7 = booleanValue;
                 if (!booleanValue) {
-                    ov1Var3.M6();
+                    ov1Var3.N6();
                     break;
                 }
                 break;

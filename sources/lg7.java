@@ -10,7 +10,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lg7 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -174,42 +174,42 @@ public final /* synthetic */ class lg7 implements Runnable {
                     th = th7;
                 }
             default:
-                i2b i2bVar = (i2b) this.f;
+                j2b j2bVar = (j2b) this.f;
                 TLObject tLObject = (TLObject) this.h;
                 Runnable runnable = (Runnable) this.n;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.r;
                 boolean z2 = this.b;
                 long j3 = this.c;
                 int i2 = this.d;
-                a87 a87Var = (a87) this.s;
+                z77 z77Var = (z77) this.s;
                 long j4 = this.e;
                 if (tLObject instanceof TLRPC.Updates) {
-                    Utilities.d.c(new n0b(i2bVar, tLObject, (byte) 5));
+                    Utilities.d.c(new o0b(j2bVar, tLObject, (byte) 5));
                     runnable.run();
                     return;
                 } else {
-                    if (tL_error == null || !ve4.r(tL_error.text) || z2) {
+                    if (tL_error == null || !ue4.r(tL_error.text) || z2) {
                         runnable.run();
                         return;
                     }
                     TLRPC.TL_messages_getScheduledMessages tL_messages_getScheduledMessages = new TLRPC.TL_messages_getScheduledMessages();
-                    tL_messages_getScheduledMessages.peer = fg7.s1(i2bVar.a).j1(j3);
+                    tL_messages_getScheduledMessages.peer = fg7.s1(j2bVar.a).j1(j3);
                     tL_messages_getScheduledMessages.id.add(Integer.valueOf(i2));
-                    ConnectionsManager.getInstance(i2bVar.a).sendRequest(tL_messages_getScheduledMessages, new rt0((Object) i2bVar, (Object) a87Var, j4, (Object) runnable, (byte) 6));
+                    ConnectionsManager.getInstance(j2bVar.a).sendRequest(tL_messages_getScheduledMessages, new rt0((Object) j2bVar, (Object) z77Var, j4, (Object) runnable, (byte) 6));
                     return;
                 }
         }
     }
 
-    public /* synthetic */ lg7(i2b i2bVar, TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error, boolean z, long j, int i, a87 a87Var, long j2) {
-        this.f = i2bVar;
+    public /* synthetic */ lg7(j2b j2bVar, TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error, boolean z, long j, int i, z77 z77Var, long j2) {
+        this.f = j2bVar;
         this.h = tLObject;
         this.n = runnable;
         this.r = tL_error;
         this.b = z;
         this.c = j;
         this.d = i;
-        this.s = a87Var;
+        this.s = z77Var;
         this.e = j2;
     }
 }

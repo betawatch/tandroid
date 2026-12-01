@@ -8,9 +8,9 @@ import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class lx3 extends ns3 {
+public final class lx3 extends ms3 {
     public int N;
     public int O;
     public ArrayList P;
@@ -36,7 +36,7 @@ public final class lx3 extends ns3 {
         }
     }
 
-    @Override // ns3
+    @Override // ms3
     public final void a(Canvas canvas, long j, int i, int i2, float f) {
         if (this.P == null) {
             return;
@@ -60,7 +60,7 @@ public final class lx3 extends ns3 {
         k();
     }
 
-    @Override // ns3
+    @Override // ms3
     public final void c(Canvas canvas) {
         int i = 0;
         while (true) {
@@ -79,7 +79,7 @@ public final class lx3 extends ns3 {
         }
     }
 
-    @Override // ns3
+    @Override // ms3
     public final void d(Canvas canvas, float f) {
         vl vlVar;
         if (this.P != null) {
@@ -117,7 +117,7 @@ public final class lx3 extends ns3 {
         }
     }
 
-    @Override // ns3
+    @Override // ms3
     public final void g() {
         int i = 0;
         while (true) {
@@ -126,9 +126,9 @@ public final class lx3 extends ns3 {
                 this.S.invalidate();
                 return;
             }
-            lq5 lq5Var = ((mx3) arrayList.get(i)).n[this.L];
-            if (lq5Var != null) {
-                lq5Var.c();
+            kq5 kq5Var = ((mx3) arrayList.get(i)).n[this.L];
+            if (kq5Var != null) {
+                kq5Var.c();
             }
             i++;
         }
@@ -136,7 +136,7 @@ public final class lx3 extends ns3 {
 
     /* JADX WARN: Removed duplicated region for block: B:25:0x00dd  */
     /* JADX WARN: Removed duplicated region for block: B:29:0x00f7  */
-    @Override // ns3
+    @Override // ms3
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -151,7 +151,7 @@ public final class lx3 extends ns3 {
         for (int i2 = 0; i2 < this.P.size(); i2++) {
             mx3 mx3Var = (mx3) this.P.get(i2);
             mx3Var.getClass();
-            lq5[] lq5VarArr = mx3Var.n;
+            kq5[] kq5VarArr = mx3Var.n;
             vl vlVar = mx3Var.d;
             ImageReceiver imageReceiver = vlVar != null ? vlVar.k : mx3Var.f;
             if (imageReceiver != null) {
@@ -161,8 +161,8 @@ public final class lx3 extends ns3 {
                     vlVar2.setColorFilter(this.S.p3);
                 }
                 int i3 = this.L;
-                lq5 Q = imageReceiver.Q(lq5VarArr[i3], i3);
-                lq5VarArr[i3] = Q;
+                kq5 Q = imageReceiver.Q(kq5VarArr[i3], i3);
+                kq5VarArr[i3] = Q;
                 Q.c = j;
                 mx3Var.r = imageReceiver;
                 if (imageReceiver.y() != null) {
@@ -173,7 +173,7 @@ public final class lx3 extends ns3 {
                 }
                 Rect rect = gl.Q;
                 rect.set(mx3Var.getPaddingLeft(), mx3Var.getPaddingTop(), mx3Var.getWidth() - mx3Var.getPaddingRight(), mx3Var.getHeight() - mx3Var.getPaddingBottom());
-                r69 y = imageReceiver.y();
+                t69 y = imageReceiver.y();
                 if (y == null || (i = y.c) == 0) {
                     km m = imageReceiver.m();
                     if (m == null || m.getIntrinsicHeight() == 0) {
@@ -196,7 +196,7 @@ public final class lx3 extends ns3 {
                                 rect.bottom = (int) (rect.centerY() + width2);
                             }
                             rect.offset((mx3Var.getLeft() + ((int) mx3Var.getTranslationX())) - this.O, 0);
-                            lq5VarArr[i3].d(rect);
+                            kq5VarArr[i3].d(rect);
                             arrayList.add(mx3Var);
                         }
                     } else {
@@ -212,7 +212,7 @@ public final class lx3 extends ns3 {
                 if (intrinsicWidth >= 1.0f) {
                 }
                 rect.offset((mx3Var.getLeft() + ((int) mx3Var.getTranslationX())) - this.O, 0);
-                lq5VarArr[i3].d(rect);
+                kq5VarArr[i3].d(rect);
                 arrayList.add(mx3Var);
             }
         }

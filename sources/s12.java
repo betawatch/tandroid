@@ -12,9 +12,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class s12 extends vra {
+public final class s12 extends wra {
     public int m0;
     public boolean n0;
     public float o0;
@@ -28,7 +28,7 @@ public final class s12 extends vra {
         this.p0 = new Paint();
     }
 
-    @Override // vra
+    @Override // wra
     public final int Q() {
         iy iyVar = this.q0.T;
         int max = Math.max(0, iyVar.g - iyVar.e);
@@ -37,13 +37,13 @@ public final class s12 extends vra {
         return i;
     }
 
-    @Override // vra, android.view.ViewGroup, android.view.View
+    @Override // wra, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         j22 j22Var;
-        ysb ysbVar;
+        atb atbVar;
         float f;
-        ysb ysbVar2;
+        atb atbVar2;
         int max;
         int measuredHeight;
         int i;
@@ -53,7 +53,7 @@ public final class s12 extends vra {
         j22 j22Var2 = this.q0;
         int i4 = j22Var2.w;
         ul0 ul0Var = j22Var2.J1;
-        ysb ysbVar3 = j22Var2.a;
+        atb atbVar3 = j22Var2.a;
         if (j22Var2.H1 != null) {
             ky kyVar = j22Var2.f3;
             if (kyVar.x) {
@@ -75,7 +75,7 @@ public final class s12 extends vra {
             xx xxVar = j22Var.b4;
             ky kyVar2 = j22Var.f3;
             int measuredWidth = getMeasuredWidth();
-            int v0 = ctb.v0(ctb.zj, ysbVar3);
+            int v0 = etb.v0(etb.zj, atbVar3);
             RectF rectF2 = j22Var.q4 ? j22Var.o4 : null;
             RectF rectF3 = xxVar.e;
             int i5 = xxVar.b;
@@ -87,15 +87,15 @@ public final class s12 extends vra {
                 i2 = v0;
                 i3 = round;
                 i = i5;
-                ysbVar = ysbVar3;
+                atbVar = atbVar3;
                 rectF = rectF3;
             } else {
-                float v = mm9.v(45.0f, kyVar2.e, i5);
+                float v = nm9.v(45.0f, kyVar2.e, i5);
                 float f4 = round - i5;
                 float f5 = measuredWidth;
                 i = i5;
                 RectF rectF4 = rectF2;
-                ysbVar = ysbVar3;
+                atbVar = atbVar3;
                 rectF = rectF3;
                 i2 = v0;
                 i3 = round;
@@ -117,13 +117,13 @@ public final class s12 extends vra {
         } else {
             canvas2 = canvas;
             j22Var = j22Var2;
-            ysbVar = ysbVar3;
+            atbVar = atbVar3;
             f = 0.0f;
         }
         super.dispatchDraw(canvas);
         if (ul0Var != null && j22Var.H.w > 0) {
-            uv3 j0 = j22Var.j0();
-            x34 emojiView = (j0 == null || !j0.e) ? null : j0.getEmojiView();
+            tv3 j0 = j22Var.j0();
+            w34 emojiView = (j0 == null || !j0.e) ? null : j0.getEmojiView();
             if (emojiView != null && ((!emojiView.isLaidOut() || emojiView.getHeight() <= 0) && (measuredHeight = (int) (getMeasuredHeight() - j22Var.a0)) < getMeasuredHeight())) {
                 canvas2.save();
                 ul0Var.setBounds(i4, measuredHeight, getMeasuredWidth() - i4, getMeasuredHeight());
@@ -138,13 +138,13 @@ public final class s12 extends vra {
         }
         int i7 = 0;
         while (i7 < 2) {
-            uv3 uv3Var = i7 == 0 ? j22Var.N1 : j22Var.Y1;
-            x34 emojiView2 = uv3Var != null ? uv3Var.getEmojiView() : null;
+            tv3 tv3Var = i7 == 0 ? j22Var.N1 : j22Var.Y1;
+            w34 emojiView2 = tv3Var != null ? tv3Var.getEmojiView() : null;
             if (emojiView2 == null || emojiView2.getVisibility() != 0 || (max = Math.max(getMeasuredHeight() - i6, (int) emojiView2.getY())) >= getMeasuredHeight()) {
-                ysbVar2 = ysbVar;
+                atbVar2 = atbVar;
             } else {
-                ysbVar2 = ysbVar;
-                int p1 = ctb.p1(gl.R0(i6), ctb.v0(ctb.zf, ysbVar2));
+                atbVar2 = atbVar;
+                int p1 = etb.p1(gl.R0(i6), etb.v0(etb.zf, atbVar2));
                 Paint paint2 = this.p0;
                 paint2.setColor(p1);
                 canvas2.save();
@@ -155,7 +155,7 @@ public final class s12 extends vra {
             }
             i7++;
             canvas2 = canvas;
-            ysbVar = ysbVar2;
+            atbVar = atbVar2;
         }
     }
 
@@ -163,7 +163,7 @@ public final class s12 extends vra {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         j22 j22Var = this.q0;
         int i = j22Var.w;
-        kqa kqaVar = j22Var.h2;
+        lqa lqaVar = j22Var.h2;
         ky kyVar = j22Var.f3;
         ul0 ul0Var = j22Var.J1;
         if (view instanceof x12) {
@@ -179,8 +179,8 @@ public final class s12 extends vra {
             canvas.restore();
             return drawChild;
         }
-        if (view != j22Var.g2 && view != kqaVar) {
-            if (!(view instanceof x34) || ul0Var == null) {
+        if (view != j22Var.g2 && view != lqaVar) {
+            if (!(view instanceof w34) || ul0Var == null) {
                 return super.drawChild(canvas, view, j);
             }
             canvas.save();
@@ -195,7 +195,7 @@ public final class s12 extends vra {
         if (alpha <= 0.0f) {
             return false;
         }
-        if (alpha >= 1.0f || view == kqaVar) {
+        if (alpha >= 1.0f || view == lqaVar) {
             return super.drawChild(canvas, view, j);
         }
         canvas.save();
@@ -228,7 +228,7 @@ public final class s12 extends vra {
     /* JADX WARN: Removed duplicated region for block: B:74:0x00eb  */
     /* JADX WARN: Removed duplicated region for block: B:85:0x0106  */
     /* JADX WARN: Removed duplicated region for block: B:92:0x00b4  */
-    @Override // vra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // wra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -279,7 +279,7 @@ public final class s12 extends vra {
                 if (i16 == -1) {
                     i16 = 51;
                 }
-                int i17 = i16 & nr7.w1;
+                int i17 = i16 & or7.w1;
                 int i18 = i16 & 7;
                 if (i18 == 1) {
                     i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
@@ -292,7 +292,7 @@ public final class s12 extends vra {
                         } else if (i17 != 80) {
                             i10 = layoutParams.topMargin;
                         } else {
-                            i8 = of4.f(i4, i15, i2, measuredHeight);
+                            i8 = nf4.f(i4, i15, i2, measuredHeight);
                             i9 = layoutParams.bottomMargin;
                         }
                         if (childAt != j22Var.g2 || childAt == j22Var.h2 || childAt == j22Var.e1 || childAt == j22Var.k2) {
@@ -655,7 +655,7 @@ public final class s12 extends vra {
     public final void onDraw(Canvas canvas) {
     }
 
-    @Override // vra
+    @Override // wra
     public final void H(Canvas canvas, float f, Rect rect, Paint paint, boolean z) {
     }
 }

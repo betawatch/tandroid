@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class tcf {
-    public static String a(i5e i5eVar) {
-        StringBuilder sb = new StringBuilder(i5eVar.j());
-        for (int i = 0; i < i5eVar.j(); i++) {
-            byte h = i5eVar.h(i);
+    public static String a(zke zkeVar) {
+        StringBuilder sb = new StringBuilder(zkeVar.k());
+        for (int i = 0; i < zkeVar.k(); i++) {
+            byte h = zkeVar.h(i);
             if (h == 34) {
                 sb.append("\\\"");
             } else if (h == 39) {

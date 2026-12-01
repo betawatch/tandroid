@@ -1,38 +1,23 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class wp7 extends View implements gx5 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final /* synthetic */ gq7 d;
+public final class wp7 extends tb4 {
+    public final /* synthetic */ int F;
+    public final /* synthetic */ mn0 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wp7(gq7 gq7Var, Context context) {
-        super(context);
-        this.d = gq7Var;
-        this.a = new Paint();
+    public wp7(mn0 mn0Var, Context context, dq7 dq7Var, atb atbVar, xh7 xh7Var, int i) {
+        super(context, dq7Var, atbVar, xh7Var);
+        this.G = mn0Var;
+        this.F = i;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(ctb.d6);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, m00.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{yn2.o(themedColor, (alpha * nr7.H3) / nr7.H4), yn2.o(themedColor, (alpha * nr7.F2) / nr7.H4), yn2.o(themedColor, (alpha * 96) / nr7.H4), yn2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
-        }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+    @Override // tb4, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !((hq7) this.G.c).D0(this.F) && super.onInterceptTouchEvent(motionEvent);
     }
 }

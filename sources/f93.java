@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class f93 implements no4 {
+public final class f93 implements mo4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final class f93 implements no4 {
 
     /* JADX WARN: Removed duplicated region for block: B:27:0x0062  */
     /* JADX WARN: Removed duplicated region for block: B:33:0x006f  */
-    @Override // no4
+    @Override // mo4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -24,7 +24,7 @@ public final class f93 implements no4 {
         int i;
         Object g;
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         zy2 zy2Var = zy2.a;
         Object obj2 = this.b;
         switch (b) {
@@ -37,27 +37,27 @@ public final class f93 implements no4 {
                         Object obj3 = e93Var.a;
                         i = e93Var.b;
                         if (i != 0) {
-                            l3f.b(obj3);
-                            no4 no4Var = (no4) obj2;
-                            g5b g5bVar = (g5b) obj;
-                            if (g5bVar instanceof q99) {
-                                throw ((q99) g5bVar).b;
+                            m3f.b(obj3);
+                            mo4 mo4Var = (mo4) obj2;
+                            h5b h5bVar = (h5b) obj;
+                            if (h5bVar instanceof s99) {
+                                throw ((s99) h5bVar).b;
                             }
-                            if (g5bVar instanceof q73) {
-                                Object obj4 = ((q73) g5bVar).b;
+                            if (h5bVar instanceof q73) {
+                                Object obj4 = ((q73) h5bVar).b;
                                 e93Var.b = 1;
-                                return no4Var.c(obj4, e93Var) == zy2Var ? zy2Var : jecVar;
+                                return mo4Var.c(obj4, e93Var) == zy2Var ? zy2Var : lecVar;
                             }
-                            if (!(g5bVar instanceof tj4 ? true : g5bVar instanceof rdc)) {
+                            if (!(h5bVar instanceof tj4 ? true : h5bVar instanceof tdc)) {
                                 throw new cr2();
                             }
-                            qmb.g("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
+                            rmb.g("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
                         } else {
                             if (i == 1) {
-                                l3f.b(obj3);
-                                return jecVar;
+                                m3f.b(obj3);
+                                return lecVar;
                             }
-                            qmb.g("call to 'resume' before 'invoke' with coroutine");
+                            rmb.g("call to 'resume' before 'invoke' with coroutine");
                         }
                         return null;
                     }
@@ -70,18 +70,18 @@ public final class f93 implements no4 {
                 return null;
             case 1:
                 u93 u93Var = (u93) obj2;
-                return ((u93Var.h.v() instanceof tj4) || (g = u93Var.g(true, dy2Var)) != zy2Var) ? jecVar : g;
+                return ((u93Var.h.v() instanceof tj4) || (g = u93Var.g(true, dy2Var)) != zy2Var) ? lecVar : g;
             default:
-                lea leaVar = (lea) obj;
-                xoa xoaVar = (xoa) obj2;
-                leaVar.getClass();
-                xoaVar.h = leaVar;
-                if (xoaVar.j) {
-                    xoaVar.j = false;
-                    xoaVar.b();
+                mea meaVar = (mea) obj;
+                yoa yoaVar = (yoa) obj2;
+                meaVar.getClass();
+                yoaVar.h = meaVar;
+                if (yoaVar.j) {
+                    yoaVar.j = false;
+                    yoaVar.b();
                 }
-                Object e = xoaVar.e(leaVar.a.a, uoa.a, dy2Var);
-                return e == zy2Var ? e : jecVar;
+                Object e = yoaVar.e(meaVar.a.a, voa.a, dy2Var);
+                return e == zy2Var ? e : lecVar;
         }
     }
 }

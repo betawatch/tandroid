@@ -1,43 +1,40 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f1b implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class f1b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lhc b;
-    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ j2b b;
+    public final /* synthetic */ TLRPC.TL_payments_paymentResult c;
 
-    public /* synthetic */ f1b(byte b, lhc lhcVar, boolean[] zArr) {
+    public /* synthetic */ f1b(j2b j2bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
         this.a = b;
-        this.b = lhcVar;
-        this.c = zArr;
+        this.b = j2bVar;
+        this.c = tL_payments_paymentResult;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean[] zArr = this.c;
-        lhc lhcVar = this.b;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        j2b j2bVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    lhcVar.a(0L, Boolean.FALSE);
-                    break;
-                }
+                fg7.s1(j2bVar.a).Y3(tL_payments_paymentResult.updates, false);
                 break;
             case 1:
-                if (!zArr[0]) {
-                    lhcVar.a(Boolean.FALSE, null);
-                    break;
-                }
+                fg7.s1(j2bVar.a).Y3(tL_payments_paymentResult.updates, false);
+                break;
+            case 2:
+                fg7.s1(j2bVar.a).Y3(tL_payments_paymentResult.updates, false);
+                break;
+            case 3:
+                fg7.s1(j2bVar.a).Y3(tL_payments_paymentResult.updates, false);
                 break;
             default:
-                if (!zArr[0]) {
-                    lhcVar.a(Boolean.FALSE, null);
-                    break;
-                }
+                fg7.s1(j2bVar.a).Y3(tL_payments_paymentResult.updates, false);
                 break;
         }
     }

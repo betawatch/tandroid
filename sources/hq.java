@@ -17,7 +17,7 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class hq {
     public int a;
@@ -133,7 +133,7 @@ public class hq {
     }
 
     public final void e() {
-        new Handler(Looper.getMainLooper()).post(new xj6((Object) this, (byte) 20));
+        new Handler(Looper.getMainLooper()).post(new wj6((Object) this, (byte) 20));
     }
 
     public final synchronized void f() {
@@ -166,7 +166,7 @@ public class hq {
 
     public final Object i(String str) {
         if (str == null) {
-            s5d.j("key == null");
+            u5d.j("key == null");
             return null;
         }
         synchronized (this) {
@@ -198,7 +198,7 @@ public class hq {
             oqVar.l = typeface;
             TextView textView = (TextView) weakReference.get();
             if (textView != null) {
-                WeakHashMap weakHashMap = lmc.a;
+                WeakHashMap weakHashMap = pmc.a;
                 boolean isAttachedToWindow = textView.isAttachedToWindow();
                 int i2 = oqVar.j;
                 if (isAttachedToWindow) {
@@ -224,7 +224,7 @@ public class hq {
     }
 
     public final Object n() {
-        x1f.p(this.b > 0);
+        y1f.p(this.b > 0);
         Object[] objArr = (Object[]) this.d;
         int i = this.a;
         Object obj = objArr[i];
@@ -237,7 +237,7 @@ public class hq {
     public Object o(String str, Object obj) {
         Object put;
         if (str == null || obj == null) {
-            s5d.j("key == null || value == null");
+            u5d.j("key == null || value == null");
             return null;
         }
         synchronized (this) {
@@ -298,7 +298,7 @@ public class hq {
         Object remove;
         ArrayList arrayList;
         if (str == null) {
-            s5d.j("key == null");
+            u5d.j("key == null");
             return;
         }
         synchronized (this) {
@@ -369,7 +369,7 @@ public class hq {
             this.d = new LinkedHashMap();
             return;
         }
-        ue6.j("maxSize <= 0");
+        te6.i("maxSize <= 0");
         throw null;
     }
 

@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_ephemeral;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kl3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -72,9 +72,9 @@ public final /* synthetic */ class kl3 implements Runnable {
                         while (i3 < size) {
                             TLRPC.Message message = arrayList4.get(i3);
                             i3++;
-                            a87 a87Var = new a87(i2, message, false, true);
-                            a87Var.J5(ql3Var.h0, true);
-                            arrayList3.add(a87Var);
+                            z77 z77Var = new z77(i2, message, false, true);
+                            z77Var.J5(ql3Var.h0, true);
+                            arrayList3.add(z77Var);
                         }
                         ql3Var.e0 = messages_messages instanceof TLRPC.TL_messages_messagesSlice;
                         arrayList3.size();
@@ -106,9 +106,9 @@ public final /* synthetic */ class kl3 implements Runnable {
                         while (i5 < size2) {
                             TLRPC.Message message2 = arrayList6.get(i5);
                             i5++;
-                            a87 a87Var2 = new a87(i4, message2, false, true);
-                            a87Var2.J5(sl3Var.e0, true);
-                            arrayList5.add(a87Var2);
+                            z77 z77Var2 = new z77(i4, message2, false, true);
+                            z77Var2.J5(sl3Var.e0, true);
+                            arrayList5.add(z77Var2);
                         }
                         sl3Var.b0 = messages_messages2 instanceof TLRPC.TL_messages_messagesSlice;
                         arrayList5.size();
@@ -119,40 +119,40 @@ public final /* synthetic */ class kl3 implements Runnable {
                 }
                 break;
             case 2:
-                final u17 u17Var = (u17) obj3;
-                final t17 t17Var = (t17) obj;
-                u17Var.j0((v17) obj2, new t17() { // from class: m17
-                    @Override // t17
-                    public final void a(b07 b07Var) {
-                        t17 t17Var2 = t17Var;
-                        u17 u17Var2 = u17.this;
-                        c17 c17Var = u17Var2.j;
-                        v07 v07Var = u17Var2.g;
+                final t17 t17Var = (t17) obj3;
+                final s17 s17Var = (s17) obj;
+                t17Var.j0((u17) obj2, new s17() { // from class: l17
+                    @Override // s17
+                    public final void a(a07 a07Var) {
+                        s17 s17Var2 = s17Var;
+                        t17 t17Var2 = t17.this;
+                        b17 b17Var = t17Var2.j;
+                        u07 u07Var = t17Var2.g;
                         int i6 = i;
-                        if (!v07Var.a0(b07Var, i6)) {
+                        if (!u07Var.a0(a07Var, i6)) {
                             if (i6 == 1) {
-                                c17Var.t();
-                                if (c17Var.t.s()) {
+                                b17Var.t();
+                                if (b17Var.t.s()) {
                                     return;
                                 }
-                                ald.f("MediaSessionLegacyStub", "Calling play() omitted due to COMMAND_PLAY_PAUSE not being available. If this play command has started the service for instance for playback resumption, this may prevent the service from being started into the foreground.");
+                                bld.f("MediaSessionLegacyStub", "Calling play() omitted due to COMMAND_PLAY_PAUSE not being available. If this play command has started the service for instance for playback resumption, this may prevent the service from being started into the foreground.");
                                 return;
                             }
                             return;
                         }
-                        jpf jpfVar = c17Var.e;
-                        c17Var.q(b07Var);
-                        jpfVar.getClass();
+                        kpf kpfVar = b17Var.e;
+                        b17Var.q(a07Var);
+                        kpfVar.getClass();
                         try {
-                            t17Var2.a(b07Var);
+                            s17Var2.a(a07Var);
                         } catch (RemoteException e) {
-                            ald.g("MediaSessionLegacyStub", "Exception in " + b07Var, e);
+                            bld.g("MediaSessionLegacyStub", "Exception in " + a07Var, e);
                         }
                         if (z) {
-                            mk8 mk8Var = new mk8();
-                            mk8Var.a.b(i6);
-                            mk8Var.b();
-                            c17Var.n(b07Var);
+                            ok8 ok8Var = new ok8();
+                            ok8Var.a.b(i6);
+                            ok8Var.b();
+                            b17Var.n(a07Var);
                         }
                     }
                 });
@@ -162,29 +162,29 @@ public final /* synthetic */ class kl3 implements Runnable {
                 TLRPC.Chat chat = (TLRPC.Chat) obj2;
                 final hn1 hn1Var = (hn1) obj;
                 LongSparseIntArray longSparseIntArray = fg7Var.s0;
-                gl6 gl6Var = fg7Var.r0;
-                ArrayList arrayList7 = (ArrayList) gl6Var.f(chat.id);
-                gl6 gl6Var2 = fg7Var.t0;
-                ArrayList arrayList8 = (ArrayList) gl6Var2.f(chat.id);
+                fl6 fl6Var = fg7Var.r0;
+                ArrayList arrayList7 = (ArrayList) fl6Var.f(chat.id);
+                fl6 fl6Var2 = fg7Var.t0;
+                ArrayList arrayList8 = (ArrayList) fl6Var2.f(chat.id);
                 if (z) {
                     if (arrayList7 != null) {
                         arrayList7.remove(Integer.valueOf(i));
                         break;
                     }
-                    gl6Var.e(chat.id);
+                    fl6Var.e(chat.id);
                     if (chat.megagroup) {
                         if (arrayList8 != null) {
                             arrayList8.remove(Integer.valueOf(i));
                             if (!arrayList8.isEmpty()) {
                             }
                         }
-                        gl6Var2.e(chat.id);
+                        fl6Var2.e(chat.id);
                         break;
                     }
                 } else {
                     if (arrayList7 == null) {
                         arrayList7 = new ArrayList();
-                        gl6Var.k(chat.id, arrayList7);
+                        fl6Var.k(chat.id, arrayList7);
                     }
                     if (!arrayList7.contains(Integer.valueOf(i))) {
                         arrayList7.add(Integer.valueOf(i));
@@ -233,7 +233,7 @@ public final /* synthetic */ class kl3 implements Runnable {
                     if (chat.megagroup && !chat.monoforum) {
                         if (arrayList == null) {
                             arrayList2 = new ArrayList();
-                            gl6Var2.k(chat.id, arrayList2);
+                            fl6Var2.k(chat.id, arrayList2);
                         } else {
                             arrayList2 = arrayList;
                         }
@@ -248,26 +248,26 @@ public final /* synthetic */ class kl3 implements Runnable {
                 }
                 break;
             case 4:
-                v18 v18Var = (v18) obj3;
-                ys5 ys5Var = (ys5) obj;
-                v18Var.d((r58) obj2, i, z ? v18Var.h : null);
+                w18 w18Var = (w18) obj3;
+                xs5 xs5Var = (xs5) obj;
+                w18Var.d((t58) obj2, i, z ? w18Var.h : null);
                 if (z) {
-                    v18Var.h = null;
+                    w18Var.h = null;
                 }
-                if (ys5Var != null) {
-                    ys5Var.run();
+                if (xs5Var != null) {
+                    xs5Var.run();
                     break;
                 }
                 break;
             case 5:
-                nca ncaVar = (nca) obj3;
+                oca ocaVar = (oca) obj3;
                 TLObject tLObject3 = (TLObject) obj;
-                yba ybaVar = (yba) obj2;
+                aca acaVar = (aca) obj2;
                 if (tLObject3 instanceof TLRPC.TL_messageMediaDocument) {
                     TLRPC.TL_messageMediaDocument tL_messageMediaDocument = (TLRPC.TL_messageMediaDocument) tLObject3;
                     TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
                     tL_inputMediaUploadedPhoto.live_photo = true;
-                    tL_inputMediaUploadedPhoto.file = ybaVar.j;
+                    tL_inputMediaUploadedPhoto.file = acaVar.j;
                     tL_inputMediaUploadedPhoto.spoiler = z;
                     if (i != 0) {
                         tL_inputMediaUploadedPhoto.ttl_seconds = i;
@@ -279,7 +279,7 @@ public final /* synthetic */ class kl3 implements Runnable {
                     tL_inputDocument.id = document2.id;
                     tL_inputDocument.access_hash = document2.access_hash;
                     tL_inputDocument.file_reference = document2.file_reference;
-                    TLObject tLObject4 = ybaVar.c;
+                    TLObject tLObject4 = acaVar.c;
                     if (tLObject4 instanceof TLRPC.TL_messages_sendMedia) {
                         ((TLRPC.TL_messages_sendMedia) tLObject4).media = tL_inputMediaUploadedPhoto;
                     } else if (tLObject4 instanceof TL_ephemeral.TL_sendMessage) {
@@ -289,10 +289,10 @@ public final /* synthetic */ class kl3 implements Runnable {
                     } else {
                         ((TLRPC.TL_messages_editMessage) tLObject4).media = tL_inputMediaUploadedPhoto;
                     }
-                    ncaVar.M(tLObject4, ybaVar.m, ybaVar.f, ybaVar, ybaVar.K, null, ybaVar.H);
+                    ocaVar.M(tLObject4, acaVar.m, acaVar.f, acaVar, acaVar.K, null, acaVar.H);
                     break;
                 } else {
-                    ybaVar.c();
+                    acaVar.c();
                     break;
                 }
             case 6:
@@ -300,21 +300,21 @@ public final /* synthetic */ class kl3 implements Runnable {
                 ImageReceiver imageReceiver = (ImageReceiver) obj2;
                 boolean[] zArr = (boolean[]) obj;
                 if (z) {
-                    str = bgc.h(i).d0;
+                    str = dgc.h(i).d0;
                     if (str == null) {
-                        ov6.d0(i).E();
+                        nv6.d0(i).E();
                         break;
                     }
                 } else {
-                    str = bgc.h(i).c0;
+                    str = dgc.h(i).c0;
                     if (str == null) {
-                        ov6.d0(i).B();
+                        nv6.d0(i).B();
                         break;
                     }
                 }
-                TLRPC.TL_messages_stickerSet q0 = ov6.d0(i).q0(str);
+                TLRPC.TL_messages_stickerSet q0 = nv6.d0(i).q0(str);
                 if (q0 == null) {
-                    q0 = ov6.d0(i).o0(str);
+                    q0 = nv6.d0(i).o0(str);
                 }
                 if (q0 != null) {
                     int i6 = 0;
@@ -342,14 +342,14 @@ public final /* synthetic */ class kl3 implements Runnable {
                 }
                 if (document != null) {
                     imageReceiver.v0 = true;
-                    imageReceiver.h1 = new ac9((Object) zArr, (byte) 15);
-                    ilb f = sq3.f(document, ctb.a7, 0.3f, null);
-                    TLRPC.PhotoSize x = vd4.x(document.thumbs, nr7.p2, true, null, true);
+                    imageReceiver.h1 = new bc9((Object) zArr, (byte) 15);
+                    jlb f = rq3.f(document, etb.a7, 0.3f, null);
+                    TLRPC.PhotoSize x = ud4.x(document.thumbs, or7.p2, true, null, true);
                     imageReceiver.M(0);
-                    imageReceiver.Z(jq5.b(document), "160_160_nr", jq5.c(x, document), "160_160", f, document.size, "tgs", q0, 1);
+                    imageReceiver.Z(iq5.b(document), "160_160_nr", iq5.c(x, document), "160_160", f, document.size, "tgs", q0, 1);
                     break;
                 } else {
-                    ov6.d0(i).e1(str, false, q0 == null);
+                    nv6.d0(i).e1(str, false, q0 == null);
                     break;
                 }
                 break;
@@ -357,23 +357,23 @@ public final /* synthetic */ class kl3 implements Runnable {
                 String str3 = (String) obj3;
                 TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
                 n72 n72Var = (n72) obj;
-                b1d[] b1dVarArr = b1d.f;
-                b1d b1dVar = b1dVarArr[i];
-                if (b1dVar == null) {
-                    b1dVar = new b1d(i);
-                    b1dVarArr[i] = b1dVar;
+                c1d[] c1dVarArr = c1d.f;
+                c1d c1dVar = c1dVarArr[i];
+                if (c1dVar == null) {
+                    c1dVar = new c1d(i);
+                    c1dVarArr[i] = c1dVar;
                 }
-                b1dVar.d(str3, this.d, wallPaper.document, wallPaper, n72Var);
+                c1dVar.d(str3, this.d, wallPaper.document, wallPaper, n72Var);
                 break;
         }
     }
 
-    public /* synthetic */ kl3(u17 u17Var, v17 v17Var, int i, t17 t17Var, boolean z) {
+    public /* synthetic */ kl3(t17 t17Var, u17 u17Var, int i, s17 s17Var, boolean z) {
         this.a = (byte) 2;
-        this.f = u17Var;
-        this.c = v17Var;
+        this.f = t17Var;
+        this.c = u17Var;
         this.b = i;
-        this.e = t17Var;
+        this.e = s17Var;
         this.d = z;
     }
 
@@ -386,27 +386,27 @@ public final /* synthetic */ class kl3 implements Runnable {
         this.e = hn1Var;
     }
 
-    public /* synthetic */ kl3(v18 v18Var, r58 r58Var, int i, boolean z, ys5 ys5Var) {
+    public /* synthetic */ kl3(w18 w18Var, t58 t58Var, int i, boolean z, xs5 xs5Var) {
         this.a = (byte) 4;
-        this.f = v18Var;
-        this.c = r58Var;
+        this.f = w18Var;
+        this.c = t58Var;
         this.b = i;
         this.d = z;
-        this.e = ys5Var;
+        this.e = xs5Var;
     }
 
-    public /* synthetic */ kl3(nca ncaVar, TLObject tLObject, yba ybaVar, boolean z, int i) {
+    public /* synthetic */ kl3(oca ocaVar, TLObject tLObject, aca acaVar, boolean z, int i) {
         this.a = (byte) 5;
-        this.f = ncaVar;
+        this.f = ocaVar;
         this.e = tLObject;
-        this.c = ybaVar;
+        this.c = acaVar;
         this.d = z;
         this.b = i;
     }
 
-    public /* synthetic */ kl3(oec oecVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
+    public /* synthetic */ kl3(qec qecVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
         this.a = b;
-        this.f = oecVar;
+        this.f = qecVar;
         this.b = i;
         this.c = tL_messages_searchGlobal;
         this.d = z;

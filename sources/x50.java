@@ -1,32 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class x50 implements gv7 {
+public final class x50 implements hv7 {
     public static final x50 a = new x50();
-    public static final qc4 b = qc4.c("eventTimeMs");
-    public static final qc4 c = qc4.c("eventCode");
-    public static final qc4 d = qc4.c("complianceData");
-    public static final qc4 e = qc4.c("eventUptimeMs");
-    public static final qc4 f = qc4.c("sourceExtension");
-    public static final qc4 g = qc4.c("sourceExtensionJsonProto3");
-    public static final qc4 h = qc4.c("timezoneOffsetSeconds");
-    public static final qc4 i = qc4.c("networkConnectionInfo");
-    public static final qc4 j = qc4.c("experimentIds");
+    public static final pc4 b = pc4.c("eventTimeMs");
+    public static final pc4 c = pc4.c("eventCode");
+    public static final pc4 d = pc4.c("complianceData");
+    public static final pc4 e = pc4.c("eventUptimeMs");
+    public static final pc4 f = pc4.c("sourceExtension");
+    public static final pc4 g = pc4.c("sourceExtensionJsonProto3");
+    public static final pc4 h = pc4.c("timezoneOffsetSeconds");
+    public static final pc4 i = pc4.c("networkConnectionInfo");
+    public static final pc4 j = pc4.c("experimentIds");
 
-    @Override // u44
+    @Override // t44
     public final void a(Object obj, Object obj2) {
-        ih6 ih6Var = (ih6) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.g(b, ((ma0) ih6Var).a);
-        ma0 ma0Var = (ma0) ih6Var;
-        hv7Var.a(c, ma0Var.b);
-        hv7Var.a(d, ma0Var.c);
-        hv7Var.g(e, ma0Var.d);
-        hv7Var.a(f, ma0Var.e);
-        hv7Var.a(g, ma0Var.f);
-        hv7Var.g(h, ma0Var.g);
-        hv7Var.a(i, ma0Var.h);
-        hv7Var.a(j, ma0Var.i);
+        hh6 hh6Var = (hh6) obj;
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.g(b, ((ma0) hh6Var).a);
+        ma0 ma0Var = (ma0) hh6Var;
+        iv7Var.a(c, ma0Var.b);
+        iv7Var.a(d, ma0Var.c);
+        iv7Var.g(e, ma0Var.d);
+        iv7Var.a(f, ma0Var.e);
+        iv7Var.a(g, ma0Var.f);
+        iv7Var.g(h, ma0Var.g);
+        iv7Var.a(i, ma0Var.h);
+        iv7Var.a(j, ma0Var.i);
     }
 }

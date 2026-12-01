@@ -1,82 +1,43 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.transition.TransitionSet;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class fqc extends LinearLayout {
-    public HashMap a;
-    public ArrayList b;
-    public ArrayList c;
-    public TransitionSet d;
-    public boolean e;
-    public boolean f;
-    public Runnable h;
-    public noc n;
-    public TextPaint r;
+public final class fqc extends fz5 {
+    public final /* synthetic */ TLRPC.User i1;
+    public final /* synthetic */ TLRPC.Chat j1;
+    public final /* synthetic */ String k1;
+    public final /* synthetic */ TLRPC.InputPeer l1;
+    public final /* synthetic */ boolean m1;
+    public final /* synthetic */ boolean n1;
+    public final /* synthetic */ boolean o1;
+    public final /* synthetic */ Activity p1;
+    public final /* synthetic */ e q1;
+    public final /* synthetic */ k5 r1;
+    public final /* synthetic */ boolean s1;
 
-    public final void a(int i, String str, String str2) {
-        HashMap hashMap = this.a;
-        if (hashMap.get(str2) != null) {
-            return;
-        }
-        eqc eqcVar = new eqc(getContext(), this.n, i);
-        eqcVar.a = str2;
-        int M = gl.q.x - gl.M(120.0f);
-        TextView textView = eqcVar.c;
-        StaticLayout c = m5b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
-        if (c != null) {
-            M = 0;
-            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
-                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
-            }
-        }
-        textView.setMaxWidth(M);
-        textView.setText(str);
-        eqcVar.b.setImageResource(i);
-        hashMap.put(str2, eqcVar);
-        if (this.e) {
-            this.b.add(eqcVar);
-        } else {
-            this.f = true;
-            addView(eqcVar, uxe.t(-2, -2, 1, 4, 0, 0, 4));
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fqc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
+        super(context, chat);
+        this.i1 = user;
+        this.j1 = chat2;
+        this.k1 = str;
+        this.l1 = inputPeer;
+        this.m1 = z;
+        this.n1 = z2;
+        this.o1 = z3;
+        this.p1 = activity;
+        this.q1 = eVar;
+        this.r1 = k5Var;
+        this.s1 = z4;
     }
 
-    public final CharSequence b(String str) {
-        return str == null ? "" : TextUtils.ellipsize(str, this.r, gl.M(300.0f), TextUtils.TruncateAt.END);
-    }
-
-    public final void c(String str) {
-        eqc eqcVar = (eqc) this.a.remove(str);
-        this.n.m.remove(eqcVar);
-        if (eqcVar != null) {
-            if (!this.e) {
-                this.f = true;
-                removeView(eqcVar);
-            } else {
-                if (this.b.remove(eqcVar)) {
-                    return;
-                }
-                this.c.add(eqcVar);
-            }
-        }
-    }
-
-    public int getChildsHight() {
-        int childCount = getChildCount();
-        return mm9.y(32.0f, childCount, childCount > 0 ? gl.M(16.0f) : 0);
-    }
-
-    public void setOnViewsUpdated(Runnable runnable) {
-        this.h = runnable;
+    @Override // fz5
+    public final void y0() {
+        gqc.b(this.i1, this.j1, this.k1, this.l1, false, this.m1, this.n1, this.o1, this.p1, this.q1, this.r1, false, true, this.s1);
     }
 }

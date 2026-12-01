@@ -29,7 +29,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yc7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -70,29 +70,29 @@ public final /* synthetic */ class yc7 implements Runnable {
             case 0:
                 fg7 fg7Var2 = (fg7) obj4;
                 TLRPC.updates_Difference updates_difference = (TLRPC.updates_Difference) obj3;
-                gl6 gl6Var = (gl6) obj2;
-                gl6 gl6Var2 = (gl6) obj;
+                fl6 fl6Var = (fl6) obj2;
+                fl6 fl6Var2 = (fl6) obj;
                 if (!updates_difference.new_messages.isEmpty() || !updates_difference.new_encrypted_messages.isEmpty()) {
-                    gl6 gl6Var3 = new gl6();
+                    fl6 fl6Var3 = new fl6();
                     for (int i3 = 0; i3 < updates_difference.new_encrypted_messages.size(); i3++) {
                         ArrayList g = fg7Var2.getSecretChatHelper().g(updates_difference.new_encrypted_messages.get(i3));
                         if (g != null && !g.isEmpty()) {
                             updates_difference.new_messages.addAll(g);
                         }
                     }
-                    iq5.S(updates_difference.new_messages);
+                    hq5.S(updates_difference.new_messages);
                     ArrayList arrayList = new ArrayList();
                     long e = fg7Var2.getUserConfig().e();
                     int i4 = 0;
                     while (i4 < updates_difference.new_messages.size()) {
                         TLRPC.Message message = updates_difference.new_messages.get(i4);
                         if (!(message instanceof TLRPC.TL_messageEmpty)) {
-                            a87.B0(message);
+                            z77.B0(message);
                             if (bh3.B(message.dialog_id)) {
                                 z = z2;
                             } else {
                                 TLRPC.MessageAction messageAction = message.action;
-                                if ((messageAction instanceof TLRPC.TL_messageActionChatDeleteUser) && (user = (TLRPC.User) gl6Var.f(messageAction.user_id)) != null && user.bot) {
+                                if ((messageAction instanceof TLRPC.TL_messageActionChatDeleteUser) && (user = (TLRPC.User) fl6Var.f(messageAction.user_id)) != null && user.bot) {
                                     message.reply_markup = new TLRPC.TL_replyKeyboardHide();
                                     message.flags |= 64;
                                 }
@@ -119,22 +119,22 @@ public final /* synthetic */ class yc7 implements Runnable {
                                 message.out = true;
                             }
                             boolean contains = fg7Var2.l0.contains(Long.valueOf(j));
-                            a87 a87Var = new a87(fg7Var2.currentAccount, message, gl6Var, gl6Var2, contains, contains);
-                            TLRPC.Message message2 = a87Var.k;
-                            if ((!message2.out || message2.from_scheduled) && a87Var.E4()) {
-                                arrayList.add(a87Var);
+                            z77 z77Var = new z77(fg7Var2.currentAccount, message, fl6Var, fl6Var2, contains, contains);
+                            TLRPC.Message message2 = z77Var.k;
+                            if ((!message2.out || message2.from_scheduled) && z77Var.E4()) {
+                                arrayList.add(z77Var);
                             }
-                            ArrayList arrayList2 = (ArrayList) gl6Var3.f(message.dialog_id);
+                            ArrayList arrayList2 = (ArrayList) fl6Var3.f(message.dialog_id);
                             if (arrayList2 == null) {
                                 arrayList2 = new ArrayList();
-                                gl6Var3.k(message.dialog_id, arrayList2);
+                                fl6Var3.k(message.dialog_id, arrayList2);
                             }
-                            arrayList2.add(a87Var);
+                            arrayList2.add(z77Var);
                         }
                         i4++;
                         z2 = false;
                     }
-                    fg7Var2.getMessagesStorage().a.c(new s17(fg7Var2, arrayList, updates_difference, gl6Var3));
+                    fg7Var2.getMessagesStorage().a.c(new r17(fg7Var2, arrayList, updates_difference, fl6Var3));
                     fg7Var2.getSecretChatHelper().m();
                 }
                 if (updates_difference.other_updates.isEmpty()) {
@@ -149,7 +149,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                     fg7Var.getMessagesStorage().J1(updates_difference.state.date);
                     fg7Var.getMessagesStorage().K1(updates_difference.state.pts);
                     fg7Var.getMessagesStorage().L1(updates_difference.state.qts);
-                    ae4.b("received difference: isUpdating = false");
+                    zd4.b("received difference: isUpdating = false");
                     fg7Var.getConnectionsManager().setIsUpdating(false);
                     for (int i5 = 0; i5 < 3; i5++) {
                         fg7Var.Z3(i5, 1);
@@ -163,7 +163,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                     fg7Var.getMessagesStorage().M1(updates_difference.seq);
                     fg7Var.getMessagesStorage().J1(updates_difference.date);
                     fg7Var.getConnectionsManager().setIsUpdating(false);
-                    ae4.b("received differenceEmpty: isUpdating = false");
+                    zd4.b("received differenceEmpty: isUpdating = false");
                     for (int i6 = 0; i6 < 3; i6++) {
                         fg7Var.Z3(i6, 1);
                     }
@@ -202,7 +202,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                     sb.append(updates_difference.chats.size());
                     sb.append(" other updates = ");
                     sb.append(updates_difference.other_updates.size());
-                    ae4.b(sb.toString());
+                    zd4.b(sb.toString());
                     break;
                 }
                 break;
@@ -220,15 +220,15 @@ public final /* synthetic */ class yc7 implements Runnable {
                 ij.c0(((fg7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_messages_editChatAdmin) obj, Boolean.FALSE);
                 break;
             case 4:
-                jba jbaVar = (jba) obj;
-                if (hq0.b(((nca) obj4).currentAccount).a((TLRPC.TL_messages_forwardMessages) obj3, (ArrayList) obj2, jbaVar)) {
-                    jbaVar.run();
+                kba kbaVar = (kba) obj;
+                if (hq0.b(((oca) obj4).currentAccount).a((TLRPC.TL_messages_forwardMessages) obj3, (ArrayList) obj2, kbaVar)) {
+                    kbaVar.run();
                     break;
                 }
                 break;
             case 5:
                 String str = "https://t.me/addstyle/" + ((TL_aicompose.TL_aiComposeTone) obj3).slug;
-                new w((b1) obj4, (Context) obj2, str, str, (ysb) obj).show();
+                new w((b1) obj4, (Context) obj2, str, str, (atb) obj).show();
                 break;
             case 6:
                 int[] iArr = (int[]) obj4;
@@ -236,7 +236,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                 String[] strArr = (String[]) obj2;
                 ?? r9 = (TextView) obj;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                spannableStringBuilder.append((CharSequence) ve6.M0(2131748252, null));
+                spannableStringBuilder.append((CharSequence) ue6.M0(2131748252, null));
                 spannableStringBuilder.append((CharSequence) " ");
                 int length = spannableStringBuilder.length();
                 int i10 = 0;
@@ -244,14 +244,14 @@ public final /* synthetic */ class yc7 implements Runnable {
                     if (i10 < iArr.length) {
                         if (iArr2[0] == iArr[i10]) {
                             spannableStringBuilder.append((CharSequence) strArr[i10]);
-                            spannableStringBuilder.setSpan(new cdc(gl.o()), length, spannableStringBuilder.length(), 33);
+                            spannableStringBuilder.setSpan(new edc(gl.o()), length, spannableStringBuilder.length(), 33);
                         } else {
                             i10++;
                         }
                     }
                 }
                 spannableStringBuilder.append((CharSequence) " v");
-                if (bgc.h(bgc.t0).p()) {
+                if (dgc.h(dgc.t0).p()) {
                     zn2 zn2Var = new zn2(R.drawable.arrows_select, 0);
                     zn2Var.H = 0.7f;
                     float M = gl.M(-1.33f);
@@ -304,36 +304,36 @@ public final /* synthetic */ class yc7 implements Runnable {
             case 8:
                 boolean[] zArr = (boolean[]) obj4;
                 k51[] k51VarArr = (k51[]) obj3;
-                b29 b29Var = (b29) obj2;
+                c29 c29Var = (c29) obj2;
                 LaunchActivity launchActivity = (LaunchActivity) obj;
                 if (!zArr[0]) {
-                    hv6 hv6Var = new hv6((Object) zArr, (Object) k51VarArr, (Object) b29Var, (byte) 8);
+                    gv6 gv6Var = new gv6((Object) zArr, (Object) k51VarArr, (Object) c29Var, (byte) 8);
                     SharedPreferences e1 = fg7.e1();
                     if (e1.getBoolean("proxycheckstatusip", false)) {
-                        hv6Var.run();
+                        gv6Var.run();
                         break;
                     } else {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-                        String M0 = ve6.M0(2131746327, null);
+                        String M0 = ue6.M0(2131746325, null);
                         hd hdVar2 = alertDialog$Builder.a;
                         hdVar2.S = M0;
-                        hdVar2.U = ve6.M0(2131746326, null);
-                        alertDialog$Builder.j(ve6.M0(2131746464, null), new o(e1, hv6Var, (byte) 11));
-                        yo8.y(null, 2131752562, alertDialog$Builder, null);
+                        hdVar2.U = ue6.M0(2131746324, null);
+                        alertDialog$Builder.j(ue6.M0(2131746462, null), new o(e1, gv6Var, (byte) 11));
+                        zo8.y(null, 2131752562, alertDialog$Builder, null);
                         break;
                     }
                 }
                 break;
             case 9:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
-                shc shcVar = (shc) obj3;
+                vhc vhcVar = (vhc) obj3;
                 TLObject tLObject = (TLObject) obj2;
-                shc shcVar2 = (shc) obj;
+                vhc vhcVar2 = (vhc) obj;
                 if (tL_error != null) {
-                    shcVar.a(tL_error);
+                    vhcVar.a(tL_error);
                     break;
                 } else if (tLObject instanceof TLRPC.payments_GiveawayInfo) {
-                    shcVar2.a((TLRPC.payments_GiveawayInfo) tLObject);
+                    vhcVar2.a((TLRPC.payments_GiveawayInfo) tLObject);
                     break;
                 }
                 break;
@@ -417,12 +417,12 @@ public final /* synthetic */ class yc7 implements Runnable {
                 e S = LaunchActivity.S();
                 p31 b0 = S != null ? p31.b0(S) : p31.Y();
                 if (tLObject4 instanceof TLRPC.TL_boolTrue) {
-                    b0.V(arrayList5, arrayList5.size() == 1 ? gl.T2(ve6.a0(null, null, 2131753044, ogc.r((TLRPC.User) arrayList5.get(0)), str2)) : gl.T2(ve6.G(arrayList5.size(), "BotInviteDoneMany", str2)), null, null).j();
+                    b0.V(arrayList5, arrayList5.size() == 1 ? gl.T2(ue6.a0(null, null, 2131753044, rgc.r((TLRPC.User) arrayList5.get(0)), str2)) : gl.T2(ue6.G(arrayList5.size(), "BotInviteDoneMany", str2)), null, null).j();
                     break;
                 } else {
                     if (tL_error2 != null) {
                         if ("BOT_INVITE_ALREADY_STARTED".equals(tL_error2.text)) {
-                            b0.t(arrayList5.size() == 1 ? gl.T2(ve6.a0(null, null, 2131753040, ogc.r((TLRPC.User) arrayList5.get(0)), str2)) : gl.T2(ve6.a0(null, null, 2131753039, str2)), null).j();
+                            b0.t(arrayList5.size() == 1 ? gl.T2(ue6.a0(null, null, 2131753040, rgc.r((TLRPC.User) arrayList5.get(0)), str2)) : gl.T2(ue6.a0(null, null, 2131753039, str2)), null).j();
                             break;
                         } else {
                             String str3 = tL_error2.text;
@@ -432,7 +432,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                             }
                         }
                     }
-                    b0.t(gl.T2(ve6.a0(null, null, 2131753038, str2)), null).j();
+                    b0.t(gl.T2(ue6.a0(null, null, 2131753038, str2)), null).j();
                     break;
                 }
             case 13:
@@ -489,7 +489,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                     yv0Var.c("window.Telegram.WebView.receiveEvent('" + str5 + "', " + jSONObject + ");");
                     break;
                 } else {
-                    ae4.b("notifyEvent " + str5 + " dropped after document change");
+                    zd4.b("notifyEvent " + str5 + " dropped after document change");
                     break;
                 }
                 break;
@@ -504,7 +504,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                     int indexOf = arrayList6.indexOf(tL_businessChatLink);
                     if (indexOf != -1) {
                         arrayList6.set(indexOf, tL_businessChatLink2);
-                        nr7.f(d51Var.a).k(nr7.J1, new Object[0]);
+                        or7.f(d51Var.a).k(or7.J1, new Object[0]);
                         if (uw1Var != null) {
                             uw1Var.run();
                         }
@@ -517,7 +517,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                 d71 d71Var = (d71) obj4;
                 ((rt) obj3).f(((float[]) obj2)[0]);
                 if (((boolean[]) obj)[0]) {
-                    d71Var.d.z0(true);
+                    d71Var.d.A0(true);
                     break;
                 }
                 break;
@@ -532,7 +532,7 @@ public final /* synthetic */ class yc7 implements Runnable {
                 }
                 break;
             case 19:
-                ((x81) obj4).v0((TLRPC.TL_error) obj3, (TLObject) obj2, (Calendar) obj);
+                ((x81) obj4).w0((TLRPC.TL_error) obj3, (TLObject) obj2, (Calendar) obj);
                 break;
             case 20:
                 CameraController.lambda$openRound$9((CameraSession) obj4, (Runnable) obj3, (SurfaceTexture) obj2, (Runnable) obj);
@@ -541,15 +541,15 @@ public final /* synthetic */ class yc7 implements Runnable {
                 CameraController.lambda$close$5((Runnable) obj4, (CameraSession) obj3, (CountDownLatch) obj2, (Runnable) obj);
                 break;
             case 22:
-                ((jf1) obj4).i0((hd) obj3, (TLRPC.TL_error) obj2, (TL_account.updateUsername) obj);
+                ((jf1) obj4).j0((hd) obj3, (TLRPC.TL_error) obj2, (TL_account.updateUsername) obj);
                 break;
             case 23:
-                ((bh1) obj4).G0((Context) obj3, (TLRPC.User) obj2, (TL_payments.connectedBotStarRef) obj);
+                ((bh1) obj4).H0((Context) obj3, (TLRPC.User) obj2, (TL_payments.connectedBotStarRef) obj);
                 break;
             case 24:
                 TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj4;
                 gl.g(connectedbotstarref.url);
-                new p31(((yx0) obj3).E, (ysb) obj2).I(R.raw.copy, ve6.M0(2131754318, null), gl.T2(ve6.a0(null, null, 2131754319, bc.I0(connectedbotstarref.commission_permille), ogc.r((TLRPC.User) obj)))).j();
+                new p31(((yx0) obj3).E, (atb) obj2).I(R.raw.copy, ue6.M0(2131754318, null), gl.T2(ue6.a0(null, null, 2131754319, bc.J0(connectedbotstarref.commission_permille), rgc.r((TLRPC.User) obj)))).j();
                 break;
             case 25:
                 hh1 hh1Var = (hh1) obj4;
@@ -626,15 +626,15 @@ public final /* synthetic */ class yc7 implements Runnable {
             case 27:
                 ov1 ov1Var = (ov1) obj4;
                 ?? r11 = (e) obj3;
-                a87 a87Var2 = (a87) obj2;
-                xn5 xn5Var = (xn5) obj;
-                if (r11 instanceof jr7) {
-                    ov1Var.getNotificationCenter().n((jr7) r11, 4);
+                z77 z77Var2 = (z77) obj2;
+                wn5 wn5Var = (wn5) obj;
+                if (r11 instanceof kr7) {
+                    ov1Var.getNotificationCenter().n((kr7) r11, 4);
                 }
                 ov1Var.getNotificationCenter().k(4, new Object[0]);
                 Bundle bundle = new Bundle();
-                bundle.putLong("chat_id", a87Var2.k.action.channel_id);
-                ((ActionBarLayout) xn5Var).b(xn5Var.getFragmentStack().size() - 1, new ov1(bundle));
+                bundle.putLong("chat_id", z77Var2.k.action.channel_id);
+                ((ActionBarLayout) wn5Var).b(wn5Var.getFragmentStack().size() - 1, new ov1(bundle));
                 r11.finishFragment();
                 break;
             case 28:
@@ -655,17 +655,17 @@ public final /* synthetic */ class yc7 implements Runnable {
                 break;
             default:
                 ov1 ov1Var3 = (ov1) obj4;
-                a87 a87Var3 = (a87) obj3;
+                z77 z77Var3 = (z77) obj3;
                 hd hdVar3 = (hd) obj2;
                 boolean[] zArr2 = (boolean[]) obj;
                 try {
-                    tL_webPage = io6.d(a87Var3);
+                    tL_webPage = ho6.d(z77Var3);
                 } catch (Throwable th) {
-                    ae4.g(th, true);
+                    zd4.g(th, true);
                     tL_webPage = null;
                     user2 = th;
                 }
-                gl.d3(new tba(ov1Var3, hdVar3, zArr2, user2 == null && tL_webPage != null, a87Var3, tL_webPage));
+                gl.d3(new uba(ov1Var3, hdVar3, zArr2, user2 == null && tL_webPage != null, z77Var3, tL_webPage));
                 break;
         }
     }

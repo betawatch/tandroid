@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ox0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -28,15 +28,15 @@ public final /* synthetic */ class ox0 implements ValueAnimator.AnimatorUpdateLi
                 ((yx0) obj).s0(i2, intValue, intValue);
                 break;
             case 1:
-                uv3 uv3Var = (uv3) obj;
+                tv3 tv3Var = (tv3) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uv3Var.d.setTranslationY(floatValue);
+                tv3Var.d.setTranslationY(floatValue);
                 float f = 1.0f - (floatValue / i2);
-                uv3Var.V = f;
-                if (i2 > 0 && ((i = uv3Var.L) == 2 || i == 3)) {
-                    uv3Var.d.setAlpha(f);
+                tv3Var.V = f;
+                if (i2 > 0 && ((i = tv3Var.L) == 2 || i == 3)) {
+                    tv3Var.d.setAlpha(f);
                 }
-                uv3Var.c();
+                tv3Var.c();
                 break;
             case 2:
                 r rVar = (r) obj;
@@ -51,18 +51,18 @@ public final /* synthetic */ class ox0 implements ValueAnimator.AnimatorUpdateLi
                 break;
             case 3:
                 Float f2 = (Float) valueAnimator.getAnimatedValue();
-                xa9 xa9Var = (xa9) ((m42) obj).d;
-                xa9Var.b.put(i2, f2);
-                xa9Var.d = true;
-                xa9Var.a.invalidate();
+                ya9 ya9Var = (ya9) ((m42) obj).d;
+                ya9Var.b.put(i2, f2);
+                ya9Var.d = true;
+                ya9Var.a.invalidate();
                 break;
             case 4:
-                lua luaVar = (lua) obj;
+                mua muaVar = (mua) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                luaVar.n = floatValue3;
-                luaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                luaVar.p = true;
-                luaVar.invalidateSelf();
+                muaVar.n = floatValue3;
+                muaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                muaVar.p = true;
+                muaVar.invalidateSelf();
                 break;
             default:
                 yc2 yc2Var = (yc2) obj;

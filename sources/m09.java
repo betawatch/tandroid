@@ -1,94 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.Button;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class m09 extends Button {
-    public final RectF a;
-    public final Paint b;
-    public boolean c;
-    public float d;
-    public long e;
-    public int f;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class m09 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public m09(Context context) {
-        super(context);
-        setAllCaps(false);
-        setTextSize(1, 14.0f);
-        setTypeface(gl.o());
-        setOutlineProvider(null);
-        i8f.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
-        int M = gl.M(60.0f);
-        setMinWidth(M);
-        setMinimumWidth(M);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(2.0f));
+    public m09(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                this.d = z ? 1.0f : 0.0f;
-            }
-            this.e = System.currentTimeMillis();
-            invalidate();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c || this.d != 0.0f) {
-            int measuredWidth = getMeasuredWidth() - gl.M(11.0f);
-            float f = measuredWidth;
-            float M = gl.M(3.0f);
-            float M2 = gl.M(8.0f) + measuredWidth;
-            float M3 = gl.M(11.0f);
-            RectF rectF = this.a;
-            rectF.set(f, M, M2, M3);
-            int min = Math.min(nr7.d4, (int) (this.d * 255.0f));
-            Paint paint = this.b;
-            paint.setAlpha(min);
-            canvas.drawArc(rectF, this.f, 220.0f, false, paint);
-            long currentTimeMillis = System.currentTimeMillis();
-            if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
-                long j = currentTimeMillis - this.e;
-                int i = (int) (this.f + ((360 * j) / 2000.0f));
-                this.f = i - ((i / 360) * 360);
-                boolean z = this.c;
-                float f2 = this.d;
-                if (z) {
-                    if (f2 < 1.0f) {
-                        float f3 = (j / 200.0f) + f2;
-                        this.d = f3;
-                        if (f3 > 1.0f) {
-                            this.d = 1.0f;
-                        }
-                    }
-                } else if (f2 > 0.0f) {
-                    float f4 = f2 - (j / 200.0f);
-                    this.d = f4;
-                    if (f4 < 0.0f) {
-                        this.d = 0.0f;
-                    }
-                }
-            }
-            this.e = currentTimeMillis;
-            postInvalidateOnAnimation();
+        if (!(obj instanceof m09)) {
+            return false;
         }
+        m09 m09Var = (m09) obj;
+        return Objects.equals(this.a, m09Var.a) && Objects.equals(this.b, m09Var.b) && Objects.equals(this.c, m09Var.c) && Objects.equals(this.d, m09Var.d) && Objects.equals(this.e, m09Var.e);
     }
 
-    public void setProgressColor(int i) {
-        this.b.setColor(i);
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.b;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.d;
+        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
+        String str5 = this.e;
+        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
     }
 }

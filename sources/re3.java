@@ -4,7 +4,7 @@ import j$.util.Objects;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class re3 extends qe3 {
     public final int E;
@@ -53,8 +53,8 @@ public final class re3 extends qe3 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public re3(int i, w6c w6cVar, int i2, ne3 ne3Var, int i3, String str, int i4, boolean z) {
-        super(i, w6cVar, i2);
+    public re3(int i, y6c y6cVar, int i2, ne3 ne3Var, int i3, String str, int i4, boolean z) {
+        super(i, y6cVar, i2);
         boolean z2;
         boolean z3;
         int i5;
@@ -69,53 +69,53 @@ public final class re3 extends qe3 {
         boolean z5;
         boolean z6;
         ne3 ne3Var2;
-        kq4 kq4Var;
+        jq4 jq4Var;
         boolean z7;
         String c;
         int i11;
-        kq4 kq4Var2;
+        jq4 jq4Var2;
         int i12;
         int i13;
         float f;
         int i14;
-        kq4 kq4Var3;
+        jq4 jq4Var3;
         int i15;
         int i16;
         int i17;
         this.f = ne3Var;
         boolean z8 = ne3Var.x0;
-        ce9 ce9Var = ne3Var.m;
-        ce9 ce9Var2 = ne3Var.o;
+        de9 de9Var = ne3Var.m;
+        de9 de9Var2 = ne3Var.o;
         int i18 = z8 ? 24 : 16;
         byte b2 = 0;
         this.J = false;
-        if (z && (((i15 = (kq4Var3 = this.d).A) == -1 || i15 <= ne3Var.a) && ((i16 = kq4Var3.B) == -1 || i16 <= ne3Var.b))) {
-            float f2 = kq4Var3.F;
-            if ((f2 == -1.0f || f2 <= ne3Var.c) && ((i17 = kq4Var3.k) == -1 || i17 <= ne3Var.d)) {
+        if (z && (((i15 = (jq4Var3 = this.d).A) == -1 || i15 <= ne3Var.a) && ((i16 = jq4Var3.B) == -1 || i16 <= ne3Var.b))) {
+            float f2 = jq4Var3.F;
+            if ((f2 == -1.0f || f2 <= ne3Var.c) && ((i17 = jq4Var3.k) == -1 || i17 <= ne3Var.d)) {
                 z2 = true;
                 this.e = z2;
-                if (z && (((i12 = (kq4Var2 = this.d).A) == -1 || i12 >= ne3Var.e) && ((i13 = kq4Var2.B) == -1 || i13 >= ne3Var.f))) {
-                    f = kq4Var2.F;
-                    if ((f != -1.0f || f >= ne3Var.g) && ((i14 = kq4Var2.k) == -1 || i14 >= ne3Var.h)) {
+                if (z && (((i12 = (jq4Var2 = this.d).A) == -1 || i12 >= ne3Var.e) && ((i13 = jq4Var2.B) == -1 || i13 >= ne3Var.f))) {
+                    f = jq4Var2.F;
+                    if ((f != -1.0f || f >= ne3Var.g) && ((i14 = jq4Var2.k) == -1 || i14 >= ne3Var.h)) {
                         z3 = true;
                         this.h = z3;
-                        this.n = sw6.c(i3, false);
-                        kq4 kq4Var4 = this.d;
-                        float f3 = kq4Var4.F;
+                        this.n = rw6.c(i3, false);
+                        jq4 jq4Var4 = this.d;
+                        float f3 = jq4Var4.F;
                         this.r = f3 == -1.0f && f3 >= 10.0f;
-                        this.s = kq4Var4.k;
-                        int i19 = kq4Var4.A;
-                        this.w = (i19 != -1 || (i11 = kq4Var4.B) == -1) ? -1 : i19 * i11;
+                        this.s = jq4Var4.k;
+                        int i19 = jq4Var4.A;
+                        this.w = (i19 != -1 || (i11 = jq4Var4.B) == -1) ? -1 : i19 * i11;
                         i5 = 0;
                         while (true) {
-                            i6 = ce9Var2.d;
+                            i6 = de9Var2.d;
                             i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                             if (i5 < i6) {
                                 i8 = 0;
                                 i5 = Integer.MAX_VALUE;
                                 break;
                             } else {
-                                i8 = se3.g(this.d, (String) ce9Var2.get(i5), false);
+                                i8 = se3.g(this.d, (String) de9Var2.get(i5), false);
                                 if (i8 > 0) {
                                     break;
                                 } else {
@@ -127,21 +127,21 @@ public final class re3 extends qe3 {
                         this.E = i8;
                         int i20 = this.d.f;
                         int i21 = ne3Var.p;
-                        ly7 ly7Var = se3.l;
+                        my7 my7Var = se3.l;
                         this.F = (i20 == 0 && i20 == i21) ? Integer.MAX_VALUE : Integer.bitCount(i20 & i21);
                         int i22 = this.d.f;
                         this.H = (i22 == 0 && (i22 & 1) == 0) ? false : true;
                         this.I = se3.g(this.d, str, se3.h(str) != null);
-                        kq4 kq4Var5 = this.d;
-                        str2 = kq4Var5.t;
+                        jq4 jq4Var5 = this.d;
+                        str2 = jq4Var5.t;
                         i9 = i3 & 384;
-                        if (i9 == 256 && (c = cq6.c(kq4Var5)) != null) {
+                        if (i9 == 256 && (c = bq6.c(jq4Var5)) != null) {
                             str2 = c;
                         }
                         i10 = 0;
                         while (true) {
-                            if (i10 < ce9Var.d) {
-                                if (str2 != null && str2.equals(ce9Var.get(i10))) {
+                            if (i10 < de9Var.d) {
+                                if (str2 != null && str2.equals(de9Var.get(i10))) {
                                     i7 = i10;
                                     break;
                                 }
@@ -223,9 +223,9 @@ public final class re3 extends qe3 {
                                         this.P = z5;
                                         z6 = this.e;
                                         ne3Var2 = this.f;
-                                        kq4Var = this.d;
-                                        if ((kq4Var.f & TLObject.FLAG_14) == 0 && sw6.c(i3, ne3Var2.B0) && (z6 || ne3Var2.w0)) {
-                                            b2 = (sw6.c(i3, false) || !this.h || !z6 || kq4Var.k == -1 || ne3Var2.G || ne3Var2.F || (i3 & i18) == 0) ? (byte) 1 : (byte) 2;
+                                        jq4Var = this.d;
+                                        if ((jq4Var.f & TLObject.FLAG_14) == 0 && rw6.c(i3, ne3Var2.B0) && (z6 || ne3Var2.w0)) {
+                                            b2 = (rw6.c(i3, false) || !this.h || !z6 || jq4Var.k == -1 || ne3Var2.G || ne3Var2.F || (i3 & i18) == 0) ? (byte) 1 : (byte) 2;
                                         }
                                         this.K = b2;
                                     }
@@ -237,9 +237,9 @@ public final class re3 extends qe3 {
                             this.P = z5;
                             z6 = this.e;
                             ne3Var2 = this.f;
-                            kq4Var = this.d;
-                            if ((kq4Var.f & TLObject.FLAG_14) == 0) {
-                                if (sw6.c(i3, false)) {
+                            jq4Var = this.d;
+                            if ((jq4Var.f & TLObject.FLAG_14) == 0) {
+                                if (rw6.c(i3, false)) {
                                 }
                             }
                             this.K = b2;
@@ -252,24 +252,24 @@ public final class re3 extends qe3 {
                         this.P = z5;
                         z6 = this.e;
                         ne3Var2 = this.f;
-                        kq4Var = this.d;
-                        if ((kq4Var.f & TLObject.FLAG_14) == 0) {
+                        jq4Var = this.d;
+                        if ((jq4Var.f & TLObject.FLAG_14) == 0) {
                         }
                         this.K = b2;
                     }
                 }
                 z3 = false;
                 this.h = z3;
-                this.n = sw6.c(i3, false);
-                kq4 kq4Var42 = this.d;
-                float f32 = kq4Var42.F;
+                this.n = rw6.c(i3, false);
+                jq4 jq4Var42 = this.d;
+                float f32 = jq4Var42.F;
                 this.r = f32 == -1.0f && f32 >= 10.0f;
-                this.s = kq4Var42.k;
-                int i192 = kq4Var42.A;
-                this.w = (i192 != -1 || (i11 = kq4Var42.B) == -1) ? -1 : i192 * i11;
+                this.s = jq4Var42.k;
+                int i192 = jq4Var42.A;
+                this.w = (i192 != -1 || (i11 = jq4Var42.B) == -1) ? -1 : i192 * i11;
                 i5 = 0;
                 while (true) {
-                    i6 = ce9Var2.d;
+                    i6 = de9Var2.d;
                     i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                     if (i5 < i6) {
                     }
@@ -279,20 +279,20 @@ public final class re3 extends qe3 {
                 this.E = i8;
                 int i202 = this.d.f;
                 int i212 = ne3Var.p;
-                ly7 ly7Var2 = se3.l;
+                my7 my7Var2 = se3.l;
                 this.F = (i202 == 0 && i202 == i212) ? Integer.MAX_VALUE : Integer.bitCount(i202 & i212);
                 int i222 = this.d.f;
                 this.H = (i222 == 0 && (i222 & 1) == 0) ? false : true;
                 this.I = se3.g(this.d, str, se3.h(str) != null);
-                kq4 kq4Var52 = this.d;
-                str2 = kq4Var52.t;
+                jq4 jq4Var52 = this.d;
+                str2 = jq4Var52.t;
                 i9 = i3 & 384;
                 if (i9 == 256) {
                     str2 = c;
                 }
                 i10 = 0;
                 while (true) {
-                    if (i10 < ce9Var.d) {
+                    if (i10 < de9Var.d) {
                     }
                     i10++;
                 }
@@ -314,8 +314,8 @@ public final class re3 extends qe3 {
                 this.P = z5;
                 z6 = this.e;
                 ne3Var2 = this.f;
-                kq4Var = this.d;
-                if ((kq4Var.f & TLObject.FLAG_14) == 0) {
+                jq4Var = this.d;
+                if ((jq4Var.f & TLObject.FLAG_14) == 0) {
                 }
                 this.K = b2;
             }
@@ -323,21 +323,21 @@ public final class re3 extends qe3 {
         z2 = false;
         this.e = z2;
         if (z) {
-            f = kq4Var2.F;
+            f = jq4Var2.F;
             if (f != -1.0f) {
             }
             z3 = true;
             this.h = z3;
-            this.n = sw6.c(i3, false);
-            kq4 kq4Var422 = this.d;
-            float f322 = kq4Var422.F;
+            this.n = rw6.c(i3, false);
+            jq4 jq4Var422 = this.d;
+            float f322 = jq4Var422.F;
             this.r = f322 == -1.0f && f322 >= 10.0f;
-            this.s = kq4Var422.k;
-            int i1922 = kq4Var422.A;
-            this.w = (i1922 != -1 || (i11 = kq4Var422.B) == -1) ? -1 : i1922 * i11;
+            this.s = jq4Var422.k;
+            int i1922 = jq4Var422.A;
+            this.w = (i1922 != -1 || (i11 = jq4Var422.B) == -1) ? -1 : i1922 * i11;
             i5 = 0;
             while (true) {
-                i6 = ce9Var2.d;
+                i6 = de9Var2.d;
                 i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 if (i5 < i6) {
                 }
@@ -347,19 +347,19 @@ public final class re3 extends qe3 {
             this.E = i8;
             int i2022 = this.d.f;
             int i2122 = ne3Var.p;
-            ly7 ly7Var22 = se3.l;
+            my7 my7Var22 = se3.l;
             this.F = (i2022 == 0 && i2022 == i2122) ? Integer.MAX_VALUE : Integer.bitCount(i2022 & i2122);
             int i2222 = this.d.f;
             this.H = (i2222 == 0 && (i2222 & 1) == 0) ? false : true;
             this.I = se3.g(this.d, str, se3.h(str) != null);
-            kq4 kq4Var522 = this.d;
-            str2 = kq4Var522.t;
+            jq4 jq4Var522 = this.d;
+            str2 = jq4Var522.t;
             i9 = i3 & 384;
             if (i9 == 256) {
             }
             i10 = 0;
             while (true) {
-                if (i10 < ce9Var.d) {
+                if (i10 < de9Var.d) {
                 }
                 i10++;
             }
@@ -381,23 +381,23 @@ public final class re3 extends qe3 {
             this.P = z5;
             z6 = this.e;
             ne3Var2 = this.f;
-            kq4Var = this.d;
-            if ((kq4Var.f & TLObject.FLAG_14) == 0) {
+            jq4Var = this.d;
+            if ((jq4Var.f & TLObject.FLAG_14) == 0) {
             }
             this.K = b2;
         }
         z3 = false;
         this.h = z3;
-        this.n = sw6.c(i3, false);
-        kq4 kq4Var4222 = this.d;
-        float f3222 = kq4Var4222.F;
+        this.n = rw6.c(i3, false);
+        jq4 jq4Var4222 = this.d;
+        float f3222 = jq4Var4222.F;
         this.r = f3222 == -1.0f && f3222 >= 10.0f;
-        this.s = kq4Var4222.k;
-        int i19222 = kq4Var4222.A;
-        this.w = (i19222 != -1 || (i11 = kq4Var4222.B) == -1) ? -1 : i19222 * i11;
+        this.s = jq4Var4222.k;
+        int i19222 = jq4Var4222.A;
+        this.w = (i19222 != -1 || (i11 = jq4Var4222.B) == -1) ? -1 : i19222 * i11;
         i5 = 0;
         while (true) {
-            i6 = ce9Var2.d;
+            i6 = de9Var2.d;
             i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
             if (i5 < i6) {
             }
@@ -407,19 +407,19 @@ public final class re3 extends qe3 {
         this.E = i8;
         int i20222 = this.d.f;
         int i21222 = ne3Var.p;
-        ly7 ly7Var222 = se3.l;
+        my7 my7Var222 = se3.l;
         this.F = (i20222 == 0 && i20222 == i21222) ? Integer.MAX_VALUE : Integer.bitCount(i20222 & i21222);
         int i22222 = this.d.f;
         this.H = (i22222 == 0 && (i22222 & 1) == 0) ? false : true;
         this.I = se3.g(this.d, str, se3.h(str) != null);
-        kq4 kq4Var5222 = this.d;
-        str2 = kq4Var5222.t;
+        jq4 jq4Var5222 = this.d;
+        str2 = jq4Var5222.t;
         i9 = i3 & 384;
         if (i9 == 256) {
         }
         i10 = 0;
         while (true) {
-            if (i10 < ce9Var.d) {
+            if (i10 < de9Var.d) {
             }
             i10++;
         }
@@ -441,8 +441,8 @@ public final class re3 extends qe3 {
         this.P = z5;
         z6 = this.e;
         ne3Var2 = this.f;
-        kq4Var = this.d;
-        if ((kq4Var.f & TLObject.FLAG_14) == 0) {
+        jq4Var = this.d;
+        if ((jq4Var.f & TLObject.FLAG_14) == 0) {
         }
         this.K = b2;
     }

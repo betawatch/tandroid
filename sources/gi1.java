@@ -16,25 +16,25 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Cells.f;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class gi1 extends sb9 {
+public final class gi1 extends tb9 {
     public final /* synthetic */ int c;
-    public final /* synthetic */ ysb d;
+    public final /* synthetic */ atb d;
     public final /* synthetic */ ii1 e;
 
-    public gi1(ii1 ii1Var, int i, ysb ysbVar) {
+    public gi1(ii1 ii1Var, int i, atb atbVar) {
         this.e = ii1Var;
         this.c = i;
-        this.d = ysbVar;
+        this.d = atbVar;
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
         return true;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         return this.e.c.size();
     }
@@ -44,11 +44,11 @@ public final class gi1 extends sb9 {
     /* JADX WARN: Removed duplicated region for block: B:71:0x0166 A[Catch: Exception -> 0x0170, all -> 0x0247, TRY_LEAVE, TryCatch #0 {Exception -> 0x0170, blocks: (B:69:0x015a, B:71:0x0166), top: B:68:0x015a }] */
     /* JADX WARN: Removed duplicated region for block: B:74:0x017c A[Catch: all -> 0x0247, TryCatch #4 {all -> 0x0247, blocks: (B:25:0x006e, B:27:0x007b, B:29:0x009e, B:31:0x00aa, B:34:0x00ae, B:36:0x00b1, B:40:0x00bd, B:38:0x00c1, B:42:0x00c6, B:49:0x00d2, B:53:0x00e2, B:55:0x00fa, B:57:0x0104, B:58:0x0113, B:60:0x011b, B:62:0x0125, B:63:0x0135, B:65:0x013d, B:67:0x0147, B:69:0x015a, B:71:0x0166, B:72:0x0170, B:74:0x017c, B:75:0x0186, B:77:0x018a, B:45:0x0223, B:47:0x022c, B:85:0x0194, B:130:0x019e, B:133:0x023a, B:87:0x01a5, B:89:0x01ae, B:91:0x01bb, B:93:0x01bf, B:95:0x01c3, B:97:0x01c7, B:99:0x01cb, B:101:0x01cf, B:103:0x01db, B:107:0x01e4, B:108:0x01fa, B:110:0x01fe, B:111:0x0201, B:113:0x0205, B:114:0x0208, B:116:0x020c, B:117:0x020f, B:119:0x0213, B:120:0x0216, B:122:0x021a, B:123:0x021d, B:125:0x0221, B:127:0x01e9, B:128:0x01f2), top: B:24:0x006e, inners: #3 }] */
     /* JADX WARN: Removed duplicated region for block: B:77:0x018a A[Catch: all -> 0x0247, TryCatch #4 {all -> 0x0247, blocks: (B:25:0x006e, B:27:0x007b, B:29:0x009e, B:31:0x00aa, B:34:0x00ae, B:36:0x00b1, B:40:0x00bd, B:38:0x00c1, B:42:0x00c6, B:49:0x00d2, B:53:0x00e2, B:55:0x00fa, B:57:0x0104, B:58:0x0113, B:60:0x011b, B:62:0x0125, B:63:0x0135, B:65:0x013d, B:67:0x0147, B:69:0x015a, B:71:0x0166, B:72:0x0170, B:74:0x017c, B:75:0x0186, B:77:0x018a, B:45:0x0223, B:47:0x022c, B:85:0x0194, B:130:0x019e, B:133:0x023a, B:87:0x01a5, B:89:0x01ae, B:91:0x01bb, B:93:0x01bf, B:95:0x01c3, B:97:0x01c7, B:99:0x01cb, B:101:0x01cf, B:103:0x01db, B:107:0x01e4, B:108:0x01fa, B:110:0x01fe, B:111:0x0201, B:113:0x0205, B:114:0x0208, B:116:0x020c, B:117:0x020f, B:119:0x0213, B:120:0x0216, B:122:0x021a, B:123:0x021d, B:125:0x0221, B:127:0x01e9, B:128:0x01f2), top: B:24:0x006e, inners: #3 }] */
-    @Override // bc9
+    @Override // cc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         boolean z;
         FileInputStream fileInputStream;
         boolean z2;
@@ -58,10 +58,10 @@ public final class gi1 extends sb9 {
         String queryParameter2;
         String queryParameter3;
         String[] split;
-        cwb cwbVar = (cwb) yc9Var.a;
+        ewb ewbVar = (ewb) zc9Var.a;
         ii1 ii1Var = this.e;
         ArrayList arrayList = ii1Var.c;
-        btb i2 = ((qf2) arrayList.get(i)).a.i(((qf2) arrayList.get(i)).c);
+        dtb i2 = ((qf2) arrayList.get(i)).a.i(((qf2) arrayList.get(i)).c);
         if (i2 != null && i2.b != null && !i2.U && new File(i2.b).exists()) {
             HashMap hashMap = ii1Var.y;
             if (i2.b != null) {
@@ -95,7 +95,7 @@ public final class gi1 extends sb9 {
                                             String substring = str.substring(4);
                                             Uri parse = Uri.parse(substring);
                                             i2.e = parse.getQueryParameter("slug");
-                                            i2.c = w0d.d(substring).getAbsolutePath();
+                                            i2.c = x0d.d(substring).getAbsolutePath();
                                             String queryParameter4 = parse.getQueryParameter("mode");
                                             if (queryParameter4 != null && (split = queryParameter4.toLowerCase().split(" ")) != null && split.length > 0) {
                                                 int i9 = 0;
@@ -165,7 +165,7 @@ public final class gi1 extends sb9 {
                                                 break;
                                             }
                                             int indexOf = str.indexOf(61);
-                                            if (indexOf != -1 && ((d = z5f.d(str.substring(0, indexOf))) == ctb.ra || d == ctb.rb || d == ctb.Ee || d == ctb.Fe || d == ctb.Ge || d == ctb.He)) {
+                                            if (indexOf != -1 && ((d = a6f.d(str.substring(0, indexOf))) == etb.ra || d == etb.rb || d == etb.Ee || d == etb.Fe || d == etb.Ge || d == etb.He)) {
                                                 String substring2 = str.substring(indexOf + 1);
                                                 if (substring2.length() <= 0 || substring2.charAt(0) != '#') {
                                                     intValue = Utilities.z(substring2).intValue();
@@ -176,17 +176,17 @@ public final class gi1 extends sb9 {
                                                         intValue = Utilities.z(substring2).intValue();
                                                     }
                                                 }
-                                                if (d == ctb.ra) {
+                                                if (d == etb.ra) {
                                                     i2.R = intValue;
-                                                } else if (d == ctb.rb) {
+                                                } else if (d == etb.rb) {
                                                     i2.S = intValue;
-                                                } else if (d == ctb.Ee) {
+                                                } else if (d == etb.Ee) {
                                                     i2.M = intValue;
-                                                } else if (d == ctb.Fe) {
+                                                } else if (d == etb.Fe) {
                                                     i2.N = intValue;
-                                                } else if (d == ctb.Ge) {
+                                                } else if (d == etb.Ge) {
                                                     i2.O = intValue;
-                                                } else if (d == ctb.He) {
+                                                } else if (d == etb.He) {
                                                     i2.P = intValue;
                                                 }
                                             }
@@ -225,17 +225,17 @@ public final class gi1 extends sb9 {
                     }
                     fileInputStream.close();
                 } catch (Throwable th5) {
-                    ae4.g(th5, true);
+                    zd4.g(th5, true);
                 }
                 if (i2.c == null || i2.f || new File(i2.c).exists()) {
                     z = true;
                     i2.U = true;
                     qf2 qf2Var = (qf2) arrayList.get(i);
-                    cwbVar.setEnabled(z);
-                    aub.h(ctb.i5, null, cwbVar);
-                    cwbVar.g(qf2Var, 0L, false);
-                    cwbVar.h(qf2Var.d, false);
-                    cwbVar.setFallbackWallpaper(qf2Var.a.b ? null : ii1Var.w);
+                    ewbVar.setEnabled(z);
+                    cub.h(etb.i5, null, ewbVar);
+                    ewbVar.g(qf2Var, 0L, false);
+                    ewbVar.h(qf2Var.d, false);
+                    ewbVar.setFallbackWallpaper(qf2Var.a.b ? null : ii1Var.w);
                 }
                 if (!hashMap.containsKey(i2)) {
                     hashMap.put(i2, i2.e);
@@ -249,31 +249,31 @@ public final class gi1 extends sb9 {
         }
         z = true;
         qf2 qf2Var2 = (qf2) arrayList.get(i);
-        cwbVar.setEnabled(z);
-        aub.h(ctb.i5, null, cwbVar);
-        cwbVar.g(qf2Var2, 0L, false);
-        cwbVar.h(qf2Var2.d, false);
-        cwbVar.setFallbackWallpaper(qf2Var2.a.b ? null : ii1Var.w);
+        ewbVar.setEnabled(z);
+        cub.h(etb.i5, null, ewbVar);
+        ewbVar.g(qf2Var2, 0L, false);
+        ewbVar.h(qf2Var2.d, false);
+        ewbVar.setFallbackWallpaper(qf2Var2.a.b ? null : ii1Var.w);
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
         Context context = viewGroup.getContext();
-        return new db9(new fi1(this.c, 3, this.d, context));
+        return new eb9(new fi1(this.c, 3, this.d, context));
     }
 
-    @Override // bc9
-    public final void y(yc9 yc9Var) {
+    @Override // cc9
+    public final void y(zc9 zc9Var) {
         ii1 ii1Var = this.e;
         ArrayList arrayList = ii1Var.c;
-        int b = yc9Var.b();
-        View view = yc9Var.a;
+        int b = zc9Var.b();
+        View view = zc9Var.a;
         if (b < 0 || b >= arrayList.size()) {
             return;
         }
         qf2 qf2Var = (qf2) arrayList.get(b);
-        cwb cwbVar = (cwb) view;
-        cwbVar.h(qf2Var.d, false);
-        cwbVar.setFallbackWallpaper(qf2Var.a.b ? null : ii1Var.w);
+        ewb ewbVar = (ewb) view;
+        ewbVar.h(qf2Var.d, false);
+        ewbVar.setFallbackWallpaper(qf2Var.a.b ? null : ii1Var.w);
     }
 }

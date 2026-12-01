@@ -18,10 +18,10 @@ import java.util.regex.Pattern;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class sj4 extends tb9 implements vsb {
-    public static final qj4[] k3 = {new qj4(R.drawable.search_media_filled, 2131745127, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new qj4(R.drawable.search_links_filled, 2131745130, new TLRPC.TL_inputMessagesFilterUrl(), 2), new qj4(R.drawable.search_files_filled, 2131745134, new TLRPC.TL_inputMessagesFilterDocument(), 1), new qj4(R.drawable.search_music_filled, 2131745125, new TLRPC.TL_inputMessagesFilterMusic(), 3), new qj4(R.drawable.search_voice_filled, 2131745122, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
+public final class sj4 extends ub9 implements xsb {
+    public static final qj4[] k3 = {new qj4(R.drawable.search_media_filled, 2131745125, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new qj4(R.drawable.search_links_filled, 2131745128, new TLRPC.TL_inputMessagesFilterUrl(), 2), new qj4(R.drawable.search_files_filled, 2131745132, new TLRPC.TL_inputMessagesFilterDocument(), 1), new qj4(R.drawable.search_music_filled, 2131745123, new TLRPC.TL_inputMessagesFilterMusic(), 3), new qj4(R.drawable.search_voice_filled, 2131745120, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
     public static final Pattern l3 = Pattern.compile("20[0-9]{1,2}");
     public static final Pattern m3 = Pattern.compile("(\\w{3,}) ([0-9]{0,4})");
     public static final Pattern n3 = Pattern.compile("([0-9]{0,4}) (\\w{2,})");
@@ -34,8 +34,8 @@ public final class sj4 extends tb9 implements vsb {
     public boolean i3;
     public final nj4 j3;
 
-    public sj4(Context context, ysb ysbVar) {
-        super(context, ysbVar);
+    public sj4(Context context, atb atbVar) {
+        super(context, atbVar);
         this.f3 = new ArrayList();
         this.g3 = new ArrayList();
         this.i3 = true;
@@ -50,7 +50,7 @@ public final class sj4 extends tb9 implements vsb {
         setWillNotDraw(false);
         setHideIfEmpty(false);
         setSelectorRadius(gl.M(28.0f));
-        aub.l(this, 20, ctb.i6, ysbVar);
+        cub.l(this, 20, etb.i6, atbVar);
     }
 
     public static void F1(int i, int i2, ArrayList arrayList) {
@@ -71,9 +71,9 @@ public final class sj4 extends tb9 implements vsb {
                     calendar.set(i5, i2, i + 2, 0, 0, 0);
                     long timeInMillis3 = calendar.getTimeInMillis() - 1;
                     if (i5 == i4) {
-                        arrayList.add(new oj4(timeInMillis2, timeInMillis3, ve6.D0().p0().format(timeInMillis2)));
+                        arrayList.add(new oj4(timeInMillis2, timeInMillis3, ue6.D0().p0().format(timeInMillis2)));
                     } else {
-                        arrayList.add(new oj4(timeInMillis2, timeInMillis3, ve6.D0().C0().format(timeInMillis2)));
+                        arrayList.add(new oj4(timeInMillis2, timeInMillis3, ue6.D0().C0().format(timeInMillis2)));
                     }
                 }
             }
@@ -93,7 +93,7 @@ public final class sj4 extends tb9 implements vsb {
         long timeInMillis2 = calendar.getTimeInMillis();
         if (timeInMillis2 <= timeInMillis) {
             calendar.add(2, 1);
-            arrayList.add(new oj4(timeInMillis2, calendar.getTimeInMillis() - 1, ve6.D0().u0().format(timeInMillis2)));
+            arrayList.add(new oj4(timeInMillis2, calendar.getTimeInMillis() - 1, ue6.D0().u0().format(timeInMillis2)));
         }
     }
 
@@ -102,7 +102,7 @@ public final class sj4 extends tb9 implements vsb {
         if (str != null) {
             String trim = str.trim();
             if (trim.length() >= 3) {
-                if (ve6.M0(2131745428, null).toLowerCase().startsWith(trim) || "today".startsWith(trim)) {
+                if (ue6.M0(2131745426, null).toLowerCase().startsWith(trim) || "today".startsWith(trim)) {
                     Calendar calendar = Calendar.getInstance();
                     int i = calendar.get(1);
                     int i2 = calendar.get(2);
@@ -110,10 +110,10 @@ public final class sj4 extends tb9 implements vsb {
                     calendar.set(i, i2, i3, 0, 0, 0);
                     long timeInMillis = calendar.getTimeInMillis();
                     calendar.set(i, i2, i3 + 1, 0, 0, 0);
-                    arrayList.add(new oj4(timeInMillis, calendar.getTimeInMillis() - 1, ve6.M0(2131745428, null)));
+                    arrayList.add(new oj4(timeInMillis, calendar.getTimeInMillis() - 1, ue6.M0(2131745426, null)));
                     return;
                 }
-                if (ve6.M0(2131745427, null).toLowerCase().startsWith(trim) || "yesterday".startsWith(trim)) {
+                if (ue6.M0(2131745425, null).toLowerCase().startsWith(trim) || "yesterday".startsWith(trim)) {
                     Calendar calendar2 = Calendar.getInstance();
                     int i4 = calendar2.get(1);
                     int i5 = calendar2.get(2);
@@ -121,7 +121,7 @@ public final class sj4 extends tb9 implements vsb {
                     calendar2.set(i4, i5, i6, 0, 0, 0);
                     long timeInMillis2 = calendar2.getTimeInMillis() - 86400000;
                     calendar2.set(i4, i5, i6 + 1, 0, 0, 0);
-                    arrayList.add(new oj4(timeInMillis2, calendar2.getTimeInMillis() - 86400001, ve6.M0(2131745427, null)));
+                    arrayList.add(new oj4(timeInMillis2, calendar2.getTimeInMillis() - 86400001, ue6.M0(2131745425, null)));
                     return;
                 }
                 Calendar calendar3 = Calendar.getInstance();
@@ -130,7 +130,7 @@ public final class sj4 extends tb9 implements vsb {
                     SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEEE", Locale.ENGLISH);
                     for (int i8 = 0; i8 < 7; i8++) {
                         calendar3.set(7, i8);
-                        if (ve6.D0().A0().format(calendar3.getTime()).toLowerCase().startsWith(trim) || simpleDateFormat.format(calendar3.getTime()).toLowerCase().startsWith(trim)) {
+                        if (ue6.D0().A0().format(calendar3.getTime()).toLowerCase().startsWith(trim) || simpleDateFormat.format(calendar3.getTime()).toLowerCase().startsWith(trim)) {
                             i7 = i8;
                             break;
                         }
@@ -149,7 +149,7 @@ public final class sj4 extends tb9 implements vsb {
                     calendar4.set(i9, i10, i11, 0, 0, 0);
                     long timeInMillis4 = calendar4.getTimeInMillis();
                     calendar4.set(i9, i10, i11 + 1, 0, 0, 0);
-                    arrayList.add(new oj4(timeInMillis4, calendar4.getTimeInMillis() - 1, ve6.D0().A0().format(timeInMillis4)));
+                    arrayList.add(new oj4(timeInMillis4, calendar4.getTimeInMillis() - 1, ue6.D0().A0().format(timeInMillis4)));
                     return;
                 }
                 Matcher matcher = o3.matcher(trim);
@@ -198,7 +198,7 @@ public final class sj4 extends tb9 implements vsb {
                         calendar5.set(i12, parseInt4, parseInt3, 0, 0, 0);
                         long timeInMillis5 = calendar5.getTimeInMillis();
                         calendar5.set(i12, parseInt4, parseInt3 + 1, 0, 0, 0);
-                        arrayList.add(new oj4(timeInMillis5, calendar5.getTimeInMillis() - 1, ve6.D0().C0().format(timeInMillis5)));
+                        arrayList.add(new oj4(timeInMillis5, calendar5.getTimeInMillis() - 1, ue6.D0().C0().format(timeInMillis5)));
                         return;
                     }
                     return;
@@ -269,7 +269,7 @@ public final class sj4 extends tb9 implements vsb {
                         long timeInMillis9 = calendar8.getTimeInMillis();
                         if (timeInMillis9 <= timeInMillis8) {
                             calendar8.add(2, 1);
-                            arrayList.add(new oj4(timeInMillis9, calendar8.getTimeInMillis() - 1, ve6.D0().u0().format(timeInMillis9)));
+                            arrayList.add(new oj4(timeInMillis9, calendar8.getTimeInMillis() - 1, ue6.D0().u0().format(timeInMillis9)));
                         }
                     }
                 }
@@ -278,7 +278,7 @@ public final class sj4 extends tb9 implements vsb {
     }
 
     public static int I1(String str) {
-        String[] strArr = {ve6.M0(2131748832, null).toLowerCase(), ve6.M0(2131750786, null).toLowerCase(), ve6.M0(2131748429, null).toLowerCase(), ve6.M0(2131754158, null).toLowerCase(), ve6.M0(2131748408, null).toLowerCase(), ve6.M0(2131748810, null).toLowerCase(), ve6.M0(2131748812, null).toLowerCase(), ve6.M0(2131753880, null).toLowerCase(), ve6.M0(2131745285, null).toLowerCase(), ve6.M0(2131747549, null).toLowerCase(), ve6.M0(2131747554, null).toLowerCase(), ve6.M0(2131751562, null).toLowerCase()};
+        String[] strArr = {ue6.M0(2131748832, null).toLowerCase(), ue6.M0(2131750786, null).toLowerCase(), ue6.M0(2131748429, null).toLowerCase(), ue6.M0(2131754158, null).toLowerCase(), ue6.M0(2131748408, null).toLowerCase(), ue6.M0(2131748810, null).toLowerCase(), ue6.M0(2131748812, null).toLowerCase(), ue6.M0(2131753880, null).toLowerCase(), ue6.M0(2131745283, null).toLowerCase(), ue6.M0(2131747547, null).toLowerCase(), ue6.M0(2131747552, null).toLowerCase(), ue6.M0(2131751562, null).toLowerCase()};
         String[] strArr2 = new String[12];
         Calendar calendar = Calendar.getInstance();
         for (int i = 1; i <= 12; i++) {
@@ -305,7 +305,7 @@ public final class sj4 extends tb9 implements vsb {
                 Object obj = arrayList.get(i);
                 if (obj instanceof TLRPC.User) {
                     TLRPC.User user = (TLRPC.User) obj;
-                    qj4 qj4Var = new qj4(R.drawable.search_users_filled, 4, bgc.h(bgc.t0).f().id == user.id ? ve6.M0(2131745621, null) : pw2.m(10, user.first_name, user.last_name));
+                    qj4 qj4Var = new qj4(R.drawable.search_users_filled, 4, dgc.h(dgc.t0).f().id == user.id ? ue6.M0(2131745619, null) : pw2.m(10, user.first_name, user.last_name));
                     qj4Var.f = user;
                     arrayList4.add(qj4Var);
                 } else if (obj instanceof TLRPC.Chat) {
@@ -333,7 +333,7 @@ public final class sj4 extends tb9 implements vsb {
         }
         if (getAdapter() != null) {
             z31 z31Var = new z31((byte) 4, (Object) getAdapter(), false);
-            k28.a(this.j3, true).b(z31Var);
+            l28.a(this.j3, true).b(z31Var);
             if (arrayList4.isEmpty() || !z31Var.b) {
                 return;
             }
@@ -341,10 +341,10 @@ public final class sj4 extends tb9 implements vsb {
         }
     }
 
-    public ArrayList<cub> getThemeDescriptions() {
-        ArrayList<cub> arrayList = new ArrayList<>();
-        arrayList.add(new cub(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.e7));
-        arrayList.add(new cub(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.f7));
+    public ArrayList<eub> getThemeDescriptions() {
+        ArrayList<eub> arrayList = new ArrayList<>();
+        arrayList.add(new eub(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.e7));
+        arrayList.add(new eub(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.f7));
         return arrayList;
     }
 
@@ -352,11 +352,11 @@ public final class sj4 extends tb9 implements vsb {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.i3) {
-            canvas.drawRect(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), ctb.j0);
+            canvas.drawRect(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), etb.j0);
         }
     }
 
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (isEnabled()) {
             return super.onInterceptTouchEvent(motionEvent);
@@ -364,7 +364,7 @@ public final class sj4 extends tb9 implements vsb {
         return false;
     }
 
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         if (isEnabled()) {
             return super.onTouchEvent(motionEvent);
@@ -372,7 +372,7 @@ public final class sj4 extends tb9 implements vsb {
         return false;
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         for (int i = 0; i < getCachedChildCount(); i++) {
             View Q = Q(i);
@@ -388,7 +388,7 @@ public final class sj4 extends tb9 implements vsb {
         }
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

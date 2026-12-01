@@ -8,34 +8,34 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class td0 extends FrameLayout {
     public final sd0 a;
     public boolean b;
     public boolean c;
-    public shc d;
+    public vhc d;
 
-    public td0(Activity activity, ysb ysbVar) {
+    public td0(Activity activity, atb atbVar) {
         super(activity);
         sd0 sd0Var = new sd0(this, activity);
         this.a = sd0Var;
         sd0Var.setHapticFeedbackEnabled(true);
         sd0Var.setImageResource(R.drawable.smiles_tab_clear);
-        aub.s(sd0Var, ctb.Jf, ysbVar, PorterDuff.Mode.MULTIPLY);
+        cub.s(sd0Var, etb.Jf, atbVar, PorterDuff.Mode.MULTIPLY);
         sd0Var.setScaleType(ImageView.ScaleType.CENTER);
-        sd0Var.setContentDescription(ve6.M0(2131754916, null));
+        sd0Var.setContentDescription(ue6.M0(2131754916, null));
         sd0Var.setFocusable(true);
         sd0Var.setOnClickListener(new i10((byte) 1));
-        addView(sd0Var, uxe.e(36, 36, 17));
-        int w0 = ctb.w0(null, ctb.i6, false);
+        addView(sd0Var, vxe.e(36, 36, 17));
+        int w0 = etb.w0(null, etb.i6, false);
         int M = gl.M(36.0f);
-        int i = ctb.d6;
-        rf0 h0 = ctb.h0(M, ysbVar != null ? ysbVar.i(i) : ctb.w0(null, i, false), w0);
-        wtb M2 = aub.M(i);
+        int i = etb.d6;
+        rf0 h0 = etb.h0(M, atbVar != null ? atbVar.i(i) : etb.w0(null, i, false), w0);
+        ytb M2 = cub.M(i);
         sd0Var.setBackground(h0);
-        aub.j(sd0Var, h0, M2, null, ysbVar);
-        sd0Var.setOutlineProvider(new vr9(18));
+        cub.j(sd0Var, h0, M2, null, atbVar);
+        sd0Var.setOutlineProvider(new xr9(18));
         sd0Var.setElevation(gl.M(1.0f));
         sd0Var.setClipToOutline(true);
         setClickable(true);
@@ -46,7 +46,7 @@ public final class td0 extends FrameLayout {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), TLObject.FLAG_30));
     }
 
-    public void setOnBackspace(shc shcVar) {
-        this.d = shcVar;
+    public void setOnBackspace(vhc vhcVar) {
+        this.d = vhcVar;
     }
 }

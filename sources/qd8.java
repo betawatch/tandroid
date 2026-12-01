@@ -1,65 +1,10 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class qd8 implements lc8 {
-    public final /* synthetic */ c30 a;
-
-    public qd8(c30 c30Var) {
-        this.a = c30Var;
-    }
-
-    public final void a() {
-        ov1 ov1Var;
-        TLRPC.Chat chat;
-        td8 td8Var = (td8) this.a.e;
-        if (!td8Var.J || (ov1Var = td8Var.V) == null || (chat = ov1Var.e) == null || ae2.N(chat) || !chat.slowmode_enabled || td8Var.X == 2) {
-            return;
-        }
-        ij.r0(td8Var, ve6.M0(2131745030, null), ve6.M0(2131745023, null), null);
-        if (td8Var.X == 1) {
-            td8Var.X = (byte) 2;
-        }
-    }
-
-    @Override // lc8
-    public final void d(mc8 mc8Var) {
-        boolean z;
-        int intValue = ((Integer) mc8Var.getTag()).intValue();
-        td8 td8Var = (td8) this.a.e;
-        ir6 ir6Var = td8Var.K;
-        int i = -1;
-        if (ir6Var != null) {
-            sr6 sr6Var = (sr6) ir6Var.e.get(intValue);
-            boolean containsKey = td8Var.b.containsKey(Integer.valueOf(sr6Var.C));
-            z = !containsKey;
-            if (!containsKey && td8Var.I > 0 && td8Var.b.size() >= td8Var.I) {
-                a();
-                return;
-            }
-            if (td8Var.e && !containsKey) {
-                i = td8Var.c.size();
-            }
-            mc8Var.c(i, z, true);
-            td8Var.a0(intValue, sr6Var);
-        } else {
-            gl.u1(td8Var.getParentActivity().getCurrentFocus());
-            wr6 wr6Var = (wr6) td8Var.f.get(intValue);
-            boolean containsKey2 = td8Var.b.containsKey(wr6Var.B);
-            z = !containsKey2;
-            if (!containsKey2 && td8Var.I > 0 && td8Var.b.size() >= td8Var.I) {
-                a();
-                return;
-            }
-            if (td8Var.e && !containsKey2) {
-                i = td8Var.c.size();
-            }
-            mc8Var.c(i, z, true);
-            td8Var.a0(intValue, wr6Var);
-        }
-        td8Var.m0(z ? 1 : 2);
-        td8Var.t0.b();
+public final class qd8 extends r85 {
+    @Override // r85, a86, kc9
+    public final boolean x0() {
+        return false;
     }
 }

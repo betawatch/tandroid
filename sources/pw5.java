@@ -1,25 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class pw5 extends ly5 {
-    public static final /* synthetic */ long f = dx.a.objectFieldOffset(pw5.class.getDeclaredField("_invoked$volatile"));
-    private volatile /* synthetic */ int _invoked$volatile = 0;
-    public final tt4 e;
+public final class pw5 extends ky5 {
+    public final st4 e;
 
-    public pw5(tt4 tt4Var) {
-        this.e = tt4Var;
+    public pw5(st4 st4Var) {
+        this.e = st4Var;
     }
 
-    @Override // ly5
+    @Override // ky5
     public final boolean k() {
-        return true;
+        return false;
     }
 
-    @Override // ly5
+    @Override // ky5
     public final void l(Throwable th) {
-        if (dx.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
-        }
+        this.e.invoke(th);
     }
 }

@@ -1,85 +1,136 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.os.Build;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.PathInterpolator;
-import java.util.List;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
+import j$.util.Objects;
+import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class l7d extends o7d {
-    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
-    public static final ea4 f = new ea4((byte) 0);
-    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
-    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
+public final class l7d implements View.OnApplyWindowInsetsListener {
+    public final d7d a;
+    public f8d b;
 
-    public static void e(View view, p7d p7dVar) {
-        c7d i = i(view);
-        if (i != null) {
-            i.b(p7dVar);
-            return;
+    public l7d(FrameLayout frameLayout, d7d d7dVar) {
+        f8d f8dVar;
+        this.a = d7dVar;
+        WeakHashMap weakHashMap = pmc.a;
+        f8d a = imc.a(frameLayout);
+        if (a != null) {
+            int i = Build.VERSION.SDK_INT;
+            f8dVar = (i >= 34 ? new u7d(a) : i >= 30 ? new t7d(a) : i >= 29 ? new s7d(a) : new r7d(a)).b();
+        } else {
+            f8dVar = null;
         }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                e(viewGroup.getChildAt(i2), p7dVar);
-            }
-        }
+        this.b = f8dVar;
     }
 
-    public static void f(View view, p7d p7dVar, e8d e8dVar, boolean z) {
-        c7d i = i(view);
-        if (i != null) {
-            i.a = e8dVar;
-            if (!z) {
-                i.c(p7dVar);
-                z = true;
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        int[] iArr;
+        boolean z;
+        if (!view.isLaidOut()) {
+            this.b = f8d.h(view, windowInsets);
+            return view.getTag(R.id.tag_on_apply_window_listener) != null ? windowInsets : view.onApplyWindowInsets(windowInsets);
+        }
+        f8d h = f8d.h(view, windowInsets);
+        c8d c8dVar = h.a;
+        f8d f8dVar = this.b;
+        if (f8dVar == null) {
+            WeakHashMap weakHashMap = pmc.a;
+            f8dVar = imc.a(view);
+            this.b = f8dVar;
+        }
+        if (f8dVar == null) {
+            this.b = h;
+            if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                return view.onApplyWindowInsets(windowInsets);
+            }
+        } else {
+            d7d i = m7d.i(view);
+            if (i == null || !Objects.equals(i.a, h)) {
+                int[] iArr2 = new int[1];
+                int[] iArr3 = new int[1];
+                f8d f8dVar2 = this.b;
+                int i2 = 1;
+                while (i2 <= 512) {
+                    kt5 f = c8dVar.f(i2);
+                    kt5 f2 = f8dVar2.a.f(i2);
+                    int i3 = f.a;
+                    int i4 = f.d;
+                    int i5 = f.c;
+                    int i6 = f.b;
+                    int i7 = f2.a;
+                    int i8 = f2.d;
+                    int i9 = f2.c;
+                    int i10 = f2.b;
+                    if (i3 > i7 || i6 > i10 || i5 > i9 || i4 > i8) {
+                        iArr = iArr2;
+                        z = true;
+                    } else {
+                        iArr = iArr2;
+                        z = false;
+                    }
+                    if (z != (i3 < i7 || i6 < i10 || i5 < i9 || i4 < i8)) {
+                        if (z) {
+                            iArr[0] = iArr[0] | i2;
+                        } else {
+                            iArr3[0] = iArr3[0] | i2;
+                        }
+                    }
+                    i2 <<= 1;
+                    iArr2 = iArr;
+                }
+                boolean z2 = false;
+                int i11 = iArr2[0];
+                int i12 = iArr3[0];
+                int i13 = i11 | i12;
+                if (i13 == 0) {
+                    this.b = h;
+                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                        return view.onApplyWindowInsets(windowInsets);
+                    }
+                } else {
+                    f8d f8dVar3 = this.b;
+                    q7d q7dVar = new q7d(i13, (i11 & 8) != 0 ? m7d.e : (i12 & 8) != 0 ? m7d.f : (i11 & 519) != 0 ? m7d.g : (i12 & 519) != 0 ? m7d.h : null, (i13 & 8) != 0 ? 160L : 250L);
+                    q7dVar.a.d(0.0f);
+                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(q7dVar.a.a());
+                    kt5 f3 = c8dVar.f(i13);
+                    kt5 f4 = f8dVar3.a.f(i13);
+                    int min = Math.min(f3.a, f4.a);
+                    int i14 = f3.b;
+                    int i15 = f4.b;
+                    int min2 = Math.min(i14, i15);
+                    int i16 = f3.c;
+                    int i17 = f4.c;
+                    int min3 = Math.min(i16, i17);
+                    int i18 = f3.d;
+                    int i19 = f4.d;
+                    xhb xhbVar = new xhb(kt5.b(min, min2, min3, Math.min(i18, i19)), kt5.b(Math.max(f3.a, f4.a), Math.max(i14, i15), Math.max(i16, i17), Math.max(i18, i19)), z2, (byte) 7);
+                    m7d.f(view, q7dVar, h, false);
+                    duration.addUpdateListener(new k7d(q7dVar, h, f8dVar3, i13, view));
+                    duration.addListener(new ki8((Object) q7dVar, view, (byte) 25));
+                    rd1 rd1Var = new rd1(view, q7dVar, xhbVar, duration, (byte) 1);
+                    if (view != null) {
+                        yx7 yx7Var = new yx7(view, rd1Var);
+                        view.getViewTreeObserver().addOnPreDrawListener(yx7Var);
+                        view.addOnAttachStateChangeListener(yx7Var);
+                    } else {
+                        u5d.j("view == null");
+                    }
+                    this.b = h;
+                    if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                        return view.onApplyWindowInsets(windowInsets);
+                    }
+                }
+            } else if (view.getTag(R.id.tag_on_apply_window_listener) == null) {
+                return view.onApplyWindowInsets(windowInsets);
             }
         }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                f(viewGroup.getChildAt(i2), p7dVar, e8dVar, z);
-            }
-        }
-    }
-
-    public static void g(View view, e8d e8dVar, List list) {
-        c7d i = i(view);
-        if (i != null) {
-            i.d(e8dVar, list);
-            return;
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                g(viewGroup.getChildAt(i2), e8dVar, list);
-            }
-        }
-    }
-
-    public static void h(View view, p7d p7dVar, whb whbVar) {
-        c7d i = i(view);
-        if (i != null) {
-            i.e(p7dVar, whbVar);
-            return;
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view;
-            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-                h(viewGroup.getChildAt(i2), p7dVar, whbVar);
-            }
-        }
-    }
-
-    public static c7d i(View view) {
-        Object tag = view.getTag(R.id.tag_window_insets_animation_callback);
-        if (tag instanceof k7d) {
-            return ((k7d) tag).a;
-        }
-        return null;
+        return windowInsets;
     }
 }

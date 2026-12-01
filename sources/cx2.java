@@ -10,7 +10,7 @@ import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class cx2 implements bx2, ex2 {
     public static cx2 g;
@@ -28,12 +28,12 @@ public final class cx2 implements bx2, ex2 {
         byte b = cx2Var.c;
         if (b < 0) {
             Locale locale = Locale.US;
-            ue6.j("source is out of range of [0, 5] (too low)");
+            te6.i("source is out of range of [0, 5] (too low)");
             throw null;
         }
         if (b > 5) {
             Locale locale2 = Locale.US;
-            ue6.j("source is out of range of [0, 5] (too high)");
+            te6.i("source is out of range of [0, 5] (too high)");
             throw null;
         }
         this.c = b;
@@ -117,7 +117,7 @@ public final class cx2 implements bx2, ex2 {
             Iterator it2 = ((CopyOnWriteArrayList) this.e).iterator();
             while (it2.hasNext()) {
                 vo7 vo7Var2 = (vo7) it2.next();
-                vo7Var2.b.execute(new gg7(vo7Var2, (byte) 6));
+                vo7Var2.b.execute(new ja7(vo7Var2, (byte) 8));
             }
         }
     }
@@ -158,7 +158,7 @@ public final class cx2 implements bx2, ex2 {
         this.e = new CopyOnWriteArrayList();
         this.f = new Object();
         this.c = (byte) 0;
-        a.execute(new dc7(this, context, (byte) 27));
+        a.execute(new dc7(this, context, (byte) 28));
     }
 
     public /* synthetic */ cx2() {

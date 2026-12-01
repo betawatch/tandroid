@@ -1,308 +1,755 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.graphics.RectF;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
+import android.text.style.CharacterStyle;
+import android.util.Base64;
+import com.google.firebase.components.ComponentRegistrar;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ShortBuffer;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.Executor;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum xff implements csd {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(11),
-    n(12),
-    r(13),
-    s(14),
-    w(21),
-    x(22),
-    y(23),
-    E(24),
-    F(nr7.W1),
-    G(nr7.X1),
-    H(nr7.Y1),
-    I(nr7.Z1),
-    J(nr7.g2),
-    K(nr7.h2),
-    L(nr7.i2),
-    M(nr7.j2),
-    N(nr7.k2),
-    O(nr7.q2),
-    P(nr7.r2),
-    Q(nr7.t2),
-    R(nr7.s2),
-    S(nr7.A2),
-    T(nr7.B2),
-    U(nr7.C2),
-    V(nr7.D2),
-    W(nr7.E2),
-    X(nr7.P3),
-    Y(nr7.Q3),
-    Z(nr7.R3),
-    a0(nr7.S3),
-    b0(nr7.T3),
-    c0(nr7.U2),
-    d0(nr7.V2),
-    e0(nr7.W2),
-    f0(nr7.X2),
-    g0(nr7.h5),
-    h0(nr7.i5),
-    i0(nr7.j5),
-    j0(nr7.k5),
-    k0(nr7.l5),
-    l0(nr7.r5),
-    m0(nr7.s5),
-    n0(nr7.t5),
-    o0(nr7.u5),
-    p0(nr7.v5),
-    q0(nr7.B5),
-    r0(nr7.C5),
-    s0(nr7.D5),
-    t0(nr7.E5),
-    u0(nr7.L5),
-    v0(nr7.M5),
-    w0(nr7.N5),
-    x0(nr7.O5),
-    y0(nr7.V5),
-    z0(nr7.W5),
-    A0(nr7.X5),
-    B0(354),
-    C0(31),
-    D0(32),
-    E0(33),
-    F0(41),
-    G0(42),
-    H0(43),
-    I0(51),
-    J0(52),
-    K0(53),
-    L0(61),
-    M0(62),
-    N0(63),
-    O0(71),
-    P0(72),
-    Q0(73),
-    R0(81),
-    S0(82),
-    T0(83),
-    U0(91),
-    V0(92),
-    W0(93),
-    X0(nr7.v1),
-    Y0(nr7.w1),
-    Z0(nr7.x1),
-    a1(121),
-    b1(nr7.F1),
-    c1(nr7.G1),
-    d1(nr7.O1),
-    e1(nr7.P1),
-    f1(nr7.Q1),
-    g1(nr7.m1),
-    h1(nr7.n1),
-    i1(nr7.o1),
-    j1(nr7.p1),
-    k1(nr7.K2),
-    l1(nr7.L2),
-    m1(nr7.M2),
-    n1(nr7.N2),
-    o1(100),
-    p1(101),
-    q1(nr7.Z3),
-    r1(nr7.a4),
-    s1(nr7.i4),
-    t1(nr7.j4),
-    u1(nr7.d3),
-    v1(nr7.e3),
-    w1(nr7.f3),
-    x1(203),
-    y1(nr7.h3),
-    z1(nr7.i3),
-    A1(nr7.j3),
-    B1(nr7.k3),
-    C1(nr7.l3),
-    D1(nr7.m3),
-    E1(210),
-    F1(nr7.n3),
-    G1(nr7.o3),
-    H1(nr7.p3),
-    I1(nr7.q3),
-    J1(nr7.r3),
-    K1(nr7.s3),
-    L1(nr7.t3),
-    M1(nr7.u3),
-    N1(nr7.v3),
-    O1(nr7.w3),
-    P1(nr7.t4),
-    Q1(nr7.u4),
-    R1(nr7.v4),
-    S1(nr7.D4),
-    T1(nr7.N4),
-    U1(nr7.O4),
-    V1(nr7.P4),
-    W1(nr7.X4),
-    X1(nr7.Y4),
-    Y1(361),
-    Z1(371),
-    a2(381),
-    b2(391),
-    c2(401),
-    d2(402),
-    e2(403),
-    f2(404),
-    g2(405),
-    h2(411),
-    i2(412),
-    j2(413),
-    k2(414),
-    l2(415),
-    m2(421),
-    n2(422),
-    o2(423),
-    p2(424),
-    q2(441),
-    r2(461),
-    s2(462),
-    t2(463),
-    u2(464),
-    v2(431),
-    w2(432),
-    x2(442),
-    y2(443),
-    z2(471),
-    A2(472),
-    B2(473),
-    C2(474),
-    D2(475),
-    E2(451),
-    F2(452),
-    G2(453),
-    H2(454),
-    I2(481),
-    J2(482),
-    K2(483),
-    L2(484),
-    M2(491),
-    N2(492),
-    O2(501),
-    P2(502),
-    Q2(503),
-    R2(504),
-    S2(511),
-    T2(512),
-    U2(513),
-    V2(514),
-    W2(521),
-    X2(522),
-    Y2(523),
-    Z2(524),
-    a3(531),
-    b3(532),
-    c3(533),
-    d3(534),
-    e3(541),
-    f3(542),
-    g3(543),
-    h3(544),
-    i3(551),
-    j3(552),
-    k3(553),
-    l3(554),
-    m3(561),
-    n3(562),
-    o3(563),
-    p3(564),
-    q3(571),
-    r3(572),
-    s3(573),
-    t3(574),
-    u3(581),
-    v3(582),
-    w3(583),
-    x3(584),
-    y3(591),
-    z3(592),
-    A3(593),
-    B3(594),
-    C3(601),
-    D3(602),
-    E3(603),
-    F3(604),
-    G3(605),
-    H3(611),
-    I3(612),
-    J3(613),
-    K3(614),
-    L3(621),
-    M3(622),
-    N3(623),
-    O3(624),
-    P3(631),
-    Q3(632),
-    R3(633),
-    S3(634),
-    T3(641),
-    U3(642),
-    V3(643),
-    W3(644),
-    X3(651),
-    Y3(652),
-    Z3(659),
-    a4(653),
-    b4(654),
-    c4(655),
-    d4(656),
-    e4(657),
-    f4(658),
-    g4(671),
-    h4(672),
-    i4(673),
-    j4(681),
-    k4(682),
-    l4(683),
-    m4(684),
-    n4(691),
-    o4(692),
-    p4(693),
-    q4(694),
-    r4(701),
-    s4(702),
-    t4(703),
-    u4(704),
-    v4(711),
-    w4(712),
-    x4(713),
-    y4(714),
-    z4(721),
-    A4(722),
-    B4(723),
-    C4(724),
-    D4(725),
-    E4(731),
-    F4(732),
-    G4(733),
-    H4(734),
-    I4(735),
-    J4(741),
-    K4(742),
-    L4(743),
-    M4(744),
-    N4(745),
-    O4(751),
-    P4(752),
-    Q4(753),
-    R4(754),
-    S4(761),
-    T4(762),
-    U4(763),
-    V4(764);
+public final class xff implements wr2, usa, d8c, y51, xr2, h6a, wga, z30, l83, zp6, m94, sc2, jz9, tv7, ol1 {
+    public static xff F;
+    public static xff b;
+    public final /* synthetic */ byte a;
+    public static final xff c = new xff(1);
+    public static final xff d = new xff(2);
+    public static final /* synthetic */ xff e = new xff(3);
+    public static final /* synthetic */ xff f = new xff(4);
+    public static final xff h = new xff(5);
+    public static final xff n = new xff(6);
+    public static final xff r = new xff(7);
+    public static final /* synthetic */ xff s = new xff(8);
+    public static final xff w = new xff(9);
+    public static final xff x = new xff(10);
+    public static final xff y = new xff(11);
+    public static final xff E = new xff(12);
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    xff(int i) {
-        this.a = i;
+    public /* synthetic */ xff(byte b2) {
+        this.a = b2;
     }
 
-    @Override // csd
-    public final int zza() {
-        return this.a;
+    public static synchronized void B0() {
+        synchronized (xff.class) {
+            if (b == null) {
+                b = new xff((byte) 0);
+            }
+        }
+    }
+
+    public static String w0() {
+        UUID randomUUID = UUID.randomUUID();
+        ByteBuffer wrap = ByteBuffer.wrap(new byte[17]);
+        wrap.putLong(randomUUID.getMostSignificantBits());
+        wrap.putLong(randomUUID.getLeastSignificantBits());
+        byte[] array = wrap.array();
+        byte b2 = array[0];
+        array[16] = b2;
+        array[0] = (byte) ((15 & b2) | or7.w1);
+        return new String(Base64.encode(array, 11), Charset.defaultCharset()).substring(0, 22);
+    }
+
+    public static fga y0(r9f r9fVar) {
+        boolean z = false;
+        return new fga(System.currentTimeMillis() + 3600000, new q30(8), new u00(true, z, z), 10.0d, 1.2d, 60);
+    }
+
+    public static String z0(jl5 jl5Var) {
+        String str = jl5Var.a;
+        if ("br".equals(str)) {
+            return "\n";
+        }
+        if ("img".equals(str)) {
+            String str2 = (String) jl5Var.a().get("alt");
+            return (str2 == null || str2.length() == 0) ? "￼" : str2;
+        }
+        if ("iframe".equals(str)) {
+            return " ";
+        }
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean A0(long j) {
+        return false;
+    }
+
+    @Override // tv7
+    public final u3a D() {
+        return new ad0(-9223372036854775807L);
+    }
+
+    @Override // sc2
+    public final boolean D1(gm gmVar) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean E(yc2 yc2Var, TLRPC.TodoItem todoItem) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean J0(yc2 yc2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean K() {
+        return false;
+    }
+
+    @Override // zp6
+    public final boolean L(String str, MediaCodecInfo.CodecCapabilities codecCapabilities) {
+        return false;
+    }
+
+    @Override // sc2
+    public final si8 M1() {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean N() {
+        return false;
+    }
+
+    @Override // sc2
+    public final int O() {
+        return 0;
+    }
+
+    @Override // sc2
+    public final boolean O1(long j) {
+        return false;
+    }
+
+    @Override // sc2
+    public final String P0(yc2 yc2Var) {
+        return null;
+    }
+
+    @Override // sc2
+    public final int Q(yc2 yc2Var) {
+        return 0;
+    }
+
+    @Override // sc2
+    public final xv1 S() {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean S0(yc2 yc2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean U1(z77 z77Var) {
+        return true;
+    }
+
+    @Override // zp6
+    public final int V() {
+        return MediaCodecList.getCodecCount();
+    }
+
+    @Override // wr2
+    public final Object X(dn2 dn2Var) {
+        switch (this.a) {
+            case 1:
+                Object f2 = dn2Var.f(new c59(zk0.class, Executor.class));
+                f2.getClass();
+                return new v64((Executor) f2);
+            case 2:
+            default:
+                return new uxd((t3e) dn2Var.a(t3e.class), (w64) dn2Var.a(w64.class));
+            case 3:
+                return new u3e((vj7) dn2Var.a(vj7.class));
+        }
+    }
+
+    @Override // sc2
+    public final boolean Y1(yc2 yc2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean Z1(yc2 yc2Var) {
+        return false;
+    }
+
+    @Override // ol1
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // sc2
+    public final CharacterStyle a0(yc2 yc2Var) {
+        return null;
+    }
+
+    @Override // d8c
+    public final Object apply(Object obj) {
+        hef hefVar = (hef) obj;
+        try {
+            int i = hefVar.i();
+            byte[] bArr = new byte[i];
+            pof pofVar = new pof(i, bArr);
+            brf a = yqf.c.a(hef.class);
+            kge kgeVar = pofVar.a;
+            if (kgeVar == null) {
+                kgeVar = new kge();
+                Charset charset = mpf.a;
+                kgeVar.a = pofVar;
+                pofVar.a = kgeVar;
+            }
+            a.g(hefVar, kgeVar);
+            if (i - pofVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            nic.g(rw6.o("Serializing ", hefVar.getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
+    }
+
+    @Override // sc2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // ol1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // m94
+    public final c7c c0(int i, int i2) {
+        return new vp3();
+    }
+
+    @Override // l83
+    public final n83 createDataSource() {
+        return new tc4(false);
+    }
+
+    @Override // sc2
+    public final boolean d0() {
+        return false;
+    }
+
+    @Override // zp6
+    public final MediaCodecInfo e(int i) {
+        return MediaCodecList.getCodecInfoAt(i);
+    }
+
+    @Override // xr2
+    public final List f(ComponentRegistrar componentRegistrar) {
+        ArrayList arrayList = new ArrayList();
+        for (ir2 ir2Var : componentRegistrar.getComponents()) {
+            String str = ir2Var.a;
+            if (str != null) {
+                r82 r82Var = new r82((Object) str, (Object) ir2Var, (byte) 9);
+                Set set = ir2Var.b;
+                Set set2 = ir2Var.c;
+                byte b2 = ir2Var.d;
+                boolean z = ir2Var.e;
+                ir2Var = new ir2(str, set, set2, b2, z ? 1 : 0, r82Var, ir2Var.g);
+            }
+            arrayList.add(ir2Var);
+        }
+        return arrayList;
+    }
+
+    @Override // sc2
+    public final boolean g() {
+        byte b2 = this.a;
+        return true;
+    }
+
+    @Override // y51
+    public final byte[] j(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
+    }
+
+    @Override // ol1
+    public final boolean j0(rl1 rl1Var, float f2, float f3) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean l0(yc2 yc2Var, boolean z) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean l1() {
+        return false;
+    }
+
+    @Override // sc2
+    public final /* synthetic */ boolean m1(z77 z77Var) {
+        return pp1.a(z77Var);
+    }
+
+    @Override // sc2
+    public final boolean m2(int i) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean n1(yc2 yc2Var, int i) {
+        return false;
+    }
+
+    @Override // sc2
+    public final boolean n2(yc2 yc2Var, z77 z77Var) {
+        return false;
+    }
+
+    @Override // tv7
+    public final long p(ic3 ic3Var) {
+        return -1L;
+    }
+
+    @Override // sc2
+    public final boolean p0(yc2 yc2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // sc2
+    public final hrb p2() {
+        return null;
+    }
+
+    @Override // wga
+    public final fga q0(r9f r9fVar, JSONObject jSONObject) {
+        return y0(r9fVar);
+    }
+
+    @Override // z30
+    public final void s(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3) {
+        if (i < i2) {
+            te6.i("Illegal use of DownsampleAudioResampler");
+            return;
+        }
+        if (i3 != 1 && i3 != 2) {
+            te6.i(nm9.j(i3, "Illegal use of DownsampleAudioResampler. Channels:"));
+            return;
+        }
+        int remaining = shortBuffer.remaining() / i3;
+        int ceil = (int) Math.ceil((i2 / i) * remaining);
+        int i4 = remaining - ceil;
+        float f2 = ceil;
+        float f3 = f2 / f2;
+        float f4 = i4;
+        float f5 = f4 / f4;
+        while (ceil > 0 && i4 > 0) {
+            if (f3 >= f5) {
+                shortBuffer2.put(shortBuffer.get());
+                if (i3 == 2) {
+                    shortBuffer2.put(shortBuffer.get());
+                }
+                ceil--;
+                f3 = ceil / f2;
+            } else {
+                shortBuffer.position(shortBuffer.position() + i3);
+                i4--;
+                f5 = i4 / f4;
+            }
+        }
+    }
+
+    @Override // sc2
+    public final String t(long j) {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean t0(yc2 yc2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                return "NoDeclaredBrand";
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override // zp6
+    public final boolean u0() {
+        return false;
+    }
+
+    @Override // zp6
+    public final boolean v(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
+        return "secure-playback".equals(str) && "video/avc".equals(str2);
+    }
+
+    @Override // ol1
+    public final e w() {
+        return null;
+    }
+
+    @Override // sc2
+    public final boolean x0(yc2 yc2Var) {
+        return false;
+    }
+
+    @Override // sc2
+    public final void x1(yc2 yc2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        y01.u(yc2Var.getContext(), str);
+    }
+
+    @Override // sc2
+    public final boolean z1() {
+        return false;
+    }
+
+    @Override // m94
+    public final void B() {
+    }
+
+    @Override // sc2
+    public final void C1() {
+    }
+
+    @Override // sc2
+    public final void T0() {
+    }
+
+    @Override // sc2
+    public final void d() {
+    }
+
+    @Override // sc2
+    public final void g2() {
+    }
+
+    @Override // sc2
+    public final void h() {
+    }
+
+    @Override // sc2
+    public final void o2() {
+    }
+
+    @Override // sc2
+    public final void q() {
+    }
+
+    @Override // sc2
+    public final void s0() {
+    }
+
+    @Override // sc2
+    public final void A(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void F0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void G(yc2 yc2Var) {
+    }
+
+    @Override // ol1
+    public final void I(long j) {
+    }
+
+    @Override // ol1
+    public final void J(rl1 rl1Var) {
+    }
+
+    @Override // sc2
+    public final void J1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void L1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void M0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void P(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Q0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Q1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void R(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void T(z77 z77Var) {
+    }
+
+    @Override // sc2
+    public final void U0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void X0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void Y(int i) {
+    }
+
+    @Override // sc2
+    public final void Z0(yc2 yc2Var) {
+    }
+
+    @Override // ol1
+    public final void b0(rl1 rl1Var) {
+    }
+
+    @Override // sc2
+    public final void e0(z77 z77Var) {
+    }
+
+    @Override // m94
+    public final void f0(u3a u3aVar) {
+    }
+
+    @Override // sc2
+    public final void h0(String str) {
+    }
+
+    @Override // ol1
+    public final void i(rl1 rl1Var) {
+    }
+
+    @Override // sc2
+    public final void i2(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void k0(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void k1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void l(yc2 yc2Var) {
+    }
+
+    @Override // tv7
+    public final void n0(long j) {
+    }
+
+    @Override // ol1
+    public final void o(rl1 rl1Var) {
+    }
+
+    @Override // sc2
+    public final void q1(w77 w77Var) {
+    }
+
+    @Override // sc2
+    public final void q2(yc2 yc2Var) {
+    }
+
+    @Override // ol1
+    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // sc2
+    public final void y1(yc2 yc2Var) {
+    }
+
+    @Override // sc2
+    public final void B1(yc2 yc2Var, tq0 tq0Var) {
+    }
+
+    @Override // ol1
+    public final void C(rl1 rl1Var, int i) {
+    }
+
+    @Override // sc2
+    public final void D0(yc2 yc2Var, boolean z) {
+    }
+
+    @Override // sc2
+    public final void L0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // sc2
+    public final void N1(String str, String str2) {
+    }
+
+    @Override // sc2
+    public final void P1(yc2 yc2Var, b88 b88Var) {
+    }
+
+    @Override // sc2
+    public final void U(yc2 yc2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // sc2
+    public final void X1(yc2 yc2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // sc2
+    public final void i0(yc2 yc2Var, int i) {
+    }
+
+    @Override // ol1
+    public final void k(rl1 rl1Var, String str) {
+    }
+
+    @Override // sc2
+    public final void m0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // sc2
+    public final void o1(yc2 yc2Var, boolean z) {
+    }
+
+    @Override // sc2
+    public final void t1(yc2 yc2Var, int i) {
+    }
+
+    @Override // sc2
+    public final void v0(yc2 yc2Var, long j) {
+    }
+
+    @Override // sc2
+    public final void F(yc2 yc2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // sc2
+    public final void I1(yc2 yc2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // sc2
+    public final void M(yc2 yc2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // sc2
+    public final void N0(yc2 yc2Var, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void d2(yc2 yc2Var, float f2, float f3) {
+    }
+
+    @Override // ol1
+    public final void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // sc2
+    public final void i1(yc2 yc2Var, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void l2(yc2 yc2Var, boolean z, boolean z2) {
+    }
+
+    @Override // ol1
+    public final void n(rl1 rl1Var, int i, int i2) {
+    }
+
+    @Override // sc2
+    public final void o0(yc2 yc2Var, int i, int i2) {
+    }
+
+    @Override // ol1
+    public final void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // sc2
+    public final void u(yc2 yc2Var, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void u1(yc2 yc2Var, boolean z, boolean z2) {
+    }
+
+    @Override // sc2
+    public final void W(yc2 yc2Var, TLRPC.User user, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void m(yc2 yc2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // jz9
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+    }
+
+    @Override // jz9
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+    }
+
+    @Override // sc2
+    public final void r0(yc2 yc2Var, float f2, float f3, boolean z) {
+    }
+
+    @Override // sc2
+    public final void z(yc2 yc2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // sc2
+    public final void H(yc2 yc2Var, int i, float f2, float f3, boolean z) {
+    }
+
+    @Override // sc2
+    public final void V0(yc2 yc2Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void b1(yc2 yc2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // ol1
+    public final void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
+    }
+
+    @Override // sc2
+    public final void W1(yc2 yc2Var, TLRPC.Chat chat, int i, float f2, float f3, boolean z) {
+    }
+
+    @Override // sc2
+    public final void w1(z77 z77Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

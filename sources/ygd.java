@@ -1,46 +1,130 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ygd extends t25 {
-    public final Context F;
+public final class ygd extends AbstractSet {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oq2 b;
 
-    public ygd(ef4 ef4Var, a35 a35Var, b35 b35Var, Context context, Looper looper) {
-        super(45, ef4Var, a35Var, b35Var, context, looper);
-        this.F = context;
+    public /* synthetic */ ygd(oq2 oq2Var, byte b) {
+        this.a = b;
+        this.b = oq2Var;
     }
 
-    @Override // sg0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                oq2Var.clear();
+                break;
+            default:
+                oq2Var.clear();
+                break;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        return queryLocalInterface instanceof pme ? (pme) queryLocalInterface : new pme(iBinder);
     }
 
-    @Override // sg0
-    public final int i() {
-        return 12200000;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = oq2Var.m();
+                if (m != null) {
+                    return m.entrySet().contains(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int s = oq2Var.s(entry.getKey());
+                    if (s != -1) {
+                        Object[] objArr = oq2Var.e;
+                        objArr.getClass();
+                        if (zbf.a(objArr[s], entry.getValue())) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return oq2Var.containsKey(obj);
+        }
     }
 
-    @Override // sg0
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = oq2Var.m();
+                return m != null ? m.entrySet().iterator() : new fgd(oq2Var, (byte) 1);
+            default:
+                Map m2 = oq2Var.m();
+                return m2 != null ? m2.keySet().iterator() : new fgd(oq2Var, (byte) 0);
+        }
     }
 
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = oq2Var.m();
+                if (m == null) {
+                    if (obj instanceof Map.Entry) {
+                        Map.Entry entry = (Map.Entry) obj;
+                        if (!oq2Var.p()) {
+                            int q = oq2Var.q();
+                            Object key = entry.getKey();
+                            Object value = entry.getValue();
+                            Object obj2 = oq2Var.b;
+                            obj2.getClass();
+                            int[] iArr = oq2Var.c;
+                            iArr.getClass();
+                            Object[] objArr = oq2Var.d;
+                            objArr.getClass();
+                            Object[] objArr2 = oq2Var.e;
+                            objArr2.getClass();
+                            int a = y9f.a(key, value, q, obj2, iArr, objArr, objArr2);
+                            if (a != -1) {
+                                oq2Var.o(a, q);
+                                oq2Var.h--;
+                                oq2Var.f += 32;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                Map m2 = oq2Var.m();
+                if (m2 == null) {
+                    if (oq2Var.v(obj) == oq2.x) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+        }
+        return false;
     }
 
-    @Override // sg0
-    public final boolean x() {
-        return true;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+        }
+        return oq2Var.size();
     }
 }

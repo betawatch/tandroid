@@ -1,155 +1,86 @@
 // default package
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import com.google.firebase.datatransport.TransportRegistrar;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.TimestampAligner;
-import org.webrtc.TurnCustomizer;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_toncenter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qmb implements Vector.TLDeserializer, oq5, NativeLifecycleLock.NativeDisposer, ed, xtb, ytb, g26, lac, wr2 {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qmb implements Vector.TLDeserializer {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ qmb(byte b) {
         this.a = b;
     }
 
-    public static /* synthetic */ void c() {
-        throw new IllegalStateException();
-    }
-
-    public static /* synthetic */ void f(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    public static /* synthetic */ void g(String str) {
-        throw new IllegalStateException(str);
-    }
-
-    public static /* synthetic */ void h(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    @Override // wr2
-    public final Object X(dn2 dn2Var) {
-        hac lambda$getComponents$0;
-        hac lambda$getComponents$1;
-        hac lambda$getComponents$2;
-        switch (this.a) {
-            case 22:
-                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(dn2Var);
-                return lambda$getComponents$0;
-            case 23:
-                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(dn2Var);
-                return lambda$getComponents$1;
-            default:
-                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(dn2Var);
-                return lambda$getComponents$2;
-        }
-    }
-
-    @Override // ytb
-    public final void a(int i, View view) {
-        o7c o7cVar = (o7c) view;
-        ShapeDrawable shapeDrawable = o7cVar.j0;
-        if (shapeDrawable != null) {
-            shapeDrawable.getPaint().setColor(i);
-            o7cVar.j0.invalidateSelf();
-        }
-    }
-
-    @Override // oq5
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if ((imageReceiver.k0 instanceof w84) || (imageReceiver.T instanceof w84) || (imageReceiver.b0 instanceof w84) || (imageReceiver.n0 instanceof w84)) {
-            imageReceiver.p1 = new ColorMatrixColorFilter(new float[]{-1.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, -1.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, -1.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
-        }
-    }
-
     @Override // org.telegram.tgnet.Vector.TLDeserializer
     public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
         switch (this.a) {
             case 0:
-                return TLRPC.PeerLocated.TLdeserialize(inputSerializedData, i, z);
+                return TL_stars.StarGiftAuctionRound.TLdeserialize(inputSerializedData, i, z);
             case 1:
-                return TL_wallet.cardSticker.TLdeserialize(inputSerializedData, i, z);
+                return TL_stars.TL_starGiftCollection.TLdeserialize(inputSerializedData, i, z);
             case 2:
-                return TL_wallet.currencyRate.TLdeserialize(inputSerializedData, i, z);
+                return TL_stars.StarGiftAttribute.TLdeserialize(inputSerializedData, i, z);
             case 3:
-                return TL_wallet.holderDc.TLdeserialize(inputSerializedData, i, z);
+                return TL_stars.StarsAmount.TLdeserialize(inputSerializedData, i, z);
             case 4:
-                return TL_wallet.nftAttribute.TLdeserialize(inputSerializedData, i, z);
+                return TL_stars.StarGift.TLdeserialize(inputSerializedData, i, z);
             case 5:
-                return TL_wallet.nftItem.TLdeserialize(inputSerializedData, i, z);
+                return TL_stars.TL_starsGiveawayWinnersOption.TLdeserialize(inputSerializedData, i, z);
             case 6:
-                return TL_wallet.tonConnectRequest.TLdeserialize(inputSerializedData, i, z);
+                return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
             case 7:
-                return TL_wallet.tonConnectSession.TLdeserialize(inputSerializedData, i, z);
+                return TL_stars.starGiftAttributeCounter.TLdeserialize(inputSerializedData, i, z);
             case 8:
-                return TL_wallet.walletUserAddress.TLdeserialize(inputSerializedData, i, z);
+                return TL_stars.StarGiftUpgradePrice.TLdeserialize(inputSerializedData, i, z);
             case 9:
-                return TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        switch (this.a) {
+                return TL_stats.BroadcastRevenueTransaction.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_stats.PostInteractionCounters.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_stats.TL_statsGroupTopPoster.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_stats.TL_statsGroupTopAdmin.TLdeserialize(inputSerializedData, i, z);
             case 13:
-                TimestampAligner.lambda$dispose$1(j);
-                break;
-            default:
-                TurnCustomizer.lambda$dispose$0(j);
-                break;
-        }
-    }
-
-    @Override // xtb
-    public final int e(View view) {
-        ShapeDrawable shapeDrawable = ((o7c) view).j0;
-        if (shapeDrawable != null) {
-            return shapeDrawable.getPaint().getColor();
-        }
-        return 0;
-    }
-
-    @Override // g26
-    public final void o(Exception exc) {
-        ae4.g(exc, true);
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        switch (this.a) {
+                return TL_stats.TL_statsGroupTopInviter.TLdeserialize(inputSerializedData, i, z);
             case 14:
-                hdVar.dismiss();
-                break;
+                return TL_stats.PublicForward.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_stories.TL_foundStory.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_stories.StoryItem.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_stories.Boost.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_stories.PrepaidGiveaway.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_stories.TL_myBoost.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_stories.PeerStories.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.TL_recentStory.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_stories.StoryViews.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_stories.MediaArea.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_stories.StoryReaction.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_stories.StoryView.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_toncenter.onrampProviderInfo.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_toncenter.onrampMethodAvailability.TLdeserialize(inputSerializedData, i, z);
             default:
-                hdVar.dismiss();
-                break;
+                return TLRPC.TL_folderPeer.TLdeserialize(inputSerializedData, i, z);
         }
-    }
-
-    @Override // oq5
-    public final void L(ImageReceiver imageReceiver) {
-    }
-
-    @Override // lac
-    public final void d(Exception exc) {
-    }
-
-    @Override // oq5
-    public final void B0(int i, Drawable drawable) {
     }
 }

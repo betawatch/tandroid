@@ -10,20 +10,20 @@ import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class to2 extends e implements jr7 {
-    public e25 a;
+public final class to2 extends e implements kr7 {
+    public d25 a;
     public long b;
     public TLRPC.Chat c;
     public TLRPC.User d;
     public FrameLayout e;
-    public tec f;
+    public vec f;
     public so2 h;
     public ArrayList n;
-    public rda r;
+    public sda r;
 
-    public final void Y(String str, boolean z) {
+    public final void Z(String str, boolean z) {
         if (!ae2.T(this.c) && this.d == null) {
             hd hdVar = new hd(3, null, getParentActivity());
             hdVar.q(250L);
@@ -38,10 +38,10 @@ public final class to2 extends e implements jr7 {
         tL_communities_create.title = str;
         tL_communities_create.peer = messagesController.j1(j);
         tL_communities_create.hidden = z;
-        messagesController.getConnectionsManager().sendRequestTypedAndProcessUpdates(tL_communities_create, new hc((byte) 0), new fw4(oo2Var, (byte) 20));
+        messagesController.getConnectionsManager().sendRequestTypedAndProcessUpdates(tL_communities_create, new hc((byte) 0), new ew4(oo2Var, (byte) 20));
     }
 
-    public final void Z(long j, boolean z) {
+    public final void a0(long j, boolean z) {
         if (ae2.T(this.c) || this.d != null) {
             int i = this.currentAccount;
             long j2 = -this.b;
@@ -53,15 +53,15 @@ public final class to2 extends e implements jr7 {
         }
     }
 
-    public final void a0(fdc fdcVar) {
+    public final void b0(hdc hdcVar) {
         to2 to2Var;
-        if (fdcVar.d == 1) {
+        if (hdcVar.d == 1) {
             to2Var = this;
-            ij.O(getParentActivity(), to2Var, ve6.M0(2131751863, null), null, ve6.M0(2131751864, null), null, ConnectionsManager.DEFAULT_DATACENTER_ID, ve6.M0(2131751710, null), this.resourceProvider, new po2(this));
+            ij.O(getParentActivity(), to2Var, ue6.M0(2131751863, null), null, ue6.M0(2131751864, null), null, ConnectionsManager.DEFAULT_DATACENTER_ID, ue6.M0(2131751710, null), this.resourceProvider, new po2(this));
         } else {
             to2Var = this;
         }
-        Object obj = fdcVar.H;
+        Object obj = hdcVar.H;
         if (obj instanceof TLRPC.Chat) {
             TLRPC.Chat chat = (TLRPC.Chat) obj;
             to2Var.getMessagesController().M0(Long.valueOf(-to2Var.b));
@@ -77,20 +77,20 @@ public final class to2 extends e implements jr7 {
         this.actionBar.setBackButtonDrawable(new qd0(false));
         this.actionBar.setAllowOverlayTitle(true);
         this.actionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 0));
-        e25 e25Var = new e25();
-        e25Var.a(getThemedColor(ctb.d6));
-        this.a = e25Var;
-        wl0 wl0Var = new wl0(e25Var, e25Var, e25Var);
+        d25 d25Var = new d25();
+        d25Var.a(getThemedColor(etb.d6));
+        this.a = d25Var;
+        wl0 wl0Var = new wl0(d25Var, d25Var, d25Var);
         this.actionBar.setBackground(null);
-        this.actionBar.T(wl0Var, hzd.o(this.resourceProvider), false);
+        this.actionBar.T(wl0Var, izd.o(this.resourceProvider), false);
         this.actionBar.R0 = true;
         FrameLayout frameLayout = new FrameLayout(context);
         this.e = frameLayout;
-        aub.h(ctb.a7, null, frameLayout);
+        cub.h(etb.a7, null, frameLayout);
         so2 so2Var = new so2(context, this.resourceProvider);
         this.h = so2Var;
-        so2Var.setTitle(ve6.M0(2131751804, null));
-        this.h.setSubtitle(ve6.M0(this.d != null ? 2131751890 : ae2.V(this.c) ? 2131751889 : 2131751888, null));
+        so2Var.setTitle(ue6.M0(2131751804, null));
+        this.h.setSubtitle(ue6.M0(this.d != null ? 2131751890 : ae2.V(this.c) ? 2131751889 : 2131751888, null));
         this.h.setTag(-33024);
         TLRPC.User user = this.d;
         if (user != null) {
@@ -101,34 +101,34 @@ public final class to2 extends e implements jr7 {
                 this.h.a.g(chat, new bc0(this.c));
             }
         }
-        tec tecVar = new tec(this, new oo2(this, (byte) 0), new po2(this), new x22(this, (byte) 27));
-        this.f = tecVar;
-        tecVar.setClipToPadding(false);
-        tec tecVar2 = this.f;
-        oec oecVar = tecVar2.g3;
-        oecVar.r = false;
-        oecVar.s = true;
-        tecVar2.x1();
-        this.e.addView(this.f, uxe.c(-1.0f, -1));
-        this.e.addView(this.actionBar, uxe.e(-1, -2, 48));
+        vec vecVar = new vec(this, new oo2(this, (byte) 0), new po2(this), new x22(this, (byte) 27));
+        this.f = vecVar;
+        vecVar.setClipToPadding(false);
+        vec vecVar2 = this.f;
+        qec qecVar = vecVar2.g3;
+        qecVar.r = false;
+        qecVar.s = true;
+        vecVar2.x1();
+        this.e.addView(this.f, vxe.c(-1.0f, -1));
+        this.e.addView(this.actionBar, vxe.e(-1, -2, 48));
         FrameLayout frameLayout2 = this.e;
         this.fragmentView = frameLayout2;
         return frameLayout2;
     }
 
-    @Override // jr7
+    @Override // kr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == nr7.T) {
+        if (i == or7.T) {
             TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
             long j = chatFull.id;
             View H1 = this.f.H1((int) (j ^ (j >>> 32)));
-            if (!(H1 instanceof tz8)) {
+            if (!(H1 instanceof uz8)) {
                 this.f.g3.O(false);
                 return;
             }
-            tz8 tz8Var = (tz8) H1;
+            uz8 uz8Var = (uz8) H1;
             ArrayList<TL_communities.CommunityPeer> arrayList = chatFull.linked_peers;
-            tz8Var.setSubLabel(ve6.G(arrayList != null ? arrayList.size() : 0, "Chats", new Object[0]));
+            uz8Var.setSubLabel(ue6.G(arrayList != null ? arrayList.size() : 0, "Chats", new Object[0]));
         }
     }
 
@@ -148,19 +148,19 @@ public final class to2 extends e implements jr7 {
         int i = this.classGuid;
         messagesController.getClass();
         messagesController.getConnectionsManager().bindRequestToGuid(messagesController.getConnectionsManager().sendRequestTyped(new TL_communities.TL_communities_getJoinedCommunities(), new hc((byte) 0), new td7(messagesController, wf2Var, (byte) 0)), i);
-        nr7 notificationCenter = getNotificationCenter();
+        or7 notificationCenter = getNotificationCenter();
         notificationCenter.getClass();
-        rda rdaVar = new rda(notificationCenter, this);
-        rdaVar.b(nr7.T);
-        this.r = rdaVar;
+        sda sdaVar = new sda(notificationCenter, this);
+        sdaVar.b(or7.T);
+        this.r = sdaVar;
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        rda rdaVar = this.r;
-        if (rdaVar != null) {
-            rdaVar.a();
+        sda sdaVar = this.r;
+        if (sdaVar != null) {
+            sdaVar.a();
             this.r = null;
         }
         super.onFragmentDestroy();
@@ -176,16 +176,16 @@ public final class to2 extends e implements jr7 {
     public final void onThemeColorsChanged() {
         super.onThemeColorsChanged();
         try {
-            e25 e25Var = this.a;
-            if (e25Var != null) {
-                e25Var.a(getThemedColor(ctb.d6));
+            d25 d25Var = this.a;
+            if (d25Var != null) {
+                d25Var.a(getThemedColor(etb.d6));
             }
             a aVar = this.actionBar;
             if (aVar != null) {
                 aVar.invalidate();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 }

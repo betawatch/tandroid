@@ -9,7 +9,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class zg3 extends tf0 {
     public StaticLayout E;
@@ -43,7 +43,7 @@ public final class zg3 extends tf0 {
         Canvas canvas2;
         if (this.H) {
             canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), ctb.t0);
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), etb.t0);
         } else {
             canvas2 = canvas;
         }
@@ -59,15 +59,15 @@ public final class zg3 extends tf0 {
             try {
                 this.E.draw(canvas2);
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
             canvas2.restore();
         }
         if (this.F) {
-            tf0.s(this.w, gl.M(16.5f), ctb.e1);
-            tf0.s(this.w, gl.M(16.5f), ctb.i1);
-            ctb.e1.draw(canvas2);
-            ctb.i1.draw(canvas2);
+            tf0.s(this.w, gl.M(16.5f), etb.e1);
+            tf0.s(this.w, gl.M(16.5f), etb.i1);
+            etb.e1.draw(canvas2);
+            etb.i1.draw(canvas2);
         }
         this.h.h(canvas2, null);
     }
@@ -87,7 +87,7 @@ public final class zg3 extends tf0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:111:0x0255, code lost:
     
-        ae4.g(r0, true);
+        zd4.g(r0, true);
      */
     /* JADX WARN: Code restructure failed: missing block: B:113:0x024f, code lost:
     
@@ -112,7 +112,7 @@ public final class zg3 extends tf0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:99:0x02dd, code lost:
     
-        ae4.g(r0, true);
+        zd4.g(r0, true);
      */
     /* JADX WARN: Removed duplicated region for block: B:104:0x0281  */
     /* JADX WARN: Removed duplicated region for block: B:118:0x01f1  */
@@ -139,14 +139,14 @@ public final class zg3 extends tf0 {
         int i5 = this.I;
         ImageReceiver imageReceiver = this.h;
         bc0 bc0Var = this.n;
-        TextPaint textPaint = ctb.A0[0];
-        TextPaint textPaint2 = ctb.E0[0];
+        TextPaint textPaint = etb.A0[0];
+        TextPaint textPaint2 = etb.E0[0];
         this.F = false;
         TLRPC.RecentMeUrl recentMeUrl = this.f;
         if (recentMeUrl instanceof TLRPC.TL_recentMeUrlChat) {
             TLRPC.Chat M0 = fg7.s1(i5).M0(Long.valueOf(this.f.chat_id));
             this.F = M0.verified;
-            if (ve6.a0) {
+            if (ue6.a0) {
                 getMeasuredWidth();
                 gl.M(gl.C);
                 this.r = gl.M(14.0f);
@@ -159,7 +159,7 @@ public final class zg3 extends tf0 {
         } else {
             if (!(recentMeUrl instanceof TLRPC.TL_recentMeUrlUser)) {
                 if (recentMeUrl instanceof TLRPC.TL_recentMeUrlStickerSet) {
-                    if (ve6.a0) {
+                    if (ue6.a0) {
                         this.r = gl.M(14.0f);
                     } else {
                         this.r = gl.M(gl.C);
@@ -167,12 +167,12 @@ public final class zg3 extends tf0 {
                     String str3 = this.f.set.set.title;
                     bc0Var.j(5L, str3, null, null);
                     str = null;
-                    imageReceiver.d0(jq5.b(this.f.set.cover), null, bc0Var, null, this.f, 0);
+                    imageReceiver.d0(iq5.b(this.f.set.cover), null, bc0Var, null, this.f, 0);
                     str2 = str3;
                 } else {
                     str = null;
                     if (recentMeUrl instanceof TLRPC.TL_recentMeUrlChatInvite) {
-                        if (ve6.a0) {
+                        if (ue6.a0) {
                             this.r = gl.M(14.0f);
                         } else {
                             this.r = gl.M(gl.C);
@@ -189,10 +189,10 @@ public final class zg3 extends tf0 {
                         } else {
                             String str4 = chatInvite.title;
                             bc0Var.j(5L, str4, null, null);
-                            imageReceiver.d0(jq5.i(vd4.x(this.f.chat_invite.photo.sizes, 50, false, null, false), this.f.chat_invite.photo), "50_50", bc0Var, null, this.f, 0);
+                            imageReceiver.d0(iq5.i(ud4.x(this.f.chat_invite.photo.sizes, 50, false, null, false), this.f.chat_invite.photo), "50_50", bc0Var, null, this.f, 0);
                             str2 = str4;
                         }
-                        if (ve6.a0) {
+                        if (ue6.a0) {
                             getMeasuredWidth();
                             gl.M(gl.C);
                             this.r = gl.M(14.0f);
@@ -200,7 +200,7 @@ public final class zg3 extends tf0 {
                             this.r = gl.M(gl.C + 4);
                         }
                     } else if (recentMeUrl instanceof TLRPC.TL_recentMeUrlUnknown) {
-                        if (ve6.a0) {
+                        if (ue6.a0) {
                             this.r = gl.M(14.0f);
                         } else {
                             this.r = gl.M(gl.C);
@@ -214,9 +214,9 @@ public final class zg3 extends tf0 {
                 }
                 String str5 = fg7.s1(i5).N2 + "/" + this.f.url;
                 if (TextUtils.isEmpty(str2)) {
-                    str2 = ve6.M0(2131749074, str);
+                    str2 = ue6.M0(2131749074, str);
                 }
-                if (ve6.a0) {
+                if (ue6.a0) {
                     measuredWidth = getMeasuredWidth() - this.r;
                     M = gl.M(14.0f);
                 } else {
@@ -225,9 +225,9 @@ public final class zg3 extends tf0 {
                 }
                 int i6 = measuredWidth - M;
                 if (this.F) {
-                    int intrinsicWidth = ctb.e1.getIntrinsicWidth() + gl.M(6.0f);
+                    int intrinsicWidth = etb.e1.getIntrinsicWidth() + gl.M(6.0f);
                     i6 -= intrinsicWidth;
-                    if (ve6.a0) {
+                    if (ue6.a0) {
                         this.r += intrinsicWidth;
                     }
                 }
@@ -239,7 +239,7 @@ public final class zg3 extends tf0 {
                 int measuredWidth3 = getMeasuredWidth();
                 byte b = gl.C;
                 int M2 = measuredWidth3 - gl.M(b + 16);
-                if (ve6.a0) {
+                if (ue6.a0) {
                     this.y = gl.M(16.0f);
                     measuredWidth2 = getMeasuredWidth() - gl.M(gl.P1() ? 65.0f : 61.0f);
                 } else {
@@ -250,7 +250,7 @@ public final class zg3 extends tf0 {
                 int max2 = Math.max(gl.M(12.0f), M2);
                 int i8 = max2;
                 this.E = new StaticLayout(TextUtils.ellipsize(str5, textPaint3, max2 - gl.M(12.0f), TextUtils.TruncateAt.END), textPaint3, max2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                z2 = ve6.a0;
+                z2 = ue6.a0;
                 StaticLayout staticLayout = this.s;
                 if (z2) {
                     if (staticLayout != null && staticLayout.getLineCount() > 0) {
@@ -282,7 +282,7 @@ public final class zg3 extends tf0 {
                     float lineLeft = this.s.getLineLeft(0);
                     double ceil3 = Math.ceil(this.s.getLineWidth(0));
                     if (this.F) {
-                        this.w = (int) ((((i7 - ceil3) + this.r) - gl.M(6.0f)) - ctb.e1.getIntrinsicWidth());
+                        this.w = (int) ((((i7 - ceil3) + this.r) - gl.M(6.0f)) - etb.e1.getIntrinsicWidth());
                     }
                     if (lineLeft == 0.0f) {
                         double d3 = i7;
@@ -304,14 +304,14 @@ public final class zg3 extends tf0 {
                 return;
             }
             TLRPC.User X1 = fg7.s1(i5).X1(Long.valueOf(this.f.user_id));
-            if (ve6.a0) {
+            if (ue6.a0) {
                 this.r = gl.M(14.0f);
             } else {
                 this.r = gl.M(gl.C);
             }
             if (X1 != null) {
                 if (X1.bot) {
-                    if (ve6.a0) {
+                    if (ue6.a0) {
                         getMeasuredWidth();
                         gl.M(gl.C);
                         this.r = gl.M(14.0f);
@@ -321,7 +321,7 @@ public final class zg3 extends tf0 {
                 }
                 this.F = X1.verified;
             }
-            str2 = ogc.r(X1);
+            str2 = rgc.r(X1);
             bc0Var.q(X1);
             imageReceiver.U(X1, bc0Var, this.f);
         }
@@ -329,7 +329,7 @@ public final class zg3 extends tf0 {
         String str52 = fg7.s1(i5).N2 + "/" + this.f.url;
         if (TextUtils.isEmpty(str2)) {
         }
-        if (ve6.a0) {
+        if (ue6.a0) {
         }
         int i62 = measuredWidth - M;
         if (this.F) {
@@ -342,13 +342,13 @@ public final class zg3 extends tf0 {
         int measuredWidth32 = getMeasuredWidth();
         byte b2 = gl.C;
         int M22 = measuredWidth32 - gl.M(b2 + 16);
-        if (ve6.a0) {
+        if (ue6.a0) {
         }
         imageReceiver.i0(measuredWidth2, this.G, gl.M(52.0f), gl.M(52.0f));
         int max22 = Math.max(gl.M(12.0f), M22);
         int i82 = max22;
         this.E = new StaticLayout(TextUtils.ellipsize(str52, textPaint32, max22 - gl.M(12.0f), TextUtils.TruncateAt.END), textPaint32, max22, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        z2 = ve6.a0;
+        z2 = ue6.a0;
         StaticLayout staticLayout4 = this.s;
         if (z2) {
         }

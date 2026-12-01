@@ -1,24 +1,45 @@
 // default package
 
-import android.content.Context;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class n7a extends w7a {
-    public final /* synthetic */ o7a L;
+public final /* synthetic */ class n7a implements vhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p7a b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n7a(o7a o7aVar, Context context, ysb ysbVar) {
-        super(context, ysbVar);
-        this.L = o7aVar;
+    public /* synthetic */ n7a(p7a p7aVar, boolean z, byte b) {
+        this.a = b;
+        this.b = p7aVar;
+        this.c = z;
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = gl.M(78.0f) + getMeasuredHeight();
-        o7a o7aVar = this.L;
-        o7aVar.g2 = M;
-        o7aVar.f2.G();
+    @Override // vhc
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        p7a p7aVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = p7aVar.X1;
+                if (z) {
+                    p7aVar.Y1.addAll(list);
+                }
+                if (p7aVar.i2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    p7aVar.d1(true, true);
+                    p7aVar.Z0(true);
+                    break;
+                }
+                break;
+            default:
+                p7aVar.U0(z, (Pair) obj);
+                break;
+        }
     }
 }

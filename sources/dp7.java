@@ -6,7 +6,7 @@ import android.graphics.Rect;
 import android.view.KeyEvent;
 import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class dp7 extends AnimatedPhoneNumberEditText {
     public final /* synthetic */ byte d2;
@@ -19,11 +19,11 @@ public final class dp7 extends AnimatedPhoneNumberEditText {
         this.e2 = ep7Var;
     }
 
-    @Override // gj5, org.telegram.ui.Components.EditTextBoldCursor, kv3, android.widget.TextView, android.view.View
+    @Override // fj5, org.telegram.ui.Components.EditTextBoldCursor, jv3, android.widget.TextView, android.view.View
     public final void onDraw(Canvas canvas) {
         switch (this.d2) {
             case 1:
-                this.N1.setColor(ctb.w0(null, ctb.H6, false));
+                this.N1.setColor(etb.w0(null, etb.H6, false));
                 super.onDraw(canvas);
                 break;
             default:
@@ -40,19 +40,19 @@ public final class dp7 extends AnimatedPhoneNumberEditText {
         switch (b) {
             case 0:
                 super.onFocusChanged(z, i, rect);
-                ry7 ry7Var = ep7Var.o1;
+                sy7 sy7Var = ep7Var.o1;
                 if (!z && !ep7Var.F1.isFocused()) {
                     f = 0.0f;
                 }
-                ry7Var.b(f, f, true);
+                sy7Var.b(f, f, true);
                 break;
             default:
                 super.onFocusChanged(z, i, rect);
-                ry7 ry7Var2 = ep7Var.o1;
+                sy7 sy7Var2 = ep7Var.o1;
                 if (!z && !ep7Var.D1.isFocused()) {
                     f = 0.0f;
                 }
-                ry7Var2.b(f, f, true);
+                sy7Var2.b(f, f, true);
                 break;
         }
     }

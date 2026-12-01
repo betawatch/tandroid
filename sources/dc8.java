@@ -1,174 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class dc8 extends vra {
-    public int m0;
-    public boolean n0;
-    public final /* synthetic */ fc8 o0;
+public final class dc8 implements sd8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ gc8 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dc8(fc8 fc8Var, Context context) {
-        super(context, null);
-        this.o0 = fc8Var;
+    public /* synthetic */ dc8(gc8 gc8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.d = gc8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0089  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00b5  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00c1  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00cb  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00a5  */
-    @Override // vra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        uv3 uv3Var;
-        int measuredHeight;
-        int measuredHeight2;
-        int i11 = this.m0;
-        int i12 = i3 - i;
-        fc8 fc8Var = this.o0;
-        if (i11 != i12) {
-            this.m0 = i12;
-            m8 m8Var = fc8Var.L;
-            if (m8Var != null && m8Var.isShowing()) {
-                fc8Var.L.d(true);
-            }
-        }
-        int childCount = getChildCount();
-        int emojiPadding = (gl.M(20.0f) < 0 || gl.E || gl.P1()) ? 0 : fc8Var.P.getEmojiPadding();
-        setBottomClip(emojiPadding);
-        for (int i13 = 0; i13 < childCount; i13++) {
-            View childAt = getChildAt(i13);
-            if (childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight3 = childAt.getMeasuredHeight();
-                int i14 = layoutParams.gravity;
-                if (i14 == -1) {
-                    i14 = 51;
-                }
-                int i15 = i14 & nr7.w1;
-                int i16 = i14 & 7;
-                if (i16 == 1) {
-                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (i16 != 5) {
-                    i7 = getPaddingLeft() + layoutParams.leftMargin;
-                    if (i15 == 16) {
-                        if (i15 == 48) {
-                            i10 = layoutParams.topMargin + getPaddingTop();
-                        } else if (i15 != 80) {
-                            i10 = layoutParams.topMargin;
-                        } else {
-                            i8 = of4.f(i4, emojiPadding, i2, measuredHeight3);
-                            i9 = layoutParams.bottomMargin;
-                        }
-                        uv3Var = fc8Var.P;
-                        if (uv3Var != null && uv3Var.n(childAt)) {
-                            if (gl.P1()) {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            } else {
-                                measuredHeight = getMeasuredHeight();
-                                measuredHeight2 = childAt.getMeasuredHeight();
-                            }
-                            i10 = measuredHeight - measuredHeight2;
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                    } else {
-                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
-                    }
-                    i10 = i8 - i9;
-                    uv3Var = fc8Var.P;
-                    if (uv3Var != null) {
-                        if (gl.P1()) {
-                        }
-                        i10 = measuredHeight - measuredHeight2;
-                    }
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-                } else {
-                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
-                    i6 = getPaddingRight();
-                }
-                i7 = i5 - i6;
-                if (i15 == 16) {
-                }
-                i10 = i8 - i9;
-                uv3Var = fc8Var.P;
-                if (uv3Var != null) {
-                }
-                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
-            }
-        }
-        R();
+    @Override // sd8
+    public final void b() {
+        byte b = this.a;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        dc8 dc8Var;
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int M = gl.M(20.0f);
-        int i4 = 0;
-        fc8 fc8Var = this.o0;
-        if (M < 0) {
-            this.n0 = true;
-            fc8Var.P.k();
-            this.n0 = false;
-        } else if (!gl.E) {
-            size2 -= fc8Var.P.getEmojiPadding();
-            i2 = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
-        }
-        int i5 = i2;
-        int childCount = getChildCount();
-        while (i4 < childCount) {
-            View childAt = this.getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                uv3 uv3Var = fc8Var.P;
-                if (uv3Var == null || !uv3Var.n(childAt)) {
-                    dc8Var = this;
-                    i3 = i;
-                    dc8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
-                    i4++;
-                    this = dc8Var;
-                    i = i3;
-                } else if (!gl.E && !gl.P1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
-                } else if (gl.P1()) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(gl.P1() ? 200.0f : 320.0f), this.getPaddingTop() + (size2 - gl.m)), TLObject.FLAG_30));
-                } else {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - gl.m), TLObject.FLAG_30));
-                }
-            }
-            dc8Var = this;
-            i3 = i;
-            i4++;
-            this = dc8Var;
-            i = i3;
+    @Override // sd8
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override // sd8
+    public final void h(Editable editable) {
+        byte b = this.a;
+        gc8 gc8Var = this.d;
+        switch (b) {
+            case 0:
+                tv3 tv3Var = gc8Var.P;
+                gc8Var.a = editable;
+                tv3Var.setText(editable);
+                break;
+            default:
+                tv3 tv3Var2 = gc8Var.P;
+                gc8Var.a = editable;
+                tv3Var2.setText(editable);
+                break;
         }
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.n0) {
-            return;
+    @Override // sd8
+    public final void o() {
+        byte b = this.a;
+    }
+
+    @Override // sd8
+    public final void s(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        gc8 gc8Var = this.d;
+        switch (b) {
+            case 0:
+                gc8Var.removeSelfFromStack();
+                if (!z) {
+                    gc8Var.a0(hashMap, arrayList, z2, i);
+                    break;
+                }
+                break;
+            default:
+                gc8Var.removeSelfFromStack();
+                if (!z) {
+                    gc8Var.a0(hashMap, arrayList, z2, i);
+                    break;
+                }
+                break;
         }
-        super.requestLayout();
+    }
+
+    private final void a() {
+    }
+
+    private final void c() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
     }
 }

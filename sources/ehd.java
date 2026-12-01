@@ -1,48 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
-import java.util.HashMap;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class ehd {
-    public static final ph6 a = new ph6("CastDynamiteModule", null);
+public final class ehd extends c4 {
+    public static final Parcelable.Creator<ehd> CREATOR = new ffd((byte) 18);
+    public final String a;
 
-    public static xhd a(Context context, zd1 zd1Var, and andVar, HashMap hashMap) {
-        xhd nhdVar;
-        zhd b = b(context);
-        iv7 iv7Var = new iv7(context.getApplicationContext());
-        Parcel R = b.R();
-        sqd.d(R, iv7Var);
-        sqd.c(R, zd1Var);
-        sqd.d(R, andVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = thd.b;
-        if (readStrongBinder == null) {
-            nhdVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            nhdVar = queryLocalInterface instanceof xhd ? (xhd) queryLocalInterface : new nhd(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-        }
-        T.recycle();
-        return nhdVar;
+    public ehd(String str) {
+        x1f.h(str);
+        this.a = str;
     }
 
-    public static zhd b(Context context) {
-        try {
-            IBinder b = eu3.c(context, eu3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
-            }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            return queryLocalInterface instanceof zhd ? (zhd) queryLocalInterface : new zhd(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (bu3 e) {
-            throw new lk7(e);
+    public final boolean equals(Object obj) {
+        if (obj instanceof ehd) {
+            return this.a.equals(((ehd) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 1, this.a);
+        y3f.s(parcel, r);
     }
 }

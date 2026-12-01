@@ -2,7 +2,7 @@
 
 import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class up1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a = 1;
@@ -36,11 +36,11 @@ public final class up1 implements ViewTreeObserver.OnPreDrawListener {
                     return true;
                 }
                 this.b = true;
-                return ov1Var.N6();
+                return ov1Var.O6();
             default:
                 jc5 jc5Var = (jc5) obj2;
-                sb5 sb5Var = jc5Var.F1;
-                sb5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                rb5 rb5Var = jc5Var.F1;
+                rb5Var.getViewTreeObserver().removeOnPreDrawListener(this);
                 jc5Var.e4 = null;
                 zd2 zd2Var = (zd2) obj;
                 jc5Var.P3.h(zd2Var);
@@ -48,7 +48,7 @@ public final class up1 implements ViewTreeObserver.OnPreDrawListener {
                     jc5Var.h2 = false;
                     jc5Var.y0(true);
                     if (this.b && zd2Var != null) {
-                        sb5Var.z0(0);
+                        rb5Var.z0(0);
                     }
                     jc5Var.h2 = true;
                 } else {

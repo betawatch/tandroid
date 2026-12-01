@@ -1,58 +1,49 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.util.LongSparseArray;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class y37 extends j47 {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ Object F;
+public final class y37 extends bg0 {
+    public static final y37[] b = new y37[4];
+    public final LongSparseArray a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y37(cv0 cv0Var, cv0 cv0Var2, FrameLayout frameLayout, long j) {
-        super(cv0Var2, frameLayout, j, true);
-        this.F = cv0Var;
+    public y37(int i) {
+        super(i);
+        this.a = new LongSparseArray();
     }
 
-    @Override // j47
-    public final void f(String str, boolean z, boolean z2) {
-        a aVar;
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (!z2) {
-                    super.f(str, z, z2);
-                    break;
-                } else {
-                    aVar = ((e) ((cv0) obj)).actionBar;
-                    aVar.setSearchFieldText("");
-                    break;
-                }
-            default:
-                b02 b02Var = (b02) obj;
-                z7b z7bVar = b02Var.M1;
-                if (!this.e.isEmpty()) {
-                    if (!z2) {
-                        super.f(str, z, z2);
-                        break;
-                    } else {
-                        b02Var.r1.L.setText("");
-                        break;
-                    }
-                } else if (z7bVar.getVisibility() != 4) {
-                    z7bVar.setVisibility(4);
-                    break;
-                }
-                break;
+    public static y37 a(int i) {
+        y37 y37Var;
+        y37[] y37VarArr = b;
+        y37 y37Var2 = y37VarArr[i];
+        if (y37Var2 != null) {
+            return y37Var2;
         }
+        synchronized (y37.class) {
+            y37Var = y37VarArr[i];
+            if (y37Var == null) {
+                y37Var = new y37(i);
+                y37VarArr[i] = y37Var;
+            }
+        }
+        return y37Var;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y37(b02 b02Var, e eVar, px0 px0Var, long j) {
-        super(eVar, px0Var, j, false);
-        this.F = b02Var;
+    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
+        long j = -z77.B1(tL_updatePendingJoinRequests.peer);
+        this.a.put(j, null);
+        TLRPC.ChatFull N0 = getMessagesController().N0(j);
+        if (N0 != null) {
+            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
+            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
+            N0.flags |= 131072;
+            getMessagesStorage().P1(N0, false);
+            or7 notificationCenter = getNotificationCenter();
+            Boolean bool = Boolean.FALSE;
+            notificationCenter.k(or7.T, N0, 0, bool, bool);
+        }
     }
 }

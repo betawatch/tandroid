@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oq1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,9 +21,9 @@ public final /* synthetic */ class oq1 implements Runnable {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ oq1(nr7 nr7Var, int i, Object[] objArr, int i2) {
+    public /* synthetic */ oq1(or7 or7Var, int i, Object[] objArr, int i2) {
         this.a = (byte) 11;
-        this.d = nr7Var;
+        this.d = or7Var;
         this.b = i;
         this.e = objArr;
         this.c = i2;
@@ -44,9 +44,9 @@ public final /* synthetic */ class oq1 implements Runnable {
                 ((ov1) obj2).didReceivedNotification(i2, i3, (Object[]) obj);
                 break;
             case 1:
-                a87 messageObject = ((rl1) obj).getMessageObject();
+                z77 messageObject = ((rl1) obj).getMessageObject();
                 ov1 ov1Var = ((st1) obj2).a.R;
-                ov1Var.sb(this.b, messageObject.e1(), true, a87.B0(messageObject.k) == ov1Var.d7 ? 1 : 0, true, 0, Integer.valueOf(i3), null, null);
+                ov1Var.tb(this.b, messageObject.e1(), true, z77.B0(messageObject.k) == ov1Var.d7 ? 1 : 0, true, 0, Integer.valueOf(i3), null, null);
                 break;
             case 2:
                 yc2 yc2Var = (yc2) obj;
@@ -90,27 +90,27 @@ public final /* synthetic */ class oq1 implements Runnable {
                         }
                         if (yk3Var.Y2 == 0) {
                             if (b4 == 2) {
-                                boolean z = vja.m1;
+                                boolean z = wja.m1;
                                 if (z) {
-                                    vja.m1 = !z;
+                                    wja.m1 = !z;
                                     SharedPreferences.Editor edit = fg7.e1().edit();
-                                    edit.putBoolean("archiveHidden", vja.m1);
+                                    edit.putBoolean("archiveHidden", wja.m1);
                                     edit.apply();
                                 }
                                 xk3Var.y.D();
                                 if (i3 == 0) {
-                                    yk3Var.T4(true, true);
+                                    yk3Var.U4(true, true);
                                     xk3Var.b(true);
-                                    yk3Var.H2();
+                                    yk3Var.I2();
                                 } else {
                                     xk3Var.b(true);
-                                    if (!vja.m1 && xk3Var.c.K0() == 0) {
+                                    if (!wja.m1 && xk3Var.c.K0() == 0) {
                                         yk3Var.g2 = true;
-                                        xk3Var.a.A0(0, -gl.M(vja.l1 ? 76.0f : 70.0f), null);
+                                        xk3Var.a.A0(0, -gl.M(wja.l1 ? 76.0f : 70.0f), null);
                                     }
                                 }
                                 i = ((e) yk3Var).currentAccount;
-                                yk3Var.T1.add(0, (TLRPC.Dialog) yk3Var.n3(i, xk3Var.s, yk3Var.Y2, false).get(0));
+                                yk3Var.T1.add(0, (TLRPC.Dialog) yk3Var.o3(i, xk3Var.s, yk3Var.Y2, false).get(0));
                                 xk3Var.b(true);
                                 gl.e3(new Runnable() { // from class: vk3
                                     @Override // java.lang.Runnable
@@ -119,16 +119,16 @@ public final /* synthetic */ class oq1 implements Runnable {
                                         wk3 wk3Var2 = wk3Var;
                                         switch (b5) {
                                             case 0:
-                                                wk3Var2.i.T4(false, true);
+                                                wk3Var2.i.U4(false, true);
                                                 break;
                                             default:
-                                                wk3Var2.i.T4(false, true);
+                                                wk3Var2.i.U4(false, true);
                                                 break;
                                         }
                                     }
                                 }, 300L);
                             } else if (b4 == 1) {
-                                yc9 L = xk3Var.a.L(0);
+                                zc9 L = xk3Var.a.L(0);
                                 if (L != null) {
                                     View view = L.a;
                                     if (view instanceof tg3) {
@@ -136,8 +136,8 @@ public final /* synthetic */ class oq1 implements Runnable {
                                         if (tg3Var.b2.n == 2) {
                                             tg3Var.c2 = true;
                                             tg3Var.d2 = 0.0f;
-                                            ctb.u1.O(true, 0.0f);
-                                            ctb.u1.start();
+                                            etb.u1.O(true, 0.0f);
+                                            etb.u1.start();
                                             tg3Var.invalidate();
                                         }
                                     }
@@ -149,23 +149,23 @@ public final /* synthetic */ class oq1 implements Runnable {
                                         wk3 wk3Var2 = wk3Var;
                                         switch (b5) {
                                             case 0:
-                                                wk3Var2.i.T4(false, true);
+                                                wk3Var2.i.U4(false, true);
                                                 break;
                                             default:
-                                                wk3Var2.i.T4(false, true);
+                                                wk3Var2.i.U4(false, true);
                                                 break;
                                         }
                                     }
                                 }, 300L);
                             }
                             SharedPreferences e1 = fg7.e1();
-                            r6 = (e1.getBoolean("archivehint_l", false) || vja.m1) ? (byte) 1 : (byte) 0;
+                            r6 = (e1.getBoolean("archivehint_l", false) || wja.m1) ? (byte) 1 : (byte) 0;
                             if (r6 == 0) {
                                 e1.edit().putBoolean("archivehint_l", true).commit();
                             }
-                            UndoView v3 = yk3Var.v3();
-                            if (v3 != null) {
-                                v3.l(dialog.id, r6 != 0 ? 2 : 3, null, new mi7((Object) wk3Var, (Object) dialog, i4, (byte) 19));
+                            UndoView w3 = yk3Var.w3();
+                            if (w3 != null) {
+                                w3.l(dialog.id, r6 != 0 ? 2 : 3, null, new li7((Object) wk3Var, (Object) dialog, i4, (byte) 19));
                             }
                         }
                         if (yk3Var.Y2 != 0 && yk3Var.T1.isEmpty()) {
@@ -177,19 +177,19 @@ public final /* synthetic */ class oq1 implements Runnable {
                 }
                 break;
             case 5:
-                z74 z74Var = ((u74) obj2).a;
+                y74 y74Var = ((t74) obj2).a;
                 Surface surface = new Surface((SurfaceTexture) obj);
-                z74Var.q1(surface);
-                z74Var.U = surface;
-                z74Var.f1(i2, i3);
+                y74Var.q1(surface);
+                y74Var.U = surface;
+                y74Var.f1(i2, i3);
                 break;
             case 6:
                 String str = (String) obj;
-                iq5 iq5Var = ((sp5) obj2).b;
+                hq5 hq5Var = ((rp5) obj2).b;
                 if (i2 != 1) {
-                    iq5Var.s.c(new mp5(iq5Var, str, b2));
+                    hq5Var.s.c(new lp5(hq5Var, str, b2));
                 }
-                nr7.f(i3).k(nr7.Z1, str, Integer.valueOf(i2));
+                or7.f(i3).k(or7.Z1, str, Integer.valueOf(i2));
                 break;
             case 7:
                 fg7 fg7Var = (fg7) obj2;
@@ -251,9 +251,9 @@ public final /* synthetic */ class oq1 implements Runnable {
                     return;
                 }
             default:
-                nr7 nr7Var = (nr7) obj2;
-                nr7Var.l((Object[]) obj, i2, false);
-                nr7Var.q.remove(i3);
+                or7 or7Var = (or7) obj2;
+                or7Var.l((Object[]) obj, i2, false);
+                or7Var.q.remove(i3);
                 break;
         }
     }

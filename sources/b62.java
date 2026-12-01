@@ -20,9 +20,9 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b62 implements shc {
+public final /* synthetic */ class b62 implements vhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
@@ -35,16 +35,16 @@ public final /* synthetic */ class b62 implements shc {
         this.b = z;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:148:0x048d  */
-    /* JADX WARN: Removed duplicated region for block: B:151:0x048f  */
-    @Override // shc
+    /* JADX WARN: Removed duplicated region for block: B:148:0x048c  */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x048e  */
+    @Override // vhc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(Object obj) {
         int i;
         int i2;
-        i8b[] i8bVarArr;
+        j8b[] j8bVarArr;
         float f;
         Bitmap bitmap;
         byte b;
@@ -75,9 +75,9 @@ public final /* synthetic */ class b62 implements shc {
                             int i3 = i;
                             int i4 = ChatAttachAlertPhotoLayout.N1;
                             ChatAttachAlertPhotoLayout.N1 = i4 - 1;
-                            sr6 sr6Var = new sr6(i4, file.getAbsolutePath(), num.intValue() != -1 ? 0 : num.intValue(), false, i3, i2);
-                            sr6Var.L = true;
-                            chatAttachAlertPhotoLayout.C0(sr6Var, z, false);
+                            rr6 rr6Var = new rr6(i4, file.getAbsolutePath(), num.intValue() != -1 ? 0 : num.intValue(), false, i3, i2);
+                            rr6Var.L = true;
+                            chatAttachAlertPhotoLayout.C0(rr6Var, z, false);
                             return;
                         }
                     } catch (Exception unused2) {
@@ -86,23 +86,23 @@ public final /* synthetic */ class b62 implements shc {
                     int i32 = i;
                     int i42 = ChatAttachAlertPhotoLayout.N1;
                     ChatAttachAlertPhotoLayout.N1 = i42 - 1;
-                    sr6 sr6Var2 = new sr6(i42, file.getAbsolutePath(), num.intValue() != -1 ? 0 : num.intValue(), false, i32, i2);
-                    sr6Var2.L = true;
-                    chatAttachAlertPhotoLayout.C0(sr6Var2, z, false);
+                    rr6 rr6Var2 = new rr6(i42, file.getAbsolutePath(), num.intValue() != -1 ? 0 : num.intValue(), false, i32, i2);
+                    rr6Var2.L = true;
+                    chatAttachAlertPhotoLayout.C0(rr6Var2, z, false);
                 }
                 break;
             case 1:
-                r34 r34Var = (r34) this.c;
+                q34 q34Var = (q34) this.c;
                 boolean z2 = this.b;
                 Runnable runnable = (Runnable) this.d;
                 ArrayList arrayList = (ArrayList) obj;
-                ArrayList arrayList2 = r34Var.r;
-                s34 s34Var = r34Var.x;
-                if (s34Var.N == r34Var.b) {
+                ArrayList arrayList2 = q34Var.r;
+                r34 r34Var = q34Var.x;
+                if (r34Var.N == q34Var.b) {
                     if (z2) {
                         int size = arrayList2.size();
                         arrayList2.clear();
-                        s34Var.E = size == arrayList.size();
+                        r34Var.E = size == arrayList.size();
                     }
                     arrayList2.addAll(arrayList);
                     int size2 = arrayList.size();
@@ -111,69 +111,69 @@ public final /* synthetic */ class b62 implements shc {
                         Object obj2 = arrayList.get(i5);
                         i5++;
                         TLRPC.Document document = (TLRPC.Document) obj2;
-                        r34Var.w.put(document.id, document);
+                        q34Var.w.put(document.id, document);
                     }
-                    r34Var.f.put(arrayList2, s34Var.O);
+                    q34Var.f.put(arrayList2, r34Var.O);
                     runnable.run();
                     break;
                 }
                 break;
             case 2:
                 c cVar = (c) this.c;
-                lhc lhcVar = (lhc) this.d;
+                ohc ohcVar = (ohc) this.d;
                 boolean z3 = this.b;
-                s55 s55Var = (s55) obj;
-                if (s55Var == null) {
+                r55 r55Var = (r55) obj;
+                if (r55Var == null) {
                     Exception exc = cVar.c.f;
                     String message = exc != null ? exc.getMessage() : null;
                     if (!"AUTH_CANCELED".equals(message)) {
                         c.m("getSecretPhrase: local phrase unavailable: " + message);
-                        lhcVar.a(null, (message == null || !message.startsWith("AUTH_")) ? "LOCAL_STORAGE_ERROR" : "WALLET_UNLOCK_FAILED");
+                        ohcVar.a(null, (message == null || !message.startsWith("AUTH_")) ? "LOCAL_STORAGE_ERROR" : "WALLET_UNLOCK_FAILED");
                         break;
                     } else {
                         c.S("getSecretPhrase: unlock canceled");
                         if (z3) {
-                            lhcVar.a(null, "WALLET_SEND_CANCELLED");
+                            ohcVar.a(null, "WALLET_SEND_CANCELLED");
                             break;
                         }
                     }
                 } else {
-                    lhcVar.a(s55Var, null);
+                    ohcVar.a(r55Var, null);
                     break;
                 }
                 break;
             case 3:
                 PhotoViewer photoViewer = (PhotoViewer) this.c;
                 boolean z4 = this.b;
-                lr6 lr6Var = (lr6) this.d;
-                i8b i8bVar = (i8b) obj;
+                kr6 kr6Var = (kr6) this.d;
+                j8b j8bVar = (j8b) obj;
                 Drawable[] drawableArr = PhotoViewer.e9;
-                l8b l8bVar = photoViewer.o5;
-                if (!l8bVar.E || (i8bVarArr = l8bVar.I) == null || i8bVarArr.length <= 0) {
+                m8b m8bVar = photoViewer.o5;
+                if (!m8bVar.E || (j8bVarArr = m8bVar.I) == null || j8bVarArr.length <= 0) {
                     photoViewer.s5.setCutOutState(true);
                     photoViewer.g2(false, true);
                 } else {
-                    ksb thanosEffect = photoViewer.o5.getThanosEffect();
-                    l8b l8bVar2 = photoViewer.o5;
-                    l8bVar2.M = true;
-                    l8bVar2.F = i8bVar;
+                    msb thanosEffect = photoViewer.o5.getThanosEffect();
+                    m8b m8bVar2 = photoViewer.o5;
+                    m8bVar2.M = true;
+                    m8bVar2.F = j8bVar;
                     Bitmap n = photoViewer.B4.n();
                     int i6 = photoViewer.B4.V;
-                    i8b i8bVar2 = l8bVar2.F;
-                    Bitmap e = i8bVar2 == null ? l8bVar2.J : (!z4 || n == null) ? i8bVar2.e() : l8bVar2.f(n);
-                    sr6 sr6Var3 = (sr6) photoViewer.g7.get(photoViewer.O4);
+                    j8b j8bVar2 = m8bVar2.F;
+                    Bitmap e = j8bVar2 == null ? m8bVar2.J : (!z4 || n == null) ? j8bVar2.e() : m8bVar2.f(n);
+                    rr6 rr6Var3 = (rr6) photoViewer.g7.get(photoViewer.O4);
                     if (thanosEffect == null) {
-                        Utilities.i.c(new ve8(photoViewer, e, b2));
+                        Utilities.i.c(new we8(photoViewer, e, b2));
                         photoViewer.o5.g();
                         photoViewer.f0.invalidate();
                         break;
                     } else {
-                        l8b l8bVar3 = photoViewer.o5;
+                        m8b m8bVar3 = photoViewer.o5;
                         int i7 = photoViewer.B4.V;
-                        l8bVar3.getClass();
-                        String str = sr6Var3.i;
-                        Bitmap decodeFile = str != null ? BitmapFactory.decodeFile(str) : l8bVar3.getSourceBitmap();
-                        Bitmap decodeFile2 = BitmapFactory.decodeFile(sr6Var3.j);
+                        m8bVar3.getClass();
+                        String str = rr6Var3.i;
+                        Bitmap decodeFile = str != null ? BitmapFactory.decodeFile(str) : m8bVar3.getSourceBitmap();
+                        Bitmap decodeFile2 = BitmapFactory.decodeFile(rr6Var3.j);
                         int width = decodeFile.getWidth();
                         int height = decodeFile.getHeight();
                         Bitmap.Config config = Bitmap.Config.ARGB_8888;
@@ -185,43 +185,43 @@ public final /* synthetic */ class b62 implements shc {
                         canvas.drawBitmap(decodeFile, 0.0f, 0.0f, paint2);
                         Rect rect = new Rect();
                         rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
-                        i8b i8bVar3 = l8bVar3.F;
-                        if (i8bVar3 == null) {
-                            i8b[] i8bVarArr2 = l8bVar3.I;
-                            if (i8bVarArr2.length > 0) {
-                                i8bVar3 = i8bVarArr2[0];
+                        j8b j8bVar3 = m8bVar3.F;
+                        if (j8bVar3 == null) {
+                            j8b[] j8bVarArr2 = m8bVar3.I;
+                            if (j8bVarArr2.length > 0) {
+                                j8bVar3 = j8bVarArr2[0];
                             }
                         }
-                        if (i8bVar3 == null) {
+                        if (j8bVar3 == null) {
                             createBitmap = null;
                             f = 2.0f;
                             b = 2;
                         } else {
                             f = 2.0f;
-                            if (i8bVar3.c == 0 || !sr6Var3.u) {
+                            if (j8bVar3.c == 0 || !rr6Var3.u) {
                                 bitmap = decodeFile;
                                 b = 2;
-                                canvas.drawBitmap(i8bVar3.d(), (Rect) null, rect, paint);
+                                canvas.drawBitmap(j8bVar3.d(), (Rect) null, rect, paint);
                             } else {
                                 Matrix matrix = new Matrix();
                                 b = 2;
                                 bitmap = decodeFile;
-                                matrix.postRotate(i8bVar3.c, i8bVar3.d().getWidth() / 2.0f, i8bVar3.d().getHeight() / 2.0f);
-                                if ((i8bVar3.c / 90) % 2 != 0) {
-                                    float height2 = (i8bVar3.d().getHeight() - i8bVar3.d().getWidth()) / 2.0f;
+                                matrix.postRotate(j8bVar3.c, j8bVar3.d().getWidth() / 2.0f, j8bVar3.d().getHeight() / 2.0f);
+                                if ((j8bVar3.c / 90) % 2 != 0) {
+                                    float height2 = (j8bVar3.d().getHeight() - j8bVar3.d().getWidth()) / 2.0f;
                                     matrix.postTranslate(height2, -height2);
                                 }
-                                matrix.postScale(bitmap.getWidth() / i8bVar3.d().getHeight(), bitmap.getHeight() / i8bVar3.d().getWidth());
-                                canvas.drawBitmap(i8bVar3.d(), matrix, paint);
+                                matrix.postScale(bitmap.getWidth() / j8bVar3.d().getHeight(), bitmap.getHeight() / j8bVar3.d().getWidth());
+                                canvas.drawBitmap(j8bVar3.d(), matrix, paint);
                             }
                             if (decodeFile2 != null) {
                                 paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                                if (i8bVar3.c == 0 || sr6Var3.u) {
+                                if (j8bVar3.c == 0 || rr6Var3.u) {
                                     canvas.drawBitmap(decodeFile2, (Rect) null, rect, paint);
                                 } else {
                                     Matrix matrix2 = new Matrix();
-                                    matrix2.postRotate(-i8bVar3.c, decodeFile2.getWidth() / 2.0f, decodeFile2.getHeight() / 2.0f);
-                                    if ((i8bVar3.c / 90) % 2 != 0) {
+                                    matrix2.postRotate(-j8bVar3.c, decodeFile2.getWidth() / 2.0f, decodeFile2.getHeight() / 2.0f);
+                                    if ((j8bVar3.c / 90) % 2 != 0) {
                                         float height3 = (decodeFile2.getHeight() - decodeFile2.getWidth()) / 2.0f;
                                         matrix2.postTranslate(height3, -height3);
                                     }
@@ -231,18 +231,18 @@ public final /* synthetic */ class b62 implements shc {
                             }
                         }
                         if (createBitmap == null) {
-                            Utilities.i.c(new ve8(photoViewer, e, (byte) 1));
+                            Utilities.i.c(new we8(photoViewer, e, (byte) 1));
                             photoViewer.o5.g();
                             photoViewer.f0.invalidate();
                             break;
                         } else {
-                            kr6 kr6Var = lr6Var.A;
-                            if (kr6Var != null) {
+                            jr6 jr6Var = kr6Var.A;
+                            if (jr6Var != null) {
                                 ImageReceiver imageReceiver = photoViewer.B4;
-                                createBitmap = PhotoViewer.F(createBitmap, kr6Var, new int[]{imageReceiver.V, imageReceiver.W}, true);
+                                createBitmap = PhotoViewer.F(createBitmap, jr6Var, new int[]{imageReceiver.V, imageReceiver.W}, true);
                             }
                             if (createBitmap == null) {
-                                Utilities.i.c(new ve8(photoViewer, e, b));
+                                Utilities.i.c(new we8(photoViewer, e, b));
                                 photoViewer.o5.g();
                                 photoViewer.f0.invalidate();
                                 break;
@@ -250,7 +250,7 @@ public final /* synthetic */ class b62 implements shc {
                                 Matrix matrix3 = new Matrix();
                                 int width2 = createBitmap.getWidth();
                                 int height4 = createBitmap.getHeight();
-                                if (!sr6Var3.w && (photoViewer.B4.V / 90) % 2 != 0) {
+                                if (!rr6Var3.w && (photoViewer.B4.V / 90) % 2 != 0) {
                                     width2 = createBitmap.getHeight();
                                     height4 = createBitmap.getWidth();
                                 }
@@ -259,7 +259,7 @@ public final /* synthetic */ class b62 implements shc {
                                 float min = Math.min(photoViewer.i0(photoViewer.t4) / f6, photoViewer.g0() / f7);
                                 float f8 = f6 * min;
                                 float f9 = f7 * min;
-                                if ((photoViewer.B4.V == 0 || sr6Var3.w) && photoViewer.a6 == 0.0f) {
+                                if ((photoViewer.B4.V == 0 || rr6Var3.w) && photoViewer.a6 == 0.0f) {
                                     f2 = 0.0f;
                                     f3 = 0.0f;
                                     f4 = f8;
@@ -275,7 +275,7 @@ public final /* synthetic */ class b62 implements shc {
                                     Bitmap createBitmap2 = Bitmap.createBitmap(i8, i8, config);
                                     Canvas canvas2 = new Canvas(createBitmap2);
                                     canvas2.save();
-                                    canvas2.rotate((sr6Var3.w ? 0 : photoViewer.B4.V) + photoViewer.a6, sqrt, sqrt);
+                                    canvas2.rotate((rr6Var3.w ? 0 : photoViewer.B4.V) + photoViewer.a6, sqrt, sqrt);
                                     canvas2.drawBitmap(createBitmap, (f12 - width3) / f, (f12 - height5) / f, (Paint) null);
                                     createBitmap.recycle();
                                     float f13 = f8 / f;
@@ -291,18 +291,18 @@ public final /* synthetic */ class b62 implements shc {
                                 matrix3.postScale(f15, f15, f4 / f, f5 / f);
                                 matrix3.postTranslate(photoViewer.W5 + f2 + Math.max(0, (int) ((photoViewer.i0(photoViewer.t4) - f8) / f)), photoViewer.X5 + f3 + Math.max(0, (int) ((photoViewer.g0() - f9) / f)));
                                 photoViewer.o5.W = true;
-                                Utilities.i.c(new ve8(photoViewer, e, (byte) 3));
-                                ie8 ie8Var = new ie8(photoViewer, (byte) 9);
-                                pa8 pa8Var = new pa8(photoViewer, e, ie8Var, (byte) 2);
-                                xj6 xj6Var = new xj6((byte) 14);
-                                isb isbVar = thanosEffect.a;
-                                if (isbVar != null) {
-                                    isbVar.c(matrix3, createBitmap, pa8Var, xj6Var);
+                                Utilities.i.c(new we8(photoViewer, e, (byte) 3));
+                                je8 je8Var = new je8(photoViewer, (byte) 9);
+                                la8 la8Var = new la8(photoViewer, e, je8Var, (byte) 3);
+                                wj6 wj6Var = new wj6((byte) 14);
+                                ksb ksbVar = thanosEffect.a;
+                                if (ksbVar != null) {
+                                    ksbVar.c(matrix3, createBitmap, la8Var, wj6Var);
                                     Choreographer.getInstance().postFrameCallback(thanosEffect.b);
                                 } else {
-                                    thanosEffect.c.add(new jsb(matrix3, createBitmap, pa8Var, xj6Var));
+                                    thanosEffect.c.add(new lsb(matrix3, createBitmap, la8Var, wj6Var));
                                 }
-                                gl.e3(ie8Var, 1200L);
+                                gl.e3(je8Var, 1200L);
                             }
                         }
                     }
@@ -319,18 +319,18 @@ public final /* synthetic */ class b62 implements shc {
                     runnable2.run();
                     break;
                 } else {
-                    t7b.G3.c(bgc.t0, str2, new r4a(linkedHashSet, runnable2, (byte) 1));
+                    u7b.G3.c(dgc.t0, str2, new s4a(linkedHashSet, runnable2, (byte) 1));
                     break;
                 }
             default:
                 boolean z6 = this.b;
                 hd hdVar = (hd) this.c;
-                shc shcVar = (shc) this.d;
-                j2d j2dVar = (j2d) obj;
+                vhc vhcVar = (vhc) this.d;
+                k2d k2dVar = (k2d) obj;
                 if (z6) {
                     hdVar.b(350L);
                 }
-                shcVar.a(j2dVar);
+                vhcVar.a(k2dVar);
                 break;
         }
     }

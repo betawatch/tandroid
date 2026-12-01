@@ -1,25 +1,14 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
 /* loaded from: classes.dex */
-public final class gvd extends jxe {
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ nwd c;
-
-    public gvd(TaskCompletionSource taskCompletionSource, nwd nwdVar) {
-        this.b = taskCompletionSource;
-        this.c = nwdVar;
+public final class gvd extends IOException {
+    public static gvd a() {
+        return new gvd("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override // p2f
-    public final void t(fge fgeVar) {
-        q5f.a(fgeVar.a, null, this.b);
-    }
-
-    @Override // p2f
-    public final void zze() {
-        this.c.T();
+    public static gvd b() {
+        return new gvd("Failed to parse the message.");
     }
 }

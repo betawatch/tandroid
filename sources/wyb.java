@@ -1,24 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wyb extends lx5 {
-    public final StringBuilder e;
-    public final StringBuilder f;
-    public final StringBuilder g;
+public class wyb extends kx5 {
+    public String e;
 
-    public wyb() {
-        super(1, (byte) 2);
-        this.e = new StringBuilder();
-        this.f = new StringBuilder();
-        this.g = new StringBuilder();
+    @Override // kx5
+    public final kx5 s() {
+        this.e = null;
+        return this;
     }
 
-    @Override // lx5
-    public final lx5 s() {
-        lx5.t(this.e);
-        lx5.t(this.f);
-        lx5.t(this.g);
-        return this;
+    @Override // kx5
+    public String toString() {
+        return this.e;
     }
 }

@@ -7,30 +7,30 @@ import com.google.android.gms.tasks.Tasks;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class nc3 implements ri5, si5 {
-    public final l56 a;
+public final class nc3 implements qi5, ri5 {
+    public final k56 a;
     public final Context b;
-    public final n19 c;
+    public final o19 c;
     public final Set d;
     public final Executor e;
 
-    public nc3(Context context, String str, Set set, n19 n19Var, Executor executor) {
-        this.a = new l56(new zr2(context, str, (byte) 1));
+    public nc3(Context context, String str, Set set, o19 o19Var, Executor executor) {
+        this.a = new k56(new zr2(context, str, (byte) 1));
         this.d = set;
         this.e = executor;
-        this.c = n19Var;
+        this.c = o19Var;
         this.b = context;
     }
 
     public final synchronized int a() {
         long currentTimeMillis = System.currentTimeMillis();
-        ui5 ui5Var = (ui5) this.a.get();
-        if (!ui5Var.g(currentTimeMillis)) {
+        ti5 ti5Var = (ti5) this.a.get();
+        if (!ti5Var.g(currentTimeMillis)) {
             return 1;
         }
-        ui5Var.e();
+        ti5Var.e();
         return 3;
     }
 

@@ -5,7 +5,7 @@ import java.math.BigInteger;
 import java.math.MathContext;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class nj {
     public final oj a;
@@ -45,10 +45,10 @@ public final class nj {
     public static nj k(double d, oj ojVar) {
         oj ojVar2 = oj.b;
         if (ojVar == ojVar2) {
-            return new nj((long) ((d / fg7.s1(bgc.t0).l4.k.i) * 1.0E9d), ojVar2).o(2);
+            return new nj((long) ((d / fg7.s1(dgc.t0).l4.k.i) * 1.0E9d), ojVar2).o(2);
         }
         oj ojVar3 = oj.a;
-        return ojVar == ojVar3 ? new nj((long) (((d * 100000.0d) / fg7.s1(bgc.t0).l4.A3.i) * 1.0E9d), ojVar3).o(0) : h(0L, ojVar);
+        return ojVar == ojVar3 ? new nj((long) (((d * 100000.0d) / fg7.s1(dgc.t0).l4.A3.i) * 1.0E9d), ojVar3).o(0) : h(0L, ojVar);
     }
 
     public static nj m(TL_stars.StarsAmount starsAmount) {
@@ -80,7 +80,7 @@ public final class nj {
     }
 
     public final String d() {
-        StringBuilder sb = new StringBuilder(ve6.E(a(), ','));
+        StringBuilder sb = new StringBuilder(ue6.E(a(), ','));
         long j = this.b % 1000000000;
         if (j == 0) {
             return sb.toString();
@@ -114,10 +114,10 @@ public final class nj {
     public final double f() {
         oj ojVar = this.a;
         if (ojVar == oj.a) {
-            return ((c() / 1000.0d) * fg7.s1(bgc.t0).l4.A3.i) / 100.0d;
+            return ((c() / 1000.0d) * fg7.s1(dgc.t0).l4.A3.i) / 100.0d;
         }
         if (ojVar == oj.b) {
-            return c() * fg7.s1(bgc.t0).l4.k.i;
+            return c() * fg7.s1(dgc.t0).l4.k.i;
         }
         return 0.0d;
     }
@@ -127,10 +127,10 @@ public final class nj {
         oj ojVar = this.a;
         if (j == 0) {
             int ordinal = ojVar.ordinal();
-            return ordinal != 0 ? ordinal == 1 ? ve6.H(' ', "TonCount", (int) a()) : "" : ve6.H(' ', "StarsCount", (int) a());
+            return ordinal != 0 ? ordinal == 1 ? ue6.H(' ', "TonCount", (int) a()) : "" : ue6.H(' ', "StarsCount", (int) a());
         }
         int ordinal2 = ojVar.ordinal();
-        return ordinal2 != 0 ? ordinal2 != 1 ? "" : ve6.a0(null, null, 2131743695, b()) : ve6.a0(null, null, 2131744762, b());
+        return ordinal2 != 0 ? ordinal2 != 1 ? "" : ue6.a0(null, null, 2131743693, b()) : ue6.a0(null, null, 2131744760, b());
     }
 
     public final boolean l() {

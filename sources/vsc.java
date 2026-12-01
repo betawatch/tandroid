@@ -1,88 +1,97 @@
 // default package
 
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import android.util.Log;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class vsc implements Runnable {
+public final /* synthetic */ class vsc implements vhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zsc b;
+    public final /* synthetic */ btc b;
 
-    public /* synthetic */ vsc(zsc zscVar, byte b) {
+    public /* synthetic */ vsc(btc btcVar, byte b) {
         this.a = b;
-        this.b = zscVar;
+        this.b = btcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // vhc
+    public final void a(Object obj) {
+        etc etcVar;
+        int J0;
         byte b = this.a;
-        zsc zscVar = this.b;
+        byte b2 = 0;
+        btc btcVar = this.b;
         switch (b) {
             case 0:
-                if (zscVar.c == 3) {
-                    if (zscVar.b.c()) {
-                        gl.e3(this, 300L);
-                        break;
-                    } else {
-                        zscVar.k("draft gone", true);
+                String str = (String) obj;
+                if (btcVar.c == 3 && (etcVar = btcVar.h) != null) {
+                    etcVar.setBusy(false);
+                    if (str != null && !str.trim().isEmpty()) {
+                        btcVar.n = str;
+                        btcVar.h.r(str);
                         break;
                     }
-                }
-                break;
-            case 1:
-                float[] fArr = zscVar.W;
-                if (zscVar.c == 4) {
-                    if (zscVar.b.b(fArr)) {
-                        float f = fArr[0];
-                        float f2 = fArr[1];
-                        boolean z = fArr[2] > 0.5f;
-                        if (Math.abs(f - zscVar.Q) > 5.0E-4f || Math.abs(f2 - zscVar.R) > 5.0E-4f || z != zscVar.U) {
-                            if (z && !zscVar.U) {
-                                zscVar.S = zscVar.Q;
-                                zscVar.T = zscVar.R;
-                            }
-                            if (z != zscVar.U) {
-                                StringBuilder sb = new StringBuilder("field: trim ");
-                                sb.append(z ? "drag" : "release");
-                                sb.append(" l=");
-                                sb.append(f);
-                                sb.append(" r=");
-                                sb.append(f2);
-                                sb.append(" total=");
-                                sb.append(zscVar.P);
-                                sb.append(" frozen=");
-                                sb.append(zscVar.g0 != null);
-                                Log.d("VoiceLive", sb.toString());
-                            }
-                            zscVar.Q = f;
-                            zscVar.R = f2;
-                            zscVar.U = z;
-                            zscVar.q();
-                            if (!z) {
-                                int i = 0;
-                                for (boolean z2 : zscVar.j(zscVar.b(), zscVar.Q, zscVar.R)) {
-                                    if (z2) {
-                                        i++;
-                                    }
-                                }
-                                StringBuilder l = mm9.l(i, "field: trim applied, ", " of ");
-                                l.append(zscVar.b().size());
-                                l.append(" words cut, text ");
-                                l.append(zscVar.n.length());
-                                l.append(" chars");
-                                Log.d("VoiceLive", l.toString());
-                            }
-                        }
-                    }
-                    gl.e3(this, 50L);
-                    break;
                 }
                 break;
             default:
-                if (zscVar.c != 0) {
-                    zscVar.u();
-                    if (zscVar.c != 0) {
-                        gl.e3(this, 250L);
+                if (!btcVar.n.trim().isEmpty()) {
+                    c cVar = btcVar.b;
+                    String trim = btcVar.n.trim();
+                    if (!trim.isEmpty() && btcVar.h != null) {
+                        gl.r(btcVar.m0);
+                        gl.r(btcVar.l0);
+                        Drawable drawable = null;
+                        if (n8f.a == btcVar) {
+                            n8f.a = null;
+                        }
+                        ip3 ip3Var = btcVar.f;
+                        if (ip3Var != null) {
+                            ip3Var.c();
+                            btcVar.f = null;
+                        }
+                        xn3 xn3Var = btcVar.d;
+                        if (xn3Var != null) {
+                            xn3Var.d();
+                            btcVar.d = null;
+                        }
+                        btcVar.e = null;
+                        btcVar.c = (byte) 3;
+                        Log.d("VoiceLive", "review: voice paused, restyling " + trim.length() + " chars");
+                        btcVar.h.setListening(false);
+                        cVar.e();
+                        if (btcVar.H == null) {
+                            btcVar.H = trim;
+                        }
+                        boolean z = obj instanceof gn3;
+                        btcVar.h.setStyleLabel(z ? ((gn3) obj).a() : null);
+                        etc etcVar2 = btcVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            gn3 gn3Var = (gn3) obj;
+                            long j = gn3Var.b;
+                            if (j != 0) {
+                                drawable = vl.m(chatActivityEnterView.R, j, null, 2);
+                            } else if (gn3Var.d) {
+                                drawable = new gc(chatActivityEnterView.getContext());
+                                if (etb.I.o()) {
+                                    J0 = -1;
+                                } else {
+                                    int i = etb.G6;
+                                    int i2 = ChatActivityEnterView.X7;
+                                    J0 = chatActivityEnterView.J0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(J0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        etcVar2.setStyleIcon(drawable);
+                        btcVar.h.setReview(true);
+                        btcVar.h.setBusy(true);
+                        cVar.f(obj, btcVar.H, new vsc(btcVar, b2));
+                        gl.e3(btcVar.I, 400L);
                         break;
                     }
                 }

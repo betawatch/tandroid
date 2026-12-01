@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yb7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final /* synthetic */ class yb7 implements Runnable {
                 vb7 vb7Var = fg7Var.n5;
                 if (tL_webBrowserSettings != null) {
                     fg7Var.o5 = tL_webBrowserSettings;
-                    fg7Var.getNotificationCenter().k(nr7.U5, new Object[0]);
+                    fg7Var.getNotificationCenter().k(or7.U5, new Object[0]);
                 }
                 gl.r(vb7Var);
                 gl.e3(vb7Var, 3600010L);
@@ -33,7 +33,7 @@ public final /* synthetic */ class yb7 implements Runnable {
             default:
                 if (tL_webBrowserSettings != null) {
                     fg7Var.o5 = tL_webBrowserSettings;
-                    fg7Var.getNotificationCenter().k(nr7.U5, new Object[0]);
+                    fg7Var.getNotificationCenter().k(or7.U5, new Object[0]);
                     break;
                 }
                 break;

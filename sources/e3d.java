@@ -1,77 +1,83 @@
 // default package
 
-import android.webkit.WebResourceResponse;
+import android.webkit.ValueCallback;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
 import org.telegram.messenger.beta.R;
+import org.telegram.ui.web.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class e3d extends WebViewClient {
-    public boolean a = true;
-    public boolean b;
-    public final /* synthetic */ InputStream c;
-    public final /* synthetic */ j3d d;
+public final /* synthetic */ class e3d implements ValueCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public e3d(j3d j3dVar, InputStream inputStream) {
-        this.d = j3dVar;
-        this.c = inputStream;
+    public /* synthetic */ e3d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override // android.webkit.WebViewClient
-    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
-        InputStream a;
-        String str2;
-        if (this.a) {
-            this.a = false;
-            String w2 = gl.w2(null, R.raw.instant);
-            boolean z = r11.a;
-            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(sw6.o("<script>\n", w2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
-        }
-        j3d j3dVar = this.d;
-        if (str == null || !str.endsWith("/index.html")) {
-            d4d d4dVar = j3dVar.b;
-            ul6 ul6Var = d4dVar != null ? (ul6) ((HashMap) d4dVar.d).get(str) : null;
-            if (ul6Var == null) {
-                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-            }
-            vl6 vl6Var = (vl6) ul6Var.a.get("content-type");
-            String str3 = vl6Var == null ? null : vl6Var.a;
-            if (!"text/html".equalsIgnoreCase(str3) && !"text/css".equalsIgnoreCase(str3)) {
-                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-            }
-            try {
-                a = ul6Var.a();
-                str2 = str3;
-            } catch (IOException e) {
-                ae4.g(e, true);
-                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
-            }
-        } else {
-            str2 = "application/octet-stream";
-            if (this.b) {
-                d4d d4dVar2 = j3dVar.b;
-                ul6 ul6Var2 = d4dVar2 != null ? (ul6) ((ArrayList) d4dVar2.c).get(0) : null;
-                if (ul6Var2 == null) {
-                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-                }
+    @Override // android.webkit.ValueCallback
+    public final void onReceiveValue(Object obj) {
+        switch (this.a) {
+            case 0:
+                k3d k3dVar = (k3d) this.b;
+                yv0 yv0Var = (yv0) this.c;
+                File file = (File) this.d;
+                yv0Var.saveWebArchive(file.getAbsolutePath(), false, new e3d(k3dVar, yv0Var, file, (a) this.e, (byte) 1));
+                return;
+            case 1:
+                k3d k3dVar2 = (k3d) this.b;
+                yv0 yv0Var2 = (yv0) this.c;
+                File file2 = (File) this.d;
+                a aVar = (a) this.e;
+                yv0Var2.evaluateJavascript(gl.w2(null, R.raw.open_collapsed).replace("$OPEN$", "false"), new hv0());
                 try {
-                    a = ul6Var2.a();
-                } catch (IOException e2) {
-                    ae4.g(e2, true);
-                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+                    e4d e4dVar = new e4d(file2);
+                    k3dVar2.b = e4dVar;
+                    if (!((ArrayList) e4dVar.c).isEmpty()) {
+                        aVar.a(((tl6) ((ArrayList) k3dVar2.b.c).get(0)).a());
+                        return;
+                    }
+                } catch (Exception e) {
+                    zd4.g(e, true);
                 }
-            } else {
-                this.b = true;
-                a = this.c;
-            }
+                aVar.a(null);
+                return;
+            default:
+                j4d j4dVar = (j4d) this.b;
+                pxc pxcVar = (pxc) this.c;
+                WebView webView = (WebView) this.d;
+                ey5 ey5Var = (ey5) this.e;
+                String str = (String) obj;
+                gl.r(pxcVar);
+                synchronized (j4dVar.a) {
+                    if (j4dVar.u || j4dVar.o != webView || j4dVar.p != ey5Var || j4dVar.r) {
+                        return;
+                    }
+                    if (!"true".equals(str)) {
+                        zd4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
+                        j4dVar.q();
+                        return;
+                    } else {
+                        if (!j4dVar.j(webView)) {
+                            j4dVar.h();
+                            return;
+                        }
+                        j4dVar.s = false;
+                        j4dVar.r = true;
+                        zd4.b("WEB proxy: Base64 bridge ready");
+                        j4dVar.n(16, 0, new byte[]{1});
+                        return;
+                    }
+                }
         }
-        return new WebResourceResponse(str2, null, a);
     }
 }

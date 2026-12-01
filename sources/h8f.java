@@ -1,24 +1,19 @@
 // default package
 
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class h8f {
-    public final oc4 a;
-    public final AtomicLong b;
+public final class h8f implements hv7 {
+    public static final h8f a = new h8f();
 
-    public h8f(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new oc4(context, oc4.o, new mpb("mlkit:vision"), w25.c);
-                break;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new oc4(context, oc4.o, new mpb("mlkit:natural_language"), w25.c);
-                break;
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+    }
+
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

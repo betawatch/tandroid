@@ -11,9 +11,9 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.utils.code.highlight.PrismaHighlighter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l83, rhc, xr2 {
+public final /* synthetic */ class x22 implements zqa, ara, bx4, bw4, ed, phc, l83, uhc, xr2 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ x22(byte b) {
@@ -50,7 +50,7 @@ public final /* synthetic */ class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l
         }
     }
 
-    public static /* synthetic */ void d(Object obj, String str) {
+    public static /* synthetic */ void b(Object obj, String str) {
         throw new IllegalArgumentException(str + obj);
     }
 
@@ -58,8 +58,23 @@ public final /* synthetic */ class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l
         throw new IllegalArgumentException(str + obj + obj2 + obj3);
     }
 
-    @Override // zqa
-    public final void b(Object obj, float f) {
+    @Override // bw4
+    public final boolean c(rr6 rr6Var) {
+        switch (this.a) {
+            case 5:
+                return false;
+            default:
+                return ChatAttachAlertPhotoLayout.L1.containsValue(rr6Var);
+        }
+    }
+
+    @Override // l83
+    public final n83 createDataSource() {
+        return new jx(a.b);
+    }
+
+    @Override // ara
+    public final void d(Object obj, float f) {
         switch (this.a) {
             case 1:
                 ((y22) obj).setLoadProgress(f);
@@ -102,23 +117,8 @@ public final /* synthetic */ class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l
         }
     }
 
-    @Override // cw4
-    public final boolean c(sr6 sr6Var) {
-        switch (this.a) {
-            case 5:
-                return false;
-            default:
-                return ChatAttachAlertPhotoLayout.L1.containsValue(sr6Var);
-        }
-    }
-
-    @Override // l83
-    public final n83 createDataSource() {
-        return new jx(a.b);
-    }
-
-    @Override // rhc
-    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
+    @Override // uhc
+    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
@@ -128,13 +128,13 @@ public final /* synthetic */ class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l
         return componentRegistrar.getComponents();
     }
 
-    @Override // mhc
+    @Override // phc
     public final Object g(Integer num, Object obj) {
         Integer num2 = (Integer) obj;
-        return num.intValue() == 0 ? ve6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
+        return num.intValue() == 0 ? ue6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
     }
 
-    @Override // yqa
+    @Override // zqa
     public final float get(Object obj) {
         switch (this.a) {
             case 0:
@@ -152,11 +152,11 @@ public final /* synthetic */ class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l
         }
     }
 
-    @Override // cx4
-    public final Object i(Object obj) {
+    @Override // bx4
+    public final Object j(Object obj) {
         switch (this.a) {
             case 4:
-                ara araVar = d32.c0;
+                bra braVar = d32.c0;
                 return Boolean.FALSE;
             default:
                 return CheckBoxBase.I;

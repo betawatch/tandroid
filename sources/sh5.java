@@ -1,42 +1,51 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class sh5 implements ValueAnimator.AnimatorUpdateListener {
+public final class sh5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uh5 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ th5 c;
 
-    public /* synthetic */ sh5(uh5 uh5Var, byte b) {
+    public /* synthetic */ sh5(th5 th5Var, boolean z, byte b) {
         this.a = b;
-        this.b = uh5Var;
+        this.c = th5Var;
+        this.b = z;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float f;
         vv1 vv1Var;
         eu euVar;
         byte b = this.a;
-        uh5 uh5Var = this.b;
+        boolean z = this.b;
+        th5 th5Var = this.c;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uh5Var.x = floatValue;
-                uh5Var.e.setTranslationY(floatValue * gl.M(48.0f));
-                uh5Var.e.setPadding(0, 0, 0, (int) (uh5Var.x * gl.M(48.0f)));
+                f = z ? 1.0f : 0.0f;
+                th5Var.x = f;
+                th5Var.e.setTranslationY(f * gl.M(48.0f));
+                th5Var.e.setPadding(0, 0, 0, (int) (th5Var.x * gl.M(48.0f)));
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uh5Var.F = floatValue2;
-                uh5Var.n.setScaleX(gl.S1(0.95f, 1.0f, floatValue2));
-                uh5Var.n.setScaleY(gl.S1(0.95f, 1.0f, uh5Var.F));
-                wr1 wr1Var = uh5Var.f;
+                f = z ? 1.0f : 0.0f;
+                th5Var.F = f;
+                th5Var.n.setScaleX(gl.S1(0.95f, 1.0f, f));
+                th5Var.n.setScaleY(gl.S1(0.95f, 1.0f, th5Var.F));
+                wr1 wr1Var = th5Var.f;
                 if (wr1Var != null && (vv1Var = wr1Var.a) != null && (euVar = vv1Var.a4) != null) {
-                    euVar.setScaleX(gl.S1(1.0f, 0.95f, uh5Var.F));
-                    uh5Var.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, uh5Var.F));
+                    euVar.setScaleX(gl.S1(1.0f, 0.95f, th5Var.F));
+                    th5Var.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, th5Var.F));
                 }
-                uh5Var.h.setAlpha(uh5Var.F);
+                th5Var.h.setAlpha(th5Var.F);
+                if (!z) {
+                    th5Var.h.setVisibility(8);
+                    break;
+                }
                 break;
         }
     }

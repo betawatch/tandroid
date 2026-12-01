@@ -1,188 +1,74 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class x94 {
-    public static volatile x94[] g = new x94[4];
-    public static final Object[] h = new Object[4];
-    public static hd i;
-    public final int a;
-    public final LongSparseArray b = new LongSparseArray();
-    public final LongSparseArray c = new LongSparseArray();
-    public final ArrayList d = new ArrayList();
-    public final px3 e = new px3((Object) this, (byte) 13);
-    public boolean f;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class x94 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
 
-    static {
-        for (int i2 = 0; i2 < 4; i2++) {
-            h[i2] = new Object();
-        }
+    public /* synthetic */ x94(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
-    public x94(int i2) {
-        this.a = i2;
-    }
-
-    public static x94 b(int i2) {
-        x94 x94Var;
-        x94 x94Var2 = g[i2];
-        if (x94Var2 != null) {
-            return x94Var2;
-        }
-        synchronized (h[i2]) {
-            x94Var = g[i2];
-            if (x94Var == null) {
-                x94[] x94VarArr = g;
-                x94 x94Var3 = new x94(i2);
-                x94VarArr[i2] = x94Var3;
-                x94Var = x94Var3;
+    public final void a() {
+        z94 z94Var = (z94) this.d;
+        if (z94Var.h) {
+            z94Var.d(this.b + this.c, 1.0f);
+            if (z94Var.h) {
+                z94Var.h = false;
             }
+            z94Var.b.D(z94Var.f, z94Var.a);
         }
-        return x94Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(a87 a87Var, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        TLRPC.TL_editFactCheck tL_editFactCheck;
-        if (!TextUtils.isEmpty(tL_textWithEntities.text)) {
-            TLRPC.TL_editFactCheck tL_editFactCheck2 = new TLRPC.TL_editFactCheck();
-            tL_editFactCheck2.peer = fg7.s1(this.a).j1(a87.B0(a87Var.k));
-            tL_editFactCheck2.msg_id = a87Var.e1();
-            tL_editFactCheck2.text = tL_textWithEntities;
-            tL_editFactCheck = tL_editFactCheck2;
-        } else {
-            if (z) {
-                return;
-            }
-            TLRPC.TL_deleteFactCheck tL_deleteFactCheck = new TLRPC.TL_deleteFactCheck();
-            tL_deleteFactCheck.peer = fg7.s1(this.a).j1(a87.B0(a87Var.k));
-            tL_deleteFactCheck.msg_id = a87Var.e1();
-            tL_editFactCheck = tL_deleteFactCheck;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        Context context = LaunchActivity.H1;
-        if (context == null) {
-            context = a.b;
-        }
-        hd hdVar = new hd(3, null, context);
-        hdVar.q(320L);
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_editFactCheck, new gj1((Object) this, (Object) tL_textWithEntities, z, (Object) hdVar, (byte) 6));
     }
 
-    public final void c(Activity activity, ysb ysbVar, a87 a87Var) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        TLRPC.Message message;
-        e Q = LaunchActivity.Q();
-        Activity X = gl.X(activity);
-        View currentFocus = X != null ? X.getCurrentFocus() : null;
-        final byte b = 1;
-        final byte b2 = 0;
-        boolean z = Q != null && (Q.getFragmentView() instanceof vra) && ((vra) Q.getFragmentView()).Q() > gl.M(20.0f);
-        hd[] hdVarArr = new hd[1];
-        AlertDialog$Builder mdVar = z ? new md(0, ysbVar, activity) : new AlertDialog$Builder(0, ysbVar, activity);
-        TextView[] textViewArr = new TextView[1];
-        boolean z2 = a87Var == null || (message = a87Var.k) == null || message.factcheck == null;
-        String M0 = ve6.M0(2131750809, null);
-        hd hdVar = mdVar.a;
-        hdVar.S = M0;
-        int i2 = this.a;
-        int f = fg7.s1(i2).l4.f3.f();
-        final t94 t94Var = new t94(activity, ysbVar, f, ysbVar);
-        t94Var.s0 = true;
-        boolean z3 = z2;
-        t94Var.setOnEditorActionListener(new u94(this, t94Var, f, a87Var, z3, hdVarArr, currentFocus));
-        ov6.d0(i2).O(gl.G0(), true);
-        t94Var.setTextSize(1, 18.0f);
-        aub.X(t94Var, ctb.j5, ysbVar);
-        aub.l(t94Var, 34, ctb.Oi, ysbVar);
-        t94Var.setHintText(ve6.M0(2131750806, null));
-        t94Var.setFocusable(true);
-        t94Var.setInputType(147457);
-        aub.F(t94Var, ctb.k6, ctb.l6, ctb.p7, ysbVar);
-        t94Var.setImeOptions(6);
-        t94Var.setBackgroundDrawable(null);
-        t94Var.setPadding(0, gl.M(6.0f), 0, gl.M(6.0f));
-        TLRPC.TL_factCheck R0 = a87Var.R0();
-        if (R0 != null && (tL_textWithEntities = R0.text) != null) {
-            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(tL_textWithEntities.text);
-            a87.b(valueOf, R0.text.entities, false, true, false, false, 0);
-            t94Var.setText(valueOf);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                cpc cpcVar = (cpc) this.d;
+                cpcVar.P = false;
+                cpcVar.N = true;
+                cpcVar.a0 = this.b;
+                cpcVar.b0 = this.c;
+                cpcVar.requestLayout();
+                break;
         }
-        t94Var.addTextChangedListener(new v94(f, t94Var, textViewArr, R0));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(t94Var, uxe.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        mdVar.b();
-        mdVar.n(linearLayout);
-        hdVar.a = gl.M(292.0f);
-        mdVar.j(ve6.M0(2131751311, null), new iv1(this, t94Var, f, a87Var, z3));
-        mdVar.g(ve6.M0(2131752562, "Cancel"), new et3((byte) 20));
-        if (z) {
-            i = hdVar;
-            hdVarArr[0] = hdVar;
-            hdVar.setOnDismissListener(new u41(currentFocus, (byte) 1));
-            i.setOnShowListener(new DialogInterface.OnShowListener() { // from class: s94
-                @Override // android.content.DialogInterface.OnShowListener
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b3 = b;
-                    t94 t94Var2 = t94Var;
-                    switch (b3) {
-                        case 0:
-                            t94Var2.requestFocus();
-                            gl.F3(t94Var2);
-                            break;
-                        default:
-                            t94Var2.requestFocus();
-                            gl.F3(t94Var2);
-                            break;
-                    }
-                }
-            });
-            i.q(250L);
-        } else {
-            hdVarArr[0] = hdVar;
-            hdVar.setOnDismissListener(new o1(t94Var, (byte) 21));
-            hdVarArr[0].setOnShowListener(new DialogInterface.OnShowListener() { // from class: s94
-                @Override // android.content.DialogInterface.OnShowListener
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b3 = b2;
-                    t94 t94Var2 = t94Var;
-                    switch (b3) {
-                        case 0:
-                            t94Var2.requestFocus();
-                            gl.F3(t94Var2);
-                            break;
-                        default:
-                            t94Var2.requestFocus();
-                            gl.F3(t94Var2);
-                            break;
-                    }
-                }
-            });
-            hdVarArr[0].show();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
-        hd hdVar2 = hdVarArr[0];
-        hdVar2.k0 = false;
-        View c = hdVar2.c(-1);
-        if (c instanceof TextView) {
-            textViewArr[0] = (TextView) c;
-        }
-        t94Var.setSelection(t94Var.getText().length());
+    }
+
+    private final void b(Animator animator) {
     }
 }

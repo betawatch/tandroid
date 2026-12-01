@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.RandomAccess;
 import java.util.Set;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class e3 extends AbstractMap {
     public final /* synthetic */ byte a;
@@ -27,11 +27,11 @@ public class e3 extends AbstractMap {
         this.d = map;
     }
 
-    public final kr5 b(Map.Entry entry) {
+    public final jr5 b(Map.Entry entry) {
         Object key = entry.getKey();
         rm7 rm7Var = (rm7) this.e;
         List list = (List) ((Collection) entry.getValue());
-        return new kr5(key, list instanceof RandomAccess ? new i3(rm7Var, key, list, null) : new m3(rm7Var, key, list, (m3) null));
+        return new jr5(key, list instanceof RandomAccess ? new i3(rm7Var, key, list, null) : new m3(rm7Var, key, list, (m3) null));
     }
 
     @Override // java.util.AbstractMap, java.util.Map
@@ -55,7 +55,7 @@ public class e3 extends AbstractMap {
                 }
             case 1:
                 oq2 oq2Var = (oq2) map;
-                oq2 oq2Var2 = ((csf) serializable).c;
+                oq2 oq2Var2 = ((dsf) serializable).c;
                 if (oq2Var != oq2Var2) {
                     d3 d3Var2 = new d3(this, (byte) 0);
                     while (d3Var2.hasNext()) {
@@ -73,8 +73,8 @@ public class e3 extends AbstractMap {
                 }
             default:
                 oq2 oq2Var3 = (oq2) map;
-                uhd uhdVar = (uhd) serializable;
-                oq2 oq2Var4 = uhdVar.c;
+                vhd vhdVar = (vhd) serializable;
+                oq2 oq2Var4 = vhdVar.c;
                 if (oq2Var3 != oq2Var4) {
                     d3 d3Var3 = new d3(this, (char) 0);
                     while (d3Var3.hasNext()) {
@@ -88,7 +88,7 @@ public class e3 extends AbstractMap {
                         ((Collection) it2.next()).clear();
                     }
                     oq2Var4.clear();
-                    uhdVar.d = 0;
+                    vhdVar.d = 0;
                     break;
                 }
         }
@@ -137,21 +137,21 @@ public class e3 extends AbstractMap {
                 this.b = c3Var2;
                 return c3Var2;
             case 1:
-                faf fafVar = (faf) this.b;
-                if (fafVar != null) {
-                    return fafVar;
+                gaf gafVar = (gaf) this.b;
+                if (gafVar != null) {
+                    return gafVar;
                 }
-                faf fafVar2 = new faf(this);
-                this.b = fafVar2;
-                return fafVar2;
+                gaf gafVar2 = new gaf(this);
+                this.b = gafVar2;
+                return gafVar2;
             default:
-                drf drfVar = (drf) this.b;
-                if (drfVar != null) {
-                    return drfVar;
+                erf erfVar = (erf) this.b;
+                if (erfVar != null) {
+                    return erfVar;
                 }
-                drf drfVar2 = new drf(this);
-                this.b = drfVar2;
-                return drfVar2;
+                erf erfVar2 = new erf(this);
+                this.b = erfVar2;
+                return erfVar2;
         }
     }
 
@@ -207,7 +207,7 @@ public class e3 extends AbstractMap {
                 }
                 Collection collection2 = (Collection) obj3;
                 if (collection2 != null) {
-                    csf csfVar = (csf) serializable;
+                    dsf dsfVar = (dsf) serializable;
                     List list2 = (List) collection2;
                     break;
                 }
@@ -222,7 +222,7 @@ public class e3 extends AbstractMap {
                 }
                 Collection collection3 = (Collection) obj4;
                 if (collection3 != null) {
-                    uhd uhdVar = (uhd) serializable;
+                    vhd vhdVar = (vhd) serializable;
                     List list3 = (List) collection3;
                     break;
                 }
@@ -246,23 +246,23 @@ public class e3 extends AbstractMap {
             case 0:
                 return ((rm7) serializable).j();
             case 1:
-                csf csfVar = (csf) serializable;
-                faf fafVar = csfVar.a;
-                if (fafVar != null) {
-                    return fafVar;
+                dsf dsfVar = (dsf) serializable;
+                gaf gafVar = dsfVar.a;
+                if (gafVar != null) {
+                    return gafVar;
                 }
-                faf fafVar2 = new faf(csfVar, csfVar.c);
-                csfVar.a = fafVar2;
-                return fafVar2;
+                gaf gafVar2 = new gaf(dsfVar, dsfVar.c);
+                dsfVar.a = gafVar2;
+                return gafVar2;
             default:
-                uhd uhdVar = (uhd) serializable;
-                ofd ofdVar = uhdVar.a;
-                if (ofdVar != null) {
-                    return ofdVar;
+                vhd vhdVar = (vhd) serializable;
+                pfd pfdVar = vhdVar.a;
+                if (pfdVar != null) {
+                    return pfdVar;
                 }
-                ofd ofdVar2 = new ofd(uhdVar, uhdVar.c);
-                uhdVar.a = ofdVar2;
-                return ofdVar2;
+                pfd pfdVar2 = new pfd(vhdVar, vhdVar.c);
+                vhdVar.a = pfdVar2;
+                return pfdVar2;
         }
     }
 
@@ -294,14 +294,14 @@ public class e3 extends AbstractMap {
                 collection2.clear();
                 return arrayList;
             default:
-                uhd uhdVar = (uhd) serializable;
+                vhd vhdVar = (vhd) serializable;
                 Collection collection3 = (Collection) ((oq2) map).remove(obj);
                 if (collection3 == null) {
                     return null;
                 }
                 ArrayList arrayList2 = new ArrayList(3);
                 arrayList2.addAll(collection3);
-                uhdVar.d -= collection3.size();
+                vhdVar.d -= collection3.size();
                 collection3.clear();
                 return arrayList2;
         }

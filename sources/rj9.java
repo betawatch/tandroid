@@ -3,28 +3,28 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class rj9 extends edc {
+public final class rj9 extends gdc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        edc.h(new rj9());
+        gdc.h(new rj9());
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        ((sj9) view).i((xk0) fdcVar.H, (bn9) fdcVar.I);
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        ((sj9) view).i((xk0) hdcVar.H, (cn9) hdcVar.I);
     }
 
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        sj9 sj9Var = new sj9(i, ysbVar, context);
-        sj9Var.setBackground(new nl9(ctb.v0(ctb.d6, ysbVar)));
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        sj9 sj9Var = new sj9(i, atbVar, context);
+        sj9Var.setBackground(new ol9(etb.v0(etb.d6, atbVar)));
         return sj9Var;
     }
 
-    @Override // edc
+    @Override // gdc
     public final boolean f() {
         return false;
     }

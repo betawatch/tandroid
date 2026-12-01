@@ -4,9 +4,9 @@ import android.util.SparseIntArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class yg2 extends soe {
+public final class yg2 extends toe {
     public int a;
     public int d;
     public int e;
@@ -31,12 +31,12 @@ public final class yg2 extends soe {
         }
     }
 
-    @Override // soe
+    @Override // toe
     public final boolean a(int i, int i2) {
         return b(i, i2) && this.m.D0 != i2;
     }
 
-    @Override // soe
+    @Override // toe
     public final boolean b(int i, int i2) {
         int i3 = this.h;
         eh2 eh2Var = this.m;
@@ -51,12 +51,12 @@ public final class yg2 extends soe {
         return (i < i5 || i >= this.e || i2 < eh2Var.E0 || i2 >= eh2Var.F0) ? this.b.get(i) == this.c.get(i2) : ((TLObject) this.j.get(i - i5)).equals(eh2Var.F.get(i2 - eh2Var.E0));
     }
 
-    @Override // soe
+    @Override // toe
     public final int c() {
         return this.m.d1;
     }
 
-    @Override // soe
+    @Override // toe
     public final int d() {
         return this.a;
     }

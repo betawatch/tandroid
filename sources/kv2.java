@@ -4,12 +4,12 @@ import java.nio.charset.Charset;
 import org.webrtc.JniCommon;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kv2 implements ed, NativeLifecycleLock.NativeDisposer, b8c, fb6 {
+public final /* synthetic */ class kv2 implements ed, NativeLifecycleLock.NativeDisposer, d8c, fb6 {
     public final /* synthetic */ byte a;
 
-    @Override // b8c
+    @Override // d8c
     public final Object apply(Object obj) {
         v93.b.getClass();
         return h13.a.N((f13) obj).getBytes(Charset.forName("UTF-8"));

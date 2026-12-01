@@ -1,199 +1,263 @@
 // default package
 
-import android.app.NotificationChannel;
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.fonts.Font;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.PeerConnectionFactory;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class at7 implements ed, xe3, yqa, zqa, b08, oq5, ku7, yl0, uv7, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, mw4 {
-    public final /* synthetic */ byte a;
+public class at7 extends FrameLayout {
+    public final TextView a;
+    public final hn b;
+    public final TextView c;
+    public final ImageView d;
+    public final zs7 e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public final byte r;
+    public boolean s;
 
-    public /* synthetic */ at7(byte b) {
-        this.a = b;
-    }
-
-    public static /* bridge */ /* synthetic */ NotificationChannel e(Object obj) {
-        return (NotificationChannel) obj;
-    }
-
-    public static /* bridge */ /* synthetic */ Font h(Object obj) {
-        return (Font) obj;
-    }
-
-    @Override // b08
-    public final Typeface a() {
-        switch (this.a) {
-            case 12:
-                return gl.o1("fonts/rmedium.ttf");
-            case 13:
-                return gl.o1("fonts/rmediumitalic.ttf");
-            case 14:
-                return Typeface.create("serif", 1);
-            case 15:
-                return gl.o1("fonts/rcondensedbold.ttf");
-            case 16:
-                return gl.o1("fonts/rmono.ttf");
-            default:
-                return gl.o1("fonts/mw_bold.ttf");
+    /* JADX WARN: Multi-variable type inference failed */
+    public at7(Context context, int i, int i2, boolean z, atb atbVar) {
+        super(context);
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        this.h = true;
+        setWillNotDraw(false);
+        this.r = i2;
+        if (z) {
+            ImageView imageView = new ImageView(context);
+            this.d = imageView;
+            imageView.setFocusable(false);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            addView(imageView, vxe.d(48, 48.0f, (ue6.a0 ? 5 : 3) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
-    }
-
-    @Override // zqa
-    public final void b(Object obj, float f) {
-        ry7 ry7Var = (ry7) obj;
-        switch (this.a) {
-            case 6:
-                ry7Var.f = f;
-                if (!ry7Var.E || ry7Var.G) {
-                    ry7Var.c.setStrokeWidth(gl.S1(ry7Var.w, ry7Var.x, f));
-                    ry7Var.f();
-                }
-                ry7Var.invalidate();
-                break;
-            case 7:
-            default:
-                ry7Var.s = f;
-                ry7Var.f();
-                break;
-            case 8:
-                ry7Var.n = f;
-                if (!ry7Var.E || ry7Var.G) {
-                    ry7Var.f();
-                }
-                ry7Var.invalidate();
-                break;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        cub.X(textView, etb.G6, atbVar);
+        zo8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((ue6.a0 ? 5 : 3) | 16);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        boolean z2 = ue6.a0;
+        int i3 = (z2 ? 5 : 3) | 48;
+        if (z2) {
+            f = 80.0f;
+        } else {
+            f = z ? 64 : i;
         }
-    }
-
-    @Override // oq5
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        r69 y;
-        if (!z || z2 || (y = imageReceiver.y()) == null) {
-            return;
+        int i4 = (i2 - 70) / 2;
+        float f7 = i4 + 13;
+        if (z2) {
+            f2 = z ? 64 : i;
+        } else {
+            f2 = 80.0f;
         }
-        y.start();
+        addView(textView, vxe.d(-1, -2.0f, i3, f, f7, f2, 0.0f));
+        hn hnVar = new hn(context, false, false, false);
+        this.b = hnVar;
+        hnVar.b(0.55f, 320L, q53.h);
+        int i5 = etb.z6;
+        cub.U(hnVar, i5, atbVar);
+        hnVar.setTextSize(gl.M(13.0f));
+        hnVar.setGravity(ue6.a0 ? 5 : 3);
+        hnVar.setPadding(0, 0, 0, 0);
+        hnVar.setEllipsizeByGradient(true);
+        boolean z3 = ue6.a0;
+        int i6 = (z3 ? 5 : 3) | 48;
+        if (z3) {
+            f3 = 80.0f;
+        } else {
+            f3 = z ? 64 : i;
+        }
+        float f8 = (29 - (z ? 2 : 0)) + i4;
+        if (z3) {
+            f4 = z ? 64 : i;
+        } else {
+            f4 = 80.0f;
+        }
+        addView(hnVar, vxe.d(-1, -2.0f, i6, f3, f8, f4, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        cub.X(textView2, i5, atbVar);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(ue6.a0 ? 5 : 3);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setEllipsize(null);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setVisibility(8);
+        boolean z4 = ue6.a0;
+        int i7 = (z4 ? 5 : 3) | 48;
+        if (z4) {
+            f5 = 80.0f;
+        } else {
+            f5 = z ? 64 : i;
+        }
+        float f9 = (38 - (z ? 2 : 0)) + i4;
+        if (z4) {
+            f6 = z ? 64 : i;
+        } else {
+            f6 = 80.0f;
+        }
+        addView(textView2, vxe.d(-2, -2.0f, i7, f5, f9, f6, 0.0f));
+        zs7 zs7Var = new zs7(this, context, atbVar);
+        this.e = zs7Var;
+        int i8 = etb.M6;
+        int i9 = etb.N6;
+        int i10 = etb.d6;
+        zs7Var.d(i8, i9, i10, i10);
+        addView(zs7Var, vxe.d(37, 40.0f, (ue6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        zs7Var.setFocusable(false);
     }
 
-    @Override // ku7
-    public final String c(int i) {
-        return i == 0 ? ve6.M0(2131753784, null) : i == 1 ? ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(1, "Minutes", new Object[0])) : i == 2 ? ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(5, "Minutes", new Object[0])) : i == 3 ? ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(1, "Hours", new Object[0])) : i == 4 ? ve6.a0("AutoLockInTime", null, 2131753783, ve6.G(5, "Hours", new Object[0])) : "";
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, boolean z2, boolean z3, boolean z4) {
+        this.a.setText(charSequence);
+        ImageView imageView = this.d;
+        if (imageView != null) {
+            imageView.setImageResource(i);
+            cub.s(imageView, etb.J5, null, PorterDuff.Mode.MULTIPLY);
+        }
+        boolean z5 = this.s;
+        zs7 zs7Var = this.e;
+        zs7Var.b(i2, z, z5);
+        setMultiline(z2);
+        boolean z6 = this.n;
+        hn hnVar = this.b;
+        TextView textView = this.c;
+        if (z6) {
+            textView.setText(charSequence2);
+        } else {
+            hnVar.c(charSequence2, z4, true);
+        }
+        if (this.n) {
+            hnVar = textView;
+        }
+        hnVar.setVisibility(0);
+        zs7Var.setContentDescription(charSequence);
+        this.f = z3;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Long lambda$getNativePeerConnectionFactory$13;
-        lambda$getNativePeerConnectionFactory$13 = PeerConnectionFactory.lambda$getNativePeerConnectionFactory$13(j);
-        return lambda$getNativePeerConnectionFactory$13;
+    public Switch getCheckBox() {
+        return this.e;
     }
 
-    @Override // mw4
-    public final void d(Object obj, kw4 kw4Var, int[] iArr) {
-        fc8 fc8Var = (fc8) obj;
-        dp dpVar = fc8Var.e;
-        if (dpVar.q(kw4Var, new bc8(fc8Var, (byte) 1)) || fc8Var.d == null) {
-            byte b = fc8Var.E;
-            fc8Var.d = (b == 1 || b == 2 || b == 10 || !fc8Var.F) ? (ArrayList) dpVar.e : (ArrayList) dpVar.d;
-            FrameLayout frameLayout = fc8Var.w;
-            if (frameLayout != null) {
-                frameLayout.setVisibility(8);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.f) {
+            boolean z = ue6.a0;
+            ImageView imageView = this.d;
+            if (z) {
+                M = 0.0f;
+            } else {
+                M = gl.M(imageView != null ? 64.0f : 20.0f);
             }
-            tb9 tb9Var = fc8Var.r;
-            if (tb9Var != null && tb9Var.getEmptyView() == null) {
-                fc8Var.r.setEmptyView(fc8Var.x);
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ue6.a0) {
+                i = gl.M(imageView != null ? 64.0f : 20.0f);
+            } else {
+                i = 0;
             }
-            c30 c30Var = fc8Var.s;
-            if (c30Var != null) {
-                c30Var.f();
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, etb.j0);
+        }
+        if (this.h) {
+            int M2 = ue6.a0 ? gl.M(76.0f) : rw6.y(76.0f, getMeasuredWidth(), 1);
+            canvas.drawRect(M2, zo8.D(22.0f, getMeasuredHeight(), 2), M2 + 2, gl.M(22.0f) + r0, etb.j0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a.getText());
+        if (this.n) {
+            TextView textView = this.c;
+            if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                sb.append("\n");
+                sb.append(textView.getText());
             }
-            fc8Var.h = false;
+        } else {
+            hn hnVar = this.b;
+            if (hnVar != null && !TextUtils.isEmpty(hnVar.getText())) {
+                sb.append("\n");
+                sb.append(hnVar.getText());
+            }
+        }
+        accessibilityNodeInfo.setContentDescription(sb);
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.e.h);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.n) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(this.r), TLObject.FLAG_30));
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        switch (this.a) {
-            case 23:
-                PeerConnection.lambda$dispose$48(j);
-                break;
-            default:
-                PeerConnectionFactory.lambda$dispose$12(j);
-                break;
+    public void setAnimationsEnabled(boolean z) {
+        this.s = z;
+    }
+
+    public void setChecked(boolean z) {
+        this.e.c(z, true);
+    }
+
+    public void setDrawLine(boolean z) {
+        this.h = z;
+    }
+
+    public void setMultiline(boolean z) {
+        this.n = z;
+        hn hnVar = this.b;
+        TextView textView = this.c;
+        if (z) {
+            textView.setVisibility(0);
+            hnVar.setVisibility(8);
+            textView.setPadding(0, 0, 0, gl.M(14.0f));
+        } else {
+            textView.setVisibility(8);
+            hnVar.setVisibility(0);
+            hnVar.setPadding(0, 0, 0, 0);
         }
     }
 
-    @Override // yqa
-    public final float get(Object obj) {
-        ry7 ry7Var = (ry7) obj;
-        switch (this.a) {
-            case 5:
-                return ry7Var.f;
-            case 6:
-            default:
-                return ry7Var.s;
-            case 7:
-                return ry7Var.n;
+    public void setValue(CharSequence charSequence) {
+        if (this.n) {
+            this.c.setText(charSequence);
+        } else {
+            this.b.c(charSequence, true, true);
         }
     }
 
-    @Override // yl0
-    public final int l(ysb ysbVar, boolean z) {
-        Bitmap bitmap = w39.a;
-        return (((int) sw6.d(dnd.b[3], 255.0f, 100.0f, 0.5f)) << 24) | 16777215;
+    public int a(int i) {
+        return i;
     }
 
-    @Override // uv7
-    public final e8d q0(View view, e8d e8dVar) {
-        return e8d.b;
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        switch (this.a) {
-            case 2:
-                hdVar.dismiss();
-                break;
-            case 3:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new cwc());
-                    break;
-                }
-                break;
-            case 27:
-                hdVar.dismiss();
-                break;
-            default:
-                hdVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        PeerConnectionFactory.lambda$stopAecDump$11(j);
-    }
-
-    @Override // oq5
-    public final void L(ImageReceiver imageReceiver) {
-    }
-
-    @Override // xe3
-    public final void f(n19 n19Var) {
-    }
-
-    @Override // oq5
-    public final void B0(int i, Drawable drawable) {
+    public at7(Context context) {
+        this(context, 21, 70, false, null);
     }
 }

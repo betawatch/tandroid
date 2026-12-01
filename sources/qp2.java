@@ -2,7 +2,7 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class qp2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,17 +22,17 @@ public final /* synthetic */ class qp2 implements Runnable {
                 aq2Var.q1.d.f3.g1(1, aq2Var.K1.b);
                 aq2Var.h1.a(false, true);
                 aq2Var.p0 = true;
-                qs4 qs4Var = aq2Var.t1;
-                gl.u1(qs4Var.r);
-                qs4Var.r.clearFocus();
+                ps4 ps4Var = aq2Var.t1;
+                gl.u1(ps4Var.r);
+                ps4Var.r.clearFocus();
                 break;
             case 1:
                 aq2Var.s1.d.f3.g1(1, aq2Var.K1.b);
                 aq2Var.i1.a(false, true);
                 aq2Var.p0 = true;
-                qs4 qs4Var2 = aq2Var.u1;
-                gl.u1(qs4Var2.r);
-                qs4Var2.r.clearFocus();
+                ps4 ps4Var2 = aq2Var.u1;
+                gl.u1(ps4Var2.r);
+                ps4Var2.r.clearFocus();
                 break;
             default:
                 Bundle bundle = new Bundle();

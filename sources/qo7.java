@@ -3,10 +3,10 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class qo7 extends vra implements oo7, View.OnLayoutChangeListener {
-    public final c59 m0;
+public abstract class qo7 extends wra implements oo7, View.OnLayoutChangeListener {
+    public final e59 m0;
     public View n0;
     public po7 o0;
     public wx0 p0;
@@ -15,7 +15,7 @@ public abstract class qo7 extends vra implements oo7, View.OnLayoutChangeListene
 
     public qo7(Context context) {
         super(context, null);
-        this.m0 = new c59((byte) 3);
+        this.m0 = new e59((byte) 3);
     }
 
     public final void X() {
@@ -41,7 +41,7 @@ public abstract class qo7 extends vra implements oo7, View.OnLayoutChangeListene
         if (view != this.n0 || (po7Var = this.o0) == null || ((i81) po7Var).getListView() == null) {
             return;
         }
-        tb9 listView = ((i81) this.o0).getListView();
+        ub9 listView = ((i81) this.o0).getListView();
         if (this.o0.getTop() == this.q0) {
             iArr[1] = i4;
             listView.scrollBy(0, i4);
@@ -53,7 +53,7 @@ public abstract class qo7 extends vra implements oo7, View.OnLayoutChangeListene
         return view.isAttachedToWindow() && i == 2;
     }
 
-    @Override // vra, android.view.ViewGroup, android.view.View
+    @Override // wra, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.r0 = true;
@@ -63,7 +63,7 @@ public abstract class qo7 extends vra implements oo7, View.OnLayoutChangeListene
         }
     }
 
-    @Override // vra, android.view.ViewGroup, android.view.View
+    @Override // wra, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.r0 = false;
@@ -111,10 +111,10 @@ public abstract class qo7 extends vra implements oo7, View.OnLayoutChangeListene
             this.p0.onNestedScroll(view, 0, 0, i, i2);
             return;
         }
-        tb9 listView = ((i81) this.o0).getListView();
-        int K0 = ((b86) listView.getLayoutManager()).K0();
+        ub9 listView = ((i81) this.o0).getListView();
+        int K0 = ((a86) listView.getLayoutManager()).K0();
         if (K0 != -1) {
-            yc9 L = listView.L(K0);
+            zc9 L = listView.L(K0);
             int top2 = L != null ? L.a.getTop() : -1;
             int paddingTop = listView.getPaddingTop();
             if (top2 == paddingTop && K0 == 0) {

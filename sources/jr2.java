@@ -2,9 +2,9 @@
 
 import java.util.UUID;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jr2 implements rt4 {
+public final /* synthetic */ class jr2 implements qt4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class jr2 implements rt4 {
         this.b = obj;
     }
 
-    @Override // rt4
+    @Override // qt4
     public final Object invoke() {
         byte b = this.a;
         Object obj = this.b;
@@ -23,9 +23,9 @@ public final /* synthetic */ class jr2 implements rt4 {
                 return null;
             case 1:
                 ((kl4) obj).a.await();
-                return jec.a;
+                return lec.a;
             default:
-                ((yhc) obj).getClass();
+                ((bic) obj).getClass();
                 UUID randomUUID = UUID.randomUUID();
                 randomUUID.getClass();
                 String uuid = randomUUID.toString();

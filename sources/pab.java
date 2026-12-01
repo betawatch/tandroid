@@ -1,27 +1,24 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class pab extends TL_stories.StoryItem {
-    public final qab a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class pab implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ vhc b;
+    public final /* synthetic */ ebb c;
 
-    public pab(qab qabVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
-        this.a = qabVar;
-        this.dialogId = j;
-        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
-        this.media = messageMedia;
-        TLRPC.Document document = messageMedia.document;
-        if (document != null) {
-            document.date = botpreviewmedia.date;
-            return;
-        }
-        TLRPC.Photo photo = messageMedia.photo;
-        if (photo != null) {
-            photo.date = botpreviewmedia.date;
-        }
+    public pab(ebb ebbVar, long j, vhc vhcVar) {
+        this.c = ebbVar;
+        this.a = j;
+        this.b = vhcVar;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        gl.d3(new r59((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
     }
 }

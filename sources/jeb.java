@@ -1,55 +1,123 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jeb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ teb b;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ jeb(teb tebVar, byte b) {
-        this.a = b;
-        this.b = tebVar;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class jeb extends ja {
+    public byte c;
+    public BitmapDrawable d;
+    public CharSequence e;
+    public CharSequence f;
+    public TLRPC.User g;
+    public TLRPC.Chat h;
+    public byte i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public int p;
+    public byte q;
+
+    public jeb(int i, boolean z) {
+        super(i, z);
+        this.p = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        teb tebVar = this.b;
-        switch (b) {
-            case 0:
-                tebVar.V = false;
-                break;
-            case 1:
-                yeb yebVar = tebVar.a0;
-                h31.h(yebVar.c);
-                super/*yx0*/.dismiss();
-                break;
-            case 2:
-                tebVar.w.setLoading(false);
-                yeb yebVar2 = tebVar.a0;
-                yebVar2.A0();
-                yebVar2.h1.E(0);
-                break;
-            case 3:
-                yeb yebVar3 = tebVar.a0;
-                yebVar3.C1 = 6;
-                yebVar3.h1.E(1);
-                break;
-            case 4:
-                tebVar.n.g(2);
-                tebVar.f.forceLayout();
-                tebVar.k();
-                break;
-            default:
-                int i = tebVar.a;
-                yeb yebVar4 = tebVar.a0;
-                if (i != 0) {
-                    yebVar4.onBackPressed();
-                    break;
-                } else {
-                    yebVar4.dismiss();
-                    break;
-                }
+    /* JADX WARN: Multi-variable type inference failed */
+    public static jeb b(String str, CharSequence charSequence, int i) {
+        jeb jebVar = new jeb(9, false);
+        jebVar.e = str;
+        jebVar.f = charSequence;
+        jebVar.q = i;
+        return jebVar;
+    }
+
+    public static jeb c() {
+        return new jeb(0, false);
+    }
+
+    public static jeb d() {
+        jeb jebVar = new jeb(-1, false);
+        jebVar.o = -1;
+        return jebVar;
+    }
+
+    public static jeb e() {
+        return new jeb(1, false);
+    }
+
+    public static jeb f() {
+        return new jeb(2, false);
+    }
+
+    public static jeb g(CharSequence charSequence) {
+        jeb jebVar = new jeb(6, false);
+        jebVar.e = charSequence;
+        return jebVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static jeb h(int i, int i2, boolean z) {
+        jeb jebVar = new jeb(3, false);
+        jebVar.i = i;
+        jebVar.k = z;
+        jebVar.j = i2;
+        return jebVar;
+    }
+
+    public static jeb i(TLRPC.User user, boolean z, boolean z2) {
+        jeb jebVar = new jeb(3, true);
+        jebVar.g = user;
+        jebVar.k = z;
+        jebVar.l = z2;
+        return jebVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || jeb.class != obj.getClass()) {
+            return false;
+        }
+        jeb jebVar = (jeb) obj;
+        int i = this.a;
+        if (i != jebVar.a) {
+            return false;
+        }
+        if (i == -1 && (this.o != jebVar.o || this.p != jebVar.p)) {
+            return false;
+        }
+        if (i == 3 && (this.g != jebVar.g || this.h != jebVar.h || this.i != jebVar.i || this.j != jebVar.j || this.k != jebVar.k || this.m != jebVar.m || this.n != jebVar.n)) {
+            return false;
+        }
+        if (i == 0 && this.c != jebVar.c) {
+            return false;
+        }
+        if (i == 2 && !TextUtils.equals(this.e, jebVar.e)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.e, jebVar.e)) {
+            return false;
+        }
+        int i2 = this.a;
+        if ((i2 == 4 || i2 == 11) && !(TextUtils.equals(this.e, jebVar.e) && TextUtils.equals(this.f, jebVar.f))) {
+            return false;
+        }
+        if (this.a == 6 && (!TextUtils.equals(this.e, jebVar.e) || this.c != jebVar.c)) {
+            return false;
+        }
+        if (this.a == 7 && (this.c != jebVar.c || !TextUtils.equals(this.e, jebVar.e) || this.k != jebVar.k)) {
+            return false;
+        }
+        if (this.a != 9 || (this.q == jebVar.q && this.d == jebVar.d && TextUtils.equals(this.e, jebVar.e) && TextUtils.equals(this.f, jebVar.f))) {
+            return this.a != 10 || this.q == jebVar.q;
+        }
+        return false;
     }
 }

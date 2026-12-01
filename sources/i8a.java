@@ -1,29 +1,42 @@
 // default package
 
+import android.content.Context;
 import android.text.TextUtils;
-import j$.util.Objects;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class i8a {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+public final class i8a extends x0a {
+    public ko9 f;
+    public final /* synthetic */ v8a h;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && i8a.class == obj.getClass()) {
-                i8a i8aVar = (i8a) obj;
-                boolean z = (TextUtils.isEmpty(this.c) && TextUtils.isEmpty(i8aVar.c)) || Objects.equals(this.c, i8aVar.c);
-                if (this.a != i8aVar.a || this.b != i8aVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i8a(v8a v8aVar, Context context, d73 d73Var) {
+        super(context, 13.0f, d73Var);
+        this.h = v8aVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override // x0a
+    public final void a(String str) {
+        ko9 ko9Var = this.f;
+        if (ko9Var != null) {
+            gl.r(ko9Var);
+        }
+        this.f = new ko9(this, str, (byte) 28);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        ko9 ko9Var2 = this.f;
+        if (isEmpty) {
+            ko9Var2.run();
+        } else {
+            gl.e3(ko9Var2, 300L);
+        }
+        if (this.f != null) {
+            v8a v8aVar = this.h;
+            if (v8aVar.R) {
+                return;
+            }
+            v8aVar.R = true;
+            v8aVar.x.E();
+            v8aVar.y.g1(0, -v8aVar.r.getPaddingTop());
+        }
     }
 }

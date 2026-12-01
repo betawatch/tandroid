@@ -2,7 +2,7 @@
 
 import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yh3 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -19,21 +19,21 @@ public final /* synthetic */ class yh3 implements DialogInterface.OnDismissListe
         yk3 yk3Var = this.b;
         switch (b) {
             case 0:
-                yk3Var.W3();
+                yk3Var.X3();
                 break;
             case 1:
                 if (yk3Var.Y3 != null) {
                     yk3Var.getMessagesController().v4(0L, yk3Var.Y3);
                     yk3Var.Y3 = null;
-                    yk3Var.f5();
+                    yk3Var.g5();
                     break;
                 }
                 break;
             case 2:
-                yk3Var.z3(true);
+                yk3Var.A3(true);
                 break;
             default:
-                yk3Var.z3(true);
+                yk3Var.A3(true);
                 break;
         }
     }

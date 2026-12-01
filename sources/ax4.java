@@ -1,75 +1,202 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ax4 {
-    public static final ax4 h = new ax4(4201, TLObject.FLAG_12, 1);
-    public static final ax4 i = new ax4(1033, 1024, 1);
-    public static final ax4 j = new ax4(67, 64, 1);
-    public static final ax4 k = new ax4(19, 16, 1);
-    public static final ax4 l = new ax4(nr7.H4, 256, 0);
-    public static final ax4 m = new ax4(nr7.X4, 256, 1);
-    public final int[] a;
+    public final zw4 a;
     public final int[] b;
-    public final bx4 c;
-    public final bx4 d;
-    public final short e;
-    public final short f;
-    public final boolean g;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ax4(int i2, int i3, int i4) {
-        this.f = i2;
-        this.e = i3;
-        this.g = i4;
-        this.a = new int[i3];
-        this.b = new int[i3];
-        int i5 = 1;
-        for (int i6 = 0; i6 < i3; i6++) {
-            this.a[i6] = i5;
-            i5 <<= 1;
-            if (i5 >= i3) {
-                i5 = (i5 ^ i2) & (i3 - 1);
-            }
+    public ax4(zw4 zw4Var, int[] iArr) {
+        if (iArr.length == 0) {
+            af8.d();
+            throw null;
         }
-        for (int i7 = 0; i7 < i3 - 1; i7++) {
-            this.b[this.a[i7]] = i7;
+        this.a = zw4Var;
+        int length = iArr.length;
+        int i = 1;
+        if (length <= 1 || iArr[0] != 0) {
+            this.b = iArr;
+            return;
         }
-        this.c = new bx4(this, new int[]{0});
-        this.d = new bx4(this, new int[]{1});
+        while (i < length && iArr[i] == 0) {
+            i++;
+        }
+        if (i == length) {
+            this.b = new int[]{0};
+            return;
+        }
+        int i2 = length - i;
+        int[] iArr2 = new int[i2];
+        this.b = iArr2;
+        System.arraycopy(iArr, i, iArr2, 0, i2);
     }
 
-    public final bx4 a(int i2, int i3) {
-        if (i2 < 0) {
-            ze8.d();
+    public final ax4 a(ax4 ax4Var) {
+        zw4 zw4Var = ax4Var.a;
+        zw4 zw4Var2 = this.a;
+        if (!zw4Var2.equals(zw4Var)) {
+            te6.i("GenericGFPolys do not have same GenericGF field");
             return null;
         }
-        if (i3 == 0) {
-            return this.c;
+        if (e()) {
+            return ax4Var;
         }
-        int[] iArr = new int[i2 + 1];
-        iArr[0] = i3;
-        return new bx4(this, iArr);
+        if (ax4Var.e()) {
+            return this;
+        }
+        int[] iArr = ax4Var.b;
+        int[] iArr2 = this.b;
+        if (iArr2.length > iArr.length) {
+            iArr = iArr2;
+            iArr2 = iArr;
+        }
+        int[] iArr3 = new int[iArr.length];
+        int length = iArr.length - iArr2.length;
+        System.arraycopy(iArr, 0, iArr3, 0, length);
+        for (int i = length; i < iArr.length; i++) {
+            iArr3[i] = iArr2[i - length] ^ iArr[i];
+        }
+        return new ax4(zw4Var2, iArr3);
     }
 
-    public final int b(int i2) {
-        if (i2 == 0) {
-            throw new ArithmeticException();
-        }
-        return this.a[(this.e - this.b[i2]) - 1];
-    }
-
-    public final int c(int i2, int i3) {
-        if (i2 == 0 || i3 == 0) {
-            return 0;
+    public final int b(int i) {
+        if (i == 0) {
+            return c(0);
         }
         int[] iArr = this.b;
-        return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
+        if (i != 1) {
+            int i2 = iArr[0];
+            int length = iArr.length;
+            for (int i3 = 1; i3 < length; i3++) {
+                i2 = this.a.c(i, i2) ^ iArr[i3];
+            }
+            return i2;
+        }
+        int i4 = 0;
+        for (int i5 : iArr) {
+            zw4 zw4Var = zw4.h;
+            i4 ^= i5;
+        }
+        return i4;
+    }
+
+    public final int c(int i) {
+        return this.b[(r1.length - 1) - i];
+    }
+
+    public final int d() {
+        return this.b.length - 1;
+    }
+
+    public final boolean e() {
+        return this.b[0] == 0;
+    }
+
+    public final ax4 f(int i) {
+        zw4 zw4Var = this.a;
+        if (i == 0) {
+            return zw4Var.c;
+        }
+        if (i == 1) {
+            return this;
+        }
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = new int[length];
+        for (int i2 = 0; i2 < length; i2++) {
+            iArr2[i2] = zw4Var.c(iArr[i2], i);
+        }
+        return new ax4(zw4Var, iArr2);
+    }
+
+    public final ax4 g(ax4 ax4Var) {
+        zw4 zw4Var = ax4Var.a;
+        zw4 zw4Var2 = this.a;
+        if (!zw4Var2.equals(zw4Var)) {
+            te6.i("GenericGFPolys do not have same GenericGF field");
+            return null;
+        }
+        if (e() || ax4Var.e()) {
+            return zw4Var2.c;
+        }
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = ax4Var.b;
+        int length2 = iArr2.length;
+        int[] iArr3 = new int[(length + length2) - 1];
+        for (int i = 0; i < length; i++) {
+            int i2 = iArr[i];
+            for (int i3 = 0; i3 < length2; i3++) {
+                int i4 = i + i3;
+                iArr3[i4] = iArr3[i4] ^ zw4Var2.c(i2, iArr2[i3]);
+            }
+        }
+        return new ax4(zw4Var2, iArr3);
+    }
+
+    public final ax4 h(int i, int i2) {
+        if (i < 0) {
+            af8.d();
+            return null;
+        }
+        zw4 zw4Var = this.a;
+        if (i2 == 0) {
+            return zw4Var.c;
+        }
+        int[] iArr = this.b;
+        int length = iArr.length;
+        int[] iArr2 = new int[i + length];
+        for (int i3 = 0; i3 < length; i3++) {
+            iArr2[i3] = zw4Var.c(iArr[i3], i2);
+        }
+        return new ax4(zw4Var, iArr2);
     }
 
     public final String toString() {
-        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
+        if (e()) {
+            return "0";
+        }
+        StringBuilder sb = new StringBuilder(d() << 3);
+        for (int d = d(); d >= 0; d--) {
+            int c = c(d);
+            if (c != 0) {
+                if (c < 0) {
+                    if (d == d()) {
+                        sb.append("-");
+                    } else {
+                        sb.append(" - ");
+                    }
+                    c = -c;
+                } else if (sb.length() > 0) {
+                    sb.append(" + ");
+                }
+                if (d == 0 || c != 1) {
+                    zw4 zw4Var = this.a;
+                    if (c == 0) {
+                        zw4Var.getClass();
+                        af8.d();
+                        return null;
+                    }
+                    int i = zw4Var.b[c];
+                    if (i == 0) {
+                        sb.append('1');
+                    } else if (i == 1) {
+                        sb.append('a');
+                    } else {
+                        sb.append("a^");
+                        sb.append(i);
+                    }
+                }
+                if (d != 0) {
+                    if (d == 1) {
+                        sb.append('x');
+                    } else {
+                        sb.append("x^");
+                        sb.append(d);
+                    }
+                }
+            }
+        }
+        return sb.toString();
     }
 }

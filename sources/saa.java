@@ -1,36 +1,38 @@
 // default package
 
-import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class saa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nca b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ List d;
+    public final /* synthetic */ oca b;
+    public final /* synthetic */ TLRPC.Message c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ saa(nca ncaVar, String str, List list, byte b) {
+    public /* synthetic */ saa(oca ocaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = ncaVar;
-        this.c = str;
-        this.d = list;
+        this.b = ocaVar;
+        this.c = message;
+        this.d = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        nca ncaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        oca ocaVar = this.b;
         switch (b) {
             case 0:
-                ncaVar.r.remove(str);
-                list.remove(str);
+                message.send_state = 2;
+                ocaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                ocaVar.c0(message.id);
+                ocaVar.h0(message.id, i != 0);
                 break;
             default:
-                ncaVar.r.remove(str);
-                list.remove(str);
+                message.send_state = 0;
+                ocaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 break;
         }
     }

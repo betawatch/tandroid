@@ -17,18 +17,18 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class dx0 implements gv0 {
     public boolean a;
     public final /* synthetic */ Context b;
-    public final /* synthetic */ ysb c;
+    public final /* synthetic */ atb c;
     public final /* synthetic */ ix0 d;
 
-    public dx0(ix0 ix0Var, Context context, ysb ysbVar) {
+    public dx0(ix0 ix0Var, Context context, atb atbVar) {
         this.d = ix0Var;
         this.b = context;
-        this.c = ysbVar;
+        this.c = atbVar;
     }
 
     @Override // gv0
@@ -46,9 +46,9 @@ public final class dx0 implements gv0 {
     public final void a() {
         ix0 ix0Var = this.d;
         TLRPC.User X1 = fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J));
-        u07 u07Var = new u07((byte) 10, false);
-        u07Var.b = new bx0(this, (byte) 0);
-        h31 V = new p31(ix0Var.r0, ix0Var.G).V(Arrays.asList(X1), gl.T2(ve6.a0(null, null, 2131753072, ogc.r(X1))), null, u07Var);
+        t07 t07Var = new t07((byte) 10, false);
+        t07Var.b = new bx0(this, (byte) 0);
+        h31 V = new p31(ix0Var.r0, ix0Var.G).V(Arrays.asList(X1), gl.T2(ue6.a0(null, null, 2131753072, rgc.r(X1))), null, t07Var);
         V.j = 5000;
         V.k(true);
     }
@@ -73,7 +73,7 @@ public final class dx0 implements gv0 {
     @Override // gv0
     public final void d(TLRPC.Document document) {
         ix0 ix0Var = this.d;
-        new p31(ix0Var.r0, ix0Var.G).q(document, ve6.M0(2131753060, null)).k(true);
+        new p31(ix0Var.r0, ix0Var.G).q(document, ue6.M0(2131753060, null)).k(true);
     }
 
     @Override // gv0
@@ -95,7 +95,7 @@ public final class dx0 implements gv0 {
     public final void f(ArrayList arrayList) {
         int size = arrayList.size();
         ix0 ix0Var = this.d;
-        new p31(ix0Var.r0, ix0Var.G).Q(R.raw.forward, 36, gl.T2(size == 1 ? ve6.a0(null, null, 2131752946, fg7.s1(ix0Var.I).A1(((Long) arrayList.get(0)).longValue(), false)) : ve6.G(arrayList.size(), "BotSharedToMany", new Object[0]))).k(true);
+        new p31(ix0Var.r0, ix0Var.G).Q(R.raw.forward, 36, gl.T2(size == 1 ? ue6.a0(null, null, 2131752946, fg7.s1(ix0Var.I).A1(((Long) arrayList.get(0)).longValue(), false)) : ue6.G(arrayList.size(), "BotSharedToMany", new Object[0]))).k(true);
     }
 
     @Override // gv0
@@ -118,7 +118,7 @@ public final class dx0 implements gv0 {
         if (ix0Var.o()) {
             return false;
         }
-        return ov6.d0(ix0Var.I).l(ix0Var.J) || fg7.s1(ix0Var.I).T3.contains(Long.valueOf(ix0Var.J));
+        return nv6.d0(ix0Var.I).l(ix0Var.J) || fg7.s1(ix0Var.I).T3.contains(Long.valueOf(ix0Var.J));
     }
 
     @Override // gv0
@@ -194,7 +194,7 @@ public final class dx0 implements gv0 {
             gl.u1(hx0Var);
             hd hdVar = new hd(3, null, ix0Var.getContext());
             hdVar.q(150L);
-            i2b.v(ix0Var.I, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new tc(hdVar, (byte) 3), new y0(this, str, (byte) 7));
+            j2b.v(ix0Var.I, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new tc(hdVar, (byte) 3), new y0(this, str, (byte) 7));
             return;
         }
         if (tLObject instanceof TLRPC.PaymentForm) {
@@ -207,11 +207,11 @@ public final class dx0 implements gv0 {
         if (pVar != null) {
             zw0Var.d(zw0Var.getTopActionBarOffsetY() + (-zw0Var.getOffsetY()));
             gl.u1(hx0Var);
-            sy7 sy7Var = new sy7(this.b);
-            sy7Var.show();
-            pVar.a1 = new he(this, sy7Var, str, b);
+            ty7 ty7Var = new ty7(this.b);
+            ty7Var.show();
+            pVar.a1 = new he(this, ty7Var, str, b);
             pVar.Z0 = this.c;
-            sy7Var.c(pVar);
+            ty7Var.c(pVar);
         }
     }
 
@@ -298,7 +298,7 @@ public final class dx0 implements gv0 {
             if (activity instanceof LaunchActivity) {
                 e lastFragment = ((LaunchActivity) activity).N().getLastFragment();
                 if (lastFragment instanceof ov1) {
-                    ((ov1) lastFragment).a0.setFieldText("@" + ogc.p(user) + " " + str);
+                    ((ov1) lastFragment).a0.setFieldText("@" + rgc.p(user) + " " + str);
                     ix0Var.m(false);
                     return;
                 }
@@ -317,33 +317,33 @@ public final class dx0 implements gv0 {
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
         yk3 yk3Var = new yk3(bundle);
         gl.u1(ix0Var.f);
-        sy7 sy7Var = new sy7(this.b);
-        yk3Var.E2 = new nt((Object) this, (Object) user, (Object) sy7Var, str, (byte) 2);
-        sy7Var.show();
-        sy7Var.c(yk3Var);
+        ty7 ty7Var = new ty7(this.b);
+        yk3Var.E2 = new nt((Object) this, (Object) user, (Object) ty7Var, str, (byte) 2);
+        ty7Var.show();
+        ty7Var.c(yk3Var);
     }
 
     @Override // gv0
     public final void w(boolean z) {
         ix0 ix0Var = this.d;
-        ysb ysbVar = ix0Var.G;
+        atb atbVar = ix0Var.G;
         FrameLayout frameLayout = ix0Var.r0;
         TLRPC.User X1 = fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J));
         byte b = 1;
         if (z) {
-            u07 u07Var = new u07((byte) 10, false);
-            ve6.M0(2131743532, null);
-            u07Var.b = new bx0(this, b);
-            h31 V = new p31(frameLayout, ysbVar).V(Arrays.asList(X1), gl.T2(ve6.a0(null, null, 2131753030, ogc.r(X1))), null, u07Var);
+            t07 t07Var = new t07((byte) 10, false);
+            ue6.M0(2131743530, null);
+            t07Var.b = new bx0(this, b);
+            h31 V = new p31(frameLayout, atbVar).V(Arrays.asList(X1), gl.T2(ue6.a0(null, null, 2131753030, rgc.r(X1))), null, t07Var);
             V.j = 5000;
             V.k(true);
             return;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        sw6.t(null, null, 2131753032, new Object[]{ogc.r(X1)}, spannableStringBuilder);
+        rw6.t(null, null, 2131753032, new Object[]{rgc.r(X1)}, spannableStringBuilder);
         spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) gl.E2(gl.j2(ve6.M0(2131753031, null), new bx0(this, (byte) 2)), true));
-        h31 P = new p31(frameLayout, ysbVar).P(R.raw.error, spannableStringBuilder);
+        spannableStringBuilder.append((CharSequence) gl.E2(gl.j2(ue6.M0(2131753031, null), new bx0(this, (byte) 2)), true));
+        h31 P = new p31(frameLayout, atbVar).P(R.raw.error, spannableStringBuilder);
         P.j = 5000;
         P.k(true);
     }

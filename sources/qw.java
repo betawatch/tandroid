@@ -11,9 +11,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class qw extends vra implements qy0 {
+public final class qw extends wra implements qy0 {
     public final Paint m0;
     public final Paint n0;
     public final Paint o0;
@@ -47,7 +47,7 @@ public final class qw extends vra implements qy0 {
     /* JADX WARN: Type inference failed for: r20v0 */
     /* JADX WARN: Type inference failed for: r20v1 */
     /* JADX WARN: Type inference failed for: r20v3 */
-    @Override // vra, android.view.ViewGroup, android.view.View
+    @Override // wra, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         boolean z;
         int i;
@@ -90,7 +90,7 @@ public final class qw extends vra implements qy0 {
             i = 0;
             z = z2;
             f = 0.0f;
-            paint2.setShadowLayer(gl.M(18.0f), 0.0f, -gl.M(3.0f), ctb.p1(min * 0.26f, -16777216));
+            paint2.setShadowLayer(gl.M(18.0f), 0.0f, -gl.M(3.0f), etb.p1(min * 0.26f, -16777216));
             canvas.drawRoundRect(rectF, M2, M2, paint2);
         } else {
             z = z2;
@@ -118,7 +118,7 @@ public final class qw extends vra implements qy0 {
             canvas.save();
             float V12 = gl.V1(d, gl.M(20.0f) + y + 1, i);
             canvas.translate(0.0f, V12);
-            oVar.i0.a(mm9.v(20.0f, y, 1) - V12, d, canvas, true);
+            oVar.i0.a(nm9.v(20.0f, y, 1) - V12, d, canvas, true);
             canvas.restore();
         }
         canvas.translate(0.0f, -max);
@@ -127,7 +127,7 @@ public final class qw extends vra implements qy0 {
         }
         canvas.translate(0.0f, max);
         if (d < 1.0f) {
-            int f4 = yn2.f(d, ctb.p1(0.15f, gl.B(rwVar.v()) < 0.721f ? -1 : -16777216), -16777216);
+            int f4 = yn2.f(d, etb.p1(0.15f, gl.B(rwVar.v()) < 0.721f ? -1 : -16777216), -16777216);
             Paint paint4 = this.p0;
             paint4.setColor(f4);
             paint4.setAlpha((int) (paint4.getAlpha() * f3));
@@ -183,9 +183,9 @@ public final class qw extends vra implements qy0 {
             }
         }
         if (f != 0.0f || f2 != 0.0f) {
-            erb erbVar = oVar.Q0;
-            gl.r(erbVar.f0);
-            erbVar.z = false;
+            grb grbVar = oVar.Q0;
+            gl.r(grbVar.f0);
+            grbVar.z = false;
         }
         this.w0 = true;
         return onNestedPreFling;
@@ -207,9 +207,9 @@ public final class qw extends vra implements qy0 {
         if (i == 0 && i2 == 0) {
             return;
         }
-        erb erbVar = oVar.Q0;
-        gl.r(erbVar.f0);
-        erbVar.z = false;
+        grb grbVar = oVar.Q0;
+        gl.r(grbVar.f0);
+        grbVar.z = false;
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent
@@ -253,7 +253,7 @@ public final class qw extends vra implements qy0 {
         paint.setAlpha((int) ((1.0f - rwVar.J) * min * f3 * 96.0f));
         canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         float V1 = gl.V1(f, gl.M(16.0f), gl.M(18.0f));
-        int w0 = ctb.w0(null, ctb.d6, false);
+        int w0 = etb.w0(null, etb.d6, false);
         Paint paint2 = this.o0;
         paint2.setColor(w0);
         this.v0.rewind();

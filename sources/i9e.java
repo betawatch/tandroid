@@ -1,18 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class i9e implements gv7 {
-    public static final i9e a = new i9e();
-    public static final qc4 b = new qc4("confidence", m00.n(nsb.p(tid.class, new mhd(1))));
-    public static final qc4 c = new qc4("languageCode", m00.n(nsb.p(tid.class, new mhd(2))));
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        nwe nweVar = (nwe) obj;
-        hv7 hv7Var = (hv7) obj2;
-        nweVar.getClass();
-        hv7Var.a(b, null);
-        hv7Var.a(c, nweVar.a);
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class i9e extends AsyncTask {
+    public static final oh6 c = new oh6("FetchBitmapTask", null);
+    public final gse a;
+    public final dn2 b;
+
+    public i9e(Context context, int i, int i2, dn2 dn2Var) {
+        gse gseVar;
+        this.b = dn2Var;
+        Context applicationContext = context.getApplicationContext();
+        dgd dgdVar = new dgd(this);
+        oh6 oh6Var = fhd.a;
+        try {
+            aid b = fhd.b(applicationContext.getApplicationContext());
+            jv7 jv7Var = new jv7(applicationContext.getApplicationContext());
+            Parcel T = b.T(b.R(), 8);
+            int readInt = T.readInt();
+            T.recycle();
+            gseVar = readInt >= 233700000 ? b.d0(jv7Var, new jv7(this), dgdVar, i, i2) : b.c0(new jv7(this), dgdVar, i, i2);
+        } catch (RemoteException | lk7 e) {
+            fhd.a.a(e, "Unable to call %s on %s.", "newFetchBitmapTaskImpl", aid.class.getSimpleName());
+            gseVar = null;
+        }
+        this.a = gseVar;
+    }
+
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Uri uri;
+        gse gseVar;
+        Uri[] uriArr = (Uri[]) objArr;
+        if (uriArr.length == 1 && (uri = uriArr[0]) != null && (gseVar = this.a) != null) {
+            try {
+                mge mgeVar = (mge) gseVar;
+                Parcel R = mgeVar.R();
+                tqd.c(R, uri);
+                Parcel T = mgeVar.T(R, 1);
+                Bitmap bitmap = (Bitmap) tqd.a(T, Bitmap.CREATOR);
+                T.recycle();
+                return bitmap;
+            } catch (RemoteException e) {
+                c.a(e, "Unable to call %s on %s.", "doFetch", gse.class.getSimpleName());
+            }
+        }
+        return null;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        dn2 dn2Var = this.b;
+        if (dn2Var != null) {
+            jfd jfdVar = (jfd) dn2Var.f;
+            if (jfdVar != null) {
+                jfdVar.c(bitmap);
+            }
+            dn2Var.e = null;
+        }
     }
 }

@@ -19,10 +19,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class xu extends FrameLayout implements drb {
-    public final yl5 a;
+public final class xu extends FrameLayout implements frb {
+    public final xl5 a;
     public final cx b;
     public Drawable c;
     public aw d;
@@ -36,15 +36,15 @@ public final class xu extends FrameLayout implements drb {
     public int x;
     public TL_iv.pageBlockMap y;
 
-    public xu(Activity activity, yl5 yl5Var, cx cxVar) {
+    public xu(Activity activity, xl5 xl5Var, cx cxVar) {
         super(activity);
-        this.a = yl5Var;
+        this.a = xl5Var;
         this.b = cxVar;
         setWillNotDraw(false);
         this.f = new ImageReceiver(this);
     }
 
-    @Override // drb
+    @Override // frb
     public final void k(ArrayList arrayList) {
         aw awVar = this.d;
         if (awVar != null) {
@@ -87,15 +87,15 @@ public final class xu extends FrameLayout implements drb {
         if (this.y == null) {
             return;
         }
-        Paint paint = ctb.S1;
-        int i = ctb.gf;
-        yl5 yl5Var = this.a;
-        ((o) yl5Var).getClass();
-        paint.setColor(ctb.u0(i));
+        Paint paint = etb.S1;
+        int i = etb.gf;
+        xl5 xl5Var = this.a;
+        ((o) xl5Var).getClass();
+        paint.setColor(etb.u0(i));
         ImageReceiver imageReceiver = this.f;
-        canvas.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), ctb.S1);
+        canvas.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), etb.S1);
         float r = imageReceiver.r();
-        Drawable[] drawableArr = ctb.S4;
+        Drawable[] drawableArr = etb.S4;
         int i2 = 0;
         int intrinsicWidth = (int) (r - (drawableArr[0].getIntrinsicWidth() / 2));
         int s = (int) (imageReceiver.s() - (drawableArr[0].getIntrinsicHeight() / 2));
@@ -120,7 +120,7 @@ public final class xu extends FrameLayout implements drb {
         if (this.d != null) {
             canvas.save();
             canvas.translate(this.n, this.r);
-            o.s(yl5Var, canvas, this, 0);
+            o.s(xl5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
             i2 = 1;
@@ -128,18 +128,18 @@ public final class xu extends FrameLayout implements drb {
         if (this.e != null) {
             canvas.save();
             canvas.translate(this.n, this.r + this.s);
-            o.s(yl5Var, canvas, this, i2);
+            o.s(xl5Var, canvas, this, i2);
             this.e.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, yl5Var, this.y, getMeasuredHeight());
+        o.r(canvas, xl5Var, this.y, getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ve6.M0(2131748436, null));
+        StringBuilder sb = new StringBuilder(ue6.M0(2131748436, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -160,7 +160,7 @@ public final class xu extends FrameLayout implements drb {
             if (pageblockmap.level > 0) {
                 i4 = gl.M(18.0f) + gl.M(r0 * 14);
                 this.n = i4;
-                i5 = yo8.B(18.0f, i4, size);
+                i5 = zo8.B(18.0f, i4, size);
                 M = i5;
             } else {
                 this.n = gl.M(18.0f);
@@ -194,12 +194,12 @@ public final class xu extends FrameLayout implements drb {
             String f0 = gl.f0(i8, d, d2, (int) (f2 / f4), (int) (f3 / f4), true, 15, -1);
             TLRPC.GeoPoint geoPoint2 = this.y.geo;
             float f5 = gl.p;
-            b3d b = b3d.b(geoPoint2, (int) (f2 / f5), (int) (f3 / f5), 15, Math.min(2, (int) Math.ceil(f5)));
+            c3d b = c3d.b(geoPoint2, (int) (f2 / f5), (int) (f3 / f5), 15, Math.min(2, (int) Math.ceil(f5)));
             int i9 = fg7.s1(i8).f3;
             this.x = i9;
             cx cxVar = this.b;
             if (i9 == 2) {
-                imageReceiver.d0(jq5.p(b), null, null, null, cxVar != null ? cxVar.F : null, 0);
+                imageReceiver.d0(iq5.p(b), null, null, null, cxVar != null ? cxVar.F : null, 0);
             } else {
                 imageReceiver.e0(f0, null, null, null, 0L);
             }
@@ -211,14 +211,14 @@ public final class xu extends FrameLayout implements drb {
             if (m != null) {
                 int height = this.d.d.getHeight() + gl.M(4.0f);
                 this.s = height;
-                i6 = mm9.v(4.0f, height, i6);
+                i6 = nm9.v(4.0f, height, i6);
                 aw awVar = this.d;
                 awVar.s = this.n;
                 awVar.w = this.r;
             }
             int i10 = i6;
             TL_iv.pageBlockMap pageblockmap5 = this.y;
-            aw n = o.n(this.a, this, null, pageblockmap5.caption.credit, M, 0, pageblockmap5, (cxVar == null || !cxVar.H) ? Layout.Alignment.ALIGN_NORMAL : m5b.a(), 0, this.b);
+            aw n = o.n(this.a, this, null, pageblockmap5.caption.credit, M, 0, pageblockmap5, (cxVar == null || !cxVar.H) ? Layout.Alignment.ALIGN_NORMAL : n5b.a(), 0, this.b);
             this.e = n;
             if (n != null) {
                 i10 += this.e.d.getHeight() + gl.M(4.0f);
@@ -250,7 +250,7 @@ public final class xu extends FrameLayout implements drb {
                 double d2 = geoPoint._long;
                 getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         } else if (motionEvent.getAction() == 3) {
             this.w = false;

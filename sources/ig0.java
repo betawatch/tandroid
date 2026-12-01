@@ -4,9 +4,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ig0 implements khc {
+public final /* synthetic */ class ig0 implements nhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class ig0 implements khc {
         this.b = obj;
     }
 
-    @Override // khc
+    @Override // nhc
     public final Object run() {
         byte b = this.a;
         Object obj = this.b;
@@ -27,15 +27,15 @@ public final /* synthetic */ class ig0 implements khc {
             case 2:
                 return Boolean.valueOf(((EditTextBoldCursor) obj).w());
             case 3:
-                return ((yq5) obj).getCloseIntoObject();
+                return ((xq5) obj).getCloseIntoObject();
             case 4:
-                return Boolean.valueOf(((gv3) obj).w());
+                return Boolean.valueOf(((fv3) obj).w());
             case 5:
                 return ((ProfileActivity) obj).getSimpleMenuOverlay();
             case 6:
-                return ((xv9) obj).K;
+                return ((yv9) obj).K;
             default:
-                return ((wza) obj).j();
+                return ((xza) obj).j();
         }
     }
 }

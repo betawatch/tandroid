@@ -1,57 +1,87 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.messenger.beta.R;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jr3 implements shc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nr3 b;
+public final class jr3 implements kr7 {
+    public final int a;
+    public final File b;
+    public z77 c;
+    public final hr3 d;
+    public final ir3 e;
+    public final gr3 f;
 
-    public /* synthetic */ jr3(nr3 nr3Var, byte b) {
-        this.a = b;
-        this.b = nr3Var;
+    public jr3(int i, ddb ddbVar, File file, hr3 hr3Var, ir3 ir3Var, gr3 gr3Var) {
+        this.a = i;
+        this.b = file;
+        this.d = hr3Var;
+        this.e = ir3Var;
+        this.f = gr3Var;
+        if (this.c != null) {
+            return;
+        }
+        or7.f(i).a(this, or7.a2);
+        or7.f(i).a(this, or7.b2);
+        or7.f(i).a(this, or7.c2);
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = 1;
+        tL_message.attachPath = file.getAbsolutePath();
+        this.c = new z77(i, tL_message, null, false, false);
+        ddbVar.s(new dl3(this, (byte) 4));
     }
 
-    @Override // shc
-    public final void a(Object obj) {
-        byte b = this.a;
-        nr3 nr3Var = this.b;
-        switch (b) {
-            case 0:
-                Float f = (Float) obj;
-                mr3 mr3Var = nr3Var.n;
-                if (mr3Var != null) {
-                    mr3Var.setProgress(f.floatValue());
-                    break;
+    public final void a(boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        int i = this.a;
+        or7.f(i).n(this, or7.a2);
+        or7.f(i).n(this, or7.b2);
+        or7.f(i).n(this, or7.c2);
+        if (z) {
+            MediaController.z().d(this.c);
+        }
+        this.c = null;
+    }
+
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == or7.a2) {
+            return;
+        }
+        if (i != or7.b2) {
+            if (i == or7.c2 && ((z77) objArr[0]) == this.c) {
+                a(false);
+                try {
+                    File file = this.b;
+                    if (file != null) {
+                        file.delete();
+                    }
+                } catch (Exception unused) {
                 }
-                break;
-            case 1:
-                Uri uri = (Uri) obj;
-                if (nr3Var.c && nr3Var.r != null) {
-                    nr3Var.n.b(R.raw.ic_save_to_gallery, 3500, ve6.N0("VideoSavedHint"));
-                    nr3Var.c = false;
-                    nr3Var.d();
-                    nr3Var.w = uri;
-                    break;
+                this.f.run();
+                return;
+            }
+            return;
+        }
+        if (((z77) objArr[0]) == this.c) {
+            ((Long) objArr[2]).getClass();
+            long longValue = ((Long) objArr[3]).longValue();
+            Float f = (Float) objArr[4];
+            f.getClass();
+            this.e.a(f);
+            if (longValue > 0) {
+                this.d.run();
+                VideoEncodingService videoEncodingService = VideoEncodingService.e;
+                if (videoEncodingService != null) {
+                    videoEncodingService.stopSelf();
                 }
-                break;
-            default:
-                Uri uri2 = (Uri) obj;
-                nr3Var.c = false;
-                nr3Var.d();
-                mr3 mr3Var2 = nr3Var.n;
-                if (mr3Var2 != null) {
-                    mr3Var2.a();
-                    nr3Var.n = null;
-                }
-                mr3 mr3Var3 = new mr3(nr3Var.getContext());
-                nr3Var.n = mr3Var3;
-                mr3Var3.b(R.raw.ic_save_to_gallery, 2500, ve6.N0("PhotoSavedHint"));
-                nr3Var.b.addView(nr3Var.n);
-                nr3Var.w = uri2;
-                break;
+                a(false);
+            }
         }
     }
 }

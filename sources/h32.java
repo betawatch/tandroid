@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class h32 extends x12 {
     public eu J;
@@ -51,7 +51,7 @@ public final class h32 extends x12 {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        setHeaderTitle(ve6.M0(2131745383, null));
+        setHeaderTitle(ue6.M0(2131745381, null));
         this.L.g1(0, 0);
     }
 
@@ -68,10 +68,10 @@ public final class h32 extends x12 {
             return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
         View childAt = euVar.getChildAt(0);
-        db9 db9Var = (db9) euVar.H(childAt);
+        eb9 eb9Var = (eb9) euVar.H(childAt);
         int top = childAt.getTop();
         int M = gl.M(7.0f);
-        if (top < gl.M(7.0f) || db9Var == null || db9Var.b() != 0) {
+        if (top < gl.M(7.0f) || eb9Var == null || eb9Var.b() != 0) {
             top = M;
         }
         euVar.setTopGlowOffset(top);

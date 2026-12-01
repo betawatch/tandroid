@@ -1,123 +1,177 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class v59 implements ValueAnimator.AnimatorUpdateListener {
-    public final y59 a;
-    public final yc2 b;
-    public final ImageReceiver c;
-    public final long d;
-    public ll0 e;
-    public ll0 f;
-    public Paint g;
-    public final StaticLayout h;
-    public float i;
-    public float j;
-    public ValueAnimator k;
-    public float l;
-    public boolean m;
-    public ValueAnimator n;
-    public float o;
-    public boolean p;
+public final class v59 extends LinearLayout implements xsb {
+    public final /* synthetic */ byte a = 0;
+    public final atb b;
+    public final TextView c;
+    public final View d;
+    public final TextView e;
 
-    public v59(y59 y59Var, long j) {
-        ImageReceiver imageReceiver;
-        String str;
-        String str2;
-        bc0 bc0Var = new bc0((ysb) null);
-        int i = bgc.t0;
-        this.l = 1.0f;
-        this.m = true;
-        this.o = 0.0f;
-        this.p = false;
-        ImageReceiver imageReceiver2 = new ImageReceiver(y59Var.a);
-        this.c = imageReceiver2;
-        this.a = y59Var;
-        yc2 yc2Var = y59Var.E;
-        this.b = yc2Var;
-        this.d = j;
-        bc0Var.p = 1.0f;
-        if (bh3.D(j)) {
-            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
-            bc0Var.q(X1);
-            if (ogc.D(X1)) {
-                str2 = ve6.M0(2131745621, null);
-                bc0Var.f(1);
-                bc0Var.p = 0.75f;
-                imageReceiver = imageReceiver2;
-                imageReceiver.Z(null, null, null, null, bc0Var, 0L, null, X1, 0);
-                imageReceiver.q0(gl.M(21.0f));
-                imageReceiver.i0(0.0f, 0.0f, gl.M(42.0f), gl.M(42.0f));
-                Paint c2 = yc2Var.c2("paintChatActionText");
-                if (str2 != null || c2 == null) {
-                }
-                int M = gl.q.x - gl.M(48.0f);
-                TextPaint textPaint = new TextPaint(c2);
-                this.h = new StaticLayout(TextUtils.ellipsize(str2, textPaint, M, TextUtils.TruncateAt.END), textPaint, (int) Math.ceil(textPaint.measureText(r5, 0, r5.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                return;
-            }
-            imageReceiver = imageReceiver2;
-            str = X1 != null ? pw2.m(0, X1.first_name, X1.last_name) : "";
-            imageReceiver.U(X1, bc0Var, null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v59(Activity activity, int i, long j, String str, atb atbVar) {
+        super(activity);
+        byte b = 0;
+        setOrientation(1);
+        this.b = atbVar;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(gl.o());
+        textView.setTextAlignment(4);
+        textView.setLineSpacing(gl.M(1.66f), 1.0f);
+        textView.setGravity(17);
+        u59 u59Var = new u59(activity, b);
+        this.d = u59Var;
+        u59Var.setTextAlignment(4);
+        u59Var.setGravity(17);
+        u59Var.setTextSize(1, 12.0f);
+        u59Var.setLineSpacing(gl.M(2.0f), 1.0f);
+        u59Var.setGravity(1);
+        w69 w69Var = new w69(activity);
+        w69Var.setScaleType(ImageView.ScaleType.CENTER);
+        w69Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        u59Var.setMaxWidth(gl.M(160.0f));
+        int i2 = 22;
+        if (i == 9) {
+            w69Var.setImageResource(R.drawable.large_greeting);
+            textView.setText(ue6.M0(2131742444, null));
+            u59Var.setText(ue6.M0(2131742445, null));
+            u59Var.setMaxWidth(Math.min(gl.M(160.0f), kj5.a(u59Var.getText(), u59Var.getPaint())));
+        } else if ("hello".equalsIgnoreCase(str)) {
+            w69Var.setImageResource(R.drawable.large_greeting);
+            textView.setText(ue6.M0(2131752738, null));
+            u59Var.setText(ue6.M0(2131752739, null));
+            u59Var.setMaxWidth(Math.min(gl.M(160.0f), kj5.a(u59Var.getText(), u59Var.getPaint())));
+        } else if ("away".equalsIgnoreCase(str)) {
+            w69Var.setImageResource(R.drawable.large_away);
+            textView.setText(ue6.M0(2131752806, null));
+            u59Var.setText(ue6.M0(2131752807, null));
+            u59Var.setMaxWidth(Math.min(gl.M(160.0f), kj5.a(u59Var.getText(), u59Var.getPaint())));
         } else {
-            imageReceiver = imageReceiver2;
-            TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-j));
-            str = M0 != null ? M0.title : "";
-            bc0Var.p(M0);
-            imageReceiver.U(M0, bc0Var, null);
+            if (i == 5) {
+                w69Var.setImageResource(R.drawable.large_quickreplies);
+                s59 c = t59.f(dgc.t0).c(j);
+                String str2 = c == null ? str : c.b;
+                textView.setText(ue6.M0(2131752640, null));
+                u59Var.setMaxWidth(gl.M(208.0f));
+                u59Var.setTextAlignment(2);
+                u59Var.setGravity(3);
+                u59Var.setText(gl.T2(ue6.a0(null, null, 2131752642, str2)));
+                u59Var.setPadding(gl.M(28.0f), 0, 0, 0);
+                u59 u59Var2 = new u59(activity, b);
+                this.e = u59Var2;
+                u59Var2.setMaxWidth(gl.M(208.0f));
+                u59Var2.setTextAlignment(2);
+                u59Var2.setGravity(3);
+                u59Var2.setTextSize(1, 13.0f);
+                u59Var2.setText(gl.T2(ue6.M0(2131752641, null)));
+                u59Var2.setPadding(gl.M(28.0f), 0, 0, 0);
+            }
+            i2 = 12;
         }
-        str2 = str;
-        imageReceiver.q0(gl.M(21.0f));
-        imageReceiver.i0(0.0f, 0.0f, gl.M(42.0f), gl.M(42.0f));
-        Paint c22 = yc2Var.c2("paintChatActionText");
-        if (str2 != null) {
+        int i3 = i2;
+        addView(w69Var, vxe.t(78, 78, 49, 20, 17, 20, 9));
+        addView(textView, vxe.t(-2, -2, 49, 20, 0, 20, 6));
+        addView(u59Var, vxe.t(-2, -2, 49, i3, 0, i3, ((u59) this.e) == null ? 19 : 9));
+        View view = (u59) this.e;
+        if (view != null) {
+            addView(view, vxe.t(-2, -2, 49, 12, 0, 12, 19));
+        }
+        updateColors();
+    }
+
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                hashSet.add(Integer.valueOf(etb.G6));
+                break;
         }
     }
 
-    public static float b(float f, float f2, float f3, float f4) {
-        float f5 = f2 / 2.0f;
-        float f6 = f - f5;
-        float f7 = f + f5;
-        float f8 = f4 - f3;
-        if (f2 <= f8) {
-            return f6 < f3 ? f3 + f5 : f7 > f4 ? f4 - f5 : f;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        float f9 = (f3 + f4) / 2.0f;
-        float f10 = f2 - f8;
-        float max = Math.max(0.0f, f3 - f6);
-        float max2 = Math.max(0.0f, f7 - f4);
-        float f11 = max + max2;
-        return f11 < 0.1f ? f9 : m00.B(f10, 2.0f, (max - max2) / f11, f9);
     }
 
-    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.translate(f - f3, f2 - f3);
-        canvas.scale(f3 / gl.M(21.0f), f3 / gl.M(21.0f));
-        float f5 = ((this.l * 0.25f) + 0.75f) * f4;
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.setAlpha(f5);
-        imageReceiver.h(canvas, null);
-        canvas.restore();
+    @Override // xsb
+    public final void updateColors() {
+        byte b = this.a;
+        TextView textView = this.e;
+        TextView textView2 = this.c;
+        atb atbVar = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                u59 u59Var = (u59) view;
+                if (textView2 != null && u59Var != null) {
+                    int i = etb.Zc;
+                    textView2.setTextColor(etb.v0(i, atbVar));
+                    u59Var.setTextColor(etb.v0(i, atbVar));
+                    u59 u59Var2 = (u59) textView;
+                    if (u59Var2 != null) {
+                        u59Var2.setTextColor(etb.v0(i, atbVar));
+                        break;
+                    }
+                }
+                break;
+            default:
+                int i2 = etb.G6;
+                ((ImageView) view).setColorFilter(new PorterDuffColorFilter(etb.v0(i2, atbVar), PorterDuff.Mode.SRC_IN));
+                textView2.setTextColor(etb.v0(i2, atbVar));
+                textView.setTextColor(etb.p1(0.75f, etb.v0(i2, atbVar)));
+                break;
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        if (valueAnimator == this.n) {
-            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        } else if (valueAnimator == this.k) {
-            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        }
-        this.a.invalidateSelf();
+    private final void a(HashSet hashSet) {
+    }
+
+    public v59(Context context, fk9 fk9Var, atb atbVar) {
+        super(context);
+        this.b = atbVar;
+        setOrientation(0);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, vxe.t(42, 42, 19, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setGravity(5);
+        addView(textView, vxe.t(-2, -2, 19, 8, 0, 0, 0));
+        addView(new Space(context), vxe.p(0, -2, 1.0f, or7.D1));
+        addView(textView2, vxe.t(-2, -2, 21, 8, 0, 0, 0));
+        imageView.setImageResource(fk9Var.a);
+        textView.setText(fk9Var.b);
+        textView2.setText((CharSequence) fk9Var.c.get(0));
+        updateColors();
     }
 }

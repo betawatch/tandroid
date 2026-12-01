@@ -13,11 +13,11 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public ija a;
+    public jja a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
@@ -56,16 +56,16 @@ public class ShareActivity extends Activity {
         TLdeserialize.readAttachPath(serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        a87 a87Var = new a87(bgc.t0, TLdeserialize, false, true);
-        a87Var.k.with_my_score = true;
+        z77 z77Var = new z77(dgc.t0, TLdeserialize, false, true);
+        z77Var.k.with_my_score = true;
         try {
-            ija B0 = ija.B0(this, a87Var, null, false, string2);
+            jja B0 = jja.B0(this, z77Var, null, false, string2);
             this.a = B0;
             B0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new se8(this, (byte) 8));
+            this.a.setOnDismissListener(new te8(this, (byte) 8));
             this.a.show();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             finish();
         }
     }
@@ -74,14 +74,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            ija ijaVar = this.a;
-            if (ijaVar == null || !ijaVar.isShowing()) {
+            jja jjaVar = this.a;
+            if (jjaVar == null || !jjaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 }

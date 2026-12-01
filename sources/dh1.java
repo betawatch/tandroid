@@ -15,9 +15,9 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dh1 implements hb9 {
+public final /* synthetic */ class dh1 implements ib9 {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ long b;
     public final /* synthetic */ Context c;
@@ -25,12 +25,12 @@ public final /* synthetic */ class dh1 implements hb9 {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ dh1(hh1 hh1Var, Context context, long j, ysb ysbVar, v6b v6bVar) {
+    public /* synthetic */ dh1(hh1 hh1Var, Context context, long j, atb atbVar, w6b w6bVar) {
         this.d = hh1Var;
         this.c = context;
         this.b = j;
-        this.e = ysbVar;
-        this.f = v6bVar;
+        this.e = atbVar;
+        this.f = w6bVar;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:92:0x01cf, code lost:
@@ -38,7 +38,7 @@ public final /* synthetic */ class dh1 implements hb9 {
         if (r14.user_id < 0) goto L76;
      */
     /* JADX WARN: Removed duplicated region for block: B:51:0x0105  */
-    @Override // hb9
+    @Override // ib9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -52,11 +52,11 @@ public final /* synthetic */ class dh1 implements hb9 {
                 hh1 hh1Var = (hh1) this.d;
                 Context context = this.c;
                 long j2 = this.b;
-                ysb ysbVar = (ysb) this.e;
-                v6b v6bVar = (v6b) this.f;
-                if (view instanceof o05) {
-                    o05 o05Var = (o05) view;
-                    TL_stories.Boost boost = o05Var.getBoost();
+                atb atbVar = (atb) this.e;
+                w6b w6bVar = (w6b) this.f;
+                if (view instanceof n05) {
+                    n05 n05Var = (n05) view;
+                    TL_stories.Boost boost = n05Var.getBoost();
                     boolean z = boost.giveaway;
                     if (!z || boost.stars <= 0) {
                         boolean z2 = boost.gift;
@@ -68,20 +68,20 @@ public final /* synthetic */ class dh1 implements hb9 {
                         }
                         if (!boost.unclaimed) {
                             if (z && boost.user_id == j) {
-                                o21 o21Var = new o21(v6bVar.getParentActivity(), v6bVar.getResourceProvider());
+                                o21 o21Var = new o21(w6bVar.getParentActivity(), w6bVar.getResourceProvider());
                                 o21Var.g(R.raw.chats_infotip, 36, 36, new String[0]);
-                                o21Var.b.setText(ve6.M0(2131753288, null));
+                                o21Var.b.setText(ue6.M0(2131753288, null));
                                 o21Var.b.setSingleLine(false);
                                 o21Var.b.setMaxLines(2);
-                                h31.g(v6bVar, o21Var, 2750).j();
+                                h31.g(w6bVar, o21Var, 2750).j();
                             } else if (!z2 && !z) {
-                                v6bVar.presentFragment(ProfileActivity.P2(o05Var.getDialogId()));
+                                w6bVar.presentFragment(ProfileActivity.Q2(n05Var.getDialogId()));
                             }
                         }
                         TLRPC.TL_payments_checkedGiftCode tL_payments_checkedGiftCode = new TLRPC.TL_payments_checkedGiftCode();
                         tL_payments_checkedGiftCode.giveaway_msg_id = boost.giveaway_msg_id;
                         tL_payments_checkedGiftCode.to_id = boost.user_id;
-                        tL_payments_checkedGiftCode.from_id = fg7.s1(bgc.t0).y1(-hh1Var.J.id);
+                        tL_payments_checkedGiftCode.from_id = fg7.s1(dgc.t0).y1(-hh1Var.J.id);
                         int i2 = boost.date;
                         tL_payments_checkedGiftCode.date = i2;
                         tL_payments_checkedGiftCode.via_giveaway = boost.giveaway;
@@ -94,16 +94,16 @@ public final /* synthetic */ class dh1 implements hb9 {
                         } else {
                             tL_payments_checkedGiftCode.boost = boost;
                         }
-                        new iy4(v6bVar, tL_payments_checkedGiftCode, boost.used_gift_slug).show();
+                        new hy4(w6bVar, tL_payments_checkedGiftCode, boost.used_gift_slug).show();
                     } else {
-                        l4b.h1(context, hh1Var.b, j2, boost, ysbVar);
+                        m4b.i1(context, hh1Var.b, j2, boost, atbVar);
                     }
                 }
-                if (view instanceof vpb) {
-                    on0.y0(v6bVar, ysbVar, j2, null);
+                if (view instanceof xpb) {
+                    on0.y0(w6bVar, atbVar, j2, null);
                 }
-                if (view instanceof r05) {
-                    on0.y0(v6bVar, ysbVar, j2, ((r05) view).getPrepaidGiveaway());
+                if (view instanceof q05) {
+                    on0.y0(w6bVar, atbVar, j2, ((q05) view).getPrepaidGiveaway());
                 }
                 if (((gh1) hh1Var.y.get(i)).a == 9) {
                     hh1Var.c(Boolean.valueOf(hh1Var.E == 1));
@@ -111,49 +111,49 @@ public final /* synthetic */ class dh1 implements hb9 {
                 }
                 break;
             default:
-                nw5 nw5Var = (nw5) this.d;
+                mw5 mw5Var = (mw5) this.d;
                 long j3 = this.b;
                 e eVar = (e) this.e;
-                gl6 gl6Var = (gl6) this.f;
+                fl6 fl6Var = (fl6) this.f;
                 Context context2 = this.c;
-                bc9 adapter = nw5Var.j1.getAdapter();
-                jw5 jw5Var = nw5Var.M1;
-                if (adapter == jw5Var) {
-                    int size = jw5Var.c.size();
-                    int size2 = nw5Var.M1.e.e.size();
-                    int size3 = nw5Var.M1.e.d.size();
+                cc9 adapter = mw5Var.j1.getAdapter();
+                iw5 iw5Var = mw5Var.M1;
+                if (adapter == iw5Var) {
+                    int size = iw5Var.c.size();
+                    int size2 = mw5Var.M1.e.e.size();
+                    int size3 = mw5Var.M1.e.d.size();
                     int i4 = i - 1;
                     if (i4 >= 0 && i4 < size) {
-                        tLObject = (TLObject) nw5Var.M1.c.get(i4);
+                        tLObject = (TLObject) mw5Var.M1.c.get(i4);
                     } else if (i4 >= size && i4 < size3 + size) {
-                        tLObject = (TLObject) nw5Var.M1.e.d.get(i4 - size);
+                        tLObject = (TLObject) mw5Var.M1.e.d.get(i4 - size);
                     } else if (i4 > size + size3 && i4 <= size2 + size + size3) {
-                        tLObject = (TLObject) nw5Var.M1.e.e.get(((i4 - size) - size3) - 1);
+                        tLObject = (TLObject) mw5Var.M1.e.e.get(((i4 - size) - size3) - 1);
                     }
-                    if (nw5Var.c2 != null) {
-                        gl.u1(nw5Var.r1.L);
+                    if (mw5Var.c2 != null) {
+                        gl.u1(mw5Var.r1.L);
                     }
-                } else if (i == nw5Var.N1) {
-                    TLRPC.Chat M0 = fg7.s1(nw5Var.a).M0(Long.valueOf(j3));
-                    TLRPC.ChatFull N0 = fg7.s1(nw5Var.a).N0(j3);
+                } else if (i == mw5Var.N1) {
+                    TLRPC.Chat M0 = fg7.s1(mw5Var.a).M0(Long.valueOf(j3));
+                    TLRPC.ChatFull N0 = fg7.s1(mw5Var.a).N0(j3);
                     if (M0 != null) {
                         String K = ae2.K(M0, false);
                         if (!TextUtils.isEmpty(K)) {
-                            str = sw6.p(fg7.s1(nw5Var.a).N2, "/", K, new StringBuilder("https://"));
+                            str = rw6.p(fg7.s1(mw5Var.a).N2, "/", K, new StringBuilder("https://"));
                             if (str == null) {
                                 ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", str));
-                                nw5Var.dismiss();
+                                mw5Var.dismiss();
                                 p31.j(eVar).j();
                             }
                         }
                     }
                     if (N0 == null || (tL_chatInviteExported = N0.exported_invite) == null) {
-                        if (!nw5Var.o2) {
-                            nw5Var.o2 = true;
+                        if (!mw5Var.o2) {
+                            mw5Var.o2 = true;
                             TLRPC.TL_messages_exportChatInvite tL_messages_exportChatInvite = new TLRPC.TL_messages_exportChatInvite();
                             tL_messages_exportChatInvite.legacy_revoke_permanent = true;
-                            tL_messages_exportChatInvite.peer = fg7.s1(nw5Var.a).j1(-nw5Var.l2);
-                            ConnectionsManager.getInstance(nw5Var.a).sendRequest(tL_messages_exportChatInvite, new m45(nw5Var, (byte) 5));
+                            tL_messages_exportChatInvite.peer = fg7.s1(mw5Var.a).j1(-mw5Var.l2);
+                            ConnectionsManager.getInstance(mw5Var.a).sendRequest(tL_messages_exportChatInvite, new l45(mw5Var, (byte) 5));
                         }
                         str = null;
                     } else {
@@ -161,26 +161,26 @@ public final /* synthetic */ class dh1 implements hb9 {
                     }
                     if (str == null) {
                     }
-                } else if (i >= nw5Var.O1 && i < nw5Var.P1) {
-                    tLObject = ((hw5) nw5Var.l1).E(i);
+                } else if (i >= mw5Var.O1 && i < mw5Var.P1) {
+                    tLObject = ((gw5) mw5Var.l1).E(i);
                 }
                 if (tLObject != null) {
                     long j4 = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : tLObject instanceof TLRPC.Chat ? -((TLRPC.Chat) tLObject).id : 0L;
-                    if (gl6Var == null || gl6Var.h(j4) < 0) {
+                    if (fl6Var == null || fl6Var.h(j4) < 0) {
                         if (j4 != 0) {
-                            if (nw5Var.V1.h(j4) >= 0) {
-                                ag5 ag5Var = (ag5) nw5Var.V1.f(j4);
-                                nw5Var.V1.l(j4);
-                                nw5Var.K1.b(ag5Var);
+                            if (mw5Var.V1.h(j4) >= 0) {
+                                zf5 zf5Var = (zf5) mw5Var.V1.f(j4);
+                                mw5Var.V1.l(j4);
+                                mw5Var.K1.b(zf5Var);
                             } else {
-                                ag5 ag5Var2 = new ag5(context2, tLObject);
-                                ag5Var2.setOnClickListener(nw5Var.h2);
-                                nw5Var.V1.k(j4, ag5Var2);
-                                nw5Var.K1.a(ag5Var2, true);
+                                zf5 zf5Var2 = new zf5(context2, tLObject);
+                                zf5Var2.setOnClickListener(mw5Var.h2);
+                                mw5Var.V1.k(j4, zf5Var2);
+                                mw5Var.K1.a(zf5Var2, true);
                             }
                         }
-                        nw5Var.I0(true);
-                        gl.W3(nw5Var.j1);
+                        mw5Var.I0(true);
+                        gl.W3(mw5Var.j1);
                         break;
                     }
                 }
@@ -188,11 +188,11 @@ public final /* synthetic */ class dh1 implements hb9 {
         }
     }
 
-    public /* synthetic */ dh1(nw5 nw5Var, long j, e eVar, gl6 gl6Var, Context context) {
-        this.d = nw5Var;
+    public /* synthetic */ dh1(mw5 mw5Var, long j, e eVar, fl6 fl6Var, Context context) {
+        this.d = mw5Var;
         this.b = j;
         this.e = eVar;
-        this.f = gl6Var;
+        this.f = fl6Var;
         this.c = context;
     }
 }

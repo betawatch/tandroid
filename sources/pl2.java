@@ -9,16 +9,16 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public abstract class pl2 {
     public static int c;
-    public static final nr8 a = new nr8(new x22(15), new x22(16));
+    public static final or8 a = new or8(new x22(15), new x22(16));
     public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
     public static final Object d = new Object();
     public static final ArrayList e = new ArrayList();
 
-    public static void a(Spannable spannable, int i, int i2, m56 m56Var) {
+    public static void a(Spannable spannable, int i, int i2, l56 l56Var) {
         Object[] spans;
         Object[] spans2;
         if (i != i2) {
@@ -43,14 +43,14 @@ public abstract class pl2 {
                 d(spannable, i, i2, nl2Var);
                 spannable.removeSpan(nl2Var);
             }
-            if (m56Var != null) {
-                int[] b2 = m56Var.b();
+            if (l56Var != null) {
+                int[] b2 = l56Var.b();
                 for (int i5 = 0; i5 < b2.length; i5 += 3) {
                     int i6 = b2[i5] + i;
                     int i7 = b2[i5 + 1] + i;
                     int i8 = b2[i5 + 2];
                     if (i6 >= i && i7 <= i2 && i6 < i7) {
-                        int i9 = i8 & nr7.d4;
+                        int i9 = i8 & or7.d4;
                         if (i9 != 0) {
                             spannable.setSpan(new il2(i9), i6, i7, 33);
                         }
@@ -67,7 +67,7 @@ public abstract class pl2 {
         if (charSequence == null) {
             charSequence = "";
         }
-        String b2 = nr8.b(str);
+        String b2 = or8.b(str);
         if (b2.isEmpty() || charSequence.length() == 0) {
             return new SpannableString(charSequence);
         }
@@ -103,7 +103,7 @@ public abstract class pl2 {
 
     public static void c(Spannable spannable, final int i, final int i2, String str) {
         ol2 ol2Var;
-        mr8 mr8Var;
+        nr8 nr8Var;
         if (spannable == null) {
             return;
         }
@@ -130,14 +130,14 @@ public abstract class pl2 {
                 }
             }
             ll2 ll2Var2 = (ll2) ol2Var.b.put(Long.valueOf(j), ll2Var);
-            if (ll2Var2 != null && (mr8Var = ll2Var2.b) != null) {
-                mr8Var.a = null;
+            if (ll2Var2 != null && (nr8Var = ll2Var2.b) != null) {
+                nr8Var.a = null;
             }
         }
         final ol2 ol2Var2 = ol2Var;
-        mr8 d2 = a.d(ll2Var.a, str, new kr8() { // from class: el2
-            @Override // kr8
-            public final void a(ap4 ap4Var) {
+        nr8 d2 = a.d(ll2Var.a, str, new lr8() { // from class: el2
+            @Override // lr8
+            public final void a(zo4 zo4Var) {
                 boolean z;
                 ol2 ol2Var3 = ol2.this;
                 long j2 = j;
@@ -152,10 +152,10 @@ public abstract class pl2 {
                     if (!(spannable3 instanceof jl2) || ((jl2) spannable3).a) {
                         z = false;
                     } else {
-                        pl2.a(spannable3, i3, i4, (m56) ap4Var.b);
+                        pl2.a(spannable3, i3, i4, (l56) zo4Var.b);
                         z = true;
                     }
-                    gl.d3(new fl2(ol2Var3, j2, ll2Var3, i3, i4, z, ap4Var));
+                    gl.d3(new fl2(ol2Var3, j2, ll2Var3, i3, i4, z, zo4Var));
                 }
             }
         });

@@ -6,14 +6,14 @@ import android.os.Message;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class lj7 extends fh0 implements Handler.Callback {
-    public final q9f K;
-    public final u74 L;
+    public final r9f K;
+    public final t74 L;
     public final Handler M;
     public final ij7 N;
-    public u4f O;
+    public v4f O;
     public boolean P;
     public boolean Q;
     public long R;
@@ -21,19 +21,19 @@ public final class lj7 extends fh0 implements Handler.Callback {
     public long T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lj7(u74 u74Var, Looper looper) {
+    public lj7(t74 t74Var, Looper looper) {
         super(5);
         Handler handler;
-        q9f q9fVar = q9f.d;
-        this.L = u74Var;
+        r9f r9fVar = r9f.d;
+        this.L = t74Var;
         if (looper == null) {
             handler = null;
         } else {
-            String str = jhc.a;
+            String str = mhc.a;
             handler = new Handler(looper, this);
         }
         this.M = handler;
-        this.K = q9fVar;
+        this.K = r9fVar;
         this.N = new ij7();
         this.T = -9223372036854775807L;
     }
@@ -67,7 +67,7 @@ public final class lj7 extends fh0 implements Handler.Callback {
         r15.r = r11.R;
         r15.c();
         r1 = r11.O;
-        r2 = jhc.a;
+        r2 = mhc.a;
         r1 = r1.a(r15);
      */
     /* JADX WARN: Code restructure failed: missing block: B:25:0x0076, code lost:
@@ -93,7 +93,7 @@ public final class lj7 extends fh0 implements Handler.Callback {
      */
     /* JADX WARN: Code restructure failed: missing block: B:31:0x00a2, code lost:
     
-        r15 = (kq4) r1.c;
+        r15 = (jq4) r1.c;
         r15.getClass();
         r11.R = r15.y;
      */
@@ -150,11 +150,11 @@ public final class lj7 extends fh0 implements Handler.Callback {
     }
 
     @Override // fh0
-    public final int G(kq4 kq4Var) {
-        if (this.K.o(kq4Var)) {
-            return sw6.a(kq4Var.X == 0 ? 4 : 2, 0, 0, 0);
+    public final int G(jq4 jq4Var) {
+        if (this.K.o(jq4Var)) {
+            return rw6.a(jq4Var.X == 0 ? 4 : 2, 0, 0, 0);
         }
-        return sw6.a(0, 0, 0, 0);
+        return rw6.a(0, 0, 0, 0);
     }
 
     public final void K(gj7 gj7Var, ArrayList arrayList) {
@@ -164,18 +164,18 @@ public final class lj7 extends fh0 implements Handler.Callback {
             if (i >= ej7VarArr.length) {
                 return;
             }
-            kq4 a = ej7VarArr[i].a();
+            jq4 a = ej7VarArr[i].a();
             if (a != null) {
-                q9f q9fVar = this.K;
-                if (q9fVar.o(a)) {
-                    u4f k = q9fVar.k(a);
+                r9f r9fVar = this.K;
+                if (r9fVar.o(a)) {
+                    v4f k = r9fVar.k(a);
                     byte[] c = ej7VarArr[i].c();
                     c.getClass();
                     ij7 ij7Var = this.N;
                     ij7Var.clear();
                     ij7Var.b(c.length);
                     ByteBuffer byteBuffer = ij7Var.c;
-                    String str = jhc.a;
+                    String str = mhc.a;
                     byteBuffer.put(c);
                     ij7Var.c();
                     gj7 a2 = k.a(ij7Var);
@@ -191,17 +191,17 @@ public final class lj7 extends fh0 implements Handler.Callback {
     }
 
     public final long L(long j) {
-        x1f.p(j != -9223372036854775807L);
-        x1f.p(this.T != -9223372036854775807L);
+        y1f.p(j != -9223372036854775807L);
+        y1f.p(this.T != -9223372036854775807L);
         return j - this.T;
     }
 
     public final void M(gj7 gj7Var) {
-        u74 u74Var = this.L;
-        z74 z74Var = u74Var.a;
-        rw6 rw6Var = z74Var.o0;
-        ib6 ib6Var = z74Var.m;
-        pw6 a = rw6Var.a();
+        t74 t74Var = this.L;
+        y74 y74Var = t74Var.a;
+        qw6 qw6Var = y74Var.o0;
+        ib6 ib6Var = y74Var.m;
+        ow6 a = qw6Var.a();
         int i = 0;
         while (true) {
             ej7[] ej7VarArr = gj7Var.a;
@@ -211,13 +211,13 @@ public final class lj7 extends fh0 implements Handler.Callback {
             ej7VarArr[i].b(a);
             i++;
         }
-        z74Var.o0 = new rw6(a);
-        rw6 S0 = z74Var.S0();
-        if (!S0.equals(z74Var.Q)) {
-            z74Var.Q = S0;
-            ib6Var.c(14, new pv3(u74Var, (byte) 12));
+        y74Var.o0 = new qw6(a);
+        qw6 S0 = y74Var.S0();
+        if (!S0.equals(y74Var.Q)) {
+            y74Var.Q = S0;
+            ib6Var.c(14, new ov3(t74Var, (byte) 12));
         }
-        ib6Var.c(28, new pv3(gj7Var, (byte) 13));
+        ib6Var.c(28, new ov3(gj7Var, (byte) 13));
         ib6Var.b();
     }
 
@@ -227,7 +227,7 @@ public final class lj7 extends fh0 implements Handler.Callback {
             M((gj7) message.obj);
             return true;
         }
-        qmb.c();
+        rmb.c();
         return false;
     }
 
@@ -261,8 +261,8 @@ public final class lj7 extends fh0 implements Handler.Callback {
     }
 
     @Override // fh0
-    public final void y(kq4[] kq4VarArr, long j, long j2, z27 z27Var) {
-        this.O = this.K.k(kq4VarArr[0]);
+    public final void y(jq4[] jq4VarArr, long j, long j2, y27 y27Var) {
+        this.O = this.K.k(jq4VarArr[0]);
         gj7 gj7Var = this.S;
         if (gj7Var != null) {
             long j3 = gj7Var.b;

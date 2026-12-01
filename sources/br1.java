@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class br1 implements ni7 {
+public final class br1 implements mi7 {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ cr1 b;
 
@@ -13,7 +13,7 @@ public final class br1 implements ni7 {
         this.a = z;
     }
 
-    @Override // ni7
+    @Override // mi7
     public final void i(boolean z) {
         ov1 ov1Var = this.b.b;
         if (z) {
@@ -21,10 +21,10 @@ public final class br1 implements ni7 {
             boolean z2 = this.a;
             if (user != null || z2) {
                 vi7 messagesStorage = ov1Var.getMessagesStorage();
-                messagesStorage.a.c(new wh7(messagesStorage, ov1Var.l6, new ar1((byte) 1, this, z2), (byte) 0));
+                messagesStorage.a.c(new vh7(messagesStorage, ov1Var.l6, new ar1((byte) 1, this, z2), (byte) 0));
                 return;
             }
         }
-        ov1Var.Ga(ov1Var.s4, z);
+        ov1Var.Ha(ov1Var.s4, z);
     }
 }

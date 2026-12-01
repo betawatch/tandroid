@@ -1,24 +1,11 @@
 // default package
 
-import android.widget.TextView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hi8 extends t56 {
-    public TextView N;
-    public TextView O;
-
-    @Override // t56
-    public final void b() {
-        TextView textView = this.N;
-        if (textView == null) {
-            return;
-        }
-        super.b();
-        aub.X(textView, ctb.j5, null);
-    }
-
-    @Override // t56
-    public void setSize(int i) {
-    }
+public final class hi8 extends jva {
+    public float q;
+    public float r;
+    public ValueAnimator s;
 }

@@ -43,7 +43,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.web.BotWebViewContainer$WebViewProxy;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wd7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -91,13 +91,13 @@ public final /* synthetic */ class wd7 implements Runnable {
             }
             Object obj = arrayList.get(i2);
             i2++;
-            n04 n04Var = (n04) obj;
+            m04 m04Var = (m04) obj;
             HashMap hashMap = dg2Var.e;
-            fub fubVar = n04Var.c;
-            if (fubVar != null && (str = fubVar.b) == null) {
-                str = fubVar.a;
+            hub hubVar = m04Var.c;
+            if (hubVar != null && (str = hubVar.b) == null) {
+                str = hubVar.a;
             }
-            hashMap.put(str, n04Var);
+            hashMap.put(str, m04Var);
         }
         int size2 = arrayList2.size();
         while (i < size2) {
@@ -112,28 +112,28 @@ public final /* synthetic */ class wd7 implements Runnable {
     private final void b() {
         dh2 dh2Var = (dh2) this.b;
         ArrayList arrayList = (ArrayList) this.d;
-        gl6 gl6Var = (gl6) this.e;
+        fl6 fl6Var = (fl6) this.e;
         ArrayList arrayList2 = (ArrayList) this.f;
         ArrayList arrayList3 = (ArrayList) this.c;
-        l0a l0aVar = dh2Var.h;
+        m0a m0aVar = dh2Var.h;
         eh2 eh2Var = dh2Var.E;
         if (eh2Var.o1) {
             dh2Var.s = false;
             dh2Var.d = arrayList;
-            dh2Var.e = gl6Var;
+            dh2Var.e = fl6Var;
             dh2Var.f = arrayList2;
-            l0aVar.f(arrayList, null);
+            m0aVar.f(arrayList, null);
             if (!ae2.T(eh2Var.n)) {
-                ArrayList arrayList4 = l0aVar.g;
+                ArrayList arrayList4 = m0aVar.g;
                 arrayList4.clear();
                 arrayList4.addAll(arrayList3);
             }
             int i = dh2Var.r;
             dh2Var.f();
             if (dh2Var.r > i) {
-                eh2Var.B0(i);
+                eh2Var.C0(i);
             }
-            if (l0aVar.e() || dh2Var.r != 0) {
+            if (m0aVar.e() || dh2Var.r != 0) {
                 return;
             }
             eh2Var.b.e(false, true);
@@ -159,7 +159,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                 if (!stickerSet.emojis && !stickerSet.masks) {
                     TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                     tL_inputStickerSetID.id = stickerSetCovered2.set.id;
-                    TLRPC.TL_messages_stickerSet n0 = ov6.d0(vx2Var.r).n0(tL_inputStickerSetID, true);
+                    TLRPC.TL_messages_stickerSet n0 = nv6.d0(vx2Var.r).n0(tL_inputStickerSetID, true);
                     if (n0 == null || n0.documents.size() < 120) {
                         arrayList.add(stickerSetCovered2);
                     }
@@ -173,7 +173,7 @@ public final /* synthetic */ class wd7 implements Runnable {
     }
 
     private final void d() {
-        x94 x94Var = (x94) this.b;
+        w94 w94Var = (w94) this.b;
         TLObject tLObject = (TLObject) this.d;
         TLRPC.TL_getFactCheck tL_getFactCheck = (TLRPC.TL_getFactCheck) this.e;
         ArrayList arrayList = (ArrayList) this.f;
@@ -195,19 +195,19 @@ public final /* synthetic */ class wd7 implements Runnable {
         }
         int i3 = 0;
         for (int i4 = 0; i4 < tL_getFactCheck.msg_id.size(); i4++) {
-            w94 w94Var = (w94) arrayList.get(i4);
+            v94 v94Var = (v94) arrayList.get(i4);
             Integer num2 = tL_getFactCheck.msg_id.get(i4);
             num2.getClass();
             TLRPC.TL_factCheck tL_factCheck = (TLRPC.TL_factCheck) hashMap2.get(num2);
-            shc shcVar = (shc) hashMap.get(w94Var);
-            if (tL_factCheck != null && !tL_factCheck.need_check && shcVar != null) {
-                shcVar.a(tL_factCheck);
+            vhc vhcVar = (vhc) hashMap.get(v94Var);
+            if (tL_factCheck != null && !tL_factCheck.need_check && vhcVar != null) {
+                vhcVar.a(tL_factCheck);
                 i3++;
-                x94Var.d.remove(w94Var);
+                w94Var.d.remove(v94Var);
             }
         }
         if (i3 > 0) {
-            nr7.f(x94Var.a).k(nr7.C3, new Object[0]);
+            or7.f(w94Var.a).k(or7.C3, new Object[0]);
         }
     }
 
@@ -252,11 +252,11 @@ public final /* synthetic */ class wd7 implements Runnable {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 e Q = LaunchActivity.Q();
                 if (Q != null && Q.getParentActivity() != null) {
-                    p76 p76Var = new p76(11, fg7Var.currentAccount, null, Q.getParentActivity(), Q);
+                    o76 o76Var = new o76(11, fg7Var.currentAccount, null, Q.getParentActivity(), Q);
                     ArrayList arrayList = new ArrayList();
                     arrayList.add(user);
-                    p76Var.o1(chat, arrayList, null, null, null);
-                    p76Var.show();
+                    o76Var.o1(chat, arrayList, null, null, null);
+                    o76Var.show();
                 }
                 rf7Var.b(tL_error);
                 break;
@@ -283,18 +283,18 @@ public final /* synthetic */ class wd7 implements Runnable {
                 break;
             case 3:
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj;
-                shc shcVar = (shc) obj4;
+                vhc vhcVar = (vhc) obj4;
                 TLObject tLObject2 = (TLObject) obj3;
                 fg7 fg7Var3 = (fg7) obj5;
-                shc shcVar2 = (shc) obj2;
+                vhc vhcVar2 = (vhc) obj2;
                 if (tL_error3 != null) {
-                    shcVar.a(tL_error3);
+                    vhcVar.a(tL_error3);
                     break;
                 } else if (tLObject2 instanceof TL_stories.TL_premium_myBoosts) {
                     TL_stories.TL_premium_myBoosts tL_premium_myBoosts2 = (TL_stories.TL_premium_myBoosts) tLObject2;
                     fg7Var3.j4(tL_premium_myBoosts2.users, false);
                     fg7Var3.c4(tL_premium_myBoosts2.chats, false);
-                    shcVar2.a(tL_premium_myBoosts2);
+                    vhcVar2.a(tL_premium_myBoosts2);
                     break;
                 }
                 break;
@@ -331,42 +331,42 @@ public final /* synthetic */ class wd7 implements Runnable {
                 String str6 = (String) obj;
                 if (((TLObject) obj4) instanceof TLRPC.TL_boolTrue) {
                     Context context = cw0Var2.getContext();
-                    String r = ogc.r(cw0Var2.V);
+                    String r = rgc.r(cw0Var2.V);
                     final wu0 wu0Var2 = new wu0((Object) cw0Var2, (Object) aw0Var, (Object) str5, (Object) str6, (byte) 1);
                     HashMap hashMap = xp0.g;
                     ?? alertDialog$Builder = new AlertDialog$Builder(context);
-                    String M0 = ve6.M0(2131753080, null);
+                    String M0 = ue6.M0(2131753080, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = gl.T2(ve6.a0(null, null, 2131753081, r));
+                    hdVar.U = gl.T2(ue6.a0(null, null, 2131753081, r));
                     ?? linearLayout = new LinearLayout(context);
                     linearLayout.setPadding(gl.M(22.0f), 0, gl.M(22.0f), 0);
                     linearLayout.setOrientation(0);
                     ImageView imageView = new ImageView(context);
                     imageView.setScaleType(ImageView.ScaleType.CENTER);
                     int M = gl.M(44.0f);
-                    int i3 = ctb.Fi;
-                    ShapeDrawable K = ctb.K(M, ctb.w0(null, i3, false));
-                    wtb M2 = aub.M(i3);
+                    int i3 = etb.Fi;
+                    ShapeDrawable K = etb.K(M, etb.w0(null, i3, false));
+                    ytb M2 = cub.M(i3);
                     imageView.setBackground(K);
-                    aub.j(imageView, K, M2, null, null);
+                    cub.j(imageView, K, M2, null, null);
                     imageView.setImageResource(R.drawable.msg_round_file_s);
-                    linearLayout.addView(imageView, uxe.t(44, 44, 19, 0, 0, 10, 0));
+                    linearLayout.addView(imageView, vxe.t(44, 44, 19, 0, 0, 10, 0));
                     ?? linearLayout2 = new LinearLayout(context);
                     linearLayout2.setOrientation(1);
                     TextView textView = new TextView(context);
                     textView.setTextSize(1, 15.0f);
                     textView.setTypeface(gl.o());
                     textView.setText(str6);
-                    aub.X(textView, ctb.n5, null);
-                    linearLayout2.addView(textView, uxe.k(0.0f, 0.0f, 0.0f, 3.0f, -1, -2));
+                    cub.X(textView, etb.n5, null);
+                    linearLayout2.addView(textView, vxe.k(0.0f, 0.0f, 0.0f, 3.0f, -1, -2));
                     ?? hnVar = new hn(context, true, true, true);
                     hnVar.setTextSize(gl.M(12.0f));
                     SpannableString spannableString = new SpannableString("l");
-                    ee6 ee6Var = new ee6(gl.M(55.0f), hnVar);
-                    int i4 = ctb.ve;
-                    ee6Var.a(ctb.p1(0.35f, ctb.w0(null, i4, false)), ctb.p1(0.075f, ctb.w0(null, i4, false)));
-                    spannableString.setSpan(ee6Var, 0, 1, 33);
+                    de6 de6Var = new de6(gl.M(55.0f), hnVar);
+                    int i4 = etb.ve;
+                    de6Var.a(etb.p1(0.35f, etb.w0(null, i4, false)), etb.p1(0.075f, etb.w0(null, i4, false)));
+                    spannableString.setSpan(de6Var, 0, 1, 33);
                     hnVar.setText(spannableString);
                     c cVar = new c(hnVar, (byte) 16);
                     HashMap hashMap2 = xp0.h;
@@ -376,12 +376,12 @@ public final /* synthetic */ class wd7 implements Runnable {
                     } else {
                         new rp0(str5, cVar).execute(str5);
                     }
-                    aub.U(hnVar, i4, null);
-                    linearLayout2.addView(hnVar, uxe.o(-1, 15));
-                    linearLayout.addView(linearLayout2, uxe.t(-1, -2, 23, 0, 0, 0, 2));
+                    cub.U(hnVar, i4, null);
+                    linearLayout2.addView(hnVar, vxe.o(-1, 15));
+                    linearLayout.addView(linearLayout2, vxe.t(-1, -2, 23, 0, 0, 0, 2));
                     alertDialog$Builder.n(linearLayout);
                     final boolean[] zArr = new boolean[1];
-                    alertDialog$Builder.g(ve6.M0(2131752562, null), new ed() { // from class: qp0
+                    alertDialog$Builder.g(ue6.M0(2131752562, null), new ed() { // from class: qp0
                         @Override // ed
                         public final void r(hd hdVar2, int i5) {
                             byte b4 = b3;
@@ -405,7 +405,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                             }
                         }
                     });
-                    alertDialog$Builder.j(ve6.M0(2131753082, null), new ed() { // from class: qp0
+                    alertDialog$Builder.j(ue6.M0(2131753082, null), new ed() { // from class: qp0
                         @Override // ed
                         public final void r(hd hdVar2, int i5) {
                             byte b4 = b2;
@@ -476,7 +476,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                     DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str9));
                     request.setMimeType(str10);
                     request.addRequestHeader("User-Agent", str11);
-                    request.setDescription(ve6.M0(2131742478, null));
+                    request.setDescription(ue6.M0(2131742476, null));
                     request.setTitle(str12);
                     request.setNotificationVisibility(1);
                     request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str12);
@@ -486,11 +486,11 @@ public final /* synthetic */ class wd7 implements Runnable {
                     }
                     cw0 cw0Var5 = yv0Var.R;
                     if (cw0Var5 != null) {
-                        new p31(cw0Var5, cw0Var5.e).Q(R.raw.ic_download, 36, gl.T2(ve6.a0(null, null, 2131742477, str12))).k(true);
+                        new p31(cw0Var5, cw0Var5.e).Q(R.raw.ic_download, 36, gl.T2(ue6.a0(null, null, 2131742475, str12))).k(true);
                         break;
                     }
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
                 break;
@@ -537,7 +537,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                                 str3 = jSONObject.optString("title", null);
                             } catch (Exception e4) {
                                 e = e4;
-                                ae4.g(e, true);
+                                zd4.g(e, true);
                                 str3 = null;
                                 StringBuilder sb = new StringBuilder();
                                 if (str3 != null) {
@@ -551,7 +551,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                                 if (bArr == null) {
                                 }
                                 launchActivity2.q1 = new wf2(botWebViewContainer$WebViewProxy, (byte) 9);
-                                launchActivity2.startActivityForResult(Intent.createChooser(intent, ve6.M0(2131745179, null)), 521);
+                                launchActivity2.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745177, null)), 521);
                                 return;
                             }
                             StringBuilder sb2 = new StringBuilder();
@@ -576,10 +576,10 @@ public final /* synthetic */ class wd7 implements Runnable {
                                 File file = null;
                                 while (true) {
                                     if (file == null || file.exists()) {
-                                        File A = vd4.A(4);
+                                        File A = ud4.A(4);
                                         StringBuilder sb3 = new StringBuilder();
-                                        sb3.append(vd4.r(str14 == null ? "file" : str14));
-                                        sb3.append(b3 > 0 ? of4.o(b3, " (", ")") : "");
+                                        sb3.append(ud4.r(str14 == null ? "file" : str14));
+                                        sb3.append(b3 > 0 ? nf4.o(b3, " (", ")") : "");
                                         file = new File(A, sb3.toString());
                                         b3++;
                                     } else {
@@ -588,7 +588,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                                             fileOutputStream.write(bArr);
                                             fileOutputStream.close();
                                         } catch (Exception e5) {
-                                            ae4.g(e5, true);
+                                            zd4.g(e5, true);
                                         }
                                         try {
                                             if (str15 == null) {
@@ -614,7 +614,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                                                 intent2.putExtra("android.intent.extra.STREAM", Uri.fromFile(file));
                                             }
                                         } catch (Exception e6) {
-                                            ae4.g(e6, true);
+                                            zd4.g(e6, true);
                                         }
                                     }
                                 }
@@ -622,7 +622,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                                 intent2.setType("text/plain");
                             }
                             launchActivity2.q1 = new wf2(botWebViewContainer$WebViewProxy, (byte) 9);
-                            launchActivity2.startActivityForResult(Intent.createChooser(intent2, ve6.M0(2131745179, null)), 521);
+                            launchActivity2.startActivityForResult(Intent.createChooser(intent2, ue6.M0(2131745177, null)), 521);
                         }
                     }
                 }
@@ -634,9 +634,9 @@ public final /* synthetic */ class wd7 implements Runnable {
                 o71Var.e.b = false;
                 tL_documentAttributeAudio.title = (String) obj2;
                 tL_documentAttributeAudio.performer = (String) obj;
-                xnc xncVar = i81Var.n;
-                for (int i5 = 0; i5 < xncVar.getViewPages().length; i5++) {
-                    tb9 a = i81Var.a(xncVar.getViewPages()[i5]);
+                boc bocVar = i81Var.n;
+                for (int i5 = 0; i5 < bocVar.getViewPages().length; i5++) {
+                    ub9 a = i81Var.a(bocVar.getViewPages()[i5]);
                     if (a != null && ((u71) a.getAdapter()).d == 3) {
                         u71 u71Var = (u71) a.getAdapter();
                         int i6 = 0;
@@ -667,29 +667,29 @@ public final /* synthetic */ class wd7 implements Runnable {
                     if (tL_error6 != null || !(tLObject6 instanceof TLRPC.TL_boolTrue)) {
                         if (jf1Var.H != null) {
                             if (tL_error6 != null && "USERNAME_INVALID".equals(tL_error6.text) && checkusername.username.length() == 4) {
-                                jf1Var.H.setText(ve6.M0(2131743301, null));
+                                jf1Var.H.setText(ue6.M0(2131743299, null));
                                 hf1 hf1Var = jf1Var.H;
-                                int i7 = ctb.p7;
+                                int i7 = etb.p7;
                                 hf1Var.setTag(Integer.valueOf(i7));
-                                aub.X(jf1Var.H, i7, null);
+                                cub.X(jf1Var.H, i7, null);
                             } else if (tL_error6 == null || !"USERNAME_PURCHASE_AVAILABLE".equals(tL_error6.text)) {
-                                jf1Var.H.setText(ve6.M0(2131743305, null));
+                                jf1Var.H.setText(ue6.M0(2131743303, null));
                                 hf1 hf1Var2 = jf1Var.H;
-                                int i8 = ctb.p7;
+                                int i8 = etb.p7;
                                 hf1Var2.setTag(Integer.valueOf(i8));
-                                aub.X(jf1Var.H, i8, null);
+                                cub.X(jf1Var.H, i8, null);
                             } else {
                                 int length = checkusername.username.length();
                                 hf1 hf1Var3 = jf1Var.H;
                                 if (length == 4) {
-                                    hf1Var3.setText(ve6.M0(2131743300, null));
+                                    hf1Var3.setText(ue6.M0(2131743298, null));
                                 } else {
-                                    hf1Var3.setText(ve6.M0(2131743304, null));
+                                    hf1Var3.setText(ue6.M0(2131743302, null));
                                 }
                                 hf1 hf1Var4 = jf1Var.H;
-                                int i9 = ctb.F6;
+                                int i9 = etb.F6;
                                 hf1Var4.setTag(Integer.valueOf(i9));
-                                aub.X(jf1Var.H, i9, null);
+                                cub.X(jf1Var.H, i9, null);
                             }
                             if1 if1Var = jf1Var.G;
                             if (if1Var != null) {
@@ -701,11 +701,11 @@ public final /* synthetic */ class wd7 implements Runnable {
                     } else {
                         hf1 hf1Var5 = jf1Var.H;
                         if (hf1Var5 != null) {
-                            hf1Var5.setText(ve6.a0("UsernameAvailable", null, 2131743314, str16));
+                            hf1Var5.setText(ue6.a0("UsernameAvailable", null, 2131743312, str16));
                             hf1 hf1Var6 = jf1Var.H;
-                            int i11 = ctb.w6;
+                            int i11 = etb.w6;
                             hf1Var6.setTag(Integer.valueOf(i11));
-                            aub.X(jf1Var.H, i11, null);
+                            cub.X(jf1Var.H, i11, null);
                             if1 if1Var2 = jf1Var.G;
                             if (if1Var2 != null) {
                                 int i12 = if1.f;
@@ -726,7 +726,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                 if (!zArr2[0]) {
                     hdVar3.dismiss();
                     if (tL_messages_exportedChatInvite != null) {
-                        kg1Var.d1(tL_messages_exportedChatInvite, kg1Var.B0);
+                        kg1Var.e1(tL_messages_exportedChatInvite, kg1Var.B0);
                         break;
                     } else {
                         et2.u(null, 2131748659, p31.b0(kg1Var), R.raw.linkbroken, 36);
@@ -749,7 +749,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                             break;
                         } else {
                             ki1Var.Q.setLoading(false);
-                            p31.b0(ki1Var).Q(R.raw.error, 36, ve6.a0(null, null, 2131743525, tL_error7.text)).j();
+                            p31.b0(ki1Var).Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, tL_error7.text)).j();
                             break;
                         }
                     } else {
@@ -760,7 +760,7 @@ public final /* synthetic */ class wd7 implements Runnable {
                             e eVar = ki1Var.m0;
                             if (eVar != null) {
                                 if (eVar instanceof ha2) {
-                                    ((ha2) eVar).s0();
+                                    ((ha2) eVar).t0();
                                 }
                                 et2.u(null, ki1Var.d ? 2131749244 : 2131752426, p31.b0(ki1Var.m0), R.raw.contact_check, 36);
                                 ki1Var.m0 = null;
@@ -782,17 +782,17 @@ public final /* synthetic */ class wd7 implements Runnable {
                 if (str19 != null && str19.equals(str18)) {
                     if (tL_error8 == null) {
                         if (tLObject7 instanceof TLRPC.TL_boolTrue) {
-                            ui1Var.W.setText(ve6.a0("LinkAvailable", null, 2131748670, str18));
+                            ui1Var.W.setText(ue6.a0("LinkAvailable", null, 2131748670, str18));
                             hf1 hf1Var7 = ui1Var.W;
-                            int i14 = ctb.w6;
+                            int i14 = etb.w6;
                             hf1Var7.setTag(Integer.valueOf(i14));
-                            aub.X(ui1Var.W, i14, null);
+                            cub.X(ui1Var.W, i14, null);
                             ui1Var.b0 = true;
                             break;
                         }
                     } else if ("USERNAME_INVALID".equals(tL_error8.text) && tL_channels_checkUsername.username.length() == 4) {
-                        ui1Var.W.setText(ve6.M0(2131743301, null));
-                        aub.X(ui1Var.W, ctb.p7, null);
+                        ui1Var.W.setText(ue6.M0(2131743299, null));
+                        cub.X(ui1Var.W, etb.p7, null);
                         ui1Var.b0 = false;
                         break;
                     }
@@ -801,25 +801,25 @@ public final /* synthetic */ class wd7 implements Runnable {
                             int length2 = tL_channels_checkUsername.username.length();
                             hf1 hf1Var8 = ui1Var.W;
                             if (length2 == 4) {
-                                hf1Var8.setText(ve6.M0(2131743300, null));
+                                hf1Var8.setText(ue6.M0(2131743298, null));
                             } else {
-                                hf1Var8.setText(ve6.M0(2131743304, null));
+                                hf1Var8.setText(ue6.M0(2131743302, null));
                             }
-                            aub.X(ui1Var.W, ctb.F6, null);
+                            cub.X(ui1Var.W, etb.F6, null);
                         } else if ("CHANNELS_ADMIN_PUBLIC_TOO_MUCH".equals(tL_error8.text)) {
-                            aub.X(ui1Var.W, ctb.p7, null);
+                            cub.X(ui1Var.W, etb.p7, null);
                             ui1Var.l0 = false;
-                            ui1Var.k0();
+                            ui1Var.l0();
                         }
                         ui1Var.b0 = false;
                     }
-                    aub.X(ui1Var.W, ctb.p7, null);
-                    ui1Var.W.setText(ve6.M0(2131748658, null));
+                    cub.X(ui1Var.W, etb.p7, null);
+                    ui1Var.W.setText(ue6.M0(2131748658, null));
                     ui1Var.b0 = false;
                 }
                 break;
             case 17:
-                ((ov1) obj5).e9((View) obj4, (boolean[]) obj3, (m8) obj2, (View) obj);
+                ((ov1) obj5).f9((View) obj4, (boolean[]) obj3, (m8) obj2, (View) obj);
                 break;
             case 18:
                 ov1 ov1Var = (ov1) obj5;
@@ -844,17 +844,17 @@ public final /* synthetic */ class wd7 implements Runnable {
             case 19:
                 yu1 yu1Var = (yu1) obj5;
                 hd[] hdVarArr = (hd[]) obj3;
-                a87 a87Var = (a87) obj2;
+                z77 z77Var = (z77) obj2;
                 o1 o1Var = (o1) obj;
                 ov1 ov1Var2 = yu1Var.a;
                 if (((TLRPC.Message) obj4).suggested_post.schedule_date == 0) {
                     hdVarArr[0].setOnDismissListener(null);
-                    yx0 yx0Var = (yx0) ij.Q(ov1Var2.getParentActivity(), 0L, new t01((Object) yu1Var, (Object) a87Var, (byte) 18), ov1Var2.getResourceProvider(), 1).a;
+                    yx0 yx0Var = (yx0) ij.Q(ov1Var2.getParentActivity(), 0L, new t01((Object) yu1Var, (Object) z77Var, (byte) 18), ov1Var2.getResourceProvider(), 1).a;
                     yx0Var.show();
                     yx0Var.setOnDismissListener(o1Var);
                     break;
                 } else {
-                    ov1Var2.getMessagesController().t(a87Var.k.id, 0, bh3.n(a87Var.k.peer_id), null, false);
+                    ov1Var2.getMessagesController().t(z77Var.k.id, 0, bh3.n(z77Var.k.peer_id), null, false);
                     break;
                 }
             case 20:
@@ -863,71 +863,71 @@ public final /* synthetic */ class wd7 implements Runnable {
                 ty1 ty1Var = (ty1) obj3;
                 ChatActivityEnterView chatActivityEnterView = cVar2.a;
                 int i15 = ChatActivityEnterView.X7;
-                io3 D0 = chatActivityEnterView.D0();
+                ho3 D0 = chatActivityEnterView.D0();
                 py1 py1Var = new py1(cVar2, frameLayout, b2);
-                wf2 wf2Var = new wf2((km9) obj2, (byte) 16);
-                xj1 xj1Var = new xj1((rsc) obj, frameLayout, (byte) 29);
+                wf2 wf2Var = new wf2((lm9) obj2, (byte) 16);
+                xj1 xj1Var = new xj1((tsc) obj, frameLayout, (byte) 29);
                 D0.n();
                 Context context3 = D0.h;
-                ysb ysbVar = D0.n;
-                oy4 oy4Var = new oy4(context3, ty1Var, ysbVar, py1Var);
+                atb atbVar = D0.n;
+                ny4 ny4Var = new ny4(context3, ty1Var, atbVar, py1Var);
                 int[] iArr3 = new int[2];
                 ty1Var.getLocationInWindow(iArr3);
-                oy4Var.c0 = iArr3[1] > gl.q.y / 2;
-                oy4Var.a0 = true;
-                oy4Var.M = gl.M(220.0f);
-                oy4Var.L = ctb.p1(0.74f, ctb.v0(ctb.d6, ysbVar));
-                oy4Var.n = gl.M(292.0f);
-                int v0 = ctb.v0(ctb.G6, ysbVar);
+                ny4Var.c0 = iArr3[1] > gl.q.y / 2;
+                ny4Var.a0 = true;
+                ny4Var.M = gl.M(220.0f);
+                ny4Var.L = etb.p1(0.74f, etb.v0(etb.d6, atbVar));
+                ny4Var.n = gl.M(292.0f);
+                int v0 = etb.v0(etb.G6, atbVar);
                 ArrayList N = D0.N();
                 int size = N.size();
                 while (i2 < size) {
                     Object obj6 = N.get(i2);
                     i2++;
-                    hn3 hn3Var = (hn3) obj6;
-                    oy4Var.a(new ho3(D0.h, hn3Var, v0, D0.f.a.R, false), 44, new bi3(wf2Var, hn3Var, (byte) 18));
+                    gn3 gn3Var = (gn3) obj6;
+                    ny4Var.a(new go3(D0.h, gn3Var, v0, D0.f.a.R, false), 44, new bi3(wf2Var, gn3Var, (byte) 18));
                 }
-                oy4Var.setFocusableInTouchMode(true);
-                oy4Var.setOnKeyListener(new qy1(oy4Var, (byte) 3));
-                oy4Var.R = xj1Var;
-                frameLayout.addView(oy4Var, new FrameLayout.LayoutParams(-1, -1));
-                oy4Var.requestFocus();
-                oy4Var.g();
+                ny4Var.setFocusableInTouchMode(true);
+                ny4Var.setOnKeyListener(new qy1(ny4Var, (byte) 3));
+                ny4Var.R = xj1Var;
+                frameLayout.addView(ny4Var, new FrameLayout.LayoutParams(-1, -1));
+                ny4Var.requestFocus();
+                ny4Var.g();
                 break;
             case 21:
                 c cVar3 = (c) obj5;
-                atc atcVar = (atc) obj4;
-                tsc tscVar = (tsc) obj2;
-                ctc ctcVar = (ctc) obj;
+                ctc ctcVar = (ctc) obj4;
+                vsc vscVar = (vsc) obj2;
+                etc etcVar = (etc) obj;
                 ChatActivityEnterView chatActivityEnterView2 = cVar3.a;
-                ni8 Z5 = chatActivityEnterView2.E3.Z5(atcVar, (tr9) obj3);
-                if (Z5 == null) {
-                    gl.C2(atcVar);
+                oi8 a6 = chatActivityEnterView2.E3.a6(ctcVar, (vr9) obj3);
+                if (a6 == null) {
+                    gl.C2(ctcVar);
                     break;
                 } else {
-                    int J0 = chatActivityEnterView2.J0(ctb.E8);
+                    int J0 = chatActivityEnterView2.J0(etb.E8);
                     ArrayList N2 = chatActivityEnterView2.D0().N();
                     int size2 = N2.size();
                     int i16 = 0;
                     while (i16 < size2) {
                         Object obj7 = N2.get(i16);
                         i16++;
-                        hn3 hn3Var2 = (hn3) obj7;
-                        Z5.f(new ho3(chatActivityEnterView2.getContext(), hn3Var2, J0, chatActivityEnterView2.R, false), 48, new sy1(tscVar, hn3Var2, b3));
+                        gn3 gn3Var2 = (gn3) obj7;
+                        a6.f(new go3(chatActivityEnterView2.getContext(), gn3Var2, J0, chatActivityEnterView2.R, false), 48, new sy1(vscVar, gn3Var2, b3));
                     }
-                    Z5.J = new sy1(cVar3, atcVar, b2);
+                    a6.J = new sy1(cVar3, ctcVar, b2);
                     chatActivityEnterView2.t1 = true;
                     ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView2.C2;
                     if (recordCircle != null) {
                         recordCircle.invalidate();
                     }
-                    Objects.requireNonNull(ctcVar);
-                    Z5.K = new wf2(ctcVar, (byte) 17);
+                    Objects.requireNonNull(etcVar);
+                    a6.K = new wf2(etcVar, (byte) 17);
                     int[] iArr4 = new int[2];
                     chatActivityEnterView2.getLocationInWindow(iArr4);
-                    Z5.F = iArr4[1];
-                    Z5.H = gl.M(316.0f);
-                    Z5.m();
+                    a6.F = iArr4[1];
+                    a6.H = gl.M(316.0f);
+                    a6.m();
                     break;
                 }
             case 22:
@@ -941,14 +941,14 @@ public final /* synthetic */ class wd7 implements Runnable {
                 if (str21 != null && str21.equals(str20)) {
                     if (tL_error9 == null) {
                         if (tLObject8 instanceof TLRPC.TL_boolTrue) {
-                            wa2Var.h.setText(ve6.a0("LinkAvailable", null, 2131748670, str20));
-                            wa2Var.h.setTextColorByKey(ctb.w6);
+                            wa2Var.h.setText(ue6.a0("LinkAvailable", null, 2131748670, str20));
+                            wa2Var.h.setTextColorByKey(etb.w6);
                             wa2Var.l0 = true;
                             break;
                         }
                     } else if ("USERNAME_INVALID".equals(tL_error9.text) && tL_channels_checkUsername2.username.length() == 4) {
-                        wa2Var.h.setText(ve6.M0(2131743301, null));
-                        aub.X(wa2Var.h.getTextView(), ctb.p7, null);
+                        wa2Var.h.setText(ue6.M0(2131743299, null));
+                        cub.X(wa2Var.h.getTextView(), etb.p7, null);
                         wa2Var.l0 = false;
                         break;
                     }
@@ -957,24 +957,24 @@ public final /* synthetic */ class wd7 implements Runnable {
                             int length3 = tL_channels_checkUsername2.username.length();
                             qa2 qa2Var = wa2Var.h;
                             if (length3 == 4) {
-                                qa2Var.setText(ve6.M0(2131743300, null));
+                                qa2Var.setText(ue6.M0(2131743298, null));
                             } else {
-                                qa2Var.setText(ve6.M0(2131743304, null));
+                                qa2Var.setText(ue6.M0(2131743302, null));
                             }
-                            aub.X(wa2Var.h.getTextView(), ctb.F6, null);
+                            cub.X(wa2Var.h.getTextView(), etb.F6, null);
                         } else if ("CHANNELS_ADMIN_PUBLIC_TOO_MUCH".equals(tL_error9.text)) {
                             wa2Var.d0 = false;
-                            wa2Var.e0();
+                            wa2Var.f0();
                         }
                         wa2Var.l0 = false;
                     }
-                    wa2Var.h.setText(ve6.M0(2131748658, null));
-                    wa2Var.h.setTextColorByKey(ctb.p7);
+                    wa2Var.h.setText(ue6.M0(2131748658, null));
+                    wa2Var.h.setTextColorByKey(etb.p7);
                     wa2Var.l0 = false;
                 }
                 break;
             case 23:
-                ((te2) obj5).k0((TLRPC.TL_error) obj, (TLRPC.TL_inputCheckPasswordSRP) obj4, (TwoStepVerificationActivity) obj3, (TLRPC.TL_channels_editCreator) obj2);
+                ((te2) obj5).l0((TLRPC.TL_error) obj, (TLRPC.TL_inputCheckPasswordSRP) obj4, (TwoStepVerificationActivity) obj3, (TLRPC.TL_channels_editCreator) obj2);
                 break;
             case 24:
                 a();
@@ -986,28 +986,28 @@ public final /* synthetic */ class wd7 implements Runnable {
                 c();
                 break;
             case 27:
-                ((yk3) obj5).o4((TLObject) obj4, (TLRPC.UserFull) obj3, (TL_account.TL_birthday) obj2, (TLRPC.TL_error) obj);
+                ((yk3) obj5).p4((TLObject) obj4, (TLRPC.UserFull) obj3, (TL_account.TL_birthday) obj2, (TLRPC.TL_error) obj);
                 break;
             case 28:
                 d();
                 break;
             default:
-                dz4 dz4Var = (dz4) obj5;
+                cz4 cz4Var = (cz4) obj5;
                 x01 x01Var = (x01) obj4;
                 hd hdVar4 = (hd) obj3;
                 TLRPC.Updates updates = (TLRPC.Updates) obj2;
                 TLRPC.TL_error tL_error10 = (TLRPC.TL_error) obj;
-                hwa hwaVar = dz4Var.z1;
-                if (hwaVar != null) {
-                    hwaVar.run();
+                iwa iwaVar = cz4Var.z1;
+                if (iwaVar != null) {
+                    iwaVar.run();
                 }
                 x01Var.c(false);
                 hdVar4.dismiss();
-                dz4Var.dismiss();
+                cz4Var.dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (updates != null) {
-                        h31 I = p31.b0(S).I(R.raw.forward, ve6.M0(2131749637, null), gl.T2(ve6.a0(null, null, 2131749638, dz4Var.j1, bh3.s(dz4Var.k1))));
+                        h31 I = p31.b0(S).I(R.raw.forward, ue6.M0(2131749637, null), gl.T2(ue6.a0(null, null, 2131749638, cz4Var.j1, bh3.s(cz4Var.k1))));
                         I.u = true;
                         I.j();
                         break;
@@ -1047,13 +1047,13 @@ public final /* synthetic */ class wd7 implements Runnable {
         this.c = tL_error;
     }
 
-    public /* synthetic */ wd7(TLRPC.TL_error tL_error, shc shcVar, TLObject tLObject, fg7 fg7Var, shc shcVar2, byte b) {
+    public /* synthetic */ wd7(TLRPC.TL_error tL_error, vhc vhcVar, TLObject tLObject, fg7 fg7Var, vhc vhcVar2, byte b) {
         this.a = b;
         this.c = tL_error;
-        this.d = shcVar;
+        this.d = vhcVar;
         this.e = tLObject;
         this.b = fg7Var;
-        this.f = shcVar2;
+        this.f = vhcVar2;
     }
 
     public /* synthetic */ wd7(e eVar, String str, TLRPC.TL_error tL_error, TLObject tLObject, TLObject tLObject2, byte b) {

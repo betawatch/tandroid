@@ -1,57 +1,39 @@
 // default package
 
-import android.os.AsyncTask;
-import java.util.Locale;
-import org.telegram.ui.p;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class pib extends AsyncTask {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ nd1 b;
-    public final /* synthetic */ fo3 c;
-    public final /* synthetic */ wm8 d;
-
-    public pib(wm8 wm8Var, String str, nd1 nd1Var, fo3 fo3Var) {
-        this.d = wm8Var;
-        this.a = str;
-        this.b = nd1Var;
-        this.c = fo3Var;
-    }
-
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        wm8 wm8Var = this.d;
-        try {
-            gs9 c = sib.c(e5f.a(this.b), new pu2(this.a));
-            Object obj = wm8Var.b;
-            return new qib(c, null);
-        } catch (tib e) {
-            Object obj2 = wm8Var.b;
-            return new qib(null, e);
+public abstract class pib extends oib {
+    public static String c(String str, String str2, String str3) {
+        str.getClass();
+        str3.getClass();
+        int e = hib.e(0, str, str2, false);
+        if (e < 0) {
+            return str;
         }
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        qib qibVar = (qib) obj;
-        Object obj2 = this.d.b;
-        gs9 gs9Var = qibVar.a;
-        fo3 fo3Var = this.c;
-        if (gs9Var != null) {
-            p pVar = (p) fo3Var.b;
-            if (pVar.R0) {
-                return;
+        int length = str2.length();
+        int i = length >= 1 ? length : 1;
+        int length2 = str3.length() + (str.length() - length);
+        if (length2 < 0) {
+            throw new OutOfMemoryError();
+        }
+        StringBuilder sb = new StringBuilder(length2);
+        int i2 = 0;
+        do {
+            sb.append((CharSequence) str, i2, e);
+            sb.append(str3);
+            i2 = e + length;
+            if (e >= str.length()) {
+                break;
             }
-            pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) gs9Var.c, (String) gs9Var.b);
-            gl.d3(new a78(fo3Var, (byte) 0));
-            return;
-        }
-        tib tibVar = qibVar.b;
-        if (tibVar != null) {
-            fo3Var.L(tibVar);
-        } else {
-            fo3Var.L(new RuntimeException("Somehow got neither a token response or an error response"));
-        }
+            e = hib.e(e + i, str, str2, false);
+        } while (e > 0);
+        sb.append((CharSequence) str, i2, str.length());
+        return sb.toString();
+    }
+
+    public static boolean d(String str, String str2) {
+        str.getClass();
+        str2.getClass();
+        return str.startsWith(str2);
     }
 }

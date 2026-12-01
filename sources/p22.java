@@ -5,15 +5,15 @@ import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class p22 extends FragmentContextView {
     public final /* synthetic */ FrameLayout X0;
     public final /* synthetic */ t22 Y0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p22(t22 t22Var, Context context, e eVar, FrameLayout frameLayout, ysb ysbVar, FrameLayout frameLayout2) {
-        super(context, eVar, frameLayout, false, ysbVar);
+    public p22(t22 t22Var, Context context, e eVar, FrameLayout frameLayout, atb atbVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, atbVar);
         this.Y0 = t22Var;
         this.X0 = frameLayout2;
     }

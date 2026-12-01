@@ -10,7 +10,7 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class gn7 extends Drawable {
     public final Drawable a;
@@ -24,7 +24,7 @@ public final class gn7 extends Drawable {
         this.b = paint;
         Paint paint2 = new Paint(1);
         this.c = paint2;
-        this.d = new lm(new gg7(this, (byte) 5), 200L, q53.g, 0);
+        this.d = new lm(new ja7(this, (byte) 7), 200L, q53.g, 0);
         this.a = m00.e(context, R.drawable.filled_sound_on);
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
@@ -45,7 +45,7 @@ public final class gn7 extends Drawable {
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
         Rect bounds = getBounds();
-        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, nr7.d4, 31);
+        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, or7.d4, 31);
         Drawable drawable = this.a;
         drawable.setBounds(bounds);
         drawable.draw(canvas);

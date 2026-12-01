@@ -5,15 +5,15 @@ import android.content.Context;
 import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class r41 extends j22 {
     public final /* synthetic */ byte N4;
     public final /* synthetic */ Object O4;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r41(Context context, e eVar, ysb ysbVar, no1 no1Var) {
-        super(context, eVar, false, false, true, ysbVar);
+    public r41(Context context, e eVar, atb atbVar, no1 no1Var) {
+        super(context, eVar, false, false, true, atbVar);
         this.N4 = (byte) 2;
         this.O4 = no1Var;
     }
@@ -44,11 +44,11 @@ public final class r41 extends j22 {
                     gl.W2(parentActivity2, i2);
                 }
                 super.d();
-                ov1Var.ha(false, true);
+                ov1Var.ia(false, true);
                 cu1 cu1Var = ov1Var.m1;
                 if (cu1Var != null) {
-                    WeakHashMap weakHashMap = lmc.a;
-                    bmc.c(cu1Var);
+                    WeakHashMap weakHashMap = pmc.a;
+                    fmc.c(cu1Var);
                     break;
                 }
                 break;
@@ -118,24 +118,24 @@ public final class r41 extends j22 {
                         i2 = ((e) ov1Var).classGuid;
                         gl.W2(parentActivity2, i2);
                     }
-                    ov1Var.ha(false, false);
+                    ov1Var.ia(false, false);
                     cu1 cu1Var = ov1Var.m1;
                     if (cu1Var != null) {
-                        WeakHashMap weakHashMap = lmc.a;
-                        bmc.c(cu1Var);
+                        WeakHashMap weakHashMap = pmc.a;
+                        fmc.c(cu1Var);
                         break;
                     }
                 }
                 break;
             case 3:
-                xa8 xa8Var = (xa8) obj;
-                r41 r41Var5 = xa8Var.y2;
+                ya8 ya8Var = (ya8) obj;
+                r41 r41Var5 = ya8Var.y2;
                 if (r41Var5 != null) {
                     r41Var5.u(false, false);
                 }
-                p98 p98Var = xa8Var.R1;
-                if (p98Var != null && p98Var.getEditField() != null) {
-                    xa8Var.R1.getEditField().requestFocus();
+                q98 q98Var = ya8Var.R1;
+                if (q98Var != null && q98Var.getEditField() != null) {
+                    ya8Var.R1.getEditField().requestFocus();
                     break;
                 }
                 break;
@@ -143,16 +143,16 @@ public final class r41 extends j22 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ r41(e eVar, Activity activity, e eVar2, ysb ysbVar, byte b) {
-        super(activity, eVar2, false, false, true, ysbVar);
+    public /* synthetic */ r41(e eVar, Activity activity, e eVar2, atb atbVar, byte b) {
+        super(activity, eVar2, false, false, true, atbVar);
         this.N4 = b;
         this.O4 = eVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r41(xa8 xa8Var, Context context, d73 d73Var) {
+    public r41(ya8 ya8Var, Context context, d73 d73Var) {
         super(context, null, false, false, true, d73Var);
         this.N4 = (byte) 3;
-        this.O4 = xa8Var;
+        this.O4 = ya8Var;
     }
 }

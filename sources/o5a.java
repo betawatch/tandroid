@@ -1,38 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class o5a extends AnimatorListenerAdapter {
+public final /* synthetic */ class o5a implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q5a b;
+    public final /* synthetic */ r5a b;
 
-    public /* synthetic */ o5a(q5a q5aVar, byte b) {
+    public /* synthetic */ o5a(r5a r5aVar, byte b) {
         this.a = b;
-        this.b = q5aVar;
+        this.b = r5aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        q5a q5aVar = this.b;
+        r5a r5aVar = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                q5aVar.J = null;
+                r5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r5aVar.W.i0.invalidate();
                 break;
             case 1:
-                super.onAnimationEnd(animator);
-                q5aVar.J = null;
+                r5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r5aVar.W.i0.invalidate();
                 break;
             default:
-                super.onAnimationEnd(animator);
-                q5aVar.O = 0.0f;
-                q5aVar.J = null;
-                q5aVar.N = false;
-                q5aVar.d(true, false);
+                r5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r5aVar.W.i0.invalidate();
                 break;
         }
     }

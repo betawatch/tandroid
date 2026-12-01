@@ -3,16 +3,16 @@
 import android.view.View;
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qz2 implements rs4, uv7 {
+public final /* synthetic */ class qz2 implements qs4, vv7 {
     public final /* synthetic */ vz2 a;
 
     public /* synthetic */ qz2(vz2 vz2Var) {
         this.a = vz2Var;
     }
 
-    @Override // rs4
+    @Override // qs4
     public final void a(int i) {
         int min = Math.min(i, gl.M(144.0f));
         if (i > 0) {
@@ -26,12 +26,12 @@ public final /* synthetic */ class qz2 implements rs4, uv7 {
         }
     }
 
-    @Override // uv7
-    public final e8d q0(View view, e8d e8dVar) {
-        WindowInsets g = e8dVar.g();
+    @Override // vv7
+    public final f8d q0(View view, f8d f8dVar) {
+        WindowInsets g = f8dVar.g();
         vz2 vz2Var = this.a;
         vz2Var.m0(g);
-        vz2Var.P1.a(e8dVar.a.f(8).d > 0, true);
-        return e8d.b;
+        vz2Var.P1.a(f8dVar.a.f(8).d > 0, true);
+        return f8d.b;
     }
 }

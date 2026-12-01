@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class d84 {
-    public final /* synthetic */ j84 a;
+    public final ArrayList a;
+    public final qpa b;
+    public final int c;
+    public final long d;
 
-    public d84(j84 j84Var) {
-        this.a = j84Var;
-    }
-
-    public final void a() {
-        j84 j84Var = this.a;
-        if (!j84Var.M) {
-            if (j84Var.U) {
-                j84Var.T.getClass();
-            } else if (!j84Var.k0) {
-                return;
-            }
-        }
-        j84Var.h.h(2);
+    public d84(ArrayList arrayList, qpa qpaVar, int i, long j) {
+        this.a = arrayList;
+        this.b = qpaVar;
+        this.c = i;
+        this.d = j;
     }
 }

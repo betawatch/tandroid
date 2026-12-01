@@ -9,7 +9,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bw1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -49,7 +49,7 @@ public final /* synthetic */ class bw1 implements Runnable {
                 break;
             case 2:
                 int i3 = ChatActivityEnterView.X7;
-                chatActivityEnterView.e2(false);
+                chatActivityEnterView.f2(false);
                 break;
             case 3:
                 int i4 = ChatActivityEnterView.X7;
@@ -59,7 +59,7 @@ public final /* synthetic */ class bw1 implements Runnable {
                 String str = chatActivityEnterView.j0;
                 String str2 = chatActivityEnterView.k0;
                 ov1 ov1Var = chatActivityEnterView.E3;
-                x4d b2 = x4d.b(i5, j, j, str, str2, 2, 0, ov1Var != null ? ov1Var.i7() : 0L, null, false, null, null, 0, false, false);
+                z4d b2 = z4d.b(i5, j, j, str, str2, 2, 0, ov1Var != null ? ov1Var.j7() : 0L, null, false, null, null, 0, false, false);
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity != null && launchActivity.O() != null && LaunchActivity.H1.O().l(b2) != null) {
                     pp0 pp0Var = chatActivityEnterView.m0;
@@ -96,7 +96,7 @@ public final /* synthetic */ class bw1 implements Runnable {
                 break;
             case 4:
                 int i6 = ChatActivityEnterView.X7;
-                if (chatActivityEnterView.m0 != null && !r4f.b(chatActivityEnterView.R, chatActivityEnterView.F3)) {
+                if (chatActivityEnterView.m0 != null && !s4f.b(chatActivityEnterView.R, chatActivityEnterView.F3)) {
                     chatActivityEnterView.m0.setOpened(false);
                     break;
                 }
@@ -119,9 +119,9 @@ public final /* synthetic */ class bw1 implements Runnable {
                 break;
             case 7:
                 int i9 = ChatActivityEnterView.X7;
-                aa7 aa7Var = chatActivityEnterView.M0;
-                if (aa7Var != null) {
-                    aa7Var.f(chatActivityEnterView.o6);
+                z97 z97Var = chatActivityEnterView.M0;
+                if (z97Var != null) {
+                    z97Var.f(chatActivityEnterView.o6);
                     chatActivityEnterView.M0 = null;
                     break;
                 }
@@ -132,7 +132,7 @@ public final /* synthetic */ class bw1 implements Runnable {
                 break;
             case 9:
                 int i11 = ChatActivityEnterView.X7;
-                chatActivityEnterView.P2();
+                chatActivityEnterView.Q2();
                 break;
             case 10:
                 int i12 = ChatActivityEnterView.X7;
@@ -224,10 +224,10 @@ public final /* synthetic */ class bw1 implements Runnable {
                 break;
             case 23:
                 int i24 = ChatActivityEnterView.X7;
-                if (chatActivityEnterView.G1 == zo3.J) {
-                    zo3 zo3Var = chatActivityEnterView.z6;
-                    long j2 = zo3Var.e;
-                    chatActivityEnterView.F1 = j2 != 0 ? j2 + zo3Var.a : 0L;
+                if (chatActivityEnterView.G1 == yo3.J) {
+                    yo3 yo3Var = chatActivityEnterView.z6;
+                    long j2 = yo3Var.e;
+                    chatActivityEnterView.F1 = j2 != 0 ? j2 + yo3Var.a : 0L;
                     break;
                 }
                 break;
@@ -262,7 +262,7 @@ public final /* synthetic */ class bw1 implements Runnable {
                         iy1Var.requestFocus();
                         break;
                     } catch (Exception e) {
-                        ae4.g(e, true);
+                        zd4.g(e, true);
                         return;
                     }
                 }
@@ -282,13 +282,13 @@ public final /* synthetic */ class bw1 implements Runnable {
                 int i29 = ChatActivityEnterView.X7;
                 ov1 ov1Var3 = chatActivityEnterView.E3;
                 if (ov1Var3 != null && !chatActivityEnterView.N2) {
-                    chatActivityEnterView.C2(ov1Var3.e, ov1Var3.t8);
+                    chatActivityEnterView.D2(ov1Var3.e, ov1Var3.t8);
                     break;
                 }
                 break;
             default:
                 int i30 = ChatActivityEnterView.X7;
-                chatActivityEnterView.K2();
+                chatActivityEnterView.L2();
                 break;
         }
     }

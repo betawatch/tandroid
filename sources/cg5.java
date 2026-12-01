@@ -1,118 +1,169 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class cg5 extends sb9 {
-    public final Context c;
-    public final /* synthetic */ dg5 d;
+public final class cg5 extends e implements kr7 {
+    public bg5 a;
+    public ub9 b;
+    public j44 c;
+    public long d;
+    public boolean e;
+    public TLRPC.TL_chatInviteExported f;
+    public boolean h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
 
-    public cg5(dg5 dg5Var, Context context) {
-        this.d = dg5Var;
-        this.c = context;
-    }
-
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
-        int b = yc9Var.b();
-        dg5 dg5Var = this.d;
-        return b == dg5Var.r || b == dg5Var.n || b == dg5Var.s || b == 0;
-    }
-
-    @Override // bc9
-    public final int b() {
-        dg5 dg5Var = this.d;
-        if (dg5Var.e) {
-            return 0;
+    public final void Z(boolean z) {
+        this.e = true;
+        TLRPC.TL_messages_exportChatInvite tL_messages_exportChatInvite = new TLRPC.TL_messages_exportChatInvite();
+        tL_messages_exportChatInvite.peer = getMessagesController().j1(-this.d);
+        ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_exportChatInvite, new e91((byte) 5, this, z)), this.classGuid);
+        bg5 bg5Var = this.a;
+        if (bg5Var != null) {
+            bg5Var.f();
         }
-        return dg5Var.x;
     }
 
-    @Override // bc9
-    public final int d(int i) {
-        dg5 dg5Var = this.d;
-        if (i == dg5Var.n || i == dg5Var.s || i == dg5Var.r) {
-            return 0;
-        }
-        if (i == dg5Var.w || i == dg5Var.h) {
-            return 1;
-        }
-        return i == 0 ? 2 : 0;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(etb.G6));
+        hashSet.add(Integer.valueOf(etb.B6));
+        hashSet.add(Integer.valueOf(etb.b7));
+        hashSet.add(Integer.valueOf(etb.d7));
+        hashSet.add(Integer.valueOf(etb.i6));
+        hashSet.add(Integer.valueOf(etb.t8));
+        hashSet.add(Integer.valueOf(etb.A8));
+        hashSet.add(Integer.valueOf(etb.v8));
+        hashSet.add(Integer.valueOf(etb.s8));
+        hashSet.add(Integer.valueOf(etb.d6));
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
-        int i2 = yc9Var.f;
-        View view = yc9Var.a;
-        dg5 dg5Var = this.d;
-        if (i2 == 0) {
-            trb trbVar = (trb) view;
-            if (i == dg5Var.n) {
-                trbVar.b(ve6.M0(2131751719, null), true);
-                return;
-            } else if (i == dg5Var.s) {
-                trbVar.b(ve6.M0(2131745178, null), false);
-                return;
-            } else {
-                if (i == dg5Var.r) {
-                    trbVar.b(ve6.M0(2131745742, null), true);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(ue6.M0(2131748895, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 25));
+        this.a = new bg5(this, context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        j44 j44Var = new j44(context, null);
+        this.c = j44Var;
+        j44Var.b();
+        ub9 ub9Var = new ub9(context, null);
+        this.b = ub9Var;
+        ub9Var.x1();
+        this.b.setSectionsDrawBackground(true);
+        this.b.setLayoutManager(new a86(1, false));
+        this.b.setEmptyView(this.c);
+        this.b.setVerticalScrollBarEnabled(false);
+        frameLayout.addView(this.b, vxe.e(-1, -1, 51));
+        frameLayout.addView(this.c, vxe.e(-1, -1, 51));
+        this.b.setAdapter(this.a);
+        this.b.setOnItemClickListener(new aj4(this, (byte) 3));
+        return this.fragmentView;
+    }
+
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        long j = this.d;
+        if (i == or7.T) {
+            TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
+            int intValue = ((Integer) objArr[1]).intValue();
+            if (chatFull.id == j && intValue == this.classGuid) {
+                TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) getMessagesController().r.f(j);
+                this.f = tL_chatInviteExported;
+                if (tL_chatInviteExported == null) {
+                    Z(false);
                     return;
                 }
-                return;
-            }
-        }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                upb upbVar = (upb) view;
-                TLRPC.TL_chatInviteExported tL_chatInviteExported = dg5Var.f;
-                upbVar.a.setText(tL_chatInviteExported != null ? tL_chatInviteExported.link : "error");
-                upbVar.setWillNotDraw(true);
-                return;
-            }
-            return;
-        }
-        lqb lqbVar = (lqb) view;
-        if (i == dg5Var.w) {
-            lqbVar.setText("");
-            return;
-        }
-        if (i == dg5Var.h) {
-            TLRPC.Chat M0 = dg5Var.getMessagesController().M0(Long.valueOf(dg5Var.d));
-            if (!ae2.T(M0) || M0.megagroup) {
-                lqbVar.setText(ve6.M0(2131748657, null));
-            } else {
-                lqbVar.setText(ve6.M0(2131752350, null));
+                this.e = false;
+                bg5 bg5Var = this.a;
+                if (bg5Var != null) {
+                    bg5Var.f();
+                }
             }
         }
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        Context context = this.c;
-        if (i == 0) {
-            FrameLayout trbVar = new trb(context);
-            aub.h(ctb.d6, null, trbVar);
-            frameLayout = trbVar;
-        } else if (i != 1) {
-            upb upbVar = new upb(context);
-            TextView textView = new TextView(context);
-            upbVar.a = textView;
-            aub.X(textView, ctb.G6, null);
-            textView.setTextSize(1, 16.0f);
-            textView.setGravity((ve6.a0 ? 5 : 3) | 16);
-            upbVar.addView(textView, uxe.d(-1, -2.0f, (ve6.a0 ? 5 : 3) | 48, 23.0f, 10.0f, 23.0f, 10.0f));
-            aub.h(ctb.d6, null, upbVar);
-            frameLayout = upbVar;
-        } else {
-            frameLayout = new lqb(context);
+    @Override // org.telegram.ui.ActionBar.e
+    public final ub9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new eub(this.c, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.h6));
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        or7.f(this.currentAccount).b(this, or7.T);
+        getMessagesController().e3(this.classGuid, this.d, true);
+        this.e = true;
+        this.h = true;
+        this.n = 2;
+        this.r = 3;
+        this.s = 4;
+        this.x = 6;
+        this.w = 5;
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        or7.f(this.currentAccount).n(this, or7.T);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        bg5 bg5Var = this.a;
+        if (bg5Var != null) {
+            bg5Var.f();
         }
-        return new db9(frameLayout);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            j44 j44Var = this.c;
+            if (j44Var != null) {
+                j44Var.setProgressBarColor(etb.w0(null, etb.h6, false));
+            }
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,46 +1,44 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class cr3 {
-    public static final /* synthetic */ int[] a;
+public final class cr3 implements i06 {
+    public static final cr3 a = new cr3();
+    public static final gr8 b = new gr8("kotlin.Double", fr8.c);
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    @Override // i06
+    public final void b(m30 m30Var, Object obj) {
+        double doubleValue = ((Number) obj).doubleValue();
+        kk1 kk1Var = (kk1) ((z31) m30Var.b).c;
+        if (m30Var.a) {
+            m30Var.k(String.valueOf(doubleValue));
+        } else {
+            kk1Var.c(String.valueOf(doubleValue));
         }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
+            throw new xz5("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) kwe.b(-1, kk1Var.toString())));
         }
+    }
+
+    @Override // i06
+    public final Object c(qqf qqfVar) {
+        i7c i7cVar = (i7c) qqfVar.d;
+        String k = i7cVar.k();
         try {
-            a[RoundingMode.CEILING.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+            double parseDouble = Double.parseDouble(k);
+            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
+                return Double.valueOf(parseDouble);
+            }
+            i7c.m(i7cVar, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            throw null;
+        } catch (IllegalArgumentException unused) {
+            i7c.m(i7cVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
+            throw null;
         }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.UP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+    }
+
+    @Override // i06
+    public final mda d() {
+        return b;
     }
 }

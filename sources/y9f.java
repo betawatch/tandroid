@@ -1,164 +1,59 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class y9f {
-    public static final y9f f = new y9f(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
-
-    public y9f(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
-    }
-
-    public static y9f b() {
-        return new y9f(0, new int[8], new Object[8], true);
-    }
-
-    public final void a(int i, Object obj) {
-        if (!this.e) {
-            s5d.b();
-            return;
-        }
-        int i2 = this.a;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
-            this.b = Arrays.copyOf(iArr, i3);
-            this.c = Arrays.copyOf(this.c, i3);
-        }
-        int[] iArr2 = this.b;
-        int i4 = this.a;
-        iArr2[i4] = i;
-        this.c[i4] = obj;
-        this.a = i4 + 1;
-    }
-
-    public final void c(yed yedVar) {
-        if (this.a != 0) {
-            yedVar.getClass();
-            ute uteVar = (ute) yedVar.b;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 == 0) {
-                    long longValue = ((Long) obj).longValue();
-                    uteVar.c(i3, 0);
-                    uteVar.d(longValue);
-                } else if (i4 == 1) {
-                    long longValue2 = ((Long) obj).longValue();
-                    uteVar.c(i3, 1);
-                    uteVar.j(longValue2);
-                } else if (i4 == 2) {
-                    yedVar.c(i3, (ate) obj);
-                } else if (i4 == 3) {
-                    uteVar.c(i3, 3);
-                    ((y9f) obj).c(yedVar);
-                    uteVar.c(i3, 4);
-                } else if (i4 != 5) {
-                    qmb.h(new e0f("Protocol message tag had invalid wire type."));
-                    return;
-                } else {
-                    int intValue = ((Integer) obj).intValue();
-                    uteVar.c(i3, 5);
-                    uteVar.l(intValue);
-                }
-            }
-        }
-    }
-
-    public final int d() {
-        int n;
-        int i = this.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            int i4 = this.b[i3];
-            int i5 = i4 >>> 3;
-            int i6 = i4 & 7;
-            if (i6 == 0) {
-                n = ute.n(i5, ((Long) this.c[i3]).longValue());
-            } else if (i6 == 1) {
-                ((Long) this.c[i3]).getClass();
-                n = ute.r(i5);
-            } else if (i6 == 2) {
-                n = ute.i(i5, (ate) this.c[i3]);
-            } else if (i6 == 3) {
-                i2 = ((y9f) this.c[i3]).d() + (ute.m(i5) << 1) + i2;
-            } else {
-                if (i6 != 5) {
-                    vka.k(new e0f("Protocol message tag had invalid wire type."));
-                    return 0;
-                }
-                ((Integer) this.c[i3]).getClass();
-                n = ute.v(i5);
-            }
-            i2 = n + i2;
-        }
-        this.d = i2;
-        return i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof y9f)) {
-            return false;
-        }
-        y9f y9fVar = (y9f) obj;
-        int i = this.a;
-        if (i == y9fVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = y9fVar.b;
-            int i2 = 0;
+public abstract class y9f {
+    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int i2;
+        int i3;
+        int a = aaf.a(obj);
+        int i4 = a & i;
+        int b = b(i4, obj3);
+        if (b != 0) {
+            int i5 = ~i;
+            int i6 = a & i5;
+            int i7 = -1;
             while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = y9fVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
+                i2 = b - 1;
+                int i8 = iArr[i2];
+                i3 = i8 & i;
+                if ((i8 & i5) != i6 || !zbf.a(obj, objArr[i2]) || (objArr2 != null && !zbf.a(obj2, objArr2[i2]))) {
+                    if (i3 == 0) {
+                        break;
                     }
-                    return true;
+                    i7 = i2;
+                    b = i3;
                 }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
             }
+            if (i7 == -1) {
+                d(i4, i3, obj3);
+                return i2;
+            }
+            iArr[i7] = (iArr[i7] & i5) | (i3 & i);
+            return i2;
         }
-        return false;
+        return -1;
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
+    public static int b(int i, Object obj) {
+        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
+    }
+
+    public static Object c(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
         }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
+        te6.i(nm9.j(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
+    }
+
+    public static void d(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
         }
-        return i6 + i3;
     }
 }

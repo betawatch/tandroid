@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class f43 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ l33 b;
-    public final /* synthetic */ nx4 c;
+    public final /* synthetic */ mx4 c;
 
-    public /* synthetic */ f43(l33 l33Var, nx4 nx4Var, byte b) {
+    public /* synthetic */ f43(l33 l33Var, mx4 mx4Var, byte b) {
         this.a = b;
         this.b = l33Var;
-        this.c = nx4Var;
+        this.c = mx4Var;
     }
 
     @Override // java.lang.Runnable
@@ -24,7 +24,7 @@ public final /* synthetic */ class f43 implements Runnable {
                 break;
             case 1:
                 if (obj == null) {
-                    obj = new mx4("No provider data returned", (byte) 2);
+                    obj = new lx4("No provider data returned", (byte) 2);
                 }
                 l33Var.a(obj);
                 break;

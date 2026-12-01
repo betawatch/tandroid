@@ -2,10 +2,10 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class zu1 extends z2f {
-    public a87 a;
+public final class zu1 extends a3f {
+    public z77 a;
     public int b = 0;
     public boolean c = true;
     public int d = 0;
@@ -18,12 +18,12 @@ public final class zu1 extends z2f {
         this.h = ov1Var;
     }
 
-    @Override // z2f
+    @Override // a3f
     public final void a() {
-        a87 a87Var = this.a;
+        z77 z77Var = this.a;
         ov1 ov1Var = this.h;
         xt1 xt1Var = ov1Var.D0;
-        if (a87Var != null) {
+        if (z77Var != null) {
             xt1Var.O();
             int indexOf = ov1Var.M6.indexOf(this.a) + ov1Var.D0.K;
             if (indexOf >= 0) {
@@ -35,11 +35,11 @@ public final class zu1 extends z2f {
         }
         this.a = null;
         ov1Var.B3 = true;
-        ov1Var.Ed(false);
+        ov1Var.Fd(false);
         gl.d3(new no1(this, (byte) 11));
     }
 
-    @Override // z2f
+    @Override // a3f
     public final void c() {
         ov1 ov1Var = this.h;
         ov1Var.ha = ov1Var.getNotificationCenter().p(ov1.Kd, ov1Var.ha, true);
@@ -49,7 +49,7 @@ public final class zu1 extends z2f {
         }
     }
 
-    @Override // z2f
+    @Override // a3f
     public final void d(View view) {
         if (view instanceof yc2) {
             yc2 yc2Var = (yc2) view;

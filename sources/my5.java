@@ -1,24 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class my5 extends jb1 {
-    public final vy5 r;
+public final class my5 extends ky5 {
+    public final uy5 e;
+    public final ny5 f;
+    public final ai2 h;
+    public final Object n;
 
-    public my5(dy2 dy2Var, vy5 vy5Var) {
-        super(1, dy2Var);
-        this.r = vy5Var;
+    public my5(uy5 uy5Var, ny5 ny5Var, ai2 ai2Var, Object obj) {
+        this.e = uy5Var;
+        this.f = ny5Var;
+        this.h = ai2Var;
+        this.n = obj;
     }
 
-    @Override // jb1
-    public final Throwable p(vy5 vy5Var) {
-        Throwable c;
-        Object v = this.r.v();
-        return (!(v instanceof oy5) || (c = ((oy5) v).c()) == null) ? v instanceof br2 ? ((br2) v).a : vy5Var.getCancellationException() : c;
+    @Override // ky5
+    public final boolean k() {
+        return false;
     }
 
-    @Override // jb1
-    public final String y() {
-        return "AwaitContinuation";
+    @Override // ky5
+    public final void l(Throwable th) {
+        ai2 ai2Var = this.h;
+        ai2 E = uy5.E(ai2Var);
+        uy5 uy5Var = this.e;
+        ny5 ny5Var = this.f;
+        Object obj = this.n;
+        if (E == null || !uy5Var.O(ny5Var, E, obj)) {
+            ny5Var.a.c(new ka6(2), 2);
+            ai2 E2 = uy5.E(ai2Var);
+            if (E2 == null || !uy5Var.O(ny5Var, E2, obj)) {
+                uy5Var.f(uy5Var.p(ny5Var, obj));
+            }
+        }
     }
 }

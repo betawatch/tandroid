@@ -1,43 +1,24 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class ghb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wgb b;
+public final class ghb extends ul5 {
+    public final /* synthetic */ ohb a;
 
-    public /* synthetic */ ghb(wgb wgbVar, byte b) {
-        this.a = b;
-        this.b = wgbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ghb(ohb ohbVar, Context context) {
+        super(context);
+        this.a = ohbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wgb wgbVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                nhb nhbVar = wgbVar.b;
-                mj9 mj9Var = nhbVar.u1;
-                if (mj9Var != null) {
-                    mj9Var.b();
-                    nhbVar.w.removeView(nhbVar.u1);
-                }
-                nhbVar.u1 = null;
-                nhbVar.U();
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                mj9 mj9Var2 = wgbVar.b.u1;
-                if (mj9Var2 != null) {
-                    mj9Var2.a(true);
-                    break;
-                }
-                break;
+    @Override // ul5, android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        m30 m30Var = this.a.G0;
+        if (m30Var != null) {
+            m30Var.m();
         }
     }
 }

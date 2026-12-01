@@ -1,16 +1,261 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class x9c {
-    public kab a;
-    public String e;
-    public int g;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x9c implements vhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+
+    public /* synthetic */ x9c(PhotoViewer photoViewer, String str, rr6 rr6Var, long j) {
+        this.a = (byte) 7;
+        this.c = photoViewer;
+        this.e = str;
+        this.d = rr6Var;
+        this.b = j;
+    }
+
+    @Override // vhc
+    public final void a(Object obj) {
+        byte b = this.a;
+        long j = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                gac gacVar = (gac) obj4;
+                z77 z77Var = (z77) obj3;
+                String str = (String) obj2;
+                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
+                TLRPC.Message message = z77Var.k;
+                message.translatedSummaryLanguage = tL_textWithEntities != null ? str : null;
+                message.translatedSummaryText = tL_textWithEntities;
+                if (tL_textWithEntities == null) {
+                    message.summarizedOpen = false;
+                }
+                gacVar.getMessagesStorage().Z1(j, z77Var.k);
+                or7.f(gacVar.currentAccount).k(or7.M1, z77Var, Boolean.TRUE);
+                break;
+            case 1:
+                ((ha2) obj4).g0((hd) obj3, (TL_stories.TL_premium_boostsStatus) obj2, this.b, (kh1) obj);
+                break;
+            case 2:
+                uh3 uh3Var = (uh3) obj4;
+                th3 th3Var = (th3) obj2;
+                ((hd) obj3).dismiss();
+                if (((Boolean) obj).booleanValue()) {
+                    vgb D = vgb.D(uh3Var.f0.getParentActivity(), uh3Var.f);
+                    D.O = j;
+                    lgb lgbVar = D.d1;
+                    if (lgbVar != null) {
+                        lgbVar.setDialogId(j);
+                    }
+                    D.N = false;
+                    D.R(qgb.c(th3Var));
+                    break;
+                }
+                break;
+            case 3:
+                e[] eVarArr = (e[]) obj2;
+                ((hd) obj3).dismiss();
+                yk3 yk3Var = ((vj3) obj4).b;
+                yk3Var.getMessagesController().c3(Long.valueOf(j), null, 32);
+                sk3 sk3Var = yk3Var.E2;
+                yk3Var.removeSelfFromStack();
+                if (eVarArr[1] != null) {
+                    eVarArr[0].removeSelfFromStack();
+                    eVarArr[1].finishFragment();
+                } else {
+                    eVarArr[0].finishFragment();
+                }
+                if (sk3Var != null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(ui7.a(-j, 0L));
+                    sk3Var.q(yk3Var, arrayList, null, false, yk3Var.L2, yk3Var.M2, yk3Var.N2, null);
+                    break;
+                }
+                break;
+            case 4:
+                w94 w94Var = (w94) obj4;
+                ArrayList arrayList2 = (ArrayList) obj3;
+                HashMap hashMap = (HashMap) obj2;
+                ArrayList arrayList3 = (ArrayList) obj;
+                TLRPC.TL_getFactCheck tL_getFactCheck = new TLRPC.TL_getFactCheck();
+                int i = w94Var.a;
+                tL_getFactCheck.peer = fg7.s1(i).j1(j);
+                ArrayList arrayList4 = new ArrayList();
+                int i2 = 0;
+                for (int i3 = 0; i3 < arrayList3.size(); i3++) {
+                    v94 v94Var = (v94) arrayList2.get(i3);
+                    TLRPC.TL_factCheck tL_factCheck = (TLRPC.TL_factCheck) arrayList3.get(i3);
+                    if (tL_factCheck == null) {
+                        arrayList4.add(v94Var);
+                        tL_getFactCheck.msg_id.add(Integer.valueOf(v94Var.a));
+                    } else {
+                        w94Var.d.remove(v94Var);
+                        vhc vhcVar = (vhc) hashMap.get(v94Var);
+                        if (vhcVar != null) {
+                            vhcVar.a(tL_factCheck);
+                            i2++;
+                        }
+                    }
+                }
+                if (i2 > 0) {
+                    or7.f(i).k(or7.C3, new Object[0]);
+                }
+                if (!tL_getFactCheck.msg_id.isEmpty()) {
+                    ConnectionsManager.getInstance(i).sendRequest(tL_getFactCheck, new mu0((Object) w94Var, (Object) tL_getFactCheck, (Object) arrayList4, (Object) hashMap, (byte) 5));
+                    break;
+                }
+                break;
+            case 5:
+                a05 a05Var = (a05) obj3;
+                x01 x01Var = (x01) obj;
+                x01Var.d();
+                a05Var.f1(j, new wu0(obj4, (Object) x01Var, obj2, (Object) a05Var, (byte) 11));
+                break;
+            case 6:
+                fg7 fg7Var = (fg7) obj4;
+                boolean[] zArr = (boolean[]) obj3;
+                yy yyVar = (yy) obj2;
+                e S = LaunchActivity.S();
+                if (((Boolean) obj).booleanValue()) {
+                    fg7Var.L4.add(Long.valueOf(j));
+                    fg7Var.S4(true);
+                    if (S != null) {
+                        p31.b0(S).P(R.raw.chats_infotip, gl.E2(gl.O2(ue6.M0(2131745292, null), -1, 2, new nw1(S, (byte) 4), null), true)).k(true);
+                    }
+                    zArr[0] = true;
+                    yyVar.run();
+                    break;
+                } else if (S != null) {
+                    p31.b0(S).I(R.raw.error, ue6.M0(2131754296, null), ue6.M0(2131754297, null)).j();
+                    break;
+                }
+                break;
+            case 7:
+                PhotoViewer photoViewer = (PhotoViewer) obj4;
+                String str2 = (String) obj2;
+                rr6 rr6Var = (rr6) obj3;
+                Bitmap bitmap = (Bitmap) obj;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                if (bitmap == null) {
+                    gl.d3(new je8(photoViewer, (byte) 15));
+                    break;
+                } else {
+                    try {
+                        FileOutputStream fileOutputStream = new FileOutputStream(new File(str2));
+                        bitmap.compress(Bitmap.CompressFormat.JPEG, 90, fileOutputStream);
+                        fileOutputStream.close();
+                        Bitmap createBitmap = Bitmap.createBitmap(gl.M(26.0f), gl.M(26.0f), Bitmap.Config.ARGB_8888);
+                        Canvas canvas = new Canvas(createBitmap);
+                        Paint paint = new Paint(3);
+                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
+                        float max = Math.max(createBitmap.getWidth() / bitmap.getWidth(), createBitmap.getHeight() / bitmap.getHeight());
+                        canvas.scale(max, max);
+                        canvas.drawBitmap(bitmap, (-bitmap.getWidth()) / 2.0f, (-bitmap.getHeight()) / 2.0f, paint);
+                        gl.d3(new od7((Object) photoViewer, (Object) rr6Var, this.b, (Object) str2, (Object) createBitmap, (byte) 12));
+                        break;
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                        gl.d3(new je8(photoViewer, (byte) 16));
+                        return;
+                    }
+                }
+            case 8:
+                xza xzaVar = (xza) obj4;
+                xzaVar.b2.setLoading(false);
+                o76 o76Var = new o76(26, xzaVar.a, xzaVar.H0, xzaVar.getContext(), new cv0(xzaVar, (byte) 13));
+                o76Var.m1((kh1) obj);
+                o76Var.l1((TL_stories.TL_premium_boostsStatus) obj3, true);
+                o76Var.n1(j);
+                TLRPC.Chat M0 = ((fg7) obj2).M0(Long.valueOf(-j));
+                if (M0 != null) {
+                    o76Var.H2 = new dn0(xzaVar, M0);
+                }
+                o76Var.show();
+                break;
+            case 9:
+                ebb ebbVar = (ebb) obj4;
+                vhc vhcVar2 = (vhc) obj3;
+                fg7 fg7Var2 = (fg7) obj2;
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus == null) {
+                    vhcVar2.a(Boolean.FALSE);
+                    break;
+                } else {
+                    lh1 G0 = fg7Var2.G0();
+                    long j2 = this.b;
+                    G0.b(j2, tL_premium_boostsStatus, new x9c((Object) ebbVar, (Object) vhcVar2, j2, (Object) tL_premium_boostsStatus, (byte) 10));
+                    vhcVar2.a(Boolean.FALSE);
+                    break;
+                }
+            default:
+                ebb ebbVar2 = (ebb) obj4;
+                vhc vhcVar3 = (vhc) obj3;
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = (TL_stories.TL_premium_boostsStatus) obj2;
+                kh1 kh1Var = (kh1) obj;
+                if (kh1Var == null) {
+                    vhcVar3.a(Boolean.FALSE);
+                    break;
+                } else {
+                    e Q = LaunchActivity.Q();
+                    ova ovaVar = ebbVar2.i(j) ? new ova(ebbVar2, j, (byte) 3) : null;
+                    int i4 = o76.N2;
+                    if (Q != null && Q.getContext() != null) {
+                        o76 o76Var2 = new o76(18, Q.getCurrentAccount(), Q.getResourceProvider(), Q.getContext(), Q);
+                        o76Var2.m1(kh1Var);
+                        o76Var2.l1(tL_premium_boostsStatus2, true);
+                        o76Var2.n1(j);
+                        o76Var2.H2 = ovaVar;
+                        o76Var2.show();
+                    }
+                    vhcVar3.a(Boolean.FALSE);
+                    break;
+                }
+        }
+    }
+
+    public /* synthetic */ x9c(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
+        this.e = obj3;
+    }
+
+    public /* synthetic */ x9c(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = j;
+    }
+
+    public /* synthetic */ x9c(Object obj, long j, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
+        this.e = obj3;
+    }
 }

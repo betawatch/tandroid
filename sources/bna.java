@@ -12,33 +12,33 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class bna extends sb9 {
+public final class bna extends tb9 {
     public final Context c;
-    public bca e;
+    public vba e;
     public int n;
     public final byte r;
     public int s;
-    public final /* synthetic */ eoa w;
+    public final /* synthetic */ foa w;
     public ArrayList d = new ArrayList();
     public ArrayList f = new ArrayList();
     public int h = 0;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public bna(eoa eoaVar, Context context, int i) {
-        this.w = eoaVar;
+    public bna(foa foaVar, Context context, int i) {
+        this.w = foaVar;
         this.c = context;
         this.r = i;
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
         return this.f.size() + this.d.size() != 0;
     }
 
-    public final a87 E(int i) {
-        return i < this.d.size() ? (a87) this.d.get(i) : (a87) this.f.get(i - this.d.size());
+    public final z77 E(int i) {
+        return i < this.d.size() ? (z77) this.d.get(i) : (z77) this.f.get(i - this.d.size());
     }
 
     public final void F(final int i, long j, long j2, final String str) {
@@ -98,20 +98,20 @@ public final class bna extends sb9 {
                         TLRPC.Message message = messages_messages.messages.get(i4);
                         int i5 = i;
                         if (i5 == 0 || message.id <= i5) {
-                            arrayList.add(new a87(bnaVar.w.y1.getCurrentAccount(), message, false, true));
+                            arrayList.add(new z77(bnaVar.w.y1.getCurrentAccount(), message, false, true));
                         }
                     }
                 }
-                gl.d3(new qka((byte) 2, i3, str, bnaVar, arrayList));
+                gl.d3(new dka(bnaVar, i3, arrayList, str, (byte) 3));
             }
         }, 2);
         eVar.getConnectionsManager().bindRequestToGuid(this.h, eVar.getClassGuid());
     }
 
     public final void G(String str, boolean z) {
-        bca bcaVar = this.e;
-        if (bcaVar != null) {
-            gl.r(bcaVar);
+        vba vbaVar = this.e;
+        if (vbaVar != null) {
+            gl.r(vbaVar);
             this.e = null;
         }
         if (!this.d.isEmpty() || !this.f.isEmpty()) {
@@ -121,7 +121,7 @@ public final class bna extends sb9 {
         }
         boolean isEmpty = TextUtils.isEmpty(str);
         int i = 0;
-        eoa eoaVar = this.w;
+        foa foaVar = this.w;
         if (isEmpty) {
             if (this.d.isEmpty() && this.f.isEmpty() && this.s == 0) {
                 return;
@@ -129,7 +129,7 @@ public final class bna extends sb9 {
             this.d.clear();
             this.f.clear();
             if (this.h != 0) {
-                eoaVar.y1.getConnectionsManager().cancelRequest(this.h, true);
+                foaVar.y1.getConnectionsManager().cancelRequest(this.h, true);
                 this.h = 0;
                 this.s--;
                 return;
@@ -137,11 +137,11 @@ public final class bna extends sb9 {
             return;
         }
         while (true) {
-            zma[] zmaVarArr = eoaVar.n0;
+            zma[] zmaVarArr = foaVar.n0;
             if (i >= zmaVarArr.length) {
-                bca bcaVar2 = new bca((Object) this, (Object) str, (byte) 11);
-                this.e = bcaVar2;
-                gl.e3(bcaVar2, 300L);
+                vba vbaVar2 = new vba((Object) this, (Object) str, (byte) 12);
+                this.e = vbaVar2;
+                gl.e3(vbaVar2, 300L);
                 return;
             } else {
                 zma zmaVar = zmaVarArr[i];
@@ -153,88 +153,88 @@ public final class bna extends sb9 {
         }
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         int size = this.d.size();
         int size2 = this.f.size();
         return size2 != 0 ? size + size2 : size;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int d(int i) {
         return 24;
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
-        View view = yc9Var.a;
-        eoa eoaVar = this.w;
-        long j = eoaVar.m1;
-        SparseArray[] sparseArrayArr = eoaVar.c1;
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
+        View view = zc9Var.a;
+        foa foaVar = this.w;
+        long j = foaVar.m1;
+        SparseArray[] sparseArrayArr = foaVar.c1;
         byte b = this.r;
         if (b == 1) {
-            if (view instanceof xja) {
-                xja xjaVar = (xja) view;
-                a87 E = E(i);
-                xjaVar.c(E, i != b() - 1);
-                if (eoaVar.F1) {
-                    xjaVar.b(sparseArrayArr[(a87.B0(E.k) > j ? 1 : (a87.B0(E.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E.e1()) >= 0, !eoaVar.e1);
+            if (view instanceof yja) {
+                yja yjaVar = (yja) view;
+                z77 E = E(i);
+                yjaVar.c(E, i != b() - 1);
+                if (foaVar.F1) {
+                    yjaVar.b(sparseArrayArr[(z77.B0(E.k) > j ? 1 : (z77.B0(E.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E.e1()) >= 0, !foaVar.e1);
                     return;
                 } else {
-                    xjaVar.b(false, !eoaVar.e1);
+                    yjaVar.b(false, !foaVar.e1);
                     return;
                 }
             }
             return;
         }
         if (b != 3) {
-            if (b == 4 && (view instanceof tja)) {
-                tja tjaVar = (tja) view;
-                a87 E2 = E(i);
-                tjaVar.f(E2, i != b() - 1);
-                if (eoaVar.F1) {
-                    tjaVar.e(sparseArrayArr[(a87.B0(E2.k) > j ? 1 : (a87.B0(E2.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E2.e1()) >= 0, !eoaVar.e1);
+            if (b == 4 && (view instanceof uja)) {
+                uja ujaVar = (uja) view;
+                z77 E2 = E(i);
+                ujaVar.f(E2, i != b() - 1);
+                if (foaVar.F1) {
+                    ujaVar.e(sparseArrayArr[(z77.B0(E2.k) > j ? 1 : (z77.B0(E2.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E2.e1()) >= 0, !foaVar.e1);
                     return;
                 } else {
-                    tjaVar.e(false, !eoaVar.e1);
+                    ujaVar.e(false, !foaVar.e1);
                     return;
                 }
             }
             return;
         }
-        if (view instanceof aka) {
-            aka akaVar = (aka) view;
-            a87 E3 = E(i);
-            akaVar.E = i != b() - 1;
-            akaVar.e();
-            akaVar.c0 = E3;
-            akaVar.requestLayout();
-            if (eoaVar.F1) {
-                akaVar.f(sparseArrayArr[(a87.B0(E3.k) > j ? 1 : (a87.B0(E3.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E3.e1()) >= 0, !eoaVar.e1);
+        if (view instanceof bka) {
+            bka bkaVar = (bka) view;
+            z77 E3 = E(i);
+            bkaVar.E = i != b() - 1;
+            bkaVar.e();
+            bkaVar.c0 = E3;
+            bkaVar.requestLayout();
+            if (foaVar.F1) {
+                bkaVar.f(sparseArrayArr[(z77.B0(E3.k) > j ? 1 : (z77.B0(E3.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E3.e1()) >= 0, !foaVar.e1);
             } else {
-                akaVar.f(false, !eoaVar.e1);
+                bkaVar.f(false, !foaVar.e1);
             }
         }
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        FrameLayout ui4Var;
-        eoa eoaVar = this.w;
-        ysb ysbVar = eoaVar.I1;
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        FrameLayout ti4Var;
+        foa foaVar = this.w;
+        atb atbVar = foaVar.I1;
         Context context = this.c;
         byte b = this.r;
         byte b2 = 1;
         if (b == 1) {
-            ui4Var = new xja(0, ysbVar, context);
+            ti4Var = new yja(0, atbVar, context);
         } else if (b == 4) {
-            ui4Var = new ui4(this, context, ysbVar, b2);
+            ti4Var = new ti4(this, context, atbVar, b2);
         } else {
-            aka akaVar = new aka(0, ysbVar, context);
-            akaVar.setDelegate(eoaVar.W1);
-            ui4Var = akaVar;
+            bka bkaVar = new bka(0, atbVar, context);
+            bkaVar.setDelegate(foaVar.W1);
+            ti4Var = bkaVar;
         }
-        ui4Var.setLayoutParams(new kc9(-1, -2));
-        return new db9(ui4Var);
+        ti4Var.setLayoutParams(new lc9(-1, -2));
+        return new eb9(ti4Var);
     }
 }

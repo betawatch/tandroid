@@ -1,62 +1,89 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class rc5 extends FrameLayout {
-    public int a;
-    public te5 b;
-    public ld5 c;
-    public zd2 d;
-    public boolean e;
-    public final boolean f;
+public abstract class rc5 extends FrameLayout implements xsb {
+    public ne0 a;
+    public era b;
+    public era c;
+    public ImageView d;
+    public bc0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public rc5(Context context, boolean z) {
-        super(context);
-        this.f = z;
-    }
-
-    public float getItemHeight() {
-        return this.b != null ? r0.F() : getMeasuredHeight();
-    }
-
-    public zd2 getParticipant() {
-        return this.d;
-    }
-
-    public ld5 getRenderer() {
-        return this.c;
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        etb.F1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.r) {
+            canvas2 = canvas;
+            canvas2.drawLine(ue6.a0 ? 0.0f : gl.M(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ue6.a0 ? gl.M(68.0f) : 0), getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
-        } else {
-            float f = jc5.q5 ? 3.0f : 2.0f;
-            float M = (gl.q.x - (gl.M(14.0f) << 1)) + (jc5.q5 ? -gl.M(90.0f) : 0);
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((jc5.r5 ? M / 2.0f : M / f) + gl.M(4.0f)), TLObject.FLAG_30));
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(gl.M(58.0f), TLObject.FLAG_30));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override // xsb
+    public final void updateColors() {
+        int w0;
+        try {
+            this.h.setColor(etb.w0(null, etb.Xg, false));
+            if (this.d != null && this.c != null && (w0 = etb.w0(null, this.n, false)) != this.s) {
+                this.s = w0;
+                a(this.n, w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
     }
 
-    public void setRenderer(ld5 ld5Var) {
-        this.c = ld5Var;
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

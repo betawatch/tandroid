@@ -2,9 +2,9 @@
 
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class re1 implements ljb {
+public abstract class re1 implements mjb {
     public final ArrayDeque a = new ArrayDeque();
     public final ArrayDeque b;
     public final ArrayDeque c;
@@ -34,14 +34,14 @@ public abstract class re1 implements ljb {
         this.g = j;
     }
 
-    @Override // ljb
+    @Override // mjb
     public final void b(long j) {
         this.e = j;
     }
 
     @Override // ta3
     public final Object d() {
-        x1f.p(this.d == null);
+        y1f.p(this.d == null);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -53,9 +53,9 @@ public abstract class re1 implements ljb {
 
     @Override // ta3
     public final void e(Object obj) {
-        qjb qjbVar = (qjb) obj;
-        x1f.f(qjbVar == this.d);
-        pe1 pe1Var = (pe1) qjbVar;
+        rjb rjbVar = (rjb) obj;
+        y1f.f(rjbVar == this.d);
+        pe1 pe1Var = (pe1) rjbVar;
         if (!pe1Var.isEndOfStream()) {
             long j = pe1Var.e;
             if (j != Long.MIN_VALUE) {
@@ -74,7 +74,7 @@ public abstract class re1 implements ljb {
         this.d = null;
     }
 
-    public abstract m25 f();
+    public abstract l25 f();
 
     @Override // ta3
     public void flush() {
@@ -89,7 +89,7 @@ public abstract class re1 implements ljb {
                 break;
             }
             pe1 pe1Var = (pe1) arrayDeque2.poll();
-            String str = jhc.a;
+            String str = mhc.a;
             pe1Var.clear();
             arrayDeque.add(pe1Var);
         }
@@ -105,7 +105,7 @@ public abstract class re1 implements ljb {
 
     @Override // ta3
     /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public rjb c() {
+    public sjb c() {
         ArrayDeque arrayDeque = this.b;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -116,7 +116,7 @@ public abstract class re1 implements ljb {
                 return null;
             }
             pe1 pe1Var = (pe1) arrayDeque2.peek();
-            String str = jhc.a;
+            String str = mhc.a;
             if (pe1Var.e > this.e) {
                 return null;
             }
@@ -124,23 +124,23 @@ public abstract class re1 implements ljb {
             boolean isEndOfStream = pe1Var2.isEndOfStream();
             ArrayDeque arrayDeque3 = this.a;
             if (isEndOfStream) {
-                rjb rjbVar = (rjb) arrayDeque.pollFirst();
-                rjbVar.addFlag(4);
+                sjb sjbVar = (sjb) arrayDeque.pollFirst();
+                sjbVar.addFlag(4);
                 pe1Var2.clear();
                 arrayDeque3.add(pe1Var2);
-                return rjbVar;
+                return sjbVar;
             }
             g(pe1Var2);
             if (i()) {
-                m25 f = f();
-                rjb rjbVar2 = (rjb) arrayDeque.pollFirst();
+                l25 f = f();
+                sjb sjbVar2 = (sjb) arrayDeque.pollFirst();
                 long j = pe1Var2.e;
-                rjbVar2.timeUs = j;
-                rjbVar2.a = f;
-                rjbVar2.b = j;
+                sjbVar2.timeUs = j;
+                sjbVar2.a = f;
+                sjbVar2.b = j;
                 pe1Var2.clear();
                 arrayDeque3.add(pe1Var2);
-                return rjbVar2;
+                return sjbVar2;
             }
             pe1Var2.clear();
             arrayDeque3.add(pe1Var2);

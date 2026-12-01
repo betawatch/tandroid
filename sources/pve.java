@@ -1,48 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class pve {
-    public static void a(tpb tpbVar, tpb tpbVar2, int i) {
-        if (tpbVar == null || tpbVar2 == null || tpbVar == tpbVar2) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(tpbVar.g);
-        fm6 fm6Var = (fm6) tpbVar.f;
-        fm6 fm6Var2 = (fm6) tpbVar2.f;
-        while (fm6Var != fm6Var2) {
-            sb.append(((tpb) fm6Var).g);
-            fm6 fm6Var3 = (fm6) fm6Var.f;
-            fm6Var.g();
-            fm6Var = fm6Var3;
-        }
-        tpbVar.g = sb.toString();
-    }
+    public static final gve a = new gve();
+    public static final gve b;
 
-    public static void b(fm6 fm6Var, fm6 fm6Var2) {
-        tpb tpbVar = null;
-        tpb tpbVar2 = null;
-        int i = 0;
-        while (fm6Var != null) {
-            if (fm6Var instanceof tpb) {
-                tpbVar2 = (tpb) fm6Var;
-                if (tpbVar == null) {
-                    tpbVar = tpbVar2;
-                }
-                i = tpbVar2.g.length() + i;
-            } else {
-                a(tpbVar, tpbVar2, i);
-                tpbVar = null;
-                tpbVar2 = null;
-                i = 0;
-            }
-            if (fm6Var == fm6Var2) {
-                break;
-            } else {
-                fm6Var = (fm6) fm6Var.f;
-            }
+    static {
+        gve gveVar = null;
+        try {
+            gveVar = (gve) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        a(tpbVar, tpbVar2, i);
+        b = gveVar;
     }
 }

@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class a9f implements gv7 {
-    public static final a9f a = new a9f();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
+public abstract class a9f {
+    public static final mda a(mda mdaVar, kpf kpfVar) {
+        mdaVar.getClass();
+        kpfVar.getClass();
+        if (!uu5.a(mdaVar.e(), oda.b)) {
+            return mdaVar.isInline() ? a(mdaVar.i(0), kpfVar) : mdaVar;
+        }
+        aae.a(mdaVar);
+        return mdaVar;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final e9d b(rz5 rz5Var, mda mdaVar) {
+        mdaVar.getClass();
+        k4f e = mdaVar.e();
+        if (e instanceof nn8) {
+            return e9d.f;
         }
-        throw null;
+        if (uu5.a(e, xib.c)) {
+            return e9d.d;
+        }
+        if (!uu5.a(e, xib.d)) {
+            return e9d.c;
+        }
+        mda a = a(mdaVar.i(0), rz5Var.b);
+        k4f e2 = a.e();
+        if ((e2 instanceof fr8) || uu5.a(e2, oda.c)) {
+            return e9d.e;
+        }
+        throw new xz5("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
     }
 }

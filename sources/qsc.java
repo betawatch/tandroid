@@ -1,23 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class qsc {
-    public String a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public int p;
-    public boolean q;
+public final class qsc extends CharacterStyle implements UpdateAppearance {
+    public final /* synthetic */ byte a;
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(tsc.L3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
+                break;
+            default:
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(etc.Z1);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
+                break;
+        }
+    }
 }

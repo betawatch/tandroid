@@ -6,7 +6,7 @@ import org.json.JSONObject;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class x53 implements Runnable {
     public final /* synthetic */ byte a;
@@ -33,7 +33,7 @@ public final /* synthetic */ class x53 implements Runnable {
                     try {
                         InputStream open = a.b.getAssets().open("currencies.json");
                         try {
-                            String str = jhc.a;
+                            String str = mhc.a;
                             JSONObject jSONObject = new JSONObject(new String(v51.b(open), zk1.a));
                             ArrayList<TL_wallet.currencyRate> arrayList = currencyrates.rates;
                             int size = arrayList.size();
@@ -77,7 +77,7 @@ public final /* synthetic */ class x53 implements Runnable {
                         }
                     } catch (Exception e) {
                         b = 1;
-                        ae4.g(e, true);
+                        zd4.g(e, true);
                     }
                 }
                 gl.d3(new x53(y53Var, currencyrates, b));

@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class aa extends c4 {
     public final long a;
@@ -12,8 +12,8 @@ public final class aa extends c4 {
     public final String c;
     public final String d;
     public final long e;
-    public static final ph6 f = new ph6("AdBreakStatus", null);
-    public static final Parcelable.Creator<aa> CREATOR = new rqd((byte) 8);
+    public static final oh6 f = new oh6("AdBreakStatus", null);
+    public static final Parcelable.Creator<aa> CREATOR = new sqd((byte) 8);
 
     public aa(long j, long j2, String str, String str2, long j3) {
         this.a = j;
@@ -40,15 +40,15 @@ public final class aa extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 8);
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        x3f.q(parcel, 3, 8);
+        y3f.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        x3f.l(parcel, 4, this.c);
-        x3f.l(parcel, 5, this.d);
-        x3f.q(parcel, 6, 8);
+        y3f.l(parcel, 4, this.c);
+        y3f.l(parcel, 5, this.d);
+        y3f.q(parcel, 6, 8);
         parcel.writeLong(this.e);
-        x3f.s(parcel, r);
+        y3f.s(parcel, r);
     }
 }

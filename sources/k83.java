@@ -17,7 +17,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k83 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -26,9 +26,9 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ k83(j58 j58Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
+    public /* synthetic */ k83(l58 l58Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
         this.a = (byte) 1;
-        this.c = j58Var;
+        this.c = l58Var;
         this.d = arrayList;
         this.e = tL_secureRequiredType;
         this.b = z;
@@ -61,98 +61,98 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                 String str = (String) obj2;
                 AlertDialog$Builder alertDialog$Builder = (AlertDialog$Builder) obj;
                 dataSettingsActivity.getClass();
-                if (!TextUtils.equals(vja.e0, str)) {
+                if (!TextUtils.equals(wja.e0, str)) {
                     if (z2) {
-                        vja.e0 = str;
-                        vja.x();
-                        vja.a = false;
-                        dataSettingsActivity.r0(dataSettingsActivity.n);
-                        iq5.z().e(new h83(dataSettingsActivity, b2));
+                        wja.e0 = str;
+                        wja.x();
+                        wja.a = false;
+                        dataSettingsActivity.s0(dataSettingsActivity.n);
+                        hq5.z().e(new h83(dataSettingsActivity, b2));
                         alertDialog$Builder.a.M0.run();
                         break;
                     } else {
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(dataSettingsActivity.getParentActivity());
-                        String M0 = ve6.M0(2131751558, null);
+                        String M0 = ue6.M0(2131751558, null);
                         hd hdVar = alertDialog$Builder2.a;
                         hdVar.S = M0;
-                        hdVar.U = ve6.M0(2131745559, null);
-                        alertDialog$Builder2.j(ve6.M0(2131746464, null), new iv2(dataSettingsActivity, str, alertDialog$Builder, b3));
-                        yo8.y(null, 2131753741, alertDialog$Builder2, null);
+                        hdVar.U = ue6.M0(2131745557, null);
+                        alertDialog$Builder2.j(ue6.M0(2131746462, null), new iv2(dataSettingsActivity, str, alertDialog$Builder, b3));
+                        zo8.y(null, 2131753741, alertDialog$Builder2, null);
                         break;
                     }
                 }
                 break;
             case 1:
-                final j58 j58Var = (j58) obj3;
+                final l58 l58Var = (l58) obj3;
                 final ArrayList arrayList = (ArrayList) obj2;
                 final TLRPC.TL_secureRequiredType tL_secureRequiredType2 = (TLRPC.TL_secureRequiredType) obj;
                 if (arrayList != null) {
                     int size2 = arrayList.size();
                     for (0; i2 < size2; i2 + 1) {
                         tL_secureRequiredType = (TLRPC.TL_secureRequiredType) arrayList.get(i2);
-                        i2 = (j58Var.k1(tL_secureRequiredType, false) == null && size2 != 1) ? i2 + 1 : 0;
+                        i2 = (l58Var.l1(tL_secureRequiredType, false) == null && size2 != 1) ? i2 + 1 : 0;
                         secureValueType = tL_secureRequiredType2.type;
                         if (!(secureValueType instanceof TLRPC.TL_secureValueTypePersonalDetails) || (secureValueType instanceof TLRPC.TL_secureValueTypeAddress)) {
                             if (tL_secureRequiredType == null && arrayList != null && !arrayList.isEmpty()) {
-                                AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(j58Var.getParentActivity());
-                                alertDialog$Builder3.j(ve6.M0(2131752562, null), null);
+                                AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(l58Var.getParentActivity());
+                                alertDialog$Builder3.j(ue6.M0(2131752562, null), null);
                                 TLRPC.SecureValueType secureValueType2 = tL_secureRequiredType2.type;
                                 z = secureValueType2 instanceof TLRPC.TL_secureValueTypePersonalDetails;
                                 hd hdVar2 = alertDialog$Builder3.a;
                                 if (!z) {
-                                    hdVar2.S = ve6.M0(2131747284, null);
+                                    hdVar2.S = ue6.M0(2131747282, null);
                                 } else if (secureValueType2 instanceof TLRPC.TL_secureValueTypeAddress) {
-                                    hdVar2.S = ve6.M0(2131747321, null);
+                                    hdVar2.S = ue6.M0(2131747319, null);
                                 }
                                 ArrayList arrayList2 = new ArrayList();
                                 size = arrayList.size();
                                 for (i = 0; i < size; i++) {
                                     TLRPC.SecureValueType secureValueType3 = ((TLRPC.TL_secureRequiredType) arrayList.get(i)).type;
                                     if (secureValueType3 instanceof TLRPC.TL_secureValueTypeDriverLicense) {
-                                        arrayList2.add(ve6.M0(2131747334, null));
+                                        arrayList2.add(ue6.M0(2131747332, null));
                                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypePassport) {
-                                        arrayList2.add(ve6.M0(2131747333, null));
+                                        arrayList2.add(ue6.M0(2131747331, null));
                                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeInternalPassport) {
-                                        arrayList2.add(ve6.M0(2131747336, null));
+                                        arrayList2.add(ue6.M0(2131747334, null));
                                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeIdentityCard) {
-                                        arrayList2.add(ve6.M0(2131747339, null));
+                                        arrayList2.add(ue6.M0(2131747337, null));
                                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeUtilityBill) {
-                                        arrayList2.add(ve6.M0(2131747341, null));
+                                        arrayList2.add(ue6.M0(2131747339, null));
                                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeBankStatement) {
-                                        arrayList2.add(ve6.M0(2131747343, null));
+                                        arrayList2.add(ue6.M0(2131747341, null));
                                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeRentalAgreement) {
-                                        arrayList2.add(ve6.M0(2131747345, null));
+                                        arrayList2.add(ue6.M0(2131747343, null));
                                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeTemporaryRegistration) {
-                                        arrayList2.add(ve6.M0(2131747329, null));
+                                        arrayList2.add(ue6.M0(2131747327, null));
                                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypePassportRegistration) {
-                                        arrayList2.add(ve6.M0(2131747331, null));
+                                        arrayList2.add(ue6.M0(2131747329, null));
                                     }
                                 }
-                                alertDialog$Builder3.e((CharSequence[]) arrayList2.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() { // from class: h48
+                                alertDialog$Builder3.e((CharSequence[]) arrayList2.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() { // from class: i48
                                     @Override // android.content.DialogInterface.OnClickListener
                                     public final void onClick(DialogInterface dialogInterface, int i3) {
                                         ArrayList arrayList3 = arrayList;
-                                        j58.this.G1(tL_secureRequiredType2, (TLRPC.TL_secureRequiredType) arrayList3.get(i3), arrayList3, z2);
+                                        l58.this.H1(tL_secureRequiredType2, (TLRPC.TL_secureRequiredType) arrayList3.get(i3), arrayList3, z2);
                                     }
                                 });
-                                j58Var.showDialog(hdVar2);
+                                l58Var.showDialog(hdVar2);
                                 break;
                             }
                         } else {
                             boolean z3 = secureValueType instanceof TLRPC.TL_secureValueTypePhone;
-                            if ((z3 || (secureValueType instanceof TLRPC.TL_secureValueTypeEmail)) && j58Var.k1(tL_secureRequiredType2, false) != null) {
-                                AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(j58Var.getParentActivity());
-                                alertDialog$Builder4.j(ve6.M0(2131747550, null), new ah((Object) j58Var, (Object) tL_secureRequiredType2, z2, (byte) 11));
-                                alertDialog$Builder4.g(ve6.M0(2131752562, null), null);
-                                String M02 = ve6.M0(R.string.AppName, null);
+                            if ((z3 || (secureValueType instanceof TLRPC.TL_secureValueTypeEmail)) && l58Var.l1(tL_secureRequiredType2, false) != null) {
+                                AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(l58Var.getParentActivity());
+                                alertDialog$Builder4.j(ue6.M0(2131747548, null), new ah((Object) l58Var, (Object) tL_secureRequiredType2, z2, (byte) 11));
+                                alertDialog$Builder4.g(ue6.M0(2131752562, null), null);
+                                String M02 = ue6.M0(R.string.AppName, null);
                                 hd hdVar3 = alertDialog$Builder4.a;
                                 hdVar3.S = M02;
-                                hdVar3.U = ve6.M0(z3 ? 2131747304 : 2131747307, null);
-                                j58Var.showDialog(hdVar3);
+                                hdVar3.U = ue6.M0(z3 ? 2131747302 : 2131747305, null);
+                                l58Var.showDialog(hdVar3);
                                 break;
                             }
                         }
-                        j58Var.G1(tL_secureRequiredType2, tL_secureRequiredType, arrayList, z2);
+                        l58Var.H1(tL_secureRequiredType2, tL_secureRequiredType, arrayList, z2);
                         break;
                     }
                 }
@@ -161,8 +161,8 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                 if (!(secureValueType instanceof TLRPC.TL_secureValueTypePersonalDetails)) {
                 }
                 if (tL_secureRequiredType == null) {
-                    AlertDialog$Builder alertDialog$Builder32 = new AlertDialog$Builder(j58Var.getParentActivity());
-                    alertDialog$Builder32.j(ve6.M0(2131752562, null), null);
+                    AlertDialog$Builder alertDialog$Builder32 = new AlertDialog$Builder(l58Var.getParentActivity());
+                    alertDialog$Builder32.j(ue6.M0(2131752562, null), null);
                     TLRPC.SecureValueType secureValueType22 = tL_secureRequiredType2.type;
                     z = secureValueType22 instanceof TLRPC.TL_secureValueTypePersonalDetails;
                     hd hdVar22 = alertDialog$Builder32.a;
@@ -172,46 +172,46 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                     size = arrayList.size();
                     while (i < size) {
                     }
-                    alertDialog$Builder32.e((CharSequence[]) arrayList22.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() { // from class: h48
+                    alertDialog$Builder32.e((CharSequence[]) arrayList22.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() { // from class: i48
                         @Override // android.content.DialogInterface.OnClickListener
                         public final void onClick(DialogInterface dialogInterface, int i3) {
                             ArrayList arrayList3 = arrayList;
-                            j58.this.G1(tL_secureRequiredType2, (TLRPC.TL_secureRequiredType) arrayList3.get(i3), arrayList3, z2);
+                            l58.this.H1(tL_secureRequiredType2, (TLRPC.TL_secureRequiredType) arrayList3.get(i3), arrayList3, z2);
                         }
                     });
-                    j58Var.showDialog(hdVar22);
+                    l58Var.showDialog(hdVar22);
                 }
-                j58Var.G1(tL_secureRequiredType2, tL_secureRequiredType, arrayList, z2);
+                l58Var.H1(tL_secureRequiredType2, tL_secureRequiredType, arrayList, z2);
                 break;
             case 2:
-                ((p) obj3).s0((h31) obj2, z2, (TLRPC.Message) obj);
+                ((p) obj3).t0((h31) obj2, z2, (TLRPC.Message) obj);
                 break;
             case 3:
-                ((p) obj3).q0((h31) obj2, z2, (TLRPC.Message[]) obj);
+                ((p) obj3).r0((h31) obj2, z2, (TLRPC.Message[]) obj);
                 break;
             case 4:
-                ra8 ra8Var = (ra8) obj3;
+                sa8 sa8Var = (sa8) obj3;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj2;
                 ArrayList arrayList3 = new ArrayList();
                 arrayList3.add(storyItem);
-                xa8 xa8Var = ra8Var.x;
-                dbb O1 = fg7.s1(xa8Var.s2).O1();
-                long j = xa8Var.r1;
+                ya8 ya8Var = sa8Var.x;
+                ebb O1 = fg7.s1(ya8Var.s2).O1();
+                long j = ya8Var.r1;
                 boolean z4 = this.b;
-                O1.r0(j, arrayList3, z4, new lw1(ra8Var, storyItem, z4, (d73) obj));
-                ra8 ra8Var2 = xa8Var.j1;
-                if (ra8Var2 != null) {
-                    ra8Var2.a();
+                O1.r0(j, arrayList3, z4, new lw1(sa8Var, storyItem, z4, (d73) obj));
+                sa8 sa8Var2 = ya8Var.j1;
+                if (sa8Var2 != null) {
+                    sa8Var2.a();
                     break;
                 }
                 break;
             case 5:
-                np8 np8Var = (np8) obj3;
+                op8 op8Var = (op8) obj3;
                 e eVar = (e) obj2;
-                jq8 jq8Var = (jq8) obj;
+                kq8 kq8Var = (kq8) obj;
                 if (eVar instanceof ov1) {
                     ov1 ov1Var = (ov1) eVar;
-                    ov1Var.L5(true);
+                    ov1Var.M5(true);
                     r41 r41Var = ov1Var.Y1;
                     if (r41Var != null) {
                         r41Var.W(true);
@@ -222,7 +222,7 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                 while (i3 < 2) {
                     e eVar2 = i3 == 0 ? eVar : Q;
                     if (eVar2 != null && eVar2.getLastStoryViewer() != null) {
-                        nhb lastStoryViewer = eVar2.getLastStoryViewer();
+                        ohb lastStoryViewer = eVar2.getLastStoryViewer();
                         Dialog dialog = lastStoryViewer.v0;
                         if (dialog != null) {
                             dialog.dismiss();
@@ -231,15 +231,15 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                         if (kg0Var != null) {
                             kg0Var.dismiss();
                         }
-                        xa8 w = lastStoryViewer.w();
+                        ya8 w = lastStoryViewer.w();
                         if (w != null) {
-                            y89 y89Var = w.V1;
-                            if (y89Var != null && y89Var.getReactionsWindow() != null) {
+                            a99 a99Var = w.V1;
+                            if (a99Var != null && a99Var.getReactionsWindow() != null) {
                                 w.V1.getReactionsWindow().d();
                             }
-                            v98 v98Var = w.P2;
-                            if (v98Var != null) {
-                                v98Var.dismiss();
+                            w98 w98Var = w.P2;
+                            if (w98Var != null) {
+                                w98Var.dismiss();
                             }
                             w.G0();
                         }
@@ -249,9 +249,9 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                     }
                     i3++;
                 }
-                if (z2 || np8Var.v1) {
-                    PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, PremiumPreviewFragment.o0(jq8Var.a));
-                    if (eVar instanceof svb) {
+                if (z2 || op8Var.v1) {
+                    PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, PremiumPreviewFragment.p0(kq8Var.a));
+                    if (eVar instanceof uvb) {
                         lg0 lg0Var = new lg0();
                         lg0Var.a = true;
                         eVar.showAsSheet(premiumPreviewFragment, lg0Var);
@@ -264,67 +264,67 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                         }
                     }
                 } else {
-                    PremiumPreviewFragment.n0(eVar, np8Var.z1, PremiumPreviewFragment.o0(jq8Var.a), null);
+                    PremiumPreviewFragment.o0(eVar, op8Var.z1, PremiumPreviewFragment.p0(kq8Var.a), null);
                 }
-                np8Var.dismiss();
+                op8Var.dismiss();
                 break;
             default:
-                f7b f7bVar = (f7b) obj3;
-                ysb ysbVar = (ysb) obj;
+                g7b g7bVar = (g7b) obj3;
+                atb atbVar = (atb) obj;
                 if (((TLRPC.User) obj2).premium) {
-                    if (f7bVar.i1) {
-                        f7bVar.dismiss();
-                        mj3 mj3Var = f7bVar.k1;
+                    if (g7bVar.i1) {
+                        g7bVar.dismiss();
+                        mj3 mj3Var = g7bVar.k1;
                         if (mj3Var != null) {
                             mj3Var.a(false);
                             break;
                         }
                     } else {
-                        dbb O12 = fg7.s1(f7bVar.a).O1();
+                        ebb O12 = fg7.s1(g7bVar.a).O1();
                         TL_stories.TL_storiesStealthMode tL_storiesStealthMode = O12.B;
-                        if (tL_storiesStealthMode == null || ConnectionsManager.getInstance(f7bVar.a).getCurrentTime() > tL_storiesStealthMode.cooldown_until_date) {
+                        if (tL_storiesStealthMode == null || ConnectionsManager.getInstance(g7bVar.a).getCurrentTime() > tL_storiesStealthMode.cooldown_until_date) {
                             TL_stories.TL_stories_activateStealthMode tL_stories_activateStealthMode = new TL_stories.TL_stories_activateStealthMode();
                             tL_stories_activateStealthMode.future = true;
                             tL_stories_activateStealthMode.past = true;
                             TL_stories.TL_storiesStealthMode tL_storiesStealthMode2 = new TL_stories.TL_storiesStealthMode();
                             tL_storiesStealthMode2.flags |= 3;
-                            int currentTime = ConnectionsManager.getInstance(f7bVar.a).getCurrentTime();
-                            rt2 rt2Var = fg7.s1(f7bVar.a).l4.n3;
+                            int currentTime = ConnectionsManager.getInstance(g7bVar.a).getCurrentTime();
+                            rt2 rt2Var = fg7.s1(g7bVar.a).l4.n3;
                             TimeUnit timeUnit = TimeUnit.SECONDS;
                             tL_storiesStealthMode2.cooldown_until_date = currentTime + ((int) rt2Var.g(timeUnit));
-                            tL_storiesStealthMode2.active_until_date = ConnectionsManager.getInstance(f7bVar.a).getCurrentTime() + ((int) fg7.s1(f7bVar.a).l4.m3.g(timeUnit));
+                            tL_storiesStealthMode2.active_until_date = ConnectionsManager.getInstance(g7bVar.a).getCurrentTime() + ((int) fg7.s1(g7bVar.a).l4.m3.g(timeUnit));
                             O12.h0(tL_storiesStealthMode2);
-                            ConnectionsManager.getInstance(f7bVar.a).sendRequest(tL_stories_activateStealthMode, new ag2((byte) 8));
+                            ConnectionsManager.getInstance(g7bVar.a).sendRequest(tL_stories_activateStealthMode, new ag2((byte) 8));
                             try {
-                                f7bVar.b.performHapticFeedback(3);
+                                g7bVar.b.performHapticFeedback(3);
                             } catch (Exception unused) {
                             }
-                            f7bVar.dismiss();
+                            g7bVar.dismiss();
                             if (!z2) {
-                                f7b.y0();
+                                g7b.y0();
                             }
-                            mj3 mj3Var2 = f7bVar.k1;
+                            mj3 mj3Var2 = g7bVar.k1;
                             if (mj3Var2 != null) {
                                 mj3Var2.a(true);
                                 break;
                             }
-                        } else if (f7bVar.i1) {
-                            f7bVar.dismiss();
-                            mj3 mj3Var3 = f7bVar.k1;
+                        } else if (g7bVar.i1) {
+                            g7bVar.dismiss();
+                            mj3 mj3Var3 = g7bVar.k1;
                             if (mj3Var3 != null) {
                                 mj3Var3.a(false);
                                 break;
                             }
                         } else {
-                            new p31(f7bVar.c, ysbVar).t(gl.T2(ve6.M0(2131744533, null)), null).k(true);
+                            new p31(g7bVar.c, atbVar).t(gl.T2(ue6.M0(2131744531, null)), null).k(true);
                             break;
                         }
                     }
                 } else {
-                    f7bVar.dismiss();
+                    g7bVar.dismiss();
                     e Q2 = LaunchActivity.Q();
                     if (Q2 != null) {
-                        Q2.showDialog(new np8(Q2, 14, false));
+                        Q2.showDialog(new op8(Q2, 14, false));
                         break;
                     }
                 }
@@ -333,12 +333,12 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ k83(f7b f7bVar, TLRPC.User user, int i, ysb ysbVar) {
+    public /* synthetic */ k83(g7b g7bVar, TLRPC.User user, int i, atb atbVar) {
         this.a = (byte) 6;
-        this.c = f7bVar;
+        this.c = g7bVar;
         this.d = user;
         this.b = i;
-        this.e = ysbVar;
+        this.e = atbVar;
     }
 
     public /* synthetic */ k83(Object obj, Object obj2, boolean z, Object obj3, byte b) {

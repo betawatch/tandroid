@@ -1,62 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class uxc extends edc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class uxc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ FutureTask c;
 
-    static {
-        edc.h(new uxc());
+    public /* synthetic */ uxc(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        vxc vxcVar = (vxc) view;
-        hyc hycVar = vxcVar.y0;
-        if (hycVar != null) {
-            hycVar.h.remove(vxcVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                break;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                break;
         }
-        ValueAnimator valueAnimator = vxcVar.B0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        vxcVar.z0 = 1.0f;
-        vxcVar.E.setAlpha(1.0f);
-        vxcVar.x0 = (TL_wallet.nftItem) fdcVar.H;
-        vxcVar.y0 = (hyc) fdcVar.I;
-        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
-        savedStarGift.gift = vxcVar.x0.gift;
-        vxcVar.k(false, true, 0.0f);
-        vxcVar.i(savedStarGift, true, false);
-        hyc hycVar2 = vxcVar.y0;
-        if (hycVar2 != null) {
-            hycVar2.i(vxcVar);
-        }
-    }
-
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        vxc vxcVar = new vxc(i, ysbVar, context);
-        vxcVar.z0 = 1.0f;
-        vxcVar.setStateListAnimator(null);
-        vxcVar.setWillNotDraw(false);
-        return vxcVar;
-    }
-
-    @Override // edc
-    public final boolean e(fdc fdcVar, fdc fdcVar2) {
-        return TextUtils.equals(((TL_wallet.nftItem) fdcVar.H).address, ((TL_wallet.nftItem) fdcVar2.H).address);
-    }
-
-    @Override // edc
-    public final boolean f() {
-        return true;
     }
 }

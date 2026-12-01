@@ -1,43 +1,29 @@
 // default package
 
 import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
+import android.view.View;
+import android.widget.ViewSwitcher;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ji6 extends dl2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+public final class ji6 extends ViewSwitcher {
+    public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ji6(byte b, Context context, Object obj) {
+    public /* synthetic */ ji6(Context context, byte b) {
         super(context);
-        this.h = b;
-        this.n = obj;
+        this.a = b;
     }
 
-    @Override // dl2
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
             case 0:
-                ((li6) obj).h(null);
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), TLObject.FLAG_31));
                 break;
-            case 1:
-                ((dj6) obj).h(null);
-                break;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.F) {
-                    postDelayed(new gg7(this, (byte) 22), 260L);
-                    break;
-                } else {
-                    passcodeActivity.t0();
-                    break;
-                }
             default:
-                ((scc) obj).G0();
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), TLObject.FLAG_31));
                 break;
         }
     }

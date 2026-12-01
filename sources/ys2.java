@@ -3,7 +3,7 @@
 import android.view.View;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class ys2 {
     public int a = 1;
@@ -54,11 +54,11 @@ public abstract class ys2 {
         HashMap hashMap = mt2Var.a;
         String str2 = bt2Var.a;
         if (hashMap.containsKey(str2)) {
-            qmb.g(m00.i("Config key registered twice: ", str2));
+            rmb.g(m00.i("Config key registered twice: ", str2));
         } else if (mt2Var.b.add(bt2Var.e())) {
             hashMap.put(str2, bt2Var);
         } else {
-            b95.n(bt2Var.e(), "Config storage key used twice: ");
+            a95.n(bt2Var.e(), "Config storage key used twice: ");
         }
     }
 
@@ -74,7 +74,7 @@ public abstract class ys2 {
         if (str != null && !str.isEmpty()) {
             return (String) this.b;
         }
-        qmb.g("Config key without a name");
+        rmb.g("Config key without a name");
         return null;
     }
 

@@ -3,13 +3,13 @@
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class gd0 extends ly5 {
+public final class gd0 extends ky5 {
     public static final /* synthetic */ long n = dx.a.objectFieldOffset(gd0.class.getDeclaredField("_disposer$volatile"));
     private volatile /* synthetic */ Object _disposer$volatile;
     public final jb1 e;
-    public lq3 f;
+    public kq3 f;
     public final /* synthetic */ id0 h;
 
     public gd0(id0 id0Var, jb1 jb1Var) {
@@ -17,7 +17,7 @@ public final class gd0 extends ly5 {
         this.e = jb1Var;
     }
 
-    @Override // ly5
+    @Override // ky5
     public final void l(Throwable th) {
         jb1 jb1Var = this.e;
         if (th != null) {

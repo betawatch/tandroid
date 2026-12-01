@@ -6,18 +6,18 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ie2 extends ne0 {
     Path H;
-    public final /* synthetic */ lua I;
+    public final /* synthetic */ mua I;
     public final /* synthetic */ je2 J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ie2(je2 je2Var, Context context, lua luaVar) {
+    public ie2(je2 je2Var, Context context, mua muaVar) {
         super(context);
         this.J = je2Var;
-        this.I = luaVar;
+        this.I = muaVar;
         this.H = new Path();
     }
 
@@ -33,11 +33,11 @@ public final class ie2 extends ne0 {
             canvas.save();
             canvas.clipPath(this.H);
             int o = yn2.o(-1, 82);
-            lua luaVar = this.I;
-            luaVar.i(o);
+            mua muaVar = this.I;
+            muaVar.i(o);
             ImageReceiver imageReceiver2 = this.a;
-            luaVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.w(), (int) this.a.x());
-            luaVar.draw(canvas);
+            muaVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.w(), (int) this.a.x());
+            muaVar.draw(canvas);
             invalidate();
             canvas.restore();
         }

@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nb implements shc {
+public final /* synthetic */ class nb implements vhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ bc b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class nb implements shc {
         this.b = bcVar;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         byte b = this.a;
         bc bcVar = this.b;
@@ -23,11 +23,11 @@ public final /* synthetic */ class nb implements shc {
                 break;
             case 1:
                 bcVar.b0.commission_permille = ((Integer) obj).intValue();
-                bcVar.K0();
+                bcVar.L0();
                 break;
             default:
                 bcVar.b0.duration_months = ((Integer) bcVar.d0.get(((Integer) obj).intValue())).intValue();
-                bcVar.K0();
+                bcVar.L0();
                 break;
         }
     }

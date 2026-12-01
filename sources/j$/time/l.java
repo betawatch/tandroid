@@ -5,7 +5,7 @@ import j$.time.temporal.Temporal;
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes4.dex */
 public final class l implements j$.time.temporal.l, j$.time.temporal.m {
     public static final l APRIL;
@@ -102,11 +102,11 @@ public final class l implements j$.time.temporal.l, j$.time.temporal.m {
             case 2:
                 return (z ? 1 : 0) + 91;
             case 3:
-                return (z ? 1 : 0) + nr7.h2;
+                return (z ? 1 : 0) + or7.h2;
             case 4:
-                return (z ? 1 : 0) + nr7.S3;
+                return (z ? 1 : 0) + or7.S3;
             case 5:
-                return (z ? 1 : 0) + nr7.b5;
+                return (z ? 1 : 0) + or7.b5;
             case 6:
                 return 1;
             case 7:
@@ -114,13 +114,13 @@ public final class l implements j$.time.temporal.l, j$.time.temporal.m {
             case 8:
                 return (z ? 1 : 0) + 121;
             case 9:
-                return (z ? 1 : 0) + nr7.L2;
+                return (z ? 1 : 0) + or7.L2;
             case 10:
-                return (z ? 1 : 0) + nr7.p3;
+                return (z ? 1 : 0) + or7.p3;
             case 11:
-                return (z ? 1 : 0) + nr7.w4;
+                return (z ? 1 : 0) + or7.w4;
             default:
-                return (z ? 1 : 0) + nr7.F5;
+                return (z ? 1 : 0) + or7.F5;
         }
     }
 

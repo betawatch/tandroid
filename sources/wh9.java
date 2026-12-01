@@ -7,55 +7,55 @@ import android.text.TextUtils;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class wh9 extends edc {
+public final class wh9 extends gdc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        edc.h(new wh9());
+        gdc.h(new wh9());
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         xh9 xh9Var = (xh9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) fdcVar.H;
-        int i = fdcVar.A;
-        String str = (String) fdcVar.m;
-        boolean z2 = fdcVar.e;
-        ysb ysbVar = xh9Var.P;
-        u69 u69Var = xh9Var.c;
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) hdcVar.H;
+        int i = hdcVar.A;
+        String str = (String) hdcVar.m;
+        boolean z2 = hdcVar.e;
+        atb atbVar = xh9Var.P;
+        w69 w69Var = xh9Var.c;
         vh9 vh9Var = xh9Var.b0;
         if (vh9Var == null || xh9Var.a0 != stargiftattributepattern.document.id) {
             xh9Var.a0 = stargiftattributepattern.document.id;
             if (vh9Var != null) {
-                vh9Var.o(u69Var);
+                vh9Var.o(w69Var);
             }
             vh9 vh9Var2 = new vh9(3, xh9Var.W, stargiftattributepattern.document);
             xh9Var.b0 = vh9Var2;
-            aub.x(xh9Var, vh9Var2, ctb.E8, ysbVar, PorterDuff.Mode.SRC_IN);
+            cub.x(xh9Var, vh9Var2, etb.E8, atbVar, PorterDuff.Mode.SRC_IN);
         }
-        if (u69Var.isAttachedToWindow()) {
-            xh9Var.b0.b(u69Var);
+        if (w69Var.isAttachedToWindow()) {
+            xh9Var.b0.b(w69Var);
         }
         CharSequence charSequence = stargiftattributepattern.name;
         if (!TextUtils.isEmpty(str)) {
-            charSequence = gl.v1(charSequence, str, ysbVar);
+            charSequence = gl.v1(charSequence, str, atbVar);
         }
         if (i > 0) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
             spannableStringBuilder.append((CharSequence) "  ");
             int length = spannableStringBuilder.length();
             spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new cdc(gl.o()), length, spannableStringBuilder.length(), 33);
+            spannableStringBuilder.setSpan(new edc(gl.o()), length, spannableStringBuilder.length(), 33);
             charSequence = spannableStringBuilder;
         }
         xh9Var.j(charSequence, 0, xh9Var.b0);
         xh9Var.setChecked(z2);
     }
 
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new xh9(i, ysbVar, context);
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new xh9(i, atbVar, context);
     }
 }

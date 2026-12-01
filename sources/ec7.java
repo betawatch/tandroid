@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ec7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,7 +26,7 @@ public final /* synthetic */ class ec7 implements Runnable {
         switch (b) {
             case 0:
                 fg7Var.D(j, tL_error.text);
-                nr7.f(fg7Var.currentAccount).k(nr7.H5, Long.valueOf(j));
+                or7.f(fg7Var.currentAccount).k(or7.H5, Long.valueOf(j));
                 break;
             default:
                 fg7Var.D(j, tL_error.text);

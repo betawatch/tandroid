@@ -6,7 +6,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lx2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -44,7 +44,7 @@ public final /* synthetic */ class lx2 implements View.OnClickListener {
                     } else if (intValue == 4) {
                         vx2Var.l.o(vx2Var.W);
                     } else if (intValue == 5) {
-                        ov6.d0(vx2Var.r).d(2, vx2Var.b0, vx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                        nv6.d0(vx2Var.r).d(2, vx2Var.b0, vx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
                     }
                     vx2Var.d();
                     break;
@@ -72,19 +72,19 @@ public final /* synthetic */ class lx2 implements View.OnClickListener {
                 runnable2.run();
                 break;
             default:
-                wm8 wm8Var = (wm8) obj2;
+                xm8 xm8Var = (xm8) obj2;
                 Runnable runnable4 = (Runnable) obj;
                 if (z) {
-                    ((eoa) wm8Var.b).J.p();
+                    ((foa) xm8Var.b).J.p();
                 }
                 runnable4.run();
                 break;
         }
     }
 
-    public /* synthetic */ lx2(wm8 wm8Var, boolean z, Runnable runnable) {
+    public /* synthetic */ lx2(xm8 xm8Var, boolean z, Runnable runnable) {
         this.a = (byte) 3;
-        this.c = wm8Var;
+        this.c = xm8Var;
         this.b = z;
         this.d = runnable;
     }

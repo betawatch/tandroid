@@ -1,53 +1,129 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.content.Intent;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oqc implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class oqc implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ oqc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public /* synthetic */ oqc(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
+        this.e = intent;
+        this.f = phoneCall;
+        this.h = context;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        k6d k6dVar;
+        TLRPC.User user;
+        switch (this.a) {
             case 0:
-                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
-                break;
-            case 2:
-                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
-                break;
-            case 3:
-                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
-                break;
-            case 4:
-                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
-                break;
-            case 5:
-                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
-                break;
-            case 6:
-                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
-                break;
-            case 7:
-                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
                 break;
             default:
-                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                z zVar = (z) this.e;
+                int i = this.b;
+                long j = this.c;
+                JSONObject jSONObject = (JSONObject) this.f;
+                String str = (String) this.h;
+                boolean z = this.d;
+                if (!zVar.A && (k6dVar = zVar.R) != null) {
+                    byte b = 19;
+                    if (i != 19) {
+                        r9f r9fVar = k6dVar.d;
+                        if (r9fVar == null) {
+                            k6dVar.b(3, null, j);
+                            break;
+                        } else {
+                            r9fVar.getClass();
+                            b6d g = e6d.g(k6dVar);
+                            if (g != null && g.i && (!z || e6d.G(g))) {
+                                TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
+                                tL_widgetQueryTypeData.with_wallet = z;
+                                e6d.x(g, k6dVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
+                                break;
+                            } else {
+                                k6dVar.b(3, null, j);
+                                break;
+                            }
+                        }
+                    } else if (k6dVar.d == null) {
+                        k6dVar.b(3, null, j);
+                        break;
+                    } else {
+                        b6d g2 = e6d.g(k6dVar);
+                        if (g2 != null) {
+                            long j2 = g2.n;
+                            if (j2 != 0) {
+                                user = fg7.s1(g2.b).X1(Long.valueOf(j2));
+                                e S = LaunchActivity.S();
+                                if (g2 != null || !e6d.G(g2) || user == null || !user.bot) {
+                                    k6dVar.b(5, null, j);
+                                    break;
+                                } else if (S != null && S.getContext() != null) {
+                                    byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
+                                    Context context = S.getContext();
+                                    int i2 = g2.b;
+                                    atb resourceProvider = S.getResourceProvider();
+                                    a6d a6dVar = new a6d(g2, k6dVar, j, bytes);
+                                    ArrayList arrayList = l85.a;
+                                    i85 i85Var = new i85(new boolean[]{false}, a6dVar);
+                                    c D = c.D(i2);
+                                    boolean[] zArr = {false};
+                                    qt qtVar = new qt((Object) zArr, (Object) context, i2, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) i85Var, (byte) 7);
+                                    if (!D.P()) {
+                                        l85.a.add(qtVar);
+                                        D.D0(qtVar);
+                                        gl.e3(new tg4(qtVar, zArr, i85Var, b), 10000L);
+                                        break;
+                                    } else {
+                                        qtVar.run();
+                                        break;
+                                    }
+                                } else {
+                                    k6dVar.b(3, null, j);
+                                    break;
+                                }
+                            }
+                        }
+                        user = null;
+                        e S2 = LaunchActivity.S();
+                        if (g2 != null) {
+                        }
+                        k6dVar.b(5, null, j);
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ oqc(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
+        this.e = zVar;
+        this.b = i;
+        this.c = j;
+        this.f = jSONObject;
+        this.h = str;
+        this.d = z;
     }
 }

@@ -1,36 +1,36 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class u89 extends ImageReceiver {
-    public final /* synthetic */ byte K1;
+public final class u89 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y89 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u89(View view, byte b) {
-        super(view);
-        this.K1 = b;
+    public /* synthetic */ u89(y89 y89Var, byte b) {
+        this.a = b;
+        this.b = y89Var;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        switch (this.K1) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                if (drawable instanceof r69) {
-                    ((r69) drawable).I(0, false, true);
+                if (this.b.a.getImageReceiver().y() != null && !this.b.a.getImageReceiver().y().l0 && !this.b.a.getImageReceiver().y().t()) {
+                    this.b.a.getImageReceiver().y().start();
                 }
-                return super.h0(drawable, str, i, z, i2);
+                this.b.F = false;
+                break;
             default:
-                boolean h0 = super.h0(drawable, str, i, z, i2);
-                if (h0 && (drawable instanceof r69)) {
-                    r69 r69Var = (r69) drawable;
-                    r69Var.I(0, false, true);
-                    r69Var.stop();
+                y89 y89Var = this.b;
+                a99 a99Var = y89Var.Q;
+                try {
+                    y89Var.performHapticFeedback(0);
+                } catch (Exception unused) {
                 }
-                return h0;
+                a99Var.n0 = a99Var.U.indexOf(y89Var.e);
+                a99Var.m0 = y89Var.e;
+                a99Var.invalidate();
+                break;
         }
     }
 }

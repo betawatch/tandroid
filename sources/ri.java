@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ri extends hn {
     public final /* synthetic */ byte s;
@@ -44,7 +44,7 @@ public final class ri extends hn {
     public final void invalidate() {
         switch (this.s) {
             case 3:
-                if (!sl5.b(this)) {
+                if (!rl5.b(this)) {
                     super.invalidate();
                     break;
                 }
@@ -97,7 +97,7 @@ public final class ri extends hn {
     public final void invalidate(int i, int i2, int i3, int i4) {
         switch (this.s) {
             case 3:
-                if (!sl5.b(this)) {
+                if (!rl5.b(this)) {
                     super.invalidate(i, i2, i3, i4);
                     break;
                 }

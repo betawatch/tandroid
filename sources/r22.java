@@ -3,35 +3,35 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class r22 extends edc {
+public final class r22 extends gdc {
     static {
-        edc.h(new r22());
+        gdc.h(new r22());
     }
 
-    public static fdc i(CharSequence charSequence, String str) {
-        fdc L = fdc.L(r22.class);
+    public static hdc i(CharSequence charSequence, String str) {
+        hdc L = hdc.L(r22.class);
         L.m = str;
         L.n = charSequence;
         return L;
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         s22 s22Var = (s22) view;
-        CharSequence charSequence = fdcVar.m;
-        CharSequence charSequence2 = fdcVar.n;
+        CharSequence charSequence = hdcVar.m;
+        CharSequence charSequence2 = hdcVar.n;
         s22Var.b.setText(charSequence);
         s22Var.c.setText(charSequence2);
     }
 
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new s22(context, ysbVar);
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new s22(context, atbVar);
     }
 
-    @Override // edc
+    @Override // gdc
     public final boolean f() {
         return false;
     }

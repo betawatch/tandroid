@@ -1,18 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class un6 implements du4 {
-    public final /* synthetic */ uh4 a;
-    public final /* synthetic */ Object b;
+import java.util.Map;
 
-    public un6(uh4 uh4Var, Object obj) {
-        this.a = uh4Var;
-        this.b = obj;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class un6 extends n3 {
+    public final /* synthetic */ Map.Entry b;
+    public final /* synthetic */ xn6 c;
+
+    public un6(Map.Entry entry, xn6 xn6Var) {
+        super((byte) 0, false);
+        this.b = entry;
+        this.c = xn6Var;
     }
 
-    @Override // du4
-    public final Object apply(Object obj) {
-        return ((du4) this.a.b).apply(obj);
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b.getKey();
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        Map.Entry entry = this.b;
+        return this.c.d(entry.getKey(), entry.getValue());
     }
 }

@@ -1,38 +1,99 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class fed {
-    public static final /* synthetic */ int a = 0;
+public final class fed {
+    public xd6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile mx g;
+    public volatile mx h;
+    public final Semaphore i;
+    public final Set j;
 
-    static {
-        fed.class.getClassLoader();
+    public fed(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    public final void a() {
+        if (this.h != null || this.g == null) {
+            return;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(mm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        this.g.getClass();
+        if (this.f == null) {
+            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
         }
-    }
-
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
+        mx mxVar = this.g;
+        Executor executor = this.f;
+        if (mxVar.b == 1) {
+            mxVar.b = 2;
+            executor.execute(mxVar.a);
+            return;
+        }
+        int F = zo8.F(mxVar.b);
+        if (F == 1) {
+            rmb.g("Cannot execute task: the task is already running.");
+        } else if (F != 2) {
+            rmb.g("We should never reach this state");
         } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
+            rmb.g("Cannot execute task: the task has already been executed (a task can be executed only once)");
         }
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
+        }
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        mx mxVar = this.h;
+        mx mxVar2 = this.g;
+        if (mxVar != null) {
+            mxVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        mxVar2.getClass();
+        mx mxVar3 = this.g;
+        mxVar3.c.set(true);
+        boolean cancel = mxVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
+    }
+
+    public final void c() {
+        b();
+        this.g = new mx(this);
+        a();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

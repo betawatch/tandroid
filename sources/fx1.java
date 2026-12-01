@@ -3,7 +3,7 @@
 import android.util.Property;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class fx1 extends Property {
     public final /* synthetic */ byte a;
@@ -61,23 +61,23 @@ public final class fx1 extends Property {
         switch (b) {
             case 0:
                 chatActivityEnterView.F = ((Float) obj2).floatValue();
-                chatActivityEnterView.s2();
+                chatActivityEnterView.t2();
                 break;
             case 1:
                 chatActivityEnterView.n = ((Float) obj2).floatValue();
-                chatActivityEnterView.x2();
+                chatActivityEnterView.y2();
                 break;
             case 2:
                 chatActivityEnterView.y = ((Float) obj2).floatValue();
-                chatActivityEnterView.s2();
+                chatActivityEnterView.t2();
                 break;
             case 3:
                 chatActivityEnterView.H = ((Float) obj2).floatValue();
-                chatActivityEnterView.B2();
+                chatActivityEnterView.C2();
                 break;
             default:
                 chatActivityEnterView.h = ((Float) obj2).floatValue();
-                chatActivityEnterView.x2();
+                chatActivityEnterView.y2();
                 break;
         }
     }

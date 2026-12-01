@@ -2,16 +2,16 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ama implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ zma b;
-    public final /* synthetic */ eoa c;
+    public final /* synthetic */ foa c;
 
-    public /* synthetic */ ama(eoa eoaVar, zma zmaVar, byte b) {
+    public /* synthetic */ ama(foa foaVar, zma zmaVar, byte b) {
         this.a = b;
-        this.c = eoaVar;
+        this.c = foaVar;
         this.b = zmaVar;
     }
 
@@ -19,14 +19,14 @@ public final class ama implements ValueAnimator.AnimatorUpdateListener {
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
         zma zmaVar = this.b;
-        eoa eoaVar = this.c;
+        foa foaVar = this.c;
         switch (b) {
             case 0:
-                eoaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                foaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 zmaVar.h.invalidate();
                 break;
             default:
-                eoaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                foaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 zmaVar.h.invalidate();
                 break;
         }

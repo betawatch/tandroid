@@ -1,53 +1,69 @@
 // default package
 
-import android.os.Bundle;
-import android.text.Editable;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.widget.EditText;
+import android.text.InputFilter;
+import android.text.Selection;
+import android.text.Spannable;
+import android.widget.TextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class vy3 extends InputConnectionWrapper {
-    public final EditText a;
-    public final qi5 b;
+public final class vy3 extends my3 {
+    public final WeakReference a;
+    public final WeakReference b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vy3(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
-        super(inputConnection, false);
-        qi5 qi5Var = new qi5((byte) 19);
-        this.a = editText;
-        this.b = qi5Var;
-        if (qy3.j != null) {
-            qy3 a = qy3.a();
-            if (a.b() != 1 || editorInfo == null) {
+    public vy3(TextView textView, wy3 wy3Var) {
+        this.a = new WeakReference(textView);
+        this.b = new WeakReference(wy3Var);
+    }
+
+    @Override // my3
+    public final void a() {
+        InputFilter[] filters;
+        int length;
+        TextView textView = (TextView) this.a.get();
+        InputFilter inputFilter = (InputFilter) this.b.get();
+        if (inputFilter == null || textView == null || (filters = textView.getFilters()) == null) {
+            return;
+        }
+        for (InputFilter inputFilter2 : filters) {
+            if (inputFilter2 == inputFilter) {
+                if (textView.isAttachedToWindow()) {
+                    CharSequence text = textView.getText();
+                    py3 a = py3.a();
+                    if (text == null) {
+                        length = 0;
+                    } else {
+                        a.getClass();
+                        length = text.length();
+                    }
+                    CharSequence e = a.e(0, length, text);
+                    if (text != e) {
+                        int selectionStart = Selection.getSelectionStart(e);
+                        int selectionEnd = Selection.getSelectionEnd(e);
+                        textView.setText(e);
+                        if (e instanceof Spannable) {
+                            Spannable spannable = (Spannable) e;
+                            if (selectionStart < 0) {
+                                if (selectionEnd >= 0) {
+                                    Selection.setSelection(spannable, selectionEnd);
+                                    return;
+                                }
+                                return;
+                            } else if (selectionEnd >= 0) {
+                                Selection.setSelection(spannable, selectionStart, selectionEnd);
+                                return;
+                            } else {
+                                Selection.setSelection(spannable, selectionStart);
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
                 return;
             }
-            if (editorInfo.extras == null) {
-                editorInfo.extras = new Bundle();
-            }
-            sj sjVar = a.e;
-            sjVar.getClass();
-            Bundle bundle = editorInfo.extras;
-            kj7 kj7Var = (kj7) ((rda) sjVar.c).a;
-            int a2 = kj7Var.a(4);
-            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? kj7Var.b.getInt(a2 + kj7Var.a) : 0);
-            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
         }
-    }
-
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean deleteSurroundingText(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        return ni2.v(this, editableText, i, i2, false) || super.deleteSurroundingText(i, i2);
-    }
-
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        return ni2.v(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2);
     }
 }

@@ -1,55 +1,58 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class evc extends wo7 {
-    public final /* synthetic */ ViewGroup S1;
-    public final /* synthetic */ View[] T1;
-    public final /* synthetic */ Context U1;
+public final class evc extends tnc {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ atb c;
+    public final /* synthetic */ Rect d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ wo7[] f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public evc(Context context, ViewGroup viewGroup, ysb ysbVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
-        super(context, viewGroup, ysbVar);
-        this.S1 = viewGroup2;
-        this.T1 = viewArr;
-        this.U1 = context2;
+    public evc(ArrayList arrayList, Context context, atb atbVar, Rect rect, int i, wo7[] wo7VarArr) {
+        this.a = arrayList;
+        this.b = context;
+        this.c = atbVar;
+        this.d = rect;
+        this.e = i;
+        this.f = wo7VarArr;
     }
 
-    @Override // wo7, zy0
-    public final void J0(float f) {
-        super.J0(f);
-        if (this.S1 instanceof xnc) {
-            this.q0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
-        }
+    @Override // tnc
+    public final void b(View view, int i, int i2) {
+        FrameLayout frameLayout = (FrameLayout) view;
+        frameLayout.removeAllViews();
+        frameLayout.addView(dwc.k0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, this.f, true), vxe.c(-2.0f, -1));
     }
 
-    @Override // zy0
-    public final boolean P0() {
-        return !(this.S1 instanceof xnc);
+    @Override // tnc
+    public final View d(int i) {
+        FrameLayout frameLayout = new FrameLayout(this.b);
+        int M = gl.M(20.0f);
+        int i2 = etb.d6;
+        atb atbVar = this.c;
+        ShapeDrawable c0 = etb.c0(M, 0, etb.v0(i2, atbVar));
+        Rect rect = this.d;
+        InsetDrawable insetDrawable = new InsetDrawable((Drawable) c0, rect.left, 0, rect.right, 0);
+        ytb M2 = cub.M(i2);
+        frameLayout.setBackground(insetDrawable);
+        cub.j(frameLayout, insetDrawable, M2, null, atbVar);
+        return frameLayout;
     }
 
-    @Override // wo7
-    public final int T0() {
-        return ctb.v0(ctb.d6, this.H0);
-    }
-
-    @Override // wo7, yx0, android.app.Dialog
-    public final void show() {
-        super.show();
-        if (this.S1 instanceof xnc) {
-            View[] viewArr = this.T1;
-            if (viewArr[0] == null) {
-                i9a i9aVar = new i9a(this, this.U1);
-                viewArr[0] = i9aVar;
-                this.b.addView(i9aVar, 0, uxe.e(-1, 50, 80));
-            }
-            this.b.setBackground(null);
-            this.b.setPadding(0, 0, 0, 0);
-            this.j1.setPadding(0, 0, 0, 0);
-        }
+    @Override // tnc
+    public final int e() {
+        return this.a.size();
     }
 }

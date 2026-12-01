@@ -4,9 +4,9 @@ import android.content.Context;
 import android.graphics.PointF;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class w96 extends p54 {
+public final class w96 extends o54 {
     public final l96 s0;
     public int t0;
     public int u0;
@@ -23,14 +23,14 @@ public final class w96 extends p54 {
         m();
         this.u0 = 3;
         l96Var.c(3, this.t0);
-        addView(l96Var, uxe.e(-2, -2, 51));
+        addView(l96Var, vxe.e(-2, -2, 51));
         setClipChildren(false);
         setClipToPadding(false);
         k();
     }
 
-    @Override // p54
-    public final o54 a() {
+    @Override // o54
+    public final n54 a() {
         return new v96(this, getContext());
     }
 
@@ -38,7 +38,7 @@ public final class w96 extends p54 {
         return this.t0;
     }
 
-    @Override // p54
+    @Override // o54
     public float getMaxScale() {
         return 1.5f;
     }
@@ -48,35 +48,35 @@ public final class w96 extends p54 {
         return i == 4 ? !this.v0 ? 1 : 0 : i;
     }
 
-    @Override // p54
-    public qa9 getSelectionBounds() {
+    @Override // o54
+    public ra9 getSelectionBounds() {
         ViewGroup viewGroup = (ViewGroup) getParent();
         if (viewGroup == null) {
-            return new qa9();
+            return new ra9();
         }
         float scaleX = viewGroup.getScaleX();
         float M = (gl.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
         float M2 = (gl.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float e = mm9.e(M, 2.0f, getPositionX(), scaleX);
-        return new qa9(e, mm9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+        float e = nm9.e(M, 2.0f, getPositionX(), scaleX);
+        return new ra9(e, nm9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
     }
 
-    @Override // p54
+    @Override // o54
     public float getStickyPaddingBottom() {
         return this.s0.h;
     }
 
-    @Override // p54
+    @Override // o54
     public float getStickyPaddingLeft() {
         return this.s0.f;
     }
 
-    @Override // p54
+    @Override // o54
     public float getStickyPaddingRight() {
         return this.s0.f;
     }
 
-    @Override // p54
+    @Override // o54
     public float getStickyPaddingTop() {
         return this.s0.h;
     }

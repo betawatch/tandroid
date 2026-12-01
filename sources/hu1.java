@@ -4,7 +4,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hu1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,17 +27,17 @@ public final /* synthetic */ class hu1 implements Runnable {
                 break;
             case 1:
                 ov1 ov1Var2 = yu1Var.a;
-                new np8((e) ov1Var2, 8, true).show();
+                new op8((e) ov1Var2, 8, true).show();
                 ov1Var2.getMessagesController().O3();
                 break;
             case 2:
                 ov1 ov1Var3 = yu1Var.a;
-                new np8((e) ov1Var3, 8, true).show();
+                new op8((e) ov1Var3, 8, true).show();
                 ov1Var3.getMessagesController().O3();
                 break;
             case 3:
                 ov1 ov1Var4 = yu1Var.a;
-                new np8((e) ov1Var4, 8, true).show();
+                new op8((e) ov1Var4, 8, true).show();
                 ov1Var4.getMessagesController().O3();
                 break;
             case 4:
@@ -62,7 +62,7 @@ public final /* synthetic */ class hu1 implements Runnable {
                 break;
             default:
                 ov1 ov1Var7 = yu1Var.a;
-                ov1Var7.showDialog(new np8((e) ov1Var7, 39, false));
+                ov1Var7.showDialog(new op8((e) ov1Var7, 39, false));
                 break;
         }
     }

@@ -1,31 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ir8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nr8 b;
+import android.util.SparseArray;
+import java.util.HashMap;
 
-    public /* synthetic */ ir8(nr8 nr8Var, byte b) {
-        this.a = b;
-        this.b = nr8Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class ir8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
+
+    static {
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(hr8.a, 0);
+        hashMap.put(hr8.b, 1);
+        hashMap.put(hr8.c, 2);
+        for (hr8 hr8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(hr8Var)).intValue(), hr8Var);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nr8 nr8Var = this.b;
-        switch (b) {
-            case 0:
-                gl2 gl2Var = nr8Var.h;
-                if (gl2Var != null) {
-                    gl2Var.close();
-                    break;
-                }
-                break;
-            default:
-                nr8Var.a();
-                break;
+    public static int a(hr8 hr8Var) {
+        Integer num = (Integer) b.get(hr8Var);
+        if (num != null) {
+            return num.intValue();
         }
+        kk4.h(hr8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
+    }
+
+    public static hr8 b(int i) {
+        hr8 hr8Var = (hr8) a.get(i);
+        if (hr8Var != null) {
+            return hr8Var;
+        }
+        te6.i(nm9.j(i, "Unknown Priority for value "));
+        return null;
     }
 }

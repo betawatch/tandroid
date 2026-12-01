@@ -6,7 +6,7 @@ import android.util.SparseArray;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s61 implements Runnable {
     public final /* synthetic */ byte a;
@@ -66,7 +66,7 @@ public final /* synthetic */ class s61 implements Runnable {
                         l71Var.getMessagesStorage().m0(arrayList, arrayList4, false);
                     } catch (Exception e2) {
                         e = e2;
-                        ae4.g(e, true);
+                        zd4.g(e, true);
                         if (!arrayList2.isEmpty()) {
                         }
                         i2 = i;
@@ -81,7 +81,7 @@ public final /* synthetic */ class s61 implements Runnable {
                     try {
                         l71Var.getMessagesStorage().R(TextUtils.join(",", arrayList2), arrayList5);
                     } catch (Exception e3) {
-                        ae4.g(e3, true);
+                        zd4.g(e3, true);
                     }
                 }
                 i2 = i;
@@ -173,8 +173,8 @@ public final /* synthetic */ class s61 implements Runnable {
                     if (x61Var != null) {
                         x61Var.setCacheModel(p71Var2);
                     }
-                    l71Var2.z0(z5);
-                    l71Var2.x0();
+                    l71Var2.A0(z5);
+                    l71Var2.y0();
                     if (l71Var2.Y != null && !l71Var2.L && System.currentTimeMillis() - l71Var2.b0 > 120) {
                         z61 z61Var = l71Var2.Y;
                         long j = l71Var2.H;

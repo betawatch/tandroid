@@ -1,41 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class zdd extends x25 {
-    public static final yn m = new yn("Auth.Api.Identity.SignIn.API", new su5(8), new wn());
-    public final String l;
+public final class zdd extends go5 {
+    public final /* synthetic */ TaskCompletionSource b;
 
-    public zdd(Context context, ted tedVar) {
-        super(context, m, tedVar, w25.c);
-        this.l = bed.a();
+    public zdd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    public static ypa f(Intent intent) {
-        Status status = Status.h;
-        if (intent == null) {
-            throw new zn(status);
-        }
-        Parcelable.Creator<Status> creator = Status.CREATOR;
-        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-        Status status2 = (Status) (byteArrayExtra == null ? null : a4f.a(byteArrayExtra, creator));
-        if (status2 == null) {
-            throw new zn(Status.r);
-        }
-        if (!status2.b()) {
-            throw new zn(status2);
-        }
-        Parcelable.Creator<ypa> creator2 = ypa.CREATOR;
-        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-        ypa ypaVar = (ypa) (byteArrayExtra2 != null ? a4f.a(byteArrayExtra2, creator2) : null);
-        if (ypaVar != null) {
-            return ypaVar;
-        }
-        throw new zn(status);
+    @Override // go5
+    public final void T(Status status) {
+        r5f.a(status, null, this.b);
     }
 }

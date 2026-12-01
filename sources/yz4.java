@@ -1,22 +1,12 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class yz4 extends v9a {
-    public final /* synthetic */ n05 q2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yz4(n05 n05Var, Context context, int i, TL_stars.StarGift starGift, long j, tz4 tz4Var, boolean z, boolean z2) {
-        super(context, i, starGift, null, j, tz4Var, z, z2);
-        this.q2 = n05Var;
-    }
-
-    @Override // v9a
-    public final p31 U0() {
-        n05 n05Var = this.q2;
-        return new p31(n05Var.c, n05Var.H0);
+public final class yz4 extends fd3 {
+    @Override // fd3
+    public final float A(View view) {
+        return 0.3f;
     }
 }

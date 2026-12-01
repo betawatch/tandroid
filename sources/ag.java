@@ -7,9 +7,9 @@ import java.io.IOException;
 import java.util.Calendar;
 import java.util.ConcurrentModificationException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ag implements ku7, ed, mu7, xe3, cx4, OnSuccessListener {
+public final /* synthetic */ class ag implements lu7, ed, nu7, xe3, bx4, OnSuccessListener {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ ag(sj sjVar) {
@@ -24,11 +24,11 @@ public final /* synthetic */ class ag implements ku7, ed, mu7, xe3, cx4, OnSucce
         throw new ConcurrentModificationException();
     }
 
-    public static /* synthetic */ void g(Object obj, String str) {
+    public static /* synthetic */ void f(Object obj, String str) {
         throw new IOException(str + obj);
     }
 
-    @Override // ku7
+    @Override // lu7
     public final String c(int i) {
         switch (this.a) {
             case 1:
@@ -89,7 +89,7 @@ public final /* synthetic */ class ag implements ku7, ed, mu7, xe3, cx4, OnSucce
                 }
                 break;
             case 9:
-                boolean z = ve6.c0;
+                boolean z = ue6.c0;
                 String format = String.format("%02d", Integer.valueOf((i % 12 != 0 || z) ? i % (z ? 24 : 12) : 12));
                 if (i >= 24) {
                     break;
@@ -103,16 +103,16 @@ public final /* synthetic */ class ag implements ku7, ed, mu7, xe3, cx4, OnSucce
     }
 
     @Override // xe3
-    public final void f(n19 n19Var) {
+    public final void i(o19 o19Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        n19Var.get().getClass();
+        o19Var.get().getClass();
         throw new ClassCastException();
     }
 
-    @Override // cx4
-    public final Object i(Object obj) {
+    @Override // bx4
+    public final Object j(Object obj) {
         Integer num = (Integer) obj;
         switch (this.a) {
             case 22:
@@ -125,7 +125,7 @@ public final /* synthetic */ class ag implements ku7, ed, mu7, xe3, cx4, OnSucce
     @Override // com.google.android.gms.tasks.OnSuccessListener
     public final void onSuccess(Object obj) {
         boolean z = r11.a;
-        ae4.b("sms listener registered");
+        zd4.b("sms listener registered");
     }
 
     @Override // ed
@@ -147,7 +147,7 @@ public final /* synthetic */ class ag implements ku7, ed, mu7, xe3, cx4, OnSucce
         this.a = b;
     }
 
-    @Override // mu7
-    public final void e(ou7 ou7Var, int i) {
+    @Override // nu7
+    public final void e(pu7 pu7Var, int i) {
     }
 }

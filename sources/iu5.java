@@ -2,51 +2,56 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class iu5 implements Iterator {
+public final class iu5 implements Iterable {
+    public static final iu5 d = new iu5(1, 0, 1);
     public final int a;
     public final int b;
-    public boolean c;
-    public int d;
+    public final int c;
 
     public iu5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
+        if (i3 == 0) {
+            te6.i("Step must be non-zero.");
+            throw null;
         }
-        this.c = z;
-        this.d = z ? i : i2;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final /* bridge */ /* synthetic */ Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i != this.b) {
-            this.d = this.a + i;
-            return i;
+        if (i3 == Integer.MIN_VALUE) {
+            te6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
         }
-        if (this.c) {
-            this.c = false;
-            return i;
-        }
-        b95.m();
-        return 0;
+        this.a = i;
+        this.b = e2f.a(i, i2, i3);
+        this.c = i3;
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof iu5)) {
+            return false;
+        }
+        if (isEmpty() && ((iu5) obj).isEmpty()) {
+            return true;
+        }
+        iu5 iu5Var = (iu5) obj;
+        return this.a == iu5Var.a && this.b == iu5Var.b;
+    }
+
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        return this.a > this.b;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new hu5(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

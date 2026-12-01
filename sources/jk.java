@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jk implements yt3 {
+public final /* synthetic */ class jk implements xt3 {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ float b;
     public final /* synthetic */ Object c;
@@ -17,8 +17,8 @@ public final /* synthetic */ class jk implements yt3 {
         this.b = f;
     }
 
-    @Override // yt3
-    public final void a(tua tuaVar, boolean z, float f, float f2) {
+    @Override // xt3
+    public final void a(uua uuaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -35,16 +35,16 @@ public final /* synthetic */ class jk implements yt3 {
                 view.setTag(R.id.spring_was_translation_x_tag, null);
                 break;
             default:
-                hw4 hw4Var = (hw4) obj2;
-                ew4 ew4Var = (ew4) obj;
-                gw4 gw4Var = hw4Var.h1;
+                gw4 gw4Var = (gw4) obj2;
+                dw4 dw4Var = (dw4) obj;
+                fw4 fw4Var = gw4Var.h1;
                 if (!z) {
-                    gw4Var.setTranslationY(f3);
-                    gw4Var.L = false;
-                    hw4Var.j1 = null;
-                    hw4Var.k1 = null;
-                    if (ew4Var != null) {
-                        ew4Var.run();
+                    fw4Var.setTranslationY(f3);
+                    fw4Var.L = false;
+                    gw4Var.j1 = null;
+                    gw4Var.k1 = null;
+                    if (dw4Var != null) {
+                        dw4Var.run();
                         break;
                     }
                 }
@@ -52,9 +52,9 @@ public final /* synthetic */ class jk implements yt3 {
         }
     }
 
-    public /* synthetic */ jk(hw4 hw4Var, float f, ew4 ew4Var) {
-        this.c = hw4Var;
+    public /* synthetic */ jk(gw4 gw4Var, float f, dw4 dw4Var) {
+        this.c = gw4Var;
         this.b = f;
-        this.d = ew4Var;
+        this.d = dw4Var;
     }
 }

@@ -9,24 +9,24 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cu0 implements shc {
+public final /* synthetic */ class cu0 implements vhc {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ int b;
     public final /* synthetic */ long c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ cu0(int i, long j, shc shcVar, TLRPC.WallPaper wallPaper) {
-        this.d = shcVar;
+    public /* synthetic */ cu0(int i, long j, vhc vhcVar, TLRPC.WallPaper wallPaper) {
+        this.d = vhcVar;
         this.e = wallPaper;
         this.b = i;
         this.c = j;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         String str;
         TLRPC.Chat chat;
@@ -37,11 +37,11 @@ public final /* synthetic */ class cu0 implements shc {
         Object obj3 = this.d;
         switch (b) {
             case 0:
-                w4c w4cVar = (w4c) obj3;
+                y4c y4cVar = (y4c) obj3;
                 yk3 yk3Var = (yk3) obj2;
                 Boolean bool = (Boolean) obj;
-                if (w4cVar != null) {
-                    w4cVar.finishFragment();
+                if (y4cVar != null) {
+                    y4cVar.finishFragment();
                     yk3Var.removeSelfFromStack();
                 } else {
                     yk3Var.finishFragment();
@@ -50,7 +50,7 @@ public final /* synthetic */ class cu0 implements shc {
                 if (S != null) {
                     if (j >= 0) {
                         TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
-                        str = ogc.l(X1);
+                        str = rgc.l(X1);
                         chat = X1;
                     } else {
                         TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-j));
@@ -63,40 +63,40 @@ public final /* synthetic */ class cu0 implements shc {
                         }
                     }
                     p31 b0 = p31.b0(S);
-                    SpannableStringBuilder T2 = gl.T2(ve6.a0(null, null, bool.booleanValue() ? 2131752961 : 2131752960, str));
+                    SpannableStringBuilder T2 = gl.T2(ue6.a0(null, null, bool.booleanValue() ? 2131752961 : 2131752960, str));
                     b0.getClass();
                     b0.V(Arrays.asList(chat), T2, null, null).k(false);
                     break;
                 }
                 break;
             case 1:
-                shc shcVar = (shc) obj3;
+                vhc vhcVar = (vhc) obj3;
                 TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
-                q0d q0dVar = (q0d) obj;
-                if (q0dVar == null) {
-                    jq5 b2 = jq5.b(wallPaper.document);
+                r0d r0dVar = (r0d) obj;
+                if (r0dVar == null) {
+                    iq5 b2 = iq5.b(wallPaper.document);
                     ImageReceiver imageReceiver = new ImageReceiver(null);
                     imageReceiver.A1 = false;
                     Point point = gl.q;
                     imageReceiver.d0(b2, (Math.min(point.x, point.y) / gl.p) + "_" + (Math.max(point.x, point.y) / gl.p) + "_f", null, ".jpg", wallPaper, 1);
-                    imageReceiver.h1 = new kf((Object) shcVar, this.b, this.c, (byte) 3);
-                    iq5.z().I(imageReceiver, null);
+                    imageReceiver.h1 = new kf((Object) vhcVar, this.b, this.c, (byte) 3);
+                    hq5.z().I(imageReceiver, null);
                     break;
                 } else {
-                    shcVar.a(q0dVar);
+                    vhcVar.a(r0dVar);
                     break;
                 }
             default:
                 String str2 = (String) obj3;
                 TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
                 if (!((Boolean) obj).booleanValue()) {
-                    cx7.g(j);
-                    cx7.d.remove(cx7.a(i, j));
-                    cx7.c();
-                    cx7.s(2131749524, tL_messageActionStarGiftOnchainOffer.gift);
+                    dx7.g(j);
+                    dx7.d.remove(dx7.a(i, j));
+                    dx7.c();
+                    dx7.s(2131749524, tL_messageActionStarGiftOnchainOffer.gift);
                     break;
                 } else {
-                    h31 G = cx7.h().G(R.raw.contact_check, 3, ve6.a0(null, null, 2131749564, str2));
+                    h31 G = dx7.h().G(R.raw.contact_check, 3, ue6.a0(null, null, 2131749564, str2));
                     G.u = true;
                     G.j();
                     break;
@@ -104,8 +104,8 @@ public final /* synthetic */ class cu0 implements shc {
         }
     }
 
-    public /* synthetic */ cu0(w4c w4cVar, yk3 yk3Var, long j, int i) {
-        this.d = w4cVar;
+    public /* synthetic */ cu0(y4c y4cVar, yk3 yk3Var, long j, int i) {
+        this.d = y4cVar;
         this.e = yk3Var;
         this.c = j;
         this.b = i;

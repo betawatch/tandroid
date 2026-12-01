@@ -1,61 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class jl6 extends xq4 {
-    public final /* synthetic */ byte f;
+public final class jl6 extends c9d {
+    public final HashMap l;
+    public final HashMap m;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jl6(cxb cxbVar, byte b) {
-        super(cxbVar);
-        this.f = b;
+    public jl6(ch0 ch0Var) {
+        super(new ro6(ch0Var, false));
+        this.l = new HashMap();
+        this.m = new HashMap();
     }
 
-    @Override // xq4, cxb
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                cxb cxbVar = this.e;
-                int e = cxbVar.e(i, i2, z);
-                return e == -1 ? cxbVar.a(z) : e;
-            default:
-                return super.e(i, i2, z);
+    @Override // ch0
+    public final bx6 c(y27 y27Var, u07 u07Var, long j) {
+        return this.k.c(y27Var, u07Var, j);
+    }
+
+    @Override // c9d, ch0
+    public final exb h() {
+        return new il6(((ro6) this.k).o, (byte) 0);
+    }
+
+    @Override // c9d, ch0
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // ch0
+    public final void o(bx6 bx6Var) {
+        this.k.o(bx6Var);
+        y27 y27Var = (y27) this.m.remove(bx6Var);
+        if (y27Var != null) {
+            this.l.remove(y27Var);
         }
     }
 
-    @Override // xq4, cxb
-    public final zwb f(int i, zwb zwbVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, zwbVar, z);
-                zwbVar.f = true;
-                return zwbVar;
-            default:
-                return super.f(i, zwbVar, z);
-        }
-    }
-
-    @Override // xq4, cxb
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                cxb cxbVar = this.e;
-                int k = cxbVar.k(i, i2, z);
-                return k == -1 ? cxbVar.c(z) : k;
-            default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override // xq4, cxb
-    public final bxb m(int i, bxb bxbVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, bxbVar, j);
-                bxbVar.j = true;
-                return bxbVar;
-            default:
-                return super.m(i, bxbVar, j);
-        }
+    @Override // c9d
+    public final y27 z(y27 y27Var) {
+        return y27Var;
     }
 }

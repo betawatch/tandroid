@@ -4,26 +4,26 @@ import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pg1 implements shc {
+public final /* synthetic */ class pg1 implements vhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Context c;
     public final /* synthetic */ int d;
     public final /* synthetic */ long e;
-    public final /* synthetic */ ysb f;
+    public final /* synthetic */ atb f;
 
-    public /* synthetic */ pg1(Object obj, Context context, int i, long j, ysb ysbVar, byte b) {
+    public /* synthetic */ pg1(Object obj, Context context, int i, long j, atb atbVar, byte b) {
         this.a = b;
         this.b = obj;
         this.c = context;
         this.d = i;
         this.e = j;
-        this.f = ysbVar;
+        this.f = atbVar;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         byte b = this.a;
         Object obj2 = this.b;
@@ -35,7 +35,7 @@ public final /* synthetic */ class pg1 implements shc {
                 final Context context = this.c;
                 final int i = this.d;
                 final long j = this.e;
-                final ysb ysbVar = this.f;
+                final atb atbVar = this.f;
                 gl.d3(new Runnable() { // from class: qg1
                     @Override // java.lang.Runnable
                     public final void run() {
@@ -46,14 +46,14 @@ public final /* synthetic */ class pg1 implements shc {
                             case 0:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     yx0Var2.dismiss();
-                                    bh1.I0(context, i, userFull2.starref_program, j, ysbVar, true);
+                                    bh1.J0(context, i, userFull2.starref_program, j, atbVar, true);
                                     break;
                                 }
                                 break;
                             default:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     yx0Var2.dismiss();
-                                    bh1.I0(context, i, userFull2.starref_program, j, ysbVar, true);
+                                    bh1.J0(context, i, userFull2.starref_program, j, atbVar, true);
                                     break;
                                 }
                                 break;
@@ -68,7 +68,7 @@ public final /* synthetic */ class pg1 implements shc {
                 final Context context2 = this.c;
                 final int i2 = this.d;
                 final long j2 = this.e;
-                final ysb ysbVar2 = this.f;
+                final atb atbVar2 = this.f;
                 gl.d3(new Runnable() { // from class: qg1
                     @Override // java.lang.Runnable
                     public final void run() {
@@ -79,14 +79,14 @@ public final /* synthetic */ class pg1 implements shc {
                             case 0:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     yx0Var22.dismiss();
-                                    bh1.I0(context2, i2, userFull22.starref_program, j2, ysbVar2, true);
+                                    bh1.J0(context2, i2, userFull22.starref_program, j2, atbVar2, true);
                                     break;
                                 }
                                 break;
                             default:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     yx0Var22.dismiss();
-                                    bh1.I0(context2, i2, userFull22.starref_program, j2, ysbVar2, true);
+                                    bh1.J0(context2, i2, userFull22.starref_program, j2, atbVar2, true);
                                     break;
                                 }
                                 break;
@@ -96,7 +96,7 @@ public final /* synthetic */ class pg1 implements shc {
                 break;
             default:
                 ((yx0[]) obj2)[0].dismiss();
-                bh1.J0(this.c, this.d, (TL_payments.connectedBotStarRef) obj, this.e, this.f);
+                bh1.K0(this.c, this.d, (TL_payments.connectedBotStarRef) obj, this.e, this.f);
                 break;
         }
     }

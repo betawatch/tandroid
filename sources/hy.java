@@ -42,15 +42,15 @@ import java.util.TreeSet;
 import java.util.concurrent.Executor;
 import org.telegram.utils.twidget.y;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class hy {
     public static float a = -1.0f;
     public static RenderEffect b;
 
-    public static void A(dp dpVar, wk8 wk8Var) {
+    public static void A(dp dpVar, yk8 yk8Var) {
         LogSessionId logSessionId;
-        LogSessionId a2 = wk8Var.a();
+        LogSessionId a2 = yk8Var.a();
         logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
         if (a2.equals(logSessionId)) {
             return;
@@ -58,16 +58,16 @@ public abstract class hy {
         ((MediaFormat) dpVar.b).setString("log-session-id", a2.getStringId());
     }
 
-    public static void B(u07 u07Var, ComponentName componentName) {
+    public static void B(t07 t07Var, ComponentName componentName) {
         try {
-            MediaSession mediaSession = ((k07) u07Var.b).a;
+            MediaSession mediaSession = ((j07) t07Var.b).a;
             mediaSession.getClass();
             mediaSession.setMediaButtonBroadcastReceiver(componentName);
         } catch (IllegalArgumentException e) {
             if (!Build.MANUFACTURER.equals("motorola")) {
                 throw e;
             }
-            ald.d("MediaSessionLegacyStub", "caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details.", e);
+            bld.d("MediaSessionLegacyStub", "caught IllegalArgumentException on a motorola device when attempting to set the media button broadcast receiver. See https://github.com/androidx/media/issues/1730 for details.", e);
         }
     }
 
@@ -78,14 +78,14 @@ public abstract class hy {
         return new BlendModeColorFilter(i, blendMode);
     }
 
-    public static void a(y yVar, dta dtaVar, p5d p5dVar, int i, dn2 dn2Var, RectF rectF, float[] fArr, l6d l6dVar, float f) {
+    public static void a(y yVar, eta etaVar, r5d r5dVar, int i, dn2 dn2Var, RectF rectF, float[] fArr, m6d m6dVar, float f) {
         Path path;
         RenderEffect k = k(dn2Var, f, Shader.TileMode.CLAMP);
         Matrix matrix = new Matrix();
-        if (k == null || !((Matrix) dtaVar.f).invert(matrix) || rectF.isEmpty()) {
+        if (k == null || !((Matrix) etaVar.f).invert(matrix) || rectF.isEmpty()) {
             return;
         }
-        if (yVar.q(dtaVar, new RectF(rectF), y.k(dn2Var, new RectF(rectF)))) {
+        if (yVar.q(etaVar, new RectF(rectF), y.k(dn2Var, new RectF(rectF)))) {
             int floor = (int) Math.floor(r3.left * f);
             int floor2 = (int) Math.floor(r3.top * f);
             int ceil = (int) Math.ceil(r3.right * f);
@@ -98,10 +98,10 @@ public abstract class hy {
                 beginRecording.translate(-floor, -floor2);
                 beginRecording.scale(f, f);
                 beginRecording.concat(matrix);
-                yVar.f(beginRecording, p5dVar, i, l6dVar, f, false);
+                yVar.f(beginRecording, r5dVar, i, m6dVar, f, false);
                 renderNode.endRecording();
                 renderNode.setRenderEffect(k);
-                Canvas canvas = (Canvas) dtaVar.d;
+                Canvas canvas = (Canvas) etaVar.d;
                 canvas.save();
                 path = yVar.f;
                 path.rewind();
@@ -120,7 +120,7 @@ public abstract class hy {
         }
     }
 
-    public static Canvas b(y yVar, k6d k6dVar, RectF rectF, dn2 dn2Var, float f) {
+    public static Canvas b(y yVar, l6d l6dVar, RectF rectF, dn2 dn2Var, float f) {
         Shader.TileMode tileMode;
         tileMode = Shader.TileMode.DECAL;
         RenderEffect k = k(dn2Var, f, tileMode);
@@ -135,21 +135,21 @@ public abstract class hy {
             return null;
         }
         RenderNode renderNode = new RenderNode("widget-filter");
-        k6dVar.d = floor;
-        k6dVar.e = floor2;
+        l6dVar.d = floor;
+        l6dVar.e = floor2;
         renderNode.setPosition(floor, floor2, ceil, ceil2);
         renderNode.setRenderEffect(k);
-        k6dVar.c = renderNode;
+        l6dVar.c = renderNode;
         RecordingCanvas beginRecording = renderNode.beginRecording();
-        beginRecording.translate(-k6dVar.d, -k6dVar.e);
+        beginRecording.translate(-l6dVar.d, -l6dVar.e);
         beginRecording.scale(f, f);
         return beginRecording;
     }
 
     public static Canvas c(int i, int i2, Object obj) {
-        RenderNode h = cn0.h(obj);
-        h.setPosition(0, 0, i, i2);
-        return h.beginRecording();
+        RenderNode g = cn0.g(obj);
+        g.setPosition(0, 0, i, i2);
+        return g.beginRecording();
     }
 
     public static int d(WindowInsets windowInsets) {
@@ -202,20 +202,20 @@ public abstract class hy {
             options.inSampleSize = 1;
         }
         if (decodeByteArray == null) {
-            throw p28.a("Could not decode image data", new IllegalStateException());
+            throw q28.a("Could not decode image data", new IllegalStateException());
         }
         ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
         try {
-            f74 f74Var = new f74(byteArrayInputStream);
+            e74 e74Var = new e74(byteArrayInputStream);
             byteArrayInputStream.close();
-            switch (f74Var.c()) {
+            switch (e74Var.c()) {
                 case 3:
                 case 4:
-                    i3 = nr7.J2;
+                    i3 = or7.J2;
                     break;
                 case 5:
                 case 8:
-                    i3 = nr7.s4;
+                    i3 = or7.s4;
                     break;
                 case 6:
                 case 7:
@@ -245,7 +245,7 @@ public abstract class hy {
     }
 
     public static void j(Canvas canvas, Object obj) {
-        canvas.drawRenderNode(cn0.h(obj));
+        canvas.drawRenderNode(cn0.g(obj));
     }
 
     public static RenderEffect k(dn2 dn2Var, float f, Shader.TileMode tileMode) {
@@ -294,24 +294,24 @@ public abstract class hy {
         }
     }
 
-    public static void l(k6d k6dVar, float f) {
-        RenderNode h = cn0.h(k6dVar.c);
-        h.endRecording();
-        k6dVar.a.save();
+    public static void l(l6d l6dVar, float f) {
+        RenderNode g = cn0.g(l6dVar.c);
+        g.endRecording();
+        l6dVar.a.save();
         float f2 = 1.0f / f;
-        k6dVar.a.scale(f2, f2);
-        k6dVar.a.drawRenderNode(h);
-        k6dVar.a.restore();
+        l6dVar.a.scale(f2, f2);
+        l6dVar.a.drawRenderNode(g);
+        l6dVar.a.restore();
     }
 
     public static void m(Object obj) {
-        cn0.h(obj).endRecording();
+        cn0.g(obj).endRecording();
     }
 
-    public static pr5 n(List list) {
+    public static or5 n(List list) {
         if (Build.VERSION.SDK_INT < 31 || list == null) {
-            nr5 nr5Var = pr5.b;
-            return ce9.e;
+            mr5 mr5Var = or5.b;
+            return de9.e;
         }
         TreeSet treeSet = new TreeSet(Comparator$-EL.reversed(Comparator$-CC.comparing(new j00((byte) 0))));
         Iterator it = list.iterator();
@@ -320,17 +320,17 @@ public abstract class hy {
             if (b2.getStandard() == 1) {
                 byte[] descriptor = b2.getDescriptor();
                 if (descriptor.length != 3) {
-                    ald.f("AudioDescriptorUtil", "Invalid SAD length: " + descriptor.length);
+                    bld.f("AudioDescriptorUtil", "Invalid SAD length: " + descriptor.length);
                 } else {
                     byte b3 = descriptor[0];
                     int i = (b3 & 7) + 1;
                     if (((b3 >> 3) & 15) == 1) {
-                        treeSet.add(Integer.valueOf(jhc.t(i)));
+                        treeSet.add(Integer.valueOf(mhc.t(i)));
                     }
                 }
             }
         }
-        return pr5.q(treeSet);
+        return or5.q(treeSet);
     }
 
     public static RenderEffect o() {
@@ -346,7 +346,7 @@ public abstract class hy {
     }
 
     public static boolean p(Object obj) {
-        return obj != null && cn0.h(obj).hasDisplayList();
+        return obj != null && cn0.g(obj).hasDisplayList();
     }
 
     public static boolean q() {
@@ -395,7 +395,7 @@ public abstract class hy {
     }
 
     public static void u(Object obj, float f) {
-        cn0.h(obj).setAlpha(f);
+        cn0.g(obj).setAlpha(f);
     }
 
     public static void v(Notification.Action.Builder builder) {
@@ -435,12 +435,12 @@ public abstract class hy {
     }
 
     public static void y(Object obj, float f, float[] fArr) {
-        cn0.h(obj).setRenderEffect(RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(fArr), RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP)));
+        cn0.g(obj).setRenderEffect(RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(fArr), RenderEffect.createBlurEffect(f, f, Shader.TileMode.CLAMP)));
     }
 
-    public static void z(MediaDrm mediaDrm, byte[] bArr, wk8 wk8Var) {
+    public static void z(MediaDrm mediaDrm, byte[] bArr, yk8 yk8Var) {
         LogSessionId logSessionId;
-        LogSessionId a2 = wk8Var.a();
+        LogSessionId a2 = yk8Var.a();
         logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
         if (a2.equals(logSessionId)) {
             return;

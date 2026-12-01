@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class cp4 implements no4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ id9 b;
+public final class cp4 extends ey2 {
+    public jd9 a;
+    public bp4 b;
+    public /* synthetic */ Object c;
+    public int d;
 
-    public /* synthetic */ cp4(id9 id9Var, byte b) {
-        this.a = b;
-        this.b = id9Var;
-    }
-
-    @Override // no4
-    public final Object c(Object obj, dy2 dy2Var) {
-        byte b = this.a;
-        id9 id9Var = this.b;
-        switch (b) {
-            case 0:
-                id9Var.a = obj;
-                throw new j1(this);
-            default:
-                id9Var.a = obj;
-                throw new j1(this);
-        }
+    @Override // ag0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= TLObject.FLAG_31;
+        return sse.a(null, this);
     }
 }

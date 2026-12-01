@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class hu0 {
     /* JADX WARN: Multi-variable type inference failed */
@@ -18,7 +18,7 @@ public abstract class hu0 {
         TLRPC.Chat chat;
         if (j2 >= 0) {
             TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j2));
-            str = ogc.l(X1);
+            str = rgc.l(X1);
             chat = X1;
         } else {
             TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-j2));
@@ -34,38 +34,38 @@ public abstract class hu0 {
         FrameLayout frameLayout2 = new FrameLayout(activity);
         int M = gl.M(28.0f);
         int M2 = gl.M(28.0f);
-        int i2 = ctb.Ti;
-        ShapeDrawable c0 = ctb.c0(M, M2, ctb.w0(null, i2, false));
-        wtb M3 = aub.M(i2);
+        int i2 = etb.Ti;
+        ShapeDrawable c0 = etb.c0(M, M2, etb.w0(null, i2, false));
+        ytb M3 = cub.M(i2);
         frameLayout2.setBackground(c0);
-        aub.j(frameLayout2, c0, M3, null, null);
+        cub.j(frameLayout2, c0, M3, null, null);
         ne0 ne0Var = new ne0(activity);
         ne0Var.setRoundRadius(gl.M(28.0f));
-        bc0 bc0Var = new bc0((ysb) null);
+        bc0 bc0Var = new bc0((atb) null);
         bc0Var.k(chat);
         ne0Var.g(chat, bc0Var);
-        frameLayout2.addView(ne0Var, uxe.e(28, 28, 51));
+        frameLayout2.addView(ne0Var, vxe.e(28, 28, 51));
         ne0 ne0Var2 = new ne0(activity);
-        ne0Var2.setEmojiColorFilter(new PorterDuffColorFilter(ctb.w0(null, ctb.z9, false), PorterDuff.Mode.SRC_IN));
+        ne0Var2.setEmojiColorFilter(new PorterDuffColorFilter(etb.w0(null, etb.z9, false), PorterDuff.Mode.SRC_IN));
         ne0Var2.setAnimatedEmojiDrawable(vl.m(i, botVerifierSettings.icon, null, 3));
-        frameLayout2.addView(ne0Var2, uxe.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
-        dra draVar = new dra(activity);
-        aub.W(draVar, ctb.j5, null);
-        draVar.setTextSize(13);
-        draVar.setEllipsizeByGradient(true);
-        draVar.l(str, false);
-        draVar.setWidthWrapContent(true);
-        frameLayout2.addView(draVar, uxe.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
-        frameLayout.addView(frameLayout2, uxe.d(-2, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
+        frameLayout2.addView(ne0Var2, vxe.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
+        era eraVar = new era(activity);
+        cub.W(eraVar, etb.j5, null);
+        eraVar.setTextSize(13);
+        eraVar.setEllipsizeByGradient(true);
+        eraVar.l(str, false);
+        eraVar.setWidthWrapContent(true);
+        frameLayout2.addView(eraVar, vxe.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
+        frameLayout.addView(frameLayout2, vxe.d(-2, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
         boolean[] zArr = new boolean[1];
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        String M02 = ve6.M0(2131752970, null);
+        String M02 = ue6.M0(2131752970, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M02;
-        hdVar.U = ve6.M0(j2 >= 0 ? 2131752971 : 2131752972, null);
+        hdVar.U = ue6.M0(j2 >= 0 ? 2131752971 : 2131752972, null);
         alertDialog$Builder.n(frameLayout);
-        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
-        alertDialog$Builder.j(ve6.M0(2131746040, null), new fu0(zArr, i, j, j2, cu0Var));
+        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+        alertDialog$Builder.j(ue6.M0(2131746038, null), new fu0(zArr, i, j, j2, cu0Var));
         alertDialog$Builder.c(-1);
         alertDialog$Builder.o();
     }

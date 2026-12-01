@@ -5,15 +5,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class cd0 implements l94 {
-    public final m28 a;
+public final class cd0 implements k94 {
+    public final n28 a;
     public final bd0 b;
     public final boolean c;
-    public final lof d;
+    public final mof d;
     public byte e;
-    public n94 f;
+    public m94 f;
     public dd0 g;
     public long h;
     public wi2[] i;
@@ -25,12 +25,12 @@ public final class cd0 implements l94 {
     public int o;
     public boolean p;
 
-    public cd0(int i, lof lofVar) {
-        this.d = lofVar;
+    public cd0(int i, mof mofVar) {
+        this.d = mofVar;
         this.c = (i & 1) == 0;
-        this.a = new m28(12);
+        this.a = new n28(12);
         this.b = new bd0();
-        this.f = new wff((byte) 22);
+        this.f = new xff((byte) 22);
         this.i = new wi2[0];
         this.m = -1L;
         this.n = -1L;
@@ -43,11 +43,11 @@ public final class cd0 implements l94 {
     /* JADX WARN: Removed duplicated region for block: B:179:0x03ad  */
     /* JADX WARN: Removed duplicated region for block: B:64:0x010d  */
     /* JADX WARN: Removed duplicated region for block: B:66:0x0114  */
-    @Override // l94
+    @Override // k94
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int b(m94 m94Var, h21 h21Var) {
+    public final int b(l94 l94Var, h21 h21Var) {
         boolean z;
         wi2 wi2Var;
         int i;
@@ -58,7 +58,7 @@ public final class cd0 implements l94 {
         long j2 = this.j;
         int i4 = 0;
         if (j2 != -1) {
-            long j3 = ((ic3) m94Var).d;
+            long j3 = ((ic3) l94Var).d;
             if (j2 < j3 || j2 > 262144 + j3) {
                 h21Var.a = j2;
                 z = true;
@@ -71,49 +71,49 @@ public final class cd0 implements l94 {
                 wi2 wi2Var3 = null;
                 bd0 bd0Var = this.b;
                 int i6 = 2;
-                m28 m28Var = this.a;
+                n28 n28Var = this.a;
                 switch (b) {
                     case 0:
-                        if (!c(m94Var)) {
-                            throw p28.a("AVI Header List not found", null);
+                        if (!c(l94Var)) {
+                            throw q28.a("AVI Header List not found", null);
                         }
-                        ((ic3) m94Var).l(12, false);
+                        ((ic3) l94Var).l(12, false);
                         this.e = (byte) 1;
                         return 0;
                     case 1:
-                        ((ic3) m94Var).c(m28Var.a, 0, 12, false);
-                        m28Var.N(0);
-                        bd0Var.a = m28Var.o();
-                        bd0Var.b = m28Var.o();
+                        ((ic3) l94Var).c(n28Var.a, 0, 12, false);
+                        n28Var.N(0);
+                        bd0Var.a = n28Var.o();
+                        bd0Var.b = n28Var.o();
                         bd0Var.c = 0;
                         if (bd0Var.a != 1414744396) {
-                            throw p28.a("LIST expected, found: " + bd0Var.a, null);
+                            throw q28.a("LIST expected, found: " + bd0Var.a, null);
                         }
-                        int o = m28Var.o();
+                        int o = n28Var.o();
                         bd0Var.c = o;
                         if (o == 1819436136) {
                             this.l = bd0Var.b;
                             this.e = (byte) 2;
                             return 0;
                         }
-                        throw p28.a("hdrl expected, found: " + bd0Var.c, null);
+                        throw q28.a("hdrl expected, found: " + bd0Var.c, null);
                     case 2:
                         int i7 = this.l - 4;
-                        m28 m28Var2 = new m28(i7);
-                        ((ic3) m94Var).c(m28Var2.a, 0, i7, false);
-                        ja6 b2 = ja6.b(1819436136, m28Var2);
+                        n28 n28Var2 = new n28(i7);
+                        ((ic3) l94Var).c(n28Var2.a, 0, i7, false);
+                        ja6 b2 = ja6.b(1819436136, n28Var2);
                         int i8 = b2.b;
                         if (i8 != 1819436136) {
-                            throw p28.a("Unexpected header list type " + i8, null);
+                            throw q28.a("Unexpected header list type " + i8, null);
                         }
                         dd0 dd0Var = (dd0) b2.a(dd0.class);
                         if (dd0Var == null) {
-                            throw p28.a("AviHeader not found", null);
+                            throw q28.a("AviHeader not found", null);
                         }
                         this.g = dd0Var;
                         this.h = dd0Var.c * dd0Var.a;
                         ArrayList arrayList = new ArrayList();
-                        nr5 listIterator = b2.a.listIterator(0);
+                        mr5 listIterator = b2.a.listIterator(0);
                         int i9 = 0;
                         while (listIterator.hasNext()) {
                             zc0 zc0Var = (zc0) listIterator.next();
@@ -121,34 +121,34 @@ public final class cd0 implements l94 {
                                 ja6 ja6Var = (ja6) zc0Var;
                                 int i10 = i9 + 1;
                                 ed0 ed0Var = (ed0) ja6Var.a(ed0.class);
-                                thb thbVar = (thb) ja6Var.a(thb.class);
+                                uhb uhbVar = (uhb) ja6Var.a(uhb.class);
                                 if (ed0Var == null) {
-                                    ald.f("AviExtractor", "Missing Stream Header");
-                                } else if (thbVar == null) {
-                                    ald.f("AviExtractor", "Missing Stream Format");
+                                    bld.f("AviExtractor", "Missing Stream Header");
+                                } else if (uhbVar == null) {
+                                    bld.f("AviExtractor", "Missing Stream Format");
                                 } else {
                                     long j4 = ed0Var.c;
-                                    String str = jhc.a;
-                                    long b0 = jhc.b0(ed0Var.d, ed0Var.b * 1000000, j4, RoundingMode.DOWN);
-                                    kq4 kq4Var = thbVar.a;
-                                    jq4 a = kq4Var.a();
+                                    String str = mhc.a;
+                                    long b0 = mhc.b0(ed0Var.d, ed0Var.b * 1000000, j4, RoundingMode.DOWN);
+                                    jq4 jq4Var = uhbVar.a;
+                                    iq4 a = jq4Var.a();
                                     a.a = Integer.toString(i9);
                                     int i11 = ed0Var.e;
                                     if (i11 != 0) {
                                         a.t = i11;
                                     }
-                                    vhb vhbVar = (vhb) ja6Var.a(vhb.class);
-                                    if (vhbVar != null) {
-                                        a.b = vhbVar.a;
+                                    whb whbVar = (whb) ja6Var.a(whb.class);
+                                    if (whbVar != null) {
+                                        a.b = whbVar.a;
                                     }
-                                    int h = pj7.h(kq4Var.t);
+                                    int h = pj7.h(jq4Var.t);
                                     if (h == 1 || h == i6) {
-                                        a7c c0 = this.f.c0(i9, h);
-                                        kq4 kq4Var2 = new kq4(a);
-                                        c0.g(kq4Var2);
+                                        c7c c0 = this.f.c0(i9, h);
+                                        jq4 jq4Var2 = new jq4(a);
+                                        c0.g(jq4Var2);
                                         c0.d(b0);
                                         this.h = Math.max(this.h, b0);
-                                        wi2Var = new wi2(i9, ed0Var, c0, pj7.a(kq4Var2.t, kq4Var2.l));
+                                        wi2Var = new wi2(i9, ed0Var, c0, pj7.a(jq4Var2.t, jq4Var2.l));
                                         if (wi2Var != null) {
                                             arrayList.add(wi2Var);
                                         }
@@ -172,21 +172,21 @@ public final class cd0 implements l94 {
                         long j5 = this.m;
                         if (j5 != -1) {
                             i = 16;
-                            if (((ic3) m94Var).d != j5) {
+                            if (((ic3) l94Var).d != j5) {
                                 this.j = j5;
                                 return 0;
                             }
                         } else {
                             i = 16;
                         }
-                        ((ic3) m94Var).d(m28Var.a, 0, 12, false);
-                        ic3 ic3Var = (ic3) m94Var;
+                        ((ic3) l94Var).d(n28Var.a, 0, 12, false);
+                        ic3 ic3Var = (ic3) l94Var;
                         ic3Var.f = 0;
-                        m28Var.N(0);
-                        bd0Var.a = m28Var.o();
-                        bd0Var.b = m28Var.o();
+                        n28Var.N(0);
+                        bd0Var.a = n28Var.o();
+                        bd0Var.b = n28Var.o();
                         bd0Var.c = 0;
-                        int o2 = m28Var.o();
+                        int o2 = n28Var.o();
                         int i13 = bd0Var.a;
                         if (i13 == 1179011410) {
                             ic3Var.l(12, false);
@@ -214,35 +214,35 @@ public final class cd0 implements l94 {
                         this.e = (byte) 6;
                         return 0;
                     case 4:
-                        ((ic3) m94Var).c(m28Var.a, 0, 8, false);
-                        m28Var.N(0);
-                        int o3 = m28Var.o();
-                        int o4 = m28Var.o();
+                        ((ic3) l94Var).c(n28Var.a, 0, 8, false);
+                        n28Var.N(0);
+                        int o3 = n28Var.o();
+                        int o4 = n28Var.o();
                         if (o3 != 829973609) {
-                            this.j = ((ic3) m94Var).d + o4;
+                            this.j = ((ic3) l94Var).d + o4;
                             return 0;
                         }
                         this.e = (byte) 5;
                         this.o = o4;
                         return 0;
                     case 5:
-                        m28 m28Var3 = new m28(this.o);
-                        ((ic3) m94Var).c(m28Var3.a, 0, this.o, false);
-                        if (m28Var3.a() < 16) {
+                        n28 n28Var3 = new n28(this.o);
+                        ((ic3) l94Var).c(n28Var3.a, 0, this.o, false);
+                        if (n28Var3.a() < 16) {
                             j = 0;
                         } else {
-                            int i14 = m28Var3.b;
-                            m28Var3.O(8);
-                            long o5 = m28Var3.o();
+                            int i14 = n28Var3.b;
+                            n28Var3.O(8);
+                            long o5 = n28Var3.o();
                             long j7 = this.m;
                             j = o5 > j7 ? 0L : j7 + 8;
-                            m28Var3.N(i14);
+                            n28Var3.N(i14);
                         }
-                        while (m28Var3.a() >= 16) {
-                            int o6 = m28Var3.o();
-                            int o7 = m28Var3.o();
-                            long o8 = m28Var3.o() + j;
-                            m28Var3.O(i5);
+                        while (n28Var3.a() >= 16) {
+                            int o6 = n28Var3.o();
+                            int o7 = n28Var3.o();
+                            long o8 = n28Var3.o() + j;
+                            n28Var3.O(i5);
                             wi2[] wi2VarArr = this.i;
                             int length = wi2VarArr.length;
                             while (true) {
@@ -287,31 +287,31 @@ public final class cd0 implements l94 {
                         }
                         this.p = true;
                         int length2 = this.i.length;
-                        n94 n94Var = this.f;
+                        m94 m94Var = this.f;
                         long j8 = this.h;
                         if (length2 == 0) {
-                            n94Var.f0(new ad0(j8));
+                            m94Var.f0(new ad0(j8));
                         } else {
-                            n94Var.f0(new ad0(this, j8, (byte) 0));
+                            m94Var.f0(new ad0(this, j8, (byte) 0));
                         }
                         this.e = (byte) 6;
                         this.j = this.m;
                         return 0;
                     case 6:
-                        if (((ic3) m94Var).d >= this.n) {
+                        if (((ic3) l94Var).d >= this.n) {
                             return -1;
                         }
                         wi2 wi2Var5 = this.k;
                         if (wi2Var5 != null) {
-                            a7c a7cVar = wi2Var5.b;
+                            c7c c7cVar = wi2Var5.b;
                             int i17 = wi2Var5.i;
-                            int f = i17 - a7cVar.f(m94Var, i17, false);
+                            int f = i17 - c7cVar.f(l94Var, i17, false);
                             wi2Var5.i = f;
                             boolean z3 = f == 0;
                             if (z3) {
                                 if (wi2Var5.h > 0) {
                                     int i18 = wi2Var5.j;
-                                    a7cVar.a((wi2Var5.e * i18) / wi2Var5.g, (wi2Var5.f || Arrays.binarySearch(wi2Var5.o, i18) >= 0) ? 1 : 0, wi2Var5.h, 0, null);
+                                    c7cVar.a((wi2Var5.e * i18) / wi2Var5.g, (wi2Var5.f || Arrays.binarySearch(wi2Var5.o, i18) >= 0) ? 1 : 0, wi2Var5.h, 0, null);
                                 }
                                 wi2Var5.j++;
                             }
@@ -320,20 +320,20 @@ public final class cd0 implements l94 {
                             }
                             return 0;
                         }
-                        ic3 ic3Var2 = (ic3) m94Var;
+                        ic3 ic3Var2 = (ic3) l94Var;
                         if ((ic3Var2.d & 1) == 1) {
                             ic3Var2.l(1, false);
                         }
-                        ic3Var2.d(m28Var.a, 0, 12, false);
-                        m28Var.N(0);
-                        int o9 = m28Var.o();
+                        ic3Var2.d(n28Var.a, 0, 12, false);
+                        n28Var.N(0);
+                        int o9 = n28Var.o();
                         if (o9 == 1414744396) {
-                            m28Var.N(8);
-                            ic3Var2.l(m28Var.o() == 1769369453 ? 12 : 8, false);
+                            n28Var.N(8);
+                            ic3Var2.l(n28Var.o() == 1769369453 ? 12 : 8, false);
                             ic3Var2.f = 0;
                             return 0;
                         }
-                        int o10 = m28Var.o();
+                        int o10 = n28Var.o();
                         if (o9 == 1263424842) {
                             this.j = ic3Var2.d + o10 + 8;
                             return 0;
@@ -357,11 +357,11 @@ public final class cd0 implements l94 {
                         }
                         break;
                     default:
-                        b95.g();
+                        a95.g();
                         return 0;
                 }
             } else {
-                ((ic3) m94Var).l((int) (j2 - j3), false);
+                ((ic3) l94Var).l((int) (j2 - j3), false);
             }
         }
         z = false;
@@ -370,21 +370,21 @@ public final class cd0 implements l94 {
         }
     }
 
-    @Override // l94
-    public final boolean c(m94 m94Var) {
-        m28 m28Var = this.a;
-        ((ic3) m94Var).d(m28Var.a, 0, 12, false);
-        m28Var.N(0);
-        if (m28Var.o() == 1179011410) {
-            m28Var.O(4);
-            if (m28Var.o() == 541677121) {
+    @Override // k94
+    public final boolean c(l94 l94Var) {
+        n28 n28Var = this.a;
+        ((ic3) l94Var).d(n28Var.a, 0, 12, false);
+        n28Var.N(0);
+        if (n28Var.o() == 1179011410) {
+            n28Var.O(4);
+            if (n28Var.o() == 541677121) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override // l94
+    @Override // k94
     public final void d(long j, long j2) {
         this.j = -1L;
         this.k = null;
@@ -392,7 +392,7 @@ public final class cd0 implements l94 {
             if (wi2Var.l == 0) {
                 wi2Var.j = 0;
             } else {
-                wi2Var.j = wi2Var.o[jhc.f(wi2Var.n, j, true)];
+                wi2Var.j = wi2Var.o[mhc.f(wi2Var.n, j, true)];
             }
         }
         if (j != 0) {
@@ -404,28 +404,28 @@ public final class cd0 implements l94 {
         }
     }
 
-    @Override // l94
+    @Override // k94
     public final List e() {
-        nr5 nr5Var = pr5.b;
-        return ce9.e;
+        mr5 mr5Var = or5.b;
+        return de9.e;
     }
 
-    @Override // l94
-    public final void f(n94 n94Var) {
+    @Override // k94
+    public final void f(m94 m94Var) {
         this.e = (byte) 0;
         if (this.c) {
-            n94Var = new wj4(n94Var, this.d);
+            m94Var = new wj4(m94Var, this.d);
         }
-        this.f = n94Var;
+        this.f = m94Var;
         this.j = -1L;
     }
 
-    @Override // l94
-    public final l94 a() {
+    @Override // k94
+    public final k94 a() {
         return this;
     }
 
-    @Override // l94
+    @Override // k94
     public final void release() {
     }
 }

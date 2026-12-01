@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class u33 implements rt4 {
+public final /* synthetic */ class u33 implements qt4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -17,45 +17,45 @@ public final /* synthetic */ class u33 implements rt4 {
         this.c = obj2;
     }
 
-    @Override // rt4
+    @Override // qt4
     public final Object invoke() {
         String[] names;
         byte b = this.a;
-        jec jecVar = jec.a;
+        lec lecVar = lec.a;
         Object obj = this.c;
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((tt4) obj2).invoke(((id9) obj).a);
-                return jecVar;
+                ((st4) obj2).invoke(((jd9) obj).a);
+                return lecVar;
             case 1:
-                ((tt4) obj2).invoke(((id9) obj).a);
-                return jecVar;
+                ((st4) obj2).invoke(((jd9) obj).a);
+                return lecVar;
             default:
-                lda ldaVar = (lda) obj2;
+                mda mdaVar = (mda) obj2;
                 LinkedHashMap linkedHashMap = new LinkedHashMap();
-                wkd.a((sz5) obj, ldaVar);
-                int f = ldaVar.f();
+                xkd.a((rz5) obj, mdaVar);
+                int f = mdaVar.f();
                 for (int i = 0; i < f; i++) {
-                    List h = ldaVar.h(i);
+                    List h = mdaVar.h(i);
                     ArrayList arrayList = new ArrayList();
                     for (Object obj3 : h) {
-                        if (obj3 instanceof b06) {
+                        if (obj3 instanceof a06) {
                             arrayList.add(obj3);
                         }
                     }
-                    b06 b06Var = (b06) (arrayList.size() == 1 ? arrayList.get(0) : null);
-                    if (b06Var != null && (names = b06Var.names()) != null) {
+                    a06 a06Var = (a06) (arrayList.size() == 1 ? arrayList.get(0) : null);
+                    if (a06Var != null && (names = a06Var.names()) != null) {
                         for (String str : names) {
-                            String str2 = vu5.a(ldaVar.e(), nda.c) ? "enum value" : "property";
+                            String str2 = uu5.a(mdaVar.e(), oda.c) ? "enum value" : "property";
                             if (linkedHashMap.containsKey(str)) {
-                                throw new a06("The suggested name '" + str + "' for " + str2 + ' ' + ldaVar.g(i) + " is already one of the names for " + str2 + ' ' + ldaVar.g(((Number) bo6.a(linkedHashMap, str)).intValue()) + " in " + ldaVar);
+                                throw new zz5("The suggested name '" + str + "' for " + str2 + ' ' + mdaVar.g(i) + " is already one of the names for " + str2 + ' ' + mdaVar.g(((Number) ao6.a(linkedHashMap, str)).intValue()) + " in " + mdaVar);
                             }
                             linkedHashMap.put(str, Integer.valueOf(i));
                         }
                     }
                 }
-                return linkedHashMap.isEmpty() ? h44.a : linkedHashMap;
+                return linkedHashMap.isEmpty() ? g44.a : linkedHashMap;
         }
     }
 }

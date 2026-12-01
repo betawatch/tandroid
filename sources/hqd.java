@@ -1,19 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class hqd implements gv7 {
-    public static final hqd a = new hqd();
+import java.util.Iterator;
+import java.util.Set;
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public abstract class hqd extends yod implements Set, j$.util.Set {
+    public transient ppd b;
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-        throw null;
+        return i;
+    }
+
+    @Override // yod
+    public ppd k() {
+        ppd ppdVar = this.b;
+        if (ppdVar != null) {
+            return ppdVar;
+        }
+        ppd n = n();
+        this.b = n;
+        return n;
+    }
+
+    public ppd n() {
+        Object[] array = toArray(yod.a);
+        dpd dpdVar = ppd.b;
+        return ppd.o(array.length, array);
     }
 }

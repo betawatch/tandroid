@@ -3,7 +3,7 @@
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bj1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,16 +22,16 @@ public final /* synthetic */ class bj1 implements Runnable {
         wj1 wj1Var = this.b;
         switch (b) {
             case 0:
-                y01.u(wj1Var.getContext(), ve6.M0(2131748150, null));
+                y01.u(wj1Var.getContext(), ue6.M0(2131748150, null));
                 break;
             case 1:
-                y01.u(wj1Var.getContext(), ve6.M0(2131748116, null));
+                y01.u(wj1Var.getContext(), ue6.M0(2131748116, null));
                 break;
             case 2:
-                tec tecVar = wj1Var.X0;
-                if (tecVar != null) {
+                vec vecVar = wj1Var.X0;
+                if (vecVar != null) {
                     boolean z = wj1Var.f0;
-                    tecVar.g3.O((wj1Var.R0 != -1) == wj1Var.a1.a());
+                    vecVar.g3.O((wj1Var.R0 != -1) == wj1Var.a1.a());
                     if (z && wj1Var.R0 != -1) {
                         wj1Var.a();
                         break;

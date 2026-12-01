@@ -1,27 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum wzb extends v1c {
+public enum wzb extends x1c {
     public wzb() {
-        super("ScriptDataEscapedLessthanSign", 24);
+        super("ScriptDataEscapedDash", 22);
     }
 
-    @Override // v1c
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        if (wk1Var.o()) {
-            fzbVar.e();
-            fzbVar.h.append(wk1Var.i());
-            fzbVar.h("<" + wk1Var.i());
-            fzbVar.a(v1c.R);
+    @Override // x1c
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        if (wk1Var.j()) {
+            hzbVar.l(this);
+            hzbVar.c = x1c.a;
             return;
         }
-        if (wk1Var.m('/')) {
-            fzbVar.e();
-            fzbVar.a(v1c.P);
+        char d = wk1Var.d();
+        vzb vzbVar = x1c.L;
+        if (d == 0) {
+            hzbVar.m(this);
+            hzbVar.f((char) 65533);
+            hzbVar.c = vzbVar;
+        } else if (d == '-') {
+            hzbVar.f(d);
+            hzbVar.c = x1c.N;
+        } else if (d == '<') {
+            hzbVar.c = x1c.O;
         } else {
-            fzbVar.f('<');
-            fzbVar.c = v1c.L;
+            hzbVar.f(d);
+            hzbVar.c = vzbVar;
         }
     }
 }

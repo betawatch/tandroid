@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class t93 extends alb implements hu4 {
-    public gd9 a;
+public final class t93 extends blb implements gu4 {
+    public hd9 a;
     public byte b;
     public /* synthetic */ Object c;
-    public final /* synthetic */ gd9 d;
+    public final /* synthetic */ hd9 d;
     public final /* synthetic */ u93 e;
     public final /* synthetic */ Object f;
     public final /* synthetic */ boolean h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t93(gd9 gd9Var, u93 u93Var, Object obj, boolean z, dy2 dy2Var) {
+    public t93(hd9 hd9Var, u93 u93Var, Object obj, boolean z, dy2 dy2Var) {
         super(2, dy2Var);
-        this.d = gd9Var;
+        this.d = hd9Var;
         this.e = u93Var;
         this.f = obj;
         this.h = z;
@@ -27,9 +27,9 @@ public final class t93 extends alb implements hu4 {
         return t93Var;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final Object invoke(Object obj, Object obj2) {
-        return ((t93) create((nf4) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((t93) create((mf4) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x0053, code lost:
@@ -41,43 +41,43 @@ public final class t93 extends alb implements hu4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        nf4 nf4Var;
-        gd9 gd9Var;
+        mf4 mf4Var;
+        hd9 hd9Var;
         byte b = this.b;
         Object obj2 = this.f;
         u93 u93Var = this.e;
-        gd9 gd9Var2 = this.d;
+        hd9 hd9Var2 = this.d;
         zy2 zy2Var = zy2.a;
         if (b == 0) {
-            l3f.b(obj);
-            nf4 nf4Var2 = (nf4) this.c;
-            ou5 c = u93Var.c();
-            this.c = nf4Var2;
-            this.a = gd9Var2;
+            m3f.b(obj);
+            mf4 mf4Var2 = (mf4) this.c;
+            nu5 c = u93Var.c();
+            this.c = mf4Var2;
+            this.a = hd9Var2;
             this.b = (byte) 1;
             Object a = c.a(this);
             if (a != zy2Var) {
-                nf4Var = nf4Var2;
+                mf4Var = mf4Var2;
                 obj = a;
-                gd9Var = gd9Var2;
+                hd9Var = hd9Var2;
             }
             return zy2Var;
         }
         if (b != 1) {
             if (b != 2) {
-                qmb.g("call to 'resume' before 'invoke' with coroutine");
+                rmb.g("call to 'resume' before 'invoke' with coroutine");
                 return null;
             }
-            l3f.b(obj);
+            m3f.b(obj);
             if (this.h) {
-                u93Var.h.F(new q73(obj2 != null ? obj2.hashCode() : 0, gd9Var2.a, obj2));
+                u93Var.h.F(new q73(obj2 != null ? obj2.hashCode() : 0, hd9Var2.a, obj2));
             }
-            return jec.a;
+            return lec.a;
         }
-        gd9Var = this.a;
-        nf4Var = (nf4) this.c;
-        l3f.b(obj);
-        gd9Var.a = ((Number) obj).intValue();
+        hd9Var = this.a;
+        mf4Var = (mf4) this.c;
+        m3f.b(obj);
+        hd9Var.a = ((Number) obj).intValue();
         this.c = null;
         this.a = null;
         this.b = (byte) 2;

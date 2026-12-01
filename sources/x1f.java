@@ -1,125 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class x1f {
-    public static String a(int i, int i2, String str) {
-        if (i < 0) {
-            return b5f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return b5f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ue6.j(mm9.j(i2, "negative size: "));
-        return null;
-    }
-
-    public static void b(int i, int i2, String str, boolean z) {
+    public static void a(String str, boolean z) {
         if (z) {
             return;
         }
-        ue6.j(b5f.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
+        te6.i(str);
     }
 
-    public static void c(int i, String str, boolean z) {
+    public static void b(boolean z) {
         if (z) {
             return;
         }
-        ue6.j(b5f.a(str, Integer.valueOf(i)));
+        af8.d();
     }
 
-    public static void d(long j, String str, boolean z) {
-        if (z) {
+    public static void c(boolean z, String str, Object... objArr) {
+        if (!z) {
+            throw new IllegalArgumentException(String.format(str, objArr));
+        }
+    }
+
+    public static void d(Handler handler) {
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != handler.getLooper()) {
+            String name = myLooper != null ? myLooper.getThread().getName() : "null current looper";
+            String name2 = handler.getLooper().getThread().getName();
+            StringBuilder sb = new StringBuilder(String.valueOf(name).length() + String.valueOf(name2).length() + 35 + 1);
+            rw6.v(sb, "Must be called on ", name2, " thread, but got ", name);
+            nic.h(sb, ".");
+        }
+    }
+
+    public static void e(String str) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
             return;
         }
-        ue6.j(b5f.a(str, Long.valueOf(j)));
+        rmb.g(str);
     }
 
-    public static void e(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        ue6.j(str);
-    }
-
-    public static void f(boolean z) {
-        if (z) {
-            return;
-        }
-        ze8.d();
-    }
-
-    public static void g(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        ue6.j(b5f.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void h(boolean z, String str, Comparable comparable) {
-        if (z) {
-            return;
-        }
-        ue6.j(b5f.a(str, comparable));
-    }
-
-    public static void i(boolean z, String str, Object obj, Comparable comparable) {
-        if (z) {
-            return;
-        }
-        ue6.j(b5f.a(str, obj, comparable));
-    }
-
-    public static void j(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = b5f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ue6.j(mm9.j(i2, "negative size: "));
-                    return;
-                }
-                a = b5f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
+    public static void f(String str) {
+        if (TextUtils.isEmpty(str)) {
+            te6.i("Given String is empty or null");
         }
     }
 
-    public static void k(Object obj) {
-        obj.getClass();
+    public static void g(String str, String str2) {
+        if (TextUtils.isEmpty(str)) {
+            te6.i(str2);
+        }
     }
 
-    public static void l(Object obj, String str) {
+    public static void h(Object obj) {
         if (obj != null) {
             return;
         }
-        s5d.j(str);
+        u5d.j("null reference");
     }
 
-    public static void m(int i, int i2) {
-        if (i < 0 || i > i2) {
-            et3.g(a(i, i2, "index"));
+    public static void i(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
+        u5d.j(str);
     }
 
-    public static void n(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? a(i, i3, "start index") : (i2 < 0 || i2 > i3) ? a(i2, i3, "end index") : b5f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static void o(String str, boolean z) {
+    public static void j(String str, boolean z) {
         if (z) {
             return;
         }
-        qmb.g(str);
+        rmb.g(str);
     }
 
-    public static void p(boolean z) {
+    public static void k(boolean z) {
         if (z) {
             return;
         }
-        qmb.c();
+        rmb.c();
     }
 }

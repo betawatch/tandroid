@@ -1,19 +1,31 @@
 // default package
 
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class umc {
-    public final LinkedHashMap a = new LinkedHashMap();
+public abstract class umc {
+    public final vmc a = new vmc();
 
     public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        Iterator it = linkedHashMap.values().iterator();
-        while (it.hasNext()) {
-            ((qmc) it.next()).a();
+        vmc vmcVar = this.a;
+        if (!vmcVar.d) {
+            vmcVar.d = true;
+            synchronized (vmcVar.a) {
+                Iterator it = vmcVar.b.values().iterator();
+                while (it.hasNext()) {
+                    vmc.a((AutoCloseable) it.next());
+                }
+                Iterator it2 = vmcVar.c.iterator();
+                while (it2.hasNext()) {
+                    vmc.a((AutoCloseable) it2.next());
+                }
+                vmcVar.c.clear();
+            }
         }
-        linkedHashMap.clear();
+        b();
+    }
+
+    public void b() {
     }
 }

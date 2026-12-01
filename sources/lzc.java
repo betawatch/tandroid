@@ -2,107 +2,62 @@
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.os.SystemClock;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class lzc {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final boolean f;
-    public final long g;
-    public final /* synthetic */ mzc h;
+public final class lzc extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public nzc h;
+    public nzc n;
+    public final /* synthetic */ ozc r;
 
-    public lzc(mzc mzcVar, lzc lzcVar, float f, boolean z) {
-        float A;
-        this.h = mzcVar;
-        this.f = z;
-        this.b = f;
-        this.a = lzcVar != null ? lzcVar.a : f;
-        this.g = (lzcVar == null || z) ? SystemClock.uptimeMillis() : lzcVar.g;
-        float f2 = 0.0f;
-        float a = (lzcVar == null || !z) ? 0.0f : lzcVar.a();
-        if (lzcVar != null) {
-            float f3 = lzcVar.c;
-            f2 = of4.A(1.0f, f3, a, f3);
+    public lzc(ozc ozcVar, String str, boolean z, boolean z2) {
+        this.r = ozcVar;
+        this.a = str;
+        this.b = z ? ozcVar.Q : "";
+        this.c = z2;
+    }
+
+    public final int a() {
+        return Math.round((ozc.T.getInterpolation(this.r.J) * (this.f - r0)) + this.e);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
         }
-        this.c = f2;
-        if (lzcVar == null) {
-            A = mzcVar.P;
+        float f2 = f - this.d;
+        nzc nzcVar = this.n;
+        if (nzcVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            nzcVar.b(canvas2, paint2, this.b, f2, i6);
         } else {
-            float f4 = lzcVar.d;
-            A = of4.A(1.0f, f4, a, f4);
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
         }
-        this.d = A;
-        this.e = lzcVar == null ? (-gl.O(44.0f)) * 0.1f : lzcVar.e * (1.0f - a);
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
     }
 
-    public final float a() {
-        if (this.h.J >= 1.0f) {
-            return 1.0f;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        return mzc.T.getInterpolation(Math.min(1.0f, (SystemClock.uptimeMillis() - this.g) / 320.0f));
-    }
-
-    public final void b(Canvas canvas, Paint paint, String str, float f, int i) {
-        float a = a();
-        boolean z = this.f;
-        float f2 = z ? 0.0f : 1.0f;
-        float f3 = this.c;
-        float A = of4.A(f2, f3, a, f3);
-        if (A <= 0.0f) {
-            return;
-        }
-        int alpha = paint.getAlpha();
-        float measureText = paint.measureText(str);
-        canvas.save();
-        float d = d() + f;
-        float f4 = i;
-        float f5 = this.e;
-        canvas.translate(d, of4.A(z ? gl.O(44.0f) * 0.1f : 0.0f, f5, a, f4 + f5));
-        float f6 = z ? this.h.P : 1.0f;
-        float f7 = this.d;
-        float A2 = of4.A(f6, f7, a, f7);
-        canvas.scale(A2, A2, measureText / 2.0f, (paint.descent() + paint.ascent()) / 2.0f);
-        paint.setAlpha(Math.round(alpha * A));
-        canvas.drawText(str, 0.0f, 0.0f, paint);
-        paint.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    public final lzc c() {
-        mzc mzcVar = this.h;
-        return mzcVar.J >= 1.0f ? new lzc(mzcVar, d()) : new lzc(mzcVar, d(), this);
-    }
-
-    public final float d() {
-        float f = this.b;
-        float f2 = this.a;
-        return (mzc.T.getInterpolation(this.h.J) * (f - f2)) + f2;
-    }
-
-    public lzc(mzc mzcVar, float f) {
-        this.h = mzcVar;
-        this.f = false;
-        this.b = f;
-        this.a = f;
-        this.c = 1.0f;
-        this.d = 1.0f;
-        this.e = 0.0f;
-        this.g = SystemClock.uptimeMillis();
-    }
-
-    public lzc(mzc mzcVar, float f, lzc lzcVar) {
-        this.h = mzcVar;
-        this.f = lzcVar.f;
-        this.b = f;
-        this.a = f;
-        this.c = lzcVar.c;
-        this.d = lzcVar.d;
-        this.e = lzcVar.e;
-        this.g = lzcVar.g;
+        return a();
     }
 }

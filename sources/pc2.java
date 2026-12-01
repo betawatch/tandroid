@@ -5,7 +5,7 @@ import android.view.MotionEvent;
 import org.telegram.messenger.video.OldVideoPlayerRewinder;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class pc2 extends OldVideoPlayerRewinder {
     public final /* synthetic */ byte a;
@@ -18,7 +18,7 @@ public final class pc2 extends OldVideoPlayerRewinder {
 
     @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
     public final void onRewindCanceled() {
-        xn4 xn4Var;
+        wn4 wn4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -33,9 +33,9 @@ public final class pc2 extends OldVideoPlayerRewinder {
                 Drawable[] drawableArr = PhotoViewer.e9;
                 photoViewer.h1(obtain);
                 photoViewer.A1.d(false);
-                aj8 aj8Var = photoViewer.V8;
-                if (aj8Var != null && (xn4Var = aj8Var.e) != null) {
-                    xn4Var.I.d(false);
+                cj8 cj8Var = photoViewer.V8;
+                if (cj8Var != null && (wn4Var = cj8Var.e) != null) {
+                    wn4Var.I.d(false);
                     break;
                 }
                 break;
@@ -44,15 +44,15 @@ public final class pc2 extends OldVideoPlayerRewinder {
 
     @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
     public final void onRewindStart(boolean z) {
-        xn4 xn4Var;
+        wn4 wn4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 yc2 yc2Var = (yc2) obj;
-                vjc vjcVar = yc2Var.bc;
-                vjcVar.n = new red(this);
-                vjcVar.c(false);
+                yjc yjcVar = yc2Var.bc;
+                yjcVar.n = new sed(this);
+                yjcVar.c(false);
                 yc2Var.bc.b(!z);
                 yc2Var.bc.d(true);
                 yc2Var.invalidate();
@@ -64,19 +64,19 @@ public final class pc2 extends OldVideoPlayerRewinder {
                 photoViewer.A1.b(z2);
                 photoViewer.A1.d(true);
                 photoViewer.f0.invalidate();
-                aj8 aj8Var = photoViewer.V8;
-                if (aj8Var != null && (xn4Var = aj8Var.e) != null) {
-                    vjc vjcVar2 = xn4Var.I;
-                    vjcVar2.c(false);
-                    vjcVar2.b(z2);
-                    vjcVar2.d(true);
-                    vn4 vn4Var = xn4Var.q;
-                    if (vn4Var != null) {
-                        vn4Var.invalidate();
+                cj8 cj8Var = photoViewer.V8;
+                if (cj8Var != null && (wn4Var = cj8Var.e) != null) {
+                    yjc yjcVar2 = wn4Var.I;
+                    yjcVar2.c(false);
+                    yjcVar2.b(z2);
+                    yjcVar2.d(true);
+                    un4 un4Var = wn4Var.q;
+                    if (un4Var != null) {
+                        un4Var.invalidate();
                     }
-                    on4 on4Var = xn4Var.o;
-                    if (on4Var != null) {
-                        on4Var.invalidate();
+                    nn4 nn4Var = wn4Var.o;
+                    if (nn4Var != null) {
+                        nn4Var.invalidate();
                         break;
                     }
                 }
@@ -86,7 +86,7 @@ public final class pc2 extends OldVideoPlayerRewinder {
 
     @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
     public final void updateRewindProgressUi(long j, float f, boolean z) {
-        xn4 xn4Var;
+        wn4 wn4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -106,18 +106,18 @@ public final class pc2 extends OldVideoPlayerRewinder {
                     photoViewer.q3.h(false, f);
                     photoViewer.r3.invalidate();
                 }
-                aj8 aj8Var = photoViewer.V8;
-                if (aj8Var != null && (xn4Var = aj8Var.e) != null) {
-                    xn4Var.I.e(0L);
+                cj8 cj8Var = photoViewer.V8;
+                if (cj8Var != null && (wn4Var = cj8Var.e) != null) {
+                    wn4Var.I.e(0L);
                     if (z) {
-                        xn4Var.L = f;
-                        vn4 vn4Var = xn4Var.q;
-                        if (vn4Var != null) {
-                            vn4Var.invalidate();
+                        wn4Var.L = f;
+                        un4 un4Var = wn4Var.q;
+                        if (un4Var != null) {
+                            un4Var.invalidate();
                         }
-                        on4 on4Var = xn4Var.o;
-                        if (on4Var != null) {
-                            on4Var.invalidate();
+                        nn4 nn4Var = wn4Var.o;
+                        if (nn4Var != null) {
+                            nn4Var.invalidate();
                             break;
                         }
                     }

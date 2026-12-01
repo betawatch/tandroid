@@ -1,41 +1,28 @@
 // default package
 
-import android.view.MotionEvent;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class cbc {
-    public String[] a = new String[0];
+public final class cbc implements r9b {
+    public final /* synthetic */ ibc a;
 
-    public boolean a() {
-        return false;
+    public cbc(ibc ibcVar) {
+        this.a = ibcVar;
     }
 
-    public String[] b() {
-        return this.a;
+    @Override // r9b
+    public final boolean b() {
+        return this.a.b.a();
     }
 
-    public boolean c() {
-        return false;
+    @Override // r9b
+    public final boolean c() {
+        return this.a.b.c();
     }
 
-    public boolean d(vac vacVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(vac vacVar, k89 k89Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override // r9b
+    public final void e(TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

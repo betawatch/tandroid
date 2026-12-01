@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final class v15 {
-    public static final v15 c = new v15(false, Float.POSITIVE_INFINITY);
-    public final float a;
-    public final boolean b;
+    public final u15 a;
+    public final u15 b;
+    public float c;
+    public float d;
 
-    public v15(boolean z, float f) {
-        if (Float.isNaN(f) || f < 0.0f) {
-            ue6.j("distance must be >= 0");
-            throw null;
-        }
-        this.a = f;
-        this.b = z;
+    static {
+        u15 u15Var = u15.c;
+    }
+
+    public v15(u15 u15Var, u15 u15Var2) {
+        this.a = u15Var;
+        this.b = u15Var2;
     }
 }

@@ -1,176 +1,64 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class cpf extends qnf {
-    private static final Map zzb = new ConcurrentHashMap();
-    protected jrf zzc;
-    private int zzd;
+public abstract class cpf implements Cloneable {
+    public final dpf a;
+    public dpf b;
 
-    public cpf() {
-        this.zza = 0;
-        this.zzd = -1;
-        this.zzc = jrf.e;
+    public cpf(dpf dpfVar) {
+        this.a = dpfVar;
+        if (dpfVar.g()) {
+            te6.i("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = (dpf) dpfVar.h(4, null);
     }
 
-    public static kpf b(kpf kpfVar) {
-        int size = kpfVar.size();
-        return kpfVar.zzg(size == 0 ? 10 : size << 1);
-    }
-
-    public static Object c(Method method, cpf cpfVar, Object... objArr) {
-        try {
-            return method.invoke(cpfVar, objArr);
-        } catch (IllegalAccessException e) {
-            kic.g("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
+    
+        if (r2 != false) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final dpf a() {
+        dpf b = b();
+        byte byteValue = ((Byte) b.h(1, null)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue != 0) {
+                boolean f = yqf.c.a(b.getClass()).f(b);
+                b.h(2, true == f ? b : null);
             }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            kic.g("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
+            throw new cr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
         }
+        return b;
     }
 
-    public static void e(Class cls, cpf cpfVar) {
-        cpfVar.d();
-        zzb.put(cls, cpfVar);
+    public final dpf b() {
+        boolean g = this.b.g();
+        dpf dpfVar = this.b;
+        if (!g) {
+            return dpfVar;
+        }
+        dpfVar.getClass();
+        yqf.c.a(dpfVar.getClass()).a(dpfVar);
+        dpfVar.d();
+        return this.b;
     }
 
-    public static cpf k(Class cls) {
-        Map map = zzb;
-        cpf cpfVar = (cpf) map.get(cls);
-        if (cpfVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                cpfVar = (cpf) map.get(cls);
-            } catch (ClassNotFoundException e) {
-                et3.f("Class initialization cannot fail.", e);
-                return null;
-            }
+    public final void c() {
+        if (this.b.g()) {
+            return;
         }
-        if (cpfVar != null) {
-            return cpfVar;
-        }
-        try {
-            cpf cpfVar2 = (cpf) ((cpf) nrf.a.allocateInstance(cls)).h(6, null);
-            if (cpfVar2 != null) {
-                map.put(cls, cpfVar2);
-                return cpfVar2;
-            }
-            qmb.c();
-            return null;
-        } catch (InstantiationException e2) {
-            vka.k(e2);
-            return null;
-        }
+        dpf dpfVar = (dpf) this.a.h(4, null);
+        yqf.c.a(dpfVar.getClass()).c(dpfVar, this.b);
+        this.b = dpfVar;
     }
 
-    @Override // qnf
-    public final int a(arf arfVar) {
-        if (g()) {
-            int d = arfVar.d(this);
-            if (d >= 0) {
-                return d;
-            }
-            qmb.g(mm9.j(d, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (i != Integer.MAX_VALUE) {
-            return i;
-        }
-        int d2 = arfVar.d(this);
-        if (d2 >= 0) {
-            this.zzd = (this.zzd & TLObject.FLAG_31) | d2;
-            return d2;
-        }
-        qmb.g(mm9.j(d2, "serialized size must be non-negative, was "));
-        return 0;
-    }
-
-    public final void d() {
-        this.zzd &= ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        return xqf.c.a(getClass()).b(this, (cpf) obj);
-    }
-
-    public final void f() {
-        this.zzd = (this.zzd & TLObject.FLAG_31) | ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    public final boolean g() {
-        return (this.zzd & TLObject.FLAG_31) != 0;
-    }
-
-    public abstract Object h(int i, cpf cpfVar);
-
-    public final int hashCode() {
-        if (g()) {
-            return xqf.c.a(getClass()).e(this);
-        }
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        int e = xqf.c.a(getClass()).e(this);
-        this.zza = e;
-        return e;
-    }
-
-    public final int i() {
-        if (g()) {
-            int d = xqf.c.a(getClass()).d(this);
-            if (d >= 0) {
-                return d;
-            }
-            qmb.g(mm9.j(d, "serialized size must be non-negative, was "));
-            return 0;
-        }
-        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (i != Integer.MAX_VALUE) {
-            return i;
-        }
-        int d2 = xqf.c.a(getClass()).d(this);
-        if (d2 >= 0) {
-            this.zzd = (this.zzd & TLObject.FLAG_31) | d2;
-            return d2;
-        }
-        qmb.g(mm9.j(d2, "serialized size must be non-negative, was "));
-        return 0;
-    }
-
-    public final bpf j() {
-        return (bpf) h(5, null);
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        char[] cArr = lqf.a;
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        lqf.c(this, sb, 0);
-        return sb.toString();
+    public final Object clone() {
+        cpf cpfVar = (cpf) this.a.h(5, null);
+        cpfVar.b = b();
+        return cpfVar;
     }
 }

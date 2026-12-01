@@ -16,9 +16,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xn1 implements gj, if3, ecc, ed, yq5, adb, vy4, ulb {
+public final /* synthetic */ class xn1 implements gj, if3, gcc, ed, xq5, bdb, uy4, vlb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
@@ -33,8 +33,8 @@ public final /* synthetic */ class xn1 implements gj, if3, ecc, ed, yq5, adb, vy
         this.e = obj2;
     }
 
-    @Override // yq5
-    public final void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+    @Override // xq5
+    public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
         ov1 ov1Var = (ov1) this.c;
         TLRPC.FileLocation[] fileLocationArr = (TLRPC.FileLocation[]) this.d;
         TLRPC.FileLocation[] fileLocationArr2 = (TLRPC.FileLocation[]) this.e;
@@ -62,7 +62,7 @@ public final /* synthetic */ class xn1 implements gj, if3, ecc, ed, yq5, adb, vy
     }
 
     @Override // if3
-    public final ScheduledFuture a(final m25 m25Var) {
+    public final ScheduledFuture a(final l25 l25Var) {
         byte b = this.a;
         Object obj = this.e;
         long j = this.b;
@@ -70,97 +70,97 @@ public final /* synthetic */ class xn1 implements gj, if3, ecc, ed, yq5, adb, vy
         final hf3 hf3Var = (hf3) this.c;
         switch (b) {
             case 1:
-                return hf3Var.b.schedule(new ff3(hf3Var, (Runnable) obj2, m25Var, (byte) 1), j, (TimeUnit) obj);
+                return hf3Var.b.schedule(new ff3(hf3Var, (Runnable) obj2, l25Var, (byte) 1), j, (TimeUnit) obj);
             default:
                 final Callable callable = (Callable) obj2;
                 return hf3Var.b.schedule(new Callable() { // from class: gf3
                     @Override // java.util.concurrent.Callable
                     public final Object call() {
-                        return hf3.this.a.submit(new fw2(callable, m25Var, (byte) 29));
+                        return hf3.this.a.submit(new fw2(callable, l25Var, (byte) 29));
                     }
                 }, j, (TimeUnit) obj);
         }
     }
 
-    @Override // vy4
+    @Override // uy4
     public final void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        wza wzaVar = (wza) this.c;
-        wy4 wy4Var = (wy4) this.d;
+        xza xzaVar = (xza) this.c;
+        vy4 vy4Var = (vy4) this.d;
         TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
-        wzaVar.getClass();
-        if (wy4Var.B1) {
+        xzaVar.getClass();
+        if (vy4Var.B1) {
             return;
         }
-        wzaVar.Y0(tL_starGiftUnique, this.b, tL_textWithEntities, z, wy4Var);
+        xzaVar.Y0(tL_starGiftUnique, this.b, tL_textWithEntities, z, vy4Var);
     }
 
-    @Override // yq5
+    @Override // xq5
     public final boolean d() {
         return true;
     }
 
-    @Override // ecc
+    @Override // gcc
     public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
         e eVar = (e) this.c;
         TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.d;
         ct0 ct0Var = (ct0) this.e;
         int currentAccount = eVar.getCurrentAccount();
-        boolean[] zArr = p45.a;
+        boolean[] zArr = o45.a;
         if (zArr[currentAccount]) {
             return;
         }
         zArr[currentAccount] = true;
-        p45.b(eVar, this.b, tL_inputCheckPasswordSRP, twoStepVerificationActivity, ct0Var, null);
+        o45.b(eVar, this.b, tL_inputCheckPasswordSRP, twoStepVerificationActivity, ct0Var, null);
     }
 
-    @Override // yq5
-    public final rh8 getCloseIntoObject() {
+    @Override // xq5
+    public final sh8 getCloseIntoObject() {
         return null;
     }
 
-    @Override // yq5
+    @Override // xq5
     public final String getInitialSearchString() {
         return null;
     }
 
-    @Override // adb
+    @Override // bdb
     public final Bitmap h(BitmapFactory.Options options) {
-        dr8 dr8Var = (dr8) this.c;
-        cdb cdbVar = (cdb) this.d;
+        er8 er8Var = (er8) this.c;
+        ddb ddbVar = (ddb) this.d;
         long j = this.b;
         String str = (String) this.e;
-        if (!cdbVar.K) {
+        if (!ddbVar.K) {
             return BitmapFactory.decodeFile(str, options);
         }
-        String str2 = cdbVar.N;
+        String str2 = ddbVar.N;
         if (str2 != null) {
             return BitmapFactory.decodeFile(str2, options);
         }
         try {
-            return MediaStore.Video.Thumbnails.getThumbnail(dr8Var.getContext().getContentResolver(), j, 1, options);
+            return MediaStore.Video.Thumbnails.getThumbnail(er8Var.getContext().getContentResolver(), j, 1, options);
         } catch (Throwable unused) {
-            dr8Var.invalidate();
+            er8Var.invalidate();
             return null;
         }
     }
 
-    @Override // ulb
-    public final Object n() {
+    @Override // vlb
+    public final Object j() {
         la0 la0Var = (la0) this.c;
         Iterable iterable = (Iterable) this.d;
         db0 db0Var = (db0) this.e;
-        ww9 ww9Var = (ww9) la0Var.c;
-        ww9Var.getClass();
+        xw9 xw9Var = (xw9) la0Var.c;
+        xw9Var.getClass();
         if (iterable.iterator().hasNext()) {
-            String concat = "UPDATE events SET num_attempts = num_attempts + 1 WHERE _id in ".concat(ww9.g(iterable));
-            SQLiteDatabase a = ww9Var.a();
+            String concat = "UPDATE events SET num_attempts = num_attempts + 1 WHERE _id in ".concat(xw9.g(iterable));
+            SQLiteDatabase a = xw9Var.a();
             a.beginTransaction();
             try {
                 a.compileStatement(concat).execute();
                 Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE num_attempts >= 16 GROUP BY transport_name", null);
                 while (rawQuery.moveToNext()) {
                     try {
-                        ww9Var.e(rawQuery.getInt(0), jh6.f, rawQuery.getString(1));
+                        xw9Var.e(rawQuery.getInt(0), ih6.f, rawQuery.getString(1));
                     } catch (Throwable th) {
                         rawQuery.close();
                         throw th;
@@ -173,7 +173,7 @@ public final /* synthetic */ class xn1 implements gj, if3, ecc, ed, yq5, adb, vy
                 a.endTransaction();
             }
         }
-        ww9Var.c(new u02(((rk2) la0Var.g).e() + this.b, db0Var));
+        xw9Var.c(new u02(((rk2) la0Var.g).e() + this.b, db0Var));
         return null;
     }
 
@@ -197,7 +197,7 @@ public final /* synthetic */ class xn1 implements gj, if3, ecc, ed, yq5, adb, vy
                 break;
             default:
                 TLRPC.User user = (TLRPC.User) obj;
-                ProfileActivity profileActivity = ((uv8) obj3).b;
+                ProfileActivity profileActivity = ((vv8) obj3).b;
                 profileActivity.N1 = true;
                 Bundle l = et2.l("scrollToTopOnResume", true);
                 long j2 = -j;
@@ -214,7 +214,7 @@ public final /* synthetic */ class xn1 implements gj, if3, ecc, ed, yq5, adb, vy
         }
     }
 
-    @Override // yq5
+    @Override // xq5
     public final boolean x() {
         return false;
     }
@@ -227,18 +227,18 @@ public final /* synthetic */ class xn1 implements gj, if3, ecc, ed, yq5, adb, vy
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                ((ov1) obj3).Q8((ArrayList) obj2, this.b, (fz9) obj, z, i);
+                ((ov1) obj3).R8((ArrayList) obj2, this.b, (gz9) obj, z, i);
                 break;
             default:
-                pq7 pq7Var = (pq7) obj3;
+                qq7 qq7Var = (qq7) obj3;
                 ArrayList arrayList = (ArrayList) obj2;
-                fz9 fz9Var = (fz9) obj;
+                gz9 gz9Var = (gz9) obj;
                 if (z) {
-                    nca B = nca.B(pq7Var.a.getCurrentAccount());
+                    oca B = oca.B(qq7Var.a.getCurrentAccount());
                     long j = this.b;
                     B.p0(arrayList, j, false, false, true, i, 0, null, -1, 0L, 0L, null);
-                    gl.e3(new nq7(pq7Var, j, (byte) 2), 400L);
-                    fz9Var.dismiss();
+                    gl.e3(new oq7(qq7Var, j, (byte) 2), 400L);
+                    gz9Var.dismiss();
                     break;
                 }
                 break;
@@ -261,15 +261,15 @@ public final /* synthetic */ class xn1 implements gj, if3, ecc, ed, yq5, adb, vy
         this.b = j;
     }
 
-    @Override // yq5
-    public final void H(float f) {
+    @Override // xq5
+    public final void U() {
     }
 
-    @Override // yq5
-    public final void T() {
+    @Override // xq5
+    public final void I(float f) {
     }
 
-    @Override // yq5
-    public final void O(boolean z, boolean z2) {
+    @Override // xq5
+    public final void P(boolean z, boolean z2) {
     }
 }

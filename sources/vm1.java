@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vm1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class vm1 implements Runnable {
             case 0:
                 ArrayList arrayList = ov1Var.M6;
                 for (int i = 0; i < arrayList.size(); i++) {
-                    TLRPC.Message message = ((a87) arrayList.get(i)).k;
+                    TLRPC.Message message = ((z77) arrayList.get(i)).k;
                     if (message.mentioned && !message.media_unread) {
                         message.media_unread = false;
                     }
@@ -43,7 +43,7 @@ public final /* synthetic */ class vm1 implements Runnable {
                 ov1Var.D6 = 0;
                 ov1Var.getMessagesController().w3(ov1Var.l6, ov1Var.c());
                 ov1Var.E6 = true;
-                ov1Var.kc(false);
+                ov1Var.lc(false);
                 m8 m8Var = ov1Var.i9;
                 if (m8Var != null) {
                     m8Var.dismiss();
@@ -53,10 +53,10 @@ public final /* synthetic */ class vm1 implements Runnable {
             case 1:
                 ArrayList arrayList2 = ov1Var.M6;
                 for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    ((a87) arrayList2.get(i2)).g5();
+                    ((z77) arrayList2.get(i2)).g5();
                 }
                 ov1Var.A1 = 0;
-                ov1Var.hd(true);
+                ov1Var.id(true);
                 ov1Var.getMessagesController().B3(ov1Var.l6, ov1Var.c());
                 m8 m8Var2 = ov1Var.i9;
                 if (m8Var2 != null) {
@@ -67,7 +67,7 @@ public final /* synthetic */ class vm1 implements Runnable {
             case 2:
                 ArrayList arrayList3 = ov1Var.M6;
                 for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                    TLRPC.Message message2 = ((a87) arrayList3.get(i3)).k;
+                    TLRPC.Message message2 = ((z77) arrayList3.get(i3)).k;
                     if (message2 != null) {
                         TLRPC.MessageMedia messageMedia = message2.media;
                         if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
@@ -76,7 +76,7 @@ public final /* synthetic */ class vm1 implements Runnable {
                     }
                 }
                 ov1Var.B1 = 0;
-                ov1Var.gd(true);
+                ov1Var.hd(true);
                 ov1Var.getMessagesController().A3(ov1Var.l6, ov1Var.c());
                 m8 m8Var3 = ov1Var.i9;
                 if (m8Var3 != null) {
@@ -88,16 +88,16 @@ public final /* synthetic */ class vm1 implements Runnable {
                 ov1Var.a0.o1();
                 break;
             case 4:
-                ov1Var.d5();
+                ov1Var.e5();
                 break;
             case 5:
-                ov1Var.O4(false, false, false);
+                ov1Var.P4(false, false, false);
                 break;
             case 6:
-                ov1Var.O4(false, true, false);
+                ov1Var.P4(false, true, false);
                 break;
             case 7:
-                ov1Var.O4(true, false, false);
+                ov1Var.P4(true, false, false);
                 break;
             case 8:
                 int childCount = ov1Var.A0.getChildCount();
@@ -126,12 +126,12 @@ public final /* synthetic */ class vm1 implements Runnable {
                 break;
             case 11:
                 TLRPC.UserFull userFull = ov1Var.t8;
-                ov1Var.Gb(userFull != null ? userFull.theme : null);
+                ov1Var.Hb(userFull != null ? userFull.theme : null);
                 break;
             case 12:
                 ov1Var.Q4 = null;
-                ov1Var.M7();
-                ov1Var.O7();
+                ov1Var.N7();
+                ov1Var.P7();
                 break;
             case 13:
                 ov1Var.resumeDelayedFragmentAnimation();
@@ -142,20 +142,20 @@ public final /* synthetic */ class vm1 implements Runnable {
                 break;
             case 14:
                 if (ov1Var.getParentActivity() != null && ov1Var.fragmentView != null && (as1Var = ov1Var.a0) != null && (sendButton = as1Var.getSendButton()) != null && ov1Var.a0.getEditField() != null && ov1Var.a0.getEditField().getText().length() >= 5) {
-                    boolean z = vja.a;
+                    boolean z = wja.a;
                     SharedPreferences.Editor edit = fg7.e1().edit();
-                    vja.K = System.currentTimeMillis();
-                    int i5 = vja.J + 1;
-                    vja.J = i5;
+                    wja.K = System.currentTimeMillis();
+                    int i5 = wja.J + 1;
+                    wja.J = i5;
                     edit.putInt("scheduledOrNoSoundHintShows", i5);
-                    edit.putLong("scheduledOrNoSoundHintSeenAt", vja.K);
+                    edit.putLong("scheduledOrNoSoundHintSeenAt", wja.K);
                     edit.apply();
                     if (ov1Var.v2 == null) {
-                        lj5 w4 = ov1Var.w4(280.0f, 3, -1, true);
-                        ov1Var.v2 = w4;
-                        w4.v0 = 0.0f;
-                        w4.w0 = gl.M(56.0f) / 2.0f;
-                        ov1Var.v2.u(ve6.M0(2131745567, null));
+                        kj5 x4 = ov1Var.x4(280.0f, 3, -1, true);
+                        ov1Var.v2 = x4;
+                        x4.v0 = 0.0f;
+                        x4.w0 = gl.M(56.0f) / 2.0f;
+                        ov1Var.v2.u(ue6.M0(2131745565, null));
                     }
                     ov1Var.v2.y(sendButton, true);
                     ov1Var.w2 = true;
@@ -164,18 +164,18 @@ public final /* synthetic */ class vm1 implements Runnable {
                 break;
             case 15:
                 ov1Var.N9 = false;
-                ov1Var.C7(true);
+                ov1Var.D7(true);
                 break;
             case 16:
                 ov1Var.I7 = null;
                 r rVar = ov1Var.q3;
                 if (rVar != null) {
-                    au5 cameraContainer = rVar.getCameraContainer();
+                    zt5 cameraContainer = rVar.getCameraContainer();
                     AnimatorSet animatorSet = new AnimatorSet();
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cameraContainer, (Property<au5, Float>) View.SCALE_X, 0.5f);
-                    ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(cameraContainer, (Property<au5, Float>) View.SCALE_Y, 0.5f);
+                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cameraContainer, (Property<zt5, Float>) View.SCALE_X, 0.5f);
+                    ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(cameraContainer, (Property<zt5, Float>) View.SCALE_Y, 0.5f);
                     Property property = View.ALPHA;
-                    animatorSet.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(cameraContainer, (Property<au5, Float>) property, 0.0f), ObjectAnimator.ofFloat(ov1Var.q3.getButtonsLayout(), (Property<View, Float>) property, 0.0f), ObjectAnimator.ofInt(ov1Var.q3.getPaint(), rn.b, 0), ObjectAnimator.ofFloat(ov1Var.q3.getMuteImageView(), (Property<View, Float>) property, 0.0f));
+                    animatorSet.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(cameraContainer, (Property<zt5, Float>) property, 0.0f), ObjectAnimator.ofFloat(ov1Var.q3.getButtonsLayout(), (Property<View, Float>) property, 0.0f), ObjectAnimator.ofInt(ov1Var.q3.getPaint(), rn.b, 0), ObjectAnimator.ofFloat(ov1Var.q3.getMuteImageView(), (Property<View, Float>) property, 0.0f));
                     animatorSet.addListener(new nq1(ov1Var, objArr == true ? 1 : 0));
                     animatorSet.start();
                     break;
@@ -183,19 +183,19 @@ public final /* synthetic */ class vm1 implements Runnable {
                 break;
             case 17:
                 if (ov1Var.getParentActivity() != null && ov1Var.fragmentView != null && ov1Var.a0 != null && ov1Var.eb == null && ov1Var.getMessagesController().M1(ov1Var.a()) <= 0 && (sendButton2 = ov1Var.a0.getSendButton()) != null && ov1Var.a0.getEditField() != null && ov1Var.a0.getEditField().getText().length() != 0) {
-                    boolean z2 = vja.a;
+                    boolean z2 = wja.a;
                     SharedPreferences.Editor edit2 = fg7.e1().edit();
-                    vja.M = System.currentTimeMillis();
-                    int i6 = vja.L + 1;
-                    vja.L = i6;
+                    wja.M = System.currentTimeMillis();
+                    int i6 = wja.L + 1;
+                    wja.L = i6;
                     edit2.putInt("scheduledHintShows", i6);
-                    edit2.putLong("scheduledHintSeenAt", vja.M);
+                    edit2.putLong("scheduledHintSeenAt", wja.M);
                     edit2.apply();
                     if (ov1Var.x2 == null) {
-                        lj5 w42 = ov1Var.w4(280.0f, 3, -1, true);
-                        ov1Var.x2 = w42;
-                        w42.v0 = 0.0f;
-                        w42.u(ve6.M0(2131745569, null));
+                        kj5 x42 = ov1Var.x4(280.0f, 3, -1, true);
+                        ov1Var.x2 = x42;
+                        x42.v0 = 0.0f;
+                        x42.u(ue6.M0(2131745567, null));
                     }
                     ov1Var.x2.y(sendButton2, true);
                     ov1Var.y2 = true;
@@ -214,7 +214,7 @@ public final /* synthetic */ class vm1 implements Runnable {
                             yc2 yc2Var2 = (yc2) childAt2;
                             if (yc2Var2.getCurrentMessagesGroup() != null) {
                                 for (int i10 = 0; i10 < yc2Var2.getCurrentMessagesGroup().d.size(); i10++) {
-                                    int e1 = ((a87) yc2Var2.getCurrentMessagesGroup().d.get(i10)).e1();
+                                    int e1 = ((z77) yc2Var2.getCurrentMessagesGroup().d.get(i10)).e1();
                                     i7 = Math.min(i7, e1);
                                     i8 = Math.max(i8, e1);
                                 }
@@ -228,41 +228,41 @@ public final /* synthetic */ class vm1 implements Runnable {
                     if (i7 <= i8) {
                         ArrayList arrayList5 = new ArrayList();
                         for (int i11 = 0; i11 < arrayList4.size(); i11++) {
-                            a87 a87Var = (a87) arrayList4.get(i11);
-                            v77 v77Var = (v77) ov1Var.P6.f(a87Var.c1());
-                            if (v77Var != null) {
-                                ArrayList arrayList6 = v77Var.d;
-                                if (!arrayList5.contains(Long.valueOf(v77Var.a))) {
+                            z77 z77Var = (z77) arrayList4.get(i11);
+                            u77 u77Var = (u77) ov1Var.P6.f(z77Var.c1());
+                            if (u77Var != null) {
+                                ArrayList arrayList6 = u77Var.d;
+                                if (!arrayList5.contains(Long.valueOf(u77Var.a))) {
                                     for (int i12 = 0; i12 < arrayList6.size(); i12++) {
-                                        a87 a87Var2 = (a87) arrayList6.get(i12);
-                                        if (a87Var2 != null) {
-                                            int e13 = a87Var2.e1();
-                                            ov1Var.getMessagesController().j4.g(a87Var2, e13 >= i7 + (-7) && e13 <= i8 + 7, false);
+                                        z77 z77Var2 = (z77) arrayList6.get(i12);
+                                        if (z77Var2 != null) {
+                                            int e13 = z77Var2.e1();
+                                            ov1Var.getMessagesController().j4.g(z77Var2, e13 >= i7 + (-7) && e13 <= i8 + 7, false);
                                         }
                                     }
-                                    arrayList5.add(Long.valueOf(v77Var.a));
+                                    arrayList5.add(Long.valueOf(u77Var.a));
                                 }
                             } else {
-                                int e14 = a87Var.e1();
-                                ov1Var.getMessagesController().j4.g(a87Var, e14 >= i7 + (-7) && e14 <= i8 + 7, false);
+                                int e14 = z77Var.e1();
+                                ov1Var.getMessagesController().j4.g(z77Var, e14 >= i7 + (-7) && e14 <= i8 + 7, false);
                             }
                         }
                     }
                 }
                 if (ov1Var.Z4 > 0 && ov1Var.X4 != null) {
-                    ov1Var.getMessagesController().j4.g((a87) ov1Var.X4.get(Integer.valueOf(ov1Var.Z4)), true, false);
+                    ov1Var.getMessagesController().j4.g((z77) ov1Var.X4.get(Integer.valueOf(ov1Var.Z4)), true, false);
                 }
-                ov1Var.Cd();
+                ov1Var.Dd();
                 break;
             case 19:
-                ov1Var.A7();
-                ov1Var.ed(0, true);
+                ov1Var.B7();
+                ov1Var.fd(0, true);
                 break;
             case 20:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 break;
             case 21:
-                ov1Var.ga();
+                ov1Var.ha();
                 break;
             case 22:
                 as1 as1Var2 = ov1Var.a0;
@@ -272,13 +272,13 @@ public final /* synthetic */ class vm1 implements Runnable {
                 }
                 break;
             case 23:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 break;
             case 24:
-                ov1Var.v9();
+                ov1Var.w9();
                 break;
             case 25:
-                ov1Var.x6(false, true, 0.0f);
+                ov1Var.y6(false, true, 0.0f);
                 break;
             case 26:
                 gl.C2(ov1Var.a1);
@@ -293,7 +293,7 @@ public final /* synthetic */ class vm1 implements Runnable {
                 }
                 break;
             case 28:
-                ov1Var.y9();
+                ov1Var.z9();
                 break;
             default:
                 ov1Var.y1.d(true);

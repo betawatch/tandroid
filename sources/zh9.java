@@ -8,15 +8,15 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class zh9 implements a2b {
+public final class zh9 implements b2b {
     public boolean A;
     public int B;
     public final int a;
     public final ArrayList b;
     public String c;
-    public final shc d;
+    public final vhc d;
     public final ArrayList e;
     public int f;
     public final ArrayList g;
@@ -40,7 +40,7 @@ public final class zh9 implements a2b {
     public boolean y;
     public boolean z;
 
-    public zh9(int i, long j, shc shcVar) {
+    public zh9(int i, long j, vhc vhcVar) {
         ArrayList arrayList = new ArrayList();
         this.b = arrayList;
         this.e = new ArrayList();
@@ -58,7 +58,7 @@ public final class zh9 implements a2b {
         this.B = -1;
         this.a = i;
         arrayList.add(Long.valueOf(j));
-        this.d = shcVar;
+        this.d = vhcVar;
         j();
         for (int size = ii9.c0.size() - 1; size >= 0; size--) {
             ArrayList arrayList2 = ii9.c0;
@@ -69,22 +69,22 @@ public final class zh9 implements a2b {
         ii9.c0.add(new WeakReference(this));
     }
 
-    @Override // a2b
+    @Override // b2b
     public final void a() {
         o(false);
     }
 
-    @Override // a2b
+    @Override // b2b
     public final int b(int i) {
         return -1;
     }
 
-    @Override // a2b
+    @Override // b2b
     public final int c() {
         return this.f;
     }
 
-    @Override // a2b
+    @Override // b2b
     public final int e() {
         return this.e.size();
     }
@@ -97,7 +97,7 @@ public final class zh9 implements a2b {
         return !"hidden".equals(fr.a(fg7.s1(this.a).l4.u));
     }
 
-    @Override // a2b
+    @Override // b2b
     public final Object get(int i) {
         return this.e.get(i);
     }
@@ -115,7 +115,7 @@ public final class zh9 implements a2b {
         this.z = false;
     }
 
-    @Override // a2b
+    @Override // b2b
     public final int indexOf(Object obj) {
         return this.e.indexOf(obj);
     }
@@ -208,20 +208,14 @@ public final class zh9 implements a2b {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:122:0x01a3, code lost:
-    
-        if (r14.m.isEmpty() == false) goto L126;
-     */
     /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void o(boolean z) {
         TL_stars.getResaleStarGifts getresalestargifts;
         if (this.z) {
             return;
         }
         if (z || !this.A) {
+            byte b = 8;
             if (!this.y && !this.x && ((!this.s || !g()) && ((!this.t || !h()) && (!this.u || !f())))) {
                 boolean z2 = this.A;
                 ArrayList arrayList = this.e;
@@ -237,7 +231,7 @@ public final class zh9 implements a2b {
                 if (!z3 || this.d == null) {
                     return;
                 }
-                gl.d3(new ba9(this, (byte) 6));
+                gl.d3(new v89(this, b));
                 return;
             }
             this.z = true;
@@ -275,11 +269,10 @@ public final class zh9 implements a2b {
                     getresalestargifts2.flags |= 1;
                     getresalestargifts2.attributes_hash = 0L;
                 }
-                if (this.k.isEmpty() && this.l.isEmpty()) {
-                    getresalestargifts = getresalestargifts2;
+                if (!this.k.isEmpty() || !this.l.isEmpty() || !this.m.isEmpty()) {
+                    getresalestargifts2.flags |= 8;
+                    k(getresalestargifts2.attributes, true);
                 }
-                getresalestargifts2.flags |= 8;
-                k(getresalestargifts2.attributes, true);
                 getresalestargifts = getresalestargifts2;
             } else {
                 TL_stars.getResaleStarGiftsMerged getresalestargiftsmerged = new TL_stars.getResaleStarGiftsMerged();
@@ -312,9 +305,9 @@ public final class zh9 implements a2b {
         this.r = null;
         this.e.clear();
         o(true);
-        shc shcVar = this.d;
-        if (shcVar != null) {
-            shcVar.a(Boolean.TRUE);
+        vhc vhcVar = this.d;
+        if (vhcVar != null) {
+            vhcVar.a(Boolean.TRUE);
         }
     }
 
@@ -339,9 +332,9 @@ public final class zh9 implements a2b {
         if (i2 > 0) {
             this.f = i2 - 1;
         }
-        shc shcVar = this.d;
-        if (shcVar != null) {
-            shcVar.a(Boolean.FALSE);
+        vhc vhcVar = this.d;
+        if (vhcVar != null) {
+            vhcVar.a(Boolean.FALSE);
         }
     }
 
@@ -381,7 +374,7 @@ public final class zh9 implements a2b {
         }
     }
 
-    @Override // a2b
+    @Override // b2b
     public final void d() {
     }
 }

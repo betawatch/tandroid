@@ -1,27 +1,46 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class s4b extends ProfileActivity {
-    public final /* synthetic */ boolean b7;
-    public final /* synthetic */ c5b c7;
+public final class s4b extends a5b {
+    public final /* synthetic */ boolean n0;
+    public final /* synthetic */ int o0;
+    public final /* synthetic */ d5b p0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s4b(c5b c5bVar, Bundle bundle, boolean z) {
-        super(bundle, null);
-        this.c7 = c5bVar;
-        this.b7 = z;
+    public s4b(d5b d5bVar, Context context, atb atbVar, boolean z, int i) {
+        super(context, atbVar);
+        this.p0 = d5bVar;
+        this.n0 = z;
+        this.o0 = i;
     }
 
-    @Override // org.telegram.ui.ProfileActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.b7) {
-            return;
+    @Override // a5b
+    public final void e(int i) {
+        long j = i;
+        d5b d5bVar = this.p0;
+        d5bVar.D0(j);
+        o51 o51Var = d5bVar.s1;
+        if (o51Var != null) {
+            o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131744694, ue6.E(j, ',')), d5bVar.I1), true, true);
         }
-        this.c7.show();
+        if (this.n0) {
+            sc6 sc6Var = d5bVar.w1;
+            sc6Var.g = j;
+            d5bVar.x1.set(sc6Var);
+            int i2 = this.o0;
+            f(dj5.b(i2, i, 3), dj5.b(i2, i, 4), true);
+        }
+    }
+
+    @Override // a5b
+    public final void setValue(int i) {
+        super.setValue(i);
+        if (this.n0) {
+            int i2 = this.o0;
+            f(dj5.b(i2, i, 3), dj5.b(i2, i, 4), true);
+        }
     }
 }

@@ -6,13 +6,13 @@ import android.app.Fragment;
 import android.os.Build;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class lg9 extends Fragment {
     public static final /* synthetic */ int b = 0;
-    public mi4 a;
+    public li4 a;
 
-    /* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+    /* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
     public static final class a implements Application.ActivityLifecycleCallbacks {
         public static final kg9 Companion = new kg9();
 
@@ -40,42 +40,42 @@ public class lg9 extends Fragment {
         public void onActivityPostCreated(Activity activity, Bundle bundle) {
             activity.getClass();
             int i = lg9.b;
-            jg9.a(activity, b66.ON_CREATE);
+            jg9.a(activity, a66.ON_CREATE);
         }
 
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityPostResumed(Activity activity) {
             activity.getClass();
             int i = lg9.b;
-            jg9.a(activity, b66.ON_RESUME);
+            jg9.a(activity, a66.ON_RESUME);
         }
 
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityPostStarted(Activity activity) {
             activity.getClass();
             int i = lg9.b;
-            jg9.a(activity, b66.ON_START);
+            jg9.a(activity, a66.ON_START);
         }
 
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityPreDestroyed(Activity activity) {
             activity.getClass();
             int i = lg9.b;
-            jg9.a(activity, b66.ON_DESTROY);
+            jg9.a(activity, a66.ON_DESTROY);
         }
 
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityPrePaused(Activity activity) {
             activity.getClass();
             int i = lg9.b;
-            jg9.a(activity, b66.ON_PAUSE);
+            jg9.a(activity, a66.ON_PAUSE);
         }
 
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityPreStopped(Activity activity) {
             activity.getClass();
             int i = lg9.b;
-            jg9.a(activity, b66.ON_STOP);
+            jg9.a(activity, a66.ON_STOP);
         }
 
         @Override // android.app.Application.ActivityLifecycleCallbacks
@@ -100,62 +100,62 @@ public class lg9 extends Fragment {
         }
     }
 
-    public final void a(b66 b66Var) {
+    public final void a(a66 a66Var) {
         if (Build.VERSION.SDK_INT < 29) {
             Activity activity = getActivity();
             activity.getClass();
-            jg9.a(activity, b66Var);
+            jg9.a(activity, a66Var);
         }
     }
 
     @Override // android.app.Fragment
     public final void onActivityCreated(Bundle bundle) {
         super.onActivityCreated(bundle);
-        a(b66.ON_CREATE);
+        a(a66.ON_CREATE);
     }
 
     @Override // android.app.Fragment
     public final void onDestroy() {
         super.onDestroy();
-        a(b66.ON_DESTROY);
+        a(a66.ON_DESTROY);
         this.a = null;
     }
 
     @Override // android.app.Fragment
     public final void onPause() {
         super.onPause();
-        a(b66.ON_PAUSE);
+        a(a66.ON_PAUSE);
     }
 
     @Override // android.app.Fragment
     public final void onResume() {
         super.onResume();
-        mi4 mi4Var = this.a;
-        if (mi4Var != null) {
-            ((it8) mi4Var.b).a();
+        li4 li4Var = this.a;
+        if (li4Var != null) {
+            ((jt8) li4Var.b).a();
         }
-        a(b66.ON_RESUME);
+        a(a66.ON_RESUME);
     }
 
     @Override // android.app.Fragment
     public final void onStart() {
         super.onStart();
-        mi4 mi4Var = this.a;
-        if (mi4Var != null) {
-            it8 it8Var = (it8) mi4Var.b;
-            int i = it8Var.a + 1;
-            it8Var.a = i;
-            if (i == 1 && it8Var.d) {
-                it8Var.f.e(b66.ON_START);
-                it8Var.d = false;
+        li4 li4Var = this.a;
+        if (li4Var != null) {
+            jt8 jt8Var = (jt8) li4Var.b;
+            int i = jt8Var.a + 1;
+            jt8Var.a = i;
+            if (i == 1 && jt8Var.d) {
+                jt8Var.f.e(a66.ON_START);
+                jt8Var.d = false;
             }
         }
-        a(b66.ON_START);
+        a(a66.ON_START);
     }
 
     @Override // android.app.Fragment
     public final void onStop() {
         super.onStop();
-        a(b66.ON_STOP);
+        a(a66.ON_STOP);
     }
 }

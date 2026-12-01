@@ -1,37 +1,69 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityEvent;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dj4 implements Runnable {
+public final class dj4 extends ImageView {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FiltersSetupActivity b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ dj4(FiltersSetupActivity filtersSetupActivity, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dj4(Object obj, Context context, int i, byte b) {
+        super(context);
         this.a = b;
-        this.b = filtersSetupActivity;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        FiltersSetupActivity filtersSetupActivity = this.b;
-        switch (b) {
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                break;
-            case 1:
-                filtersSetupActivity.a.j1(new pv3(filtersSetupActivity, (byte) 20), 700, true);
-                break;
-            case 2:
-                filtersSetupActivity.showDialog(new np8((e) filtersSetupActivity, 9, true));
+                super.onDraw(canvas);
+                ej4 ej4Var = (ej4) this.c;
+                ae6 ae6Var = ej4Var.s;
+                if (ej4Var.r) {
+                    int i = this.b / 2;
+                    ae6Var.setBounds(i, i, getWidth() - i, getHeight() - i);
+                    ae6Var.draw(canvas);
+                    break;
+                }
                 break;
             default:
-                filtersSetupActivity.getMessagesController().k3(true, null);
+                super.onDraw(canvas);
                 break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityEvent(accessibilityEvent);
+                if (accessibilityEvent.getEventType() == 32768) {
+                    ((fb5) ((ge5) this.c).d).h1.x(this.b, true);
+                    break;
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityEvent(accessibilityEvent);
+                break;
+        }
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                return drawable == ((ej4) this.c).s || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
         }
     }
 }

@@ -22,9 +22,9 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o92 implements lhc {
+public final /* synthetic */ class o92 implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -35,36 +35,36 @@ public final /* synthetic */ class o92 implements lhc {
 
     /* JADX WARN: Multi-variable type inference failed */
     private final void b(Object obj, Object obj2) {
-        final d2a d2aVar = (d2a) this.b;
+        final e2a e2aVar = (e2a) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        ArrayList arrayList2 = d2aVar.S;
-        ArrayList arrayList3 = d2aVar.Y;
-        int i = d2aVar.Q;
+        ArrayList arrayList2 = e2aVar.S;
+        ArrayList arrayList3 = e2aVar.Y;
+        int i = e2aVar.Q;
         final byte b = 0;
         int i2 = 0;
         final byte b2 = 1;
-        if (TextUtils.isEmpty(d2aVar.e0)) {
+        if (TextUtils.isEmpty(e2aVar.e0)) {
             if (arrayList3 != null && !arrayList3.isEmpty()) {
                 if (arrayList3.size() > 5) {
-                    arrayList.add(fdc.t(ve6.M0(2131745459, null), ve6.M0(d2aVar.X ? 2131745060 : 2131745059, null), new View.OnClickListener() { // from class: rl3
+                    arrayList.add(hdc.t(ue6.M0(2131745457, null), ue6.M0(e2aVar.X ? 2131745058 : 2131745057, null), new View.OnClickListener() { // from class: rl3
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
                             byte b3 = b;
-                            d2a d2aVar2 = d2aVar;
+                            e2a e2aVar2 = e2aVar;
                             switch (b3) {
                                 case 0:
-                                    d2aVar2.X = !d2aVar2.X;
-                                    d2aVar2.O(true);
-                                    if (d2aVar2.X) {
-                                        gl.u1(d2aVar2.g0.getParentActivity().getCurrentFocus());
+                                    e2aVar2.X = !e2aVar2.X;
+                                    e2aVar2.O(true);
+                                    if (e2aVar2.X) {
+                                        gl.u1(e2aVar2.g0.getParentActivity().getCurrentFocus());
                                         break;
                                     }
                                     break;
                                 default:
-                                    d2aVar2.W = !d2aVar2.W;
-                                    d2aVar2.O(true);
-                                    if (d2aVar2.W) {
-                                        gl.u1(d2aVar2.g0.getParentActivity().getCurrentFocus());
+                                    e2aVar2.W = !e2aVar2.W;
+                                    e2aVar2.O(true);
+                                    if (e2aVar2.W) {
+                                        gl.u1(e2aVar2.g0.getParentActivity().getCurrentFocus());
                                         break;
                                     }
                                     break;
@@ -72,14 +72,14 @@ public final /* synthetic */ class o92 implements lhc {
                         }
                     }));
                 } else {
-                    arrayList.add(fdc.s(ve6.M0(2131745459, null)));
+                    arrayList.add(hdc.s(ue6.M0(2131745457, null)));
                 }
                 int size = arrayList3.size();
-                if (!d2aVar.X) {
+                if (!e2aVar.X) {
                     size = Math.min(5, size);
                 }
                 for (int i3 = 0; i3 < size; i3++) {
-                    fdc x = fdc.x((TLObject) arrayList3.get(i3));
+                    hdc x = hdc.x((TLObject) arrayList3.get(i3));
                     x.J = true;
                     arrayList.add(x);
                 }
@@ -87,11 +87,11 @@ public final /* synthetic */ class o92 implements lhc {
             HashMap hashMap = fg7.s1(i).O4;
             hf7 hf7Var = hashMap == null ? null : (hf7) hashMap.get(0L);
             if (hf7Var == null) {
-                arrayList.add(fdc.p(30));
-                arrayList.add(fdc.p(29));
-                arrayList.add(fdc.p(29));
-                arrayList.add(fdc.p(29));
-                arrayList.add(fdc.p(29));
+                arrayList.add(hdc.p(30));
+                arrayList.add(hdc.p(29));
+                arrayList.add(hdc.p(29));
+                arrayList.add(hdc.p(29));
+                arrayList.add(hdc.p(29));
                 return;
             }
             ArrayList arrayList4 = new ArrayList();
@@ -111,18 +111,18 @@ public final /* synthetic */ class o92 implements lhc {
                 }
             }
             if (!arrayList4.isEmpty()) {
-                arrayList.add(fdc.s(ve6.M0(2131745431, null)));
+                arrayList.add(hdc.s(ue6.M0(2131745429, null)));
             }
             int size3 = arrayList4.size();
             while (i2 < size3) {
                 Object obj4 = arrayList4.get(i2);
                 i2++;
-                arrayList.add(fdc.x((TLRPC.Chat) obj4));
+                arrayList.add(hdc.x((TLRPC.Chat) obj4));
             }
             return;
         }
         ArrayList arrayList6 = new ArrayList();
-        ArrayList arrayList7 = d2aVar.T;
+        ArrayList arrayList7 = e2aVar.T;
         int size4 = arrayList7.size();
         int i5 = 0;
         while (i5 < size4) {
@@ -134,7 +134,7 @@ public final /* synthetic */ class o92 implements lhc {
                 arrayList6.add(chat2);
             }
         }
-        ArrayList arrayList8 = d2aVar.U;
+        ArrayList arrayList8 = e2aVar.U;
         int size5 = arrayList8.size();
         int i6 = 0;
         while (i6 < size5) {
@@ -146,7 +146,7 @@ public final /* synthetic */ class o92 implements lhc {
                 arrayList6.add(chat3);
             }
         }
-        ArrayList arrayList9 = d2aVar.V;
+        ArrayList arrayList9 = e2aVar.V;
         int size6 = arrayList9.size();
         int i7 = 0;
         while (i7 < size6) {
@@ -160,27 +160,27 @@ public final /* synthetic */ class o92 implements lhc {
         }
         if (!arrayList6.isEmpty()) {
             if (arrayList6.size() <= 5 || arrayList2.isEmpty()) {
-                arrayList.add(fdc.s(ve6.M0(2131745534, null)));
+                arrayList.add(hdc.s(ue6.M0(2131745532, null)));
             } else {
-                arrayList.add(fdc.t(ve6.M0(2131745534, null), ve6.M0(d2aVar.W ? 2131745060 : 2131745059, null), new View.OnClickListener() { // from class: rl3
+                arrayList.add(hdc.t(ue6.M0(2131745532, null), ue6.M0(e2aVar.W ? 2131745058 : 2131745057, null), new View.OnClickListener() { // from class: rl3
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
                         byte b3 = b2;
-                        d2a d2aVar2 = d2aVar;
+                        e2a e2aVar2 = e2aVar;
                         switch (b3) {
                             case 0:
-                                d2aVar2.X = !d2aVar2.X;
-                                d2aVar2.O(true);
-                                if (d2aVar2.X) {
-                                    gl.u1(d2aVar2.g0.getParentActivity().getCurrentFocus());
+                                e2aVar2.X = !e2aVar2.X;
+                                e2aVar2.O(true);
+                                if (e2aVar2.X) {
+                                    gl.u1(e2aVar2.g0.getParentActivity().getCurrentFocus());
                                     break;
                                 }
                                 break;
                             default:
-                                d2aVar2.W = !d2aVar2.W;
-                                d2aVar2.O(true);
-                                if (d2aVar2.W) {
-                                    gl.u1(d2aVar2.g0.getParentActivity().getCurrentFocus());
+                                e2aVar2.W = !e2aVar2.W;
+                                e2aVar2.O(true);
+                                if (e2aVar2.W) {
+                                    gl.u1(e2aVar2.g0.getParentActivity().getCurrentFocus());
                                     break;
                                 }
                                 break;
@@ -189,40 +189,40 @@ public final /* synthetic */ class o92 implements lhc {
                 }));
             }
             int size7 = arrayList6.size();
-            if (!d2aVar.W && !arrayList2.isEmpty()) {
+            if (!e2aVar.W && !arrayList2.isEmpty()) {
                 size7 = Math.min(5, size7);
             }
             for (int i8 = 0; i8 < size7; i8++) {
-                arrayList.add(fdc.x((TLObject) arrayList6.get(i8)));
+                arrayList.add(hdc.x((TLObject) arrayList6.get(i8)));
             }
         }
         if (arrayList2.isEmpty()) {
             return;
         }
-        arrayList.add(fdc.s(ve6.M0(2131745476, null)));
+        arrayList.add(hdc.s(ue6.M0(2131745474, null)));
         int size8 = arrayList2.size();
         while (b < size8) {
             Object obj8 = arrayList2.get(b);
-            fdc fdcVar = new fdc(33);
-            fdcVar.H = (a87) obj8;
-            arrayList.add(fdcVar);
+            hdc hdcVar = new hdc(33);
+            hdcVar.H = (z77) obj8;
+            arrayList.add(hdcVar);
             b++;
         }
-        if (d2aVar.b0) {
-            arrayList.add(fdc.p(1));
+        if (e2aVar.b0) {
+            arrayList.add(hdc.p(1));
         }
     }
 
     private final void c(Object obj, Object obj2) {
         TLRPC.TL_sponsoredPeer tL_sponsoredPeer = (TLRPC.TL_sponsoredPeer) obj2;
-        b2a b2aVar = (b2a) ((ym3) this.b);
-        yk3 yk3Var = b2aVar.J0;
+        c2a c2aVar = (c2a) ((xm3) this.b);
+        yk3 yk3Var = c2aVar.J0;
         gl.u1(yk3Var.getParentActivity().getCurrentFocus());
-        ix5 L = ix5.L(yk3Var, (tz8) obj);
+        hx5 L = hx5.L(yk3Var, (uz8) obj);
         if (!TextUtils.isEmpty(tL_sponsoredPeer.sponsor_info) || !TextUtils.isEmpty(tL_sponsoredPeer.additional_info)) {
-            ix5 M = L.M();
+            hx5 M = L.M();
             byte b = 11;
-            M.b(R.drawable.ic_ab_back, ve6.M0(2131753741, null), new jo1(L, b), false);
+            M.b(R.drawable.ic_ab_back, ue6.M0(2131753741, null), new jo1(L, b), false);
             M.k();
             if (!TextUtils.isEmpty(tL_sponsoredPeer.sponsor_info)) {
                 M.p(13, -1, tL_sponsoredPeer.sponsor_info);
@@ -233,36 +233,36 @@ public final /* synthetic */ class o92 implements lhc {
                 }
                 M.p(13, -1, tL_sponsoredPeer.additional_info);
             }
-            L.b(R.drawable.msg_channel, ve6.M0(2131744897, null), new m10(L, M, b), false);
+            L.b(R.drawable.msg_channel, ue6.M0(2131744895, null), new m10(L, M, b), false);
         }
-        L.b(R.drawable.msg_info, ve6.M0(2131754939, null), new du8((Object) b2aVar, (Object) yk3Var, (Object) b2aVar.K0, (Object) L, (byte) 14), false);
-        L.b(R.drawable.msg_block2, ve6.M0(2131745953, null), new du8((Object) b2aVar, (Object) yk3Var, (Object) tL_sponsoredPeer, (Object) L, (byte) 15), false);
+        L.b(R.drawable.msg_info, ue6.M0(2131754939, null), new eu8((Object) c2aVar, (Object) yk3Var, (Object) c2aVar.K0, (Object) L, (byte) 14), false);
+        L.b(R.drawable.msg_block2, ue6.M0(2131745951, null), new eu8((Object) c2aVar, (Object) yk3Var, (Object) tL_sponsoredPeer, (Object) L, (byte) 15), false);
         L.k();
-        L.b(R.drawable.msg_cancel, ve6.M0(2131746039, null), new os9((Object) b2aVar, (Object) yk3Var, (Object) L, (byte) 9), false);
-        L.Y(ve6.a0 ? 3 : 5);
+        L.b(R.drawable.msg_cancel, ue6.M0(2131746037, null), new sr9((Object) c2aVar, (Object) yk3Var, (Object) L, (byte) 10), false);
+        L.Y(ue6.a0 ? 3 : 5);
         L.j0 = true;
         L.t = false;
         L.c0();
     }
 
     private final void d(Object obj, Object obj2) {
-        yx3 yx3Var = (yx3) this.b;
+        xx3 xx3Var = (xx3) this.b;
         String str = (String) obj;
-        jy3 jy3Var = yx3Var.s;
-        jy3Var.h1 = str;
-        jy3Var.i1 = ((Integer) obj2).intValue();
-        yx3Var.c.D(str);
+        iy3 iy3Var = xx3Var.s;
+        iy3Var.h1 = str;
+        iy3Var.i1 = ((Integer) obj2).intValue();
+        xx3Var.c.D(str);
     }
 
     private final void e(Object obj, Object obj2) {
-        x34 x34Var = (x34) this.b;
+        w34 w34Var = (w34) this.b;
         Integer num = (Integer) obj;
         Integer num2 = (Integer) obj2;
-        g34 g34Var = x34Var.S1;
-        if (g34Var == null || !(g34Var.getDrawable() instanceof ks2)) {
+        f34 f34Var = w34Var.S1;
+        if (f34Var == null || !(f34Var.getDrawable() instanceof ks2)) {
             return;
         }
-        ks2 ks2Var = (ks2) x34Var.S1.getDrawable();
+        ks2 ks2Var = (ks2) w34Var.S1.getDrawable();
         int intValue = num.intValue();
         int intValue2 = num2.intValue();
         ls2 ls2Var = ks2Var.c;
@@ -298,34 +298,34 @@ public final /* synthetic */ class o92 implements lhc {
             }
         }
         ks2Var.invalidateSelf();
-        String str = (String) x34Var.S1.getTag();
+        String str = (String) w34Var.S1.getTag();
         if (num.intValue() == -1 && num2.intValue() == -1) {
-            zw3.j.remove(str);
+            yw3.j.remove(str);
         } else {
             StringBuilder sb = new StringBuilder();
             sb.append(num.intValue() >= 0 ? (String) ms2.a.get(num.intValue()) : "");
             sb.append("\u200d");
             sb.append(num2.intValue() >= 0 ? (String) ms2.a.get(num2.intValue()) : "");
-            zw3.j.put(str, sb.toString());
+            yw3.j.put(str, sb.toString());
         }
-        zw3.q();
+        yw3.q();
     }
 
     private final void f(Object obj, Object obj2) {
-        x24 x24Var = (x24) this.b;
+        w24 w24Var = (w24) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        ArrayList arrayList2 = x24Var.s;
+        ArrayList arrayList2 = w24Var.s;
         int size = arrayList2.size();
         int i = 0;
         while (i < size) {
             Object obj3 = arrayList2.get(i);
             i++;
-            q24 q24Var = (q24) obj3;
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q24Var.b;
+            p24 p24Var = (p24) obj3;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = p24Var.b;
             if (tL_messages_stickerSet != null) {
-                boolean z = tL_messages_stickerSet.set.id == x24Var.d;
-                int i2 = z24.b;
-                fdc L = fdc.L(z24.class);
+                boolean z = tL_messages_stickerSet.set.id == w24Var.d;
+                int i2 = y24.b;
+                hdc L = hdc.L(y24.class);
                 long j = tL_messages_stickerSet.set.id;
                 L.d = (int) ((j >>> 32) ^ j);
                 L.C = j;
@@ -333,19 +333,19 @@ public final /* synthetic */ class o92 implements lhc {
                 L.e = z;
                 arrayList.add(L);
             } else {
-                TLRPC.StickerSetCovered stickerSetCovered = q24Var.a;
+                TLRPC.StickerSetCovered stickerSetCovered = p24Var.a;
                 if (stickerSetCovered != null) {
-                    arrayList.add(z24.i(stickerSetCovered, q24Var, stickerSetCovered.set.id == x24Var.d));
+                    arrayList.add(y24.i(stickerSetCovered, p24Var, stickerSetCovered.set.id == w24Var.d));
                 }
             }
         }
     }
 
     private final void g(Object obj, Object obj2) {
-        s34 s34Var = (s34) this.b;
+        r34 r34Var = (r34) this.b;
         ArrayList arrayList = (ArrayList) obj;
         LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
-        ArrayList arrayList2 = s34Var.F;
+        ArrayList arrayList2 = r34Var.F;
         int size = arrayList2.size();
         int i = 0;
         while (true) {
@@ -357,9 +357,9 @@ public final /* synthetic */ class o92 implements lhc {
             TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj3;
             if (longSparseIntArray.indexOfKey(tL_messages_stickerSet.set.id) < 0) {
                 longSparseIntArray.append(tL_messages_stickerSet.set.id, 1);
-                boolean z = tL_messages_stickerSet.set.id == s34Var.d;
-                int i2 = z24.b;
-                fdc L = fdc.L(z24.class);
+                boolean z = tL_messages_stickerSet.set.id == r34Var.d;
+                int i2 = y24.b;
+                hdc L = hdc.L(y24.class);
                 long j = tL_messages_stickerSet.set.id;
                 L.d = (int) ((j >>> 32) ^ j);
                 L.C = j;
@@ -368,59 +368,59 @@ public final /* synthetic */ class o92 implements lhc {
                 arrayList.add(L);
             }
         }
-        ArrayList arrayList3 = s34Var.K;
+        ArrayList arrayList3 = r34Var.K;
         int size2 = arrayList3.size();
         int i3 = 0;
         while (i3 < size2) {
             Object obj4 = arrayList3.get(i3);
             i3++;
-            q24 q24Var = (q24) obj4;
-            TLRPC.StickerSet stickerSet = q24Var.c;
+            p24 p24Var = (p24) obj4;
+            TLRPC.StickerSet stickerSet = p24Var.c;
             if (longSparseIntArray.indexOfKey(stickerSet.id) < 0) {
                 longSparseIntArray.append(stickerSet.id, 1);
-                arrayList.add(z24.i(q24Var.a, q24Var, stickerSet.id == s34Var.d));
+                arrayList.add(y24.i(p24Var.a, p24Var, stickerSet.id == r34Var.d));
             }
         }
     }
 
     private final void h(Object obj, Object obj2) {
-        q44 q44Var = (q44) this.b;
+        p44 p44Var = (p44) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        String M0 = ve6.M0(2131743636, null);
-        fdc fdcVar = new fdc(2);
-        fdcVar.m = M0;
-        fdcVar.k = R.raw.topics_top;
-        arrayList.add(fdcVar);
-        fdc i = fdc.i(1, ve6.M0(2131743639, null));
-        i.M(q44Var.c);
+        String M0 = ue6.M0(2131743634, null);
+        hdc hdcVar = new hdc(2);
+        hdcVar.m = M0;
+        hdcVar.k = R.raw.topics_top;
+        arrayList.add(hdcVar);
+        hdc i = hdc.i(1, ue6.M0(2131743637, null));
+        i.M(p44Var.c);
         arrayList.add(i);
-        if (q44Var.c) {
-            arrayList.add(fdc.D(null));
-            arrayList.add(fdc.v(ve6.M0(2131743635, null)));
-            dl3 dl3Var = new dl3(q44Var, (byte) 7);
-            int i2 = o44.b;
-            fdc L = fdc.L(o44.class);
+        if (p44Var.c) {
+            arrayList.add(hdc.D(null));
+            arrayList.add(hdc.v(ue6.M0(2131743633, null)));
+            dl3 dl3Var = new dl3(p44Var, (byte) 7);
+            int i2 = n44.b;
+            hdc L = hdc.L(n44.class);
             L.d = 2;
             L.H = dl3Var;
-            L.A = q44Var.e ? 2 : q44Var.d ? 0 : 1;
+            L.A = p44Var.e ? 2 : p44Var.d ? 0 : 1;
             arrayList.add(L);
-            arrayList.add(fdc.D(ve6.M0(2131743634, null)));
+            arrayList.add(hdc.D(ue6.M0(2131743632, null)));
         }
     }
 
     private final void i(Object obj, Object obj2) {
-        xg5 xg5Var = (xg5) this.b;
+        wg5 wg5Var = (wg5) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        arrayList.add(fdc.k(xg5Var.P1));
-        arrayList.add(q84.i(ve6.M0(2131750824, null), ve6.M0(2131750825, null), R.drawable.msg_gift_premium));
-        arrayList.add(q84.i(ve6.M0(2131750822, null), gl.E2(gl.O2(ve6.M0(2131750823, null), -1, 0, new px3((Object) xg5Var, (byte) 12), null), true), R.drawable.msg_bot));
-        arrayList.add(q84.i(ve6.M0(2131750820, null), ve6.M0(2131750821, null), R.drawable.menu_unlock));
-        arrayList.add(q84.i(ve6.M0(2131750818, null), ve6.M0(2131750819, null), R.drawable.menu_feature_paid));
-        arrayList.add(fdc.E(gl.M(68.0f)));
+        arrayList.add(hdc.k(wg5Var.P1));
+        arrayList.add(p84.i(ue6.M0(2131750824, null), ue6.M0(2131750825, null), R.drawable.msg_gift_premium));
+        arrayList.add(p84.i(ue6.M0(2131750822, null), gl.E2(gl.O2(ue6.M0(2131750823, null), -1, 0, new zw3((Object) wg5Var, (byte) 14), null), true), R.drawable.msg_bot));
+        arrayList.add(p84.i(ue6.M0(2131750820, null), ue6.M0(2131750821, null), R.drawable.menu_unlock));
+        arrayList.add(p84.i(ue6.M0(2131750818, null), ue6.M0(2131750819, null), R.drawable.menu_feature_paid));
+        arrayList.add(hdc.E(gl.M(68.0f)));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // lhc
+    @Override // ohc
     public final void a(Object obj, Object obj2) {
         int i;
         byte b;
@@ -438,15 +438,15 @@ public final /* synthetic */ class o92 implements lhc {
                 u92 u92Var = (u92) this.b;
                 ArrayList arrayList = (ArrayList) obj;
                 ArrayList arrayList2 = u92Var.G;
-                zpb zpbVar = u92Var.e;
-                if (zpbVar != null && u92Var.f != null) {
-                    arrayList.add(fdc.j(1, zpbVar));
-                    arrayList.add(fdc.l(2, u92Var.f));
+                bqb bqbVar = u92Var.e;
+                if (bqbVar != null && u92Var.f != null) {
+                    arrayList.add(hdc.j(1, bqbVar));
+                    arrayList.add(hdc.l(2, u92Var.f));
                     int i4 = u92Var.Z;
                     if (i4 == 1 || i4 == 0 || u92Var.a) {
                         for (int i5 = 0; i5 < arrayList2.size(); i5++) {
                             View view = (View) arrayList2.get(i5);
-                            arrayList.add(((Boolean) u92Var.H.get(i5)).booleanValue() ? fdc.l(i5 + 100, view) : fdc.j(i5 + 100, view));
+                            arrayList.add(((Boolean) u92Var.H.get(i5)).booleanValue() ? hdc.l(i5 + 100, view) : hdc.j(i5 + 100, view));
                         }
                         break;
                     }
@@ -476,67 +476,67 @@ public final /* synthetic */ class o92 implements lhc {
             case 4:
                 gh2 gh2Var = (gh2) this.b;
                 ArrayList arrayList3 = (ArrayList) obj;
-                oec oecVar = (oec) obj2;
-                oecVar.G = true;
-                arrayList3.add(fdc.l(-5, gh2Var.R1));
+                qec qecVar = (qec) obj2;
+                qecVar.G = true;
+                arrayList3.add(hdc.l(-5, gh2Var.R1));
                 TL_account.TL_connectedBot tL_connectedBot = gh2Var.O1;
                 if (tL_connectedBot != null) {
                     if (TLObject.hasFlag(tL_connectedBot.flags, 1) || TLObject.hasFlag(tL_connectedBot.flags, 2) || TLObject.hasFlag(tL_connectedBot.flags, 4)) {
-                        pp1.o(2131745279, null, arrayList3);
+                        pp1.o(2131745277, null, arrayList3);
                         if (TLObject.hasFlag(tL_connectedBot.flags, 1)) {
-                            arrayList3.add(fdc.f(ve6.M0(2131745276, null), tL_connectedBot.device, 1));
+                            arrayList3.add(hdc.f(ue6.M0(2131745274, null), tL_connectedBot.device, 1));
                         }
                         if (TLObject.hasFlag(tL_connectedBot.flags, 4)) {
                             i = 2;
-                            arrayList3.add(fdc.f(ve6.M0(2131745275, null), tL_connectedBot.location, 2));
+                            arrayList3.add(hdc.f(ue6.M0(2131745273, null), tL_connectedBot.location, 2));
                         } else {
                             i = 2;
                         }
                         if (TLObject.hasFlag(tL_connectedBot.flags, i)) {
-                            arrayList3.add(fdc.f(ve6.M0(2131745277, null), ve6.x(tL_connectedBot.date, false), 3));
+                            arrayList3.add(hdc.f(ue6.M0(2131745275, null), ue6.x(tL_connectedBot.date, false), 3));
                         }
-                        arrayList3.add(fdc.D(null));
+                        arrayList3.add(hdc.D(null));
                     }
-                    oecVar.V();
-                    arrayList3.add(fdc.v(ve6.M0(2131752792, null)));
-                    fdc y = fdc.y(-1, ve6.M0(2131752754, null));
+                    qecVar.V();
+                    arrayList3.add(hdc.v(ue6.M0(2131752792, null)));
+                    hdc y = hdc.y(-1, ue6.M0(2131752754, null));
                     y.M(gh2Var.W1);
                     arrayList3.add(y);
                     int i6 = gh2.b2;
-                    fdc y2 = fdc.y(-2, ve6.M0(2131752749, null));
+                    hdc y2 = hdc.y(-2, ue6.M0(2131752749, null));
                     y2.M(!gh2Var.W1);
                     arrayList3.add(y2);
-                    oecVar.U();
-                    arrayList3.add(fdc.D(null));
+                    qecVar.U();
+                    arrayList3.add(hdc.D(null));
                     g51 g51Var = gh2Var.Q1;
                     if (g51Var != null) {
-                        g51Var.a(arrayList3, oecVar, true);
+                        g51Var.a(arrayList3, qecVar, true);
                     }
-                    arrayList3.add(fdc.D(ve6.M0(2131752791, null)));
+                    arrayList3.add(hdc.D(ue6.M0(2131752791, null)));
                     break;
                 }
                 break;
             case 5:
                 final oh2 oh2Var = (oh2) this.b;
                 ArrayList arrayList4 = (ArrayList) obj;
-                oec oecVar2 = (oec) obj2;
+                qec qecVar2 = (qec) obj2;
                 LongSparseArray longSparseArray = oh2Var.O;
-                String M0 = ve6.M0(2131752756, null);
-                String M02 = ve6.M0(2131752755, null);
-                fdc fdcVar = new fdc(2);
-                fdcVar.m = M0;
-                fdcVar.p = M02;
-                fdcVar.n = "tg_superplaceholders_android_2";
-                fdcVar.o = "🤖🏝️";
-                fdcVar.A = nr7.E1;
-                arrayList4.add(fdcVar);
+                String M0 = ue6.M0(2131752756, null);
+                String M02 = ue6.M0(2131752755, null);
+                hdc hdcVar = new hdc(2);
+                hdcVar.m = M0;
+                hdcVar.p = M02;
+                hdcVar.n = "tg_superplaceholders_android_2";
+                hdcVar.o = "🤖🏝️";
+                hdcVar.A = or7.E1;
+                arrayList4.add(hdcVar);
                 if (oh2Var.N != null) {
-                    oecVar2.V();
+                    qecVar2.V();
                     long j = oh2Var.N.id;
-                    fdc fdcVar2 = new fdc(13);
-                    fdcVar2.y = j;
-                    fdcVar2.M(true);
-                    fdcVar2.E = new View.OnClickListener() { // from class: kh2
+                    hdc hdcVar2 = new hdc(13);
+                    hdcVar2.y = j;
+                    hdcVar2.M(true);
+                    hdcVar2.E = new View.OnClickListener() { // from class: kh2
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view2) {
                             byte b6 = b5;
@@ -545,7 +545,7 @@ public final /* synthetic */ class o92 implements lhc {
                                 case 0:
                                     oh2Var2.N = null;
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                                 case 1:
                                     TL_account.TL_businessBotRights tL_businessBotRights = oh2Var2.K;
@@ -561,12 +561,12 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights.reply = true;
                                     }
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                                 case 2:
                                     TL_account.TL_businessBotRights tL_businessBotRights2 = oh2Var2.K;
                                     if (!tL_businessBotRights2.edit_name || !tL_businessBotRights2.edit_bio || !tL_businessBotRights2.edit_profile_photo || !tL_businessBotRights2.edit_username) {
-                                        oh2Var2.Y(-14, true, new ih2(oh2Var2, (byte) 2));
+                                        oh2Var2.Z(-14, true, new ih2(oh2Var2, (byte) 2));
                                         break;
                                     } else {
                                         tL_businessBotRights2.edit_username = false;
@@ -574,14 +574,14 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights2.edit_bio = false;
                                         tL_businessBotRights2.edit_name = false;
                                         oh2Var2.c.g3.O(true);
-                                        oh2Var2.Z(true);
+                                        oh2Var2.a0(true);
                                         break;
                                     }
                                     break;
                                 case 3:
                                     TL_account.TL_businessBotRights tL_businessBotRights3 = oh2Var2.K;
                                     if (!tL_businessBotRights3.view_gifts || !tL_businessBotRights3.sell_gifts || !tL_businessBotRights3.change_gift_settings || !tL_businessBotRights3.transfer_and_upgrade_gifts || !tL_businessBotRights3.transfer_stars) {
-                                        oh2Var2.Y(-17, true, new ih2(oh2Var2, (byte) 1));
+                                        oh2Var2.Z(-17, true, new ih2(oh2Var2, (byte) 1));
                                         break;
                                     } else {
                                         tL_businessBotRights3.transfer_stars = false;
@@ -590,23 +590,23 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights3.sell_gifts = false;
                                         tL_businessBotRights3.view_gifts = false;
                                         oh2Var2.c.g3.O(true);
-                                        oh2Var2.Z(true);
+                                        oh2Var2.a0(true);
                                         break;
                                     }
                                 default:
                                     oh2Var2.K.manage_stories = !r4.manage_stories;
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                             }
                         }
                     };
-                    arrayList4.add(fdcVar2);
-                    oecVar2.U();
+                    arrayList4.add(hdcVar2);
+                    qecVar2.U();
                     b = 1;
                 } else {
-                    oecVar2.V();
-                    arrayList4.add(fdc.k(oh2Var.e));
+                    qecVar2.V();
+                    arrayList4.add(hdc.k(oh2Var.e));
                     longSparseArray.clear();
                     int i7 = 0;
                     byte b6 = 0;
@@ -619,10 +619,10 @@ public final /* synthetic */ class o92 implements lhc {
                                 long j2 = user.id;
                                 b3 = b7;
                                 String str = oh2Var.E;
-                                fdc fdcVar3 = new fdc(13);
-                                fdcVar3.y = j2;
-                                fdcVar3.o = str;
-                                arrayList4.add(fdcVar3);
+                                hdc hdcVar3 = new hdc(13);
+                                hdcVar3.y = j2;
+                                hdcVar3.o = str;
+                                arrayList4.add(hdcVar3);
                                 longSparseArray.put(user.id, user);
                                 b6 = b3;
                                 i7++;
@@ -641,10 +641,10 @@ public final /* synthetic */ class o92 implements lhc {
                             if (user2.bot) {
                                 long j3 = user2.id;
                                 String str2 = oh2Var.E;
-                                fdc fdcVar4 = new fdc(13);
-                                fdcVar4.y = j3;
-                                fdcVar4.o = str2;
-                                arrayList4.add(fdcVar4);
+                                hdc hdcVar4 = new hdc(13);
+                                hdcVar4.y = j3;
+                                hdcVar4.o = str2;
+                                arrayList4.add(hdcVar4);
                                 longSparseArray.put(user2.id, user2);
                                 b6 = b;
                             }
@@ -653,38 +653,38 @@ public final /* synthetic */ class o92 implements lhc {
                     if (longSparseArray.size() > 0 || !(!TextUtils.isEmpty(oh2Var.f.getText().toString()) || oh2Var.d.e() || oh2Var.y)) {
                         b2 = b6;
                     } else {
-                        arrayList4.add(fdc.k(oh2Var.n));
+                        arrayList4.add(hdc.k(oh2Var.n));
                         b2 = b;
                     }
                     oh2Var.h.setVisibility(b2 != 0 ? 0 : 8);
-                    oecVar2.U();
+                    qecVar2.U();
                 }
-                arrayList4.add(fdc.D(ve6.M0(2131752788, null)));
-                oecVar2.V();
-                fdc v = fdc.v(ve6.M0(2131752792, null));
+                arrayList4.add(hdc.D(ue6.M0(2131752788, null)));
+                qecVar2.V();
+                hdc v = hdc.v(ue6.M0(2131752792, null));
                 v.g = oh2Var.N != null ? b : 0;
                 arrayList4.add(v);
-                fdc y3 = fdc.y(-1, ve6.M0(2131752754, null));
+                hdc y3 = hdc.y(-1, ue6.M0(2131752754, null));
                 y3.M(oh2Var.J);
                 y3.g = oh2Var.N != null ? b : 0;
                 arrayList4.add(y3);
-                fdc y4 = fdc.y(-2, ve6.M0(2131752749, null));
+                hdc y4 = hdc.y(-2, ue6.M0(2131752749, null));
                 y4.M(!oh2Var.J);
                 y4.g = oh2Var.N != null ? b : 0;
                 arrayList4.add(y4);
-                oecVar2.U();
-                arrayList4.add(fdc.D(null));
-                oh2Var.w.a(arrayList4, oecVar2, oh2Var.N != null ? b : 0);
-                arrayList4.add(fdc.D(ve6.M0(2131752791, null)));
+                qecVar2.U();
+                arrayList4.add(hdc.D(null));
+                oh2Var.w.a(arrayList4, qecVar2, oh2Var.N != null ? b : 0);
+                arrayList4.add(hdc.D(ue6.M0(2131752791, null)));
                 if (oh2Var.N != null) {
-                    oecVar2.V();
-                    arrayList4.add(fdc.v(ve6.M0(2131752781, null)));
-                    String M03 = ve6.M0(2131752768, null);
+                    qecVar2.V();
+                    arrayList4.add(hdc.v(ue6.M0(2131752781, null)));
+                    String M03 = ue6.M0(2131752768, null);
                     StringBuilder sb = new StringBuilder();
                     TL_account.TL_businessBotRights tL_businessBotRights = oh2Var.K;
                     sb.append((tL_businessBotRights.reply ? 1 : 0) + 1 + (tL_businessBotRights.read_messages ? 1 : 0) + (tL_businessBotRights.delete_sent_messages ? 1 : 0) + (tL_businessBotRights.delete_received_messages ? 1 : 0));
                     sb.append("/5");
-                    fdc o = fdc.o(-4, M03, sb.toString());
+                    hdc o = hdc.o(-4, M03, sb.toString());
                     TL_account.TL_businessBotRights tL_businessBotRights2 = oh2Var.K;
                     o.M((tL_businessBotRights2.reply && tL_businessBotRights2.read_messages && tL_businessBotRights2.delete_received_messages && tL_businessBotRights2.delete_sent_messages) ? b : 0);
                     o.f = !oh2Var.Q;
@@ -699,7 +699,7 @@ public final /* synthetic */ class o92 implements lhc {
                                 case 0:
                                     oh2Var2.N = null;
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                                 case 1:
                                     TL_account.TL_businessBotRights tL_businessBotRights3 = oh2Var2.K;
@@ -715,12 +715,12 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights3.reply = true;
                                     }
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                                 case 2:
                                     TL_account.TL_businessBotRights tL_businessBotRights22 = oh2Var2.K;
                                     if (!tL_businessBotRights22.edit_name || !tL_businessBotRights22.edit_bio || !tL_businessBotRights22.edit_profile_photo || !tL_businessBotRights22.edit_username) {
-                                        oh2Var2.Y(-14, true, new ih2(oh2Var2, (byte) 2));
+                                        oh2Var2.Z(-14, true, new ih2(oh2Var2, (byte) 2));
                                         break;
                                     } else {
                                         tL_businessBotRights22.edit_username = false;
@@ -728,14 +728,14 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights22.edit_bio = false;
                                         tL_businessBotRights22.edit_name = false;
                                         oh2Var2.c.g3.O(true);
-                                        oh2Var2.Z(true);
+                                        oh2Var2.a0(true);
                                         break;
                                     }
                                     break;
                                 case 3:
                                     TL_account.TL_businessBotRights tL_businessBotRights32 = oh2Var2.K;
                                     if (!tL_businessBotRights32.view_gifts || !tL_businessBotRights32.sell_gifts || !tL_businessBotRights32.change_gift_settings || !tL_businessBotRights32.transfer_and_upgrade_gifts || !tL_businessBotRights32.transfer_stars) {
-                                        oh2Var2.Y(-17, true, new ih2(oh2Var2, (byte) 1));
+                                        oh2Var2.Z(-17, true, new ih2(oh2Var2, (byte) 1));
                                         break;
                                     } else {
                                         tL_businessBotRights32.transfer_stars = false;
@@ -744,47 +744,47 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights32.sell_gifts = false;
                                         tL_businessBotRights32.view_gifts = false;
                                         oh2Var2.c.g3.O(true);
-                                        oh2Var2.Z(true);
+                                        oh2Var2.a0(true);
                                         break;
                                     }
                                 default:
                                     oh2Var2.K.manage_stories = !r4.manage_stories;
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                             }
                         }
                     };
                     arrayList4.add(o);
                     if (oh2Var.Q) {
-                        fdc A = fdc.A(-5, ve6.M0(2131752770, null));
+                        hdc A = hdc.A(-5, ue6.M0(2131752770, null));
                         A.M(z2);
                         A.g = false;
                         A.i = z2 ? 1 : 0;
                         arrayList4.add(A);
-                        fdc A2 = fdc.A(-6, ve6.M0(2131752769, null));
+                        hdc A2 = hdc.A(-6, ue6.M0(2131752769, null));
                         A2.M(oh2Var.K.reply);
                         A2.i = z2 ? 1 : 0;
                         arrayList4.add(A2);
-                        fdc A3 = fdc.A(-7, ve6.M0(2131752771, null));
+                        hdc A3 = hdc.A(-7, ue6.M0(2131752771, null));
                         A3.M(oh2Var.K.read_messages);
                         A3.i = z2 ? 1 : 0;
                         arrayList4.add(A3);
-                        fdc A4 = fdc.A(-8, ve6.M0(2131752772, null));
+                        hdc A4 = hdc.A(-8, ue6.M0(2131752772, null));
                         A4.M(oh2Var.K.delete_sent_messages);
                         A4.i = z2 ? 1 : 0;
                         arrayList4.add(A4);
-                        fdc A5 = fdc.A(-9, ve6.M0(2131752773, null));
+                        hdc A5 = hdc.A(-9, ue6.M0(2131752773, null));
                         A5.M(oh2Var.K.delete_received_messages);
                         A5.i = z2 ? 1 : 0;
                         arrayList4.add(A5);
                     }
-                    String M04 = ve6.M0(2131752764, null);
+                    String M04 = ue6.M0(2131752764, null);
                     StringBuilder sb2 = new StringBuilder();
                     TL_account.TL_businessBotRights tL_businessBotRights3 = oh2Var.K;
                     sb2.append((tL_businessBotRights3.edit_name ? 1 : 0) + (tL_businessBotRights3.edit_bio ? 1 : 0) + (tL_businessBotRights3.edit_profile_photo ? 1 : 0) + (tL_businessBotRights3.edit_username ? 1 : 0));
                     sb2.append("/4");
-                    fdc o2 = fdc.o(-10, M04, sb2.toString());
+                    hdc o2 = hdc.o(-10, M04, sb2.toString());
                     TL_account.TL_businessBotRights tL_businessBotRights4 = oh2Var.K;
                     o2.M(tL_businessBotRights4.edit_name && tL_businessBotRights4.edit_bio && tL_businessBotRights4.edit_profile_photo && tL_businessBotRights4.edit_username);
                     o2.f = !oh2Var.R;
@@ -798,7 +798,7 @@ public final /* synthetic */ class o92 implements lhc {
                                 case 0:
                                     oh2Var2.N = null;
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                                 case 1:
                                     TL_account.TL_businessBotRights tL_businessBotRights32 = oh2Var2.K;
@@ -814,12 +814,12 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights32.reply = true;
                                     }
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                                 case 2:
                                     TL_account.TL_businessBotRights tL_businessBotRights22 = oh2Var2.K;
                                     if (!tL_businessBotRights22.edit_name || !tL_businessBotRights22.edit_bio || !tL_businessBotRights22.edit_profile_photo || !tL_businessBotRights22.edit_username) {
-                                        oh2Var2.Y(-14, true, new ih2(oh2Var2, (byte) 2));
+                                        oh2Var2.Z(-14, true, new ih2(oh2Var2, (byte) 2));
                                         break;
                                     } else {
                                         tL_businessBotRights22.edit_username = false;
@@ -827,14 +827,14 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights22.edit_bio = false;
                                         tL_businessBotRights22.edit_name = false;
                                         oh2Var2.c.g3.O(true);
-                                        oh2Var2.Z(true);
+                                        oh2Var2.a0(true);
                                         break;
                                     }
                                     break;
                                 case 3:
                                     TL_account.TL_businessBotRights tL_businessBotRights322 = oh2Var2.K;
                                     if (!tL_businessBotRights322.view_gifts || !tL_businessBotRights322.sell_gifts || !tL_businessBotRights322.change_gift_settings || !tL_businessBotRights322.transfer_and_upgrade_gifts || !tL_businessBotRights322.transfer_stars) {
-                                        oh2Var2.Y(-17, true, new ih2(oh2Var2, (byte) 1));
+                                        oh2Var2.Z(-17, true, new ih2(oh2Var2, (byte) 1));
                                         break;
                                     } else {
                                         tL_businessBotRights322.transfer_stars = false;
@@ -843,42 +843,42 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights322.sell_gifts = false;
                                         tL_businessBotRights322.view_gifts = false;
                                         oh2Var2.c.g3.O(true);
-                                        oh2Var2.Z(true);
+                                        oh2Var2.a0(true);
                                         break;
                                     }
                                 default:
                                     oh2Var2.K.manage_stories = !r4.manage_stories;
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                             }
                         }
                     };
                     arrayList4.add(o2);
                     if (oh2Var.R) {
-                        fdc A6 = fdc.A(-11, ve6.M0(2131752766, null));
+                        hdc A6 = hdc.A(-11, ue6.M0(2131752766, null));
                         A6.M(oh2Var.K.edit_name);
                         A6.i = 1;
                         arrayList4.add(A6);
-                        fdc A7 = fdc.A(-12, ve6.M0(2131752767, null));
+                        hdc A7 = hdc.A(-12, ue6.M0(2131752767, null));
                         A7.M(oh2Var.K.edit_bio);
                         A7.i = 1;
                         arrayList4.add(A7);
-                        fdc A8 = fdc.A(-13, ve6.M0(2131752765, null));
+                        hdc A8 = hdc.A(-13, ue6.M0(2131752765, null));
                         A8.M(oh2Var.K.edit_profile_photo);
                         A8.i = 1;
                         arrayList4.add(A8);
-                        fdc A9 = fdc.A(-14, ve6.M0(2131752763, null));
+                        hdc A9 = hdc.A(-14, ue6.M0(2131752763, null));
                         A9.M(oh2Var.K.edit_username);
                         A9.i = 1;
                         arrayList4.add(A9);
                     }
-                    String M05 = ve6.M0(2131752780, null);
+                    String M05 = ue6.M0(2131752780, null);
                     StringBuilder sb3 = new StringBuilder();
                     TL_account.TL_businessBotRights tL_businessBotRights5 = oh2Var.K;
                     sb3.append((tL_businessBotRights5.view_gifts ? 1 : 0) + (tL_businessBotRights5.sell_gifts ? 1 : 0) + (tL_businessBotRights5.change_gift_settings ? 1 : 0) + (tL_businessBotRights5.transfer_and_upgrade_gifts ? 1 : 0) + (tL_businessBotRights5.transfer_stars ? 1 : 0));
                     sb3.append("/5");
-                    fdc o3 = fdc.o(-15, M05, sb3.toString());
+                    hdc o3 = hdc.o(-15, M05, sb3.toString());
                     TL_account.TL_businessBotRights tL_businessBotRights6 = oh2Var.K;
                     o3.M(tL_businessBotRights6.view_gifts && tL_businessBotRights6.sell_gifts && tL_businessBotRights6.change_gift_settings && tL_businessBotRights6.transfer_and_upgrade_gifts && tL_businessBotRights6.transfer_stars);
                     o3.f = !oh2Var.S;
@@ -892,7 +892,7 @@ public final /* synthetic */ class o92 implements lhc {
                                 case 0:
                                     oh2Var2.N = null;
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                                 case 1:
                                     TL_account.TL_businessBotRights tL_businessBotRights32 = oh2Var2.K;
@@ -908,12 +908,12 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights32.reply = true;
                                     }
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                                 case 2:
                                     TL_account.TL_businessBotRights tL_businessBotRights22 = oh2Var2.K;
                                     if (!tL_businessBotRights22.edit_name || !tL_businessBotRights22.edit_bio || !tL_businessBotRights22.edit_profile_photo || !tL_businessBotRights22.edit_username) {
-                                        oh2Var2.Y(-14, true, new ih2(oh2Var2, (byte) 2));
+                                        oh2Var2.Z(-14, true, new ih2(oh2Var2, (byte) 2));
                                         break;
                                     } else {
                                         tL_businessBotRights22.edit_username = false;
@@ -921,14 +921,14 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights22.edit_bio = false;
                                         tL_businessBotRights22.edit_name = false;
                                         oh2Var2.c.g3.O(true);
-                                        oh2Var2.Z(true);
+                                        oh2Var2.a0(true);
                                         break;
                                     }
                                     break;
                                 case 3:
                                     TL_account.TL_businessBotRights tL_businessBotRights322 = oh2Var2.K;
                                     if (!tL_businessBotRights322.view_gifts || !tL_businessBotRights322.sell_gifts || !tL_businessBotRights322.change_gift_settings || !tL_businessBotRights322.transfer_and_upgrade_gifts || !tL_businessBotRights322.transfer_stars) {
-                                        oh2Var2.Y(-17, true, new ih2(oh2Var2, (byte) 1));
+                                        oh2Var2.Z(-17, true, new ih2(oh2Var2, (byte) 1));
                                         break;
                                     } else {
                                         tL_businessBotRights322.transfer_stars = false;
@@ -937,41 +937,41 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights322.sell_gifts = false;
                                         tL_businessBotRights322.view_gifts = false;
                                         oh2Var2.c.g3.O(true);
-                                        oh2Var2.Z(true);
+                                        oh2Var2.a0(true);
                                         break;
                                     }
                                 default:
                                     oh2Var2.K.manage_stories = !r4.manage_stories;
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                             }
                         }
                     };
                     arrayList4.add(o3);
                     if (oh2Var.S) {
-                        fdc A10 = fdc.A(-16, ve6.M0(2131752775, null));
+                        hdc A10 = hdc.A(-16, ue6.M0(2131752775, null));
                         A10.M(oh2Var.K.view_gifts);
                         A10.i = 1;
                         arrayList4.add(A10);
-                        fdc A11 = fdc.A(-17, ve6.M0(2131752779, null));
+                        hdc A11 = hdc.A(-17, ue6.M0(2131752779, null));
                         A11.M(oh2Var.K.sell_gifts);
                         A11.i = 1;
                         arrayList4.add(A11);
-                        fdc A12 = fdc.A(-18, ve6.M0(2131752778, null));
+                        hdc A12 = hdc.A(-18, ue6.M0(2131752778, null));
                         A12.M(oh2Var.K.change_gift_settings);
                         A12.i = 1;
                         arrayList4.add(A12);
-                        fdc A13 = fdc.A(-19, ve6.M0(2131752777, null));
+                        hdc A13 = hdc.A(-19, ue6.M0(2131752777, null));
                         A13.M(oh2Var.K.transfer_and_upgrade_gifts);
                         A13.i = 1;
                         arrayList4.add(A13);
-                        fdc A14 = fdc.A(-20, ve6.M0(2131752776, null));
+                        hdc A14 = hdc.A(-20, ue6.M0(2131752776, null));
                         A14.M(oh2Var.K.transfer_stars);
                         A14.i = 1;
                         arrayList4.add(A14);
                     }
-                    fdc o4 = fdc.o(-21, ve6.M0(2131752762, null), "");
+                    hdc o4 = hdc.o(-21, ue6.M0(2131752762, null), "");
                     o4.M(oh2Var.K.manage_stories);
                     final byte b11 = 4;
                     o4.E = new View.OnClickListener() { // from class: kh2
@@ -983,7 +983,7 @@ public final /* synthetic */ class o92 implements lhc {
                                 case 0:
                                     oh2Var2.N = null;
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                                 case 1:
                                     TL_account.TL_businessBotRights tL_businessBotRights32 = oh2Var2.K;
@@ -999,12 +999,12 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights32.reply = true;
                                     }
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                                 case 2:
                                     TL_account.TL_businessBotRights tL_businessBotRights22 = oh2Var2.K;
                                     if (!tL_businessBotRights22.edit_name || !tL_businessBotRights22.edit_bio || !tL_businessBotRights22.edit_profile_photo || !tL_businessBotRights22.edit_username) {
-                                        oh2Var2.Y(-14, true, new ih2(oh2Var2, (byte) 2));
+                                        oh2Var2.Z(-14, true, new ih2(oh2Var2, (byte) 2));
                                         break;
                                     } else {
                                         tL_businessBotRights22.edit_username = false;
@@ -1012,14 +1012,14 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights22.edit_bio = false;
                                         tL_businessBotRights22.edit_name = false;
                                         oh2Var2.c.g3.O(true);
-                                        oh2Var2.Z(true);
+                                        oh2Var2.a0(true);
                                         break;
                                     }
                                     break;
                                 case 3:
                                     TL_account.TL_businessBotRights tL_businessBotRights322 = oh2Var2.K;
                                     if (!tL_businessBotRights322.view_gifts || !tL_businessBotRights322.sell_gifts || !tL_businessBotRights322.change_gift_settings || !tL_businessBotRights322.transfer_and_upgrade_gifts || !tL_businessBotRights322.transfer_stars) {
-                                        oh2Var2.Y(-17, true, new ih2(oh2Var2, (byte) 1));
+                                        oh2Var2.Z(-17, true, new ih2(oh2Var2, (byte) 1));
                                         break;
                                     } else {
                                         tL_businessBotRights322.transfer_stars = false;
@@ -1028,49 +1028,49 @@ public final /* synthetic */ class o92 implements lhc {
                                         tL_businessBotRights322.sell_gifts = false;
                                         tL_businessBotRights322.view_gifts = false;
                                         oh2Var2.c.g3.O(true);
-                                        oh2Var2.Z(true);
+                                        oh2Var2.a0(true);
                                         break;
                                     }
                                 default:
                                     oh2Var2.K.manage_stories = !r4.manage_stories;
                                     oh2Var2.c.g3.O(true);
-                                    oh2Var2.Z(true);
+                                    oh2Var2.a0(true);
                                     break;
                             }
                         }
                     };
                     arrayList4.add(o4);
-                    oecVar2.U();
-                    arrayList4.add(fdc.C(-4, null));
-                    arrayList4.add(fdc.C(-5, null));
-                    arrayList4.add(fdc.C(-6, null));
-                    arrayList4.add(fdc.C(-7, null));
+                    qecVar2.U();
+                    arrayList4.add(hdc.C(-4, null));
+                    arrayList4.add(hdc.C(-5, null));
+                    arrayList4.add(hdc.C(-6, null));
+                    arrayList4.add(hdc.C(-7, null));
                     break;
                 }
                 break;
             case 6:
-                ((ap4) this.b).c0(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.3f) + 0.2f);
+                ((zo4) this.b).c0(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.3f) + 0.2f);
                 break;
             case 7:
                 mo2 mo2Var = (mo2) this.b;
                 ArrayList arrayList5 = (ArrayList) obj;
-                arrayList5.add(fdc.F(0, gl.M(12.0f)));
-                arrayList5.add(fdc.j(1, mo2Var.Q1));
-                arrayList5.add(fdc.F(2, gl.M(12.0f)));
-                arrayList5.add(fdc.u(3, ve6.M0(2131751904, null)));
+                arrayList5.add(hdc.F(0, gl.M(12.0f)));
+                arrayList5.add(hdc.j(1, mo2Var.Q1));
+                arrayList5.add(hdc.F(2, gl.M(12.0f)));
+                arrayList5.add(hdc.u(3, ue6.M0(2131751904, null)));
                 mo2Var.T1 = arrayList5.size();
-                String M06 = ve6.M0(2131751903, null);
+                String M06 = ue6.M0(2131751903, null);
                 boolean z3 = mo2Var.S1;
-                fdc z4 = fdc.z(nr7.g2, M06, ve6.M0(z3 ? 2131751902 : 2131751901, null));
+                hdc z4 = hdc.z(or7.g2, M06, ue6.M0(z3 ? 2131751902 : 2131751901, null));
                 z4.M(!mo2Var.P1);
                 arrayList5.add(z4);
-                fdc z5 = fdc.z(nr7.f2, ve6.M0(2131751907, null), ve6.M0(z3 ? 2131751906 : 2131751905, null));
+                hdc z5 = hdc.z(or7.f2, ue6.M0(2131751907, null), ue6.M0(z3 ? 2131751906 : 2131751905, null));
                 z5.M(mo2Var.P1);
                 arrayList5.add(z5);
-                arrayList5.add(fdc.C(6, ve6.M0(2131751908, null)));
+                arrayList5.add(hdc.C(6, ue6.M0(2131751908, null)));
                 break;
             case 8:
-                ((ArrayList) obj).add(fdc.j(0, ((bp2) this.b).O1));
+                ((ArrayList) obj).add(hdc.j(0, ((bp2) this.b).O1));
                 break;
             case 9:
                 ((lp2) this.b).w.c((ArrayList) obj);
@@ -1079,40 +1079,40 @@ public final /* synthetic */ class o92 implements lhc {
                 fv2 fv2Var = (fv2) this.b;
                 ArrayList arrayList6 = (ArrayList) obj;
                 TLRPC.User X1 = fv2Var.getMessagesController().X1(Long.valueOf(fv2Var.I));
-                arrayList6.add(fdc.k(fv2Var.W));
-                arrayList6.add(fdc.k(fv2Var.b));
-                arrayList6.add(fdc.k(fv2Var.c));
-                if (TextUtils.isEmpty(fv2Var.a0())) {
-                    arrayList6.add(fdc.D(gl.H2(gl.T2(ve6.M0(2131748155, null)), ogc.k(X1, true), "%1$s")));
+                arrayList6.add(hdc.k(fv2Var.W));
+                arrayList6.add(hdc.k(fv2Var.b));
+                arrayList6.add(hdc.k(fv2Var.c));
+                if (TextUtils.isEmpty(fv2Var.b0())) {
+                    arrayList6.add(hdc.D(gl.H2(gl.T2(ue6.M0(2131748155, null)), rgc.k(X1, true), "%1$s")));
                 } else if (fv2Var.L) {
-                    arrayList6.add(fdc.D(gl.T2(ve6.a0("MobileVisibleInfo", null, 2131748154, ogc.k(X1, true)))));
+                    arrayList6.add(hdc.D(gl.T2(ue6.a0("MobileVisibleInfo", null, 2131748154, rgc.k(X1, true)))));
                 } else {
-                    arrayList6.add(fdc.D(null));
+                    arrayList6.add(hdc.D(null));
                 }
                 if (fv2Var.J && fv2Var.L) {
-                    fdc i9 = fdc.i(2, ve6.M0(2131754440, null));
+                    hdc i9 = hdc.i(2, ue6.M0(2131754440, null));
                     i9.M(fv2Var.Y);
                     arrayList6.add(i9);
-                    arrayList6.add(fdc.D(ve6.a0(null, null, 2131754439, ogc.k(X1, true))));
+                    arrayList6.add(hdc.D(ue6.a0(null, null, 2131754439, rgc.k(X1, true))));
                 }
-                arrayList6.add(fdc.k(fv2Var.d));
-                arrayList6.add(fdc.D(ve6.M0(2131754387, null)));
+                arrayList6.add(hdc.k(fv2Var.d));
+                arrayList6.add(hdc.D(ue6.M0(2131754387, null)));
                 if (!fv2Var.J) {
                     TLRPC.UserFull Y1 = fv2Var.getMessagesController().Y1(fv2Var.I);
                     if (Y1 != null && Y1.birthday == null) {
-                        arrayList6.add(fdc.k(fv2Var.G));
+                        arrayList6.add(hdc.k(fv2Var.G));
                     }
-                    arrayList6.add(fdc.k(fv2Var.y));
-                    arrayList6.add(fdc.k(fv2Var.E));
+                    arrayList6.add(hdc.k(fv2Var.y));
+                    arrayList6.add(hdc.k(fv2Var.E));
                     if (X1 != null && (userProfilePhoto = X1.photo) != null && userProfilePhoto.personal) {
-                        arrayList6.add(fdc.k(fv2Var.F));
+                        arrayList6.add(hdc.k(fv2Var.F));
                     }
-                    arrayList6.add(fdc.D(null));
-                    fdc e = fdc.e(1, ve6.M0(2131751509, null));
+                    arrayList6.add(hdc.D(null));
+                    hdc e = hdc.e(1, ue6.M0(2131751509, null));
                     e.s = true;
                     arrayList6.add(e);
                 }
-                arrayList6.add(fdc.D(null));
+                arrayList6.add(hdc.D(null));
                 if (fv2Var.Z) {
                     gl.d3(new vu2(fv2Var, X1, b5));
                     fv2Var.Z = false;
@@ -1126,12 +1126,12 @@ public final /* synthetic */ class o92 implements lhc {
             case 12:
                 rx2 rx2Var = (rx2) this.b;
                 CharSequence charSequence = (CharSequence) obj;
-                shc shcVar = (shc) obj2;
+                vhc vhcVar = (vhc) obj2;
                 vx2 vx2Var = rx2Var.a;
                 tx2 tx2Var = vx2Var.l;
                 if (tx2Var != null) {
-                    tx2Var.E(charSequence, TextUtils.join("", vx2Var.o), shcVar != null ? new gy1((Object) rx2Var, (Object) shcVar, (byte) 12) : null);
-                    if (shcVar == null) {
+                    tx2Var.E(charSequence, TextUtils.join("", vx2Var.o), vhcVar != null ? new gy1((Object) rx2Var, (Object) vhcVar, (byte) 12) : null);
+                    if (vhcVar == null) {
                         vx2Var.d();
                         break;
                     }
@@ -1144,7 +1144,7 @@ public final /* synthetic */ class o92 implements lhc {
                 if (arrayList8 != null && !arrayList8.isEmpty()) {
                     int M = gl.M(13.0f) + ((gl.q.y - a.getCurrentActionBarHeight()) - gl.M(68.0f));
                     int M2 = gl.M(88.0f) + vz2Var.c2;
-                    arrayList7.add(fdc.F(0, M2));
+                    arrayList7.add(hdc.F(0, M2));
                     int i10 = M - M2;
                     int size = arrayList8.size();
                     int i11 = 0;
@@ -1152,11 +1152,11 @@ public final /* synthetic */ class o92 implements lhc {
                         Object obj3 = arrayList8.get(i11);
                         i11++;
                         for (TLRPC.TL_help_country tL_help_country : (List) vz2Var.Q1.get((String) obj3)) {
-                            if (TextUtils.isEmpty(vz2Var.T1) || o7a.W0(tL_help_country, gl.J3(vz2Var.T1).toLowerCase())) {
+                            if (TextUtils.isEmpty(vz2Var.T1) || p7a.W0(tL_help_country, gl.J3(vz2Var.T1).toLowerCase())) {
                                 i10 -= gl.M(44.0f);
                                 boolean containsKey = vz2Var.a2.containsKey(tL_help_country.iso2);
                                 int i12 = uz2.b;
-                                fdc L = fdc.L(uz2.class);
+                                hdc L = hdc.L(uz2.class);
                                 L.m = tL_help_country.iso2;
                                 L.H = tL_help_country;
                                 L.e = containsKey;
@@ -1164,15 +1164,15 @@ public final /* synthetic */ class o92 implements lhc {
                             }
                         }
                     }
-                    arrayList7.add(fdc.F(1, Math.max(0, i10)));
+                    arrayList7.add(hdc.F(1, Math.max(0, i10)));
                     break;
                 }
                 break;
             case 14:
                 n23 n23Var = (n23) this.b;
                 ArrayList arrayList9 = (ArrayList) obj;
-                arrayList9.add(fdc.k(n23Var.O1));
-                arrayList9.add(fdc.D(null));
+                arrayList9.add(hdc.k(n23Var.O1));
+                arrayList9.add(hdc.D(null));
                 ArrayList arrayList10 = n23Var.R1;
                 if (arrayList10 != null && !arrayList10.isEmpty()) {
                     pp1.o(2131749235, null, arrayList9);
@@ -1183,8 +1183,8 @@ public final /* synthetic */ class o92 implements lhc {
                         if (X12 == null) {
                             break;
                         } else {
-                            int i13 = y7a.b;
-                            fdc L2 = fdc.L(y7a.class);
+                            int i13 = z7a.b;
+                            hdc L2 = hdc.L(z7a.class);
                             L2.H = X12;
                             L2.M(n23Var.S1.contains(l));
                             arrayList9.add(L2);
@@ -1201,58 +1201,58 @@ public final /* synthetic */ class o92 implements lhc {
                 u1 u1Var2 = u1Var;
                 if (u1Var == null) {
                     Context context = c33Var.getContext();
-                    ysb ysbVar = c33Var.H0;
+                    atb atbVar = c33Var.H0;
                     u1 u1Var3 = new u1((byte) 6, context, false);
                     u1Var3.setOrientation(1);
-                    u69 u69Var = new u69(context);
-                    u69Var.setAutoRepeat(true);
-                    u69Var.f(R.raw.utyan_streaming, nr7.w1, nr7.w1, null);
-                    u69Var.d();
-                    u1Var3.addView(u69Var, uxe.t(nr7.w1, nr7.w1, 49, 0, 24, 0, 0));
+                    w69 w69Var = new w69(context);
+                    w69Var.setAutoRepeat(true);
+                    w69Var.f(R.raw.utyan_streaming, or7.w1, or7.w1, null);
+                    w69Var.d();
+                    u1Var3.addView(w69Var, vxe.t(or7.w1, or7.w1, 49, 0, 24, 0, 0));
                     TextView textView = new TextView(context);
                     textView.setTypeface(gl.o());
-                    textView.setText(ve6.a0(null, null, 2131744083, new Object[0]));
+                    textView.setText(ue6.a0(null, null, 2131744081, new Object[0]));
                     textView.setTextSize(1, 20.0f);
-                    aub.X(textView, ctb.G6, ysbVar);
-                    u1Var3.addView(textView, uxe.t(-2, -2, 1, 0, 14, 0, 7));
+                    cub.X(textView, etb.G6, atbVar);
+                    u1Var3.addView(textView, vxe.t(-2, -2, 1, 0, 14, 0, 7));
                     TextView textView2 = new TextView(context);
                     textView2.setTextSize(1, 14.0f);
                     textView2.setGravity(1);
-                    aub.X(textView2, ctb.j5, ysbVar);
-                    textView2.setText(ve6.a0(null, null, 2131742880, new Object[0]));
+                    cub.X(textView2, etb.j5, atbVar);
+                    textView2.setText(ue6.a0(null, null, 2131742878, new Object[0]));
                     textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-                    u1Var3.addView(textView2, uxe.t(-2, -2, 1, 28, 0, 28, 17));
+                    u1Var3.addView(textView2, vxe.t(-2, -2, 1, 28, 0, 28, 17));
                     c33Var.X1 = u1Var3;
                     u1Var2 = u1Var3;
                 }
-                arrayList11.add(fdc.k(u1Var2));
-                arrayList11.add(fdc.D(null));
-                arrayList11.add(fdc.v(ve6.M0(2131743075, null)));
+                arrayList11.add(hdc.k(u1Var2));
+                arrayList11.add(hdc.D(null));
+                arrayList11.add(hdc.v(ue6.M0(2131743073, null)));
                 String str3 = c33Var.S1;
-                String M07 = ve6.M0(2131743076, null);
+                String M07 = ue6.M0(2131743074, null);
                 int i14 = b33.b;
-                fdc L3 = fdc.L(b33.class);
+                hdc L3 = hdc.L(b33.class);
                 L3.m = str3;
                 L3.o = M07;
                 L3.j = false;
                 L3.g = false;
                 arrayList11.add(L3);
                 SpannableStringBuilder spannableStringBuilder = c33Var.U1;
-                String M08 = ve6.M0(2131743077, null);
-                fdc L4 = fdc.L(b33.class);
+                String M08 = ue6.M0(2131743075, null);
+                hdc L4 = hdc.L(b33.class);
                 L4.m = spannableStringBuilder;
                 L4.o = M08;
                 L4.j = true;
                 L4.g = false;
                 arrayList11.add(L4);
-                arrayList11.add(fdc.D(c33Var.W1 ? ve6.M0(c33Var.O1 ? 2131743072 : 2131743073, null) : null));
+                arrayList11.add(hdc.D(c33Var.W1 ? ue6.M0(c33Var.O1 ? 2131743070 : 2131743071, null) : null));
                 break;
             case 16:
                 y53 y53Var = (y53) this.b;
                 TL_wallet.currencyRates currencyrates = (TL_wallet.currencyRates) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 if (tL_error2 != null) {
-                    mm9.r(tL_error2.text, new StringBuilder("[gram-wallet] failed to load currency rates: "));
+                    nm9.r(tL_error2.text, new StringBuilder("[gram-wallet] failed to load currency rates: "));
                     break;
                 } else {
                     Utilities.d.c(new x53(y53Var, currencyrates, b5));
@@ -1261,7 +1261,7 @@ public final /* synthetic */ class o92 implements lhc {
             case 17:
                 yk3 yk3Var = (yk3) this.b;
                 yk3Var.R1 = (Long) obj;
-                yk3Var.p5();
+                yk3Var.q5();
                 break;
             case 18:
                 ((Runnable) this.b).run();
@@ -1276,7 +1276,7 @@ public final /* synthetic */ class o92 implements lhc {
                 boolean z6 = ql3Var.S;
                 HashSet hashSet = new HashSet();
                 if (TextUtils.isEmpty(ql3Var.h0)) {
-                    ArrayList arrayList14 = ov6.d0(i15).m1;
+                    ArrayList arrayList14 = nv6.d0(i15).m1;
                     ArrayList arrayList15 = new ArrayList();
                     if (arrayList14 != null) {
                         for (int i16 = 0; i16 < arrayList14.size(); i16++) {
@@ -1289,7 +1289,7 @@ public final /* synthetic */ class o92 implements lhc {
                     ql3Var.a0 = arrayList12.size();
                     if (!arrayList15.isEmpty() && !z6) {
                         if (arrayList15.size() > 5) {
-                            arrayList12.add(fdc.t(ve6.M0(2131745540, null), ve6.M0(ql3Var.X ? 2131745060 : 2131745059, null), new View.OnClickListener() { // from class: nl3
+                            arrayList12.add(hdc.t(ue6.M0(2131745538, null), ue6.M0(ql3Var.X ? 2131745058 : 2131745057, null), new View.OnClickListener() { // from class: nl3
                                 @Override // android.view.View.OnClickListener
                                 public final void onClick(View view2) {
                                     byte b12 = b4;
@@ -1307,14 +1307,14 @@ public final /* synthetic */ class o92 implements lhc {
                                 }
                             }));
                         } else {
-                            arrayList12.add(fdc.s(ve6.M0(2131745540, null)));
+                            arrayList12.add(hdc.s(ue6.M0(2131745538, null)));
                         }
                         int i17 = 0;
                         for (int i18 = 5; i17 < arrayList15.size() && (i17 < i18 || ql3Var.X); i18 = 5) {
                             TLRPC.User user3 = (TLRPC.User) arrayList15.get(i17);
                             if (!hashSet.contains(Long.valueOf(user3.id))) {
                                 hashSet.add(Long.valueOf(user3.id));
-                                fdc x = fdc.x(user3);
+                                hdc x = hdc.x(user3);
                                 x.r = true;
                                 x.u = true;
                                 x.I = dl3Var;
@@ -1328,14 +1328,14 @@ public final /* synthetic */ class o92 implements lhc {
                     ArrayList arrayList16 = pl3Var.h;
                     if (!arrayList16.isEmpty()) {
                         if (!z6) {
-                            arrayList12.add(fdc.s(ve6.M0(2131745539, null)));
+                            arrayList12.add(hdc.s(ue6.M0(2131745537, null)));
                         }
                         boolean z7 = false;
                         while (i3 < arrayList16.size()) {
                             TLRPC.User user4 = (TLRPC.User) arrayList16.get(i3);
                             if (!hashSet.contains(Long.valueOf(user4.id))) {
                                 hashSet.add(Long.valueOf(user4.id));
-                                fdc x2 = fdc.x(user4);
+                                hdc x2 = hdc.x(user4);
                                 x2.r = true;
                                 x2.s = true;
                                 x2.u = true;
@@ -1347,22 +1347,22 @@ public final /* synthetic */ class o92 implements lhc {
                             z7 = z7;
                         }
                         if (pl3Var.c || !pl3Var.e) {
-                            arrayList12.add(fdc.p(29));
-                            arrayList12.add(fdc.p(29));
-                            arrayList12.add(fdc.p(29));
+                            arrayList12.add(hdc.p(29));
+                            arrayList12.add(hdc.p(29));
+                            arrayList12.add(hdc.p(29));
                         }
                         z = z7 ? 1 : 0;
                     } else if (pl3Var.c || !pl3Var.e) {
                         if (!z6) {
-                            arrayList12.add(fdc.p(30));
+                            arrayList12.add(hdc.p(30));
                         }
-                        arrayList12.add(fdc.p(29));
-                        arrayList12.add(fdc.p(29));
-                        arrayList12.add(fdc.p(29));
-                        arrayList12.add(fdc.p(29));
+                        arrayList12.add(hdc.p(29));
+                        arrayList12.add(hdc.p(29));
+                        arrayList12.add(hdc.p(29));
+                        arrayList12.add(hdc.p(29));
                     }
                     if (z) {
-                        arrayList12.add(fdc.D(ql3Var.Z));
+                        arrayList12.add(hdc.D(ql3Var.Z));
                         break;
                     }
                 } else {
@@ -1371,9 +1371,9 @@ public final /* synthetic */ class o92 implements lhc {
                     arrayList17.addAll(ql3Var.V);
                     if (!arrayList17.isEmpty()) {
                         if (arrayList17.size() <= 5 || arrayList13.isEmpty() || z6) {
-                            arrayList12.add(fdc.s(ve6.M0(2131745542, null)));
+                            arrayList12.add(hdc.s(ue6.M0(2131745540, null)));
                         } else {
-                            arrayList12.add(fdc.t(ve6.M0(2131745542, null), ve6.M0(ql3Var.Y ? 2131745060 : 2131745059, null), new View.OnClickListener() { // from class: nl3
+                            arrayList12.add(hdc.t(ue6.M0(2131745540, null), ue6.M0(ql3Var.Y ? 2131745058 : 2131745057, null), new View.OnClickListener() { // from class: nl3
                                 @Override // android.view.View.OnClickListener
                                 public final void onClick(View view2) {
                                     byte b12 = b5;
@@ -1396,24 +1396,24 @@ public final /* synthetic */ class o92 implements lhc {
                             size2 = Math.min(5, size2);
                         }
                         for (int i19 = 0; i19 < size2; i19++) {
-                            fdc x3 = fdc.x((TLObject) arrayList17.get(i19));
+                            hdc x3 = hdc.x((TLObject) arrayList17.get(i19));
                             x3.u = true;
                             x3.I = dl3Var;
                             arrayList12.add(x3);
                         }
                     }
                     if (!arrayList13.isEmpty() && !z6) {
-                        arrayList12.add(fdc.s(ve6.M0(2131745476, null)));
+                        arrayList12.add(hdc.s(ue6.M0(2131745474, null)));
                         int size3 = arrayList13.size();
                         while (i2 < size3) {
                             Object obj4 = arrayList13.get(i2);
                             i2++;
-                            fdc fdcVar5 = new fdc(33);
-                            fdcVar5.H = (a87) obj4;
-                            arrayList12.add(fdcVar5);
+                            hdc hdcVar5 = new hdc(33);
+                            hdcVar5.H = (z77) obj4;
+                            arrayList12.add(hdcVar5);
                         }
                         if (ql3Var.e0) {
-                            arrayList12.add(fdc.p(1));
+                            arrayList12.add(hdc.p(1));
                             break;
                         }
                     }
@@ -1426,12 +1426,12 @@ public final /* synthetic */ class o92 implements lhc {
                 c(obj, obj2);
                 break;
             case 22:
-                sx3 sx3Var = (sx3) this.b;
+                rx3 rx3Var = (rx3) this.b;
                 String str4 = (String) obj;
-                jy3 jy3Var = sx3Var.r;
-                jy3Var.h1 = str4;
-                jy3Var.i1 = ((Integer) obj2).intValue();
-                sx3Var.c.G(str4);
+                iy3 iy3Var = rx3Var.r;
+                iy3Var.h1 = str4;
+                iy3Var.i1 = ((Integer) obj2).intValue();
+                rx3Var.c.G(str4);
                 break;
             case 23:
                 d(obj, obj2);

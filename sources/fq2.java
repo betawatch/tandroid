@@ -3,9 +3,9 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fq2 implements lhc {
+public final /* synthetic */ class fq2 implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ iq2 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class fq2 implements lhc {
         this.b = iq2Var;
     }
 
-    @Override // lhc
+    @Override // ohc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         iq2 iq2Var = this.b;

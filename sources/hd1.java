@@ -8,17 +8,17 @@ import java.nio.charset.CharsetEncoder;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hd1 implements hu3 {
+public final class hd1 implements gu3 {
     public static final hd1 c = new hd1(new int[]{1, 2});
     public final /* synthetic */ byte a = 1;
     public final int[] b;
 
     public hd1(String str, Charset charset) {
         int i;
-        gu3 gu3Var = new gu3(str, charset);
-        CharsetEncoder[] charsetEncoderArr = gu3Var.a;
+        fu3 fu3Var = new fu3(str, charset);
+        CharsetEncoder[] charsetEncoderArr = fu3Var.a;
         int i2 = 0;
         int i3 = -1;
         if (charsetEncoderArr.length == 1) {
@@ -36,12 +36,12 @@ public final class hd1 implements hu3 {
         }
         int length = str.length();
         qj7[][] qj7VarArr = (qj7[][]) Array.newInstance((Class<?>) qj7.class, length + 1, charsetEncoderArr.length);
-        c(str, gu3Var, qj7VarArr, 0, null);
+        c(str, fu3Var, qj7VarArr, 0, null);
         for (int i4 = 1; i4 <= length; i4++) {
             for (int i5 = 0; i5 < charsetEncoderArr.length; i5++) {
                 qj7 qj7Var = qj7VarArr[i4][i5];
                 if (qj7Var != null && i4 < length) {
-                    c(str, gu3Var, qj7VarArr, i4, qj7Var);
+                    c(str, fu3Var, qj7VarArr, i4, qj7Var);
                 }
             }
             for (int i6 = 0; i6 < charsetEncoderArr.length; i6++) {
@@ -57,7 +57,7 @@ public final class hd1 implements hu3 {
             }
         }
         if (i3 < 0) {
-            qmb.g(sw6.o("Failed to encode \"", str, "\""));
+            rmb.g(rw6.o("Failed to encode \"", str, "\""));
             throw null;
         }
         ArrayList arrayList = new ArrayList();
@@ -88,11 +88,11 @@ public final class hd1 implements hu3 {
         this.b = iArr2;
     }
 
-    public static void c(String str, gu3 gu3Var, qj7[][] qj7VarArr, int i, qj7 qj7Var) {
+    public static void c(String str, fu3 fu3Var, qj7[][] qj7VarArr, int i, qj7 qj7Var) {
         char charAt = str.charAt(i);
-        CharsetEncoder[] charsetEncoderArr = gu3Var.a;
+        CharsetEncoder[] charsetEncoderArr = fu3Var.a;
         int length = charsetEncoderArr.length;
-        int i2 = gu3Var.b;
+        int i2 = fu3Var.b;
         if (i2 < 0 || !(charAt == 65535 || charsetEncoderArr[i2].canEncode(String.valueOf(charAt)))) {
             i2 = 0;
         } else {
@@ -100,7 +100,7 @@ public final class hd1 implements hu3 {
         }
         while (i2 < length) {
             if (charAt == 65535 || charsetEncoderArr[i2].canEncode(String.valueOf(charAt))) {
-                qj7 qj7Var2 = new qj7(charAt, gu3Var, i2, qj7Var);
+                qj7 qj7Var2 = new qj7(charAt, fu3Var, i2, qj7Var);
                 qj7[] qj7VarArr2 = qj7VarArr[i + 1];
                 qj7 qj7Var3 = qj7VarArr2[i2];
                 if (qj7Var3 == null || qj7Var3.d > qj7Var2.d) {
@@ -111,22 +111,22 @@ public final class hd1 implements hu3 {
         }
     }
 
-    @Override // hu3
+    @Override // gu3
     public final int a(int i) {
         if (i >= 0) {
             if (i < this.b.length) {
                 if (b(i)) {
                     return r0[i] - 256;
                 }
-                ue6.j(of4.o(i, "value at ", " is not an ECI but a character"));
+                te6.i(nf4.o(i, "value at ", " is not an ECI but a character"));
                 return 0;
             }
         }
-        et3.g(String.valueOf(i));
+        dt3.g(String.valueOf(i));
         return 0;
     }
 
-    @Override // hu3
+    @Override // gu3
     public final boolean b(int i) {
         if (i >= 0) {
             int[] iArr = this.b;
@@ -135,21 +135,21 @@ public final class hd1 implements hu3 {
                 return i2 > 255 && i2 <= 999;
             }
         }
-        et3.g(String.valueOf(i));
+        dt3.g(String.valueOf(i));
         return false;
     }
 
-    @Override // hu3
+    @Override // gu3
     public final char charAt(int i) {
         if (i >= 0) {
             int[] iArr = this.b;
             if (i < iArr.length) {
                 if (b(i)) {
-                    ue6.j(of4.o(i, "value at ", " is not a character but an ECI"));
+                    te6.i(nf4.o(i, "value at ", " is not a character but an ECI"));
                     return (char) 0;
                 }
                 if (i < 0 || i >= iArr.length) {
-                    et3.g(String.valueOf(i));
+                    dt3.g(String.valueOf(i));
                     return (char) 0;
                 }
                 int i2 = iArr[i];
@@ -159,7 +159,7 @@ public final class hd1 implements hu3 {
                 return (char) i2;
             }
         }
-        et3.g(String.valueOf(i));
+        dt3.g(String.valueOf(i));
         return (char) 0;
     }
 
@@ -169,7 +169,7 @@ public final class hd1 implements hu3 {
         }
         IconCompat icon = carIcon.getIcon();
         if (icon == null) {
-            qmb.g("Custom icon does not have a backing IconCompat");
+            rmb.g("Custom icon does not have a backing IconCompat");
             return;
         }
         int i = icon.i();
@@ -178,28 +178,28 @@ public final class hd1 implements hu3 {
                 if (i != 4 || "content".equalsIgnoreCase(icon.j().getScheme())) {
                     return;
                 }
-                ue6.h(icon, "Unsupported URI scheme for: ");
+                te6.h(icon, "Unsupported URI scheme for: ");
                 return;
             }
         }
-        ue6.j(mm9.j(i, "Custom icon type is not allowed: "));
+        te6.i(nm9.j(i, "Custom icon type is not allowed: "));
     }
 
-    @Override // hu3
+    @Override // gu3
     public final int length() {
         return this.b.length;
     }
 
-    @Override // hu3
+    @Override // gu3
     public final CharSequence subSequence(int i, int i2) {
         if (i < 0 || i > i2 || i2 > this.b.length) {
-            et3.g(String.valueOf(i));
+            dt3.g(String.valueOf(i));
             return null;
         }
         StringBuilder sb = new StringBuilder();
         while (i < i2) {
             if (b(i)) {
-                ue6.j(of4.o(i, "value at ", " is not a character but an ECI"));
+                te6.i(nf4.o(i, "value at ", " is not a character but an ECI"));
                 return null;
             }
             sb.append(charAt(i));

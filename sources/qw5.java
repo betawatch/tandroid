@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class qw5 extends ly5 {
-    public final tt4 e;
+public final class qw5 extends c4 {
+    public static final Parcelable.Creator<qw5> CREATOR = new laf((byte) 16);
+    public ArrayList a;
+    public String b;
+    public String c;
+    public ArrayList d;
+    public boolean e;
+    public String f;
 
-    public qw5(tt4 tt4Var) {
-        this.e = tt4Var;
-    }
-
-    @Override // ly5
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // ly5
-    public final void l(Throwable th) {
-        this.e.invoke(th);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.h(parcel, 2, this.a);
+        y3f.l(parcel, 4, this.b);
+        y3f.l(parcel, 5, this.c);
+        y3f.h(parcel, 6, this.d);
+        boolean z = this.e;
+        y3f.q(parcel, 7, 4);
+        parcel.writeInt(z ? 1 : 0);
+        y3f.l(parcel, 8, this.f);
+        y3f.s(parcel, r);
     }
 }

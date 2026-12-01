@@ -1,40 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class od5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sd5 b;
+public final class od5 implements Runnable {
+    public final /* synthetic */ pd5 a;
 
-    public /* synthetic */ od5(sd5 sd5Var, byte b) {
-        this.a = b;
-        this.b = sd5Var;
+    public od5(pd5 pd5Var) {
+        this.a = pd5Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        sd5 sd5Var = this.b;
-        switch (b) {
-            case 0:
-                sd5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sd5Var.i();
-                qd5 qd5Var = sd5Var.a;
-                if (qd5Var.getParent() != null) {
-                    sd5Var.n.updateViewLayout(qd5Var, sd5Var.s);
-                    break;
-                }
-                break;
-            default:
-                sd5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qd5 qd5Var2 = sd5Var.a;
-                if (qd5Var2.getParent() != null) {
-                    sd5Var.n.updateViewLayout(qd5Var2, sd5Var.s);
-                    break;
-                }
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null || !sharedInstance.isMicMute()) {
+            return;
+        }
+        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ae2.w(14, sharedInstance.getChat())) {
+            pd5 pd5Var = this.a;
+            gl.e3(pd5Var.f, 90L);
+            try {
+                pd5Var.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            pd5Var.c = true;
         }
     }
 }

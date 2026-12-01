@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class sj7 {
     public final bk7 a;
     public final int b;
     public final int c;
     public final int d;
-    public final /* synthetic */ vn3 e;
+    public final /* synthetic */ un3 e;
 
-    public sj7(vn3 vn3Var, bk7 bk7Var, int i, int i2, int i3) {
-        this.e = vn3Var;
+    public sj7(un3 un3Var, bk7 bk7Var, int i, int i2, int i3) {
+        this.e = un3Var;
         this.a = bk7Var;
         this.b = i;
         this.c = i2;
@@ -25,10 +25,10 @@ public final class sj7 {
             return i;
         }
         wj4 wj4Var = (wj4) this.e.c;
-        gu3 gu3Var = (gu3) wj4Var.c;
+        fu3 fu3Var = (fu3) wj4Var.c;
         String str = (String) wj4Var.b;
         int i2 = this.b;
-        return str.substring(i2, i + i2).getBytes(gu3Var.a[this.c].charset()).length;
+        return str.substring(i2, i + i2).getBytes(fu3Var.a[this.c].charset()).length;
     }
 
     public final String toString() {
@@ -38,8 +38,8 @@ public final class sj7 {
         sb.append('(');
         wj4 wj4Var = (wj4) this.e.c;
         if (bk7Var == bk7.n) {
-            gu3 gu3Var = (gu3) wj4Var.c;
-            sb.append(gu3Var.a[this.c].charset().displayName());
+            fu3 fu3Var = (fu3) wj4Var.c;
+            sb.append(fu3Var.a[this.c].charset().displayName());
         } else {
             String str = (String) wj4Var.b;
             int i = this.d;

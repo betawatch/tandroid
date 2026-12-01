@@ -1,34 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dy8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sy8 b;
-    public final /* synthetic */ int c;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ dy8(sy8 sy8Var, int i, byte b) {
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dy8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ FrameLayout d;
+
+    public /* synthetic */ dy8(FrameLayout frameLayout, boolean z, int i, byte b) {
         this.a = b;
-        this.b = sy8Var;
+        this.d = frameLayout;
+        this.b = z;
         this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = this.c;
-        sy8 sy8Var = this.b;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.d;
         switch (b) {
             case 0:
-                sy8Var.f.scrollBy(0, i);
-                break;
-            default:
-                va vaVar = sy8Var.f;
-                if (vaVar != null) {
-                    vaVar.setSpanCount(i);
+                cla claVar = (cla) frameLayout;
+                if (claVar.e.h() && claVar.h.getCurrentPosition() != 0) {
+                    claVar.a();
                     break;
+                } else {
+                    int i = this.c;
+                    if (!z) {
+                        pz4.a1(false, ak0.a(i).b());
+                        break;
+                    } else {
+                        m05 m05Var = new m05(claVar.getContext(), i, claVar.c, null, null);
+                        m05Var.V0(ak0.a(i).c(claVar.c));
+                        m05Var.show();
+                        break;
+                    }
                 }
                 break;
+            default:
+                foa foaVar = (foa) frameLayout;
+                e eVar = foaVar.y1;
+                if (!z) {
+                    eVar.getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
+                    vgb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                    break;
+                } else {
+                    foaVar.U0(this.c, foaVar.m1, eVar);
+                    break;
+                }
         }
     }
 }

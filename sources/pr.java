@@ -6,24 +6,24 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class pr extends u4f {
+public final class pr extends v4f {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ pr(byte b) {
         this.a = b;
     }
 
-    public static m64 c(m28 m28Var) {
-        String v = m28Var.v();
+    public static l64 c(n28 n28Var) {
+        String v = n28Var.v();
         v.getClass();
-        String v2 = m28Var.v();
+        String v2 = n28Var.v();
         v2.getClass();
-        return new m64(v, v2, m28Var.u(), m28Var.u(), Arrays.copyOfRange(m28Var.a, m28Var.b, m28Var.c));
+        return new l64(v, v2, n28Var.u(), n28Var.u(), Arrays.copyOfRange(n28Var.a, n28Var.b, n28Var.c));
     }
 
-    @Override // u4f
+    @Override // v4f
     public final gj7 b(ij7 ij7Var, ByteBuffer byteBuffer) {
         switch (this.a) {
             case 0:
@@ -83,7 +83,7 @@ public final class pr extends u4f {
                 }
                 return new gj7(arrayList);
             default:
-                return new gj7(c(new m28(byteBuffer.limit(), byteBuffer.array())));
+                return new gj7(c(new n28(byteBuffer.limit(), byteBuffer.array())));
         }
     }
 }

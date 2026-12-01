@@ -36,7 +36,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class md7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -45,18 +45,18 @@ public final /* synthetic */ class md7 implements Runnable {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ md7(j65 j65Var, s55 s55Var, shc shcVar, long j) {
+    public /* synthetic */ md7(i65 i65Var, r55 r55Var, vhc vhcVar, long j) {
         this.a = (byte) 10;
-        this.b = j65Var;
-        this.e = s55Var;
-        this.d = shcVar;
+        this.b = i65Var;
+        this.e = r55Var;
+        this.d = vhcVar;
         this.c = j;
     }
 
     private final void a() {
         fg7 fg7Var = (fg7) this.b;
         TLObject tLObject = (TLObject) this.d;
-        w46 w46Var = (w46) this.e;
+        v46 v46Var = (v46) this.e;
         long j = this.c;
         if (tLObject != null) {
             TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
@@ -66,9 +66,9 @@ public final /* synthetic */ class md7 implements Runnable {
             yd2Var.v(fg7Var.getAccountInstance(), j, groupcall);
             fg7Var.d1.k(groupcall.call.id, yd2Var);
             fg7Var.e1.k(j, yd2Var);
-            fg7Var.getNotificationCenter().k(nr7.v2, Long.valueOf(j), Long.valueOf(groupcall.call.id), Boolean.FALSE);
-            if (w46Var != null) {
-                w46Var.run();
+            fg7Var.getNotificationCenter().k(or7.v2, Long.valueOf(j), Long.valueOf(groupcall.call.id), Boolean.FALSE);
+            if (v46Var != null) {
+                v46Var.run();
             }
         }
         fg7Var.m1.remove(Long.valueOf(j));
@@ -113,33 +113,33 @@ public final /* synthetic */ class md7 implements Runnable {
         ArrayList arrayList = (ArrayList) this.d;
         ArrayList arrayList2 = (ArrayList) this.e;
         SparseArray sparseArray = fg7Var.V;
-        gl6 gl6Var = fg7Var.H1;
+        fl6 fl6Var = fg7Var.H1;
         long j = this.c;
-        ArrayList arrayList3 = (ArrayList) gl6Var.f(j);
+        ArrayList arrayList3 = (ArrayList) fl6Var.f(j);
         if (arrayList3 != null) {
             arrayList3.removeAll(arrayList);
             if (arrayList3.isEmpty()) {
-                gl6Var.l(j);
+                fl6Var.l(j);
             }
         }
         ArrayList arrayList4 = (ArrayList) fg7Var.S.f(j);
         if (arrayList4 != null) {
             for (int i = 0; i < arrayList4.size(); i++) {
-                a87 a87Var = (a87) arrayList4.get(i);
+                z77 z77Var = (z77) arrayList4.get(i);
                 int i2 = 0;
                 while (true) {
                     if (i2 < arrayList2.size()) {
-                        a87 a87Var2 = (a87) arrayList2.get(i2);
-                        if (a87Var.e1() == a87Var2.e1()) {
-                            arrayList4.set(i, a87Var2);
-                            if (a87Var2.k.peer_id.channel_id == 0) {
-                                a87 a87Var3 = (a87) sparseArray.get(a87Var2.e1());
-                                sparseArray.remove(a87Var2.e1());
-                                if (a87Var3 != null) {
-                                    sparseArray.put(a87Var3.e1(), a87Var3);
+                        z77 z77Var2 = (z77) arrayList2.get(i2);
+                        if (z77Var.e1() == z77Var2.e1()) {
+                            arrayList4.set(i, z77Var2);
+                            if (z77Var2.k.peer_id.channel_id == 0) {
+                                z77 z77Var3 = (z77) sparseArray.get(z77Var2.e1());
+                                sparseArray.remove(z77Var2.e1());
+                                if (z77Var3 != null) {
+                                    sparseArray.put(z77Var3.e1(), z77Var3);
                                 }
                             }
-                            fg7Var.getNotificationCenter().k(nr7.r, new Object[0]);
+                            fg7Var.getNotificationCenter().k(or7.r, new Object[0]);
                         } else {
                             i2++;
                         }
@@ -147,7 +147,7 @@ public final /* synthetic */ class md7 implements Runnable {
                 }
             }
         }
-        fg7Var.getNotificationCenter().k(nr7.m0, Long.valueOf(j), arrayList2);
+        fg7Var.getNotificationCenter().k(or7.m0, Long.valueOf(j), arrayList2);
     }
 
     private final void d() {
@@ -160,40 +160,40 @@ public final /* synthetic */ class md7 implements Runnable {
         vi7 vi7Var = (vi7) this.b;
         TLRPC.TL_messageReactions tL_messageReactions = (TLRPC.TL_messageReactions) this.d;
         TLRPC.TL_messageReactions tL_messageReactions2 = (TLRPC.TL_messageReactions) this.e;
-        gl6 gl6Var = new gl6();
-        gl6 gl6Var2 = new gl6();
+        fl6 fl6Var = new fl6();
+        fl6 fl6Var2 = new fl6();
         if (tL_messageReactions.results != null && tL_messageReactions.reactions_as_tags) {
             for (int i = 0; i < tL_messageReactions.results.size(); i++) {
-                m99 d = m99.d(tL_messageReactions.results.get(i).reaction);
-                gl6Var.k(d.h, d);
+                o99 d = o99.d(tL_messageReactions.results.get(i).reaction);
+                fl6Var.k(d.h, d);
             }
         }
         if (tL_messageReactions2 != null && tL_messageReactions2.results != null && tL_messageReactions2.reactions_as_tags) {
             for (int i2 = 0; i2 < tL_messageReactions2.results.size(); i2++) {
-                m99 d2 = m99.d(tL_messageReactions2.results.get(i2).reaction);
-                gl6Var2.k(d2.h, d2);
+                o99 d2 = o99.d(tL_messageReactions2.results.get(i2).reaction);
+                fl6Var2.k(d2.h, d2);
             }
         }
         int i3 = 0;
         boolean z = false;
         while (true) {
-            int m = gl6Var.m();
+            int m = fl6Var.m();
             j = this.c;
             if (i3 >= m) {
                 break;
             }
-            long j2 = gl6Var.j(i3);
-            m99 m99Var = (m99) gl6Var.n(i3);
-            if (!gl6Var2.d(j2)) {
-                z = vi7Var.getMessagesController().G5(j, m99Var, false) || z;
+            long j2 = fl6Var.j(i3);
+            o99 o99Var = (o99) fl6Var.n(i3);
+            if (!fl6Var2.d(j2)) {
+                z = vi7Var.getMessagesController().G5(j, o99Var, false) || z;
             }
             i3++;
         }
-        for (int i4 = 0; i4 < gl6Var2.m(); i4++) {
-            long j3 = gl6Var2.j(i4);
-            m99 m99Var2 = (m99) gl6Var2.n(i4);
-            if (!gl6Var.d(j3)) {
-                z = vi7Var.getMessagesController().G5(j, m99Var2, true) || z;
+        for (int i4 = 0; i4 < fl6Var2.m(); i4++) {
+            long j3 = fl6Var2.j(i4);
+            o99 o99Var2 = (o99) fl6Var2.n(i4);
+            if (!fl6Var.d(j3)) {
+                z = vi7Var.getMessagesController().G5(j, o99Var2, true) || z;
             }
         }
         if (z) {
@@ -333,7 +333,7 @@ public final /* synthetic */ class md7 implements Runnable {
     */
     private final void l() {
         SQLitePreparedStatement sQLitePreparedStatement;
-        gl6 gl6Var;
+        fl6 fl6Var;
         int i;
         int i2;
         SQLitePreparedStatement sQLitePreparedStatement2;
@@ -360,19 +360,19 @@ public final /* synthetic */ class md7 implements Runnable {
                 SQLiteDatabase sQLiteDatabase = vi7Var.b;
                 Locale locale = Locale.US;
                 SQLiteCursor queryFinalized2 = sQLiteDatabase.queryFinalized("SELECT uid, mid FROM polls_v2 WHERE id = " + j, new Object[0]);
-                gl6 gl6Var2 = null;
+                fl6 fl6Var2 = null;
                 while (queryFinalized2.next()) {
                     try {
                         try {
                             try {
                                 long longValue = queryFinalized2.longValue(0);
-                                if (gl6Var2 == null) {
-                                    gl6Var2 = new gl6();
+                                if (fl6Var2 == null) {
+                                    fl6Var2 = new fl6();
                                 }
-                                ArrayList arrayList2 = (ArrayList) gl6Var2.f(longValue);
+                                ArrayList arrayList2 = (ArrayList) fl6Var2.f(longValue);
                                 if (arrayList2 == null) {
                                     arrayList2 = new ArrayList();
-                                    gl6Var2.k(longValue, arrayList2);
+                                    fl6Var2.k(longValue, arrayList2);
                                 }
                                 arrayList2.add(Integer.valueOf(queryFinalized2.intValue(1)));
                             } catch (Exception e) {
@@ -395,14 +395,14 @@ public final /* synthetic */ class md7 implements Runnable {
                     }
                 }
                 queryFinalized2.dispose();
-                if (gl6Var2 != null) {
+                if (fl6Var2 != null) {
                     vi7Var.b.beginTransaction();
                     SQLitePreparedStatement executeFast = vi7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
                     SQLitePreparedStatement executeFast2 = vi7Var.b.executeFast("UPDATE messages_topics SET data = ? WHERE mid = ? AND uid = ?");
-                    int m = gl6Var2.m();
+                    int m = fl6Var2.m();
                     for (int i8 = 0; i8 < m; i8++) {
-                        long j2 = gl6Var2.j(i8);
-                        ArrayList arrayList3 = (ArrayList) gl6Var2.n(i8);
+                        long j2 = fl6Var2.j(i8);
+                        ArrayList arrayList3 = (ArrayList) fl6Var2.n(i8);
                         int size = arrayList3.size();
                         int i9 = 0;
                         while (i9 < size) {
@@ -472,9 +472,9 @@ public final /* synthetic */ class md7 implements Runnable {
                                                 tL_messageMediaPoll.poll = poll;
                                             }
                                             if (pollResults != null) {
-                                                a87.c6(tL_messageMediaPoll, pollResults);
+                                                z77.c6(tL_messageMediaPoll, pollResults);
                                             }
-                                            a87.p5(TLdeserialize);
+                                            z77.p5(TLdeserialize);
                                             NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(TLdeserialize.getObjectSize());
                                             TLdeserialize.serializeToStream(nativeByteBuffer);
                                             sQLitePreparedStatement3.requery();
@@ -524,13 +524,13 @@ public final /* synthetic */ class md7 implements Runnable {
                     sQLitePreparedStatement7.dispose();
                     SQLitePreparedStatement executeFast3 = vi7Var.b.executeFast("UPDATE media_v4 SET data = ? WHERE mid = ? AND uid = ?");
                     SQLitePreparedStatement executeFast4 = vi7Var.b.executeFast("UPDATE media_topics SET data = ? WHERE mid = ? AND uid = ? AND topic_id = ?");
-                    int m2 = gl6Var2.m();
+                    int m2 = fl6Var2.m();
                     SQLiteCursor sQLiteCursor5 = sQLiteCursor3;
                     int i15 = 0;
                     while (i15 < m2) {
                         try {
-                            long j3 = gl6Var2.j(i15);
-                            ArrayList arrayList4 = (ArrayList) gl6Var2.n(i15);
+                            long j3 = fl6Var2.j(i15);
+                            ArrayList arrayList4 = (ArrayList) fl6Var2.n(i15);
                             int size2 = arrayList4.size();
                             SQLiteCursor sQLiteCursor6 = sQLiteCursor5;
                             int i16 = 0;
@@ -548,7 +548,7 @@ public final /* synthetic */ class md7 implements Runnable {
                                                 Locale locale5 = Locale.US;
                                                 sQLitePreparedStatement = executeFast4;
                                                 StringBuilder sb2 = new StringBuilder();
-                                                gl6Var = gl6Var2;
+                                                fl6Var = fl6Var2;
                                                 sb2.append("SELECT data, topic_id FROM media_topics WHERE mid = ");
                                                 sb2.append(num2);
                                                 sb2.append(" AND uid = ");
@@ -559,7 +559,7 @@ public final /* synthetic */ class md7 implements Runnable {
                                                 i2 = 0;
                                             } else {
                                                 sQLitePreparedStatement = executeFast4;
-                                                gl6Var = gl6Var2;
+                                                fl6Var = fl6Var2;
                                                 i = m2;
                                                 Locale locale6 = Locale.US;
                                                 i2 = 0;
@@ -586,9 +586,9 @@ public final /* synthetic */ class md7 implements Runnable {
                                                                 tL_messageMediaPoll2.poll = poll;
                                                             }
                                                             if (pollResults != null) {
-                                                                a87.c6(tL_messageMediaPoll2, pollResults);
+                                                                z77.c6(tL_messageMediaPoll2, pollResults);
                                                             }
-                                                            a87.p5(TLdeserialize2);
+                                                            z77.p5(TLdeserialize2);
                                                             NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(TLdeserialize2.getObjectSize());
                                                             TLdeserialize2.serializeToStream(nativeByteBuffer2);
                                                             sQLitePreparedStatement2.requery();
@@ -605,7 +605,7 @@ public final /* synthetic */ class md7 implements Runnable {
                                                         i17++;
                                                         i16 = i4;
                                                         executeFast4 = sQLitePreparedStatement;
-                                                        gl6Var2 = gl6Var;
+                                                        fl6Var2 = fl6Var;
                                                         m2 = i;
                                                         arrayList4 = arrayList;
                                                         i15 = i3;
@@ -624,7 +624,7 @@ public final /* synthetic */ class md7 implements Runnable {
                                                 i17++;
                                                 i16 = i4;
                                                 executeFast4 = sQLitePreparedStatement;
-                                                gl6Var2 = gl6Var;
+                                                fl6Var2 = fl6Var;
                                                 m2 = i;
                                                 arrayList4 = arrayList;
                                                 i15 = i3;
@@ -655,7 +655,7 @@ public final /* synthetic */ class md7 implements Runnable {
                                     i16++;
                                     sQLiteCursor6 = sQLiteCursor7;
                                     executeFast3 = sQLitePreparedStatement8;
-                                    gl6Var2 = gl6Var2;
+                                    fl6Var2 = fl6Var2;
                                     arrayList4 = arrayList4;
                                 } catch (Exception e7) {
                                     e = e7;
@@ -667,7 +667,7 @@ public final /* synthetic */ class md7 implements Runnable {
                             }
                             i15++;
                             sQLiteCursor5 = sQLiteCursor6;
-                            gl6Var2 = gl6Var2;
+                            fl6Var2 = fl6Var2;
                         } catch (Exception e8) {
                             e = e8;
                             sQLiteCursor3 = sQLiteCursor5;
@@ -696,21 +696,21 @@ public final /* synthetic */ class md7 implements Runnable {
     private final void m() {
         PhotoViewer photoViewer = (PhotoViewer) this.b;
         String str = (String) this.d;
-        sr6 sr6Var = (sr6) this.e;
+        rr6 rr6Var = (rr6) this.e;
         Drawable[] drawableArr = PhotoViewer.e9;
         long j = this.c;
-        u9c u9cVar = new u9c(photoViewer, str, sr6Var, j);
+        x9c x9cVar = new x9c(photoViewer, str, rr6Var, j);
         if (photoViewer.E2) {
             Bitmap createBitmap = Bitmap.createBitmap(photoViewer.D2.getWidth(), photoViewer.D2.getHeight(), Bitmap.Config.ARGB_8888);
-            gl.A0(photoViewer.D2, createBitmap, new l68(u9cVar, createBitmap, (byte) 9));
+            gl.A0(photoViewer.D2, createBitmap, new n68(x9cVar, createBitmap, (byte) 10));
             return;
         }
         TextureView textureView = photoViewer.C2;
         Bitmap bitmap = textureView.getBitmap(textureView.getWidth(), photoViewer.C2.getHeight());
         if (bitmap == null) {
-            u9cVar.a(nca.r(sr6Var.I, j, null, true));
+            x9cVar.a(oca.r(rr6Var.I, j, null, true));
         } else {
-            u9cVar.a(bitmap);
+            x9cVar.a(bitmap);
         }
     }
 
@@ -760,9 +760,9 @@ public final /* synthetic */ class md7 implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        fg9 fg9Var;
-        fw9 fw9Var;
-        s55 s55Var;
+        tj9 tj9Var;
+        gw9 gw9Var;
+        r55 r55Var;
         byte b;
         TL_wallet.mnemonic_decryptedKeyPart mnemonic_decryptedkeypart;
         byte b2;
@@ -780,11 +780,11 @@ public final /* synthetic */ class md7 implements Runnable {
         switch (this.a) {
             case 0:
                 fg7 fg7Var = (fg7) this.b;
-                shc shcVar = (shc) this.d;
+                vhc vhcVar = (vhc) this.d;
                 TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) this.e;
                 long j2 = this.c;
-                if (shcVar != null) {
-                    shcVar.a(tL_messages_invitedUsers);
+                if (vhcVar != null) {
+                    vhcVar.a(tL_messages_invitedUsers);
                     return;
                 } else {
                     ij.f(fg7Var.currentAccount, fg7Var.M0(Long.valueOf(j2)), tL_messages_invitedUsers);
@@ -795,7 +795,7 @@ public final /* synthetic */ class md7 implements Runnable {
                 TLRPC.TL_help_promoData tL_help_promoData = (TLRPC.TL_help_promoData) this.d;
                 TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) this.e;
                 long j3 = this.c;
-                gl6 gl6Var = fg7Var2.S;
+                fl6 fl6Var = fg7Var2.S;
                 ConcurrentHashMap concurrentHashMap = fg7Var2.Q;
                 ConcurrentHashMap concurrentHashMap2 = fg7Var2.P;
                 fg7Var2.j4(tL_help_promoData.users, false);
@@ -832,29 +832,29 @@ public final /* synthetic */ class md7 implements Runnable {
                 concurrentHashMap.put(Long.valueOf(fg7Var2.q2.id), Integer.valueOf(Math.max((num2 != null ? num2 : 0).intValue(), fg7Var2.q2.read_outbox_max_id)));
                 fg7Var2.R.k(j3, fg7Var2.q2);
                 if (!tL_messages_peerDialogs.messages.isEmpty()) {
-                    gl6 gl6Var2 = new gl6();
-                    gl6 gl6Var3 = new gl6();
+                    fl6 fl6Var2 = new fl6();
+                    fl6 fl6Var3 = new fl6();
                     for (int i = 0; i < tL_messages_peerDialogs.users.size(); i++) {
                         TLRPC.User user = tL_messages_peerDialogs.users.get(i);
-                        gl6Var2.k(user.id, user);
+                        fl6Var2.k(user.id, user);
                     }
                     for (int i2 = 0; i2 < tL_messages_peerDialogs.chats.size(); i2++) {
                         TLRPC.Chat chat = tL_messages_peerDialogs.chats.get(i2);
-                        gl6Var3.k(chat.id, chat);
+                        fl6Var3.k(chat.id, chat);
                     }
-                    a87 a87Var = new a87(fg7Var2.currentAccount, tL_messages_peerDialogs.messages.get(0), gl6Var2, gl6Var3, false, true);
-                    ArrayList arrayList = (ArrayList) gl6Var.f(j3);
+                    z77 z77Var = new z77(fg7Var2.currentAccount, tL_messages_peerDialogs.messages.get(0), fl6Var2, fl6Var3, false, true);
+                    ArrayList arrayList = (ArrayList) fl6Var.f(j3);
                     if (arrayList == null) {
                         arrayList = new ArrayList(1);
                     }
-                    if (arrayList.size() > 0 && arrayList.get(0) != null && ((a87) arrayList.get(0)).z2() && ((a87) arrayList.get(0)).d1() != a87Var.d1()) {
+                    if (arrayList.size() > 0 && arrayList.get(0) != null && ((z77) arrayList.get(0)).z2() && ((z77) arrayList.get(0)).d1() != z77Var.d1()) {
                         arrayList.clear();
                     }
-                    arrayList.add(a87Var);
-                    gl6Var.k(j3, arrayList);
+                    arrayList.add(z77Var);
+                    fl6Var.k(j3, arrayList);
                     TLRPC.Dialog dialog4 = fg7Var2.q2;
                     if (dialog4.last_message_date == 0) {
-                        dialog4.last_message_date = a87Var.k.date;
+                        dialog4.last_message_date = z77Var.k.date;
                     }
                     fg7Var2.j4.c(j3);
                 }
@@ -875,9 +875,9 @@ public final /* synthetic */ class md7 implements Runnable {
                             r30Var.k.execute(new f30(r30Var, p30Var, length, j5, (byte) 2));
                             r30Var.C = new w20(p30Var.b, j5, bArr2);
                             r30Var.s(8);
-                            u07 u07Var = r30Var.f;
+                            t07 t07Var = r30Var.f;
                             w20 w20Var = r30Var.C;
-                            MediaController mediaController = ((yq6) u07Var.b).a;
+                            MediaController mediaController = ((xq6) t07Var.b).a;
                             ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
                             mediaController.p(w20Var);
                             r30Var.c();
@@ -893,8 +893,8 @@ public final /* synthetic */ class md7 implements Runnable {
                 ArrayList arrayList2 = (ArrayList) this.d;
                 pz0 pz0Var = (pz0) this.e;
                 long j6 = this.c;
-                if (arrayList2 != null && (fg9Var = u01Var.f) != null && (fw9Var = ((lw9) fg9Var.b).d) != null) {
-                    fw9Var.onStreamChannels(arrayList2);
+                if (arrayList2 != null && (tj9Var = u01Var.f) != null && (gw9Var = ((mw9) tj9Var.b).d) != null) {
+                    gw9Var.onStreamChannels(arrayList2);
                 }
                 pz0Var.a(j6);
                 return;
@@ -905,32 +905,32 @@ public final /* synthetic */ class md7 implements Runnable {
                 j22 j22Var = (j22) this.b;
                 long j7 = this.c;
                 ov1 ov1Var = (ov1) this.d;
-                ysb ysbVar = (ysb) this.e;
+                atb atbVar = (atb) this.e;
                 Context context = j22Var.getContext();
                 int i3 = j22Var.N2;
                 la7 la7Var = ov1Var.y5;
                 if (la7Var == null) {
                     la7Var = la7.a();
                 }
-                new ka7(context, i3, j7, la7Var, ov1Var, ysbVar, 0, new gy1((Object) j22Var, (Object) ov1Var, (byte) 2)).show();
+                new ka7(context, i3, j7, la7Var, ov1Var, atbVar, 0, new gy1((Object) j22Var, (Object) ov1Var, (byte) 2)).show();
                 return;
             case 6:
                 id2 id2Var = (id2) this.b;
-                a87 a87Var2 = (a87) this.d;
+                z77 z77Var2 = (z77) this.d;
                 long j8 = this.c;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.e;
-                boolean g3 = a87Var2.g3();
+                boolean g3 = z77Var2.g3();
                 ov1 ov1Var2 = id2Var.a;
-                obb.a(ov1Var2.getCurrentAccount(), j8, a87Var2, storyItem);
+                qbb.a(ov1Var2.getCurrentAccount(), j8, z77Var2, storyItem);
                 ArrayList arrayList3 = new ArrayList();
-                a87Var2.M1 = true;
-                arrayList3.add(a87Var2);
+                z77Var2.M1 = true;
+                arrayList3.add(z77Var2);
                 ov1Var2.getMessagesStorage().a.c(new kb2(id2Var, arrayList3, b4));
-                if (!g3 && a87Var2.g3() && a87Var2.D == 24) {
-                    ov1Var2.Zc(arrayList3, true);
+                if (!g3 && z77Var2.g3() && z77Var2.D == 24) {
+                    ov1Var2.ad(arrayList3, true);
                     return;
                 } else {
-                    ov1Var2.Zc(arrayList3, false);
+                    ov1Var2.ad(arrayList3, false);
                     return;
                 }
             case 7:
@@ -941,7 +941,7 @@ public final /* synthetic */ class md7 implements Runnable {
                 int i4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 if (lf7Var != null) {
                     LongSparseIntArray longSparseIntArray2 = lf7Var.j;
-                    if (yk3Var.G3(dialog5)) {
+                    if (yk3Var.H3(dialog5)) {
                         int size = longSparseIntArray2.size();
                         for (int i5 = 0; i5 < size; i5++) {
                             i4 = Math.min(i4, longSparseIntArray2.valueAt(i5));
@@ -951,14 +951,14 @@ public final /* synthetic */ class md7 implements Runnable {
                 }
                 int i6 = i4;
                 TLRPC.EncryptedChat a1 = bh3.B(j9) ? yk3Var.getMessagesController().a1(Integer.valueOf((int) (4294967295L & j9))) : null;
-                UndoView v3 = yk3Var.v3();
-                if (v3 != null) {
-                    if (yk3Var.G3(dialog5)) {
-                        yk3Var.K4(j9, false, lf7Var, i6, true);
-                        v3.k(0L, 79, 1, 1600, null, null);
+                UndoView w3 = yk3Var.w3();
+                if (w3 != null) {
+                    if (yk3Var.H3(dialog5)) {
+                        yk3Var.L4(j9, false, lf7Var, i6, true);
+                        w3.k(0L, 79, 1, 1600, null, null);
                     } else {
-                        yk3Var.K4(j9, true, lf7Var, i6, true);
-                        v3.k(0L, 78, 1, 1600, null, null);
+                        yk3Var.L4(j9, true, lf7Var, i6, true);
+                        w3.k(0L, 78, 1, 1600, null, null);
                         if (lf7Var != null) {
                             ArrayList arrayList4 = lf7Var.h;
                             if (a1 != null) {
@@ -971,10 +971,10 @@ public final /* synthetic */ class md7 implements Runnable {
                         }
                     }
                     if (lf7Var != null) {
-                        mh4.y0(lf7Var, lf7Var.g, lf7Var.b, lf7Var.c, lf7Var.n, lf7Var.m, lf7Var.h, lf7Var.i, lf7Var.j, false, false, true, true, false, yk3Var, null);
+                        lh4.z0(lf7Var, lf7Var.g, lf7Var.b, lf7Var.c, lf7Var.n, lf7Var.m, lf7Var.h, lf7Var.i, lf7Var.j, false, false, true, true, false, yk3Var, null);
                     }
                     yk3Var.getMessagesController().x4(yk3Var.Y2, 0L, null);
-                    yk3Var.o5(true);
+                    yk3Var.p5(true);
                     if (yk3Var.f0 != null) {
                         int i7 = 0;
                         while (true) {
@@ -986,7 +986,7 @@ public final /* synthetic */ class md7 implements Runnable {
                         }
                     }
                     int i8 = fg7.s5;
-                    yk3Var.F5(196608, true);
+                    yk3Var.G5(196608, true);
                     return;
                 }
                 return;
@@ -1073,27 +1073,27 @@ public final /* synthetic */ class md7 implements Runnable {
                                 b = 0;
                             }
                         } else {
-                            s55Var = new s55(bArr3);
+                            r55Var = new r55(bArr3);
                             try {
                                 Arrays.fill(bArr3, (byte) 0);
-                                byte[] secretPhraseToPublicKey = WalletEngine2.secretPhraseToPublicKey(s55Var);
+                                byte[] secretPhraseToPublicKey = WalletEngine2.secretPhraseToPublicKey(r55Var);
                                 TL_wallet.WalletState walletState = cVar.e;
                                 byte[] bArr8 = walletState instanceof TL_wallet.TL_walletState ? ((TL_wallet.TL_walletState) walletState).public_key : null;
                                 if (secretPhraseToPublicKey != null && bArr8 != null && Arrays.equals(secretPhraseToPublicKey, bArr8)) {
                                     Arrays.fill(bArr3, (byte) 0);
                                     c.S("getSecretPhrase, received the phrase!");
-                                    pVar.a(s55Var, null);
+                                    pVar.a(r55Var, null);
                                     return;
                                 }
                                 c.m("getSecretPhrase: mnemonic public key doesn't match one from server: server=" + Utilities.f(bArr8) + " derived=" + Utilities.f(secretPhraseToPublicKey));
-                                s55Var.close();
+                                r55Var.close();
                                 pVar.a(null, "WALLET_WORDS_DONT_MATCH");
                                 b = 0;
                             } catch (Throwable th3) {
                                 th = th3;
-                                if (s55Var != null) {
+                                if (r55Var != null) {
                                     try {
-                                        s55Var.close();
+                                        r55Var.close();
                                     } finally {
                                         if (bArr3 != null) {
                                             Arrays.fill(bArr3, (byte) 0);
@@ -1111,37 +1111,37 @@ public final /* synthetic */ class md7 implements Runnable {
                         }
                     } catch (Throwable th4) {
                         th = th4;
-                        s55Var = null;
+                        r55Var = null;
                     }
                 }
                 Arrays.fill(bArr3, b);
                 return;
             case 9:
-                j65 j65Var = (j65) this.b;
-                shc shcVar2 = (shc) this.d;
+                i65 i65Var = (i65) this.b;
+                vhc vhcVar2 = (vhc) this.d;
                 long j11 = this.c;
                 String str = (String) this.e;
-                if (shcVar2 != null) {
-                    if (j11 != j65Var.l()) {
+                if (vhcVar2 != null) {
+                    if (j11 != i65Var.l()) {
                         str = "STORAGE_CANCELED";
                     }
-                    shcVar2.a(str);
+                    vhcVar2.a(str);
                     return;
                 }
                 return;
             case 10:
-                j65 j65Var2 = (j65) this.b;
-                s55 s55Var2 = (s55) this.e;
+                i65 i65Var2 = (i65) this.b;
+                r55 r55Var2 = (r55) this.e;
                 try {
-                    new s9c((Object) j65Var2, this.d, this.c, (byte) 4).a(s55Var2);
-                    if (s55Var2 != null) {
+                    new v9c((Object) i65Var2, this.d, this.c, (byte) 4).a(r55Var2);
+                    if (r55Var2 != null) {
                         return;
                     } else {
                         return;
                     }
                 } finally {
-                    if (s55Var2 != null) {
-                        s55Var2.close();
+                    if (r55Var2 != null) {
+                        r55Var2.close();
                     }
                 }
             case 11:
@@ -1155,9 +1155,9 @@ public final /* synthetic */ class md7 implements Runnable {
                 }
                 yd2Var.a(j12);
                 jc5Var.y0(true);
-                sg5 sg5Var = jc5Var.u3;
-                if (sg5Var != null) {
-                    sg5Var.dismiss();
+                rg5 rg5Var = jc5Var.u3;
+                if (rg5Var != null) {
+                    rg5Var.dismiss();
                 }
                 try {
                     hdVarArr[0].dismiss();
@@ -1170,20 +1170,20 @@ public final /* synthetic */ class md7 implements Runnable {
                 TLObject tLObject = (TLObject) this.d;
                 fg7 fg7Var3 = (fg7) this.b;
                 long j13 = this.c;
-                vv5 vv5Var = (vv5) this.e;
+                uv5 uv5Var = (uv5) this.e;
                 String str2 = LaunchActivity.C1;
                 if (!(tLObject instanceof TL_stories.TL_stories_peerStories)) {
-                    vv5Var.run();
+                    uv5Var.run();
                     return;
                 }
                 TL_stories.TL_stories_peerStories tL_stories_peerStories = (TL_stories.TL_stories_peerStories) tLObject;
                 fg7Var3.j4(tL_stories_peerStories.users, false);
                 fg7Var3.O1().c0(j13, tL_stories_peerStories.stories);
-                vv5Var.run();
+                uv5Var.run();
                 return;
             case 13:
-                x46 x46Var = (x46) this.b;
-                LaunchActivity launchActivity = x46Var.h;
+                w46 w46Var = (w46) this.b;
+                LaunchActivity launchActivity = w46Var.h;
                 String str3 = (String) this.d;
                 long j14 = this.c;
                 e eVar = (e) this.e;
@@ -1194,13 +1194,13 @@ public final /* synthetic */ class md7 implements Runnable {
                     if (fg7.s1(i11).g1(j15, false, null) != null) {
                         TLRPC.Chat M02 = fg7.s1(i11).M0(Long.valueOf(j15));
                         fg7.s1(i11).j1(j14);
-                        dqc.l(M02, null, false, Boolean.valueOf(!r1.b.rtmp_stream), launchActivity, eVar, a);
+                        gqc.l(M02, null, false, Boolean.valueOf(!r1.b.rtmp_stream), launchActivity, eVar, a);
                         return;
                     }
                     TLRPC.ChatFull N0 = fg7.s1(i11).N0(j15);
                     if (N0 != null) {
                         if (N0.call != null) {
-                            fg7.s1(i11).g1(j15, true, new w46(x46Var, a, j14, eVar, (byte) 0));
+                            fg7.s1(i11).g1(j15, true, new v46(w46Var, a, j14, eVar, (byte) 0));
                             return;
                         } else {
                             if (eVar.getParentActivity() != null) {
@@ -1214,12 +1214,12 @@ public final /* synthetic */ class md7 implements Runnable {
                 }
                 return;
             case 14:
-                ov6 ov6Var = (ov6) this.b;
-                sxb sxbVar = (sxb) this.d;
+                nv6 nv6Var = (nv6) this.b;
+                uxb uxbVar = (uxb) this.d;
                 long j16 = this.c;
                 ArrayList arrayList5 = (ArrayList) this.e;
-                txb.a(sxbVar);
-                ov6Var.getNotificationCenter().k(56, Long.valueOf(j16), arrayList5, null);
+                vxb.a(uxbVar);
+                nv6Var.getNotificationCenter().k(56, Long.valueOf(j16), arrayList5, null);
                 return;
             case 15:
                 a();
@@ -1237,13 +1237,13 @@ public final /* synthetic */ class md7 implements Runnable {
                 } else {
                     c = 0;
                 }
-                nr7 notificationCenter = fg7Var4.getNotificationCenter();
+                or7 notificationCenter = fg7Var4.getNotificationCenter();
                 Long valueOf = Long.valueOf(j17);
                 Long valueOf2 = Long.valueOf(tL_channels_channelParticipant.participant.inviter_id);
                 Object[] objArr = new Object[2];
                 objArr[c] = valueOf;
                 objArr[1] = valueOf2;
-                notificationCenter.k(nr7.t1, objArr);
+                notificationCenter.k(or7.t1, objArr);
                 return;
             case 17:
                 b();
@@ -1282,7 +1282,7 @@ public final /* synthetic */ class md7 implements Runnable {
                 m();
                 return;
             default:
-                r59 r59Var = (r59) this.b;
+                t59 t59Var = (t59) this.b;
                 vi7 vi7Var = (vi7) this.d;
                 long j18 = this.c;
                 Runnable runnable = (Runnable) this.e;
@@ -1296,22 +1296,22 @@ public final /* synthetic */ class md7 implements Runnable {
                         try {
                             try {
                                 try {
-                                    q59 q59Var = new q59();
-                                    q59Var.a = queryFinalized.intValue(0);
-                                    q59Var.b = queryFinalized.stringValue(1);
-                                    q59Var.c = queryFinalized.intValue(2);
-                                    q59Var.f = queryFinalized.intValue(3);
-                                    arrayList7.add(q59Var);
+                                    s59 s59Var = new s59();
+                                    s59Var.a = queryFinalized.intValue(0);
+                                    s59Var.b = queryFinalized.stringValue(1);
+                                    s59Var.c = queryFinalized.intValue(2);
+                                    s59Var.f = queryFinalized.intValue(3);
+                                    arrayList7.add(s59Var);
                                 } catch (Exception e) {
                                     e = e;
                                     sQLiteCursor = queryFinalized;
                                     z = true;
                                     try {
-                                        ae4.g(e, z);
+                                        zd4.g(e, z);
                                         if (sQLiteCursor != null) {
                                             sQLiteCursor.dispose();
                                         }
-                                        gl.d3(new it7(r59Var, arrayList8, arrayList9, arrayList7, runnable, (byte) 17));
+                                        gl.d3(new jt7(t59Var, arrayList8, arrayList9, arrayList7, runnable, (byte) 17));
                                         return;
                                     } catch (Throwable th5) {
                                         th = th5;
@@ -1336,13 +1336,13 @@ public final /* synthetic */ class md7 implements Runnable {
                     int i12 = 0;
                     while (i12 < arrayList7.size()) {
                         try {
-                            q59 q59Var2 = (q59) arrayList7.get(i12);
+                            s59 s59Var2 = (s59) arrayList7.get(i12);
                             boolean z3 = z2;
                             sQLiteCursor2 = queryFinalized;
                             int i13 = i12;
                             try {
                                 Object[] objArr2 = new Object[1];
-                                objArr2[z3 ? 1 : 0] = Integer.valueOf(q59Var2.a);
+                                objArr2[z3 ? 1 : 0] = Integer.valueOf(s59Var2.a);
                                 queryFinalized = sQLiteDatabase2.queryFinalized("SELECT data, send_state, mid, date, topic_id, ttl FROM quick_replies_messages WHERE topic_id = ? ORDER BY mid ASC", objArr2);
                                 if (!queryFinalized.next() || (byteBufferValue = queryFinalized.byteBufferValue(z3 ? 1 : 0)) == null) {
                                     sQLiteDatabase = sQLiteDatabase2;
@@ -1360,11 +1360,11 @@ public final /* synthetic */ class md7 implements Runnable {
                                     TLdeserialize.ttl = queryFinalized.intValue(5);
                                     vi7.d(TLdeserialize, arrayList10, arrayList11, null);
                                     j = j18;
-                                    a87 a87Var3 = new a87(r59Var.a, TLdeserialize, false, true);
-                                    q59Var2.e = a87Var3;
-                                    q59Var2.d = TLdeserialize.id;
-                                    a87Var3.r0(false);
-                                    q59Var2.e.l(q59Var2.a, q59Var2.b);
+                                    z77 z77Var3 = new z77(t59Var.a, TLdeserialize, false, true);
+                                    s59Var2.e = z77Var3;
+                                    s59Var2.d = TLdeserialize.id;
+                                    z77Var3.r0(false);
+                                    s59Var2.e.l(s59Var2.a, s59Var2.b);
                                 }
                                 queryFinalized.dispose();
                                 i12 = i13 + 1;
@@ -1375,10 +1375,10 @@ public final /* synthetic */ class md7 implements Runnable {
                                 e = e3;
                                 sQLiteCursor = sQLiteCursor2;
                                 z = true;
-                                ae4.g(e, z);
+                                zd4.g(e, z);
                                 if (sQLiteCursor != null) {
                                 }
-                                gl.d3(new it7(r59Var, arrayList8, arrayList9, arrayList7, runnable, (byte) 17));
+                                gl.d3(new jt7(t59Var, arrayList8, arrayList9, arrayList7, runnable, (byte) 17));
                                 return;
                             } catch (Throwable th7) {
                                 th = th7;
@@ -1411,7 +1411,7 @@ public final /* synthetic */ class md7 implements Runnable {
                     th = th9;
                     sQLiteCursor = null;
                 }
-                gl.d3(new it7(r59Var, arrayList8, arrayList9, arrayList7, runnable, (byte) 17));
+                gl.d3(new jt7(t59Var, arrayList8, arrayList9, arrayList7, runnable, (byte) 17));
                 return;
         }
     }
@@ -1440,11 +1440,11 @@ public final /* synthetic */ class md7 implements Runnable {
         this.c = j;
     }
 
-    public /* synthetic */ md7(TLObject tLObject, fg7 fg7Var, long j, vv5 vv5Var) {
+    public /* synthetic */ md7(TLObject tLObject, fg7 fg7Var, long j, uv5 uv5Var) {
         this.a = (byte) 12;
         this.d = tLObject;
         this.b = fg7Var;
         this.c = j;
-        this.e = vv5Var;
+        this.e = uv5Var;
     }
 }

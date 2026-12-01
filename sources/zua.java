@@ -1,81 +1,49 @@
 // default package
 
-import android.graphics.Color;
+import android.graphics.PointF;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zua {
-    public final String a;
-    public final int b;
-    public final Integer c;
-    public final Integer d;
-    public final float e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public final int j;
+    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
+    public static final Pattern b;
+    public static final Pattern c;
+    public static final Pattern d;
 
-    public zua(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = num;
-        this.d = num2;
-        this.e = f;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
-        this.j = i2;
+    static {
+        String str = mhc.a;
+        Locale locale = Locale.US;
+        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        d = Pattern.compile("\\\\an(\\d+)");
     }
 
-    public static int a(String str) {
-        boolean z;
-        try {
-            int parseInt = Integer.parseInt(str.trim());
-            switch (parseInt) {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                    z = true;
-                    break;
-                default:
-                    z = false;
-                    break;
+    public static PointF a(String str) {
+        String group;
+        String group2;
+        Matcher matcher = b.matcher(str);
+        Matcher matcher2 = c.matcher(str);
+        boolean find = matcher.find();
+        boolean find2 = matcher2.find();
+        if (find) {
+            if (find2) {
+                bld.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
             }
-            if (z) {
-                return parseInt;
+            group = matcher.group(1);
+            group2 = matcher.group(2);
+        } else {
+            if (!find2) {
+                return null;
             }
-        } catch (NumberFormatException unused) {
+            group = matcher2.group(1);
+            group2 = matcher2.group(2);
         }
-        pp1.s("Ignoring unknown alignment: ", str, "SsaStyle");
-        return -1;
-    }
-
-    public static boolean b(String str) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            return parseInt == 1 || parseInt == -1;
-        } catch (NumberFormatException e) {
-            ald.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
-            return false;
-        }
-    }
-
-    public static Integer c(String str) {
-        try {
-            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
-            x1f.f(parseLong <= 4294967295L);
-            return Integer.valueOf(Color.argb(vve.b(((parseLong >> 24) & 255) ^ 255), vve.b(parseLong & 255), vve.b((parseLong >> 8) & 255), vve.b((parseLong >> 16) & 255)));
-        } catch (IllegalArgumentException e) {
-            ald.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
-            return null;
-        }
+        group.getClass();
+        float parseFloat = Float.parseFloat(group.trim());
+        group2.getClass();
+        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

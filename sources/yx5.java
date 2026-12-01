@@ -1,25 +1,7 @@
 // default package
 
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class yx5 extends ws5 {
-    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
-
-    @Override // ws5
-    public final fm6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        zx5 zx5Var = new zx5();
-        zx5Var.g = et2.m(2, 2, a);
-        return zx5Var;
-    }
-
-    @Override // ws5
-    public final char c() {
-        return '$';
-    }
+public final class yx5 extends m63 {
+    public String g;
 }

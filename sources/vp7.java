@@ -1,23 +1,29 @@
 // default package
 
-import android.content.Context;
 import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class vp7 extends ub4 {
-    public final /* synthetic */ int F;
-    public final /* synthetic */ mn0 G;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vp7(mn0 mn0Var, Context context, cq7 cq7Var, ysb ysbVar, zh7 zh7Var, int i) {
-        super(context, cq7Var, ysbVar, zh7Var);
-        this.G = mn0Var;
-        this.F = i;
+public final class vp7 extends fi4 {
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // ub4, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !((gq7) this.G.c).y0(this.F) && super.onInterceptTouchEvent(motionEvent);
+    @Override // fi4, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (gl.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < getTabsCount()) {
+            i4 = nm9.v(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (bi4) this.h.get(i3)).a(false), i4);
+            i3++;
+        }
+        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
+        setExtraTabWidth(round);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
     }
 }

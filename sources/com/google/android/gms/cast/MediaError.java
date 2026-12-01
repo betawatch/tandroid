@@ -6,10 +6,10 @@ import com.google.android.gms.common.internal.ReflectedParcelable;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class MediaError extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<MediaError> CREATOR = new ujd(28);
+    public static final Parcelable.Creator<MediaError> CREATOR = new vjd(28);
     public final String a;
     public final long b;
     public final Integer c;
@@ -33,13 +33,13 @@ public class MediaError extends c4 implements ReflectedParcelable {
     public final void writeToParcel(Parcel parcel, int i) {
         JSONObject jSONObject = this.f;
         this.e = jSONObject == null ? null : jSONObject.toString();
-        int r = x3f.r(parcel, 20293);
-        x3f.l(parcel, 2, this.a);
-        x3f.q(parcel, 3, 8);
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 2, this.a);
+        y3f.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        x3f.i(parcel, 4, this.c);
-        x3f.l(parcel, 5, this.d);
-        x3f.l(parcel, 6, this.e);
-        x3f.s(parcel, r);
+        y3f.i(parcel, 4, this.c);
+        y3f.l(parcel, 5, this.d);
+        y3f.l(parcel, 6, this.e);
+        y3f.s(parcel, r);
     }
 }

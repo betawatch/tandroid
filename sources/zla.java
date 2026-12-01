@@ -2,7 +2,7 @@
 
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class zla extends xo {
     public final /* synthetic */ byte c;
@@ -25,36 +25,36 @@ public final class zla extends xo {
         switch (b) {
             case 0:
                 zma zmaVar = (zma) obj;
-                bc9 adapter = zmaVar.n.getAdapter();
-                eoa eoaVar = (eoa) viewGroup;
-                yna ynaVar = eoaVar.L;
-                if (adapter == ynaVar) {
-                    if (ynaVar.d(i) == 2) {
+                cc9 adapter = zmaVar.n.getAdapter();
+                foa foaVar = (foa) viewGroup;
+                zna znaVar = foaVar.L;
+                if (adapter == znaVar) {
+                    if (znaVar.d(i) == 2) {
                         return zmaVar.r.J;
                     }
                     return 1;
                 }
-                if (eoaVar.y1(adapter) == -1) {
+                if (foaVar.y1(adapter) == -1) {
                     return 1;
                 }
-                ((boa) adapter).getClass();
+                ((coa) adapter).getClass();
                 return 1;
             case 1:
-                rec recVar = (rec) obj;
-                oec oecVar = ((tec) viewGroup).g3;
-                if (oecVar == null) {
-                    return recVar.J;
+                tec tecVar = (tec) obj;
+                qec qecVar = ((vec) viewGroup).g3;
+                if (qecVar == null) {
+                    return tecVar.J;
                 }
-                fdc G = oecVar.G(i);
-                return (G == null || (i2 = G.v) == -1) ? recVar.J : i2;
+                hdc G = qecVar.G(i);
+                return (G == null || (i2 = G.v) == -1) ? tecVar.J : i2;
             default:
-                rec recVar2 = (rec) obj;
-                oec oecVar2 = ((tec) viewGroup).g3;
-                if (oecVar2 == null) {
-                    return recVar2.J;
+                tec tecVar2 = (tec) obj;
+                qec qecVar2 = ((vec) viewGroup).g3;
+                if (qecVar2 == null) {
+                    return tecVar2.J;
                 }
-                fdc G2 = oecVar2.G(i);
-                return (G2 == null || (i3 = G2.v) == -1) ? recVar2.J : i3;
+                hdc G2 = qecVar2.G(i);
+                return (G2 == null || (i3 = G2.v) == -1) ? tecVar2.J : i3;
         }
     }
 }

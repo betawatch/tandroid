@@ -1,8 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class nda extends j4f {
-    public static final nda b = new nda();
-    public static final nda c = new nda();
+public final class nda implements mda, j81 {
+    public final mda a;
+    public final String b;
+    public final Set c;
+
+    public nda(mda mdaVar) {
+        Set set;
+        mdaVar.getClass();
+        this.a = mdaVar;
+        this.b = mdaVar.a() + '?';
+        if (mdaVar instanceof j81) {
+            set = ((j81) mdaVar).b();
+        } else {
+            HashSet hashSet = new HashSet(mdaVar.f());
+            int f = mdaVar.f();
+            for (int i = 0; i < f; i++) {
+                hashSet.add(mdaVar.g(i));
+            }
+            set = hashSet;
+        }
+        this.c = set;
+    }
+
+    @Override // mda
+    public final String a() {
+        return this.b;
+    }
+
+    @Override // j81
+    public final Set b() {
+        return this.c;
+    }
+
+    @Override // mda
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // mda
+    public final int d(String str) {
+        str.getClass();
+        return this.a.d(str);
+    }
+
+    @Override // mda
+    public final k4f e() {
+        return this.a.e();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof nda) {
+            return uu5.a(this.a, ((nda) obj).a);
+        }
+        return false;
+    }
+
+    @Override // mda
+    public final int f() {
+        return this.a.f();
+    }
+
+    @Override // mda
+    public final String g(int i) {
+        return this.a.g(i);
+    }
+
+    @Override // mda
+    public final List getAnnotations() {
+        return this.a.getAnnotations();
+    }
+
+    @Override // mda
+    public final List h(int i) {
+        return this.a.h(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
+    }
+
+    @Override // mda
+    public final mda i(int i) {
+        return this.a.i(i);
+    }
+
+    @Override // mda
+    public final boolean isInline() {
+        return this.a.isInline();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append('?');
+        return sb.toString();
+    }
 }

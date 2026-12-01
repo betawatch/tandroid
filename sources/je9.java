@@ -1,98 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class je9 extends bs5 {
-    public static final Object[] r;
-    public static final je9 s;
-    public final transient Object[] d;
-    public final transient int e;
-    public final transient Object[] f;
-    public final transient int h;
-    public final transient int n;
+public final class je9 extends yr5 {
+    public static final je9 n;
+    public final transient ev7 e;
+    public final transient int f;
+    public transient xr5 h;
 
     static {
-        Object[] objArr = new Object[0];
-        r = objArr;
-        s = new je9(0, 0, 0, objArr, objArr);
+        ev7 ev7Var = new ev7();
+        ev7Var.d(3);
+        n = new je9(ev7Var);
     }
 
-    public je9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        this.d = objArr;
-        this.e = i;
-        this.f = objArr2;
-        this.h = i2;
-        this.n = i3;
-    }
-
-    @Override // jr5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.f;
-            if (objArr.length != 0) {
-                int b = aue.b(obj);
-                while (true) {
-                    int i = b & this.h;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
-                    }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    b = i + 1;
-                }
+    public je9(ev7 ev7Var) {
+        this.e = ev7Var;
+        long j = 0;
+        int i = 0;
+        while (true) {
+            int i2 = ev7Var.c;
+            if (i >= i2) {
+                this.f = wve.d(j);
+                return;
+            } else {
+                y1f.j(i, i2);
+                j += ev7Var.b[i];
+                i++;
             }
         }
-        return false;
     }
 
-    @Override // bs5, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.e;
-    }
-
-    @Override // jr5
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.d;
-        int i2 = this.n;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override // jr5
-    public final Object[] j() {
-        return this.d;
-    }
-
-    @Override // jr5
-    public final int k() {
-        return this.n;
-    }
-
-    @Override // jr5
-    public final int l() {
-        return 0;
-    }
-
-    @Override // jr5
+    @Override // ir5
     public final boolean m() {
-        return false;
+        throw null;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final yec iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override // bs5
-    public final pr5 r() {
-        return pr5.o(this.n, this.d);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection
     public final int size() {
-        return this.n;
+        return this.f;
     }
 }

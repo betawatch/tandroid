@@ -8,14 +8,14 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class si3 implements Runnable {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ long c;
     public final /* synthetic */ boolean d;
-    public final /* synthetic */ jr7 e;
+    public final /* synthetic */ kr7 e;
     public final /* synthetic */ TLObject f;
     public final /* synthetic */ TLObject h;
 
@@ -33,10 +33,10 @@ public final /* synthetic */ class si3 implements Runnable {
         byte b = this.a;
         TLObject tLObject = this.h;
         TLObject tLObject2 = this.f;
-        jr7 jr7Var = this.e;
+        kr7 kr7Var = this.e;
         switch (b) {
             case 0:
-                yk3 yk3Var = (yk3) jr7Var;
+                yk3 yk3Var = (yk3) kr7Var;
                 TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
                 TLRPC.User user = (TLRPC.User) tLObject;
                 long j = this.c;
@@ -54,36 +54,36 @@ public final /* synthetic */ class si3 implements Runnable {
                 yk3Var.getMessagesController().H(yk3Var.Y2);
                 break;
             default:
-                ugb ugbVar = (ugb) jr7Var;
+                vgb vgbVar = (vgb) kr7Var;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject2;
                 TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) tLObject;
                 boolean z2 = this.b;
                 long j2 = this.c;
                 if (!z2) {
-                    dd6.N = dd6.g(ugbVar.b, ugbVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
+                    cd6.N = cd6.g(vgbVar.b, vgbVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
                 }
-                pgb pgbVar = ugbVar.G;
-                if (pgbVar != null) {
-                    pgbVar.f(false);
+                qgb qgbVar = vgbVar.G;
+                if (qgbVar != null) {
+                    qgbVar.f(false);
                 }
-                ugbVar.G = null;
-                ugbVar.K = false;
-                RectF rectF = ugbVar.I;
+                vgbVar.G = null;
+                vgbVar.K = false;
+                RectF rectF = vgbVar.I;
                 Point point = gl.q;
                 rectF.set(0.0f, 0.0f, point.x, point.y);
-                ugbVar.H = gl.M(8.0f);
-                ugbVar.p(true);
+                vgbVar.H = gl.M(8.0f);
+                vgbVar.p(true);
                 e S = LaunchActivity.S();
                 storyItem.dialogId = j2;
                 storyItem.justUploaded = true;
-                S.getOrCreateStoryViewer().J(ugbVar.b, storyItem, null);
-                nr7.f(ugbVar.c).k(nr7.F2, Long.valueOf(inputGroupCall.id));
+                S.getOrCreateStoryViewer().J(vgbVar.b, storyItem, null);
+                or7.f(vgbVar.c).k(or7.F2, Long.valueOf(inputGroupCall.id));
                 break;
         }
     }
 
-    public /* synthetic */ si3(ugb ugbVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
-        this.e = ugbVar;
+    public /* synthetic */ si3(vgb vgbVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
+        this.e = vgbVar;
         this.b = z;
         this.f = storyItem;
         this.c = j;

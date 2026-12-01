@@ -1,54 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class s1f extends i1f {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class s1f implements hv7 {
+    public static final s1f a = new s1f();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // i1f
-    public final void a(wxe wxeVar, wxe wxeVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) raf.l(wxeVar2, j);
-        int size = list.size();
-        List list2 = (List) raf.l(wxeVar, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof n1f ? new y0f(size) : ((list2 instanceof g6f) && (list2 instanceof tze)) ? ((tze) list2).zza(size) : new ArrayList(size);
-            raf.d(j, wxeVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                raf.d(j, wxeVar, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof caf) {
-                caf cafVar = (caf) list2;
-                y0f y0fVar = new y0f(cafVar.a.size() + size);
-                y0fVar.addAll(cafVar);
-                raf.d(j, wxeVar, y0fVar);
-                arrayList = y0fVar;
-            } else if ((list2 instanceof g6f) && (list2 instanceof tze)) {
-                tze tzeVar = (tze) list2;
-                if (!tzeVar.zza()) {
-                    list2 = tzeVar.zza(list2.size() + size);
-                    raf.d(j, wxeVar, list2);
-                }
-            }
-            list2 = arrayList;
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
+    }
+
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        raf.d(j, wxeVar, list);
+        throw null;
     }
 }

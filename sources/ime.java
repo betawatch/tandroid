@@ -1,34 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum ime implements kye {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13),
-    G(14),
-    H(16);
+public final class ime implements hv7 {
+    public static final ime a = new ime();
+    public static final pc4 b = new pc4("maxMs", m00.n(psb.q(rsd.class, new lqd(1))));
+    public static final pc4 c = new pc4("minMs", m00.n(psb.q(rsd.class, new lqd(2))));
+    public static final pc4 d = new pc4("avgMs", m00.n(psb.q(rsd.class, new lqd(3))));
+    public static final pc4 e = new pc4("firstQuartileMs", m00.n(psb.q(rsd.class, new lqd(4))));
+    public static final pc4 f = new pc4("medianMs", m00.n(psb.q(rsd.class, new lqd(5))));
+    public static final pc4 g = new pc4("thirdQuartileMs", m00.n(psb.q(rsd.class, new lqd(6))));
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    ime(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + ime.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // t44
+    public final void a(Object obj, Object obj2) {
+        mdf mdfVar = (mdf) obj;
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.a(b, mdfVar.a);
+        iv7Var.a(c, mdfVar.b);
+        iv7Var.a(d, mdfVar.c);
+        iv7Var.a(e, mdfVar.d);
+        iv7Var.a(f, mdfVar.e);
+        iv7Var.a(g, mdfVar.f);
     }
 }

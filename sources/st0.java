@@ -4,7 +4,7 @@ import android.content.DialogInterface;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class st0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final /* synthetic */ class st0 implements DialogInterface.OnCancelListen
                 ConnectionsManager.getInstance(((wt0) obj).a).cancelRequest(i, true);
                 break;
             case 1:
-                ((jf1) obj).g0(i);
+                ((jf1) obj).h0(i);
                 break;
             case 2:
                 ((yu1) obj).a.getConnectionsManager().cancelRequest(i, true);
@@ -43,19 +43,19 @@ public final /* synthetic */ class st0 implements DialogInterface.OnCancelListen
                 ha2Var.getConnectionsManager().cancelRequest(i, true);
                 break;
             case 5:
-                ConnectionsManager.getInstance(((x24) ((u24) obj).c.b).G.d1).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((w24) ((t24) obj).c.b).G.d1).cancelRequest(i, true);
                 break;
             case 6:
                 ConnectionsManager.getInstance(((jc5) obj).j1.a).cancelRequest(i, true);
                 break;
             case 7:
-                ((bg6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((ag6) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             case 8:
-                ((q2a) obj).getConnectionsManager().cancelRequest(i, true);
+                ((r2a) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             default:
-                ((awb) obj).c0(i);
+                ((cwb) obj).d0(i);
                 break;
         }
     }

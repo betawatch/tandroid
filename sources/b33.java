@@ -7,35 +7,35 @@ import android.text.SpannableStringBuilder;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class b33 extends edc {
+public final class b33 extends gdc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        edc.h(new b33());
+        gdc.h(new b33());
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        fqb fqbVar = (fqb) view;
-        fqbVar.c(fdcVar.m, fdcVar.o, !fdcVar.j);
-        rua ruaVar = fqbVar.a;
-        if (fdcVar.m instanceof SpannableStringBuilder) {
-            ruaVar.setTextSize(1, 13.0f);
-            ruaVar.setTranslationY(gl.M(2.0f));
-            ruaVar.setTypeface(gl.o1("fonts/rmono.ttf"));
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        hqb hqbVar = (hqb) view;
+        hqbVar.c(hdcVar.m, hdcVar.o, !hdcVar.j);
+        sua suaVar = hqbVar.a;
+        if (hdcVar.m instanceof SpannableStringBuilder) {
+            suaVar.setTextSize(1, 13.0f);
+            suaVar.setTranslationY(gl.M(2.0f));
+            suaVar.setTypeface(gl.o1("fonts/rmono.ttf"));
         }
     }
 
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        fqb fqbVar = new fqb(ysbVar, context, true);
-        aub.h(ctb.d6, ysbVar, fqbVar);
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        hqb hqbVar = new hqb(atbVar, context, true);
+        cub.h(etb.d6, atbVar, hqbVar);
         Drawable mutate = context.getDrawable(R.drawable.msg_copy).mutate();
-        aub.x(fqbVar, mutate, ctb.L6, ysbVar, PorterDuff.Mode.MULTIPLY);
-        fqbVar.setImage(mutate);
-        fqbVar.setImageClickListener(new fc1(this, context, fqbVar));
-        return fqbVar;
+        cub.x(hqbVar, mutate, etb.L6, atbVar, PorterDuff.Mode.MULTIPLY);
+        hqbVar.setImage(mutate);
+        hqbVar.setImageClickListener(new fc1(this, context, hqbVar));
+        return hqbVar;
     }
 }

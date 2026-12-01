@@ -1,230 +1,76 @@
 // default package
 
-import j$.util.List;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.io.Serializable;
 import java.util.Collection;
-import java.util.Comparator;
 import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class pr5 extends jr5 implements List, RandomAccess, j$.util.List {
-    public static final nr5 b = new nr5(ce9.e, 0);
+public class pr5 extends tg0 implements Serializable {
+    public final transient ie9 e;
+    public final transient int f;
 
-    public static ce9 o(int i, Object[] objArr) {
-        return i == 0 ? ce9.e : new ce9(i, objArr);
+    public pr5(ie9 ie9Var, int i) {
+        this.e = ie9Var;
+        this.f = i;
     }
 
-    public static mr5 p() {
-        return new mr5(4);
+    @Override // r3
+    public final boolean c(Object obj) {
+        return obj != null && super.c(obj);
     }
 
-    public static pr5 q(Collection collection) {
-        if (!(collection instanceof jr5)) {
-            Object[] array = collection.toArray();
-            n0f.a(array.length, array);
-            return o(array.length, array);
+    @Override // r3
+    public final Collection e() {
+        return new ur5(this);
+    }
+
+    @Override // r3
+    public final Collection g() {
+        return (ir5) super.g();
+    }
+
+    @Override // r3
+    public final Iterator h() {
+        return new tr5(this);
+    }
+
+    @Override // r3
+    public final Collection i(Object obj) {
+        or5 or5Var = (or5) this.e.get(obj);
+        if (or5Var != null) {
+            return or5Var;
         }
-        pr5 h = ((jr5) collection).h();
-        if (!h.m()) {
-            return h;
+        mr5 mr5Var = or5.b;
+        return de9.e;
+    }
+
+    @Override // r3
+    public final Set j() {
+        ie9 ie9Var = this.e;
+        as5 as5Var = ie9Var.b;
+        if (as5Var != null) {
+            return as5Var;
         }
-        Object[] array2 = h.toArray(jr5.a);
-        return o(array2.length, array2);
+        ge9 d = ie9Var.d();
+        ie9Var.b = d;
+        return d;
     }
 
-    public static ce9 r(Object[] objArr) {
-        if (objArr.length == 0) {
-            return ce9.e;
-        }
-        Object[] objArr2 = (Object[]) objArr.clone();
-        n0f.a(objArr2.length, objArr2);
-        return o(objArr2.length, objArr2);
-    }
-
-    public static ce9 t(Long l, Long l2, Long l3, Long l4, Long l5) {
-        Object[] objArr = {l, l2, l3, l4, l5};
-        n0f.a(5, objArr);
-        return o(5, objArr);
-    }
-
-    public static ce9 u(Object obj) {
-        Object[] objArr = {obj};
-        n0f.a(1, objArr);
-        return o(1, objArr);
-    }
-
-    public static ce9 v(Object obj, Object obj2) {
-        Object[] objArr = {obj, obj2};
-        n0f.a(2, objArr);
-        return o(2, objArr);
-    }
-
-    public static ce9 w(Comparator comparator, List list) {
-        List list2;
-        comparator.getClass();
-        if (list instanceof Collection) {
-            list2 = list;
-        } else {
-            Iterator it = list.iterator();
-            ArrayList arrayList = new ArrayList();
-            it.getClass();
-            while (it.hasNext()) {
-                arrayList.add(it.next());
-            }
-            list2 = arrayList;
-        }
-        Object[] array = list2.toArray();
-        n0f.a(array.length, array);
-        Arrays.sort(array, comparator);
-        return o(array.length, array);
-    }
-
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    @Override // r3
+    public final int l() {
+        return this.f;
     }
 
-    @Override // jr5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (!(list instanceof RandomAccess)) {
-                        Iterator it = iterator();
-                        Iterator it2 = list.iterator();
-                        while (it.hasNext()) {
-                            if (it2.hasNext() && p0f.a(it.next(), it2.next())) {
-                            }
-                        }
-                        return !it2.hasNext();
-                    }
-                    for (int i = 0; i < size; i++) {
-                        if (p0f.a(get(i), list.get(i))) {
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = ~(~(get(i2).hashCode() + (i * 31)));
-        }
-        return i;
-    }
-
-    @Override // jr5
-    public int i(int i, Object[] objArr) {
-        int size = size();
-        for (int i2 = 0; i2 < size; i2++) {
-            objArr[i + i2] = get(i2);
-        }
-        return i + size;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    public ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // jr5
-    /* renamed from: n */
-    public final yec iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: s, reason: merged with bridge method [inline-methods] */
-    public final nr5 listIterator(int i) {
-        x1f.m(i, size());
-        return isEmpty() ? b : new nr5(this, i);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: x, reason: merged with bridge method [inline-methods] */
-    public pr5 subList(int i, int i2) {
-        x1f.n(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? ce9.e : new or5(this, i, i3);
-    }
-
-    @Override // jr5
-    public final pr5 h() {
-        return this;
+    @Override // r3
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public sr5 a() {
+        return this.e;
     }
 }

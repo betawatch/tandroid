@@ -2,36 +2,36 @@
 
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n72 implements shc {
+public final /* synthetic */ class n72 implements vhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ shc b;
+    public final /* synthetic */ vhc b;
 
-    public /* synthetic */ n72(shc shcVar, byte b) {
+    public /* synthetic */ n72(vhc vhcVar, byte b) {
         this.a = b;
-        this.b = shcVar;
+        this.b = vhcVar;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         byte b = this.a;
-        shc shcVar = this.b;
+        vhc vhcVar = this.b;
         switch (b) {
             case 0:
-                shcVar.a(new tl8((String) obj));
+                vhcVar.a(new ul8((String) obj));
                 break;
             case 1:
-                q0d q0dVar = (q0d) obj;
-                if (q0dVar != null) {
-                    shcVar.a(q0dVar);
+                r0d r0dVar = (r0d) obj;
+                if (r0dVar != null) {
+                    vhcVar.a(r0dVar);
                     break;
                 }
                 break;
             case 2:
                 String str = (String) obj;
-                y75.m("disconnect session", str);
-                shcVar.a(str);
+                x75.m("disconnect session", str);
+                vhcVar.a(str);
                 break;
             case 3:
                 int[] iArr = (int[]) obj;
@@ -39,13 +39,13 @@ public final /* synthetic */ class n72 implements shc {
                 if (iArr.length >= 1 && iArr[0] == 0) {
                     z = true;
                 }
-                shcVar.a(Boolean.valueOf(z));
+                vhcVar.a(Boolean.valueOf(z));
                 break;
             case 4:
-                shcVar.a((TL_stars.StarGift) obj);
+                vhcVar.a((TL_stars.StarGift) obj);
                 break;
             default:
-                shcVar.a((Boolean) obj);
+                vhcVar.a((Boolean) obj);
                 break;
         }
     }

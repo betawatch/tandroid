@@ -1,74 +1,72 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d48 implements ed, nz2 {
+public final /* synthetic */ class d48 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j58 b;
+    public final /* synthetic */ l58 b;
 
-    public /* synthetic */ d48(j58 j58Var, byte b) {
+    public /* synthetic */ d48(l58 l58Var, byte b) {
         this.a = b;
-        this.b = j58Var;
+        this.b = l58Var;
     }
 
-    @Override // nz2
-    public final void l(kz2 kz2Var) {
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
         byte b = this.a;
-        j58 j58Var = this.b;
-        switch (b) {
-            case 2:
-                j58Var.Z[5].setText(kz2Var.a);
-                j58Var.s = kz2Var.d;
-                break;
-            default:
-                j58Var.Z[0].setText(kz2Var.a);
-                if (j58Var.V0.indexOf(kz2Var.a) != -1) {
-                    j58Var.a1 = true;
-                    String str = (String) j58Var.W0.get(kz2Var.a);
-                    j58Var.Z[1].setText(str);
-                    String str2 = (String) j58Var.Y0.get(str);
-                    j58Var.Z[2].setHintText(str2 != null ? str2.replace('X', (char) 8211) : null);
-                    j58Var.a1 = false;
-                }
-                gl.e3(new a48(j58Var, (byte) 3), 300L);
-                j58Var.Z[2].requestFocus();
-                EditTextBoldCursor editTextBoldCursor = j58Var.Z[2];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                break;
-        }
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        j58 j58Var = this.b;
+        byte b2 = 2;
+        byte b3 = 3;
+        l58 l58Var = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    j58Var.getParentActivity().startActivity(intent);
+                if (l58Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        oz2 oz2Var = new oz2(null, false);
+                        oz2Var.r = new wp6(l58Var, view, (byte) 14);
+                        l58Var.presentFragment(oz2Var);
+                    }
                     break;
-                } catch (Exception e) {
-                    ae4.g(e, true);
-                    return;
                 }
+                break;
             case 1:
-                j58Var.finishFragment();
+                if (l58Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(l58Var.getParentActivity());
+                        String M0 = ue6.M0(2131747183, null);
+                        hd hdVar = alertDialog$Builder.a;
+                        hdVar.S = M0;
+                        alertDialog$Builder.e(new CharSequence[]{ue6.M0(2131747225, null), ue6.M0(2131747286, null)}, new b30(l58Var, b3));
+                        alertDialog$Builder.j(ue6.M0(2131752562, null), null);
+                        l58Var.showDialog(hdVar);
+                    }
+                    break;
+                }
                 break;
             case 2:
-            case 3:
-            default:
-                j58Var.p1();
+                if (l58Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        oz2 oz2Var2 = new oz2(null, false);
+                        oz2Var2.r = new e48(l58Var, b2);
+                        l58Var.presentFragment(oz2Var2);
+                    }
+                    break;
+                }
                 break;
-            case 4:
-                j58Var.q1();
+            default:
+                if (l58Var.getParentActivity() != null) {
+                    if (motionEvent.getAction() == 1) {
+                        oz2 oz2Var3 = new oz2(null, false);
+                        oz2Var3.r = new e48(l58Var, b3);
+                        l58Var.presentFragment(oz2Var3);
+                    }
+                    break;
+                }
                 break;
         }
+        return true;
     }
 }

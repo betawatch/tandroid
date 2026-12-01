@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fc7 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -56,8 +56,8 @@ public final /* synthetic */ class fc7 implements Runnable {
                         TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
                         TLRPC.Photo photo = tL_photos_photo.photo;
                         userProfilePhoto.photo_id = photo.id;
-                        userProfilePhoto.photo_small = vd4.x(photo.sizes, nr7.f2, false, null, false).location;
-                        X1.photo.photo_big = vd4.x(tL_photos_photo.photo.sizes, 800, false, null, false).location;
+                        userProfilePhoto.photo_small = ud4.x(photo.sizes, or7.f2, false, null, false).location;
+                        X1.photo.photo_big = ud4.x(tL_photos_photo.photo.sizes, 800, false, null, false).location;
                         X1.photo.dc_id = tL_photos_photo.photo.dc_id;
                     } else {
                         X1.photo = new TLRPC.TL_userProfilePhotoEmpty();
@@ -70,7 +70,7 @@ public final /* synthetic */ class fc7 implements Runnable {
                     fg7Var.getUserConfig().f().photo = X1.photo;
                     fg7Var.i4(X1, false, false);
                     fg7Var.getNotificationCenter().k(47, new Object[0]);
-                    nr7 notificationCenter = fg7Var.getNotificationCenter();
+                    or7 notificationCenter = fg7Var.getNotificationCenter();
                     int i = fg7.s5;
                     notificationCenter.k(2, Integer.valueOf(fg7.s5));
                     fg7Var.getNotificationCenter().k(2, 2);

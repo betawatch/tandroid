@@ -17,9 +17,9 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class cm0 extends Drawable implements vsb {
+public final class cm0 extends Drawable implements xsb {
     public final Paint E;
     public int F;
     public boolean G;
@@ -48,7 +48,7 @@ public final class cm0 extends Drawable implements vsb {
         this.s = paint2;
         in inVar = new in(this, (byte) 1);
         this.E = new Paint(1);
-        this.H = nr7.d4;
+        this.H = or7.d4;
         this.b = ul0Var;
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         paint2.setFilterBitmap(true);
@@ -58,7 +58,7 @@ public final class cm0 extends Drawable implements vsb {
 
     public static LinearGradient a(int i, boolean z) {
         int alpha = Color.alpha(i);
-        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{yn2.o(i, 0), yn2.o(i, (alpha * 96) / nr7.H4), yn2.o(i, (alpha * nr7.F2) / nr7.H4), yn2.o(i, (alpha * nr7.H3) / nr7.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{yn2.o(i, 0), yn2.o(i, (alpha * 96) / nr7.d4), yn2.o(i, (alpha * nr7.F2) / nr7.d4), yn2.o(i, (alpha * nr7.H3) / nr7.d4), yn2.o(i, (alpha * nr7.d4) / nr7.d4)}, (float[]) null, Shader.TileMode.CLAMP);
+        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{yn2.o(i, 0), yn2.o(i, (alpha * 96) / or7.H4), yn2.o(i, (alpha * or7.F2) / or7.H4), yn2.o(i, (alpha * or7.H3) / or7.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{yn2.o(i, 0), yn2.o(i, (alpha * 96) / or7.d4), yn2.o(i, (alpha * or7.F2) / or7.d4), yn2.o(i, (alpha * or7.H3) / or7.d4), yn2.o(i, (alpha * or7.d4) / or7.d4)}, (float[]) null, Shader.TileMode.CLAMP);
     }
 
     public final void b(int i, boolean z) {
@@ -90,13 +90,13 @@ public final class cm0 extends Drawable implements vsb {
             return;
         }
         ul0 ul0Var = this.b;
-        c25 w = ul0.w(ul0Var.r);
+        b25 w = ul0.w(ul0Var.r);
         if (!this.G) {
-            boolean z2 = w instanceof e25;
+            boolean z2 = w instanceof d25;
             Matrix matrix = this.c;
             Matrix matrix2 = this.e;
             if (z2) {
-                int i2 = ((e25) w).b;
+                int i2 = ((d25) w).b;
                 int i3 = this.F;
                 Paint paint = this.E;
                 if (i3 != i2 || this.f == null) {
@@ -113,9 +113,9 @@ public final class cm0 extends Drawable implements vsb {
                 canvas.drawRect(bounds, paint);
                 return;
             }
-            if ((w instanceof d25) && (i = Build.VERSION.SDK_INT) >= 28) {
-                d25 d25Var = (d25) w;
-                Bitmap bitmap = d25Var.d;
+            if ((w instanceof c25) && (i = Build.VERSION.SDK_INT) >= 28) {
+                c25 c25Var = (c25) w;
+                Bitmap bitmap = c25Var.d;
                 if (bitmap != null) {
                     boolean z3 = true;
                     if (this.F != -16777216 || this.f == null) {
@@ -146,7 +146,7 @@ public final class cm0 extends Drawable implements vsb {
                     matrix2.set(matrix);
                     matrix2.postTranslate(bounds.left, bounds.top + height);
                     this.f.setLocalMatrix(matrix2);
-                    Matrix matrix3 = d25Var.b;
+                    Matrix matrix3 = c25Var.b;
                     Matrix matrix4 = this.r;
                     matrix4.set(matrix3);
                     matrix4.postTranslate(-ul0Var.d, -ul0Var.e);
@@ -187,17 +187,17 @@ public final class cm0 extends Drawable implements vsb {
         this.H = i;
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         try {
             this.b.updateColors();
             invalidateSelf();
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 

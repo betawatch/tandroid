@@ -1,61 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class xq4 extends cxb {
-    public final cxb e;
+public abstract class xq4 implements c7c {
+    public final c7c a;
 
-    public xq4(cxb cxbVar) {
-        this.e = cxbVar;
+    public xq4(c7c c7cVar) {
+        this.a = c7cVar;
     }
 
-    @Override // cxb
-    public final int a(boolean z) {
-        return this.e.a(z);
+    @Override // c7c
+    public void a(long j, int i, int i2, int i3, b7c b7cVar) {
+        this.a.a(j, i, i2, i3, b7cVar);
     }
 
-    @Override // cxb
-    public int b(Object obj) {
-        return this.e.b(obj);
+    @Override // c7c
+    public void b(n28 n28Var, int i, int i2) {
+        this.a.b(n28Var, i, i2);
     }
 
-    @Override // cxb
-    public final int c(boolean z) {
-        return this.e.c(z);
+    @Override // c7c
+    public int c(f83 f83Var, int i, boolean z) {
+        return this.a.c(f83Var, i, z);
     }
 
-    @Override // cxb
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
+    @Override // c7c
+    public final void d(long j) {
+        this.a.d(j);
     }
 
-    @Override // cxb
-    public zwb f(int i, zwb zwbVar, boolean z) {
-        return this.e.f(i, zwbVar, z);
+    @Override // c7c
+    public void e(int i, n28 n28Var) {
+        this.a.e(i, n28Var);
     }
 
-    @Override // cxb
-    public final int h() {
-        return this.e.h();
+    @Override // c7c
+    public int f(f83 f83Var, int i, boolean z) {
+        return this.a.f(f83Var, i, z);
     }
 
-    @Override // cxb
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // cxb
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override // cxb
-    public bxb m(int i, bxb bxbVar, long j) {
-        return this.e.m(i, bxbVar, j);
-    }
-
-    @Override // cxb
-    public final int o() {
-        return this.e.o();
+    @Override // c7c
+    public void g(jq4 jq4Var) {
+        this.a.g(jq4Var);
     }
 }

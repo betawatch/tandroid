@@ -1,39 +1,95 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class n64 {
-    public final String a;
-    public final long b;
-    public final Map c;
+public final class n64 implements ux9 {
+    public final jq4 a;
+    public long[] c;
+    public boolean d;
+    public o64 e;
+    public boolean f;
+    public int h;
+    public final ni2 b = new ni2((byte) 27);
+    public long n = -9223372036854775807L;
 
-    public n64(String str, long j, Map map) {
-        map.getClass();
-        this.a = str;
-        this.b = j;
-        this.c = map;
+    public n64(o64 o64Var, jq4 jq4Var, boolean z) {
+        this.a = jq4Var;
+        this.e = o64Var;
+        this.c = o64Var.b;
+        b(o64Var, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ux9
+    public final int a() {
+        return 0;
+    }
+
+    public final void b(o64 o64Var, boolean z) {
+        int i = this.h;
+        long j = -9223372036854775807L;
+        long j2 = i == 0 ? -9223372036854775807L : this.c[i - 1];
+        this.d = z;
+        this.e = o64Var;
+        long[] jArr = o64Var.b;
+        this.c = jArr;
+        long j3 = this.n;
+        if (j3 == -9223372036854775807L) {
+            if (j2 != -9223372036854775807L) {
+                this.h = mhc.b(jArr, j2, false);
+            }
+        } else {
+            int b = mhc.b(jArr, j3, true);
+            this.h = b;
+            if (this.d && b == this.c.length) {
+                j = j3;
+            }
+            this.n = j;
         }
-        if (!(obj instanceof n64)) {
-            return false;
+    }
+
+    @Override // ux9
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // ux9
+    public final int m(long j) {
+        int max = Math.max(this.h, mhc.b(this.c, j, true));
+        int i = max - this.h;
+        this.h = max;
+        return i;
+    }
+
+    @Override // ux9
+    public final int p(jl4 jl4Var, ya3 ya3Var, int i) {
+        int i2 = this.h;
+        boolean z = i2 == this.c.length;
+        if (z && !this.d) {
+            ya3Var.setFlags(4);
+            return -4;
         }
-        n64 n64Var = (n64) obj;
-        return this.a.equals(n64Var.a) && this.b == n64Var.b && vu5.a(this.c, n64Var.c);
+        if ((i & 2) != 0 || !this.f) {
+            jl4Var.c = this.a;
+            this.f = true;
+            return -5;
+        }
+        if (z) {
+            return -3;
+        }
+        if ((i & 1) == 0) {
+            this.h = i2 + 1;
+        }
+        if ((i & 4) == 0) {
+            byte[] p = this.b.p(this.e.a[i2]);
+            ya3Var.b(p.length);
+            ya3Var.c.put(p);
+        }
+        ya3Var.e = this.c[i2];
+        ya3Var.setFlags(1);
+        return -4;
     }
 
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        long j = this.b;
-        return this.c.hashCode() + ((hashCode + ((int) (j ^ (j >>> 32)))) * 31);
-    }
-
-    public final String toString() {
-        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
+    @Override // ux9
+    public final void g() {
     }
 }

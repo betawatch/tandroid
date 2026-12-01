@@ -1,44 +1,46 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class n9c implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dac b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ gac b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ z77 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ int f;
 
-    public /* synthetic */ n9c(dac dacVar, long j, byte b) {
+    public /* synthetic */ n9c(gac gacVar, String str, z77 z77Var, long j, int i, byte b) {
         this.a = b;
-        this.b = dacVar;
-        this.c = j;
+        this.b = gacVar;
+        this.c = str;
+        this.d = z77Var;
+        this.e = j;
+        this.f = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        dac dacVar = this.b;
+        String str = this.c;
         switch (b) {
             case 0:
-                nr7.f(dacVar.currentAccount).k(nr7.O1, Long.valueOf(j));
+                gac gacVar = this.b;
+                z77 z77Var = this.d;
+                long j = this.e;
+                int i = this.f;
+                mxe.b(str, new r9c(gacVar, z77Var, j, i), new r9c(gacVar, z77Var, j, i), false);
                 break;
             default:
-                ArrayList arrayList = (ArrayList) dacVar.n.S.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        a87 a87Var = (a87) arrayList.get(i);
-                        if (a87Var == null || a87Var.k == null) {
-                            arrayList2.add(null);
-                        } else {
-                            arrayList2.add(dacVar.getMessagesStorage().e0(a87Var.e1(), a87.B0(a87Var.k)));
-                        }
-                    }
-                    gl.d3(new hv6((Object) dacVar, (Object) arrayList2, (Object) arrayList, (byte) 5));
-                    break;
+                if (str == null) {
+                    str = "und";
                 }
+                z77 z77Var2 = this.d;
+                z77Var2.k.originalLanguage = str;
+                gac gacVar2 = this.b;
+                gacVar2.getMessagesStorage().Z1(this.e, z77Var2.k);
+                gacVar2.w.remove(Integer.valueOf(this.f));
+                gacVar2.e(z77Var2);
                 break;
         }
     }

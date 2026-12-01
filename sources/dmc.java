@@ -1,72 +1,126 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
 import android.os.Build;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class dmc {
-    public static void a(WindowInsets windowInsets, View view) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback);
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
-        }
+public final class dmc {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final /* synthetic */ byte e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public dmc(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    public static e8d b(View view, e8d e8dVar, Rect rect) {
-        WindowInsets g = e8dVar.g();
-        if (g != null) {
-            return e8d.h(view, view.computeSystemWindowInsets(g, rect));
-        }
-        rect.setEmpty();
-        return e8dVar;
-    }
-
-    public static ColorStateList c(View view) {
-        return view.getBackgroundTintList();
-    }
-
-    public static PorterDuff.Mode d(View view) {
-        return view.getBackgroundTintMode();
-    }
-
-    public static float e(View view) {
-        return view.getElevation();
-    }
-
-    public static void f(View view, ColorStateList colorStateList) {
-        view.setBackgroundTintList(colorStateList);
-    }
-
-    public static void g(View view, PorterDuff.Mode mode) {
-        view.setBackgroundTintMode(mode);
-    }
-
-    public static void h(View view, float f) {
-        view.setElevation(f);
-    }
-
-    public static void i(View view, uv7 uv7Var) {
-        cmc cmcVar = uv7Var != null ? new cmc(view, uv7Var) : null;
-        if (Build.VERSION.SDK_INT < 30) {
-            view.setTag(R.id.tag_on_apply_window_listener, cmcVar);
-        }
-        if (view.getTag(R.id.tag_compat_insets_dispatch) != null) {
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:
+    
+        if (r0 == r1) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a0, code lost:
+    
+        r2 = !r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x009f, code lost:
+    
+        r2 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
+    
+        if (r0 == r1) goto L46;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(View view, Object obj) {
+        Object tag;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i = Build.VERSION.SDK_INT;
+        byte b = this.e;
+        byte b2 = this.c;
+        if (i >= b2) {
+            switch (b) {
+                case 0:
+                    kmc.f(view, ((Boolean) obj).booleanValue());
+                    break;
+                case 1:
+                    kmc.e(view, (CharSequence) obj);
+                    break;
+                default:
+                    kmc.d(view, ((Boolean) obj).booleanValue());
+                    break;
+            }
             return;
         }
-        if (cmcVar != null) {
-            view.setOnApplyWindowInsetsListener(cmcVar);
+        int i2 = Build.VERSION.SDK_INT;
+        int i3 = this.a;
+        if (i2 >= b2) {
+            switch (b) {
+                case 0:
+                    tag = Boolean.valueOf(kmc.c(view));
+                    break;
+                case 1:
+                    tag = kmc.a(view);
+                    break;
+                default:
+                    tag = Boolean.valueOf(kmc.b(view));
+                    break;
+            }
         } else {
-            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback));
+            tag = view.getTag(i3);
+            if (!this.b.isInstance(tag)) {
+                tag = null;
+            }
         }
-    }
-
-    public static void j(View view) {
-        view.stopNestedScroll();
+        boolean z4 = false;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) tag;
+                Boolean bool2 = (Boolean) obj;
+                boolean z5 = bool != null && bool.booleanValue();
+                if (bool2 != null && bool2.booleanValue()) {
+                    z = true;
+                    break;
+                } else {
+                    z = false;
+                    break;
+                }
+                break;
+            case 1:
+                z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
+                break;
+            default:
+                Boolean bool3 = (Boolean) tag;
+                Boolean bool4 = (Boolean) obj;
+                boolean z6 = bool3 != null && bool3.booleanValue();
+                if (bool4 != null && bool4.booleanValue()) {
+                    z3 = true;
+                    break;
+                } else {
+                    z3 = false;
+                    break;
+                }
+        }
+        if (z2) {
+            View.AccessibilityDelegate e = pmc.e(view);
+            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
+            if (r4Var == null) {
+                r4Var = new r4();
+            }
+            pmc.l(view, r4Var);
+            view.setTag(i3, obj);
+            pmc.h(this.d, view);
+        }
     }
 }

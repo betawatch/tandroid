@@ -12,7 +12,7 @@ import org.telegram.ui.StickersActivity;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nw1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,7 +36,7 @@ public final /* synthetic */ class nw1 implements Runnable {
                         break;
                     }
                 } else {
-                    new np8(eVar, 11, false).show();
+                    new op8(eVar, 11, false).show();
                     break;
                 }
                 break;
@@ -44,7 +44,7 @@ public final /* synthetic */ class nw1 implements Runnable {
                 eVar.presentFragment(new StickersActivity(0, null));
                 break;
             case 2:
-                eVar.presentFragment(new cwc());
+                eVar.presentFragment(new dwc());
                 break;
             case 3:
                 lg0 lg0Var = new lg0();
@@ -99,7 +99,7 @@ public final /* synthetic */ class nw1 implements Runnable {
             case 26:
             case 28:
             default:
-                mm9.n(0, eVar);
+                nm9.n(0, eVar);
                 break;
             case 9:
                 eVar.presentFragment(new WallpapersListActivity(0));
@@ -115,15 +115,15 @@ public final /* synthetic */ class nw1 implements Runnable {
                 break;
             case 14:
             case 15:
-                mm9.n(3, eVar);
+                nm9.n(3, eVar);
                 break;
             case 16:
-                np8 np8Var = new np8(eVar, 5, false);
-                np8Var.A0();
-                eVar.showDialog(np8Var);
+                op8 op8Var = new op8(eVar, 5, false);
+                op8Var.A0();
+                eVar.showDialog(op8Var);
                 break;
             case 21:
-                mm9.n(1, eVar);
+                nm9.n(1, eVar);
                 break;
             case 23:
                 eVar.presentFragment(new NotificationsSettingsActivity());

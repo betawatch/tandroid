@@ -1,68 +1,138 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wdc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xdc b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ u61 d;
-    public final /* synthetic */ TLRPC.TL_error e;
+    public final /* synthetic */ aec b;
 
-    public /* synthetic */ wdc(xdc xdcVar, TLObject tLObject, u61 u61Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = xdcVar;
-        this.c = tLObject;
-        this.d = u61Var;
-        this.e = tL_error;
+    public /* synthetic */ wdc(aec aecVar, byte b) {
+        this.a = b;
+        this.b = aecVar;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x007c, code lost:
+    
+        if (r1 == null) goto L27;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:56:0x00d5, code lost:
+    
+        if (r1 != null) goto L45;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x00e2, code lost:
+    
+        gl.d3(new wdc(r3, 3));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x00eb, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x00df, code lost:
+    
+        r1.dispose();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x00dd, code lost:
+    
+        if (r1 == null) goto L46;
+     */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        u61 u61Var = this.d;
-        xdc xdcVar = this.b;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        r1 = null;
+        SQLiteCursor sQLiteCursor = null;
+        sQLitePreparedStatement = null;
+        aec aecVar = this.b;
+        int i = 0;
         switch (b) {
             case 0:
-                ydc ydcVar = xdcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    ydcVar.getClass();
-                    r1 = false;
+                ArrayList arrayList = aecVar.b;
+                while (i < arrayList.size()) {
+                    if (((zdc) arrayList.get(i)).a() <= 0) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
                 }
-                u61Var.a(Boolean.valueOf(r1));
-                ydcVar.getClass();
-                break;
+                aecVar.d();
+                return;
             case 1:
-                ydc ydcVar2 = xdcVar.i;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                if (z) {
-                    fg7.s1(ydcVar2.a).Y3((TLRPC.Updates) tLObject, false);
+                SQLiteDatabase sQLiteDatabase = vi7.a0(aecVar.a).b;
+                try {
+                    try {
+                        sQLiteDatabase.executeFast("DELETE FROM unconfirmed_auth WHERE 1").stepThis().dispose();
+                        sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO unconfirmed_auth VALUES(?)");
+                        ArrayList arrayList2 = aecVar.b;
+                        int size = arrayList2.size();
+                        while (i < size) {
+                            Object obj = arrayList2.get(i);
+                            i++;
+                            zdc zdcVar = (zdc) obj;
+                            sQLitePreparedStatement.requery();
+                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(zdcVar.getObjectSize());
+                            zdcVar.serializeToStream(nativeByteBuffer);
+                            sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
+                            sQLitePreparedStatement.step();
+                        }
+                        break;
+                    } catch (Exception e) {
+                        zd4.g(e, true);
+                        break;
+                    }
+                } finally {
                 }
-                k41.a(ydcVar2.a).b();
-                u61Var.a(Boolean.valueOf(z && tL_error == null));
-                break;
+            case 2:
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                HashSet hashSet = new HashSet();
+                ArrayList arrayList5 = new ArrayList();
+                aec aecVar2 = this.b;
+                int i2 = aecVar2.a;
+                SQLiteDatabase sQLiteDatabase2 = vi7.a0(i2).b;
+                try {
+                    try {
+                        Locale locale = Locale.US;
+                        sQLiteCursor = sQLiteDatabase2.queryFinalized("SELECT data FROM unconfirmed_auth", new Object[0]);
+                        while (sQLiteCursor.next()) {
+                            NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
+                            if (byteBufferValue != null) {
+                                try {
+                                    zdc zdcVar2 = new zdc(aecVar2, byteBufferValue);
+                                    long j = zdcVar2.c;
+                                    arrayList5.add(zdcVar2);
+                                    hashSet.add(Long.valueOf(zdcVar2.b));
+                                    if (zdcVar2.a && !arrayList4.contains(Long.valueOf(j))) {
+                                        arrayList4.add(Long.valueOf(j));
+                                    }
+                                } catch (Exception e2) {
+                                    zd4.g(e2, true);
+                                }
+                            }
+                        }
+                        vi7.a0(i2).m0(arrayList4, arrayList3, false);
+                    } catch (Exception e3) {
+                        zd4.g(e3, true);
+                        break;
+                    }
+                    sQLiteCursor.dispose();
+                    gl.d3(new hxa(aecVar2, arrayList3, hashSet, arrayList5, (byte) 21));
+                    return;
+                } finally {
+                }
             default:
-                ydc ydcVar3 = xdcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    ydcVar3.getClass();
-                    r1 = false;
-                }
-                u61Var.a(Boolean.valueOf(r1));
-                ydcVar3.getClass();
-                break;
+                aecVar.g = false;
+                return;
         }
-    }
-
-    public /* synthetic */ wdc(xdc xdcVar, u61 u61Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = xdcVar;
-        this.d = u61Var;
-        this.c = tLObject;
-        this.e = tL_error;
     }
 }

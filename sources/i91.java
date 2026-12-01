@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i91 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final /* synthetic */ class i91 implements RequestDelegate {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ i91(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, t96 t96Var, yx0 yx0Var, ysb ysbVar) {
+    public /* synthetic */ i91(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, t96 t96Var, yx0 yx0Var, atb atbVar) {
         this.a = (byte) 0;
         this.b = i;
         this.c = inputGroupCall;
@@ -31,7 +31,7 @@ public final /* synthetic */ class i91 implements RequestDelegate {
         this.e = frameLayout;
         this.f = t96Var;
         this.g = yx0Var;
-        this.h = ysbVar;
+        this.h = atbVar;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
@@ -50,7 +50,7 @@ public final /* synthetic */ class i91 implements RequestDelegate {
                 FrameLayout frameLayout = (FrameLayout) obj4;
                 t96 t96Var = (t96) obj3;
                 yx0 yx0Var = (yx0) obj2;
-                ysb ysbVar = (ysb) obj;
+                atb atbVar = (atb) obj;
                 boolean z = tLObject instanceof TLRPC.Updates;
                 int i = this.b;
                 if (z) {
@@ -58,7 +58,7 @@ public final /* synthetic */ class i91 implements RequestDelegate {
                 }
                 TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
                 exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new tn0((Object) strArr, (Object) frameLayout, (Object) t96Var, (Object) yx0Var, (Object) ysbVar, (byte) 2));
+                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new tn0((Object) strArr, (Object) frameLayout, (Object) t96Var, (Object) yx0Var, (Object) atbVar, (byte) 2));
                 break;
             case 1:
                 ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
@@ -82,10 +82,10 @@ public final /* synthetic */ class i91 implements RequestDelegate {
                 String str3 = (String) obj2;
                 String str4 = (String) obj;
                 ArrayList arrayList2 = ExternalActionActivity.y;
-                gl.d3(new h94((ExternalActionActivity) obj6, (hd) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
+                gl.d3(new g94((ExternalActionActivity) obj6, (hd) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
                 break;
             default:
-                gl.d3(new oy1((gk6) obj6, tLObject, tL_error, (lt8) obj5, this.b, (ot8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                gl.d3(new oy1((fk6) obj6, tLObject, tL_error, (mt8) obj5, this.b, (pt8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
                 break;
         }
     }

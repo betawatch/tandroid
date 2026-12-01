@@ -1,38 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class g9f {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = h9f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ue6.j(mm9.j(i2, "negative size: "));
-                    return;
-                }
-                a = h9f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class g9f extends i33 {
+    public final /* synthetic */ byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ g9f(byte b) {
+        super((byte) 4);
+        this.b = b;
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : h9f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // i33
+    public final Object a(Object obj) {
+        switch (this.b) {
+            case 0:
+                q6f q6fVar = (q6f) obj;
+                vj7 c = vj7.c();
+                return new c8f(c.b(), (loa) c.a(loa.class), new i7f(vj7.c().b(), q6fVar), q6fVar.a);
+            case 1:
+                vj7 c2 = vj7.c();
+                return new obf(c2.b(), (loa) c2.a(loa.class), new fbf(vj7.c().b(), (taf) obj));
+            case 2:
+                vj7 c3 = vj7.c();
+                return new ief(c3.b(), (loa) c3.a(loa.class), new xdf(vj7.c().b(), (qdf) obj));
+            case 3:
+                vj7 c4 = vj7.c();
+                Context b = vj7.c().b();
+                ArrayList arrayList = new ArrayList();
+                ((smf) obj).getClass();
+                djd djdVar = new djd();
+                c61 c61Var = c61.e;
+                nac.b(b);
+                nac.a().c(c61Var);
+                c61.d.contains(new v44("json"));
+                arrayList.add(djdVar);
+                return new pnf(c4.b(), (loa) c4.a(loa.class));
+            default:
+                vj7 c5 = vj7.c();
+                return new apf(c5.b(), (loa) c5.a(loa.class), new vof(vj7.c().b(), (oof) obj));
         }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return h9f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return h9f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ue6.j(mm9.j(i2, "negative size: "));
-        return null;
     }
 }

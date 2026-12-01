@@ -5,22 +5,22 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nd7 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ boolean c;
-    public final /* synthetic */ jr7 d;
+    public final /* synthetic */ kr7 d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object n;
     public final /* synthetic */ Object r;
 
-    public /* synthetic */ nd7(jr7 jr7Var, Object obj, Object obj2, Object obj3, Object obj4, boolean z, boolean z2, Object obj5, byte b) {
+    public /* synthetic */ nd7(kr7 kr7Var, Object obj, Object obj2, Object obj3, Object obj4, boolean z, boolean z2, Object obj5, byte b) {
         this.a = b;
-        this.d = jr7Var;
+        this.d = kr7Var;
         this.e = obj;
         this.f = obj2;
         this.h = obj3;
@@ -40,10 +40,10 @@ public final /* synthetic */ class nd7 implements Runnable {
         Object obj3 = this.h;
         Object obj4 = this.f;
         Object obj5 = this.e;
-        jr7 jr7Var = this.d;
+        kr7 kr7Var = this.d;
         switch (b) {
             case 0:
-                fg7 fg7Var = (fg7) jr7Var;
+                fg7 fg7Var = (fg7) kr7Var;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
                 e eVar = (e) obj3;
                 TLObject tLObject = (TLObject) obj2;
@@ -57,10 +57,10 @@ public final /* synthetic */ class nd7 implements Runnable {
                 }
                 break;
             default:
-                ov1 ov1Var = (ov1) jr7Var;
+                ov1 ov1Var = (ov1) kr7Var;
                 String str = (String) obj5;
                 CharacterStyle characterStyle = (CharacterStyle) obj4;
-                a87 a87Var = (a87) obj3;
+                z77 z77Var = (z77) obj3;
                 yc2 yc2Var = (yc2) obj2;
                 fv0 fv0Var = (fv0) obj;
                 if (!str.startsWith("video?")) {
@@ -70,13 +70,13 @@ public final /* synthetic */ class nd7 implements Runnable {
                         y01.p(str);
                         break;
                     } else {
-                        ov1Var.X9(a87Var, false, false);
+                        ov1Var.Y9(z77Var, false, false);
                         fv0Var.run();
-                        ov1Var.na(characterStyle, str, false, yc2Var, a87Var);
+                        ov1Var.oa(characterStyle, str, false, yc2Var, z77Var);
                         break;
                     }
                 } else {
-                    ov1Var.l6(characterStyle, false, a87Var, yc2Var);
+                    ov1Var.m6(characterStyle, false, z77Var, yc2Var);
                     break;
                 }
         }

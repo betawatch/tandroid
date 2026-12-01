@@ -22,15 +22,15 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class zi9 extends e implements jr7 {
+public final class zi9 extends e implements kr7 {
     public static boolean s;
     public static HashSet w;
-    public q26 a;
-    public tb9 b;
-    public q26 c;
-    public k44 d;
+    public p26 a;
+    public ub9 b;
+    public p26 c;
+    public j44 d;
     public int e;
     public ArrayList f;
     public ArrayList h;
@@ -42,7 +42,7 @@ public final class zi9 extends e implements jr7 {
         this.e = -1;
     }
 
-    public static void Y(boolean z) {
+    public static void Z(boolean z) {
         final byte b = 0;
         boolean z2 = fg7.e1().getBoolean("translate_button_restricted_languages_changed", false);
         final byte b2 = 2;
@@ -50,8 +50,8 @@ public final class zi9 extends e implements jr7 {
             mm0 mm0Var = new mm0((byte) 24);
             final HashSet hashSet = new HashSet();
             final byte b3 = 1;
-            Utilities.u(0, new shc() { // from class: yi9
-                @Override // shc
+            Utilities.u(0, new vhc() { // from class: yi9
+                @Override // vhc
                 public final void a(Object obj) {
                     byte b4 = b;
                     HashSet hashSet2 = hashSet;
@@ -59,23 +59,23 @@ public final class zi9 extends e implements jr7 {
                     switch (b4) {
                         case 0:
                             try {
-                                String str = ve6.D0().B.f;
-                                if (u8c.E0(str, null, null) != null) {
+                                String str = ue6.D0().B.f;
+                                if (w8c.E0(str, null, null) != null) {
                                     hashSet2.add(str);
                                 }
                             } catch (Exception e) {
-                                ae4.g(e, true);
+                                zd4.g(e, true);
                             }
                             runnable.run();
                             break;
                         case 1:
                             try {
                                 String language = Resources.getSystem().getConfiguration().locale.getLanguage();
-                                if (u8c.E0(language, null, null) != null) {
+                                if (w8c.E0(language, null, null) != null) {
                                     hashSet2.add(language);
                                 }
                             } catch (Exception e2) {
-                                ae4.g(e2, true);
+                                zd4.g(e2, true);
                             }
                             runnable.run();
                             break;
@@ -90,21 +90,21 @@ public final class zi9 extends e implements jr7 {
                                             if (locale != null && locale.contains("_")) {
                                                 locale = locale.split("_")[0];
                                             }
-                                            if (u8c.E0(locale, null, null) != null) {
+                                            if (w8c.E0(locale, null, null) != null) {
                                                 hashSet2.add(locale);
                                             }
                                         }
                                     }
                                 }
                             } catch (Exception e3) {
-                                ae4.g(e3, true);
+                                zd4.g(e3, true);
                             }
                             runnable.run();
                             break;
                     }
                 }
-            }, new shc() { // from class: yi9
-                @Override // shc
+            }, new vhc() { // from class: yi9
+                @Override // vhc
                 public final void a(Object obj) {
                     byte b4 = b3;
                     HashSet hashSet2 = hashSet;
@@ -112,23 +112,23 @@ public final class zi9 extends e implements jr7 {
                     switch (b4) {
                         case 0:
                             try {
-                                String str = ve6.D0().B.f;
-                                if (u8c.E0(str, null, null) != null) {
+                                String str = ue6.D0().B.f;
+                                if (w8c.E0(str, null, null) != null) {
                                     hashSet2.add(str);
                                 }
                             } catch (Exception e) {
-                                ae4.g(e, true);
+                                zd4.g(e, true);
                             }
                             runnable.run();
                             break;
                         case 1:
                             try {
                                 String language = Resources.getSystem().getConfiguration().locale.getLanguage();
-                                if (u8c.E0(language, null, null) != null) {
+                                if (w8c.E0(language, null, null) != null) {
                                     hashSet2.add(language);
                                 }
                             } catch (Exception e2) {
-                                ae4.g(e2, true);
+                                zd4.g(e2, true);
                             }
                             runnable.run();
                             break;
@@ -143,21 +143,21 @@ public final class zi9 extends e implements jr7 {
                                             if (locale != null && locale.contains("_")) {
                                                 locale = locale.split("_")[0];
                                             }
-                                            if (u8c.E0(locale, null, null) != null) {
+                                            if (w8c.E0(locale, null, null) != null) {
                                                 hashSet2.add(locale);
                                             }
                                         }
                                     }
                                 }
                             } catch (Exception e3) {
-                                ae4.g(e3, true);
+                                zd4.g(e3, true);
                             }
                             runnable.run();
                             break;
                     }
                 }
-            }, new shc() { // from class: yi9
-                @Override // shc
+            }, new vhc() { // from class: yi9
+                @Override // vhc
                 public final void a(Object obj) {
                     byte b4 = b2;
                     HashSet hashSet2 = hashSet;
@@ -165,23 +165,23 @@ public final class zi9 extends e implements jr7 {
                     switch (b4) {
                         case 0:
                             try {
-                                String str = ve6.D0().B.f;
-                                if (u8c.E0(str, null, null) != null) {
+                                String str = ue6.D0().B.f;
+                                if (w8c.E0(str, null, null) != null) {
                                     hashSet2.add(str);
                                 }
                             } catch (Exception e) {
-                                ae4.g(e, true);
+                                zd4.g(e, true);
                             }
                             runnable.run();
                             break;
                         case 1:
                             try {
                                 String language = Resources.getSystem().getConfiguration().locale.getLanguage();
-                                if (u8c.E0(language, null, null) != null) {
+                                if (w8c.E0(language, null, null) != null) {
                                     hashSet2.add(language);
                                 }
                             } catch (Exception e2) {
-                                ae4.g(e2, true);
+                                zd4.g(e2, true);
                             }
                             runnable.run();
                             break;
@@ -196,30 +196,30 @@ public final class zi9 extends e implements jr7 {
                                             if (locale != null && locale.contains("_")) {
                                                 locale = locale.split("_")[0];
                                             }
-                                            if (u8c.E0(locale, null, null) != null) {
+                                            if (w8c.E0(locale, null, null) != null) {
                                                 hashSet2.add(locale);
                                             }
                                         }
                                     }
                                 }
                             } catch (Exception e3) {
-                                ae4.g(e3, true);
+                                zd4.g(e3, true);
                             }
                             runnable.run();
                             break;
                     }
                 }
-            }, new a65(mm0Var, hashSet, (byte) 26));
+            }, new z55(mm0Var, hashSet, (byte) 26));
         }
     }
 
-    public static void Z() {
+    public static void a0() {
         s = false;
         fg7.e1().edit().remove("translate_button_restricted_languages_changed").remove("translate_button_restricted_languages_version").remove("translate_button_restricted_languages").apply();
-        Y(false);
+        Z(false);
     }
 
-    public static HashSet b0() {
+    public static HashSet c0() {
         if (!s) {
             Set<String> stringSet = fg7.e1().getStringSet("translate_button_restricted_languages", null);
             w = stringSet != null ? new HashSet(stringSet) : null;
@@ -229,14 +229,14 @@ public final class zi9 extends e implements jr7 {
         if (hashSet != null) {
             return hashSet;
         }
-        String[] strArr = {ve6.D0().B.f};
-        HashSet hashSet2 = new HashSet(vye.a(1));
+        String[] strArr = {ue6.D0().B.f};
+        HashSet hashSet2 = new HashSet(wye.a(1));
         Collections.addAll(hashSet2, strArr);
         w = hashSet2;
         return hashSet2;
     }
 
-    public static void e0(HashSet hashSet, Boolean bool) {
+    public static void f0(HashSet hashSet, Boolean bool) {
         w = hashSet;
         s = true;
         SharedPreferences.Editor edit = fg7.e1().edit();
@@ -253,44 +253,58 @@ public final class zi9 extends e implements jr7 {
         edit.apply();
     }
 
-    public final void a0() {
-        this.h = dac.m();
-        String str = ve6.D0().B.f;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(etb.A6));
+        hashSet.add(Integer.valueOf(etb.G6));
+        hashSet.add(Integer.valueOf(etb.d7));
+        hashSet.add(Integer.valueOf(etb.i6));
+        hashSet.add(Integer.valueOf(etb.t8));
+        hashSet.add(Integer.valueOf(etb.A8));
+        hashSet.add(Integer.valueOf(etb.v8));
+        hashSet.add(Integer.valueOf(etb.s8));
+        hashSet.add(Integer.valueOf(etb.d6));
+    }
+
+    public final void b0() {
+        this.h = gac.m();
+        String str = ue6.D0().B.f;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList(this.n);
-        w9c w9cVar = null;
+        z9c z9cVar = null;
         int i = 0;
         while (i < this.h.size()) {
-            w9c w9cVar2 = (w9c) this.h.get(i);
-            if (TextUtils.equals(w9cVar2.a, str)) {
-                arrayList2.remove(w9cVar2.a);
+            z9c z9cVar2 = (z9c) this.h.get(i);
+            if (TextUtils.equals(z9cVar2.a, str)) {
+                arrayList2.remove(z9cVar2.a);
                 this.h.remove(i);
                 i--;
-                w9cVar = w9cVar2;
-            } else if (this.n.contains(w9cVar2.a)) {
-                arrayList.add(w9cVar2);
-                arrayList2.remove(w9cVar2.a);
+                z9cVar = z9cVar2;
+            } else if (this.n.contains(z9cVar2.a)) {
+                arrayList.add(z9cVar2);
+                arrayList2.remove(z9cVar2.a);
                 this.h.remove(i);
                 i--;
             }
             i++;
         }
         for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            w9c w9cVar3 = new w9c();
+            z9c z9cVar3 = new z9c();
             String str2 = (String) arrayList2.get(i2);
-            w9cVar3.a = str2;
+            z9cVar3.a = str2;
             String upperCase = str2.toUpperCase();
-            w9cVar3.b = upperCase;
-            w9cVar3.c = upperCase;
-            w9cVar3.d = w9cVar3.a.toLowerCase();
-            arrayList.add(w9cVar3);
+            z9cVar3.b = upperCase;
+            z9cVar3.c = upperCase;
+            z9cVar3.d = z9cVar3.a.toLowerCase();
+            arrayList.add(z9cVar3);
         }
         this.e = 0;
         this.h.addAll(0, arrayList);
         int size = arrayList.size() + this.e;
         this.e = size;
-        if (w9cVar != null) {
-            this.h.add(0, w9cVar);
+        if (z9cVar != null) {
+            this.h.add(0, z9cVar);
             size = this.e + 1;
             this.e = size;
         }
@@ -300,23 +314,43 @@ public final class zi9 extends e implements jr7 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(ctb.A6));
-        hashSet.add(Integer.valueOf(ctb.G6));
-        hashSet.add(Integer.valueOf(ctb.d7));
-        hashSet.add(Integer.valueOf(ctb.i6));
-        hashSet.add(Integer.valueOf(ctb.t8));
-        hashSet.add(Integer.valueOf(ctb.A8));
-        hashSet.add(Integer.valueOf(ctb.v8));
-        hashSet.add(Integer.valueOf(ctb.s8));
-        hashSet.add(Integer.valueOf(ctb.d6));
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(ue6.M0(2131751315, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 9));
+        sqa a = this.simpleActionBar.F().a(0, R.drawable.outline_header_search);
+        a.N();
+        a.E0 = new b20(this, (byte) 21);
+        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        this.a = new p26(this, context, false, (byte) 1);
+        this.c = new p26(this, context, 1 == true ? 1 : 0, 1 == true ? 1 : 0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        j44 j44Var = new j44(context, null);
+        this.d = j44Var;
+        j44Var.setText(ue6.M0(2131747888, null));
+        this.d.c();
+        this.d.setShowAtCenter(true);
+        ub9 ub9Var = new ub9(context, null);
+        this.b = ub9Var;
+        ub9Var.x1();
+        this.b.setEmptyView(this.d);
+        this.b.setSectionsDrawBackground(true);
+        this.b.setLayoutManager(new a86(1, false));
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setAdapter(this.a);
+        frameLayout.addView(this.b, vxe.c(-1.0f, -1));
+        frameLayout.addView(this.d, vxe.c(-1.0f, -1));
+        this.b.setOnItemClickListener(new l89(this, (byte) 2));
+        this.b.setOnScrollListener(new wt7(this, (byte) 14));
+        return this.fragmentView;
     }
 
-    public final void c0(int i, View view) {
-        w9c w9cVar;
+    public final void d0(int i, View view) {
+        z9c z9cVar;
         ArrayList arrayList;
-        if (getParentActivity() == null || this.parentLayout == null || !(view instanceof aqb)) {
+        if (getParentActivity() == null || this.parentLayout == null || !(view instanceof cqb)) {
             return;
         }
         int i2 = 0;
@@ -326,32 +360,32 @@ public final class zi9 extends e implements jr7 {
             if (i3 >= 0 && i > i3) {
                 i--;
             }
-            w9cVar = (i < 0 || i >= this.h.size()) ? null : (w9c) this.h.get(i);
+            z9cVar = (i < 0 || i >= this.h.size()) ? null : (z9c) this.h.get(i);
         } else {
-            w9cVar = (w9c) arrayList.get(i);
+            z9cVar = (z9c) arrayList.get(i);
         }
-        if (w9cVar == null || w9cVar.a == null) {
+        if (z9cVar == null || z9cVar.a == null) {
             return;
         }
-        se6 se6Var = ve6.D0().B;
-        String str = w9cVar.a;
+        re6 re6Var = ue6.D0().B;
+        String str = z9cVar.a;
         boolean contains = this.r.contains(str);
         HashSet hashSet = this.r;
         if (contains) {
-            Collection.-EL.removeIf(hashSet, new o26(str, (byte) 2));
+            Collection.-EL.removeIf(hashSet, new n26(str, (byte) 2));
         } else {
             hashSet.add(str);
         }
-        if (this.r.size() == 1 && this.r.contains(se6Var.f)) {
-            e0(null, null);
+        if (this.r.size() == 1 && this.r.contains(re6Var.f)) {
+            f0(null, null);
         } else {
-            e0(this.r, Boolean.TRUE);
+            f0(this.r, Boolean.TRUE);
         }
         if (z) {
             int i4 = 0;
             while (i2 < this.f.size()) {
-                if (TextUtils.equals(str, ((w9c) this.f.get(i2)).a)) {
-                    d0(i4);
+                if (TextUtils.equals(str, ((z9c) this.f.get(i2)).a)) {
+                    e0(i4);
                 }
                 i2++;
                 i4++;
@@ -362,8 +396,8 @@ public final class zi9 extends e implements jr7 {
                 if (i5 == this.e) {
                     i5++;
                 }
-                if (TextUtils.equals(str, ((w9c) this.h.get(i2)).a)) {
-                    d0(i5);
+                if (TextUtils.equals(str, ((z9c) this.h.get(i2)).a)) {
+                    e0(i5);
                 }
                 i2++;
                 i5++;
@@ -372,45 +406,20 @@ public final class zi9 extends e implements jr7 {
         fg7.s1(this.currentAccount).j4.f();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ve6.M0(2131751315, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ls8(this, (byte) 9));
-        rqa a = this.simpleActionBar.F().a(0, R.drawable.outline_header_search);
-        a.N();
-        a.E0 = new b20(this, (byte) 21);
-        a.setSearchFieldHint(ve6.M0(2131745556, null));
-        this.a = new q26(this, context, false, (byte) 1);
-        this.c = new q26(this, context, 1 == true ? 1 : 0, 1 == true ? 1 : 0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        k44 k44Var = new k44(context, null);
-        this.d = k44Var;
-        k44Var.setText(ve6.M0(2131747890, null));
-        this.d.c();
-        this.d.setShowAtCenter(true);
-        tb9 tb9Var = new tb9(context, null);
-        this.b = tb9Var;
-        tb9Var.x1();
-        this.b.setEmptyView(this.d);
-        this.b.setSectionsDrawBackground(true);
-        this.b.setLayoutManager(new b86(1, false));
-        this.b.setVerticalScrollBarEnabled(false);
-        this.b.setAdapter(this.a);
-        frameLayout.addView(this.b, uxe.c(-1.0f, -1));
-        frameLayout.addView(this.d, uxe.c(-1.0f, -1));
-        this.b.setOnItemClickListener(new k89(this, (byte) 2));
-        this.b.setOnScrollListener(new vt7(this, (byte) 14));
-        return this.fragmentView;
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != or7.B4 || this.a == null) {
+            return;
+        }
+        b0();
+        this.a.f();
     }
 
-    public final void d0(int i) {
+    public final void e0(int i) {
         int b;
-        bc9 adapter = this.b.getAdapter();
+        cc9 adapter = this.b.getAdapter();
         for (int i2 = 0; i2 < this.b.getChildCount(); i2++) {
-            yc9 U = this.b.U(this.b.getChildAt(i2));
+            zc9 U = this.b.U(this.b.getChildAt(i2));
             if (U != null && (b = U.b()) != -1 && b == i) {
                 adapter.t(U, i);
                 return;
@@ -418,25 +427,16 @@ public final class zi9 extends e implements jr7 {
         }
     }
 
-    @Override // jr7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != nr7.B4 || this.a == null) {
-            return;
-        }
-        a0();
-        this.a.f();
-    }
-
     @Override // org.telegram.ui.ActionBar.e
-    public final tb9 getListViewForSimpleGlass() {
+    public final ub9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new cub(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.c7));
-        arrayList.add(new cub(this.b, 0, new Class[]{f26.class}, new String[]{"checkImage"}, (Drawable[]) null, (bub) null, ctb.Di));
+        arrayList.add(new eub(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (dub) null, etb.c7));
+        arrayList.add(new eub(this.b, 0, new Class[]{e26.class}, new String[]{"checkImage"}, (Drawable[]) null, (dub) null, etb.Di));
         return arrayList;
     }
 
@@ -447,26 +447,26 @@ public final class zi9 extends e implements jr7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        this.n = b0();
-        this.r = b0();
-        a0();
-        ve6.D0().V0(this.currentAccount, true);
-        nr7.e().b(this, nr7.B4);
+        this.n = c0();
+        this.r = c0();
+        b0();
+        ue6.D0().V0(this.currentAccount, true);
+        or7.e().b(this, or7.B4);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        nr7.e().n(this, nr7.B4);
+        or7.e().n(this, or7.B4);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onResume() {
         super.onResume();
-        q26 q26Var = this.a;
-        if (q26Var != null) {
-            q26Var.f();
+        p26 p26Var = this.a;
+        if (p26Var != null) {
+            p26Var.f();
         }
     }
 

@@ -1,91 +1,49 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class cc8 implements rd8 {
+public final /* synthetic */ class cc8 implements bw4, k8, gj {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ fc8 d;
+    public final /* synthetic */ gc8 b;
 
-    public /* synthetic */ cc8(fc8 fc8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+    public /* synthetic */ cc8(gc8 gc8Var, byte b) {
         this.a = b;
-        this.d = fc8Var;
-        this.b = hashMap;
-        this.c = arrayList;
+        this.b = gc8Var;
     }
 
-    @Override // rd8
-    public final void b() {
+    @Override // bw4
+    public final boolean c(rr6 rr6Var) {
         byte b = this.a;
-    }
-
-    @Override // rd8
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // rd8
-    public final void h(Editable editable) {
-        byte b = this.a;
-        fc8 fc8Var = this.d;
+        gc8 gc8Var = this.b;
         switch (b) {
-            case 0:
-                uv3 uv3Var = fc8Var.P;
-                fc8Var.a = editable;
-                uv3Var.setText(editable);
-                break;
-            default:
-                uv3 uv3Var2 = fc8Var.P;
-                fc8Var.a = editable;
-                uv3Var2.setText(editable);
-                break;
+        }
+        return gc8Var.b.containsValue(rr6Var);
+    }
+
+    @Override // k8
+    public final void m(KeyEvent keyEvent) {
+        gc8 gc8Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (gc8Var = this.b).L) != null && m8Var.isShowing()) {
+            gc8Var.L.d(true);
         }
     }
 
-    @Override // rd8
-    public final void o() {
+    @Override // gj
+    public final void y(int i, int i2, boolean z) {
         byte b = this.a;
-    }
-
-    @Override // rd8
-    public final void s(int i, boolean z, boolean z2) {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        HashMap hashMap = this.b;
-        fc8 fc8Var = this.d;
+        gc8 gc8Var = this.b;
         switch (b) {
-            case 0:
-                fc8Var.removeSelfFromStack();
-                if (!z) {
-                    fc8Var.Z(hashMap, arrayList, z2, i);
-                    break;
-                }
+            case 3:
+                gc8Var.a0(gc8Var.b, gc8Var.c, z, i);
+                gc8Var.finishFragment();
                 break;
             default:
-                fc8Var.removeSelfFromStack();
-                if (!z) {
-                    fc8Var.Z(hashMap, arrayList, z2, i);
-                    break;
-                }
+                gc8Var.a0(gc8Var.b, gc8Var.c, z, i);
+                gc8Var.finishFragment();
                 break;
         }
-    }
-
-    private final void a() {
-    }
-
-    private final void c() {
-    }
-
-    private final void e() {
-    }
-
-    private final void f() {
     }
 }

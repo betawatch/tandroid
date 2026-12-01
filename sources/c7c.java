@@ -1,48 +1,19 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class c7c {
-    public static final String c;
-    public static final String d;
-    public final w6c a;
-    public final pr5 b;
+public interface c7c {
+    void a(long j, int i, int i2, int i3, b7c b7cVar);
 
-    static {
-        String str = jhc.a;
-        c = "0";
-        d = "1";
-    }
+    void b(n28 n28Var, int i, int i2);
 
-    public c7c(w6c w6cVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= w6cVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = w6cVar;
-        this.b = pr5.q(list);
-    }
+    int c(f83 f83Var, int i, boolean z);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && c7c.class == obj.getClass()) {
-            c7c c7cVar = (c7c) obj;
-            if (this.a.equals(c7cVar.a) && this.b.equals(c7cVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void d(long j);
 
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
+    void e(int i, n28 n28Var);
 
-    public c7c(w6c w6cVar, int i) {
-        this(w6cVar, pr5.u(Integer.valueOf(i)));
-    }
+    int f(f83 f83Var, int i, boolean z);
+
+    void g(jq4 jq4Var);
 }

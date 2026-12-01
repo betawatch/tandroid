@@ -1,10 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class uxd extends ak7 implements fjb {
-    @Override // fy7
-    public final ha4[] a() {
-        return new ha4[]{gy7.c};
+public final class uxd {
+    public final t3e a;
+    public final w64 b;
+    public final ief c;
+
+    public uxd(t3e t3eVar, w64 w64Var) {
+        ief c = uff.c();
+        this.a = t3eVar;
+        this.b = w64Var;
+        this.c = c;
     }
 }

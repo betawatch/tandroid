@@ -6,7 +6,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class me7 implements RequestDelegate {
     public final /* synthetic */ byte a = 2;
@@ -50,7 +50,7 @@ public final /* synthetic */ class me7 implements RequestDelegate {
                     }
                     fg7Var.W3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
                     vi7 messagesStorage = fg7Var.getMessagesStorage();
-                    messagesStorage.a.c(new xh7(messagesStorage, j2, (byte) 4));
+                    messagesStorage.a.c(new wh7(messagesStorage, j2, (byte) 4));
                     break;
                 }
                 break;
@@ -58,7 +58,7 @@ public final /* synthetic */ class me7 implements RequestDelegate {
                 fg7 fg7Var2 = (fg7) obj2;
                 un1 un1Var = (un1) obj;
                 if (tL_error != null) {
-                    gl.d3(new ac6(un1Var, (byte) 29));
+                    gl.d3(new ja7(un1Var, (byte) 1));
                     break;
                 } else {
                     TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory2 = (TLRPC.TL_messages_affectedHistory) tLObject;

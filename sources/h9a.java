@@ -1,29 +1,12 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class h9a extends b4a {
-    public final /* synthetic */ AtomicReferenceArray g;
-
-    public h9a(long j, h9a h9aVar, int i) {
-        super(j, h9aVar, i);
-        this.g = new AtomicReferenceArray(g9a.f);
-    }
-
-    @Override // b4a
-    public final int g() {
-        return g9a.f;
-    }
-
-    @Override // b4a
-    public final void h(int i, qy2 qy2Var) {
-        this.g.set(i, g9a.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
-    }
+public abstract class h9a {
+    public static final int a = n5f.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
+    public static final yd3 b = new yd3("PERMIT", (byte) 2);
+    public static final yd3 c = new yd3("TAKEN", (byte) 2);
+    public static final yd3 d = new yd3("BROKEN", (byte) 2);
+    public static final yd3 e = new yd3("CANCELLED", (byte) 2);
+    public static final int f = n5f.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
 }

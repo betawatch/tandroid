@@ -1,43 +1,26 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zh8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bi8 b;
+    public final /* synthetic */ di8 b;
 
-    public /* synthetic */ zh8(bi8 bi8Var, byte b) {
+    public /* synthetic */ zh8(di8 di8Var, byte b) {
         this.a = b;
-        this.b = bi8Var;
+        this.b = di8Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        bi8 bi8Var = this.b;
+        di8 di8Var = this.b;
         switch (b) {
             case 0:
-                zg8 zg8Var = bi8Var.a;
-                RadialProgressView radialProgressView = zg8Var.n;
-                a8 a8Var = zg8Var.r;
-                radialProgressView.setVisibility(4);
-                if (zg8Var.G) {
-                    zg8Var.G = false;
-                    zg8Var.setPlaybackSpeed(zg8Var.F);
-                }
-                a8Var.setEnabled(true);
-                a8Var.setAlpha(1.0f);
-                PhotoViewer photoViewer = zg8Var.b;
-                if (photoViewer != null) {
-                    photoViewer.s();
-                    break;
-                }
+                di8Var.d();
                 break;
             default:
-                bi8Var.a.h.setVisibility(4);
+                di8Var.f();
                 break;
         }
     }

@@ -1,57 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class c59 {
-    public static final c59 d;
-    public final /* synthetic */ byte a;
-    public int b;
-    public int c;
+public final class c59 {
+    public final Class a;
+    public final Class b;
 
-    static {
-        int i = 0;
-        d = new c59(i, i, (byte) 0);
+    public c59(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    public /* synthetic */ c59(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public static c59 a(Class cls) {
+        return new c59(b59.class, cls);
     }
 
-    public final int a() {
-        int i = this.c;
-        if (i == 2) {
-            return 10;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i == 5) {
-            return 11;
+        if (obj == null || c59.class != obj.getClass()) {
+            return false;
         }
-        if (i == 29) {
-            return 12;
+        c59 c59Var = (c59) obj;
+        if (this.b.equals(c59Var.b)) {
+            return this.a.equals(c59Var.a);
         }
-        if (i != 42) {
-            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
-        }
-        return 16;
+        return false;
     }
 
-    public final int b() {
-        return this.b | this.c;
+    public final int hashCode() {
+        return this.a.hashCode() + (this.b.hashCode() * 31);
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(c59.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return mm9.k(sb, this.c, "]");
-            default:
-                return super.toString();
+        Class cls = this.b;
+        Class cls2 = this.a;
+        if (cls2 == b59.class) {
+            return cls.getName();
         }
+        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

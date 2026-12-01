@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qg implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -51,7 +51,7 @@ public final /* synthetic */ class qg implements View.OnClickListener {
                     yx0Var.y0.setDuration(yx0Var.W == 4 ? 330L : 180L);
                     yx0Var.y0.setInterpolator(q53.g);
                     yx0Var.y0.addListener(new cn(yx0Var, intValue, b3));
-                    nr7.e().k(99, 512);
+                    or7.e().k(99, 512);
                     yx0Var.y0.start();
                     if (yx0Var.W == 4 && (num = yx0Var.X) != null) {
                         int currentTextColor = ((sx0) arrayList.get(num.intValue())).getTextView().getCurrentTextColor();

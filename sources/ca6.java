@@ -2,24 +2,24 @@
 
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ca6 implements Comparable {
     public final Object a;
     public int b;
-    public final dic c;
-    public final dic d;
-    public final eic e;
-    public final dic f;
+    public final gic c;
+    public final gic d;
+    public final hic e;
+    public final gic f;
     public boolean h = false;
 
     public ca6(int i, Object obj, boolean z) {
         this.a = obj;
         this.b = i;
-        this.d = new dic(z ? 1.0f : 0.0f);
-        this.c = new dic(i);
-        this.e = new eic();
-        this.f = new dic(0.0f);
+        this.d = new gic(z ? 1.0f : 0.0f);
+        this.c = new gic(i);
+        this.e = new hic();
+        this.f = new gic(0.0f);
         a(false);
     }
 
@@ -29,20 +29,20 @@ public final class ca6 implements Comparable {
         this.e.c(z);
         this.f.c(z);
         Object obj = this.a;
-        if (obj instanceof eic) {
-            ((eic) obj).c(z);
+        if (obj instanceof hic) {
+            ((hic) obj).c(z);
         }
     }
 
     public final RectF b() {
-        eic eicVar = this.e;
-        RectF rectF = eicVar.e;
-        rectF.set(eicVar.a.a, eicVar.b.a, eicVar.c.a, eicVar.d.a);
+        hic hicVar = this.e;
+        RectF rectF = hicVar.e;
+        rectF.set(hicVar.a.a, hicVar.b.a, hicVar.c.a, hicVar.d.a);
         return rectF;
     }
 
     public final float c() {
-        return aze.a(this.d.a, 0.0f, 1.0f);
+        return bze.a(this.d.a, 0.0f, 1.0f);
     }
 
     @Override // java.lang.Comparable

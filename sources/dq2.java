@@ -3,13 +3,13 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dq2 implements qi7, ni7 {
+public final /* synthetic */ class dq2 implements pi7, mi7 {
     public final /* synthetic */ int a;
     public final /* synthetic */ long b;
     public final /* synthetic */ boolean c;
-    public final /* synthetic */ jr7 d;
+    public final /* synthetic */ kr7 d;
     public final /* synthetic */ Object e;
 
     public /* synthetic */ dq2(hd hdVar, e eVar, int i, long j, boolean z) {
@@ -20,14 +20,14 @@ public final /* synthetic */ class dq2 implements qi7, ni7 {
         this.c = z;
     }
 
-    @Override // ni7
+    @Override // mi7
     public final void i(boolean z) {
         yk3 yk3Var = (yk3) this.d;
         TLRPC.Chat chat = (TLRPC.Chat) this.e;
-        yk3Var.Y3(this.a, this.b, chat, this.c, z);
+        yk3Var.Z3(this.a, this.b, chat, this.c, z);
     }
 
-    @Override // qi7
+    @Override // pi7
     public final void run(long j) {
         hd hdVar = (hd) this.d;
         e eVar = (e) this.e;

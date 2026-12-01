@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fn1 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -39,18 +39,18 @@ public final /* synthetic */ class fn1 implements Runnable {
                 ((yc2) obj).invalidate();
                 break;
             default:
-                fwc fwcVar = (fwc) obj;
-                gl.d3(new jyb((iwc) obj3, new ewc(((Context) obj2).getApplicationContext(), i, b2, fwcVar), fwcVar, (byte) 27));
+                gwc gwcVar = (gwc) obj;
+                gl.d3(new byb(obj3, (Object) new fwc(((Context) obj2).getApplicationContext(), i, b2, gwcVar), (Object) gwcVar, (byte) 28));
                 break;
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ fn1(iwc iwcVar, Context context, int i, int i2, fwc fwcVar) {
-        this.d = iwcVar;
+    public /* synthetic */ fn1(jwc jwcVar, Context context, int i, int i2, gwc gwcVar) {
+        this.d = jwcVar;
         this.e = context;
         this.b = i;
         this.c = i2;
-        this.f = fwcVar;
+        this.f = gwcVar;
     }
 }

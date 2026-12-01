@@ -2,14 +2,14 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class le0 extends ws5 {
+public final class le0 extends vs5 {
     public static final Pattern e = Pattern.compile("`+");
     public static final Pattern f = Pattern.compile("^`+");
 
-    @Override // ws5
-    public final fm6 b() {
+    @Override // vs5
+    public final em6 b() {
         String a;
         String a2 = a(f);
         if (a2 == null) {
@@ -27,7 +27,7 @@ public final class le0 extends ws5 {
         String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
         if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
             int length = replace.length();
-            if (b1f.b(' ', replace, 0, length) != length) {
+            if (c1f.b(' ', replace, 0, length) != length) {
                 replace = et2.m(1, 1, replace);
             }
         }
@@ -35,7 +35,7 @@ public final class le0 extends ws5 {
         return al2Var;
     }
 
-    @Override // ws5
+    @Override // vs5
     public final char c() {
         return '`';
     }

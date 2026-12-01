@@ -8,7 +8,7 @@ import java.util.Random;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iv1 implements ResultCallback, ed {
     public final /* synthetic */ int a;
@@ -17,9 +17,9 @@ public final /* synthetic */ class iv1 implements ResultCallback, ed {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ iv1(mv1 mv1Var, n04 n04Var, boolean z, tk7 tk7Var, int i) {
+    public /* synthetic */ iv1(mv1 mv1Var, m04 m04Var, boolean z, tk7 tk7Var, int i) {
         this.c = mv1Var;
-        this.d = n04Var;
+        this.d = m04Var;
         this.b = z;
         this.e = tk7Var;
         this.a = i;
@@ -28,22 +28,22 @@ public final /* synthetic */ class iv1 implements ResultCallback, ed {
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
         mv1 mv1Var = (mv1) this.c;
-        n04 n04Var = (n04) this.d;
+        m04 m04Var = (m04) this.d;
         tk7 tk7Var = (tk7) this.e;
         Pair pair = (Pair) obj;
         if (pair != null) {
             long longValue = ((Long) pair.first).longValue();
-            Bitmap bitmap = ((q0d) pair.second).a;
-            n04 n04Var2 = mv1Var.f;
-            if (n04Var2 == null || longValue != n04Var2.h(mv1Var.q ? 1 : 0) || bitmap == null) {
+            Bitmap bitmap = ((r0d) pair.second).a;
+            m04 m04Var2 = mv1Var.f;
+            if (m04Var2 == null || longValue != m04Var2.h(mv1Var.q ? 1 : 0) || bitmap == null) {
                 return;
             }
             ValueAnimator valueAnimator = mv1Var.i;
             if (valueAnimator != null) {
                 valueAnimator.cancel();
             }
-            int i = n04Var.j(this.b ? 1 : 0).settings.intensity;
-            List list = ((q0d) pair.second).b;
+            int i = m04Var.j(this.b ? 1 : 0).settings.intensity;
+            List list = ((r0d) pair.second).b;
             tk7Var.R = list;
             long j = mv1Var.G.qb;
             if (list != null) {
@@ -61,19 +61,19 @@ public final /* synthetic */ class iv1 implements ResultCallback, ed {
 
     @Override // ed
     public final void r(hd hdVar, int i) {
-        x94 x94Var = (x94) this.c;
-        t94 t94Var = (t94) this.d;
-        a87 a87Var = (a87) this.e;
-        if (t94Var.getText().toString().length() > this.a) {
-            gl.A3(t94Var);
+        w94 w94Var = (w94) this.c;
+        s94 s94Var = (s94) this.d;
+        z77 z77Var = (z77) this.e;
+        if (s94Var.getText().toString().length() > this.a) {
+            gl.A3(s94Var);
             return;
         }
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {t94Var.getText()};
-        tL_textWithEntities.entities = ov6.d0(x94Var.a).Y(charSequenceArr, true, true);
+        CharSequence[] charSequenceArr = {s94Var.getText()};
+        tL_textWithEntities.entities = nv6.d0(w94Var.a).Y(charSequenceArr, true, true);
         CharSequence charSequence = charSequenceArr[0];
         tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        x94Var.a(a87Var, tL_textWithEntities, this.b);
+        w94Var.a(z77Var, tL_textWithEntities, this.b);
         hdVar.dismiss();
     }
 
@@ -81,11 +81,11 @@ public final /* synthetic */ class iv1 implements ResultCallback, ed {
     public final void onError(TLRPC.TL_error tL_error) {
     }
 
-    public /* synthetic */ iv1(x94 x94Var, t94 t94Var, int i, a87 a87Var, boolean z) {
-        this.c = x94Var;
-        this.d = t94Var;
+    public /* synthetic */ iv1(w94 w94Var, s94 s94Var, int i, z77 z77Var, boolean z) {
+        this.c = w94Var;
+        this.d = s94Var;
         this.a = i;
-        this.e = a87Var;
+        this.e = z77Var;
         this.b = z;
     }
 

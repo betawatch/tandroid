@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class r60 implements gv7 {
+public final class r60 implements hv7 {
     public static final r60 a = new r60();
-    public static final qc4 b = qc4.c("name");
-    public static final qc4 c = qc4.c("importance");
-    public static final qc4 d = qc4.c("frames");
+    public static final pc4 b = pc4.c("name");
+    public static final pc4 c = pc4.c("importance");
+    public static final pc4 d = pc4.c("frames");
 
-    @Override // u44
+    @Override // t44
     public final void a(Object obj, Object obj2) {
         s03 s03Var = (s03) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, ((k90) s03Var).a);
+        iv7 iv7Var = (iv7) obj2;
+        iv7Var.a(b, ((k90) s03Var).a);
         k90 k90Var = (k90) s03Var;
-        hv7Var.e(c, k90Var.b);
-        hv7Var.a(d, k90Var.c);
+        iv7Var.e(c, k90Var.b);
+        iv7Var.a(d, k90Var.c);
     }
 }

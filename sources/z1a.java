@@ -1,24 +1,16 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class z1a extends ei5 {
-    public final /* synthetic */ fk3 f0;
+public final class z1a extends fd3 {
+    public final /* synthetic */ fk3 F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z1a(fk3 fk3Var, tb9 tb9Var, Activity activity, int i) {
-        super(tb9Var, activity, i);
-        this.f0 = fk3Var;
+    public z1a(fk3 fk3Var) {
+        this.F = fk3Var;
     }
 
-    @Override // oec
-    public final void O(boolean z) {
-        super.O(z);
-        v1a v1aVar = this.f0.v0;
-        v1aVar.e(false, z);
-        v1aVar.d.setText(ve6.M0(2131747890, null));
-        v1aVar.e.setVisibility(8);
+    @Override // fd3
+    public final void P(zc9 zc9Var) {
+        this.F.invalidate();
     }
 }

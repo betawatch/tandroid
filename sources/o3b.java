@@ -1,33 +1,21 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class o3b extends ClickableSpan {
-    public final /* synthetic */ yx0[] a;
-    public final /* synthetic */ long b;
+public final class o3b implements kr7 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ yx0[] b;
 
-    public o3b(yx0[] yx0VarArr, long j) {
-        this.a = yx0VarArr;
-        this.b = j;
+    public o3b(boolean[] zArr, yx0[] yx0VarArr) {
+        this.a = zArr;
+        this.b = yx0VarArr;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            S.presentFragment(ov1.fa(this.b));
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        yx0 yx0Var;
+        if (i == or7.B3 && this.a[0] && (yx0Var = this.b[0]) != null) {
+            yx0Var.dismiss();
         }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

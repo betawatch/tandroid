@@ -2,7 +2,7 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class wt1 extends qn {
     public final /* synthetic */ byte b;
@@ -33,7 +33,7 @@ public final class wt1 extends qn {
         vt1 vt1Var = this.c;
         switch (b) {
             case 0:
-                ((w77) obj).e = f;
+                ((v77) obj).e = f;
                 View view = vt1Var.c.R.fragmentView;
                 if (view != null) {
                     view.invalidate();
@@ -41,7 +41,7 @@ public final class wt1 extends qn {
                 }
                 break;
             case 1:
-                ((w77) obj).g = f;
+                ((v77) obj).g = f;
                 View view2 = vt1Var.c.R.fragmentView;
                 if (view2 != null) {
                     view2.invalidate();
@@ -49,7 +49,7 @@ public final class wt1 extends qn {
                 }
                 break;
             default:
-                ((w77) obj).f = f;
+                ((v77) obj).f = f;
                 View view3 = vt1Var.c.R.fragmentView;
                 if (view3 != null) {
                     view3.invalidate();
@@ -63,11 +63,11 @@ public final class wt1 extends qn {
     public final Object get(Object obj) {
         switch (this.b) {
             case 0:
-                return Float.valueOf(((w77) obj).e);
+                return Float.valueOf(((v77) obj).e);
             case 1:
-                return Float.valueOf(((w77) obj).g);
+                return Float.valueOf(((v77) obj).g);
             default:
-                return Float.valueOf(((w77) obj).f);
+                return Float.valueOf(((v77) obj).f);
         }
     }
 }

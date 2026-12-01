@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class yxe implements gv7 {
-    public static final yxe a = new yxe();
-
-    static {
-        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)));
+public abstract class yxe {
+    public static j56 a(qt4 qt4Var) {
+        pi5 pi5Var = pi5.d;
+        lx9 lx9Var = new lx9();
+        lx9Var.a = qt4Var;
+        lx9Var.b = pi5Var;
+        return lx9Var;
     }
 
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static wlb b(qt4 qt4Var) {
+        qt4Var.getClass();
+        return new wlb(qt4Var);
     }
 }

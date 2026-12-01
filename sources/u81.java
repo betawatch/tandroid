@@ -15,11 +15,11 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class u81 extends FrameLayout {
     public static final /* synthetic */ int E = 0;
-    public final dra a;
+    public final era a;
     public int b;
     public int c;
     public int d;
@@ -28,7 +28,7 @@ public final class u81 extends FrameLayout {
     public int h;
     public SparseArray n;
     public SparseArray r;
-    public final tq3 s;
+    public final sq3 s;
     public final SparseArray w;
     public final SparseArray x;
     public final /* synthetic */ x81 y;
@@ -42,27 +42,27 @@ public final class u81 extends FrameLayout {
         this.w = new SparseArray();
         this.x = new SparseArray();
         setWillNotDraw(false);
-        dra draVar = new dra(context);
-        this.a = draVar;
+        era eraVar = new era(context);
+        this.a = eraVar;
         byte b = 2;
         byte b2 = 1;
         if (x81Var.f0 == 0 && x81Var.e0) {
-            draVar.setOnLongClickListener(new xs(this, b2));
-            draVar.setOnClickListener(new g6(this, b));
+            eraVar.setOnLongClickListener(new xs(this, b2));
+            eraVar.setOnClickListener(new g6(this, b));
         }
-        int i = ctb.i6;
-        rf0 f0 = ctb.f0(ctb.w0(null, i, false), 2, -1);
-        wtb M = aub.M(i);
-        draVar.setBackground(f0);
-        aub.j(draVar, f0, null, M, null);
-        draVar.setTextSize(15);
-        draVar.setTypeface(gl.o());
-        draVar.setGravity(17);
-        aub.W(draVar, ctb.G6, null);
-        addView(draVar, uxe.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
-        tq3 tq3Var = new tq3(context, new s81(this, context));
-        this.s = tq3Var;
-        ((GestureDetector) tq3Var.a).setIsLongpressEnabled(x81Var.f0 == 0);
+        int i = etb.i6;
+        rf0 f0 = etb.f0(etb.w0(null, i, false), 2, -1);
+        ytb M = cub.M(i);
+        eraVar.setBackground(f0);
+        cub.j(eraVar, f0, null, M, null);
+        eraVar.setTextSize(15);
+        eraVar.setTypeface(gl.o());
+        eraVar.setGravity(17);
+        cub.W(eraVar, etb.G6, null);
+        addView(eraVar, vxe.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
+        sq3 sq3Var = new sq3(context, new s81(this, context));
+        this.s = sq3Var;
+        ((GestureDetector) sq3Var.a).setIsLongpressEnabled(x81Var.f0 == 0);
     }
 
     public final void a(int i, int i2, int i3, boolean z, boolean z2) {
@@ -112,7 +112,7 @@ public final class u81 extends FrameLayout {
             return;
         }
         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-        duration.setInterpolator(mu3.e);
+        duration.setInterpolator(lu3.e);
         final float f10 = f4;
         final float f11 = f;
         final float f12 = f2;
@@ -123,15 +123,15 @@ public final class u81 extends FrameLayout {
                 float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                 float f14 = f10;
                 float f15 = f11;
-                float A = of4.A(f14, f15, floatValue, f15);
+                float A = nf4.A(f14, f15, floatValue, f15);
                 w81 w81Var3 = w81Var2;
                 w81Var3.a = A;
                 float f16 = f5;
                 float f17 = f12;
-                w81Var3.b = of4.A(f16, f17, floatValue, f17);
+                w81Var3.b = nf4.A(f16, f17, floatValue, f17);
                 float f18 = f13;
                 float f19 = f3;
-                w81Var3.c = of4.A(f18, f19, floatValue, f19);
+                w81Var3.c = nf4.A(f18, f19, floatValue, f19);
                 u81.this.invalidate();
             }
         });
@@ -146,9 +146,9 @@ public final class u81 extends FrameLayout {
                 v81 v81Var = (v81) this.n.get(i, null);
                 if (v81Var != null) {
                     float f2 = v81Var.m;
-                    v81Var.l = of4.A(v81Var.n, f2, f, f2);
+                    v81Var.l = nf4.A(v81Var.n, f2, f, f2);
                     float f3 = v81Var.j;
-                    v81Var.i = of4.A(v81Var.k, f3, f, f3);
+                    v81Var.i = nf4.A(v81Var.k, f3, f, f3);
                 }
             }
         }
@@ -229,7 +229,7 @@ public final class u81 extends FrameLayout {
         Canvas canvas2 = canvas;
         x81 x81Var2 = u81Var.y;
         Paint paint3 = x81Var2.x;
-        lua luaVar = x81Var2.n0;
+        mua muaVar = x81Var2.n0;
         Paint paint4 = x81Var2.r;
         TextPaint textPaint = x81Var2.e;
         Paint paint5 = x81Var2.s;
@@ -248,7 +248,7 @@ public final class u81 extends FrameLayout {
             float M3 = (M / 2.0f) + (i9 * M) + gl.M(44.0f);
             w81 w81Var = (w81) u81Var.x.get(i9);
             if (w81Var != null) {
-                paint5.setColor(ctb.w0(null, ctb.Uf, false));
+                paint5.setColor(etb.w0(null, etb.Uf, false));
                 paint5.setAlpha((int) (w81Var.c * 40.8f));
                 RectF rectF = gl.P;
                 float f10 = M2 / 2.0f;
@@ -332,10 +332,10 @@ public final class u81 extends FrameLayout {
                                 int M6 = (int) (gl.M(7.0f) * v81Var.l);
                                 if (v81Var.i < 0.01f) {
                                     x81Var = x81Var2;
-                                    paint5.setColor(ctb.w0(null, ctb.d6, false));
+                                    paint5.setColor(etb.w0(null, etb.d6, false));
                                     paint5.setAlpha((int) (v81Var.i * 255.0f));
                                     canvas2.drawCircle(f11, M5, gl.M(44.0f) / 2.0f, paint5);
-                                    paint4.setColor(ctb.w0(null, ctb.Uf, false));
+                                    paint4.setColor(etb.w0(null, etb.Uf, false));
                                     RectF rectF2 = gl.P;
                                     rectF2.set(f11 - (gl.M(44.0f) / 2.0f), M5 - (gl.M(44.0f) / 2.0f), (gl.M(44.0f) / 2.0f) + f11, (gl.M(44.0f) / 2.0f) + M5);
                                     i6 = i17;
@@ -369,9 +369,9 @@ public final class u81 extends FrameLayout {
                                     canvas2.save();
                                     path3 = x81Var.m0;
                                     canvas2.clipPath(path3);
-                                    luaVar.i(yn2.o(-1, (int) (82.875f * v81Var.d)));
-                                    luaVar.setBounds((int) (f4 - M7), (int) (f5 - M7), (int) (f4 + M7), (int) (M7 + f5));
-                                    luaVar.draw(canvas2);
+                                    muaVar.i(yn2.o(-1, (int) (82.875f * v81Var.d)));
+                                    muaVar.setBounds((int) (f4 - M7), (int) (f5 - M7), (int) (f4 + M7), (int) (M7 + f5));
+                                    muaVar.draw(canvas2);
                                     u81Var.invalidate();
                                     canvas2.restore();
                                 }
@@ -404,9 +404,9 @@ public final class u81 extends FrameLayout {
                             canvas2.save();
                             path3 = x81Var.m0;
                             canvas2.clipPath(path3);
-                            luaVar.i(yn2.o(-1, (int) (82.875f * v81Var.d)));
-                            luaVar.setBounds((int) (f4 - M72), (int) (f5 - M72), (int) (f4 + M72), (int) (M72 + f5));
-                            luaVar.draw(canvas2);
+                            muaVar.i(yn2.o(-1, (int) (82.875f * v81Var.d)));
+                            muaVar.setBounds((int) (f4 - M72), (int) (f5 - M72), (int) (f4 + M72), (int) (M72 + f5));
+                            muaVar.draw(canvas2);
                             u81Var.invalidate();
                             canvas2.restore();
                         }
@@ -446,17 +446,17 @@ public final class u81 extends FrameLayout {
                     f3 = M5;
                     if (v81Var.i >= 0.01f) {
                         paint = paint6;
-                        paint.setColor(ctb.w0(null, ctb.d6, false));
+                        paint.setColor(etb.w0(null, etb.d6, false));
                         paint.setAlpha((int) (v81Var.i * 255.0f));
                         canvas2.drawCircle(f2, f3, gl.M(44.0f) / 2.0f, paint);
-                        int i18 = ctb.Uf;
-                        paint4.setColor(ctb.w0(null, i18, false));
+                        int i18 = etb.Uf;
+                        paint4.setColor(etb.w0(null, i18, false));
                         RectF rectF3 = gl.P;
                         rectF3.set(f2 - (gl.M(44.0f) / 2.0f), f3 - (gl.M(44.0f) / 2.0f), (gl.M(44.0f) / 2.0f) + f2, (gl.M(44.0f) / 2.0f) + f3);
                         canvas2.drawArc(rectF3, -90.0f, v81Var.i * 360.0f, false, paint4);
                         int M8 = (int) (gl.M(7.0f) * v81Var.i);
                         i2 = 0;
-                        paint.setColor(ctb.w0(null, i18, false));
+                        paint.setColor(etb.w0(null, i18, false));
                         paint.setAlpha((int) (v81Var.i * 255.0f));
                         canvas2.drawCircle(f2, f3, (gl.M(44.0f) - M8) / 2.0f, paint);
                         float f18 = v81Var.i;

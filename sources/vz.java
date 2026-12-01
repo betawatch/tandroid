@@ -8,17 +8,17 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class vz extends h05 {
+public final class vz extends g05 {
     public final /* synthetic */ yz A0;
     public final RectF x0;
     public final RectF y0;
     Path z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vz(yz yzVar, Context context, int i, ysb ysbVar) {
-        super(i, ysbVar, context);
+    public vz(yz yzVar, Context context, int i, atb atbVar) {
+        super(i, atbVar, context);
         this.A0 = yzVar;
         this.x0 = new RectF();
         this.y0 = new RectF();
@@ -40,11 +40,11 @@ public final class vz extends h05 {
             FrameLayout frameLayout2 = tzVar.b;
             sz szVar = yzVar.P1;
             RectF rectF = this.x0;
-            if (!aoc.c(frameLayout2, szVar, rectF)) {
+            if (!eoc.c(frameLayout2, szVar, rectF)) {
                 return true;
             }
             RectF rectF2 = this.y0;
-            if (!aoc.c(frameLayout, this, rectF2)) {
+            if (!eoc.c(frameLayout, this, rectF2)) {
                 return true;
             }
             float centerX = rectF2.centerX() - gl.M(40.0f);
@@ -53,7 +53,7 @@ public final class vz extends h05 {
                 canvas.save();
                 canvas.clipPath(this.z0);
                 canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
-                mm9.m(tzVar.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (tzVar.getWidth() / 2.0f), canvas);
+                nm9.m(tzVar.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (tzVar.getWidth() / 2.0f), canvas);
                 tzVar.b(tzVar.getWidth() / 2.0f, gl.M(104.0f), tzVar.getWidth(), tzVar.getHeight(), canvas);
                 tzVar.c(tzVar.getWidth() / 2.0f, gl.M(104.0f), tzVar.getWidth(), tzVar.getHeight(), canvas);
                 canvas.restore();

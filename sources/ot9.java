@@ -1,211 +1,100 @@
 // default package
 
-import android.text.TextUtils;
+import android.os.SystemClock;
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.ExecutorService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ot9 implements Runnable {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ du9 b;
 
-    public /* synthetic */ ot9(int i, o51 o51Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, yx0[] yx0VarArr) {
-        this.e = o51Var;
-        this.f = yx0VarArr;
-        this.d = i;
-        this.b = z;
-        this.h = starsSubscription;
-        this.c = z2;
-        this.n = tLObject;
+    public /* synthetic */ ot9(du9 du9Var, byte b) {
+        this.a = b;
+        this.b = du9Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x01b4  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x01b9  */
-    /* JADX WARN: Type inference failed for: r12v0, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r12v1 */
-    /* JADX WARN: Type inference failed for: r12v2 */
-    /* JADX WARN: Type inference failed for: r12v3, types: [java.io.File] */
-    /* JADX WARN: Type inference failed for: r12v4, types: [java.io.File] */
-    /* JADX WARN: Type inference failed for: r12v5 */
-    /* JADX WARN: Type inference failed for: r5v1, types: [cu9, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r5v2, types: [cu9] */
-    /* JADX WARN: Type inference failed for: r5v3 */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        File file;
-        cu9 cu9Var;
-        File file2;
-        int i;
+        byte b = 3;
         switch (this.a) {
             case 0:
-                ?? r5 = (cu9) this.e;
-                ws9 ws9Var = (ws9) this.f;
-                boolean z = this.b;
-                File file3 = (File) this.h;
-                ?? r12 = this.c;
-                int i2 = this.d;
-                yt9 yt9Var = (yt9) this.n;
-                r5.getClass();
-                long nanoTime = System.nanoTime();
-                try {
+                du9 du9Var = this.b;
+                xs9 xs9Var = du9Var.V;
+                File file = du9Var.W;
+                if (xs9Var != null) {
                     try {
-                        ws9Var.g();
-                        r5.m.b("preview output finalized: size=" + ws9Var.a.length() + ", replace=" + z + ", elapsedMs=" + cu9.f(nanoTime));
-                        r5.g();
-                        try {
-                            if (z) {
-                                synchronized (ws9Var) {
-                                    try {
-                                        i = ws9Var.t;
-                                    } catch (Throwable th) {
-                                        th = th;
-                                        while (true) {
-                                            try {
-                                                throw th;
-                                            } catch (Throwable th2) {
-                                                th = th2;
-                                            }
-                                        }
-                                    }
-                                }
-                                r5.u(file3, i, r5.L, r5.M, r12, i2);
-                                file2 = file3;
-                                cu9Var = r5;
-                            } else {
-                                r12 = file3;
-                                File file4 = ws9Var.a;
-                                long j = r5.P;
-                                if (j <= 0) {
-                                    j = r5.J;
-                                }
-                                ExecutorService executorService = r5.k;
-                                try {
-                                    rt9 rt9Var = new rt9((cu9) r5, yt9Var, file4, j, true);
-                                    cu9Var = r5;
-                                    executorService.execute(rt9Var);
-                                    file2 = r12;
-                                } catch (Exception e) {
-                                    e = e;
-                                    r5 = r5;
-                                    r5.i.post(new pt9(r5, e, (byte) 0));
-                                    if (r12 != 0) {
-                                        t3f.c(r12);
-                                    }
-                                    if (z) {
-                                        file = ws9Var.a;
-                                        t3f.c(file);
-                                        return;
-                                    }
-                                    return;
-                                }
+                        synchronized (xs9Var) {
+                            xs9Var.x = true;
+                            try {
+                                xs9Var.g();
+                            } finally {
+                                xs9Var.x = false;
                             }
-                            cu9Var.W = null;
-                            if (file2 != null) {
-                                t3f.c(file2);
-                            }
-                        } catch (Exception e2) {
-                            e = e2;
                         }
-                    } catch (Throwable th3) {
-                        th = th3;
-                        if (r12 != 0) {
-                            t3f.c(r12);
-                        }
-                        if (z) {
-                            t3f.c(ws9Var.a);
-                        }
-                        throw th;
+                    } catch (IOException unused) {
                     }
-                } catch (Exception e3) {
-                    e = e3;
-                    r12 = file3;
-                } catch (Throwable th4) {
-                    th = th4;
-                    r12 = file3;
-                    if (r12 != 0) {
-                    }
-                    if (z) {
-                    }
-                    throw th;
+                    u3f.c(xs9Var.a);
                 }
-                if (z) {
-                    file = ws9Var.a;
-                    t3f.c(file);
+                if (file != null) {
+                    u3f.c(file);
                     return;
                 }
                 return;
             case 1:
-                nca ncaVar = (nca) this.e;
-                boolean z2 = this.b;
-                TLRPC.Message message = (TLRPC.Message) this.f;
-                ArrayList arrayList = (ArrayList) this.h;
-                boolean z3 = this.c;
-                ArrayList arrayList2 = (ArrayList) this.n;
-                int i3 = this.d;
-                ncaVar.getMessagesController().Z(arrayList, null, null, message.dialog_id, false, z3 ? 1 : 0, false, 0L, null, 0, !z3 && z2, (!z2 || message == null) ? 0 : message.id);
-                ncaVar.getMessagesController().z5(z2 ? 1 : 0, message.dialog_id, arrayList2);
-                ncaVar.getMediaDataController().x0(message.dialog_id);
-                ncaVar.c0(i3);
-                ncaVar.h0(i3, z3);
-                return;
-            default:
-                o51 o51Var = (o51) this.e;
-                yx0[] yx0VarArr = (yx0[]) this.f;
-                int i4 = this.d;
-                boolean z4 = this.b;
-                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) this.h;
-                boolean z5 = this.c;
-                TLObject tLObject = (TLObject) this.n;
-                o51Var.setLoading(false);
-                yx0 yx0Var = yx0VarArr[0];
-                if (yx0Var != null) {
-                    yx0Var.dismiss();
-                }
-                i2b.v(i4, false).P();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    p31.b0(S).V(Collections.singletonList(tLObject), ve6.M0(2131744646, null), gl.T2((!z4 || TextUtils.isEmpty(starsSubscription.title)) ? (!z5 || TextUtils.isEmpty(starsSubscription.title)) ? ve6.a0(null, null, 2131744645, ve6.u(starsSubscription.until_date, false)) : ve6.a0(null, null, 2131744648, ve6.u(starsSubscription.until_date, false), starsSubscription.title) : ve6.a0(null, null, 2131744649, ve6.u(starsSubscription.until_date, false), starsSubscription.title)), null).k(false);
+                du9 du9Var2 = this.b;
+                if (du9Var2.b0 == 3) {
+                    du9Var2.q();
                     return;
                 }
                 return;
+            case 2:
+                du9 du9Var3 = this.b;
+                int i = du9Var3.b0;
+                if (i == 2 || i == 6) {
+                    du9Var3.K = SystemClock.elapsedRealtime();
+                    du9Var3.m.b("recording started: retainedDurationMs=" + du9Var3.J);
+                    du9Var3.x(3);
+                    long j = ((long) du9Var3.r) - du9Var3.J;
+                    if (j > 0 && !du9Var3.E) {
+                        du9Var3.i.postDelayed(du9Var3.Y, j);
+                        return;
+                    } else {
+                        du9Var3.E = false;
+                        du9Var3.q();
+                        return;
+                    }
+                }
+                return;
+            default:
+                du9 du9Var4 = this.b;
+                du9Var4.F = false;
+                du9Var4.m.b("recording segment stopped: state=" + nm9.A(du9Var4.b0) + ", retainedDurationMs=" + du9Var4.J);
+                if (du9Var4.D) {
+                    du9Var4.D = false;
+                    du9Var4.i();
+                    return;
+                }
+                if (du9Var4.B) {
+                    du9Var4.B = false;
+                    du9Var4.j.execute(new we7((Object) du9Var4, (Object) du9Var4.V, du9Var4.C, (Object) du9Var4.U, (byte) 12));
+                    return;
+                }
+                if (du9Var4.b0 == 4) {
+                    try {
+                        File d = du9Var4.d("round_video_preview_");
+                        du9Var4.W = d;
+                        du9Var4.O = System.nanoTime();
+                        du9Var4.m.b("preview snapshot started: file=" + d.getName());
+                        du9Var4.j.execute(new sr9(du9Var4, du9Var4.V, d, b));
+                        return;
+                    } catch (IOException e) {
+                        du9Var4.h(e);
+                        return;
+                    }
+                }
+                return;
         }
-    }
-
-    public /* synthetic */ ot9(cu9 cu9Var, ws9 ws9Var, boolean z, File file, boolean z2, int i, yt9 yt9Var) {
-        this.e = cu9Var;
-        this.f = ws9Var;
-        this.b = z;
-        this.h = file;
-        this.c = z2;
-        this.d = i;
-        this.n = yt9Var;
-    }
-
-    public /* synthetic */ ot9(nca ncaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
-        this.e = ncaVar;
-        this.b = z;
-        this.f = message;
-        this.h = arrayList;
-        this.c = z2;
-        this.n = arrayList2;
-        this.d = i;
     }
 }

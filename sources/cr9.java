@@ -1,25 +1,31 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class cr9 {
-    public final TL_iv.PageBlock a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
+public final class cr9 extends gdc {
+    public static final /* synthetic */ int b = 0;
 
-    public cr9(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        this.a = pageBlock;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = z2;
+    static {
+        gdc.h(new cr9());
     }
 
-    public cr9(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, false, false);
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        ((er9) view).d((xk0) hdcVar.H, (br9) hdcVar.I, hdcVar.s);
+    }
+
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        er9 er9Var = new er9(context, atbVar);
+        er9Var.setBackground(new ol9(etb.v0(etb.d6, atbVar)));
+        return er9Var;
+    }
+
+    @Override // gdc
+    public final boolean f() {
+        return false;
     }
 }

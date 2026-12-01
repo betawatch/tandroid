@@ -4,7 +4,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wl1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,38 +21,38 @@ public final /* synthetic */ class wl1 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         yc2 yc2Var;
-        a87 messageObject;
+        z77 messageObject;
         byte b = this.a;
         boolean z = this.c;
         ov1 ov1Var = this.b;
         switch (b) {
             case 0:
                 ov1Var.e = ov1Var.getMessagesController().M0(Long.valueOf(ov1Var.e.id));
-                if (ov1Var.X7()) {
+                if (ov1Var.Y7()) {
                     TLRPC.Chat chat = ov1Var.e;
                     if (chat.in_news || !ae2.r0(chat)) {
                         ov1Var.ub = false;
                         if (z && !ov1Var.e.in_news) {
-                            ov1Var.O4(true, false, true);
+                            ov1Var.P4(true, false, true);
                             break;
                         } else {
-                            ov1Var.Xb(ov1Var.e.in_news ? 2131752488 : 2131752490);
+                            ov1Var.Yb(ov1Var.e.in_news ? 2131752488 : 2131752490);
                         }
                     }
                 }
-                ov1Var.Nc(false);
+                ov1Var.Oc(false);
                 break;
             case 1:
                 ov1Var.presentFragment(new PremiumPreviewFragment(0, z ? "upload_speed" : "download_speed"));
                 break;
             case 2:
                 ov1Var.getNotificationsController().G(ov1Var.l6, 0L, !z);
-                ov1Var.Nc(false);
-                ov1Var.Xb(z ? 2131752302 : 2131752380);
+                ov1Var.Oc(false);
+                ov1Var.Yb(z ? 2131752302 : 2131752380);
                 break;
             case 3:
                 ov1Var.getMessagesController().b(!z ? 1 : 0, 0, ov1Var.l6);
-                ov1Var.Xb(z ? 2131752232 : 2131752425);
+                ov1Var.Yb(z ? 2131752232 : 2131752425);
                 break;
             case 4:
                 jr1 jr1Var = ov1Var.A0;
@@ -68,7 +68,7 @@ public final /* synthetic */ class wl1 implements Runnable {
                 ov1Var.V3 = null;
                 break;
             default:
-                ov1Var.ed(0, z);
+                ov1Var.fd(0, z);
                 break;
         }
     }

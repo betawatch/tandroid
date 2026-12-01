@@ -7,7 +7,7 @@ import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class cl4 {
     public static yk4 a;
@@ -28,11 +28,11 @@ public abstract class cl4 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static wh0 a(Context context, zic zicVar) {
+    public static wh0 a(Context context, cjc cjcVar) {
         String str;
         wh0 wh0Var = new wh0();
-        wh0Var.a = zicVar.a;
-        String str2 = zicVar.b;
+        wh0Var.a = cjcVar.a;
+        String str2 = cjcVar.b;
         if (TextUtils.isEmpty(str2)) {
             str2 = null;
         }
@@ -70,7 +70,7 @@ public abstract class cl4 {
                 wh0Var.c = TextUtils.isEmpty(str) ? null : str;
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
         return wh0Var;
     }
@@ -98,7 +98,7 @@ public abstract class cl4 {
             }
             return -1;
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
             return -1;
         }
     }

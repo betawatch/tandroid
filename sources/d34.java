@@ -1,119 +1,75 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class d34 extends x84 {
-    public final pra X;
-    public final /* synthetic */ x34 Y;
+public final class d34 extends FrameLayout implements xsb {
+    public final ImageView a;
+    public final TextView b;
+    public final RadialProgressView c;
+    public boolean d;
+    public final /* synthetic */ w34 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d34(x34 x34Var) {
-        super(100, true);
-        this.Y = x34Var;
-        this.X = new pra();
-        this.O = new nr1(this, (byte) 5);
+    public d34(w34 w34Var, Context context) {
+        super(context);
+        this.e = w34Var;
+        bub bubVar = cub.a;
+        ImageView imageView = new ImageView(getContext());
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.gif_empty);
+        int i = etb.Df;
+        atb atbVar = w34Var.a2;
+        cub.s(imageView, i, atbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, vxe.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        nf4.v(16.0f, 2131747928, 1, textView, null);
+        cub.X(textView, i, atbVar);
+        addView(textView, vxe.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, atbVar);
+        this.c = radialProgressView;
+        radialProgressView.setVisibility(8);
+        radialProgressView.setProgressColor(w34Var.y(etb.h6));
+        addView(radialProgressView, vxe.e(-2, -2, 17));
     }
 
-    @Override // x84
-    public final pra B1(int i) {
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.Document document;
-        x34 x34Var = this.Y;
-        c34 c34Var = x34Var.k0;
-        bc9 adapter = x34Var.i0.getAdapter();
-        c34 c34Var2 = x34Var.o0;
-        TLRPC.Document document2 = null;
-        r4 = null;
-        ArrayList<TLRPC.DocumentAttribute> arrayList2 = null;
-        if (adapter != c34Var2) {
-            if (c34Var.y.isEmpty()) {
-                arrayList = null;
-                return D1(document2, arrayList);
-            }
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) c34Var.y.get(i);
-            document = botInlineResult.document;
-            if (document != null) {
-                arrayList2 = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument = botInlineResult.content;
-                if (webDocument != null) {
-                    arrayList2 = webDocument.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                    if (webDocument2 != null) {
-                        arrayList2 = webDocument2.attributes;
-                    }
-                }
-            }
-            arrayList = arrayList2;
-            document2 = document;
-            return D1(document2, arrayList);
+    public final void a(boolean z) {
+        if (this.d != z) {
+            this.d = z;
+            this.a.setVisibility(z ? 8 : 0);
+            this.b.setVisibility(z ? 8 : 0);
+            this.c.setVisibility(z ? 0 : 8);
         }
-        int i2 = c34Var2.I;
-        if (i <= i2) {
-            if (i == i2) {
-                return null;
-            }
-            document2 = (TLRPC.Document) x34Var.j1.get(i);
-            arrayList = document2.attributes;
-            return D1(document2, arrayList);
-        }
-        TLRPC.BotInlineResult botInlineResult2 = (TLRPC.BotInlineResult) c34Var2.y.get((i - i2) - 1);
-        document = botInlineResult2.document;
-        if (document != null) {
-            arrayList2 = document.attributes;
-        } else {
-            TLRPC.WebDocument webDocument3 = botInlineResult2.content;
-            if (webDocument3 != null) {
-                arrayList2 = webDocument3.attributes;
-            } else {
-                TLRPC.WebDocument webDocument4 = botInlineResult2.thumb;
-                if (webDocument4 != null) {
-                    arrayList2 = webDocument4.attributes;
-                }
-            }
-        }
-        arrayList = arrayList2;
-        document2 = document;
-        return D1(document2, arrayList);
     }
 
-    public final pra D1(TLRPC.Document document, List list) {
-        TLRPC.PhotoSize x;
-        int i;
-        int i2;
-        pra praVar = this.X;
-        praVar.b = 100.0f;
-        praVar.a = 100.0f;
-        if (document != null && (x = vd4.x(document.thumbs, 90, false, null, false)) != null && (i = x.w) != 0 && (i2 = x.h) != 0) {
-            praVar.a = i;
-            praVar.b = i2;
-        }
-        if (list != null) {
-            for (int i3 = 0; i3 < list.size(); i3++) {
-                TLRPC.DocumentAttribute documentAttribute = (TLRPC.DocumentAttribute) list.get(i3);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    praVar.a = documentAttribute.w;
-                    praVar.b = documentAttribute.h;
-                    break;
-                }
-            }
-        }
-        return praVar;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(!this.d ? (int) (zo8.D(8.0f, r0 - r4.c1, 3) * 1.7f) : this.e.i0.getMeasuredHeight() - gl.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // jc9
-    public final int z() {
-        x34 x34Var = this.Y;
-        bc9 adapter = x34Var.i0.getAdapter();
-        c34 c34Var = x34Var.k0;
-        if (adapter == c34Var && c34Var.y.isEmpty()) {
-            return 0;
+    @Override // xsb
+    public final void updateColors() {
+        try {
+            this.c.setProgressColor(this.e.y(etb.h6));
+            invalidate();
+        } catch (Exception e) {
+            zd4.g(e, true);
         }
-        return A() - 1;
+    }
+
+    @Override // xsb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

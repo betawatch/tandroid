@@ -1,100 +1,53 @@
 // default package
 
-import android.app.Activity;
-import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class z59 extends View {
-    public final HashMap a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final int d;
+public abstract class z59 {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final LinearInterpolator b;
+    public static final y59 c;
+    public static final y59 d;
+    public static final y59 e;
+    public static final y59 f;
+    public static final y59 g;
+    public static final y59 h;
+    public static final y59 i;
+    public static final y59 j;
+    public static final y59 k;
+    public static final y59 l;
+    public static final y59 m;
+    public static final y59 n;
+    public static final y59 o;
+    public static final y59 p;
+    public static final y59 q;
+    public static final y59 r;
+    public static final y59 s;
+    public static final y59 t;
 
-    public z59(Activity activity) {
-        super(activity);
-        this.a = new HashMap();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = bgc.t0;
-    }
-
-    public static String b(yc2 yc2Var) {
-        a87 messageObject = yc2Var.getMessageObject();
-        if (messageObject == null) {
-            return null;
-        }
-        return messageObject.x0() + "_" + messageObject.e1();
-    }
-
-    public final boolean a() {
-        Iterator it = this.a.entrySet().iterator();
-        while (it.hasNext()) {
-            if (!((y59) ((Map.Entry) it.next()).getValue()).P) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        super.invalidateDrawable(drawable);
-        if (drawable instanceof y59) {
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onConfigurationChanged(Configuration configuration) {
-        super.onConfigurationChanged(configuration);
-        HashMap hashMap = this.a;
-        Iterator it = hashMap.entrySet().iterator();
-        while (it.hasNext()) {
-            ((y59) ((Map.Entry) it.next()).getValue()).e();
-        }
-        hashMap.clear();
-        this.b.clear();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        HashMap hashMap = this.a;
-        Iterator it = hashMap.entrySet().iterator();
-        while (it.hasNext()) {
-            ((y59) ((Map.Entry) it.next()).getValue()).draw(canvas);
-        }
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            y59 y59Var = (y59) hashMap.remove((String) obj);
-            if (y59Var != null) {
-                y59Var.e();
-            }
-        }
-        arrayList.clear();
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Iterator it = this.a.entrySet().iterator();
-        while (it.hasNext()) {
-            ((y59) ((Map.Entry) it.next()).getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        }
+    static {
+        LinearInterpolator linearInterpolator = new LinearInterpolator();
+        b = linearInterpolator;
+        c = a69.j(new DecelerateInterpolator(), 0, or7.O3, or7.O3, false);
+        d = a69.j(linearInterpolator, 0, or7.O3, or7.O3, false);
+        e = a69.j(new DecelerateInterpolator(), or7.w3, or7.O3, or7.O3, false);
+        f = a69.j(new q53(0.7f, -0.6f, 0.4f, 1.0f), 0, or7.d3, 560, false);
+        g = a69.j(new q53(0.7f, -0.6f, 0.4f, 1.0f), or7.d3, 400, 560, true);
+        h = a69.j(new DecelerateInterpolator(), 0, or7.f2, 560, false);
+        i = a69.j(new DecelerateInterpolator(), 210, 425, 560, false);
+        q53 q53Var = q53.h;
+        j = a69.j(q53Var, 0, or7.q5, 560, false);
+        k = a69.j(q53Var, 40, or7.q5, 560, false);
+        l = a69.j(new DecelerateInterpolator(), 0, or7.Y3, 560, false);
+        m = a69.j(q53Var, 0, 460, 560, false);
+        n = a69.j(q53Var, 0, or7.v5, 560, false);
+        o = a69.j(new DecelerateInterpolator(), or7.f2, or7.Y3, 560, false);
+        p = a69.j(new DecelerateInterpolator(), or7.d3, 480, 560, false);
+        q = a69.j(q53Var, 60, or7.q5, 560, false);
+        r = a69.j(q53Var, 90, 380, 560, false);
+        s = a69.j(q53Var, or7.u1, 440, 560, false);
+        t = a69.j(new DecelerateInterpolator(), or7.d3, 460, 560, false);
     }
 }

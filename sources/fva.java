@@ -1,32 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class fva implements dy2, az2 {
-    public final dy2 a;
-    public final qy2 b;
+import android.graphics.Paint;
 
-    public fva(dy2 dy2Var, qy2 qy2Var) {
-        this.a = dy2Var;
-        this.b = qy2Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class fva extends r76 {
+    public final Paint q;
+    public int r;
+    public final atb s;
+
+    public fva(bl1 bl1Var, atb atbVar) {
+        super(bl1Var, false, null);
+        Paint paint = new Paint();
+        this.q = paint;
+        this.r = 0;
+        this.s = atbVar;
+        this.c.setStrokeWidth(gl.O(1.0f));
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
     }
 
-    @Override // az2
-    public final az2 getCallerFrame() {
-        dy2 dy2Var = this.a;
-        if (dy2Var instanceof az2) {
-            return (az2) dy2Var;
-        }
-        return null;
-    }
-
-    @Override // dy2
-    public final qy2 getContext() {
-        return this.b;
-    }
-
-    @Override // dy2
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    @Override // r76
+    public final void a() {
+        super.a();
+        this.r = yn2.f(0.3f, etb.v0(etb.d6, this.s), this.m);
     }
 }

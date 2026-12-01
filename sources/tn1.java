@@ -2,9 +2,9 @@
 
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tn1 implements shc {
+public final /* synthetic */ class tn1 implements vhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ long c;
@@ -19,20 +19,20 @@ public final /* synthetic */ class tn1 implements shc {
         this.d = l;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         int i;
         byte b = this.a;
         Object obj2 = this.e;
         switch (b) {
             case 0:
-                ((ov1) obj2).R9(this.b, this.c, this.d, (Boolean) obj);
+                ((ov1) obj2).S9(this.b, this.c, this.d, (Boolean) obj);
                 break;
             default:
                 Boolean bool = (Boolean) obj;
                 i = ((e) ((cr1) obj2).b).currentAccount;
                 boolean z = false;
-                i2b v = i2b.v(i, false);
+                j2b v = j2b.v(i, false);
                 if (this.d.longValue() > 0 && bool.booleanValue()) {
                     z = true;
                 }

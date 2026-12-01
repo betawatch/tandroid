@@ -5,7 +5,7 @@ import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class nc2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -30,18 +30,18 @@ public final class nc2 implements Runnable {
             default:
                 yc2 yc2Var = this.b;
                 nc2 nc2Var = yc2Var.Jb;
-                a87 a87Var = yc2Var.Q5;
-                if (a87Var != null && (z2 = yc2Var.z2(a87Var)) != yc2Var.h3) {
+                z77 z77Var = yc2Var.Q5;
+                if (z77Var != null && (z2 = yc2Var.z2(z77Var)) != yc2Var.h3) {
                     yc2Var.h3 = z2;
                     if (z2) {
-                        a87 a87Var2 = yc2Var.Q5;
+                        z77 z77Var2 = yc2Var.Q5;
                         yc2Var.Q5 = null;
-                        yc2Var.z3(a87Var2, yc2Var.L, yc2Var.G, yc2Var.F, yc2Var.H, false);
+                        yc2Var.z3(z77Var2, yc2Var.L, yc2Var.G, yc2Var.F, yc2Var.H, false);
                     } else {
                         gl.e3(nc2Var, 1000L);
                         yc2Var.sb = true;
                         int M = yc2Var.b7 - gl.M(91.0f);
-                        yc2Var.e3 = new StaticLayout(TextUtils.ellipsize(ve6.M0(2131753951, null), ctb.H2, M, TextUtils.TruncateAt.END), ctb.H2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                        yc2Var.e3 = new StaticLayout(TextUtils.ellipsize(ue6.M0(2131753951, null), etb.H2, M, TextUtils.TruncateAt.END), etb.H2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                     }
                 }
                 if (!yc2Var.h3) {

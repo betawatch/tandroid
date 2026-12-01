@@ -3,7 +3,7 @@
 import java.util.HashMap;
 import org.telegram.utils.recorder.audio.c;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class g30 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final /* synthetic */ class g30 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        oec oecVar;
+        qec qecVar;
         byte b = 1;
         switch (this.a) {
             case 0:
@@ -82,25 +82,25 @@ public final /* synthetic */ class g30 implements Runnable {
                 }
                 break;
             case 2:
-                ((ha2) this.d).i0(this.b, this.c);
+                ((ha2) this.d).j0(this.b, this.c);
                 break;
             case 3:
-                io3 io3Var = (io3) this.d;
+                ho3 ho3Var = (ho3) this.d;
                 long j7 = this.b;
-                io3Var.l(j7, Math.max(120L, this.c - j7));
+                ho3Var.l(j7, Math.max(120L, this.c - j7));
                 break;
             case 4:
                 fg7 fg7Var = (fg7) this.d;
                 long j8 = this.b;
                 long j9 = this.c;
-                gl6 gl6Var = fg7Var.J1;
+                fl6 fl6Var = fg7Var.J1;
                 HashMap hashMap = fg7Var.L1;
                 if (j8 == 0) {
-                    yf7 yf7Var = (yf7) gl6Var.f(j9);
+                    yf7 yf7Var = (yf7) fl6Var.f(j9);
                     if (yf7Var != null) {
                         fg7Var.P(yf7Var);
                         fg7Var.I1.remove(yf7Var);
-                        gl6Var.l(j9);
+                        fl6Var.l(j9);
                         break;
                     }
                 } else {
@@ -115,14 +115,14 @@ public final /* synthetic */ class g30 implements Runnable {
                 }
                 break;
             default:
-                a3d a3dVar = (a3d) this.d;
+                b3d b3dVar = (b3d) this.d;
                 long j10 = this.b;
                 long j11 = this.c;
-                a3dVar.h = j10;
-                a3dVar.n = j11;
-                va vaVar = a3dVar.a;
-                if (vaVar != null && (oecVar = vaVar.g3) != null && vaVar.H) {
-                    oecVar.O(true);
+                b3dVar.h = j10;
+                b3dVar.n = j11;
+                va vaVar = b3dVar.a;
+                if (vaVar != null && (qecVar = vaVar.g3) != null && vaVar.H) {
+                    qecVar.O(true);
                     break;
                 }
                 break;

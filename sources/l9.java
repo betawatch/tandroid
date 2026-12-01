@@ -12,9 +12,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class l9 extends FrameLayout implements by4, vsb {
+public final class l9 extends FrameLayout implements ay4, xsb {
     public final int a;
     public final hn b;
     public final hn c;
@@ -26,31 +26,31 @@ public final class l9 extends FrameLayout implements by4, vsb {
         super(activity);
         this.e = new ArrayList();
         this.a = i;
-        LinearLayout l = of4.l(activity, 1);
+        LinearLayout l = nf4.l(activity, 1);
         hn hnVar = new hn(activity, false, false, false);
         this.b = hnVar;
         hnVar.setTextSize(gl.M(14.0f));
         hnVar.setTypeface(gl.o());
         hnVar.setTranslationY(-gl.M(1.0f));
-        l.addView(hnVar, uxe.o(-1, 18));
+        l.addView(hnVar, vxe.o(-1, 18));
         hn hnVar2 = new hn(activity, false, false, false);
         this.c = hnVar2;
         hnVar2.setTextSize(gl.M(13.0f));
-        l.addView(hnVar2, uxe.k(2.0f, 0.0f, 2.0f, 0.0f, -1, 17));
+        l.addView(hnVar2, vxe.k(2.0f, 0.0f, 2.0f, 0.0f, -1, 17));
         k9 k9Var = new k9(activity, i);
         this.d = k9Var;
         k9Var.b(299L);
-        addView(l, uxe.d(-1, -2.0f, 16, 14.0f, 0.0f, 90.0f, 0.0f));
-        addView(k9Var, uxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
-        Drawable L0 = ctb.L0(false);
-        wtb M = aub.M(ctb.i6);
+        addView(l, vxe.d(-1, -2.0f, 16, 14.0f, 0.0f, 90.0f, 0.0f));
+        addView(k9Var, vxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        Drawable L0 = etb.L0(false);
+        ytb M = cub.M(etb.i6);
         setBackground(L0);
-        aub.j(this, L0, null, M, null);
+        cub.j(this, L0, null, M, null);
         updateColors();
         setOnClickListener(new k1(this, (byte) 4));
     }
 
-    @Override // by4
+    @Override // ay4
     public final void c(ArrayList arrayList) {
         hn hnVar;
         String str;
@@ -62,18 +62,18 @@ public final class l9 extends FrameLayout implements by4, vsb {
         int size = arrayList2.size();
         k9 k9Var = this.d;
         if (size == 1) {
-            zx4 zx4Var = (zx4) this.e.get(0);
-            zx4Var.getClass();
-            if (zx4Var.g(ConnectionsManager.getInstance(bgc.t0).getCurrentTime())) {
-                k9Var.a(zx4Var.d.auction_start_date);
+            yx4 yx4Var = (yx4) this.e.get(0);
+            yx4Var.getClass();
+            if (yx4Var.g(ConnectionsManager.getInstance(dgc.t0).getCurrentTime())) {
+                k9Var.a(yx4Var.d.auction_start_date);
             } else {
-                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = zx4Var.f;
+                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = yx4Var.f;
                 k9Var.a(tL_starGiftAuctionState != null ? Math.max(0, tL_starGiftAuctionState.next_round_at) : 0);
             }
         } else {
             k9Var.f = 0;
             k9Var.c.b();
-            k9Var.a.t(ve6.M0(2131750289, null), true, true);
+            k9Var.a.t(ue6.M0(2131750289, null), true, true);
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         int size2 = this.e.size();
@@ -89,16 +89,16 @@ public final class l9 extends FrameLayout implements by4, vsb {
             if (i >= size2) {
                 break;
             }
-            zx4 zx4Var2 = (zx4) this.e.get(i);
-            boolean g = zx4Var2.g(currentTime);
+            yx4 yx4Var2 = (yx4) this.e.get(i);
+            boolean g = yx4Var2.g(currentTime);
             int i2 = size2;
-            long j = zx4Var2.c;
+            long j = yx4Var2.c;
             z |= g;
             if (j != 0) {
                 spannableStringBuilder.append((CharSequence) "*");
                 spannableStringBuilder.setSpan(new gm(j, hnVar.getPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
             }
-            int d = zx4Var2.d();
+            int d = yx4Var2.d();
             z2 |= d == 2 || d == 3;
             i++;
             size2 = i2;
@@ -108,59 +108,59 @@ public final class l9 extends FrameLayout implements by4, vsb {
         if (z) {
             if (i3 == 1) {
                 str = null;
-                a02 = ve6.M0(2131750354, null);
+                a02 = ue6.M0(2131750354, null);
             } else {
                 str = null;
-                a02 = ve6.a0(null, null, 2131750353, Integer.valueOf(i3));
+                a02 = ue6.a0(null, null, 2131750353, Integer.valueOf(i3));
             }
             spannableStringBuilder.append((CharSequence) a02);
         } else {
             str = null;
-            spannableStringBuilder.append((CharSequence) (i3 == 1 ? ve6.M0(2131750372, null) : ve6.a0(null, null, 2131750371, Integer.valueOf(i3))));
+            spannableStringBuilder.append((CharSequence) (i3 == 1 ? ue6.M0(2131750372, null) : ue6.a0(null, null, 2131750371, Integer.valueOf(i3))));
         }
         hnVar.c(spannableStringBuilder, true, true);
         this.f = false;
         hn hnVar2 = this.c;
         if (z) {
-            hnVar2.setText(ve6.M0(2131750366, str));
+            hnVar2.setText(ue6.M0(2131750366, str));
         } else if (z2) {
-            hnVar2.setText(ve6.M0(2131750365, str));
+            hnVar2.setText(ue6.M0(2131750365, str));
             this.f = true;
         } else if (i3 > 1) {
-            hnVar2.setText(ve6.M0(2131750361, str));
+            hnVar2.setText(ue6.M0(2131750361, str));
         } else {
-            int i4 = ((zx4) this.e.get(0)).i;
+            int i4 = ((yx4) this.e.get(0)).i;
             if (i4 == 1) {
-                a0 = ve6.M0(2131750364, str);
+                a0 = ue6.M0(2131750364, str);
             } else if (i4 == 2) {
-                a0 = ve6.M0(2131750363, str);
+                a0 = ue6.M0(2131750363, str);
             } else if (i4 == 3) {
-                a0 = ve6.M0(2131750362, str);
+                a0 = ue6.M0(2131750362, str);
             } else {
                 int i5 = i4 % 100;
                 if (i5 < 11 || i5 > 13) {
                     int i6 = i4 % 10;
                     if (i6 == 1) {
                         str2 = null;
-                        a0 = ve6.a0(null, null, 2131750356, Integer.valueOf(i4));
+                        a0 = ue6.a0(null, null, 2131750356, Integer.valueOf(i4));
                     } else if (i6 == 2) {
                         str2 = null;
-                        a0 = ve6.a0(null, null, 2131750359, Integer.valueOf(i4));
+                        a0 = ue6.a0(null, null, 2131750359, Integer.valueOf(i4));
                     } else if (i6 != 3) {
                         str2 = null;
-                        a0 = ve6.a0(null, null, 2131750355, Integer.valueOf(i4));
+                        a0 = ue6.a0(null, null, 2131750355, Integer.valueOf(i4));
                     } else {
                         str2 = null;
-                        a0 = ve6.a0(null, null, 2131750357, Integer.valueOf(i4));
+                        a0 = ue6.a0(null, null, 2131750357, Integer.valueOf(i4));
                     }
                 } else {
                     str2 = null;
-                    a0 = ve6.a0(null, null, 2131750355, Integer.valueOf(i4));
+                    a0 = ue6.a0(null, null, 2131750355, Integer.valueOf(i4));
                 }
-                hnVar2.setText(ve6.a0(str2, str2, 2131750360, a0));
+                hnVar2.setText(ue6.a0(str2, str2, 2131750360, a0));
             }
             str2 = str;
-            hnVar2.setText(ve6.a0(str2, str2, 2131750360, a0));
+            hnVar2.setText(ue6.a0(str2, str2, 2131750360, a0));
         }
         updateColors();
     }
@@ -169,14 +169,14 @@ public final class l9 extends FrameLayout implements by4, vsb {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         int i = this.a;
-        dy4.c(i).f.add(this);
-        c(dy4.c(i).c);
+        cy4.c(i).f.add(this);
+        c(cy4.c(i).c);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        dy4.c(this.a).f.remove(this);
+        cy4.c(this.a).f.remove(this);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -184,14 +184,14 @@ public final class l9 extends FrameLayout implements by4, vsb {
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), TLObject.FLAG_30));
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
-        this.b.setTextColor(ctb.w0(null, ctb.G6, false));
-        this.c.setTextColor(ctb.w0(null, this.f ? ctb.q7 : ctb.y6, false));
+        this.b.setTextColor(etb.w0(null, etb.G6, false));
+        this.c.setTextColor(etb.w0(null, this.f ? etb.q7 : etb.y6, false));
         invalidate();
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

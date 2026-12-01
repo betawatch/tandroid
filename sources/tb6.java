@@ -14,7 +14,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class tb6 extends FrameLayout {
     public final /* synthetic */ ub6 E;
@@ -39,66 +39,66 @@ public final class tb6 extends FrameLayout {
         setImportantForAccessibility(1);
         ImageView imageView = new ImageView(context);
         this.a = imageView;
-        int i = ctb.m6;
+        int i = etb.m6;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        aub.s(imageView, i, null, mode);
+        cub.s(imageView, i, null, mode);
         imageView.setVisibility(8);
-        addView(imageView, uxe.d(24, 24.0f, (ve6.a0 ? 5 : 3) | 16, 20.0f, 0.0f, 20.0f, 0.0f));
+        addView(imageView, vxe.d(24, 24.0f, (ue6.a0 ? 5 : 3) | 16, 20.0f, 0.0f, 20.0f, 0.0f));
         wb wbVar = new wb(context, (byte) 23);
         this.c = wbVar;
         wbVar.setLines(1);
         wbVar.setSingleLine(true);
         wbVar.setEllipsize(TextUtils.TruncateAt.END);
         wbVar.setTextSize(1, 16.0f);
-        int i2 = ctb.G6;
-        aub.X(wbVar, i2, null);
-        wbVar.setGravity(ve6.a0 ? 5 : 3);
+        int i2 = etb.G6;
+        cub.X(wbVar, i2, null);
+        wbVar.setGravity(ue6.a0 ? 5 : 3);
         wbVar.setImportantForAccessibility(2);
         hn hnVar = new hn(context, false, true, true);
         this.d = hnVar;
         hnVar.b(0.35f, 200L, q53.h);
         hnVar.setTypeface(gl.o());
         hnVar.setTextSize(gl.M(14.0f));
-        aub.U(hnVar, i2, null);
+        cub.U(hnVar, i2, null);
         hnVar.setImportantForAccessibility(2);
         ImageView imageView2 = new ImageView(context);
         this.e = imageView2;
         imageView2.setVisibility(8);
-        aub.s(imageView2, i2, null, mode);
+        cub.s(imageView2, i2, null, mode);
         imageView2.setImageResource(R.drawable.arrow_more);
         LinearLayout linearLayout = new LinearLayout(context);
         this.b = linearLayout;
         linearLayout.setOrientation(0);
-        linearLayout.setGravity(ve6.a0 ? 5 : 3);
-        if (ve6.a0) {
-            linearLayout.addView(imageView2, uxe.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
-            linearLayout.addView(hnVar, uxe.q(-2, -2, 0.0f, 16, 0, 0, 6, 0));
-            linearLayout.addView(wbVar, uxe.p(-2, -2, 1.0f, 16));
+        linearLayout.setGravity(ue6.a0 ? 5 : 3);
+        if (ue6.a0) {
+            linearLayout.addView(imageView2, vxe.q(16, 16, 0.0f, 16, 0, 0, 6, 0));
+            linearLayout.addView(hnVar, vxe.q(-2, -2, 0.0f, 16, 0, 0, 6, 0));
+            linearLayout.addView(wbVar, vxe.p(-2, -2, 1.0f, 16));
         } else {
-            linearLayout.addView(wbVar, uxe.p(-2, -2, 1.0f, 16));
-            linearLayout.addView(hnVar, uxe.q(-2, -2, 0.0f, 16, 6, 0, 0, 0));
-            linearLayout.addView(imageView2, uxe.q(16, 16, 0.0f, 16, 2, 0, 0, 0));
+            linearLayout.addView(wbVar, vxe.p(-2, -2, 1.0f, 16));
+            linearLayout.addView(hnVar, vxe.q(-2, -2, 0.0f, 16, 6, 0, 0, 0));
+            linearLayout.addView(imageView2, vxe.q(16, 16, 0.0f, 16, 2, 0, 0, 0));
         }
-        addView(linearLayout, uxe.d(-1, -2.0f, (ve6.a0 ? 5 : 3) | 16, 64.0f, 0.0f, 8.0f, 0.0f));
+        addView(linearLayout, vxe.d(-1, -2.0f, (ue6.a0 ? 5 : 3) | 16, 64.0f, 0.0f, 8.0f, 0.0f));
         Switch r3 = new Switch(context, null);
         this.f = r3;
         r3.setVisibility(8);
-        int i3 = ctb.M6;
-        int i4 = ctb.N6;
-        int i5 = ctb.d6;
+        int i3 = etb.M6;
+        int i4 = etb.N6;
+        int i5 = etb.d6;
         r3.d(i3, i4, i5, i5);
         r3.setImportantForAccessibility(2);
-        addView(r3, uxe.d(37, 50.0f, (ve6.a0 ? 3 : 5) | 16, 19.0f, 0.0f, 19.0f, 0.0f));
+        addView(r3, vxe.d(37, 50.0f, (ue6.a0 ? 3 : 5) | 16, 19.0f, 0.0f, 19.0f, 0.0f));
         qh2 qh2Var = new qh2(21, null, context);
         this.h = qh2Var;
-        qh2Var.b(ctb.h7, ctb.j7, ctb.k7);
+        qh2Var.b(etb.h7, etb.j7, etb.k7);
         qh2Var.setDrawUnchecked(true);
         qh2Var.a(true, false);
         qh2Var.setDrawBackgroundAsArc(10);
         qh2Var.setVisibility(8);
         qh2Var.setImportantForAccessibility(2);
-        boolean z = ve6.a0;
-        addView(qh2Var, uxe.d(21, 21.0f, (z ? 5 : 3) | 16, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
+        boolean z = ue6.a0;
+        addView(qh2Var, vxe.d(21, 21.0f, (z ? 5 : 3) | 16, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
         setFocusable(true);
     }
 
@@ -135,19 +135,19 @@ public final class tb6 extends FrameLayout {
                 bitCount--;
             }
         }
-        if (vja.o() < 1 && (i & 256) > 0) {
+        if (wja.o() < 1 && (i & 256) > 0) {
             bitCount--;
         }
         if (Build.VERSION.SDK_INT >= 33) {
-            if (vja.o() < 1) {
+            if (wja.o() < 1) {
                 boolean z = r11.a;
             }
-            return (ksb.c() || (i & 65536) <= 0) ? bitCount : bitCount - 1;
+            return (msb.c() || (i & 65536) <= 0) ? bitCount : bitCount - 1;
         }
         if ((262144 & i) > 0) {
             bitCount--;
         }
-        if (ksb.c()) {
+        if (msb.c()) {
             return bitCount;
         }
     }
@@ -163,7 +163,7 @@ public final class tb6 extends FrameLayout {
                 imageView.animate().alpha(z ? 0.5f : 1.0f).setDuration(220L).start();
                 linearLayout.animate().alpha(z ? 0.5f : 1.0f).setDuration(220L).start();
                 r1.animate().alpha(z ? 0.5f : 1.0f).setDuration(220L).start();
-                yo8.s(qh2Var.animate(), z ? 0.5f : 1.0f, 220L);
+                zo8.s(qh2Var.animate(), z ? 0.5f : 1.0f, 220L);
             } else {
                 imageView.setAlpha(z ? 0.5f : 1.0f);
                 linearLayout.setAlpha(z ? 0.5f : 1.0f);
@@ -181,7 +181,7 @@ public final class tb6 extends FrameLayout {
         this.y = a(i);
         boolean z2 = false;
         String format = String.format("%d/%d", Integer.valueOf(this.x), Integer.valueOf(this.y));
-        if (z && !ve6.a0) {
+        if (z && !ue6.a0) {
             z2 = true;
         }
         this.d.c(format, z2, true);
@@ -190,26 +190,26 @@ public final class tb6 extends FrameLayout {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        boolean z = ve6.a0;
+        boolean z = ue6.a0;
         boolean z2 = this.r;
         wb wbVar = this.c;
         if (z) {
             if (z2) {
                 float M = gl.M(75.0f);
-                canvas.drawRect(M - gl.M(0.66f), (getMeasuredHeight() - gl.M(20.0f)) / 2.0f, M, (gl.M(20.0f) + getMeasuredHeight()) / 2.0f, ctb.j0);
+                canvas.drawRect(M - gl.M(0.66f), (getMeasuredHeight() - gl.M(20.0f)) / 2.0f, M, (gl.M(20.0f) + getMeasuredHeight()) / 2.0f, etb.j0);
             }
             if (this.n) {
-                canvas.drawLine((getMeasuredWidth() - gl.M(64.0f)) + (wbVar.getTranslationX() < 0.0f ? gl.M(-32.0f) : 0), getMeasuredHeight() - 1, 0.0f, getMeasuredHeight() - 1, ctb.j0);
+                canvas.drawLine((getMeasuredWidth() - gl.M(64.0f)) + (wbVar.getTranslationX() < 0.0f ? gl.M(-32.0f) : 0), getMeasuredHeight() - 1, 0.0f, getMeasuredHeight() - 1, etb.j0);
                 return;
             }
             return;
         }
         if (z2) {
             float measuredWidth = getMeasuredWidth() - gl.M(75.0f);
-            canvas.drawRect(measuredWidth - gl.M(0.66f), (getMeasuredHeight() - gl.M(20.0f)) / 2.0f, measuredWidth, (gl.M(20.0f) + getMeasuredHeight()) / 2.0f, ctb.j0);
+            canvas.drawRect(measuredWidth - gl.M(0.66f), (getMeasuredHeight() - gl.M(20.0f)) / 2.0f, measuredWidth, (gl.M(20.0f) + getMeasuredHeight()) / 2.0f, etb.j0);
         }
         if (this.n) {
-            canvas.drawLine(wbVar.getTranslationX() + gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ctb.j0);
+            canvas.drawLine(wbVar.getTranslationX() + gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, etb.j0);
         }
     }
 
@@ -229,7 +229,7 @@ public final class tb6 extends FrameLayout {
         sb.append(this.c.getText());
         if (this.w) {
             sb.append('\n');
-            sb.append(ve6.a0("Of", null, 2131747548, Integer.valueOf(this.x), Integer.valueOf(this.y)));
+            sb.append(ue6.a0("Of", null, 2131747546, Integer.valueOf(this.x), Integer.valueOf(this.y)));
         }
         accessibilityNodeInfo.setContentDescription(sb);
     }

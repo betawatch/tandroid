@@ -1,22 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.view.WindowInsets;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class s7d extends r7d {
+public class s7d extends v7d {
+    public final WindowInsets.Builder c;
+
+    public s7d(f8d f8dVar) {
+        super(f8dVar);
+        WindowInsets g = f8dVar.g();
+        this.c = g != null ? jl1.i(g) : jl1.h();
+    }
+
+    @Override // v7d
+    public f8d b() {
+        a();
+        f8d h = f8d.h(null, this.c.build());
+        h.a.q(this.b);
+        return h;
+    }
+
+    @Override // v7d
+    public void d(kt5 kt5Var) {
+        this.c.setMandatorySystemGestureInsets(kt5Var.d());
+    }
+
+    @Override // v7d
+    public void e(kt5 kt5Var) {
+        this.c.setStableInsets(kt5Var.d());
+    }
+
+    @Override // v7d
+    public void f(kt5 kt5Var) {
+        this.c.setSystemGestureInsets(kt5Var.d());
+    }
+
+    @Override // v7d
+    public void g(kt5 kt5Var) {
+        this.c.setSystemWindowInsets(kt5Var.d());
+    }
+
+    @Override // v7d
+    public void h(kt5 kt5Var) {
+        this.c.setTappableElementInsets(kt5Var.d());
+    }
+
     public s7d() {
-    }
-
-    @Override // u7d
-    public void c(int i, lt5 lt5Var) {
-        this.c.setInsets(c8d.a(i), lt5Var.d());
-    }
-
-    @Override // u7d
-    public void i(int i, boolean z) {
-        this.c.setVisible(c8d.a(i), z);
-    }
-
-    public s7d(e8d e8dVar) {
-        super(e8dVar);
+        this.c = jl1.h();
     }
 }

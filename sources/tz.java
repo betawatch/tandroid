@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class tz extends sza {
+public final class tz extends tza {
     Path H0;
     public final float[] I0;
     public final /* synthetic */ short J0;
@@ -15,15 +15,15 @@ public final class tz extends sza {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public tz(yz yzVar, Context context, ysb ysbVar, rz rzVar, i10 i10Var, i10 i10Var2, i10 i10Var3, i10 i10Var4, i10 i10Var5, i10 i10Var6, int i) {
-        super(context, ysbVar, rzVar, i10Var, null, i10Var2, i10Var3, i10Var4, i10Var5, i10Var6);
+    public tz(yz yzVar, Context context, atb atbVar, rz rzVar, i10 i10Var, i10 i10Var2, i10 i10Var3, i10 i10Var4, i10 i10Var5, i10 i10Var6, int i) {
+        super(context, atbVar, rzVar, i10Var, null, i10Var2, i10Var3, i10Var4, i10Var5, i10Var6);
         this.K0 = yzVar;
         this.J0 = i;
         this.H0 = new Path();
         this.I0 = new float[8];
     }
 
-    @Override // sza, android.view.ViewGroup, android.view.View
+    @Override // tza, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         canvas.save();
         canvas.clipPath(this.H0);
@@ -39,12 +39,12 @@ public final class tz extends sza {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // sza
+    @Override // tza
     public final int getFinalHeight() {
         return gl.M(this.J0);
     }
 
-    @Override // sza
+    @Override // tza
     public final float getRealHeight() {
         return gl.M(this.J0);
     }
@@ -58,7 +58,7 @@ public final class tz extends sza {
         }
     }
 
-    @Override // sza
+    @Override // tza
     public final void k(int i) {
         this.K0.T1.setRibbonColor(i);
     }

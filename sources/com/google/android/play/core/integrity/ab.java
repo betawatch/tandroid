@@ -1,15 +1,15 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ab implements aad {
-    private final ead a;
+public final class ab implements bad {
+    private final fad a;
 
-    public ab(ead eadVar) {
-        this.a = eadVar;
+    public ab(fad fadVar) {
+        this.a = fadVar;
     }
 
-    @Override // ead
+    @Override // fad
     public final /* bridge */ /* synthetic */ Object a() {
         return new aa((aj) this.a.a());
     }

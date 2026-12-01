@@ -8,7 +8,7 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class hma implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
@@ -28,26 +28,26 @@ public final class hma implements ViewTreeObserver.OnPreDrawListener {
         KeyEvent.Callback callback = this.c;
         switch (b) {
             case 0:
-                eoa eoaVar = (eoa) callback;
-                eoaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                eoaVar.N(i);
+                foa foaVar = (foa) callback;
+                foaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
+                foaVar.N(i);
                 break;
             default:
-                ahc ahcVar = (ahc) callback;
-                b1a b1aVar = ahcVar.j1;
-                b1aVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = b1aVar.getChildCount();
+                dhc dhcVar = (dhc) callback;
+                c1a c1aVar = dhcVar.j1;
+                c1aVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount = c1aVar.getChildCount();
                 AnimatorSet animatorSet = new AnimatorSet();
                 for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = b1aVar.getChildAt(i2);
-                    b1aVar.getClass();
+                    View childAt = c1aVar.getChildAt(i2);
+                    c1aVar.getClass();
                     int S = RecyclerView.S(childAt);
                     if (S >= i) {
-                        if (S == 1 && b1aVar.getAdapter() == ahcVar.k1 && (childAt instanceof n85)) {
-                            childAt = ((n85) childAt).getTextView();
+                        if (S == 1 && c1aVar.getAdapter() == dhcVar.k1 && (childAt instanceof m85)) {
+                            childAt = ((m85) childAt).getTextView();
                         }
                         childAt.setAlpha(0.0f);
-                        int min = (int) ((Math.min(b1aVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / b1aVar.getMeasuredHeight()) * 100.0f);
+                        int min = (int) ((Math.min(c1aVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / c1aVar.getMeasuredHeight()) * 100.0f);
                         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
                         ofFloat.setStartDelay(min);
                         ofFloat.setDuration(200L);

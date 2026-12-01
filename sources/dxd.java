@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
 /* loaded from: classes.dex */
-public final class dxd implements gv7 {
-    public static final dxd a = new dxd();
+public abstract class dxd {
+    public static final gyd a = new gyd();
+    public static final hyd b = new hyd();
 
-    static {
-        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
-    }
-
-    @Override // u44
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) eae.l(j, obj);
+        if (list instanceof ywd) {
+            unmodifiableList = ((ywd) list).g();
+        } else if (gyd.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw null;
+        eae.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(gtd gtdVar, gtd gtdVar2, long j);
 }

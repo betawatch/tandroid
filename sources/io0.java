@@ -3,7 +3,7 @@
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class io0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,16 +23,16 @@ public final /* synthetic */ class io0 implements Runnable {
         long j = this.c;
         switch (b) {
             case 0:
-                p31.b0(ov1Var).I(R.raw.stars_topup, ve6.M0(2131744741, null), gl.T2(ve6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
+                p31.b0(ov1Var).I(R.raw.stars_topup, ue6.M0(2131744739, null), gl.T2(ue6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
                 break;
             case 1:
                 ov1Var.getMessagesController().e3(0, j, true);
                 break;
             case 2:
                 ov1Var.e6.put(j, 0);
-                o6c o6cVar = ov1Var.g2;
-                if (o6cVar != null) {
-                    o6cVar.setAllTopicsHidden(false);
+                q6c q6cVar = ov1Var.g2;
+                if (q6cVar != null) {
+                    q6cVar.setAllTopicsHidden(false);
                 }
                 if (j == ov1Var.s4) {
                     ov1Var.D0.J(false);
@@ -41,21 +41,21 @@ public final /* synthetic */ class io0 implements Runnable {
                 break;
             case 3:
                 ov1 ov1Var2 = this.b;
-                h31 v = p31.v(ov1Var2.getParentActivity(), ov1Var2, null, 1, this.c, 1, ov1Var2.getThemedColor(ctb.wj), ov1Var2.getThemedColor(ctb.yj), 5000, true, null);
+                h31 v = p31.v(ov1Var2.getParentActivity(), ov1Var2, null, 1, this.c, 1, ov1Var2.getThemedColor(etb.wj), ov1Var2.getThemedColor(etb.yj), 5000, true, null);
                 v.k = true;
                 v.k(true);
                 break;
             case 4:
-                ov1Var.presentFragment(ov1.fa(j));
+                ov1Var.presentFragment(ov1.ga(j));
                 break;
             case 5:
-                ov1Var.presentFragment(ProfileActivity.P2(j));
+                ov1Var.presentFragment(ProfileActivity.Q2(j));
                 break;
             case 6:
-                ov1Var.f9(j);
+                ov1Var.g9(j);
                 break;
             default:
-                ov1Var.presentFragment(new ProfileActivity(sw6.k(j, "user_id"), null));
+                ov1Var.presentFragment(new ProfileActivity(rw6.k(j, "user_id"), null));
                 break;
         }
     }

@@ -1,55 +1,128 @@
 // default package
 
-import android.media.AudioRecord;
 import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.util.Set;
 import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class jq6 implements Runnable {
-    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte a = 0;
     public final /* synthetic */ MediaController b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ long f;
+    public final /* synthetic */ la7 h;
+    public final /* synthetic */ z77 n;
+    public final /* synthetic */ z77 r;
+    public final /* synthetic */ TL_stories.StoryItem s;
+    public final /* synthetic */ Object w;
 
-    public /* synthetic */ jq6(MediaController mediaController, boolean z, byte b) {
-        this.a = b;
+    public /* synthetic */ jq6(MediaController mediaController, int i, int i2, long j, long j2, la7 la7Var, z77 z77Var, z77 z77Var2, TL_stories.StoryItem storyItem, y9a y9aVar) {
         this.b = mediaController;
-        this.c = z;
+        this.c = i;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
+        this.h = la7Var;
+        this.n = z77Var;
+        this.r = z77Var2;
+        this.s = storyItem;
+        this.w = y9aVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        String absolutePath;
         byte b = this.a;
-        boolean z = this.c;
-        MediaController mediaController = this.b;
+        Object obj = this.w;
         switch (b) {
             case 0:
                 ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                aq3 aq3Var = mediaController.N1;
-                if (mediaController.g1 != null && mediaController.k1 != null) {
-                    boolean z2 = mediaController.e1;
-                    mediaController.e1 = !z2;
-                    if (!z2) {
-                        AudioRecord audioRecord = mediaController.f1;
-                        if (audioRecord != null) {
-                            mediaController.C1 = (byte) 4;
-                            audioRecord.stop();
-                            mediaController.f1.release();
-                            mediaController.f1 = null;
-                            aq3Var.c(new jq6(mediaController, z, (byte) 1));
-                            break;
-                        }
-                    } else {
-                        aq3Var.a(mediaController.P1);
-                        aq3Var.c(new iq6(mediaController, (byte) 5));
-                        break;
-                    }
-                }
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, (y9a) obj);
                 break;
             default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                mediaController.P(z);
+                iv6 iv6Var = (iv6) obj;
+                long j = this.e;
+                long j2 = this.f;
+                la7 la7Var = this.h;
+                z77 z77Var = this.r;
+                TL_stories.StoryItem storyItem = this.s;
+                MediaController.l0(true);
+                MediaController mediaController = this.b;
+                mediaController.C1 = (byte) 0;
+                TLRPC.TL_document tL_document = new TLRPC.TL_document();
+                mediaController.g1 = tL_document;
+                mediaController.h1 = this.c;
+                tL_document.dc_id = TLObject.FLAG_31;
+                tL_document.id = iv6Var.e;
+                int i = this.d;
+                tL_document.user_id = dgc.h(i).e();
+                TLRPC.TL_document tL_document2 = mediaController.g1;
+                tL_document2.mime_type = "audio/ogg";
+                tL_document2.file_reference = new byte[0];
+                wja.x();
+                mediaController.k1 = new yq6(iv6Var.a);
+                ud4.A(4).mkdirs();
+                File file = mediaController.k1;
+                Set set = d70.a;
+                if (file != null && (absolutePath = file.getAbsolutePath()) != null) {
+                    d70.a.add(absolutePath);
+                }
+                try {
+                    mediaController.e1 = true;
+                    mediaController.l1 = iv6Var.d;
+                    mediaController.m1 = iv6Var.c;
+                    mediaController.w1 = iv6Var.b;
+                    mediaController.v1 = iv6Var.f;
+                    mediaController.n1 = j;
+                    mediaController.p1 = j2;
+                    mediaController.q1 = la7Var;
+                    z77 z77Var2 = this.n;
+                    mediaController.o1 = z77Var2 == null ? 0L : z77.b2(mediaController.i1, z77Var2.k, false, false);
+                    mediaController.i1 = i;
+                    mediaController.r1 = z77Var;
+                    mediaController.s1 = z77Var2;
+                    mediaController.t1 = storyItem;
+                    mediaController.u1 = mediaController.u1;
+                    TLRPC.TL_document tL_document3 = mediaController.g1;
+                    File file2 = mediaController.k1;
+                    gl.d3(new hz4((Object) mediaController, (Object) file2, (Object) tL_document3, (Object) (file2.exists() ? MediaController.getWaveform(file2.getAbsolutePath()) : null), (Object) iv6Var, (byte) 20));
+                    break;
+                } catch (Exception e) {
+                    zd4.g(e, true);
+                    mediaController.g1 = null;
+                    d70.b(mediaController.k1);
+                    mediaController.k1.delete();
+                    mediaController.k1 = null;
+                    try {
+                        mediaController.f1.release();
+                        mediaController.f1 = null;
+                    } catch (Exception e2) {
+                        zd4.g(e2, true);
+                    }
+                    MediaController.l0(false);
+                    gl.d3(new mc2((Object) mediaController, i, j, (byte) 2));
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ jq6(MediaController mediaController, int i, iv6 iv6Var, int i2, long j, long j2, la7 la7Var, z77 z77Var, z77 z77Var2, TL_stories.StoryItem storyItem) {
+        this.b = mediaController;
+        this.c = i;
+        this.w = iv6Var;
+        this.d = i2;
+        this.e = j;
+        this.f = j2;
+        this.h = la7Var;
+        this.n = z77Var;
+        this.r = z77Var2;
+        this.s = storyItem;
     }
 }

@@ -1,13 +1,35 @@
 // default package
 
-import androidx.emoji2.text.EmojiCompatInitializer;
+import java.util.concurrent.ThreadPoolExecutor;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ry3 implements k66 {
-    public final /* synthetic */ d66 a;
+public final class ry3 extends xpe {
+    public final /* synthetic */ xpe a;
+    public final /* synthetic */ ThreadPoolExecutor b;
 
-    public ry3(EmojiCompatInitializer emojiCompatInitializer, d66 d66Var) {
-        this.a = d66Var;
+    public ry3(xpe xpeVar, ThreadPoolExecutor threadPoolExecutor) {
+        this.a = xpeVar;
+        this.b = threadPoolExecutor;
+    }
+
+    @Override // xpe
+    public final void a(Throwable th) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.a(th);
+        } finally {
+            threadPoolExecutor.shutdown();
+        }
+    }
+
+    @Override // xpe
+    public final void b(sda sdaVar) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.b(sdaVar);
+        } finally {
+            threadPoolExecutor.shutdown();
+        }
     }
 }

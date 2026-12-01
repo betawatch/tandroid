@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ix1 extends wz1 {
     public final /* synthetic */ ChatActivityEnterView G;
@@ -26,28 +26,28 @@ public final class ix1 extends wz1 {
         int i = ChatActivityEnterView.X7;
         if (!chatActivityEnterView.r0()) {
             super.onDraw(canvas);
-            if (getTag() == null || chatActivityEnterView.e2 == null || chatActivityEnterView.X0 || this.x || ov6.d0(chatActivityEnterView.R).v0[0].isEmpty() || paint == null) {
+            if (getTag() == null || chatActivityEnterView.e2 == null || chatActivityEnterView.X0 || this.x || nv6.d0(chatActivityEnterView.R).v0[0].isEmpty() || paint == null) {
                 return;
             }
             canvas.drawCircle(gl.M(9.0f) + (getWidth() / 2), (getHeight() / 2) - gl.M(8.0f), gl.M(5.0f), paint);
             return;
         }
         if (chatActivityEnterView.d7 == null) {
-            r69 r69Var = new r69(R.raw.chat_audio_record_delete_outline, gl.M(28.0f), gl.M(28.0f), false, null);
-            chatActivityEnterView.d7 = r69Var;
-            r69Var.E(true);
+            t69 t69Var = new t69(R.raw.chat_audio_record_delete_outline, gl.M(28.0f), gl.M(28.0f), false, null);
+            chatActivityEnterView.d7 = t69Var;
+            t69Var.E(true);
             chatActivityEnterView.d7.p0 = false;
-            int J0 = chatActivityEnterView.J0(ctb.Vf);
-            r69 r69Var2 = chatActivityEnterView.d7;
-            r69Var2.a0 = true;
-            r69Var2.L(J0, "Cup Grey");
+            int J0 = chatActivityEnterView.J0(etb.Vf);
+            t69 t69Var2 = chatActivityEnterView.d7;
+            t69Var2.a0 = true;
+            t69Var2.L(J0, "Cup Grey");
             chatActivityEnterView.d7.L(J0, "Box_Grey 2");
             chatActivityEnterView.d7.L(J0, "Box Grey");
             chatActivityEnterView.d7.j();
             chatActivityEnterView.d7.M(this);
             chatActivityEnterView.d7.O(true, 0.0f);
         }
-        r69 r69Var3 = chatActivityEnterView.d7;
+        t69 t69Var3 = chatActivityEnterView.d7;
         float width = getWidth() / 2.0f;
         float height = getHeight() / 2.0f;
         float scaleX = getScaleX() != 0.0f ? getScaleX() : 1.0f;
@@ -57,7 +57,7 @@ public final class ix1 extends wz1 {
         }
         float M = gl.M(14.0f) / scaleX;
         float M2 = gl.M(14.0f) / scaleY;
-        r69Var3.setBounds(Math.round(width - M), Math.round(height - M2), Math.round(width + M), Math.round(height + M2));
-        r69Var3.draw(canvas);
+        t69Var3.setBounds(Math.round(width - M), Math.round(height - M2), Math.round(width + M), Math.round(height + M2));
+        t69Var3.draw(canvas);
     }
 }

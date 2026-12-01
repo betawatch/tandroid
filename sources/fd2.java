@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class fd2 {
     public boolean A;
@@ -60,10 +60,10 @@ public final class fd2 {
     public boolean L0;
     public boolean L2;
     public float M;
-    public zp9 M0;
+    public bq9 M0;
     public boolean M2;
     public int N;
-    public zp9 N0;
+    public bq9 N0;
     public boolean N2;
     public int O;
     public float O0;
@@ -122,12 +122,12 @@ public final class fd2 {
     public boolean b3;
     public float c;
     public boolean c0;
-    public y77 c1;
+    public x77 c1;
     public int c2;
     public boolean c3;
     public float d;
     public boolean d0;
-    public y77 d1;
+    public x77 d1;
     public StaticLayout d2;
     public HashSet d3;
     public float e;
@@ -246,7 +246,7 @@ public final class fd2 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:97:0x0187, code lost:
     
-        if (android.text.TextUtils.equals(((gr9) r1).Z.url, ((gr9) r3).Z.url) != false) goto L95;
+        if (android.text.TextUtils.equals(((hr9) r1).Z.url, ((hr9) r3).Z.url) != false) goto L95;
      */
     /* JADX WARN: Removed duplicated region for block: B:257:0x05cd  */
     /* JADX WARN: Removed duplicated region for block: B:260:0x05d5  */
@@ -293,15 +293,15 @@ public final class fd2 {
         HashSet hashSet2;
         int size;
         boolean z3;
-        a87 a87Var;
+        z77 z77Var;
         int i4;
-        a87 a87Var2;
+        z77 z77Var2;
         StaticLayout staticLayout;
         ak1 ak1Var;
-        zp9 zp9Var;
+        bq9 bq9Var;
         em emVar;
         yc2 yc2Var = this.a;
-        n99 n99Var = yc2Var.O;
+        p99 p99Var = yc2Var.O;
         ArrayList arrayList = yc2Var.I5;
         if (!this.w0) {
             return false;
@@ -318,23 +318,23 @@ public final class fd2 {
             z = false;
         }
         this.H0 = false;
-        a87 a87Var3 = yc2Var.Q5;
-        ArrayList arrayList2 = a87Var3.B2;
+        z77 z77Var3 = yc2Var.Q5;
+        ArrayList arrayList2 = z77Var3.B2;
         ArrayList arrayList3 = this.J0;
         if (arrayList2 != arrayList3) {
-            boolean z6 = a87Var3.v2 == this.K0 || z4 == z5;
+            boolean z6 = z77Var3.v2 == this.K0 || z4 == z5;
             if (arrayList2 != null && arrayList3 != null && arrayList2.size() == this.J0.size()) {
                 for (int i5 = 0; i5 < this.J0.size(); i5++) {
-                    String charSequence = ((x77) yc2Var.Q5.B2.get(i5)).e == null ? null : ((x77) yc2Var.Q5.B2.get(i5)).e.getText().toString();
-                    String charSequence2 = ((x77) this.J0.get(i5)).e == null ? null : ((x77) this.J0.get(i5)).e.getText().toString();
+                    String charSequence = ((w77) yc2Var.Q5.B2.get(i5)).e == null ? null : ((w77) yc2Var.Q5.B2.get(i5)).e.getText().toString();
+                    String charSequence2 = ((w77) this.J0.get(i5)).e == null ? null : ((w77) this.J0.get(i5)).e.getText().toString();
                     if (charSequence == null) {
                         if (charSequence2 != null) {
                         }
                         if (!charSequence.equals(charSequence2)) {
                             cm cmVar = yc2Var.Na;
                             if (cmVar != null) {
-                                StaticLayout staticLayout2 = ((x77) yc2Var.Q5.B2.get(i5)).e;
-                                StaticLayout staticLayout3 = ((x77) this.J0.get(i5)).e;
+                                StaticLayout staticLayout2 = ((w77) yc2Var.Q5.B2.get(i5)).e;
+                                StaticLayout staticLayout3 = ((w77) this.J0.get(i5)).e;
                                 HashMap hashMap = cmVar.b;
                                 if (staticLayout3 != null && (emVar = (em) hashMap.remove(staticLayout3)) != null) {
                                     ArrayList arrayList4 = emVar.b;
@@ -358,59 +358,59 @@ public final class fd2 {
                     ArrayList arrayList5 = this.J0;
                     this.I0 = arrayList5;
                     this.O0 = this.p2;
-                    this.P0 = gm.update(0, (View) yc2Var, this.P0, (ArrayList<x77>) arrayList5, true);
-                    yc2Var.Na = gm.update(0, yc2Var, yc2Var.Na, (ArrayList<x77>) yc2Var.Q5.B2);
+                    this.P0 = gm.update(0, (View) yc2Var, this.P0, (ArrayList<w77>) arrayList5, true);
+                    yc2Var.Na = gm.update(0, yc2Var, yc2Var.Na, (ArrayList<w77>) yc2Var.Q5.B2);
                     z = true;
                 } else {
-                    yc2Var.Na = gm.update(0, yc2Var, yc2Var.Na, (ArrayList<x77>) yc2Var.Q5.B2);
+                    yc2Var.Na = gm.update(0, yc2Var, yc2Var.Na, (ArrayList<w77>) yc2Var.Q5.B2);
                 }
             }
             z6 = false;
             if (z6) {
             }
         }
-        zp9 zp9Var2 = yc2Var.Q5.y2;
-        if (zp9Var2 != null && (zp9Var2.s || zp9Var2.u)) {
+        bq9 bq9Var2 = yc2Var.Q5.y2;
+        if (bq9Var2 != null && (bq9Var2.s || bq9Var2.u)) {
             this.w1 = true;
             z = true;
         }
         this.L0 = false;
-        if (zp9Var2 != this.N0) {
+        if (bq9Var2 != this.N0) {
             gm7 gm7Var = yc2Var.Nc;
             boolean z7 = gm7Var != null && gm7Var.h;
-            zp9 zp9Var3 = this.M0;
-            if (zp9Var3 != null) {
-                zp9Var3.f(yc2Var);
+            bq9 bq9Var3 = this.M0;
+            if (bq9Var3 != null) {
+                bq9Var3.f(yc2Var);
                 this.M0 = null;
             }
-            a87 a87Var4 = yc2Var.Q5;
+            z77 z77Var4 = yc2Var.Q5;
             if (z7) {
-                zp9 zp9Var4 = a87Var4.y2;
-                if (zp9Var4 != null && (zp9Var = this.N0) != null) {
-                    zp9Var4.I(zp9Var);
+                bq9 bq9Var4 = z77Var4.y2;
+                if (bq9Var4 != null && (bq9Var = this.N0) != null) {
+                    bq9Var4.I(bq9Var);
                 }
             } else {
-                zp9 zp9Var5 = a87Var4.y2;
-                if (zp9Var5 != null) {
-                    zp9 zp9Var6 = this.N0;
-                    ArrayList arrayList6 = zp9Var5.g;
-                    if (zp9Var6 != null) {
-                        ArrayList arrayList7 = zp9Var6.g;
+                bq9 bq9Var5 = z77Var4.y2;
+                if (bq9Var5 != null) {
+                    bq9 bq9Var6 = this.N0;
+                    ArrayList arrayList6 = bq9Var5.g;
+                    if (bq9Var6 != null) {
+                        ArrayList arrayList7 = bq9Var6.g;
                         if (arrayList6.size() == 1 && arrayList7.size() == 1) {
-                            vo9 vo9Var = (vo9) arrayList6.get(0);
-                            vo9 vo9Var2 = (vo9) arrayList7.get(0);
-                            if (vo9Var instanceof gr9) {
-                                if (vo9Var2 instanceof gr9) {
+                            xo9 xo9Var = (xo9) arrayList6.get(0);
+                            xo9 xo9Var2 = (xo9) arrayList7.get(0);
+                            if (xo9Var instanceof hr9) {
+                                if (xo9Var2 instanceof hr9) {
                                 }
                             }
                         }
                     }
                 }
                 this.L0 = true;
-                zp9 zp9Var7 = this.N0;
-                this.M0 = zp9Var7;
-                if (zp9Var7 != null) {
-                    zp9Var7.b(yc2Var);
+                bq9 bq9Var7 = this.N0;
+                this.M0 = bq9Var7;
+                if (bq9Var7 != null) {
+                    bq9Var7.b(yc2Var);
                 }
             }
         }
@@ -439,12 +439,12 @@ public final class fd2 {
         }
         boolean z8 = yc2Var.wb;
         if (z8 && !this.a1 && yc2Var.M9 != null) {
-            String M0 = ve6.M0(2131751167, "EditedMessage");
+            String M0 = ue6.M0(2131751167, "EditedMessage");
             CharSequence text2 = yc2Var.M9.getText();
             int indexOf = text2.toString().indexOf(M0);
             if (indexOf >= 0) {
                 if (indexOf == 0) {
-                    TextPaint textPaint = ctb.T2;
+                    TextPaint textPaint = etb.T2;
                     int M = gl.M(100.0f) + yc2Var.O9;
                     Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
                     this.V0 = new StaticLayout(M0, textPaint, M, alignment, 1.0f, 0.0f, false);
@@ -452,7 +452,7 @@ public final class fd2 {
                     spannableStringBuilder.append((CharSequence) M0);
                     spannableStringBuilder.append(text2.subSequence(M0.length(), text2.length()));
                     spannableStringBuilder.setSpan(new jz2(b), 0, M0.length(), 0);
-                    this.W0 = new StaticLayout(spannableStringBuilder, ctb.T2, gl.M(100.0f) + yc2Var.O9, alignment, 1.0f, 0.0f, false);
+                    this.W0 = new StaticLayout(spannableStringBuilder, etb.T2, gl.M(100.0f) + yc2Var.O9, alignment, 1.0f, 0.0f, false);
                     this.Z0 = yc2Var.N9 - this.Y0;
                 } else {
                     this.Z0 = 0;
@@ -558,18 +558,18 @@ public final class fd2 {
             this.o1 = true;
             z = true;
         }
-        a87 a87Var5 = yc2Var.Q5;
-        boolean z9 = a87Var5 != null ? a87Var5.M2 : false;
-        y77 y77Var = yc2Var.m3;
-        y77 y77Var2 = this.d1;
-        if (y77Var != y77Var2) {
-            String charSequence3 = y77Var2 == null ? null : y77Var2.a.toString();
-            y77 y77Var3 = yc2Var.m3;
-            String charSequence4 = y77Var3 == null ? null : y77Var3.a.toString();
+        z77 z77Var5 = yc2Var.Q5;
+        boolean z9 = z77Var5 != null ? z77Var5.M2 : false;
+        x77 x77Var = yc2Var.m3;
+        x77 x77Var2 = this.d1;
+        if (x77Var != x77Var2) {
+            String charSequence3 = x77Var2 == null ? null : x77Var2.a.toString();
+            x77 x77Var3 = yc2Var.m3;
+            String charSequence4 = x77Var3 == null ? null : x77Var3.a.toString();
             if (this.F0 != yc2Var.Y6 || this.e1 != z9) {
-                y77 y77Var4 = yc2Var.m3;
-                int i17 = y77Var4 == null ? 0 : y77Var4.c;
-                y77 y77Var5 = this.d1;
+                x77 x77Var4 = yc2Var.m3;
+                int i17 = x77Var4 == null ? 0 : x77Var4.c;
+                x77 x77Var5 = this.d1;
             }
             if ((charSequence4 == null) == (charSequence3 == null) && (charSequence3 == null || charSequence3.equals(charSequence4))) {
                 yc2Var.S3();
@@ -582,19 +582,19 @@ public final class fd2 {
                 }
             }
             this.b1 = true;
-            y77 y77Var6 = this.d1;
-            this.c1 = y77Var6;
-            this.P0 = gm.update(0, yc2Var, (cm) null, (ArrayList<x77>) (y77Var6 == null ? null : y77Var6.e));
+            x77 x77Var6 = this.d1;
+            this.c1 = x77Var6;
+            this.P0 = gm.update(0, yc2Var, (cm) null, (ArrayList<w77>) (x77Var6 == null ? null : x77Var6.e));
             cm cmVar2 = yc2Var.Na;
-            y77 y77Var7 = yc2Var.m3;
-            yc2Var.Na = gm.update(0, yc2Var, cmVar2, (ArrayList<x77>) (y77Var7 == null ? null : y77Var7.e));
+            x77 x77Var7 = yc2Var.m3;
+            yc2Var.Na = gm.update(0, yc2Var, cmVar2, (ArrayList<w77>) (x77Var7 == null ? null : x77Var7.e));
             if (this.F0 != yc2Var.Y6 || this.e1 != z9) {
                 this.t0 = true;
                 this.r0 = this.f;
                 this.s0 = this.g;
             }
             z = true;
-        } else if (y77Var != null && y77Var2 != null) {
+        } else if (x77Var != null && x77Var2 != null) {
             yc2Var.S3();
             float f5 = this.f;
             if (f5 != yc2Var.s3 || this.g != yc2Var.t3) {
@@ -749,33 +749,33 @@ public final class fd2 {
                     z = true;
                 }
                 hashSet = this.d3;
-                a87 a87Var6 = yc2Var.Q5;
-                hashSet2 = a87Var6 != null ? a87Var6.K0 : null;
+                z77 z77Var6 = yc2Var.Q5;
+                hashSet2 = z77Var6 != null ? z77Var6.K0 : null;
                 if (hashSet != null) {
                     if (hashSet2 != null) {
                         size = 0;
                     }
                     z3 = this.g3;
-                    a87Var = yc2Var.Q5;
-                    if (z3 != (a87Var == null && a87Var.L0)) {
+                    z77Var = yc2Var.Q5;
+                    if (z3 != (z77Var == null && z77Var.L0)) {
                         this.i3 = true;
                         this.h3 = z3;
                         z = true;
                     }
-                    if (a87Var != null || this.x2 == a87Var.m5()) {
+                    if (z77Var != null || this.x2 == z77Var.m5()) {
                         i4 = this.I2;
                         if (i4 != yc2Var.hb) {
                             this.G2 = true;
                             this.H2 = i4;
                         }
                         yc2Var.Y3();
-                        if (n99Var.a()) {
+                        if (p99Var.a()) {
                             z = true;
                         }
                         if (yc2Var.Q5.g4()) {
                             float M2 = yc2Var.e7 - gl.M(28 - (yc2Var.K ? 2 : 0));
-                            if (!n99Var.p) {
-                                M2 -= n99Var.n;
+                            if (!p99Var.p) {
+                                M2 -= p99Var.n;
                             }
                             float f8 = this.r;
                             if (M2 != f8) {
@@ -792,8 +792,8 @@ public final class fd2 {
                                 z = true;
                             }
                         }
-                        a87Var2 = yc2Var.Q5;
-                        if ((a87Var2 == null && a87Var2.L2) != this.j3 || yc2Var.o2 == null || (staticLayout = this.k3) == null) {
+                        z77Var2 = yc2Var.Q5;
+                        if ((z77Var2 == null && z77Var2.L2) != this.j3 || yc2Var.o2 == null || (staticLayout = this.k3) == null) {
                             return z;
                         }
                         this.l3 = staticLayout;
@@ -811,14 +811,14 @@ public final class fd2 {
                     this.C2 = this.D2;
                     z = true;
                     yc2Var.Y3();
-                    if (n99Var.a()) {
+                    if (p99Var.a()) {
                     }
                     if (yc2Var.Q5.g4()) {
                     }
                     if (yc2Var.Q7 != null) {
                     }
-                    a87Var2 = yc2Var.Q5;
-                    if ((a87Var2 == null && a87Var2.L2) != this.j3) {
+                    z77Var2 = yc2Var.Q5;
+                    if ((z77Var2 == null && z77Var2.L2) != this.j3) {
                     }
                     return z;
                 }
@@ -829,23 +829,23 @@ public final class fd2 {
                     z = true;
                 }
                 z3 = this.g3;
-                a87Var = yc2Var.Q5;
-                if (z3 != (a87Var == null && a87Var.L0)) {
+                z77Var = yc2Var.Q5;
+                if (z3 != (z77Var == null && z77Var.L0)) {
                 }
-                if (a87Var != null) {
+                if (z77Var != null) {
                 }
                 i4 = this.I2;
                 if (i4 != yc2Var.hb) {
                 }
                 yc2Var.Y3();
-                if (n99Var.a()) {
+                if (p99Var.a()) {
                 }
                 if (yc2Var.Q5.g4()) {
                 }
                 if (yc2Var.Q7 != null) {
                 }
-                a87Var2 = yc2Var.Q5;
-                if ((a87Var2 == null && a87Var2.L2) != this.j3) {
+                z77Var2 = yc2Var.Q5;
+                if ((z77Var2 == null && z77Var2.L2) != this.j3) {
                 }
                 return z;
             }
@@ -882,8 +882,8 @@ public final class fd2 {
         if (this.b3 != yc2Var.s8) {
         }
         hashSet = this.d3;
-        a87 a87Var62 = yc2Var.Q5;
-        if (a87Var62 != null) {
+        z77 z77Var62 = yc2Var.Q5;
+        if (z77Var62 != null) {
         }
         if (hashSet != null) {
         }
@@ -893,23 +893,23 @@ public final class fd2 {
         this.e3 = this.d3;
         z = true;
         z3 = this.g3;
-        a87Var = yc2Var.Q5;
-        if (z3 != (a87Var == null && a87Var.L0)) {
+        z77Var = yc2Var.Q5;
+        if (z3 != (z77Var == null && z77Var.L0)) {
         }
-        if (a87Var != null) {
+        if (z77Var != null) {
         }
         i4 = this.I2;
         if (i4 != yc2Var.hb) {
         }
         yc2Var.Y3();
-        if (n99Var.a()) {
+        if (p99Var.a()) {
         }
         if (yc2Var.Q5.g4()) {
         }
         if (yc2Var.Q7 != null) {
         }
-        a87Var2 = yc2Var.Q5;
-        if ((a87Var2 == null && a87Var2.L2) != this.j3) {
+        z77Var2 = yc2Var.Q5;
+        if ((z77Var2 == null && z77Var2.L2) != this.j3) {
         }
         return z;
     }
@@ -925,26 +925,26 @@ public final class fd2 {
         boolean z;
         int i;
         boolean z2;
-        a87 a87Var;
+        z77 z77Var;
         yc2 yc2Var = this.a;
         boolean O3 = yc2Var.Q5.O3();
-        a87 a87Var2 = yc2Var.Q5;
+        z77 z77Var2 = yc2Var.Q5;
         boolean z3 = true;
         if (!O3) {
-            if (!a87Var2.n4() && !yc2Var.Q5.Y2()) {
+            if (!z77Var2.n4() && !yc2Var.Q5.Y2()) {
                 z3 = false;
             }
             return (z3 ? 4 : 0) | (yc2Var.Q5.m4() ? 8 : 0);
         }
-        if (!a87Var2.n4() && !yc2Var.Q5.Y2()) {
+        if (!z77Var2.n4() && !yc2Var.Q5.Y2()) {
             if (yc2Var.Q5.m4()) {
                 z2 = true;
                 i = 0;
                 z = false;
                 z3 = false;
             } else if (yc2Var.Q5.p4()) {
-                a87 a87Var3 = yc2Var.Q5;
-                i = (a87Var3.r1 || a87Var3.E4()) ? 0 : 1;
+                z77 z77Var3 = yc2Var.Q5;
+                i = (z77Var3.r1 || z77Var3.E4()) ? 0 : 1;
                 z = false;
                 z2 = false;
             } else {
@@ -952,8 +952,8 @@ public final class fd2 {
                 z = false;
                 z3 = false;
             }
-            a87Var = yc2Var.Q5;
-            if (!a87Var.w1 || a87.a4(a87Var.k)) {
+            z77Var = yc2Var.Q5;
+            if (!z77Var.w1 || z77.a4(z77Var.k)) {
                 i = 0;
                 z = false;
                 z3 = false;
@@ -964,8 +964,8 @@ public final class fd2 {
         i = 0;
         z3 = false;
         z2 = z3;
-        a87Var = yc2Var.Q5;
-        if (!a87Var.w1) {
+        z77Var = yc2Var.Q5;
+        if (!z77Var.w1) {
         }
         i = 0;
         z = false;
@@ -984,20 +984,20 @@ public final class fd2 {
         this.d = mlVar.N0;
         this.e = mlVar.O0;
         System.arraycopy(mlVar.X0, 0, this.u0, 0, 4);
-        z67 z67Var = yc2Var.L6;
-        if (z67Var != null) {
-            this.E0.set(z67Var.getBounds());
+        y67 y67Var = yc2Var.L6;
+        if (y67Var != null) {
+            this.E0.set(y67Var.getBounds());
         }
         this.F0 = yc2Var.Y6;
-        a87 a87Var = yc2Var.Q5;
-        this.J0 = a87Var != null ? a87Var.B2 : null;
-        this.K0 = a87Var != null ? a87Var.v2 : 0;
+        z77 z77Var = yc2Var.Q5;
+        this.J0 = z77Var != null ? z77Var.B2 : null;
+        this.K0 = z77Var != null ? z77Var.v2 : 0;
         this.a1 = yc2Var.wb;
-        this.N0 = a87Var != null ? a87Var.y2 : null;
+        this.N0 = z77Var != null ? z77Var.y2 : null;
         this.f = yc2Var.s3;
         this.g = yc2Var.t3;
         this.d1 = yc2Var.m3;
-        this.e1 = a87Var != null ? a87Var.M2 : false;
+        this.e1 = z77Var != null ? z77Var.M2 : false;
         ArrayList arrayList2 = this.M1;
         arrayList2.clear();
         if (!arrayList.isEmpty()) {
@@ -1012,8 +1012,8 @@ public final class fd2 {
         this.H1 = yc2Var.W1;
         this.D1 = yc2Var.v1;
         this.F1 = yc2Var.w1;
-        a87 a87Var2 = yc2Var.Q5;
-        this.L2 = a87Var2 != null && a87Var2.D == 27 && (ak1Var = yc2Var.w) != null && ak1Var.d();
+        z77 z77Var2 = yc2Var.Q5;
+        this.L2 = z77Var2 != null && z77Var2.D == 27 && (ak1Var = yc2Var.w) != null && ak1Var.d();
         if (yc2Var.n7 != null) {
             this.N = yc2Var.getRepliesCount();
             this.O = yc2Var.v7;
@@ -1052,20 +1052,20 @@ public final class fd2 {
         StaticLayout[] staticLayoutArr2 = this.y2;
         staticLayoutArr2[0] = staticLayout;
         staticLayoutArr2[1] = staticLayoutArr[1];
-        a87 a87Var3 = yc2Var.Q5;
-        this.x2 = a87Var3 != null && a87Var3.m5();
+        z77 z77Var3 = yc2Var.Q5;
+        this.x2 = z77Var3 != null && z77Var3.m5();
         this.B2 = yc2Var.G9;
         int i = yc2Var.hb;
         this.w2 = i;
         this.I2 = i;
         this.D2 = yc2Var.E9;
         this.j1 = yc2Var.getCurrentBackgroundLeft();
-        z67 z67Var2 = yc2Var.L6;
-        if (z67Var2 != null) {
-            this.k1 = z67Var2.getBounds().right;
+        y67 y67Var2 = yc2Var.L6;
+        if (y67Var2 != null) {
+            this.k1 = y67Var2.getBounds().right;
         }
-        a87 a87Var4 = yc2Var.Q5;
-        this.p2 = a87Var4 != null ? a87Var4.x2 : 0.0f;
+        z77 z77Var4 = yc2Var.Q5;
+        this.p2 = z77Var4 != null ? z77Var4.x2 : 0.0f;
         this.Q0 = yc2Var.a8;
         this.F2 = yc2Var.R7;
         this.J2 = yc2Var.b8;
@@ -1084,9 +1084,9 @@ public final class fd2 {
         this.W2 = yc2Var.Q1;
         this.b3 = yc2Var.s8;
         this.d3 = yc2Var.getPrimaryMessageObject() != null ? yc2Var.getPrimaryMessageObject().K0 : null;
-        a87 a87Var5 = yc2Var.Q5;
-        this.g3 = a87Var5 != null && a87Var5.L0;
-        this.j3 = a87Var5 != null && a87Var5.L2;
+        z77 z77Var5 = yc2Var.Q5;
+        this.g3 = z77Var5 != null && z77Var5.L0;
+        this.j3 = z77Var5 != null && z77Var5.L2;
         this.k3 = yc2Var.o2;
     }
 
@@ -1146,9 +1146,9 @@ public final class fd2 {
         this.P2 = false;
         this.Q2 = false;
         this.I0 = null;
-        zp9 zp9Var = this.M0;
-        if (zp9Var != null) {
-            zp9Var.f(yc2Var);
+        bq9 bq9Var = this.M0;
+        if (bq9Var != null) {
+            bq9Var.f(yc2Var);
         }
         this.M0 = null;
         this.V0 = null;
@@ -1204,17 +1204,17 @@ public final class fd2 {
         staticLayoutArr[0] = null;
         staticLayoutArr[1] = null;
         this.q = false;
-        n99 n99Var = yc2Var.O;
-        ArrayList arrayList = n99Var.s;
-        ArrayList arrayList2 = n99Var.t;
+        p99 p99Var = yc2Var.O;
+        ArrayList arrayList = p99Var.s;
+        ArrayList arrayList2 = p99Var.t;
         for (int i = 0; i < arrayList2.size(); i++) {
-            ((k99) arrayList2.get(i)).b();
+            ((m99) arrayList2.get(i)).b();
         }
         arrayList2.clear();
-        n99Var.i = false;
-        n99Var.j = false;
+        p99Var.i = false;
+        p99Var.j = false;
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ((k99) arrayList.get(i2)).b = (byte) 0;
+            ((m99) arrayList.get(i2)).b = (byte) 0;
         }
         this.l3 = null;
         gm.release(yc2Var, this.m3);

@@ -1,24 +1,22 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class m8c extends u8c {
-    public final /* synthetic */ ubb P1;
+public final class m8c extends w8c {
+    public final /* synthetic */ Runnable P1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m8c(Context context, String str, String str2, CharSequence charSequence, ubb ubbVar) {
-        super(context, str, str2, charSequence, null, 0, false, null);
-        this.P1 = ubbVar;
+    public m8c(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.P1 = runnable;
     }
 
-    @Override // u8c, yx0, android.app.Dialog, android.content.DialogInterface, kg0
+    @Override // w8c, yx0, android.app.Dialog, android.content.DialogInterface, kg0
     public final void dismiss() {
         super.dismiss();
-        ubb ubbVar = this.P1;
-        if (ubbVar != null) {
-            ubbVar.run();
-        }
+        this.P1.run();
     }
 }

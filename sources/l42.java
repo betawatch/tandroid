@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class l42 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 0;
@@ -22,15 +22,15 @@ public final class l42 extends AnimatorListenerAdapter {
                 ((o42) m42Var.d).V.e();
                 break;
             default:
-                sm4 sm4Var = m42Var.b;
-                sm4Var.setAlpha(1.0f);
-                jc9.w0(sm4Var);
-                ((o42) m42Var.d).Y.K.removeView(sm4Var);
+                rm4 rm4Var = m42Var.b;
+                rm4Var.setAlpha(1.0f);
+                kc9.w0(rm4Var);
+                ((o42) m42Var.d).Y.K.removeView(rm4Var);
                 break;
         }
     }
 
-    public l42(m42 m42Var, jc9 jc9Var) {
+    public l42(m42 m42Var, kc9 kc9Var) {
         this.b = m42Var;
     }
 }

@@ -6,20 +6,20 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ml4 {
     public static final ml4 a = new ml4();
     public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
 
-    public static kl4 a(ffa ffaVar) {
+    public static kl4 a(gfa gfaVar) {
         Map map = b;
         map.getClass();
-        Object obj = map.get(ffaVar);
+        Object obj = map.get(gfaVar);
         if (obj != null) {
             return (kl4) obj;
         }
-        kk4.g(ffaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
+        kk4.g(gfaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
         return null;
     }
 
@@ -48,27 +48,27 @@ public final class ml4 {
                 dy2 dy2Var2 = null;
                 byte b2 = 1;
                 if (i != 0) {
-                    l3f.b(obj);
+                    m3f.b(obj);
                     Map map = b;
                     map.getClass();
-                    LinkedHashMap linkedHashMap2 = new LinkedHashMap(bo6.b(map.size()));
+                    LinkedHashMap linkedHashMap2 = new LinkedHashMap(ao6.b(map.size()));
                     it = map.entrySet().iterator();
                     linkedHashMap = linkedHashMap2;
                     if (it.hasNext()) {
                     }
                 } else {
                     if (i != 1) {
-                        qmb.g("call to 'resume' before 'invoke' with coroutine");
+                        rmb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     Object key = ll4Var.e;
                     linkedHashMap = ll4Var.d;
-                    ffa ffaVar = ll4Var.c;
+                    gfa gfaVar = ll4Var.c;
                     it = ll4Var.b;
                     LinkedHashMap linkedHashMap3 = ll4Var.a;
-                    l3f.b(obj);
-                    ffaVar.getClass();
-                    xz2 xz2Var = a(ffaVar).b;
+                    m3f.b(obj);
+                    gfaVar.getClass();
+                    xz2 xz2Var = a(gfaVar).b;
                     if (xz2Var == null) {
                         linkedHashMap.put(key, xz2Var);
                         linkedHashMap = linkedHashMap3;
@@ -77,24 +77,24 @@ public final class ml4 {
                         }
                         Map.Entry entry = (Map.Entry) it.next();
                         key = entry.getKey();
-                        ffaVar = (ffa) entry.getKey();
+                        gfaVar = (gfa) entry.getKey();
                         jr2 jr2Var = new jr2((kl4) entry.getValue(), (byte) 1);
                         ll4Var.a = linkedHashMap;
                         ll4Var.b = it;
-                        ll4Var.c = ffaVar;
+                        ll4Var.c = gfaVar;
                         ll4Var.d = linkedHashMap;
                         ll4Var.e = key;
                         ll4Var.n = 1;
-                        Object c = j0e.c(d44.a, new c93(jr2Var, dy2Var2, b2), ll4Var);
+                        Object c = k0e.c(c44.a, new c93(jr2Var, dy2Var2, b2), ll4Var);
                         zy2 zy2Var = zy2.a;
                         if (c == zy2Var) {
                             return zy2Var;
                         }
                         linkedHashMap3 = linkedHashMap;
-                        ffaVar.getClass();
-                        xz2 xz2Var2 = a(ffaVar).b;
+                        gfaVar.getClass();
+                        xz2 xz2Var2 = a(gfaVar).b;
                         if (xz2Var2 == null) {
-                            kk4.g(ffaVar, " has not been registered.", "Subscriber ");
+                            kk4.g(gfaVar, " has not been registered.", "Subscriber ");
                             return null;
                         }
                     }

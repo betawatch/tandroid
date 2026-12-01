@@ -1,44 +1,39 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class qza extends AnimatorListenerAdapter {
+public final /* synthetic */ class qza implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sza b;
+    public final /* synthetic */ tza b;
 
-    public /* synthetic */ qza(sza szaVar, byte b) {
+    public /* synthetic */ qza(tza tzaVar, byte b) {
         this.a = b;
-        this.b = szaVar;
+        this.b = tzaVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        sza szaVar = this.b;
+        tza tzaVar = this.b;
         switch (b) {
             case 0:
-                szaVar.k0 = false;
+                tzaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tzaVar.d(tzaVar.b0);
                 break;
             case 1:
-                szaVar.k0 = false;
-                break;
-            case 2:
-                szaVar.P.setVisibility(4);
-                break;
-            case 3:
-                szaVar.z0 = szaVar.y0;
-                szaVar.d(szaVar.b0);
+                float x = m00.x((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                tzaVar.A0 = x;
+                FrameLayout frameLayout = tzaVar.b;
+                frameLayout.setScaleX(x);
+                frameLayout.setScaleY(tzaVar.A0);
+                tzaVar.invalidate();
                 break;
             default:
-                szaVar.A0 = 1.0f;
-                FrameLayout frameLayout = szaVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(szaVar.A0);
-                szaVar.invalidate();
+                tzaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tzaVar.d(tzaVar.b0);
                 break;
         }
     }

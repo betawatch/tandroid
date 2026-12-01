@@ -1,85 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-import org.telegram.messenger.beta.R;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class uu3 extends uv3 {
-    public final /* synthetic */ ysb d0;
-    public final /* synthetic */ boolean e0;
-    public final /* synthetic */ xu3 f0;
+public final class uu3 implements TextWatcher {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ fv3 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ wu3 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uu3(xu3 xu3Var, Context context, vra vraVar, ysb ysbVar, boolean z) {
-        super(context, vraVar, null, 4, true, null);
-        this.f0 = xu3Var;
-        this.d0 = ysbVar;
-        this.e0 = z;
+    public uu3(wu3 wu3Var, int i, fv3 fv3Var, boolean z) {
+        this.d = wu3Var;
+        this.a = i;
+        this.b = fv3Var;
+        this.c = z;
     }
 
-    @Override // uv3
-    public final boolean a() {
-        return this.f0.r && super.a();
-    }
-
-    @Override // uv3
-    public final boolean b() {
-        return this.f0.s;
-    }
-
-    @Override // uv3
-    public final int i() {
-        return this.f0.a();
-    }
-
-    @Override // uv3
-    public final void j(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(R.id.menu_bold) != null) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        wu3 wu3Var = this.d;
+        boolean z = wu3Var.a;
+        int i = this.a;
+        if (!z) {
+            if (i > 0 && editable != null && editable.length() > i) {
+                wu3Var.a = true;
+                CharSequence subSequence = editable.subSequence(0, i);
+                fv3 fv3Var = this.b;
+                fv3Var.setText(subSequence);
+                fv3Var.setSelection(fv3Var.length());
+                wu3Var.a = false;
+            }
+            wu3Var.b(editable);
+        }
+        if (this.c) {
+            while (true) {
+                int indexOf = editable.toString().indexOf("\n");
+                if (indexOf < 0) {
+                    break;
+                } else {
+                    editable.delete(indexOf, indexOf + 1);
+                }
+            }
+        }
+        gn gnVar = wu3Var.y;
+        if (gnVar == null || i <= 0) {
             return;
         }
-        menu.removeItem(android.R.id.shareText);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, ve6.M0(2131744911, null));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ve6.M0(2131753656, null));
-        spannableStringBuilder.setSpan(new cdc(gl.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 7, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ve6.M0(2131748833, null));
-        spannableStringBuilder2.setSpan(new cdc(gl.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ve6.M0(2131744082, null));
-        urb urbVar = new urb();
-        urbVar.a |= 8;
-        spannableStringBuilder3.setSpan(new vrb(urbVar, 0), 0, spannableStringBuilder3.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 9, spannableStringBuilder3);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, ve6.M0(2131746056, null));
+        gnVar.a();
+        wu3Var.c();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
-        super.onDraw(canvas);
-        canvas.restore();
-        xu3 xu3Var = this.f0;
-        gn gnVar = xu3Var.y;
-        kl klVar = xu3Var.w;
-        if (klVar != null) {
-            gnVar.u(klVar.a(ctb.v0(xu3Var.x <= 0 ? ctb.p7 : ctb.P5, this.d0), false));
-        }
-        int min = Math.min(gl.M(48.0f), getHeight());
-        boolean z = this.e0;
-        float f = z ? 0.0f : -gl.M(1.0f);
-        gnVar.o(getScrollX(), (getHeight() + f) - min, (getWidth() + getScrollX()) - gl.M((z ? 0 : 44) + 12), f + getHeight());
-        gnVar.draw(canvas);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.f0.y || super.verifyDrawable(drawable);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

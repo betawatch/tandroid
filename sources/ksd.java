@@ -1,51 +1,20 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ksd extends gqd {
-    public final transient qhd c;
-    public final transient Object[] d;
-    public final transient int e;
+public final class ksd {
+    public static final ksd a;
+    public static final /* synthetic */ ksd[] b;
 
-    public ksd(qhd qhdVar, Object[] objArr, int i) {
-        this.c = qhdVar;
-        this.d = objArr;
-        this.e = i;
+    static {
+        ksd ksdVar = new ksd("DEFAULT", 0);
+        a = ksdVar;
+        b = new ksd[]{ksdVar, new ksd("SIGNED", 1), new ksd("FIXED", 2)};
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // xod
-    public final int h(Object[] objArr) {
-        return k().h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return k().listIterator(0);
-    }
-
-    @Override // gqd
-    public final opd n() {
-        return new dsd(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.e;
+    public static ksd[] values() {
+        return (ksd[]) b.clone();
     }
 }

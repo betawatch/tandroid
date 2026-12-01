@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class z63 implements il4 {
-    public fo3 a;
-    public fo3 b;
-    public l19 c;
-    public l19 d;
-    public fo3 e;
-    public l19 f;
-    public fo3 g;
-    public l19 h;
-    public fo3 i;
-    public l19 j;
-    public l19 k;
-    public l19 l;
-    public l19 m;
-    public l19 n;
-    public l19 o;
-    public l19 p;
+    public eo3 a;
+    public eo3 b;
+    public m19 c;
+    public m19 d;
+    public eo3 e;
+    public m19 f;
+    public eo3 g;
+    public m19 h;
+    public eo3 i;
+    public m19 j;
+    public m19 k;
+    public m19 l;
+    public m19 m;
+    public m19 n;
+    public m19 o;
+    public m19 p;
 }

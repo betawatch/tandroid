@@ -1,41 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum k1c extends v1c {
+public enum k1c extends x1c {
     public k1c() {
-        super("AfterDoctypeSystemKeyword", 60);
+        super("Rawtext", 4);
     }
 
-    @Override // v1c
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            fzbVar.c = v1c.z0;
-            return;
-        }
-        if (d == '\"') {
-            fzbVar.m(this);
-            fzbVar.c = v1c.A0;
-            return;
-        }
-        if (d == '\'') {
-            fzbVar.m(this);
-            fzbVar.c = v1c.B0;
-            return;
-        }
-        qzb qzbVar = v1c.a;
-        if (d == '>') {
-            fzbVar.m(this);
-            fzbVar.j();
-            fzbVar.c = qzbVar;
-        } else if (d != 65535) {
-            fzbVar.m(this);
-            fzbVar.j();
-        } else {
-            fzbVar.l(this);
-            fzbVar.j();
-            fzbVar.c = qzbVar;
-        }
+    @Override // x1c
+    public final void c(hzb hzbVar, wk1 wk1Var) {
+        x1c.d(hzbVar, wk1Var, this, x1c.y);
     }
 }

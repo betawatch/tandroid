@@ -1,39 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xc4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fd4 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ ed4 b;
+    public final /* synthetic */ dd4 c;
 
-    public /* synthetic */ xc4(fd4 fd4Var, int i, byte b) {
+    public /* synthetic */ xc4(ed4 ed4Var, dd4 dd4Var, byte b) {
         this.a = b;
-        this.b = fd4Var;
-        this.c = i;
+        this.b = ed4Var;
+        this.c = dd4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        fd4 fd4Var = this.b;
+        dd4 dd4Var = this.c;
+        ed4 ed4Var = this.b;
         switch (b) {
             case 0:
-                td4 td4Var = fd4Var.g0;
-                if (td4Var != null) {
-                    td4Var.b(fd4Var, i);
-                }
-                fd4Var.g();
-                break;
-            case 1:
-                fd4Var.F0.add(Integer.valueOf(i));
-                break;
-            case 2:
-                fd4Var.F0.remove(Integer.valueOf(i));
+                ed4Var.k(dd4Var, null);
+                dd4Var.f.freeResources();
                 break;
             default:
-                fd4Var.F0.remove(Integer.valueOf(i));
+                dd4Var.l = null;
+                ed4Var.H0.remove(dd4Var);
+                dd4Var.k = true;
                 break;
         }
     }

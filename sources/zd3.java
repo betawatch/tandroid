@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zd3 {
     public final ViewGroup a;
@@ -25,7 +25,7 @@ public final class zd3 {
     }
 
     public final void a(ArrayList arrayList, boolean z) {
-        if (js4.K(2)) {
+        if (is4.K(2)) {
             Log.v("FragmentManager", "Collecting Effects");
         }
         Iterator it = arrayList.iterator();
@@ -36,7 +36,7 @@ public final class zd3 {
         if (listIterator.hasPrevious()) {
             throw null;
         }
-        if (js4.K(2)) {
+        if (is4.K(2)) {
             Log.v("FragmentManager", "Executing operations from null to null");
         }
         if (arrayList.isEmpty()) {
@@ -59,31 +59,31 @@ public final class zd3 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                ota otaVar = (ota) obj;
+                pta ptaVar = (pta) obj;
                 if (!this.b.isEmpty()) {
                     throw null;
                 }
-                otaVar.getClass();
+                ptaVar.getClass();
             }
             int size2 = arrayList.size();
             int i2 = 0;
             while (i2 < size2) {
                 Object obj2 = arrayList.get(i2);
                 i2++;
-                ota otaVar2 = (ota) obj2;
+                pta ptaVar2 = (pta) obj2;
                 if (this.d) {
-                    if (js4.K(2)) {
-                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + otaVar2);
+                    if (is4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + ptaVar2);
                     }
-                    otaVar2.b();
+                    ptaVar2.b();
                     throw null;
                 }
-                if (js4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + otaVar2);
+                if (is4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + ptaVar2);
                 }
-                otaVar2.a(this.a);
+                ptaVar2.a(this.a);
                 this.d = false;
-                this.c.add(otaVar2);
+                this.c.add(ptaVar2);
             }
             if (this.b.isEmpty()) {
                 return;
@@ -95,7 +95,7 @@ public final class zd3 {
             }
             this.b.clear();
             this.c.addAll(arrayList2);
-            if (js4.K(2)) {
+            if (is4.K(2)) {
                 Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
             }
             a(arrayList2, this.e);
@@ -106,7 +106,7 @@ public final class zd3 {
     public final void c() {
         String str;
         String str2;
-        if (js4.K(2)) {
+        if (is4.K(2)) {
             Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
         }
         boolean isAttachedToWindow = this.a.isAttachedToWindow();
@@ -120,23 +120,23 @@ public final class zd3 {
             while (i2 < size) {
                 Object obj = arrayList.get(i2);
                 i2++;
-                ((ota) obj).getClass();
+                ((pta) obj).getClass();
             }
             int size2 = arrayList.size();
             int i3 = 0;
             while (i3 < size2) {
                 Object obj2 = arrayList.get(i3);
                 i3++;
-                ota otaVar = (ota) obj2;
-                if (js4.K(2)) {
+                pta ptaVar = (pta) obj2;
+                if (is4.K(2)) {
                     if (isAttachedToWindow) {
                         str2 = "";
                     } else {
                         str2 = "Container " + this.a + " is not attached to window. ";
                     }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + otaVar);
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + ptaVar);
                 }
-                otaVar.a(this.a);
+                ptaVar.a(this.a);
             }
             ArrayList arrayList2 = new ArrayList(this.b);
             int size3 = arrayList2.size();
@@ -144,22 +144,22 @@ public final class zd3 {
             while (i4 < size3) {
                 Object obj3 = arrayList2.get(i4);
                 i4++;
-                ((ota) obj3).getClass();
+                ((pta) obj3).getClass();
             }
             int size4 = arrayList2.size();
             while (i < size4) {
                 Object obj4 = arrayList2.get(i);
                 i++;
-                ota otaVar2 = (ota) obj4;
-                if (js4.K(2)) {
+                pta ptaVar2 = (pta) obj4;
+                if (is4.K(2)) {
                     if (isAttachedToWindow) {
                         str = "";
                     } else {
                         str = "Container " + this.a + " is not attached to window. ";
                     }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + otaVar2);
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + ptaVar2);
                 }
-                otaVar2.a(this.a);
+                ptaVar2.a(this.a);
             }
         }
     }
@@ -174,20 +174,20 @@ public final class zd3 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((ota) obj).getClass();
+            ((pta) obj).getClass();
             bn2.d(null, arrayList2);
         }
         List k = vm2.k(vm2.m(arrayList2));
         int size2 = k.size();
         for (int i2 = 0; i2 < size2; i2++) {
-            nta ntaVar = (nta) k.get(i2);
-            ntaVar.getClass();
+            ota otaVar = (ota) k.get(i2);
+            otaVar.getClass();
             ViewGroup viewGroup = this.a;
             viewGroup.getClass();
-            if (!ntaVar.a) {
-                ntaVar.c(viewGroup);
+            if (!otaVar.a) {
+                otaVar.c(viewGroup);
             }
-            ntaVar.a = true;
+            otaVar.a = true;
         }
     }
 
@@ -198,7 +198,7 @@ public final class zd3 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((ota) obj).getClass();
+            ((pta) obj).getClass();
         }
     }
 }

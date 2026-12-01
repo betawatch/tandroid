@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zzgn {
     public /* synthetic */ zzgn(sb3 sb3Var) {
@@ -8,8 +8,8 @@ public final class zzgn {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final int zzc(String str) {
-        String c = oib.c("18.7.1", ".", "");
-        int f = gib.f(0, 6, c, "-");
+        String c = pib.c("18.7.1", ".", "");
+        int f = hib.f(0, 6, c, "-");
         if (f != -1) {
             c = c.substring(0, f);
         }
@@ -18,7 +18,7 @@ public final class zzgn {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final String zzd(String str) {
-        return "cesdb".concat(gib.j("18.7.1", "-", ""));
+        return "cesdb".concat(hib.j("18.7.1", "-", ""));
     }
 
     private zzgn() {

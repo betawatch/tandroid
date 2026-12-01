@@ -11,7 +11,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class qj0 {
     public final pj0 a;
@@ -38,29 +38,29 @@ public final class qj0 {
             Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
             return 1;
         }
-        if (!dyd.c(i)) {
+        if (!eyd.c(i)) {
             return -2;
         }
         if (i != 0) {
             pj0 pj0Var = this.a;
             Context context = pj0Var.a;
-            if (v06.a(context) != null) {
+            if (u06.a(context) != null) {
                 int i4 = 0;
-                if (dyd.b(i)) {
-                    KeyguardManager a = v06.a(context);
-                    return a == null ? false : v06.b(a) ? 0 : 11;
+                if (eyd.b(i)) {
+                    KeyguardManager a = u06.a(context);
+                    return a == null ? false : u06.b(a) ? 0 : 11;
                 }
                 if (i2 != 29) {
                     if (i2 != 28) {
                         return b();
                     }
-                    if (context == null || context.getPackageManager() == null || !xy7.a(context.getPackageManager())) {
+                    if (context == null || context.getPackageManager() == null || !yy7.a(context.getPackageManager())) {
                         return 12;
                     }
-                    KeyguardManager a2 = v06.a(pj0Var.a);
-                    return !(a2 == null ? false : v06.b(a2)) ? b() : b() == 0 ? 0 : -1;
+                    KeyguardManager a2 = u06.a(pj0Var.a);
+                    return !(a2 == null ? false : u06.b(a2)) ? b() : b() == 0 ? 0 : -1;
                 }
-                if ((i & nr7.d4) == 255) {
+                if ((i & or7.d4) == 255) {
                     BiometricManager biometricManager2 = this.b;
                     if (biometricManager2 != null) {
                         return nj0.a(biometricManager2);
@@ -69,7 +69,7 @@ public final class qj0 {
                     return 1;
                 }
                 Method c = nj0.c();
-                if (c != null && (b = tle.b(tle.a())) != null) {
+                if (c != null && (b = ule.b(ule.a())) != null) {
                     try {
                         Object invoke = c.invoke(this.b, b);
                         if (invoke instanceof Integer) {
@@ -97,8 +97,8 @@ public final class qj0 {
                 if (i3 != 0) {
                     return i3;
                 }
-                KeyguardManager a3 = v06.a(pj0Var.a);
-                if (!(a3 == null ? false : v06.b(a3))) {
+                KeyguardManager a3 = u06.a(pj0Var.a);
+                if (!(a3 == null ? false : u06.b(a3))) {
                     i4 = b();
                 } else if (b() != 0) {
                     i4 = -1;

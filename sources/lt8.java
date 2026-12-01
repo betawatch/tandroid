@@ -1,93 +1,91 @@
 // default package
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class lt8 {
-    public final String a;
-    public final long b;
-    public final String c;
-    public final String d;
-    public final ArrayList e;
-    public final String f;
-    public final pgd g;
+public final class lt8 extends c2 implements lf1, k9a {
+    public final l11 e;
 
-    public lt8(JSONObject jSONObject) {
-        this.a = jSONObject.optString("formattedPrice");
-        this.b = jSONObject.optLong("priceAmountMicros");
-        this.c = jSONObject.optString("priceCurrencyCode");
-        String optString = jSONObject.optString("offerIdToken");
-        pgd pgdVar = null;
-        this.d = true == optString.isEmpty() ? null : optString;
-        jSONObject.optString("offerId").getClass();
-        jSONObject.optString("purchaseOptionId").getClass();
-        jSONObject.optInt("offerType");
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        this.e = new ArrayList();
-        if (optJSONArray != null) {
-            for (int i = 0; i < optJSONArray.length(); i++) {
-                this.e.add(optJSONArray.getString(i));
+    public lt8(qy2 qy2Var, l11 l11Var) {
+        super(qy2Var, true);
+        this.e = l11Var;
+    }
+
+    @Override // c2
+    public final void P(Throwable th, boolean z) {
+        if (this.e.c(th, false) || z) {
+            return;
+        }
+        bke.a(this.d, th);
+    }
+
+    @Override // c2
+    public final void Q(Object obj) {
+        this.e.c(null, false);
+    }
+
+    public final void S(k33 k33Var) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        l11 l11Var = this.e;
+        l11Var.getClass();
+        long j = l11.s;
+        do {
+            unsafe = dx.a;
+            if (unsafe.compareAndSwapObject(l11Var, l11.s, (Object) null, k33Var)) {
+                return;
             }
-        }
-        if (jSONObject.has("fullPriceMicros")) {
-            jSONObject.optLong("fullPriceMicros");
-        }
-        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
-        if (optJSONObject != null) {
-            if (optJSONObject.has("percentageDiscount")) {
-                optJSONObject.optInt("percentageDiscount");
-            }
-            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
-            if (optJSONObject2 != null) {
-                optJSONObject2.optString("formattedDiscountAmount");
-                optJSONObject2.optLong("discountAmountMicros");
-                optJSONObject2.optString("discountAmountCurrencyCode");
-            }
-        }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
-        if (optJSONObject3 != null) {
-            if (optJSONObject3.has("startTimeMillis")) {
-                optJSONObject3.optLong("startTimeMillis");
-            }
-            if (optJSONObject3.has("endTimeMillis")) {
-                optJSONObject3.optLong("endTimeMillis");
-            }
-        }
-        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
-        if (optJSONObject4 != null) {
-            optJSONObject4.getInt("maximumQuantity");
-            optJSONObject4.getInt("remainingQuantity");
-        }
-        this.f = jSONObject.optString("serializedDocid");
-        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
-        if (optJSONObject5 != null) {
-            optJSONObject5.getLong("preorderReleaseTimeMillis");
-            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
-        }
-        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
-        if (optJSONObject6 != null) {
-            optJSONObject6.getString("rentalPeriod");
-            optJSONObject6.optString("rentalExpirationPeriod").getClass();
-        }
-        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
-        if (optJSONObject7 != null) {
-            pgdVar = new pgd();
-            optJSONObject7.getString(TeXSymbolParser.TYPE_ATTR);
-        }
-        this.g = pgdVar;
-        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
-        if (optJSONArray2 != null) {
-            ArrayList arrayList = new ArrayList();
-            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
-                if (optJSONObject8 != null) {
-                    arrayList.add(new mt8(optJSONObject8));
+        } while (unsafe.getObjectVolatile(l11Var, j) == null);
+        while (true) {
+            Object objectVolatile = dx.a.getObjectVolatile(l11Var, j);
+            yd3 yd3Var = n11.q;
+            if (objectVolatile != yd3Var) {
+                if (objectVolatile == n11.r) {
+                    rmb.g("Another handler was already registered and successfully invoked");
+                    return;
+                } else {
+                    a95.h(objectVolatile, "Another handler is already registered: ");
+                    return;
                 }
             }
+            yd3 yd3Var2 = n11.r;
+            do {
+                unsafe2 = dx.a;
+                if (unsafe2.compareAndSwapObject(l11Var, l11.s, yd3Var, yd3Var2)) {
+                    k33Var.invoke(l11Var.k());
+                    return;
+                }
+            } while (unsafe2.getObjectVolatile(l11Var, j) == yd3Var);
         }
+    }
+
+    @Override // k9a
+    public final Object a(dy2 dy2Var, Object obj) {
+        return this.e.a(dy2Var, obj);
+    }
+
+    @Override // uy5, gy5
+    public final void cancel(CancellationException cancellationException) {
+        if (isCancelled()) {
+            return;
+        }
+        if (cancellationException == null) {
+            cancellationException = new hy5(l(), null, this);
+        }
+        j(cancellationException);
+    }
+
+    @Override // k9a
+    public final Object d(Object obj) {
+        return this.e.d(lec.a);
+    }
+
+    @Override // uy5
+    public final void j(CancellationException cancellationException) {
+        CancellationException M = uy5.M(this, cancellationException);
+        this.e.c(M, true);
+        i(M);
     }
 }

@@ -1,53 +1,43 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class yvd extends gsd {
-    public static final yvd w = new yvd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public yvd(int i, Object[] objArr) {
-        super((byte) 4);
-        this.r = objArr;
-        this.s = i;
+public abstract class yvd {
+    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
+        synchronized (b4Var) {
+            if (b4Var.b != w3Var) {
+                return false;
+            }
+            b4Var.b = w3Var2;
+            return true;
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        xaf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public boolean b(b4 b4Var, Object obj, Object obj2) {
+        synchronized (b4Var) {
+            if (b4Var.a != obj) {
+                return false;
+            }
+            b4Var.a = obj2;
+            return true;
+        }
     }
 
-    @Override // gsd, t9d
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
+        synchronized (b4Var) {
+            if (b4Var.c != a4Var) {
+                return false;
+            }
+            b4Var.c = a4Var2;
+            return true;
+        }
     }
 
-    @Override // t9d
-    public final int q() {
-        return this.s;
+    public void d(a4 a4Var, a4 a4Var2) {
+        a4Var.b = a4Var2;
     }
 
-    @Override // t9d
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // t9d
-    public final Object[] v() {
-        return this.r;
+    public void e(a4 a4Var, Thread thread) {
+        a4Var.a = thread;
     }
 }

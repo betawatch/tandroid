@@ -1,223 +1,94 @@
 // default package
 
-import android.util.Pair;
-import java.nio.ByteOrder;
-import java.util.Arrays;
-import java.util.List;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class w1d implements l94 {
-    public n94 a;
-    public a7c b;
-    public byte c;
-    public long d;
-    public u1d e;
-    public int f;
-    public long g;
+public final class w1d implements v1d {
+    public final m94 a;
+    public final c7c b;
+    public final ct9 c;
+    public final jq4 d;
+    public final int e;
+    public long f;
+    public int g;
+    public long h;
 
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01c9  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x01d6  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x022a  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0240  */
-    @Override // l94
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(m94 m94Var, h21 h21Var) {
-        byte[] bArr;
+    public w1d(m94 m94Var, c7c c7cVar, ct9 ct9Var, String str, int i) {
+        this.a = m94Var;
+        this.b = c7cVar;
+        this.c = ct9Var;
+        int i2 = ct9Var.a;
+        int i3 = ct9Var.b;
+        int i4 = (ct9Var.d * i2) / 8;
+        int i5 = ct9Var.c;
+        if (i5 != i4) {
+            throw q28.a("Expected block size: " + i4 + "; got: " + i5, null);
+        }
+        int i6 = i3 * i4;
+        int i7 = i6 << 3;
+        int max = Math.max(i4, i6 / 10);
+        this.e = max;
+        iq4 iq4Var = new iq4();
+        iq4Var.r = pj7.n("audio/wav");
+        iq4Var.s = pj7.n(str);
+        iq4Var.i = i7;
+        iq4Var.j = i7;
+        iq4Var.t = max;
+        iq4Var.M = i2;
+        int i8 = ct9Var.e;
+        iq4Var.N = i8 == 0 ? -1 : i8 << 2;
+        iq4Var.O = i3;
+        iq4Var.P = i;
+        this.d = new jq4(iq4Var);
+    }
+
+    @Override // v1d
+    public final boolean a(ic3 ic3Var, long j) {
         int i;
         int i2;
-        byte[] bArr2;
-        int F;
-        int i3;
-        this.b.getClass();
-        String str = jhc.a;
-        byte b = this.c;
-        if (b == 0) {
-            x1f.p(((ic3) m94Var).d == 0);
-            int i4 = this.f;
-            if (i4 != -1) {
-                ((ic3) m94Var).l(i4, false);
-                this.c = (byte) 4;
-                return 0;
-            }
-            ic3 ic3Var = (ic3) m94Var;
-            if (!aod.a(ic3Var)) {
-                throw p28.a("Unsupported or unrecognized wav file type.", null);
-            }
-            ic3Var.l((int) (ic3Var.e() - ic3Var.d), false);
-            this.c = (byte) 1;
-            return 0;
-        }
-        long j = -1;
-        if (b == 1) {
-            m28 m28Var = new m28(8);
-            x1d a = x1d.a((ic3) m94Var, m28Var);
-            if (a.a != 1685272116) {
-                ((ic3) m94Var).f = 0;
+        long j2 = j;
+        while (j2 > 0 && (i = this.g) < (i2 = this.e)) {
+            int f = this.b.f(ic3Var, (int) Math.min(i2 - i, j2), true);
+            if (f == -1) {
+                j2 = 0;
             } else {
-                ic3 ic3Var2 = (ic3) m94Var;
-                ic3Var2.a(8, false);
-                m28Var.N(0);
-                ic3Var2.d(m28Var.a, 0, 8, false);
-                j = m28Var.p();
-                ic3Var2.l(((int) a.b) + 8, false);
+                this.g += f;
+                j2 -= f;
             }
-            this.d = j;
-            this.c = (byte) 2;
-            return 0;
         }
-        if (b != 2) {
-            if (b != 3) {
-                if (b != 4) {
-                    qmb.c();
-                    return 0;
-                }
-                x1f.p(this.g != -1);
-                long j2 = this.g - ((ic3) m94Var).d;
-                u1d u1dVar = this.e;
-                u1dVar.getClass();
-                return u1dVar.a((ic3) m94Var, j2) ? -1 : 0;
-            }
-            ((ic3) m94Var).f = 0;
-            ic3 ic3Var3 = (ic3) m94Var;
-            x1d b2 = aod.b(1684108385, ic3Var3, new m28(8));
-            ic3Var3.l(8, false);
-            Pair create = Pair.create(Long.valueOf(ic3Var3.d), Long.valueOf(b2.b));
-            this.f = ((Long) create.first).intValue();
-            long longValue = ((Long) create.second).longValue();
-            long j3 = this.d;
-            if (j3 != -1 && longValue == 4294967295L) {
-                longValue = j3;
-            }
-            long j4 = this.f + longValue;
-            this.g = j4;
-            long j5 = ic3Var3.c;
-            if (j5 != -1 && j4 > j5) {
-                ald.f("WavExtractor", "Data exceeds input length: " + this.g + ", " + j5);
-                this.g = j5;
-            }
-            u1d u1dVar2 = this.e;
-            u1dVar2.getClass();
-            u1dVar2.c(this.f, this.g);
-            this.c = (byte) 4;
-            return 0;
+        ct9 ct9Var = this.c;
+        int i3 = ct9Var.c;
+        int i4 = this.g / i3;
+        if (i4 > 0) {
+            long j3 = this.f;
+            long j4 = this.h;
+            long j5 = ct9Var.b;
+            String str = mhc.a;
+            long b0 = j3 + mhc.b0(j4, 1000000L, j5, RoundingMode.DOWN);
+            int i5 = i4 * i3;
+            int i6 = this.g - i5;
+            this.b.a(b0, 1, i5, i6, null);
+            this.h += i4;
+            this.g = i6;
         }
-        m28 m28Var2 = new m28(16);
-        long j6 = aod.b(1718449184, (ic3) m94Var, m28Var2).b;
-        x1f.p(j6 >= 16);
-        ic3 ic3Var4 = (ic3) m94Var;
-        ic3Var4.d(m28Var2.a, 0, 16, false);
-        m28Var2.N(0);
-        int t = m28Var2.t();
-        int t2 = m28Var2.t();
-        int s = m28Var2.s();
-        m28Var2.s();
-        int t3 = m28Var2.t();
-        int t4 = m28Var2.t();
-        int i5 = ((int) j6) - 16;
-        if (i5 > 0) {
-            bArr = new byte[i5];
-            ic3Var4.d(bArr, 0, i5, false);
-            if (t == 65534 && i5 == 24) {
-                m28 m28Var3 = new m28(bArr);
-                m28Var3.t();
-                int t5 = m28Var3.t();
-                if (t5 != 0 && t5 != t4) {
-                    throw p28.d("validBits ( " + t5 + ")  != bitsPerSample( " + t4 + ") are not supported");
-                }
-                int s2 = m28Var3.s();
-                if ((s2 >> 18) != 0 || (s2 != 0 && Integer.bitCount(s2) != t2)) {
-                    throw p28.d("Channel mask " + s2 + " is invalid or does not match channel count " + t2);
-                }
-                int t6 = m28Var3.t();
-                byte[] bArr3 = new byte[14];
-                m28Var3.k(0, 14, bArr3);
-                if (!Arrays.equals(bArr3, aod.a) && !Arrays.equals(bArr3, aod.b)) {
-                    throw p28.d("invalid wav format extension guid");
-                }
-                i2 = s2;
-                bArr2 = bArr;
-                i = t6;
-                ic3Var4.l((int) (ic3Var4.e() - ic3Var4.d), false);
-                bt9 bt9Var = new bt9(i, t2, s, t3, t4, i2, bArr2);
-                if (i != 17) {
-                    this.e = new t1d(this.a, this.b, bt9Var);
-                } else if (i == 6) {
-                    this.e = new v1d(this.a, this.b, bt9Var, "audio/g711-alaw", -1);
-                } else if (i == 7) {
-                    this.e = new v1d(this.a, this.b, bt9Var, "audio/g711-mlaw", -1);
-                } else {
-                    if (i != 1) {
-                        if (i == 3) {
-                            F = jhc.C(t4, ByteOrder.LITTLE_ENDIAN);
-                            i3 = F;
-                            if (i3 == 0) {
-                            }
-                        } else if (i != 65534) {
-                            i3 = 0;
-                            if (i3 == 0) {
-                                throw p28.d("Unsupported WAV format type: " + i);
-                            }
-                            this.e = new v1d(this.a, this.b, bt9Var, "audio/raw", i3);
-                        }
-                    }
-                    F = jhc.F(t4, ByteOrder.LITTLE_ENDIAN);
-                    i3 = F;
-                    if (i3 == 0) {
-                    }
-                }
-                this.c = (byte) 3;
-                return 0;
-            }
-        } else {
-            bArr = jhc.b;
-        }
-        i = t;
-        i2 = 0;
-        bArr2 = bArr;
-        ic3Var4.l((int) (ic3Var4.e() - ic3Var4.d), false);
-        bt9 bt9Var2 = new bt9(i, t2, s, t3, t4, i2, bArr2);
-        if (i != 17) {
-        }
-        this.c = (byte) 3;
-        return 0;
+        return j2 <= 0;
     }
 
-    @Override // l94
-    public final boolean c(m94 m94Var) {
-        return aod.a((ic3) m94Var);
+    @Override // v1d
+    public final void b(long j) {
+        this.f = j;
+        this.g = 0;
+        this.h = 0L;
     }
 
-    @Override // l94
-    public final void d(long j, long j2) {
-        this.c = j == 0 ? (byte) 0 : (byte) 4;
-        u1d u1dVar = this.e;
-        if (u1dVar != null) {
-            u1dVar.b(j2);
-        }
-    }
-
-    @Override // l94
-    public final List e() {
-        nr5 nr5Var = pr5.b;
-        return ce9.e;
-    }
-
-    @Override // l94
-    public final void f(n94 n94Var) {
-        this.a = n94Var;
-        this.b = n94Var.c0(0, 1);
-        n94Var.B();
-    }
-
-    @Override // l94
-    public final l94 a() {
-        return this;
-    }
-
-    @Override // l94
-    public final void release() {
+    @Override // v1d
+    public final void c(int i, long j) {
+        z1d z1dVar = new z1d(this.c, 1, i, j);
+        this.a.f0(z1dVar);
+        jq4 jq4Var = this.d;
+        c7c c7cVar = this.b;
+        c7cVar.g(jq4Var);
+        c7cVar.d(z1dVar.e);
     }
 }

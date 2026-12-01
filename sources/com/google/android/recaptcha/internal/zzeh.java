@@ -3,18 +3,18 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class zzeh {
     private final Application zza;
     private final hn7 zzb = new jn7();
     private zzeq zzc;
-    private final k56 zzd;
+    private final j56 zzd;
 
     public zzeh(Application application) {
         this.zza = application;
         int i = zzby.zza;
-        this.zzd = xxe.b(zzef.zza);
+        this.zzd = yxe.b(zzef.zza);
         zzdp.zza(application);
     }
 
@@ -73,7 +73,7 @@ public final class zzeh {
                     i = zzeaVar2.zzg;
                     zy2Var = zy2.a;
                     if (i != 0) {
-                        l3f.b(obj);
+                        m3f.b(obj);
                         hn7 hn7Var = this.zzb;
                         str2 = str;
                         zzeaVar2.zza = str2;
@@ -92,12 +92,12 @@ public final class zzeh {
                     }
                     if (i != 1) {
                         if (i != 2) {
-                            qmb.g("call to 'resume' before 'invoke' with coroutine");
+                            rmb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         obj3 = (hn7) zzeaVar2.zza;
                         try {
-                            l3f.b(obj);
+                            m3f.b(obj);
                             zzeq zzeqVar = (zzeq) obj;
                             ((jn7) obj3).f(null);
                             return zzeqVar;
@@ -111,15 +111,15 @@ public final class zzeh {
                     Object obj4 = (hn7) zzeaVar2.zzc;
                     zzdq zzdqVar3 = zzeaVar2.zzh;
                     String str3 = (String) zzeaVar2.zza;
-                    l3f.b(obj);
+                    m3f.b(obj);
                     obj2 = obj4;
                     zzdqVar2 = zzdqVar3;
                     str2 = str3;
                     j2 = j3;
-                    if (!vu5.a(zzdqVar2, zzdq.zza)) {
+                    if (!uu5.a(zzdqVar2, zzdq.zza)) {
                         i3 = 3;
                     } else {
-                        if (!vu5.a(zzdqVar2, zzdq.zzb)) {
+                        if (!uu5.a(zzdqVar2, zzdq.zzb)) {
                             i2 = 2;
                             zzed zzedVar = new zzed(this, str2, null, zzdqVar2, j2, null);
                             zzeaVar2.zza = obj2;
@@ -151,7 +151,7 @@ public final class zzeh {
                     return zy2Var;
                 }
             }
-            if (!vu5.a(zzdqVar2, zzdq.zza)) {
+            if (!uu5.a(zzdqVar2, zzdq.zza)) {
             }
             i2 = i3;
             zzed zzedVar22 = new zzed(this, str2, null, zzdqVar2, j2, null);

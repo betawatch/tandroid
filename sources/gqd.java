@@ -1,55 +1,37 @@
 // default package
 
 import java.util.Iterator;
-import java.util.Set;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class gqd extends xod implements Set, j$.util.Set {
-    public transient opd b;
+public final class gqd extends nnd {
+    public final transient qqd h;
+    public final transient kqd n;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public gqd(qqd qqdVar, kqd kqdVar) {
+        super((byte) 1);
+        this.h = qqdVar;
+        this.n = kqdVar;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
     }
 
-    @Override // xod
-    public opd k() {
-        opd opdVar = this.b;
-        if (opdVar != null) {
-            return opdVar;
-        }
-        opd n = n();
-        this.b = n;
-        return n;
+    @Override // jjd
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
-    public opd n() {
-        Object[] array = toArray(xod.a);
-        cpd cpdVar = opd.b;
-        return opd.o(array.length, array);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

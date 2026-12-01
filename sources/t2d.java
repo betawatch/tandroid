@@ -1,74 +1,110 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public abstract class t2d extends Drawable {
-    private final Path a = new Path();
-    public final Paint b;
-    public final lm c;
+public final class t2d implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ViewGroup b;
 
-    public t2d() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.c = new lm(new kpc(this, (byte) 24), 350L, q53.h, 0);
+    public /* synthetic */ t2d(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float d = this.c.d(true);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        float f = 0.57f * width;
-        this.a.rewind();
-        float f2 = f / 2.0f;
-        this.a.moveTo(centerX - gl.S1(f2, (-f) / 2.0f, d), centerY);
-        float f3 = f2 + centerX;
-        this.a.lineTo(f3, centerY);
-        float f4 = f3 - (0.27f * width);
-        float f5 = (0.54f * width) / 2.0f;
-        this.a.moveTo(f4, centerY - f5);
-        this.a.lineTo(f3, centerY);
-        this.a.lineTo(f4, f5 + centerY);
-        canvas.save();
-        float M = gl.M(2.0f);
-        Paint paint = this.b;
-        paint.setStrokeWidth(M);
-        canvas.translate(0.0f, (-width) * 0.1f * d);
-        canvas.rotate(d * 90.0f, centerX, centerY);
-        canvas.drawPath(this.a, paint);
-        canvas.restore();
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                vt vtVar = (vt) this.b;
+                gl.Q3(vtVar.K, editable.length() > 0 && vtVar.U, true);
+                String obj = editable.toString();
+                o oVar = vtVar.C0;
+                String lowerCase = obj.toLowerCase();
+                li7 li7Var = oVar.X0;
+                if (li7Var != null) {
+                    gl.r(li7Var);
+                    oVar.X0 = null;
+                }
+                byte b = 7;
+                if (!TextUtils.isEmpty(lowerCase)) {
+                    int i = oVar.Y0 + 1;
+                    oVar.Y0 = i;
+                    if (!oVar.v0[0].e()) {
+                        li7 li7Var2 = new li7((Object) oVar, (Object) lowerCase, i, (byte) 3);
+                        oVar.X0 = li7Var2;
+                        gl.e3(li7Var2, 400L);
+                        break;
+                    } else {
+                        oVar.b0(true);
+                        if (oVar.v0[0].getWebView() != null) {
+                            yv0 webView = oVar.v0[0].getWebView();
+                            webView.J = new ws(oVar, b);
+                            webView.findAllAsync(lowerCase);
+                            oVar.f0();
+                            break;
+                        }
+                    }
+                } else {
+                    oVar.F.clear();
+                    oVar.G = lowerCase;
+                    oVar.v0[0].c.E.clear();
+                    oVar.b0(false);
+                    boolean e = oVar.v0[0].e();
+                    m[] mVarArr = oVar.v0;
+                    if (!e) {
+                        mVarArr[0].b.l1();
+                        oVar.U(0);
+                    } else if (mVarArr[0].getWebView() != null) {
+                        yv0 webView2 = oVar.v0[0].getWebView();
+                        webView2.J = new ws(oVar, b);
+                        webView2.findAllAsync("");
+                        oVar.f0();
+                    }
+                    oVar.Y0 = -1;
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                ak6 ak6Var = (ak6) this.b;
+                nj6 nj6Var = ak6Var.u0;
+                if (ak6Var.t0) {
+                    ak6Var.removeCallbacks(nj6Var);
+                    nj6Var.run();
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    private final void a(Editable editable) {
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

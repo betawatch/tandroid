@@ -1,20 +1,59 @@
 // default package
 
-import android.util.FloatProperty;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class gf8 extends FloatProperty {
-    public gf8() {
-        super("progress");
+public final class gf8 implements tc8 {
+    public final /* synthetic */ PhotoViewer a;
+
+    public /* synthetic */ gf8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        return Float.valueOf(((wh8) obj).a);
+    public final void a() {
+        scb scbVar;
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.p7 == null) {
+            return;
+        }
+        skc skcVar = photoViewer.l7;
+        boolean z = false;
+        boolean z2 = (skcVar == null || (scbVar = skcVar.b) == null || scbVar.f == null) ? false : true;
+        if (z2 && skcVar.d) {
+            z = true;
+        }
+        photoViewer.p0.Q(or7.J1, z2);
+        photoViewer.q7.a(z, true);
+        photoViewer.p7.setSubtext(ue6.M0(z ? 2131743231 : 2131743232, null));
     }
 
-    public final void setValue(Object obj, float f) {
-        ((wh8) obj).b(f);
+    public final void b(boolean z) {
+        boolean z2 = !z;
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.a;
+        if (photoViewer.W0.isClickable() != z2) {
+            photoViewer.W0.setClickable(z2);
+            photoViewer.W0.setVisibility(0);
+            photoViewer.W0.clearAnimation();
+            photoViewer.W0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(q53.f).setDuration(150L).withEndAction(new b88((byte) 1, (Object) photoViewer, z2));
+        }
+    }
+
+    public final void c() {
+        PhotoViewer photoViewer = this.a;
+        rkc rkcVar = photoViewer.G2;
+        if (rkcVar == null) {
+            return;
+        }
+        rkcVar.o0((long) (rkcVar.U() * photoViewer.C8));
+        photoViewer.G2.f0();
+        photoViewer.Y7.setProgress(photoViewer.C8);
+        photoViewer.m();
+        f58 f58Var = new f58(this, (byte) 20);
+        photoViewer.I2 = f58Var;
+        gl.e3(f58Var, 860L);
     }
 }

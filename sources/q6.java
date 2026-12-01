@@ -3,7 +3,7 @@
 import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class q6 {
     public r6 a;
@@ -13,7 +13,7 @@ public final class q6 {
     public int e;
     public Drawable f;
     public int g;
-    public ysb h;
+    public atb h;
     public float i;
     public Boolean j;
     public Boolean k;
@@ -66,7 +66,7 @@ public final class q6 {
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    ((shc) obj).a(this.m);
+                    ((vhc) obj).a(this.m);
                 }
                 this.n = null;
             }

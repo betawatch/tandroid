@@ -4,7 +4,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class gna implements tx2 {
     public final /* synthetic */ TLRPC.TL_messageMediaPoll a;
@@ -40,7 +40,7 @@ public final class gna implements tx2 {
     }
 
     @Override // tx2
-    public final ix5 J(ViewGroup viewGroup) {
+    public final hx5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -53,7 +53,7 @@ public final class gna implements tx2 {
     public final void N() {
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(this.b);
-        nca.B(this.d.a).v0(this.c.getMessageObject(), arrayList, null);
+        oca.B(this.d.a).v0(this.c.getMessageObject(), arrayList, null);
     }
 
     @Override // tx2
@@ -66,11 +66,11 @@ public final class gna implements tx2 {
         TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
         tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
         tL_inputStickerSetID.id = inputStickerSet.id;
-        t9b t9bVar = new t9b(nnaVar.s.getContext(), nnaVar.s.y1, tL_inputStickerSetID, null, null, lnaVar.b);
-        t9bVar.g0 = true;
-        t9bVar.h = true;
-        t9bVar.Y1 = z;
-        t9bVar.show();
+        u9b u9bVar = new u9b(nnaVar.s.getContext(), nnaVar.s.y1, tL_inputStickerSetID, null, null, lnaVar.b);
+        u9bVar.g0 = true;
+        u9bVar.h = true;
+        u9bVar.Y1 = z;
+        u9bVar.show();
     }
 
     @Override // tx2
@@ -145,7 +145,7 @@ public final class gna implements tx2 {
 
     @Override // tx2
     public final void p() {
-        nca.B(this.d.a).v0(this.c.getMessageObject(), null, null);
+        oca.B(this.d.a).v0(this.c.getMessageObject(), null, null);
     }
 
     @Override // tx2
@@ -154,13 +154,21 @@ public final class gna implements tx2 {
     }
 
     @Override // tx2
-    public final a87 x() {
+    public final z77 x() {
         return this.c.getMessageObject();
     }
 
     @Override // tx2
     public final boolean y() {
         return false;
+    }
+
+    @Override // tx2
+    public final void P() {
+    }
+
+    @Override // tx2
+    public final void q() {
     }
 
     @Override // tx2
@@ -172,11 +180,7 @@ public final class gna implements tx2 {
     }
 
     @Override // tx2
-    public final void K(gca gcaVar) {
-    }
-
-    @Override // tx2
-    public final void P() {
+    public final void K(hca hcaVar) {
     }
 
     @Override // tx2
@@ -193,10 +197,6 @@ public final class gna implements tx2 {
 
     @Override // tx2
     public final void o(TLRPC.Document document) {
-    }
-
-    @Override // tx2
-    public final void q() {
     }
 
     @Override // tx2

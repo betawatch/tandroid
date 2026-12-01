@@ -25,31 +25,31 @@ import java.util.zip.GZIPOutputStream;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ok4 {
     public static final Pattern d = Pattern.compile("[0-9]+s");
     public static final Charset e = Charset.forName("UTF-8");
     public final Context a;
-    public final n19 b;
+    public final o19 b;
     public final ge1 c;
 
-    public ok4(Context context, n19 n19Var) {
+    public ok4(Context context, o19 o19Var) {
         this.a = context;
-        this.b = n19Var;
+        this.b = o19Var;
         ge1 ge1Var = new ge1();
-        mge mgeVar = mge.E;
-        if (mgeVar == null) {
-            Pattern pattern = whc.b;
-            mgeVar = new mge();
-            mge.E = mgeVar;
+        nge ngeVar = nge.E;
+        if (ngeVar == null) {
+            Pattern pattern = zhc.b;
+            ngeVar = new nge();
+            nge.E = ngeVar;
         }
-        whc whcVar = whc.c;
-        if (whcVar == null) {
-            whcVar = new whc(mgeVar);
-            whc.c = whcVar;
+        zhc zhcVar = zhc.c;
+        if (zhcVar == null) {
+            zhcVar = new zhc(ngeVar);
+            zhc.c = zhcVar;
         }
-        ge1Var.c = whcVar;
+        ge1Var.c = zhcVar;
         this.c = ge1Var;
     }
 
@@ -98,7 +98,7 @@ public final class ok4 {
     }
 
     public static long d(String str) {
-        w1f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
+        x1f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
         if (str == null || str.length() == 0) {
             return 0L;
         }
@@ -138,7 +138,7 @@ public final class ok4 {
                     }
                 }
                 if (b != 1) {
-                    qmb.g("Missing required properties: tokenExpirationTimestamp");
+                    rmb.g("Missing required properties: tokenExpirationTimestamp");
                     return null;
                 }
                 cb0Var = new cb0(str, j, 0);
@@ -177,7 +177,7 @@ public final class ok4 {
         if (b == 1) {
             return new cb0(str, j, 1);
         }
-        qmb.g("Missing required properties: tokenExpirationTimestamp");
+        rmb.g("Missing required properties: tokenExpirationTimestamp");
         return null;
     }
 
@@ -190,7 +190,7 @@ public final class ok4 {
             jSONObject.put("sdkVersion", "a:19.1.2");
             i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
         } catch (JSONException e2) {
-            vka.k(e2);
+            wka.k(e2);
         }
     }
 
@@ -202,14 +202,14 @@ public final class ok4 {
             jSONObject2.put("installation", jSONObject);
             i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
         } catch (JSONException e2) {
-            vka.k(e2);
+            wka.k(e2);
         }
     }
 
     public static void i(HttpURLConnection httpURLConnection, byte[] bArr) {
         OutputStream outputStream = httpURLConnection.getOutputStream();
         if (outputStream == null) {
-            et3.d("Cannot send request to FIS servers. No OutputStream available.");
+            dt3.e("Cannot send request to FIS servers. No OutputStream available.");
             return;
         }
         GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(outputStream);
@@ -245,10 +245,10 @@ public final class ok4 {
             httpURLConnection.addRequestProperty("Cache-Control", "no-cache");
             Context context = this.a;
             httpURLConnection.addRequestProperty("X-Android-Package", context.getPackageName());
-            ri5 ri5Var = (ri5) this.b.get();
-            if (ri5Var != null) {
+            qi5 qi5Var = (qi5) this.b.get();
+            if (qi5Var != null) {
                 try {
-                    httpURLConnection.addRequestProperty("x-firebase-client", (String) Tasks.await(((nc3) ri5Var).b()));
+                    httpURLConnection.addRequestProperty("x-firebase-client", (String) Tasks.await(((nc3) qi5Var).b()));
                 } catch (InterruptedException e2) {
                     Thread.currentThread().interrupt();
                     Log.w("ContentValues", "Failed to get heartbeats header", e2);
@@ -258,7 +258,7 @@ public final class ok4 {
             }
             String str2 = null;
             try {
-                b = a9d.a(context).b(64, context.getPackageName());
+                b = b9d.a(context).b(64, context.getPackageName());
                 signatureArr = b.signatures;
             } catch (PackageManager.NameNotFoundException e4) {
                 Log.e("ContentValues", "No such package: " + context.getPackageName(), e4);
@@ -287,7 +287,7 @@ public final class ok4 {
                         int length = bArr.length;
                         StringBuilder sb = new StringBuilder(length << 1);
                         for (int i2 = 0; i2 < length; i2++) {
-                            char[] cArr = pkd.a;
+                            char[] cArr = qkd.a;
                             sb.append(cArr[(bArr[i2] & 240) >>> 4]);
                             sb.append(cArr[bArr[i2] & 15]);
                         }

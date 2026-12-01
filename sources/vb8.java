@@ -1,18 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class vb8 extends d6 {
-    public final /* synthetic */ ac8 a;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
 
-    public vb8(ac8 ac8Var) {
-        this.a = ac8Var;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class vb8 extends a {
+    public final /* synthetic */ bc8 I1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vb8(bc8 bc8Var, Activity activity) {
+        super(activity, null);
+        this.I1 = bc8Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.dismiss();
-        }
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        this.I1.b.invalidate();
     }
 }

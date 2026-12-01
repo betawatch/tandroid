@@ -1,17 +1,147 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class vwb {
-    public long a;
+public final class vwb implements bx6, ax6 {
+    public final bx6 a;
     public final long b;
+    public ax6 c;
 
-    public vwb(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+    public vwb(bx6 bx6Var, long j) {
+        this.a = bx6Var;
+        this.b = j;
     }
 
-    public final String toString() {
-        return "Entry{count=" + this.a + ", delta=" + this.b + '}';
+    @Override // ax6
+    public final void a(bx6 bx6Var) {
+        ax6 ax6Var = this.c;
+        ax6Var.getClass();
+        ax6Var.a(this);
+    }
+
+    @Override // bx6
+    public final long c(k84[] k84VarArr, boolean[] zArr, ux9[] ux9VarArr, boolean[] zArr2, long j) {
+        ux9[] ux9VarArr2 = new ux9[ux9VarArr.length];
+        int i = 0;
+        while (true) {
+            ux9 ux9Var = null;
+            if (i >= ux9VarArr.length) {
+                break;
+            }
+            uwb uwbVar = (uwb) ux9VarArr[i];
+            if (uwbVar != null) {
+                ux9Var = uwbVar.a;
+            }
+            ux9VarArr2[i] = ux9Var;
+            i++;
+        }
+        bx6 bx6Var = this.a;
+        long j2 = this.b;
+        long c = bx6Var.c(k84VarArr, zArr, ux9VarArr2, zArr2, j - j2);
+        for (int i2 = 0; i2 < ux9VarArr.length; i2++) {
+            ux9 ux9Var2 = ux9VarArr2[i2];
+            if (ux9Var2 == null) {
+                ux9VarArr[i2] = null;
+            } else {
+                ux9 ux9Var3 = ux9VarArr[i2];
+                if (ux9Var3 == null || ((uwb) ux9Var3).a != ux9Var2) {
+                    ux9VarArr[i2] = new uwb(ux9Var2, j2);
+                }
+            }
+        }
+        return c + j2;
+    }
+
+    @Override // bx6
+    public final void d() {
+        String str = mhc.a;
+        this.a.d();
+    }
+
+    @Override // gda
+    public final long e() {
+        long e = this.a.e();
+        if (e == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return e + this.b;
+    }
+
+    @Override // gda
+    public final boolean f() {
+        return this.a.f();
+    }
+
+    @Override // bx6
+    public final long h(long j, v3a v3aVar) {
+        long j2 = this.b;
+        return this.a.h(j - j2, v3aVar) + j2;
+    }
+
+    @Override // bx6
+    public final void j() {
+        this.a.j();
+    }
+
+    @Override // bx6
+    public final long k(long j) {
+        long j2 = this.b;
+        return this.a.k(j - j2) + j2;
+    }
+
+    @Override // bx6
+    public final void l(long j) {
+        this.a.l(j - this.b);
+    }
+
+    @Override // bx6
+    public final long n() {
+        long n = this.a.n();
+        if (n == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        return n + this.b;
+    }
+
+    @Override // bx6
+    public final void o(ax6 ax6Var, long j) {
+        this.c = ax6Var;
+        this.a.o(this, j - this.b);
+    }
+
+    @Override // bx6
+    public final z6c q() {
+        return this.a.q();
+    }
+
+    @Override // gda
+    public final boolean r(ce6 ce6Var) {
+        be6 be6Var = new be6();
+        long j = ce6Var.a;
+        be6Var.b = ce6Var.b;
+        be6Var.c = ce6Var.c;
+        be6Var.a = j - this.b;
+        return this.a.r(new ce6(be6Var));
+    }
+
+    @Override // gda
+    public final long s() {
+        long s = this.a.s();
+        if (s == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
+        }
+        return s + this.b;
+    }
+
+    @Override // gda
+    public final void t(long j) {
+        this.a.t(j - this.b);
+    }
+
+    @Override // fda
+    public final void z(gda gdaVar) {
+        ax6 ax6Var = this.c;
+        ax6Var.getClass();
+        ax6Var.z(this);
     }
 }

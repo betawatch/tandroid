@@ -2,430 +2,500 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class v97 extends vra {
-    public final int[] m0;
-    public final int[] n0;
-    public int o0;
-    public final int[] p0;
-    public final vn3 q0;
-    public final Paint r0;
-    public final /* synthetic */ ysb s0;
-    public final /* synthetic */ aa7 t0;
+public final class v97 extends ub9 {
+    public final ArrayList f3;
+    public final lm g3;
+    public final lm h3;
+    public final un3 i3;
+    public final /* synthetic */ z97 j3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v97(aa7 aa7Var, Context context, ysb ysbVar) {
-        super(context, null);
-        this.t0 = aa7Var;
-        this.s0 = ysbVar;
-        this.m0 = new int[2];
-        this.n0 = new int[2];
-        this.o0 = 0;
-        this.p0 = new int[2];
-        this.q0 = new vn3((byte) 8);
-        q53 q53Var = q53.f;
-        this.r0 = new Paint(1);
+    public v97(z97 z97Var, Context context, atb atbVar) {
+        super(context, atbVar);
+        this.j3 = z97Var;
+        this.f3 = new ArrayList(10);
+        q53 q53Var = q53.h;
+        this.g3 = new lm(this, 0L, 360L, q53Var);
+        this.h3 = new lm(this, 0L, 360L, q53Var);
+        this.i3 = new un3((byte) 8);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r10v1 */
-    /* JADX WARN: Type inference failed for: r10v2, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r10v5 */
-    @Override // vra, android.view.ViewGroup, android.view.View
+    /* JADX WARN: Code restructure failed: missing block: B:186:0x038a, code lost:
+    
+        if (r2.d.size() != 1) goto L157;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x010f  */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x016e  */
+    /* JADX WARN: Removed duplicated region for block: B:78:0x017d  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0186  */
+    /* JADX WARN: Type inference failed for: r9v10, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r9v25 */
+    /* JADX WARN: Type inference failed for: r9v31 */
+    @Override // ub9, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void dispatchDraw(Canvas canvas) {
-        final Canvas canvas2;
-        ?? r10;
-        int[] iArr;
-        char c;
-        yc2 yc2Var;
-        float textX;
-        float textY;
-        char c2;
-        TextPaint textPaint;
-        float f;
-        float height;
-        float f2;
-        float f3;
-        float f4;
-        final float f5;
+        ArrayList arrayList;
         int i;
-        char c3;
-        float f6;
-        aa7 aa7Var = this.t0;
-        int[] iArr2 = aa7Var.r0;
-        Paint paint = aa7Var.T;
-        float[] fArr = aa7Var.s0;
-        Rect rect = aa7Var.y0;
-        w97 w97Var = aa7Var.K;
-        if (aa7Var.w && (yc2Var = aa7Var.Q) != null && yc2Var.getCurrentPosition() == null) {
-            if (aa7Var.x) {
-                iy1 iy1Var = aa7Var.S;
-                if (iy1Var != null) {
-                    iy1Var.setAlpha(0.0f);
-                } else {
-                    wj4 wj4Var = aa7Var.m0;
-                    if (wj4Var != null) {
-                        wj4Var.I(true);
-                    }
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        u77 currentMessagesGroup;
+        int i2;
+        float f;
+        ArrayList arrayList4;
+        u77 u77Var;
+        v97 v97Var;
+        v97 v97Var2;
+        ArrayList arrayList5;
+        z97 z97Var;
+        int i3;
+        u77 currentMessagesGroup2;
+        int x;
+        int x2;
+        int y;
+        int y2;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        u77 currentMessagesGroup3;
+        z97 z97Var2 = this.j3;
+        u97 u97Var = z97Var2.G;
+        int measuredHeight = u97Var.getMeasuredHeight();
+        v97 v97Var3 = z97Var2.K;
+        int childCount = v97Var3.getChildCount();
+        boolean z = false;
+        for (int i8 = 0; i8 < childCount; i8++) {
+            View childAt = v97Var3.getChildAt(i8);
+            if (childAt instanceof yc2) {
+                yc2 yc2Var = (yc2) childAt;
+                RectF rectF = eoc.h;
+                eoc.c(yc2Var, u97Var, rectF);
+                float f2 = rectF.top;
+                int i9 = (int) f2;
+                childAt.getMeasuredHeight();
+                int i10 = i9 >= 0 ? 0 : -i9;
+                int measuredHeight2 = childAt.getMeasuredHeight();
+                if (measuredHeight2 > measuredHeight) {
+                    measuredHeight2 = i10 + measuredHeight;
                 }
-                aa7Var.x = false;
+                yc2Var.D3(i10, measuredHeight2 - i10, measuredHeight, f2, f2, u97Var.getMeasuredWidth(), u97Var.getMeasuredHeight(), 0, 0, 0);
             }
-            if (aa7Var.Q.getMessageObject() == null || aa7Var.Q.getMessageObject().D != 15) {
-                textX = aa7Var.Q.getTextX();
-                textY = aa7Var.Q.getTextY();
-            } else {
-                textX = aa7Var.Q.getPhotoImage().L0;
-                textY = aa7Var.Q.getPhotoImage().M0;
+        }
+        boolean z2 = true;
+        canvas.saveLayerAlpha(0.0f, getScrollY() + 1, getWidth(), (getHeight() + getScrollY()) - 1, or7.d4, 31);
+        Canvas canvas2 = canvas;
+        canvas2.save();
+        int childCount2 = getChildCount();
+        u77 u77Var2 = null;
+        for (int i11 = 0; i11 < childCount2; i11++) {
+            View childAt2 = getChildAt(i11);
+            if ((childAt2 instanceof yc2) && ((currentMessagesGroup3 = ((yc2) childAt2).getCurrentMessagesGroup()) == null || currentMessagesGroup3 != u77Var2)) {
+                u77Var2 = currentMessagesGroup3;
             }
-            float x = aa7Var.Q.getX() + w97Var.getX() + textX;
-            float y = aa7Var.Q.getY() + w97Var.getY() + textY;
-            float f7 = textX;
-            if (aa7Var.Q.getMessageObject() != null) {
-                a87 messageObject = aa7Var.Q.getMessageObject();
-                c2 = 3;
-                if (messageObject.P1 >= 1 && messageObject.k != null && !messageObject.u2()) {
-                    int i2 = messageObject.P1;
-                    int i3 = messageObject.Q1;
-                    boolean z = i2 == i3;
-                    switch (Math.max(i2, i3)) {
-                        case 0:
-                        case 1:
-                        case 2:
-                            TextPaint[] textPaintArr = ctb.y2;
-                            if (!z) {
-                                textPaint = textPaintArr[2];
-                                break;
-                            } else {
-                                textPaint = textPaintArr[0];
-                                break;
+        }
+        int i12 = 0;
+        while (true) {
+            arrayList = this.f3;
+            int i13 = 2;
+            i = 3;
+            if (i12 >= 3) {
+                break;
+            }
+            arrayList.clear();
+            if (i12 != 2 || v97Var3.W1) {
+                int i14 = z ? 1 : 0;
+                ?? r9 = z;
+                while (i14 < childCount2) {
+                    View childAt3 = v97Var3.getChildAt(i14);
+                    if (childAt3 instanceof yc2) {
+                        yc2 yc2Var2 = (yc2) childAt3;
+                        if (childAt3.getY() <= v97Var3.getHeight() && childAt3.getY() + childAt3.getHeight() >= 0.0f && (currentMessagesGroup2 = yc2Var2.getCurrentMessagesGroup()) != null) {
+                            t77 t77Var = currentMessagesGroup2.m;
+                            if ((i12 != 0 || currentMessagesGroup2.d.size() != z2) && ((i12 != z2 || t77Var.i) && ((i12 != 0 || !yc2Var2.getMessageObject().Z) && (i12 != z2 || yc2Var2.getMessageObject().Z)))) {
+                                boolean z3 = yc2Var2.Ma;
+                                if (i12 == i13) {
+                                    if (!z3) {
+                                    }
+                                    if (!arrayList.contains(currentMessagesGroup2)) {
+                                        t77Var.a = r9;
+                                        t77Var.b = r9;
+                                        t77Var.c = r9;
+                                        t77Var.d = r9;
+                                        t77Var.l = r9;
+                                        t77Var.k = r9;
+                                        t77Var.m = yc2Var2;
+                                        arrayList.add(currentMessagesGroup2);
+                                    }
+                                    t77Var.k = yc2Var2.L2();
+                                    t77Var.l = yc2Var2.K2();
+                                    x = (int) (yc2Var2.getX() + yc2Var2.getBackgroundDrawableLeft());
+                                    x2 = (int) (yc2Var2.getX() + yc2Var2.getBackgroundDrawableRight());
+                                    y = (int) (yc2Var2.getY() + yc2Var2.getPaddingTop() + yc2Var2.getBackgroundDrawableTop());
+                                    y2 = (int) (yc2Var2.getY() + yc2Var2.getPaddingTop() + yc2Var2.getBackgroundDrawableBottom());
+                                    if ((yc2Var2.getCurrentPosition().l & 4) == 0) {
+                                        y -= gl.M(10.0f);
+                                    }
+                                    if ((yc2Var2.getCurrentPosition().l & 8) == 0) {
+                                        y2 += gl.M(10.0f);
+                                    }
+                                    if (yc2Var2.Ma) {
+                                        t77Var.m = yc2Var2;
+                                    }
+                                    i4 = t77Var.b;
+                                    if (i4 != 0 || y < i4) {
+                                        t77Var.b = y;
+                                    }
+                                    i5 = t77Var.d;
+                                    if (i5 != 0 || y2 > i5) {
+                                        t77Var.d = y2;
+                                    }
+                                    i6 = t77Var.a;
+                                    if (i6 != 0 || x < i6) {
+                                        t77Var.a = x;
+                                    }
+                                    i7 = t77Var.c;
+                                    if (i7 != 0 || x2 > i7) {
+                                        t77Var.c = x2;
+                                    }
+                                } else {
+                                    if (z3) {
+                                    }
+                                    if (!arrayList.contains(currentMessagesGroup2)) {
+                                    }
+                                    t77Var.k = yc2Var2.L2();
+                                    t77Var.l = yc2Var2.K2();
+                                    x = (int) (yc2Var2.getX() + yc2Var2.getBackgroundDrawableLeft());
+                                    x2 = (int) (yc2Var2.getX() + yc2Var2.getBackgroundDrawableRight());
+                                    y = (int) (yc2Var2.getY() + yc2Var2.getPaddingTop() + yc2Var2.getBackgroundDrawableTop());
+                                    y2 = (int) (yc2Var2.getY() + yc2Var2.getPaddingTop() + yc2Var2.getBackgroundDrawableBottom());
+                                    if ((yc2Var2.getCurrentPosition().l & 4) == 0) {
+                                    }
+                                    if ((yc2Var2.getCurrentPosition().l & 8) == 0) {
+                                    }
+                                    if (yc2Var2.Ma) {
+                                    }
+                                    i4 = t77Var.b;
+                                    if (i4 != 0) {
+                                    }
+                                    t77Var.b = y;
+                                    i5 = t77Var.d;
+                                    if (i5 != 0) {
+                                    }
+                                    t77Var.d = y2;
+                                    i6 = t77Var.a;
+                                    if (i6 != 0) {
+                                    }
+                                    t77Var.a = x;
+                                    i7 = t77Var.c;
+                                    if (i7 != 0) {
+                                    }
+                                    t77Var.c = x2;
+                                }
                             }
-                        case 3:
-                            TextPaint[] textPaintArr2 = ctb.y2;
-                            if (!z) {
-                                textPaint = textPaintArr2[3];
-                                break;
-                            } else {
-                                textPaint = textPaintArr2[1];
-                                break;
-                            }
-                        case 4:
-                            TextPaint[] textPaintArr3 = ctb.y2;
-                            if (!z) {
-                                textPaint = textPaintArr3[4];
-                                break;
-                            } else {
-                                textPaint = textPaintArr3[2];
-                                break;
-                            }
-                        case 5:
-                            TextPaint[] textPaintArr4 = ctb.y2;
-                            if (!z) {
-                                textPaint = textPaintArr4[5];
-                                break;
-                            } else {
-                                textPaint = textPaintArr4[3];
-                                break;
-                            }
-                        case 6:
-                            TextPaint[] textPaintArr5 = ctb.y2;
-                            if (!z) {
-                                textPaint = textPaintArr5[5];
-                                break;
-                            } else {
-                                textPaint = textPaintArr5[4];
-                                break;
-                            }
-                        default:
-                            textPaint = ctb.y2[5];
-                            break;
+                        }
                     }
-                } else {
-                    textPaint = ctb.o2;
+                    i14++;
+                    i13 = 2;
+                    r9 = 0;
                 }
-            } else {
-                c2 = 3;
-                textPaint = ctb.o2;
-            }
-            float textSize = textPaint.getTextSize();
-            iy1 iy1Var2 = aa7Var.S;
-            if (iy1Var2 != null) {
-                int[] iArr3 = this.m0;
-                iy1Var2.getLocationOnScreen(iArr3);
-                float paddingLeft = aa7Var.S.getPaddingLeft() + iArr3[0];
-                float paddingTop = (aa7Var.S.getPaddingTop() + iArr3[1]) - aa7Var.S.getScrollY();
-                float textSize2 = aa7Var.S.getTextSize();
-                int i4 = iArr3[1];
-                float f8 = i4;
-                height = aa7Var.S.getMeasuredHeight() + i4;
-                float S1 = gl.S1(paddingLeft, x, aa7Var.E);
-                float S12 = gl.S1(paddingTop, y, aa7Var.E);
-                float S13 = gl.S1(textSize2, textSize, aa7Var.E);
-                f = textY;
-                f3 = S12;
-                f4 = f8;
-                f5 = S13;
-                f2 = S1;
-            } else {
-                wj4 wj4Var2 = aa7Var.m0;
-                if (wj4Var2 != null) {
-                    float[] fArr2 = (float[]) wj4Var2.b;
-                    if (((boolean[]) wj4Var2.c)[0] && wj4Var2.a) {
-                        f = textY;
-                        i = 4;
+                int i15 = 0;
+                ArrayList arrayList6 = arrayList;
+                while (i15 < arrayList6.size()) {
+                    u77 u77Var3 = (u77) arrayList6.get(i15);
+                    if (u77Var3 == null) {
+                        arrayList5 = arrayList6;
+                        v97Var2 = v97Var3;
+                        z97Var = z97Var2;
+                        i3 = i15;
                     } else {
-                        rsc rscVar = (rsc) ((px) wj4Var2.d).d;
-                        rscVar.getLocationOnScreen(rscVar.I3);
-                        int[] iArr4 = rscVar.I3;
-                        f = textY;
-                        fArr2[0] = iArr4[0] + rscVar.e3;
-                        float f9 = iArr4[1];
-                        fArr2[1] = rscVar.f3 + f9;
-                        RectF rectF = rscVar.j0;
-                        fArr2[2] = rectF.top + f9;
-                        fArr2[c2] = f9 + rectF.bottom;
-                        wj4Var2.a = true;
-                        i = 4;
-                    }
-                    System.arraycopy(fArr2, 0, fArr, 0, i);
-                    float textSize3 = ((rsc) ((px) aa7Var.m0.d).d).d.getTextSize();
-                    f4 = fArr[2];
-                    float f10 = fArr[c2];
-                    float S14 = gl.S1(fArr[0], x, aa7Var.E);
-                    float S15 = gl.S1(fArr[1], y, aa7Var.E);
-                    height = f10;
-                    f2 = S14;
-                    f3 = S15;
-                    f5 = gl.S1(textSize3, textSize, aa7Var.E);
-                } else {
-                    f = textY;
-                    height = getHeight();
-                    f2 = x;
-                    f3 = y;
-                    f4 = 0.0f;
-                    f5 = textSize;
-                }
-            }
-            float f11 = aa7Var.E;
-            if (aa7Var.v0 != null) {
-                f4 = aa7Var.w0;
-            }
-            float S16 = gl.S1(f4, ((1.0f - w97Var.getScaleY()) * w97Var.getHeight()) + w97Var.getY(), aa7Var.E);
-            float S17 = gl.S1(0.0f, w97Var.canScrollVertically(-1) ? 1.0f : 0.0f, aa7Var.E);
-            if (aa7Var.v0 != null) {
-                height = aa7Var.x0;
-            }
-            float S18 = gl.S1(height, w97Var.getY() + w97Var.getHeight(), aa7Var.E);
-            float S19 = gl.S1(0.0f, w97Var.canScrollVertically(1) ? 1.0f : 0.0f, aa7Var.E);
-            iArr = iArr2;
-            float f12 = f;
-            canvas.saveLayerAlpha(0.0f, S16 + 1.0f, getWidth(), S18 - 1.0f, nr7.d4, 31);
-            if (aa7Var.S != null) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - f11) * 255.0f), 31);
-                canvas2.translate(f2, f3);
-                canvas2.translate((-aa7Var.S.getX()) - aa7Var.S.getPaddingLeft(), ((-aa7Var.S.getY()) - aa7Var.S.getPaddingTop()) + aa7Var.S.getScrollY());
-                float alpha = aa7Var.S.getAlpha();
-                aa7Var.S.setAlpha(1.0f);
-                if (aa7Var.E >= 0.001f) {
-                    f6 = alpha;
-                } else if (aa7Var.V != null) {
-                    canvas2.save();
-                    canvas2.translate(0.0f, aa7Var.S.getY());
-                    f6 = alpha;
-                    canvas2.saveLayerAlpha(aa7Var.S.getX() + aa7Var.S.getPaddingLeft(), 0.0f, ((aa7Var.S.getX() + aa7Var.S.getPaddingLeft()) + aa7Var.S.getWidth()) - aa7Var.S.getPaddingRight(), aa7Var.S.getHeight(), (int) mm9.e(aa7Var.E, 0.1f, 1.0f, 255.0f), 31);
-                    aa7Var.V.a(canvas2);
-                    canvas2.restore();
-                    canvas2.restore();
-                } else {
-                    f6 = alpha;
-                    paint.setColor(ctb.v0(ctb.Je, this.s0));
-                    paint.setAlpha((int) mm9.e(aa7Var.E, 0.1f, 1.0f, paint.getAlpha()));
-                    canvas2.drawRect(aa7Var.S.getPaddingLeft(), aa7Var.S.getY(), ((aa7Var.S.getX() + aa7Var.S.getPaddingLeft()) + aa7Var.S.getWidth()) - aa7Var.S.getPaddingRight(), aa7Var.S.getY() + aa7Var.S.getHeight(), paint);
-                }
-                c cVar = aa7Var.U;
-                if (cVar != null) {
-                    cVar.a(canvas2, new khc() { // from class: u97
-                        @Override // khc
-                        public final Object run() {
-                            Canvas canvas3 = canvas2;
-                            canvas3.save();
-                            aa7 aa7Var2 = v97.this.t0;
-                            canvas3.translate(aa7Var2.S.getX(), aa7Var2.S.getY() - aa7Var2.S.getScrollY());
-                            float textSize4 = f5 / aa7Var2.S.getTextSize();
-                            canvas3.scale(textSize4, textSize4, aa7Var2.S.getPaddingLeft(), aa7Var2.S.getPaddingTop());
-                            aa7Var2.S.draw(canvas3);
-                            canvas3.restore();
-                            return Boolean.TRUE;
+                        t77 t77Var2 = u77Var3.m;
+                        float U1 = t77Var2.m.U1(z2);
+                        float f3 = t77Var2.a + U1 + t77Var2.e;
+                        float f4 = t77Var2.b + t77Var2.f;
+                        float f5 = t77Var2.g + t77Var2.c + U1;
+                        float f6 = t77Var2.d + t77Var2.h;
+                        if (f4 < (-gl.M(20.0f))) {
+                            f4 = -gl.M(20.0f);
                         }
-                    });
-                }
-                aa7Var.S.setAlpha(f6);
-                canvas2.restore();
-            } else {
-                canvas2 = canvas;
-                if (aa7Var.m0 != null) {
-                    canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - f11) * 255.0f), 31);
-                    canvas2.translate(f2, f3);
-                    float textSize4 = f5 / ((rsc) ((px) aa7Var.m0.d).d).d.getTextSize();
-                    canvas2.scale(textSize4, textSize4);
-                    wj4 wj4Var3 = aa7Var.m0;
-                    if (!((boolean[]) wj4Var3.c)[0]) {
-                        rsc rscVar2 = (rsc) ((px) wj4Var3.d).d;
-                        StaticLayout staticLayout = rscVar2.Q0;
-                        TextPaint textPaint2 = rscVar2.d;
-                        if (staticLayout != null) {
-                            int alpha2 = textPaint2.getAlpha();
-                            textPaint2.setAlpha(nr7.d4);
-                            rscVar2.Q0.draw(canvas2);
-                            textPaint2.setAlpha(alpha2);
+                        if (f6 > gl.M(20.0f) + v97Var3.getMeasuredHeight()) {
+                            f6 = gl.M(20.0f) + v97Var3.getMeasuredHeight();
+                        }
+                        boolean z4 = (t77Var2.m.getScaleX() == 1.0f && t77Var2.m.getScaleY() == 1.0f) ? false : z2;
+                        if (z4) {
+                            canvas2.save();
+                            arrayList4 = arrayList6;
+                            u77Var = u77Var3;
+                            v97Var = v97Var3;
+                            canvas2.scale(t77Var2.m.getScaleX(), t77Var2.m.getScaleY(), pp1.z(f5, f3, 2.0f, f3), pp1.z(f6, f4, 2.0f, f4));
+                        } else {
+                            arrayList4 = arrayList6;
+                            u77Var = u77Var3;
+                            v97Var = v97Var3;
+                        }
+                        float f7 = f4;
+                        float f8 = f6;
+                        v97Var2 = v97Var;
+                        arrayList5 = arrayList4;
+                        z97Var = z97Var2;
+                        u77 u77Var4 = u77Var;
+                        i3 = i15;
+                        t77Var2.m.K0(canvas, (int) f3, (int) f4, (int) f5, (int) f6, t77Var2.k, t77Var2.l, false, 0);
+                        t77Var2.m = null;
+                        t77Var2.o = u77Var4.c;
+                        if (z4) {
+                            canvas.restore();
+                            for (int i16 = 0; i16 < childCount2; i16++) {
+                                View childAt4 = v97Var2.getChildAt(i16);
+                                if (childAt4 instanceof yc2) {
+                                    yc2 yc2Var3 = (yc2) childAt4;
+                                    if (yc2Var3.getCurrentMessagesGroup() == u77Var4) {
+                                        int left = yc2Var3.getLeft();
+                                        int top = yc2Var3.getTop();
+                                        childAt4.setPivotX(((f5 - f3) / 2.0f) + (f3 - left));
+                                        childAt4.setPivotY(((f8 - f7) / 2.0f) + (f7 - top));
+                                    }
+                                }
+                            }
                         }
                     }
-                    canvas2.restore();
+                    i15 = i3 + 1;
+                    canvas2 = canvas;
+                    v97Var3 = v97Var2;
+                    z97Var2 = z97Var;
+                    arrayList6 = arrayList5;
+                    z2 = true;
                 }
             }
-            r10 = 1;
-            aa7Var.Q.getTransitionParams().y0 = true;
-            yc2 yc2Var2 = aa7Var.v0;
-            if (yc2Var2 == null) {
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f11 * 255.0f), 31);
-                canvas2.translate(f2, f3);
-                canvas2.translate(-f7, -f12);
-                float S110 = gl.S1(1.0f, w97Var.getScaleX(), aa7Var.E);
-                canvas2.scale(S110, S110, (-aa7Var.Q.getX()) + w97Var.getWidth(), (-aa7Var.Q.getY()) + w97Var.getHeight());
-                float f13 = f5 / textSize;
-                canvas2.scale(f13, f13, f7, f12);
-                if (aa7Var.Q.L0()) {
-                    canvas2.save();
-                    canvas2.translate(0.0f, aa7Var.Q.getPaddingTop());
-                    aa7Var.Q.M0(canvas2, true, false);
-                    canvas2.restore();
-                }
-                aa7Var.Q.draw(canvas2);
-                canvas2.restore();
-            } else {
-                int[] iArr5 = this.n0;
-                yc2Var2.getLocationInWindow(iArr5);
-                int translationY = aa7Var.v0.getParent() instanceof View ? (int) ((View) aa7Var.v0.getParent()).getTranslationY() : 0;
-                int i5 = this.o0;
-                int[] iArr6 = this.p0;
-                if (i5 <= translationY || iArr6[1] - iArr5[1] <= i5) {
-                    c3 = 0;
-                    iArr6[0] = iArr5[0];
-                    iArr6[1] = iArr5[1];
-                } else {
-                    c3 = 0;
-                }
-                this.o0 = translationY;
-                float S111 = gl.S1(aa7Var.Q.getX() + w97Var.getX(), iArr6[c3], 1.0f - aa7Var.E);
-                float S112 = gl.S1(aa7Var.Q.getY() + w97Var.getY(), iArr6[1], 1.0f - aa7Var.E);
-                canvas2.save();
-                canvas2.translate(S111, S112);
-                float S113 = gl.S1(1.0f, w97Var.getScaleX(), aa7Var.E);
-                canvas2.scale(S113, S113, (-aa7Var.Q.getX()) + w97Var.getWidth(), (-aa7Var.Q.getY()) + w97Var.getHeight());
-                aa7Var.Q.getTransitionParams().L1 = 1.0f - aa7Var.E;
-                aa7Var.Q.getTransitionParams().h0 = rect.left * aa7Var.E;
-                aa7Var.Q.getTransitionParams().k0 = rect.top * aa7Var.E;
-                aa7Var.Q.getTransitionParams().i0 = rect.right * aa7Var.E;
-                fd2 transitionParams = aa7Var.Q.getTransitionParams();
-                float f14 = rect.bottom;
-                float f15 = aa7Var.E;
-                transitionParams.j0 = f14 * f15;
-                aa7Var.Q.setTimeAlpha(1.0f - f15);
-                if (aa7Var.Q.L0()) {
-                    canvas2.saveLayerAlpha(0.0f, 0.0f, aa7Var.v0.getWidth(), aa7Var.v0.getHeight(), (int) (aa7Var.E * 255.0f), 31);
-                    canvas2.translate(0.0f, aa7Var.Q.getPaddingTop());
-                    aa7Var.Q.M0(canvas2, true, false);
-                    canvas2.restore();
-                    canvas2.saveLayerAlpha(0.0f, 0.0f, aa7Var.v0.getWidth(), aa7Var.v0.getHeight(), (int) ((1.0f - aa7Var.E) * 255.0f), 31);
-                    canvas2.translate(0.0f, aa7Var.v0.getPaddingTop());
-                    aa7Var.v0.M0(canvas2, true, false);
-                    canvas2.restore();
-                }
-                aa7Var.Q.draw(canvas2);
-                if (aa7Var.Q.getTransitionParams().x0) {
-                    aa7Var.Q.h1(canvas2, 1.0f);
-                    aa7Var.Q.A1(1.0f - aa7Var.E, canvas2, true);
-                }
-                canvas2.restore();
-            }
-            canvas2.save();
-            RectF rectF2 = gl.P;
-            rectF2.set(0.0f, S16, getWidth(), gl.M(14.0f) + S16);
-            vn3 vn3Var = this.q0;
-            vn3Var.s(canvas2, rectF2, 1, S17);
-            rectF2.set(0.0f, S18 - gl.M(14.0f), getWidth(), S18);
-            vn3Var.s(canvas2, rectF2, 3, S19);
-            canvas2.restore();
-            canvas2.restore();
-        } else {
+            i12++;
             canvas2 = canvas;
-            r10 = 1;
-            iArr = iArr2;
+            v97Var3 = v97Var3;
+            z97Var2 = z97Var2;
+            z = false;
+            z2 = true;
         }
-        if (aa7Var.w) {
-            if (aa7Var.y) {
-                aa7Var.o(r10, 1.0f);
-                c = 0;
-                aa7Var.y = false;
-            } else {
-                c = 0;
-            }
-            canvas2.save();
-            int i6 = iArr[c];
-            int width = aa7Var.X.getWidth();
-            aa7Var.X.getHeight();
-            canvas2.translate(gl.S1(gl.M(6.0f) + (i6 - (width - r4.m())), aa7Var.X.getX(), aa7Var.E), gl.S1(iArr[r10], aa7Var.X.getY(), aa7Var.E));
-            if (aa7Var.s && aa7Var.r) {
-                canvas2.saveLayerAlpha(0.0f, 0.0f, aa7Var.X.getWidth(), aa7Var.X.getHeight(), (int) (aa7Var.E * 255.0f), 31);
-            }
-            aa7Var.X.draw(canvas2);
-            if (aa7Var.s && aa7Var.r) {
-                canvas2.restore();
-            }
-            canvas2.restore();
-        }
+        ArrayList arrayList7 = arrayList;
+        v97 v97Var4 = v97Var3;
+        z97 z97Var3 = z97Var2;
+        float f9 = 0.0f;
         super.dispatchDraw(canvas);
-        if (aa7Var.l0 != null) {
-            if (aa7Var.J == null) {
-                aa7Var.J = new tl(gl.M(24.0f), 23, this, false);
+        int childCount3 = getChildCount();
+        u77 u77Var5 = null;
+        int i17 = 0;
+        while (i17 < childCount3) {
+            View childAt5 = getChildAt(i17);
+            if (childAt5 instanceof yc2) {
+                yc2 yc2Var4 = (yc2) childAt5;
+                u77 currentMessagesGroup4 = yc2Var4.getCurrentMessagesGroup();
+                if (currentMessagesGroup4 == null) {
+                    i2 = i;
+                    f = f9;
+                    z97Var3.h(yc2Var4.getBoundsLeft(), yc2Var4.getY(), yc2Var4.getBoundsRight(), yc2Var4.getY() + yc2Var4.getHeight(), canvas);
+                } else if (currentMessagesGroup4 != u77Var5) {
+                    i2 = i;
+                    f = f9;
+                }
+                u77Var5 = currentMessagesGroup4;
+                i17++;
+                i = i2;
+                f9 = f;
             }
-            Rect rect2 = gl.Q;
-            rect2.set((int) ((aa7Var.l0.right - gl.M(12.0f)) - gl.M(24.0f)), (int) ((aa7Var.l0.bottom - gl.M(12.0f)) - gl.M(24.0f)), (int) (aa7Var.l0.right - gl.M(12.0f)), (int) (aa7Var.l0.bottom - gl.M(12.0f)));
-            RectF rectF3 = gl.P;
-            rectF3.set(rect2);
-            rectF3.inset(-gl.M(12.0f), -gl.M(6.0f));
-            float height2 = rectF3.height() / 2.0f;
-            Paint paint2 = this.r0;
-            paint2.setColor(503316480);
-            paint2.setAlpha((int) (aa7Var.J.e() * 30.0f * aa7Var.E));
-            canvas2.drawRoundRect(rectF3, height2, height2, paint2);
-            aa7Var.J.setBounds(rect2);
-            tl tlVar = aa7Var.J;
-            tlVar.w = (int) (aa7Var.E * 255.0f);
-            tlVar.draw(canvas2);
+            i2 = i;
+            f = f9;
+            i17++;
+            i = i2;
+            f9 = f;
         }
+        int i18 = i;
+        float f10 = f9;
+        int i19 = 0;
+        while (i19 < i18) {
+            arrayList7.clear();
+            if (i19 != 2 || v97Var4.W1) {
+                int i20 = 0;
+                while (i20 < childCount3) {
+                    View childAt6 = v97Var4.getChildAt(i20);
+                    if (childAt6 instanceof yc2) {
+                        yc2 yc2Var5 = (yc2) childAt6;
+                        if (childAt6.getY() <= v97Var4.getHeight() && childAt6.getY() + childAt6.getHeight() >= f10 && (currentMessagesGroup = yc2Var5.getCurrentMessagesGroup()) != null) {
+                            t77 t77Var3 = currentMessagesGroup.m;
+                            int i21 = i19 == 0 ? 1 : 1;
+                            if ((i19 != i21 || t77Var3.i) && ((i19 != 0 || !yc2Var5.getMessageObject().Z) && (i19 != 1 || yc2Var5.getMessageObject().Z))) {
+                                boolean z5 = yc2Var5.Ma;
+                                if (i19 != 2 ? !z5 : z5) {
+                                    arrayList3 = arrayList7;
+                                    if (!arrayList3.contains(currentMessagesGroup)) {
+                                        t77Var3.a = 0;
+                                        t77Var3.b = 0;
+                                        t77Var3.c = 0;
+                                        t77Var3.d = 0;
+                                        t77Var3.l = false;
+                                        t77Var3.k = false;
+                                        t77Var3.m = yc2Var5;
+                                        arrayList3.add(currentMessagesGroup);
+                                    }
+                                    t77Var3.k = yc2Var5.L2();
+                                    t77Var3.l = yc2Var5.K2();
+                                    int x3 = (int) (yc2Var5.getX() + yc2Var5.getBackgroundDrawableLeft());
+                                    int x4 = (int) (yc2Var5.getX() + yc2Var5.getBackgroundDrawableRight());
+                                    int y3 = (int) (yc2Var5.getY() + yc2Var5.getPaddingTop() + yc2Var5.getBackgroundDrawableTop());
+                                    int y4 = (int) (yc2Var5.getY() + yc2Var5.getPaddingTop() + yc2Var5.getBackgroundDrawableBottom());
+                                    if ((yc2Var5.getCurrentPosition().l & 4) == 0) {
+                                        y3 -= gl.M(10.0f);
+                                    }
+                                    if ((yc2Var5.getCurrentPosition().l & 8) == 0) {
+                                        y4 += gl.M(10.0f);
+                                    }
+                                    if (yc2Var5.Ma) {
+                                        t77Var3.m = yc2Var5;
+                                    }
+                                    int i22 = t77Var3.b;
+                                    if (i22 == 0 || y3 < i22) {
+                                        t77Var3.b = y3;
+                                    }
+                                    int i23 = t77Var3.d;
+                                    if (i23 == 0 || y4 > i23) {
+                                        t77Var3.d = y4;
+                                    }
+                                    int i24 = t77Var3.a;
+                                    if (i24 == 0 || x3 < i24) {
+                                        t77Var3.a = x3;
+                                    }
+                                    int i25 = t77Var3.c;
+                                    if (i25 == 0 || x4 > i25) {
+                                        t77Var3.c = x4;
+                                    }
+                                    i20++;
+                                    arrayList7 = arrayList3;
+                                }
+                            }
+                        }
+                    }
+                    arrayList3 = arrayList7;
+                    i20++;
+                    arrayList7 = arrayList3;
+                }
+                arrayList2 = arrayList7;
+                for (int i26 = 0; i26 < arrayList2.size(); i26++) {
+                    t77 t77Var4 = ((u77) arrayList2.get(i26)).m;
+                    float U12 = t77Var4.m.U1(true);
+                    float f11 = t77Var4.a + U12 + t77Var4.e;
+                    float f12 = t77Var4.b + t77Var4.f;
+                    float f13 = t77Var4.c + U12 + t77Var4.g;
+                    float f14 = t77Var4.d + t77Var4.h;
+                    if (f12 < (-gl.M(20.0f))) {
+                        f12 = -gl.M(20.0f);
+                    }
+                    if (f14 > gl.M(20.0f) + v97Var4.getMeasuredHeight()) {
+                        f14 = gl.M(20.0f) + v97Var4.getMeasuredHeight();
+                    }
+                    float f15 = f14;
+                    z97 z97Var4 = z97Var3;
+                    z97Var4.h(f11, f12, f13, f15, canvas);
+                    z97Var3 = z97Var4;
+                    t77Var4.m = null;
+                }
+            } else {
+                arrayList2 = arrayList7;
+            }
+            i19++;
+            arrayList7 = arrayList2;
+        }
+        canvas.save();
+        float d = this.g3.d(canScrollVertically(-1));
+        float d2 = this.h3.d(canScrollVertically(1));
+        RectF rectF2 = gl.P;
+        rectF2.set(f10, getScrollY(), getWidth(), gl.M(14.0f) + getScrollY());
+        un3 un3Var = this.i3;
+        un3Var.s(canvas, rectF2, 1, d);
+        rectF2.set(f10, (getHeight() + getScrollY()) - gl.M(14.0f), getWidth(), getHeight() + getScrollY());
+        un3Var.s(canvas, rectF2, i18, d2);
+        canvas.restore();
+        canvas.restore();
+        canvas.restore();
     }
 
-    @Override // android.view.ViewGroup
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        aa7 aa7Var = this.t0;
-        if (aa7Var.w) {
-            if (view == aa7Var.X) {
-                return false;
-            }
-            yc2 yc2Var = aa7Var.Q;
-            if (view == yc2Var && yc2Var != null && yc2Var.getCurrentPosition() == null) {
-                return false;
+        yc2 yc2Var;
+        z97 z97Var = this.j3;
+        if (z97Var.w && ((view == (yc2Var = z97Var.Q) && yc2Var != null && yc2Var.getCurrentPosition() == null) || view == z97Var.X)) {
+            return false;
+        }
+        if (!(view instanceof yc2)) {
+            return true;
+        }
+        yc2 yc2Var2 = (yc2) view;
+        yc2Var2.setInvalidatesParent(true);
+        yc2Var2.S0(canvas);
+        canvas.save();
+        canvas.translate(yc2Var2.getX(), yc2Var2.getY());
+        canvas.scale(yc2Var2.getScaleX(), yc2Var2.getScaleY(), yc2Var2.getPivotX(), yc2Var2.getPivotY());
+        if (yc2Var2.L0() && yc2Var2.getCurrentPosition() == null) {
+            canvas.save();
+            canvas.translate(0.0f, yc2Var2.getPaddingTop());
+            yc2Var2.M0(canvas, true, false);
+            canvas.restore();
+        }
+        canvas.restore();
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.save();
+        canvas.translate(yc2Var2.getX(), yc2Var2.getY() + yc2Var2.getPaddingTop());
+        canvas.scale(yc2Var2.getScaleX(), yc2Var2.getScaleY(), yc2Var2.getPivotX(), yc2Var2.getPivotY());
+        if (yc2Var2.getCurrentPosition() != null && (((yc2Var2.getCurrentPosition().l & yc2Var2.E()) != 0 && (yc2Var2.getCurrentPosition().l & 1) != 0) || (yc2Var2.getCurrentMessagesGroup() != null && yc2Var2.getCurrentMessagesGroup().i))) {
+            yc2Var2.Q0(yc2Var2.getAlpha(), canvas, false);
+        }
+        if (yc2Var2.getCurrentPosition() != null && (((yc2Var2.getCurrentPosition().l & 8) != 0 && (yc2Var2.getCurrentPosition().l & 1) != 0) || (yc2Var2.getCurrentMessagesGroup() != null && yc2Var2.getCurrentMessagesGroup().i))) {
+            yc2Var2.q1(canvas, yc2Var2.getAlpha(), null);
+            yc2Var2.V0(canvas, yc2Var2.getAlpha());
+        }
+        if (yc2Var2.getCurrentPosition() != null) {
+            yc2Var2.h1(canvas, yc2Var2.getAlpha());
+        }
+        if (yc2Var2.getCurrentPosition() == null || yc2Var2.getCurrentPosition().h) {
+            yc2Var2.A1(yc2Var2.getAlpha(), canvas, true);
+        }
+        yc2Var2.i1(canvas);
+        yc2Var2.getTransitionParams().d();
+        canvas.restore();
+        yc2Var2.setInvalidatesParent(false);
+        return drawChild;
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTop() != 0 && (childAt instanceof y97)) {
+                y97 y97Var = (y97) childAt;
+                y97Var.Md = childAt.getTop();
+                y97Var.Nd = childAt.getBottom();
+                y97Var.Od = y97Var.getMessageObject().e1();
             }
         }
-        return super.drawChild(canvas, view, j);
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        z97 z97Var = this.j3;
+        int M = gl.M(z97Var.N.isEmpty() ? -6.0f : 48.0f);
+        ViewGroup viewGroup = z97Var.Z;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, ((gl.q.y - (M + (viewGroup == null ? 0 : viewGroup.getMeasuredHeight()))) - gl.M(8.0f)) - z97Var.d.b), TLObject.FLAG_31));
+        int max = Math.max(gl.M(12.0f) + (z97Var.p0 ? z97Var.Y : z97Var.W.l()), -((gl.M(7.0f) + z97Var.r0[0]) - getMeasuredWidth()));
+        float max2 = Math.max(1, getMeasuredWidth() - max) / Math.max(1, ((getMeasuredWidth() - max) - gl.M(8.0f)) + Math.max(0, z97Var.O - ((getMeasuredWidth() - max) - gl.M((z97Var.P.i() ? 0 : 40) + 8))));
+        setPivotX(getMeasuredWidth());
+        setPivotY(getMeasuredHeight());
+        setScaleX(max2);
+        setScaleY(max2);
     }
 }

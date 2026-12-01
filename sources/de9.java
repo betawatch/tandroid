@@ -1,38 +1,57 @@
 // default package
 
 import j$.util.Objects;
-import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class de9 extends pr5 {
-    public final /* synthetic */ ee9 c;
+public final class de9 extends or5 {
+    public static final de9 e = new de9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public de9(ee9 ee9Var) {
-        this.c = ee9Var;
+    public de9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override // java.util.List
     public final Object get(int i) {
-        ee9 ee9Var = this.c;
-        x1f.j(i, ee9Var.h);
-        Object[] objArr = ee9Var.e;
-        int i2 = i << 1;
-        boolean z = ee9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
+        y1f.j(i, this.d);
+        Object obj = this.c[i];
         Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+        return obj;
     }
 
-    @Override // jr5
+    @Override // or5, ir5
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override // ir5
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override // ir5
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // ir5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // ir5
     public final boolean m() {
-        return true;
+        return false;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.c.h;
+        return this.d;
     }
 }

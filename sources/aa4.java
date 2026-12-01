@@ -1,126 +1,99 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.os.Looper;
-import android.util.Log;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.Interpolator;
+import java.util.Hashtable;
+import java.util.StringTokenizer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
 public final class aa4 {
-    public final byte a;
-    public final z94 b;
-    public Interpolator c;
-    public long d;
-    public byte e;
-    public float f;
-    public float g;
-    public boolean h;
-    public ValueAnimator i;
+    public static final Hashtable b;
+    public static final Object[] c;
+    public static /* synthetic */ Class d;
+    public final ClassLoader a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public aa4(int i, z94 z94Var, Interpolator interpolator, long j, float f) {
-        this.a = i;
-        this.b = z94Var;
-        this.c = interpolator;
-        this.d = j;
-        this.f = f;
+    static {
+        Hashtable hashtable = new Hashtable();
+        b = hashtable;
+        hashtable.put("void", Void.TYPE);
+        hashtable.put("boolean", Boolean.TYPE);
+        hashtable.put("byte", Byte.TYPE);
+        hashtable.put("char", Character.TYPE);
+        hashtable.put("short", Short.TYPE);
+        hashtable.put("int", Integer.TYPE);
+        hashtable.put("long", Long.TYPE);
+        hashtable.put("float", Float.TYPE);
+        hashtable.put("double", Double.TYPE);
+        c = new Object[0];
     }
 
-    public final void a(float f) {
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            b95.g();
-            return;
+    public aa4(Class cls, String str) {
+        this.a = cls.getClassLoader();
+    }
+
+    /* JADX WARN: Unreachable blocks removed: 3, instructions: 5 */
+    public static Class a(ClassLoader classLoader, String str) {
+        if (str.equals("*")) {
+            return null;
         }
-        if (this.h) {
-            b();
-        }
-        float f2 = this.f;
-        byte b = this.a;
-        z94 z94Var = this.b;
-        if (f2 == f) {
-            z94Var.D(f2, b);
-            return;
-        }
-        if (!this.h) {
-            this.h = true;
-        }
-        float f3 = f - f2;
-        long j = this.d;
-        if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
-            j = 0;
-        }
-        byte b2 = 0;
-        if (j <= 0) {
-            d(f, 1.0f);
-            if (this.h) {
-                this.h = false;
-            }
-            z94Var.D(f, b);
-            return;
-        }
-        this.g = f;
-        DecelerateInterpolator decelerateInterpolator = tn.a;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.i = ofFloat;
-        ofFloat.setDuration(j);
-        this.i.setInterpolator(this.c);
-        this.i.addUpdateListener(new vy1(this, f2, f3, (byte) 3));
-        this.i.addListener(new y94(this, f2, f3, b2));
-        long j2 = this.e;
-        if (j2 != 0) {
-            this.i.setStartDelay(j2);
+        Class cls = (Class) b.get(str);
+        if (cls != null) {
+            return cls;
         }
         try {
-            this.i.start();
-        } catch (Throwable th) {
-            Log.e("tgx", "Cannot start animation", th);
-            c(f);
-        }
-    }
-
-    public final boolean b() {
-        if (this.h) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                if (this.h) {
-                    this.h = false;
-                }
-                ValueAnimator valueAnimator = this.i;
-                if (valueAnimator == null) {
-                    return true;
-                }
-                valueAnimator.cancel();
-                this.i = null;
-                return true;
+            return classLoader == null ? Class.forName(str) : Class.forName(str, false, classLoader);
+        } catch (ClassNotFoundException unused) {
+            Class<ClassNotFoundException> cls2 = d;
+            if (cls2 == null) {
+                cls2 = ClassNotFoundException.class;
+                d = cls2;
             }
-            b95.g();
-        }
-        return false;
-    }
-
-    public final void c(float f) {
-        boolean b = b();
-        if (d(f, 1.0f) || b) {
-            this.b.D(f, this.a);
+            return cls2;
         }
     }
 
-    public final boolean d(float f, float f2) {
-        if (this.f == f) {
-            return false;
-        }
-        this.f = f;
-        this.b.v(this.a, f, f2, this);
-        return true;
+    public static e4d b(li4 li4Var, Object obj, Object obj2) {
+        boolean z = false;
+        return new e4d(li4Var, obj, obj2, c, z, (byte) 6);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public aa4(int i, z94 z94Var, Interpolator interpolator, long j) {
-        this.a = i;
-        this.b = z94Var;
-        this.c = interpolator;
-        this.d = j;
+    public static e4d c(li4 li4Var, Object obj, Object obj2, Object obj3) {
+        return new e4d(li4Var, obj, obj2, new Object[]{obj3}, false, (byte) 6);
+    }
+
+    public final ha d(String str, String str2, String str3, String str4, String str5) {
+        ClassLoader classLoader = this.a;
+        Class a = a(classLoader, str2);
+        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
+        int countTokens = stringTokenizer.countTokens();
+        Class[] clsArr = new Class[countTokens];
+        for (int i = 0; i < countTokens; i++) {
+            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
+        }
+        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
+        int countTokens2 = stringTokenizer2.countTokens();
+        String[] strArr = new String[countTokens2];
+        for (int i2 = 0; i2 < countTokens2; i2++) {
+            strArr[i2] = stringTokenizer2.nextToken();
+        }
+        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
+        int countTokens3 = stringTokenizer3.countTokens();
+        Class[] clsArr2 = new Class[countTokens3];
+        for (int i3 = 0; i3 < countTokens3; i3++) {
+            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
+        }
+        Class a2 = a(classLoader, str5);
+        ha haVar = new ha((byte) 2);
+        haVar.b = 1;
+        haVar.c = str;
+        haVar.e = a;
+        haVar.g = clsArr;
+        haVar.h = a2;
+        return haVar;
+    }
+
+    public final li4 e(ha haVar) {
+        li4 li4Var = new li4((byte) 9, false);
+        li4Var.b = haVar;
+        return li4Var;
     }
 }

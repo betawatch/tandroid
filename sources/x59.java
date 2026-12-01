@@ -1,53 +1,123 @@
 // default package
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class x59 {
-    public static final DecelerateInterpolator a = new DecelerateInterpolator();
-    public static final LinearInterpolator b;
-    public static final w59 c;
-    public static final w59 d;
-    public static final w59 e;
-    public static final w59 f;
-    public static final w59 g;
-    public static final w59 h;
-    public static final w59 i;
-    public static final w59 j;
-    public static final w59 k;
-    public static final w59 l;
-    public static final w59 m;
-    public static final w59 n;
-    public static final w59 o;
-    public static final w59 p;
-    public static final w59 q;
-    public static final w59 r;
-    public static final w59 s;
-    public static final w59 t;
+public final class x59 implements ValueAnimator.AnimatorUpdateListener {
+    public final a69 a;
+    public final yc2 b;
+    public final ImageReceiver c;
+    public final long d;
+    public ll0 e;
+    public ll0 f;
+    public Paint g;
+    public final StaticLayout h;
+    public float i;
+    public float j;
+    public ValueAnimator k;
+    public float l;
+    public boolean m;
+    public ValueAnimator n;
+    public float o;
+    public boolean p;
 
-    static {
-        LinearInterpolator linearInterpolator = new LinearInterpolator();
-        b = linearInterpolator;
-        c = y59.j(new DecelerateInterpolator(), 0, nr7.O3, nr7.O3, false);
-        d = y59.j(linearInterpolator, 0, nr7.O3, nr7.O3, false);
-        e = y59.j(new DecelerateInterpolator(), nr7.w3, nr7.O3, nr7.O3, false);
-        f = y59.j(new q53(0.7f, -0.6f, 0.4f, 1.0f), 0, nr7.d3, 560, false);
-        g = y59.j(new q53(0.7f, -0.6f, 0.4f, 1.0f), nr7.d3, 400, 560, true);
-        h = y59.j(new DecelerateInterpolator(), 0, nr7.f2, 560, false);
-        i = y59.j(new DecelerateInterpolator(), 210, 425, 560, false);
-        q53 q53Var = q53.h;
-        j = y59.j(q53Var, 0, nr7.q5, 560, false);
-        k = y59.j(q53Var, 40, nr7.q5, 560, false);
-        l = y59.j(new DecelerateInterpolator(), 0, nr7.Y3, 560, false);
-        m = y59.j(q53Var, 0, 460, 560, false);
-        n = y59.j(q53Var, 0, nr7.v5, 560, false);
-        o = y59.j(new DecelerateInterpolator(), nr7.f2, nr7.Y3, 560, false);
-        p = y59.j(new DecelerateInterpolator(), nr7.d3, 480, 560, false);
-        q = y59.j(q53Var, 60, nr7.q5, 560, false);
-        r = y59.j(q53Var, 90, 380, 560, false);
-        s = y59.j(q53Var, nr7.u1, 440, 560, false);
-        t = y59.j(new DecelerateInterpolator(), nr7.d3, 460, 560, false);
+    public x59(a69 a69Var, long j) {
+        ImageReceiver imageReceiver;
+        String str;
+        String str2;
+        bc0 bc0Var = new bc0((atb) null);
+        int i = dgc.t0;
+        this.l = 1.0f;
+        this.m = true;
+        this.o = 0.0f;
+        this.p = false;
+        ImageReceiver imageReceiver2 = new ImageReceiver(a69Var.a);
+        this.c = imageReceiver2;
+        this.a = a69Var;
+        yc2 yc2Var = a69Var.E;
+        this.b = yc2Var;
+        this.d = j;
+        bc0Var.p = 1.0f;
+        if (bh3.D(j)) {
+            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
+            bc0Var.q(X1);
+            if (rgc.D(X1)) {
+                str2 = ue6.M0(2131745619, null);
+                bc0Var.f(1);
+                bc0Var.p = 0.75f;
+                imageReceiver = imageReceiver2;
+                imageReceiver.Z(null, null, null, null, bc0Var, 0L, null, X1, 0);
+                imageReceiver.q0(gl.M(21.0f));
+                imageReceiver.i0(0.0f, 0.0f, gl.M(42.0f), gl.M(42.0f));
+                Paint c2 = yc2Var.c2("paintChatActionText");
+                if (str2 != null || c2 == null) {
+                }
+                int M = gl.q.x - gl.M(48.0f);
+                TextPaint textPaint = new TextPaint(c2);
+                this.h = new StaticLayout(TextUtils.ellipsize(str2, textPaint, M, TextUtils.TruncateAt.END), textPaint, (int) Math.ceil(textPaint.measureText(r5, 0, r5.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                return;
+            }
+            imageReceiver = imageReceiver2;
+            str = X1 != null ? pw2.m(0, X1.first_name, X1.last_name) : "";
+            imageReceiver.U(X1, bc0Var, null);
+        } else {
+            imageReceiver = imageReceiver2;
+            TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-j));
+            str = M0 != null ? M0.title : "";
+            bc0Var.p(M0);
+            imageReceiver.U(M0, bc0Var, null);
+        }
+        str2 = str;
+        imageReceiver.q0(gl.M(21.0f));
+        imageReceiver.i0(0.0f, 0.0f, gl.M(42.0f), gl.M(42.0f));
+        Paint c22 = yc2Var.c2("paintChatActionText");
+        if (str2 != null) {
+        }
+    }
+
+    public static float b(float f, float f2, float f3, float f4) {
+        float f5 = f2 / 2.0f;
+        float f6 = f - f5;
+        float f7 = f + f5;
+        float f8 = f4 - f3;
+        if (f2 <= f8) {
+            return f6 < f3 ? f3 + f5 : f7 > f4 ? f4 - f5 : f;
+        }
+        float f9 = (f3 + f4) / 2.0f;
+        float f10 = f2 - f8;
+        float max = Math.max(0.0f, f3 - f6);
+        float max2 = Math.max(0.0f, f7 - f4);
+        float f11 = max + max2;
+        return f11 < 0.1f ? f9 : m00.B(f10, 2.0f, (max - max2) / f11, f9);
+    }
+
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.translate(f - f3, f2 - f3);
+        canvas.scale(f3 / gl.M(21.0f), f3 / gl.M(21.0f));
+        float f5 = ((this.l * 0.25f) + 0.75f) * f4;
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.setAlpha(f5);
+        imageReceiver.h(canvas, null);
+        canvas.restore();
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        if (valueAnimator == this.n) {
+            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        } else if (valueAnimator == this.k) {
+            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        }
+        this.a.invalidateSelf();
     }
 }

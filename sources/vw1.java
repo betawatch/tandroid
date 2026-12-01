@@ -14,7 +14,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vw1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -92,10 +92,10 @@ public final /* synthetic */ class vw1 implements Runnable {
             case 2:
                 LaunchActivity launchActivity = (LaunchActivity) obj;
                 String str = LaunchActivity.C1;
-                if (bgc.h(launchActivity.P).o()) {
+                if (dgc.h(launchActivity.P).o()) {
                     try {
                         SharedPreferences e1 = fg7.e1();
-                        if ((((b4 == 2 || b4 == 1) && Math.abs(launchActivity.x1 - System.currentTimeMillis()) > 240000) || Math.abs(e1.getLong("last_space_check", 0L) - System.currentTimeMillis()) >= 259200000) && (A = vd4.A(4)) != null) {
+                        if ((((b4 == 2 || b4 == 1) && Math.abs(launchActivity.x1 - System.currentTimeMillis()) > 240000) || Math.abs(e1.getLong("last_space_check", 0L) - System.currentTimeMillis()) >= 259200000) && (A = ud4.A(4)) != null) {
                             StatFs statFs = new StatFs(A.getAbsolutePath());
                             long availableBlocksLong = statFs.getAvailableBlocksLong() * statFs.getBlockSizeLong();
                             if (b4 > 0) {
@@ -103,7 +103,7 @@ public final /* synthetic */ class vw1 implements Runnable {
                             } else if (availableBlocksLong < 52428800) {
                             }
                             e1.edit().putLong("last_space_check", System.currentTimeMillis()).commit();
-                            gl.d3(new v26(launchActivity, b2));
+                            gl.d3(new u26(launchActivity, b2));
                             break;
                         }
                     } catch (Throwable unused) {
@@ -112,26 +112,26 @@ public final /* synthetic */ class vw1 implements Runnable {
                 }
                 break;
             case 3:
-                bg6 bg6Var = (bg6) obj;
-                bg6Var.V.g1(0, -gl.M(b4));
-                bg6Var.M0(false);
+                ag6 ag6Var = (ag6) obj;
+                ag6Var.V.g1(0, -gl.M(b4));
+                ag6Var.N0(false);
                 break;
             case 4:
                 MediaController mediaController = (MediaController) obj;
                 ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                nr7.f(mediaController.i1).k(nr7.n2, Integer.valueOf(mediaController.h1), Integer.valueOf(b4 == 2 ? 1 : 0));
+                or7.f(mediaController.i1).k(or7.n2, Integer.valueOf(mediaController.h1), Integer.valueOf(b4 == 2 ? 1 : 0));
                 break;
             default:
-                ov6 ov6Var = (ov6) obj;
+                nv6 nv6Var = (nv6) obj;
                 try {
-                    SQLiteCursor queryFinalized = ov6Var.getMessagesStorage().b.queryFinalized("SELECT data FROM emoji_statuses WHERE type = " + ((int) b4) + " LIMIT 1", new Object[0]);
+                    SQLiteCursor queryFinalized = nv6Var.getMessagesStorage().b.queryFinalized("SELECT data FROM emoji_statuses WHERE type = " + ((int) b4) + " LIMIT 1", new Object[0]);
                     if (!queryFinalized.next() || queryFinalized.getColumnCount() <= 0 || queryFinalized.isNull(0) || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
                         z = false;
                     } else {
                         TL_account.EmojiStatuses TLdeserialize = TL_account.EmojiStatuses.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                         if (TLdeserialize instanceof TL_account.TL_emojiStatuses) {
-                            ov6Var.E0[b4] = TLdeserialize.hash;
-                            ov6Var.F0[b4] = TLdeserialize.statuses;
+                            nv6Var.E0[b4] = TLdeserialize.hash;
+                            nv6Var.F0[b4] = TLdeserialize.statuses;
                             z = true;
                         } else {
                             z = false;
@@ -140,9 +140,9 @@ public final /* synthetic */ class vw1 implements Runnable {
                             byteBufferValue.reuse();
                         } catch (Exception e) {
                             e = e;
-                            ae4.g(e, true);
-                            ov6Var.H0[b4] = true;
-                            ov6Var.I0[b4] = false;
+                            zd4.g(e, true);
+                            nv6Var.H0[b4] = true;
+                            nv6Var.I0[b4] = false;
                             if (!z) {
                             }
                         }
@@ -152,13 +152,13 @@ public final /* synthetic */ class vw1 implements Runnable {
                     e = e2;
                     z = false;
                 }
-                ov6Var.H0[b4] = true;
-                ov6Var.I0[b4] = false;
+                nv6Var.H0[b4] = true;
+                nv6Var.I0[b4] = false;
                 if (!z) {
-                    gl.d3(new ns6(ov6Var, b3));
+                    gl.d3(new ms6(nv6Var, b3));
                     break;
                 } else {
-                    ov6Var.N(b4, false);
+                    nv6Var.N(b4, false);
                     break;
                 }
                 break;

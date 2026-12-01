@@ -1,112 +1,429 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.TextView;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class an8 {
-    public final TLRPC.TL_messageMediaPoll a;
-    public final TLRPC.TL_inputMediaPoll b;
-    public final long c;
-    public final String d;
-    public final ArrayList e;
+public final class an8 extends Dialog {
+    public float E;
+    public float F;
+    public final c25 G;
+    public final wl0 H;
+    public z77 I;
+    public boolean J;
+    public ym8 K;
+    public zm8 L;
+    public yc2 M;
+    public float N;
+    public float O;
+    public boolean P;
+    public byte[] Q;
+    public a99 R;
+    public ViewGroup S;
+    public float T;
+    public ViewGroup U;
+    public float V;
+    public boolean W;
+    public float X;
+    public float Y;
+    public boolean Z;
+    public final Activity a;
+    public float a0;
+    public final atb b;
+    public float b0;
+    public final wm8 c;
+    public boolean c0;
+    public final wm8 d;
+    public boolean d0;
+    public final wm8 e;
+    public boolean e0;
+    public final vr1 f;
+    public hu1 f0;
+    public ValueAnimator g0;
+    public final TextView h;
+    public ValueAnimator h0;
+    public final z87 n;
+    public kt5 r;
+    public Bitmap s;
+    public BitmapShader w;
+    public Paint x;
+    public Matrix y;
 
-    public an8(xl8 xl8Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, long j, String str, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = j;
-        this.d = str;
-        this.e = arrayList;
-        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
-        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
-        tL_inputMediaPoll.poll = tL_poll;
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        tL_poll.id = poll.id;
-        tL_poll.flags = poll.flags;
-        tL_poll.closed = poll.closed;
-        tL_poll.public_voters = poll.public_voters;
-        tL_poll.multiple_choice = poll.multiple_choice;
-        tL_poll.open_answers = poll.open_answers;
-        tL_poll.revoting_disabled = poll.revoting_disabled;
-        tL_poll.shuffle_answers = poll.shuffle_answers;
-        tL_poll.subscribers_only = poll.subscribers_only;
-        tL_poll.countries_iso2 = poll.countries_iso2;
-        tL_poll.hide_results_until_close = poll.hide_results_until_close;
-        tL_poll.creator = poll.creator;
-        tL_poll.quiz = poll.quiz;
-        tL_poll.answers = new ArrayList<>(tL_messageMediaPoll.poll.answers);
-        ArrayList<TLRPC.PollAnswer> arrayList3 = tL_messageMediaPoll.poll.answers;
-        int size = arrayList3.size();
-        int i = 0;
-        while (i < size) {
-            TLRPC.PollAnswer pollAnswer = arrayList3.get(i);
-            i++;
-            new TLRPC.TL_inputPollAnswer().text = pollAnswer.text;
+    public an8(Activity activity, atb atbVar) {
+        super(activity, R.style.TransparentDialog);
+        this.r = kt5.e;
+        this.N = 0.0f;
+        this.O = 0.0f;
+        this.T = -1.0f;
+        this.V = -1.0f;
+        byte b = 0;
+        this.d0 = false;
+        this.a = activity;
+        this.b = atbVar;
+        wm8 wm8Var = new wm8(this, activity, b);
+        this.c = wm8Var;
+        wm8Var.setOnClickListener(new yu7(this, (byte) 21));
+        c25 c25Var = new c25();
+        this.G = c25Var;
+        wl0 wl0Var = new wl0(c25Var, c25Var, c25Var);
+        this.H = wl0Var;
+        wl0Var.h = new eoc(wm8Var);
+        wl0Var.i = wm8Var;
+        wm8 wm8Var2 = new wm8(this, activity, (byte) 1);
+        this.d = wm8Var2;
+        wm8Var2.setClipToPadding(false);
+        wm8Var.addView(wm8Var2, vxe.e(-1, -1, or7.D1));
+        vr1 vr1Var = new vr1((byte) 6, activity, this);
+        this.f = vr1Var;
+        vr1Var.setAdapter(new mn0((byte) 4, activity, this));
+        wm8Var2.addView(vr1Var, vxe.e(-1, -1, or7.D1));
+        wm8 wm8Var3 = new wm8(this, activity, (byte) 2);
+        this.e = wm8Var3;
+        wm8Var2.addView(wm8Var3, vxe.e(-1, -1, or7.D1));
+        z87 z87Var = new z87(activity, atbVar);
+        this.n = z87Var;
+        z87Var.a(0, ue6.M0(2131746885, null));
+        z87Var.a(1, ue6.M0(2131746884, null));
+        wm8Var2.addView(z87Var, vxe.e(-1, 66, 80));
+        z87Var.setOnTabClick(new vl7(vr1Var, (byte) 16));
+        ul0 c = wl0Var.c(z87Var, null, false);
+        c.q(izd.k(atbVar));
+        c.S.e = true;
+        c.r(gl.M(8.0f));
+        c.s(gl.M(16.0f));
+        z87Var.setBackground(c);
+        TextView textView = new TextView(activity);
+        this.h = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setTextColor(z87Var.getColor());
+        textView.setText(ue6.M0(2131746886, null));
+        textView.setGravity(17);
+        wm8Var2.addView(textView, vxe.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 66.0f));
+        xm8 xm8Var = new xm8(this, b);
+        WeakHashMap weakHashMap = pmc.a;
+        hmc.i(wm8Var, xm8Var);
+    }
+
+    public final void a(boolean z, rm8 rm8Var) {
+        ValueAnimator valueAnimator = this.g0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        TLRPC.Poll poll2 = tL_inputMediaPoll.poll;
-        TLRPC.Poll poll3 = tL_messageMediaPoll.poll;
-        poll2.question = poll3.question;
-        poll2.close_period = poll3.close_period;
-        poll2.close_date = poll3.close_date;
-        poll2.hash = poll3.hash;
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
-            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-            tL_inputMediaPoll.solution = pollResults2.solution;
-            tL_inputMediaPoll.solution_entities = pollResults2.solution_entities;
-            tL_inputMediaPoll.flags |= 2;
+        ValueAnimator valueAnimator2 = this.h0;
+        if (valueAnimator2 != null) {
+            valueAnimator2.cancel();
         }
-        if (arrayList2 != null && !arrayList2.isEmpty()) {
-            tL_inputMediaPoll.correct_answers = new ArrayList<>(arrayList2);
-            tL_inputMediaPoll.flags |= 1;
-        }
-        if (xl8Var != null) {
-            SparseArray sparseArray = xl8Var.a;
-            int size2 = sparseArray.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                int keyAt = sparseArray.keyAt(i2);
-                ol8 ol8Var = (ol8) sparseArray.valueAt(i2);
-                if (ol8Var instanceof tl8) {
-                    TLRPC.TL_inputMediaWebPage tL_inputMediaWebPage = new TLRPC.TL_inputMediaWebPage();
-                    tL_inputMediaWebPage.url = ((tl8) ol8Var).b;
-                    tL_inputMediaWebPage.optional = true;
-                    xl8.k(tL_inputMediaPoll, keyAt, tL_inputMediaWebPage);
-                } else if (ol8Var instanceof vl8) {
-                    xl8.k(tL_inputMediaPoll, keyAt, eyb.h(((vl8) ol8Var).b));
-                } else if (ol8Var instanceof yl8) {
-                    TLRPC.TL_inputMediaDocument tL_inputMediaDocument = new TLRPC.TL_inputMediaDocument();
-                    TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                    TLRPC.Document document = ((yl8) ol8Var).b;
-                    tL_inputDocument.id = document.id;
-                    tL_inputDocument.access_hash = document.access_hash;
-                    tL_inputDocument.file_reference = document.file_reference;
-                    tL_inputMediaDocument.id = tL_inputDocument;
-                    xl8.k(tL_inputMediaPoll, keyAt, tL_inputMediaDocument);
+        d();
+        final byte b = 0;
+        final byte b2 = 1;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.E, z ? 1.0f : 0.0f);
+        this.g0 = ofFloat;
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: sm8
+            public final /* synthetic */ an8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator3) {
+                byte b3 = b;
+                an8 an8Var = this.b;
+                switch (b3) {
+                    case 0:
+                        an8Var.E = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                        an8Var.c.invalidate();
+                        an8Var.d.invalidate();
+                        ym8 ym8Var = an8Var.K;
+                        if (ym8Var != null) {
+                            ym8Var.invalidate();
+                        }
+                        an8Var.e();
+                        break;
+                    default:
+                        an8Var.F = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                        break;
                 }
             }
-            int size3 = sparseArray.size();
-            for (int i3 = 0; i3 < size3; i3++) {
-                int keyAt2 = sparseArray.keyAt(i3);
-                ol8 ol8Var2 = (ol8) sparseArray.valueAt(i3);
-                if (ol8Var2 instanceof tl8) {
-                    TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
-                    TLRPC.TL_webPage tL_webPage = new TLRPC.TL_webPage();
-                    tL_messageMediaWebPage.webpage = tL_webPage;
-                    String str2 = ((tl8) ol8Var2).b;
-                    tL_webPage.display_url = str2;
-                    tL_webPage.url = str2;
-                    xl8.l(tL_messageMediaPoll, keyAt2, tL_messageMediaWebPage);
-                } else if (ol8Var2 instanceof vl8) {
-                    xl8.l(tL_messageMediaPoll, keyAt2, ((vl8) ol8Var2).b);
-                } else if (ol8Var2 instanceof yl8) {
-                    TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-                    tL_messageMediaDocument.document = ((yl8) ol8Var2).b;
-                    xl8.l(tL_messageMediaPoll, keyAt2, tL_messageMediaDocument);
+        });
+        this.g0.addListener(new pw((Object) this, z, (Object) rm8Var, (byte) 7));
+        long j = !z ? 330L : 520L;
+        ValueAnimator valueAnimator3 = this.g0;
+        q53 q53Var = q53.h;
+        valueAnimator3.setInterpolator(q53Var);
+        this.g0.setDuration(j);
+        this.g0.start();
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.F, z ? 1.0f : 0.0f);
+        this.h0 = ofFloat2;
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: sm8
+            public final /* synthetic */ an8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator32) {
+                byte b3 = b2;
+                an8 an8Var = this.b;
+                switch (b3) {
+                    case 0:
+                        an8Var.E = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
+                        an8Var.c.invalidate();
+                        an8Var.d.invalidate();
+                        ym8 ym8Var = an8Var.K;
+                        if (ym8Var != null) {
+                            ym8Var.invalidate();
+                        }
+                        an8Var.e();
+                        break;
+                    default:
+                        an8Var.F = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
+                        break;
+                }
+            }
+        });
+        this.h0.addListener(new eh4((byte) 23, this, z));
+        this.h0.setDuration((long) (j * 1.5f));
+        this.h0.setInterpolator(q53Var);
+        this.h0.start();
+    }
+
+    public final void b(boolean z) {
+        yc2 yc2Var;
+        a99 a99Var;
+        if (z && (a99Var = this.R) != null && a99Var.getReactionsWindow() != null && !this.R.getReactionsWindow().r) {
+            this.R.b();
+            return;
+        }
+        if (this.d0) {
+            return;
+        }
+        this.d0 = true;
+        this.Z = false;
+        vr1 vr1Var = this.f;
+        vr1Var.h();
+        boolean z2 = vr1Var.getCurrentPosition() == 1;
+        if (!z) {
+            yc2 yc2Var2 = this.M;
+            if (yc2Var2 != null) {
+                yc2Var2.setVisibility(0);
+                yc2 yc2Var3 = this.M;
+                yc2Var3.d6 = null;
+                yc2Var3.invalidate();
+            }
+        } else if (z2 && (yc2Var = this.M) != null) {
+            yc2Var.setVisibility(4);
+            this.M.invalidate();
+        }
+        this.e0 = !z;
+        d();
+        a(false, new rm8(this, z2));
+        this.c.invalidate();
+    }
+
+    public final /* synthetic */ void c() {
+        super.dismiss();
+    }
+
+    public final void d() {
+        if (this.Z) {
+            return;
+        }
+        wm8 wm8Var = this.c;
+        if (wm8Var.getWidth() > 0) {
+            yc2 yc2Var = this.M;
+            if (yc2Var != null) {
+                int[] iArr = new int[2];
+                yc2Var.getLocationOnScreen(iArr);
+                int i = iArr[0];
+                kt5 kt5Var = this.r;
+                this.X = i - kt5Var.a;
+                float f = iArr[1] - kt5Var.b;
+                this.Y = f;
+                if (!this.c0) {
+                    this.c0 = true;
+                    this.a0 = f;
+                    if (this.U != null) {
+                        float height = f + this.M.getHeight() + this.U.getHeight();
+                        int height2 = wm8Var.getHeight();
+                        kt5 kt5Var2 = this.r;
+                        if (height > ((height2 - kt5Var2.b) - kt5Var2.d) - gl.M(66.0f)) {
+                            int height3 = wm8Var.getHeight();
+                            kt5 kt5Var3 = this.r;
+                            this.a0 = ((((height3 - kt5Var3.b) - kt5Var3.d) - gl.M(66.0f)) - this.M.getHeight()) - this.U.getHeight();
+                        }
+                    }
+                    int Y1 = this.K.Y1(this.Q);
+                    this.K.X1(Y1);
+                    float W1 = this.K.W1(Y1);
+                    float f2 = this.Y;
+                    this.b0 = f2;
+                    float f3 = (int) W1;
+                    float f4 = f2 + f3;
+                    int height4 = wm8Var.getHeight();
+                    kt5 kt5Var4 = this.r;
+                    int M = ((height4 - kt5Var4.b) - kt5Var4.d) - gl.M(78.0f);
+                    TextView textView = this.h;
+                    if (f4 > M - textView.getHeight()) {
+                        int height5 = wm8Var.getHeight();
+                        kt5 kt5Var5 = this.r;
+                        this.b0 = ((((height5 - kt5Var5.b) - kt5Var5.d) - gl.M(78.0f)) - textView.getHeight()) - r1;
+                    }
+                    if (this.S != null) {
+                        float height6 = this.b0 + f3 + r3.getHeight();
+                        int height7 = wm8Var.getHeight();
+                        kt5 kt5Var6 = this.r;
+                        if (height6 > (((height7 - kt5Var6.b) - kt5Var6.d) - gl.M(78.0f)) - textView.getHeight()) {
+                            int height8 = wm8Var.getHeight();
+                            kt5 kt5Var7 = this.r;
+                            this.b0 = (((((height8 - kt5Var7.b) - kt5Var7.d) - gl.M(78.0f)) - textView.getHeight()) - r1) - this.S.getHeight();
+                        }
+                    }
+                }
+                e();
+            } else {
+                this.Y = 0.0f;
+                this.X = 0.0f;
+            }
+            this.Z = true;
+        }
+    }
+
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        b(true);
+    }
+
+    public final void e() {
+        vr1 vr1Var = this.f;
+        float positionAnimated = vr1Var.getPositionAnimated();
+        float V1 = gl.V1(positionAnimated, 0, -vr1Var.getWidth());
+        float V12 = gl.V1(positionAnimated, vr1Var.getWidth(), 0);
+        if (this.Z) {
+            ViewGroup viewGroup = this.U;
+            if (viewGroup instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) viewGroup;
+                float f = this.Y;
+                this.a0 = f;
+                float height = f + this.M.getHeight() + actionBarPopupWindow$ActionBarPopupWindowLayout.getVisibleHeight();
+                wm8 wm8Var = this.c;
+                int height2 = wm8Var.getHeight();
+                kt5 kt5Var = this.r;
+                if (height > ((height2 - kt5Var.b) - kt5Var.d) - gl.M(66.0f)) {
+                    int height3 = wm8Var.getHeight();
+                    kt5 kt5Var2 = this.r;
+                    this.a0 = ((((height3 - kt5Var2.b) - kt5Var2.d) - gl.M(66.0f)) - this.M.getHeight()) - actionBarPopupWindow$ActionBarPopupWindowLayout.getVisibleHeight();
                 }
             }
         }
-        this.a = tL_messageMediaPoll;
-        this.b = tL_inputMediaPoll;
+        this.L.setTranslationX(gl.S1(this.X, 0.0f, this.e0 ? 1.0f : this.E) + V12);
+        this.L.setTranslationY(gl.S1(this.Y, this.a0, this.e0 ? 1.0f : this.E));
+        ViewGroup viewGroup2 = this.U;
+        wm8 wm8Var2 = this.e;
+        if (viewGroup2 != null) {
+            boolean z = this.J;
+            zm8 zm8Var = this.L;
+            if (z) {
+                viewGroup2.setTranslationX(((this.L.getPollButtonsLeft() + ((V12 + 0.0f) + zm8Var.getLeft())) - gl.M(8.0f)) - this.U.getLeft());
+            } else {
+                viewGroup2.setTranslationX((((V12 + 0.0f) + (zm8Var.b3() ? gl.M(48.0f) : 0)) + this.L.getLeft()) - this.U.getLeft());
+            }
+            this.V = wm8Var2.getMeasuredWidth() - (this.U.getX() - V12);
+            this.U.setTranslationY(((this.L.getY() + this.L.getHeight()) - this.U.getTop()) - wm8Var2.getTop());
+            this.U.setAlpha(this.E);
+            float S1 = gl.S1(0.75f, 1.0f, this.E);
+            this.U.setScaleX(S1);
+            this.U.setScaleY(S1);
+        }
+        this.K.setTranslationX(gl.S1(this.X, 0.0f, this.e0 ? 1.0f : this.E) + V1);
+        this.K.setTranslationY(gl.S1(this.Y, this.b0, this.e0 ? 1.0f : this.E));
+        if (this.S != null) {
+            int Y1 = this.K.Y1(this.Q);
+            this.K.X1(Y1);
+            float W1 = this.K.W1(Y1);
+            boolean z2 = this.J;
+            ViewGroup viewGroup3 = this.S;
+            ym8 ym8Var = this.K;
+            if (z2) {
+                viewGroup3.setTranslationX(((this.K.getPollButtonsLeft() + ((V1 + 0.0f) + ym8Var.getLeft())) - gl.M(8.0f)) - this.S.getLeft());
+            } else {
+                viewGroup3.setTranslationX((((V1 + 0.0f) + (ym8Var.b3() ? gl.M(48.0f) : 0)) + this.K.getLeft()) - this.S.getLeft());
+            }
+            this.T = wm8Var2.getMeasuredWidth() - (this.S.getX() - V12);
+            this.S.setTranslationY(((this.K.getY() + ((int) W1)) - this.S.getTop()) - wm8Var2.getTop());
+            this.S.setAlpha(this.E);
+            float S12 = gl.S1(0.75f, 1.0f, this.E);
+            this.S.setScaleX(S12);
+            this.S.setScaleY(S12);
+        }
+        if (this.e0) {
+            this.L.setAlpha(this.E);
+            this.K.setAlpha(this.E);
+        }
+        if (this.R != null) {
+            float max = V12 + Math.max(0.0f, ((this.L.getBoundsLeft() + this.L.getBoundsRight()) / 2.0f) - (this.R.getWidth() * 0.8f));
+            this.R.setTranslationX(max);
+            this.R.setTranslationY(Math.max(0.0f, ((this.L.getY() - this.R.getHeight()) + gl.M(22.0f)) - wm8Var2.getTop()));
+            this.R.setAlpha(this.E);
+            View windowView = this.R.getWindowView();
+            if (windowView != null) {
+                windowView.setTranslationX(max);
+                windowView.setAlpha(this.E);
+            }
+        }
+        TextView textView = this.h;
+        textView.setTranslationX(V1);
+        textView.setAlpha(this.E);
+        z87 z87Var = this.n;
+        z87Var.setSelectedTab(positionAnimated);
+        z87Var.setAlpha(this.E);
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        wm8 wm8Var = this.c;
+        setContentView(wm8Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = or7.D1;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = i | (-1945959040);
+        gl.m(attributes);
+        window.setAttributes(attributes);
+        wm8Var.setSystemUiVisibility(1284);
+        gl.k3(wm8Var, !etb.I.o());
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        if (gl.L1(getContext())) {
+            super.show();
+            gz9.d(new ew4((Object) this, (byte) 28));
+            this.P = true;
+            a(true, null);
+        }
     }
 }

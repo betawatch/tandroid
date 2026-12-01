@@ -6,13 +6,13 @@ import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class bk4 extends FingerprintManager.AuthenticationCallback {
-    public final /* synthetic */ red a;
+    public final /* synthetic */ sed a;
 
-    public bk4(red redVar) {
-        this.a = redVar;
+    public bk4(sed sedVar) {
+        this.a = sedVar;
     }
 
     @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
@@ -51,9 +51,9 @@ public final class bk4 extends FingerprintManager.AuthenticationCallback {
 
     @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
     public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        red redVar = this.a;
-        vn3 f = ck4.f(ck4.b(authenticationResult));
-        redVar.getClass();
+        sed sedVar = this.a;
+        un3 f = ck4.f(ck4.b(authenticationResult));
+        sedVar.getClass();
         sj0 sj0Var = null;
         if (f != null) {
             Cipher cipher = (Cipher) f.c;
@@ -71,6 +71,6 @@ public final class bk4 extends FingerprintManager.AuthenticationCallback {
                 }
             }
         }
-        ((f50) redVar.a).c.b(new rj0(sj0Var, 2));
+        ((f50) sedVar.a).c.b(new rj0(sj0Var, 2));
     }
 }

@@ -1,77 +1,70 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ja9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ la9 b;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class ja9 extends FrameLayout {
+    public final vc0 a;
+    public final TextView b;
+    public ea9 c;
 
-    public /* synthetic */ ja9(la9 la9Var, byte b) {
-        this.a = b;
-        this.b = la9Var;
+    public ja9(int i, atb atbVar, Context context) {
+        super(context);
+        this.a = new vc0(i, this, gl.M(24.0f), gl.M(10.0f), gl.O(1.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        cub.X(textView, etb.E8, atbVar);
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(19);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTextSize(1, 16.0f);
+        setPadding(gl.M(16.0f), 0, gl.M(68.0f), 0);
+        addView(textView, vxe.g());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        la9 la9Var = this.b;
-        switch (b) {
-            case 0:
-                la9Var.s0 = false;
-                la9Var.A0 = false;
-                la9Var.w0 = SystemClock.elapsedRealtime();
-                la9Var.v0 = true;
-                la9Var.x0 = false;
-                la9Var.K.c(false);
-                la9Var.L.c(false);
-                la9Var.M.c(false);
-                ((ufb) la9Var.a).e(true);
-                break;
-            case 1:
-                la9Var.R = System.currentTimeMillis();
-                la9Var.S = 0L;
-                la9Var.s0 = true;
-                ((ufb) la9Var.a).a.K0.a(0L, true);
-                break;
-            case 2:
-                if (!la9Var.s0 && !la9Var.b()) {
-                    if (!((ufb) la9Var.a).a.Z()) {
-                        la9Var.x0 = false;
-                        la9Var.K.c(false);
-                        la9Var.L.c(false);
-                        la9Var.M.c(false);
-                        break;
-                    } else {
-                        la9Var.A0 = true;
-                        la9Var.B0 = true;
-                        ((ufb) la9Var.a).f(new ja9(la9Var, (byte) 4), true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (!la9Var.s0 && !la9Var.b()) {
-                    zfb zfbVar = ((ufb) la9Var.a).a.C0;
-                    if (zfbVar != null) {
-                        zfbVar.toggleDual();
-                    }
-                    la9Var.d(360.0f);
-                    la9Var.x0 = false;
-                    la9Var.K.c(false);
-                    la9Var.L.c(false);
-                    la9Var.M.c(false);
-                    break;
-                }
-                break;
-            default:
-                la9Var.R = System.currentTimeMillis();
-                la9Var.s0 = true;
-                ka9 ka9Var = la9Var.a;
-                la9Var.S = 0L;
-                ((ufb) ka9Var).a.K0.a(0L, true);
-                break;
+    public final vec a(e eVar, long j, int i, byte[] bArr, int i2, vhc vhcVar) {
+        ea9 ea9Var = this.c;
+        if (ea9Var != null) {
+            return ea9Var;
         }
+        ia9 ia9Var = new ia9(eVar.getCurrentAccount(), eVar.getMessagesController().j1(j), i, bArr, new v89(this, (byte) 1), vhcVar);
+        gl.e3(new v89(ia9Var, (byte) 2), 1000L);
+        ea9 ea9Var2 = new ea9(eVar, new da9(ia9Var, (byte) 0), i2);
+        this.c = ea9Var2;
+        ea9Var2.g3.r = false;
+        ea9Var2.j(new pj1(this, ia9Var, (byte) 10));
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int width = getWidth() - gl.M(11.0f);
+        vc0 vc0Var = this.a;
+        vc0Var.setBounds(width - ((int) vc0Var.c.d.f.a), gl.M(12.0f), getWidth() - gl.M(11.0f), gl.M(24.0f) + gl.M(12.0f));
+        vc0Var.c(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    public void setText(String str) {
+        this.b.setText(str);
     }
 }

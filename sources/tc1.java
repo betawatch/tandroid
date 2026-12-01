@@ -9,11 +9,11 @@ import android.widget.FrameLayout;
 import j$.util.Objects;
 import java.io.File;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class tc1 {
     public final sc1 a;
-    public final rcb b;
+    public final scb b;
     public uc1 c;
     public Runnable d;
     public oc1 e;
@@ -25,7 +25,7 @@ public final class tc1 {
 
     public tc1(File file, sc1 sc1Var) {
         this.a = sc1Var;
-        this.b = new rcb(new ap4(file.getAbsolutePath(), file, (byte) 29), sc1Var.D(), sc1Var.y(), new gs0(this, (byte) 22));
+        this.b = new scb(new zo4(file.getAbsolutePath(), file, (byte) 29), sc1Var.D(), sc1Var.y(), new gs0(this, (byte) 22));
     }
 
     public static void e(View view, float[] fArr) {
@@ -55,16 +55,16 @@ public final class tc1 {
             sc1 sc1Var = this.a;
             yc1 m = sc1Var.m();
             m.setLoading(true);
-            rcb rcbVar = this.b;
-            Objects.requireNonNull(rcbVar);
-            m.setPendingProvider(new ng0(rcbVar, (byte) 29));
+            scb scbVar = this.b;
+            Objects.requireNonNull(scbVar);
+            m.setPendingProvider(new ng0(scbVar, (byte) 29));
             sc1Var.F(m);
-            rcbVar.i();
-            rcbVar.n = new qc1(sc1Var, (byte) 0);
+            scbVar.i();
+            scbVar.n = new qc1(sc1Var, (byte) 0);
             rc1 rc1Var = new rc1(new TextPaint(m.getEditText().getPaint()), (byte) 0);
             float lineWidth = m.getLineWidth() * 0.96f;
-            rcbVar.u = rc1Var;
-            rcbVar.v = lineWidth;
+            scbVar.u = rc1Var;
+            scbVar.v = lineWidth;
             uc1 uc1Var = this.c;
             if (uc1Var != null) {
                 uc1Var.e();
@@ -72,11 +72,11 @@ public final class tc1 {
             }
             Context context = m.getContext();
             FrameLayout j = sc1Var.j();
-            ysb l = sc1Var.l();
-            vn3 vn3Var = rcbVar.f;
-            uc1 uc1Var2 = new uc1(context, j, l, vn3Var == null ? "" : io3.t(vn3Var.u()), new l31(this, m, (byte) 15));
+            atb l = sc1Var.l();
+            un3 un3Var = scbVar.f;
+            uc1 uc1Var2 = new uc1(context, j, l, un3Var == null ? "" : ho3.t(un3Var.u()), new l31(this, m, (byte) 15));
             this.c = uc1Var2;
-            this.b.h(sc1Var.D(), sc1Var.y(), new v07(this, uc1Var2, m, (byte) 14));
+            this.b.h(sc1Var.D(), sc1Var.y(), new u07(this, uc1Var2, m, (byte) 14));
         }
     }
 
@@ -85,7 +85,7 @@ public final class tc1 {
         yc1Var.setPositionProvider(new qc1(sc1Var, (byte) 1));
         yc1Var.setOnEditing(new y0(this, yc1Var, (byte) 12));
         yc1Var.setOnSeek(new wf2(sc1Var, (byte) 13));
-        yc1Var.setRangeProvider(new red(this));
+        yc1Var.setRangeProvider(new sed(this));
     }
 
     public final boolean c() {
@@ -129,14 +129,14 @@ public final class tc1 {
         if (oc1Var2 == null) {
             oc1 oc1Var3 = new oc1(yc1Var.getContext());
             this.e = oc1Var3;
-            oc1Var3.setOnClick(new shc(this) { // from class: pc1
+            oc1Var3.setOnClick(new vhc(this) { // from class: pc1
                 public final /* synthetic */ tc1 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // shc
+                @Override // vhc
                 public final void a(Object obj) {
                     byte b2 = b;
                     tc1 tc1Var = this.b;
@@ -150,7 +150,7 @@ public final class tc1 {
                                 tc1Var.i = yc1Var2.getMeasuredWidth();
                                 float[] fArr = new float[3];
                                 tc1.g(yc1Var2, fArr);
-                                ocb w = yc1Var2.G0 ? yc1Var2.w(intValue) : null;
+                                pcb w = yc1Var2.G0 ? yc1Var2.w(intValue) : null;
                                 if (w != null) {
                                     yc1Var2.E0 = w;
                                     yc1Var2.H0 = true;
@@ -161,14 +161,14 @@ public final class tc1 {
                                     yc1Var2.setText(charSequence2);
                                     yc1Var2.H0 = false;
                                     yc1Var2.getEditText().setSelection(yc1Var2.getEditText().length());
-                                    shc shcVar = yc1Var2.M0;
-                                    if (shcVar != null) {
+                                    vhc vhcVar = yc1Var2.M0;
+                                    if (vhcVar != null) {
                                         xc1 xc1Var = yc1Var2.O0;
                                         long j = w.a;
                                         if (xc1Var != null) {
-                                            j = Math.max(j, ((tc1) ((red) xc1Var).a).a.D());
+                                            j = Math.max(j, ((tc1) ((sed) xc1Var).a).a.D());
                                         }
-                                        shcVar.a(Long.valueOf(j));
+                                        vhcVar.a(Long.valueOf(j));
                                     }
                                     oc1 oc1Var4 = tc1Var.e;
                                     float f = fArr[0];
@@ -183,9 +183,9 @@ public final class tc1 {
                                     nc1[] nc1VarArr = oc1Var4.a;
                                     nc1 nc1Var = nc1VarArr[intValue < 0 ? (char) 0 : (char) 1];
                                     for (nc1 nc1Var2 : nc1VarArr) {
-                                        spb spbVar = nc1Var2.h;
-                                        nc1Var2.i = spbVar;
-                                        nc1Var2.k = spbVar != null;
+                                        upb upbVar = nc1Var2.h;
+                                        nc1Var2.i = upbVar;
+                                        nc1Var2.k = upbVar != null;
                                         nc1Var2.j = nc1Var2.e.c;
                                     }
                                     oc1Var4.S = nc1Var.g;
@@ -219,14 +219,14 @@ public final class tc1 {
                 }
             });
             final byte b2 = 1;
-            this.e.setOnSwitchProgress(new shc(this) { // from class: pc1
+            this.e.setOnSwitchProgress(new vhc(this) { // from class: pc1
                 public final /* synthetic */ tc1 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // shc
+                @Override // vhc
                 public final void a(Object obj) {
                     byte b22 = b2;
                     tc1 tc1Var = this.b;
@@ -240,7 +240,7 @@ public final class tc1 {
                                 tc1Var.i = yc1Var2.getMeasuredWidth();
                                 float[] fArr = new float[3];
                                 tc1.g(yc1Var2, fArr);
-                                ocb w = yc1Var2.G0 ? yc1Var2.w(intValue) : null;
+                                pcb w = yc1Var2.G0 ? yc1Var2.w(intValue) : null;
                                 if (w != null) {
                                     yc1Var2.E0 = w;
                                     yc1Var2.H0 = true;
@@ -251,14 +251,14 @@ public final class tc1 {
                                     yc1Var2.setText(charSequence2);
                                     yc1Var2.H0 = false;
                                     yc1Var2.getEditText().setSelection(yc1Var2.getEditText().length());
-                                    shc shcVar = yc1Var2.M0;
-                                    if (shcVar != null) {
+                                    vhc vhcVar = yc1Var2.M0;
+                                    if (vhcVar != null) {
                                         xc1 xc1Var = yc1Var2.O0;
                                         long j = w.a;
                                         if (xc1Var != null) {
-                                            j = Math.max(j, ((tc1) ((red) xc1Var).a).a.D());
+                                            j = Math.max(j, ((tc1) ((sed) xc1Var).a).a.D());
                                         }
-                                        shcVar.a(Long.valueOf(j));
+                                        vhcVar.a(Long.valueOf(j));
                                     }
                                     oc1 oc1Var4 = tc1Var.e;
                                     float f = fArr[0];
@@ -273,9 +273,9 @@ public final class tc1 {
                                     nc1[] nc1VarArr = oc1Var4.a;
                                     nc1 nc1Var = nc1VarArr[intValue < 0 ? (char) 0 : (char) 1];
                                     for (nc1 nc1Var2 : nc1VarArr) {
-                                        spb spbVar = nc1Var2.h;
-                                        nc1Var2.i = spbVar;
-                                        nc1Var2.k = spbVar != null;
+                                        upb upbVar = nc1Var2.h;
+                                        nc1Var2.i = upbVar;
+                                        nc1Var2.k = upbVar != null;
                                         nc1Var2.j = nc1Var2.e.c;
                                     }
                                     oc1Var4.S = nc1Var.g;
@@ -308,7 +308,7 @@ public final class tc1 {
                     }
                 }
             });
-            this.a.t().addView(this.e, uxe.c(-1.0f, -1));
+            this.a.t().addView(this.e, vxe.c(-1.0f, -1));
         }
         this.e.setVisibility(0);
         p1Var.run();

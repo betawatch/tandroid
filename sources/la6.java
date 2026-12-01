@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class la6 {
-    public static pu5 a(long j, Object obj) {
-        pu5 pu5Var = (pu5) gfc.h(j, obj);
-        if (((t3) pu5Var).a) {
-            return pu5Var;
+    public static ou5 a(long j, Object obj) {
+        ou5 ou5Var = (ou5) ifc.h(j, obj);
+        if (((t3) ou5Var).a) {
+            return ou5Var;
         }
-        int size = pu5Var.size();
-        h19 j2 = ((h19) pu5Var).j(size == 0 ? 10 : size << 1);
-        gfc.o(j, obj, j2);
+        int size = ou5Var.size();
+        i19 j2 = ((i19) ou5Var).j(size == 0 ? 10 : size << 1);
+        ifc.o(j, obj, j2);
         return j2;
     }
 }

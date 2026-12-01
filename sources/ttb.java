@@ -1,118 +1,89 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Cells.f;
 import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ttb extends FrameLayout implements vsb {
-    public final vvb a;
-    public final o3a b;
-    public final zpb c;
-    public final byte d;
-    public final byte e;
-    public final TextPaint f;
-    public int h;
-    public int n;
-    public final /* synthetic */ ThemeActivity r;
+public final class ttb extends f {
+    public final /* synthetic */ byte r3 = 1;
+    public final /* synthetic */ Object s3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ttb(ThemeActivity themeActivity, Context context) {
-        super(context);
-        xn5 xn5Var;
-        this.r = themeActivity;
-        this.d = (byte) 12;
-        this.e = (byte) 30;
-        setWillNotDraw(false);
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        textPaint.setTextSize(gl.M(16.0f));
-        o3a o3aVar = new o3a(context);
-        this.b = o3aVar;
-        o3aVar.setReportChanges(true);
-        o3aVar.setSeparatorsCount(19);
-        o3aVar.setDelegate(new wm8(this, (byte) 21));
-        o3aVar.setImportantForAccessibility(2);
-        addView(o3aVar, uxe.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
-        boolean z = r11.a;
-        zpb zpbVar = new zpb(context);
-        this.c = zpbVar;
-        zpbVar.setBackground(ctb.L0(false));
-        zpbVar.f(ve6.M0(2131751789, null), vja.D0, false);
-        zpbVar.setOnClickListener(new mxa(this, (byte) 16));
-        xn5Var = ((e) themeActivity).parentLayout;
-        vvb vvbVar = new vvb(context, xn5Var, 0);
-        this.a = vvbVar;
-        vvbVar.setImportantForAccessibility(4);
-        addView(vvbVar, uxe.d(-1, -2.0f, 51, 0.0f, 53.0f, 0.0f, 0.0f));
+    public ttb(f0 f0Var, Context context, e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
+        super(context, eVar, i, arrayList, arrayList2);
+        this.s3 = f0Var;
     }
 
-    @Override // vsb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.Mj));
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int w0 = ctb.w0(null, ctb.I6, false);
-        TextPaint textPaint = this.f;
-        textPaint.setColor(w0);
-        canvas.drawText(String.valueOf(vja.S0), getMeasuredWidth() - gl.M(39.0f), gl.M(28.0f), textPaint);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.b.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        if (this.h != size) {
-            int i3 = vja.S0;
-            byte b = this.d;
-            this.b.setProgress((i3 - b) / (this.e - b));
-            this.h = size;
+    @Override // org.telegram.ui.Cells.f
+    public final void I1(dtb dtbVar) {
+        CharSequence[] charSequenceArr;
+        boolean z;
+        int[] iArr;
+        switch (this.r3) {
+            case 0:
+                f0 f0Var = ((f0) this.s3).e.a;
+                ThemeActivity themeActivity = f0Var.e;
+                if (themeActivity.getParentActivity() != null) {
+                    if ((dtbVar.G == null || dtbVar.V) && themeActivity.f != 1) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
+                        if (dtbVar.b == null) {
+                            charSequenceArr = new CharSequence[]{null, ue6.M0(2131750815, "ExportTheme")};
+                            iArr = new int[]{0, R.drawable.msg_shareout};
+                            z = false;
+                        } else {
+                            TLRPC.TL_theme tL_theme = dtbVar.G;
+                            boolean z2 = tL_theme == null || !tL_theme.isDefault;
+                            String M0 = ue6.M0(2131745177, "ShareFile");
+                            String M02 = ue6.M0(2131750815, "ExportTheme");
+                            TLRPC.TL_theme tL_theme2 = dtbVar.G;
+                            String M03 = (tL_theme2 == null || (!tL_theme2.isDefault && tL_theme2.creator)) ? ue6.M0(2131751292, "Edit") : null;
+                            TLRPC.TL_theme tL_theme3 = dtbVar.G;
+                            boolean z3 = z2;
+                            charSequenceArr = new CharSequence[]{M0, M02, M03, (tL_theme3 == null || !tL_theme3.creator) ? null : ue6.M0(2131743788, "ThemeSetUrl"), z2 ? ue6.M0(2131751555, "Delete") : null};
+                            z = z3;
+                            iArr = new int[]{R.drawable.msg_share, R.drawable.msg_shareout, R.drawable.msg_edit, R.drawable.msg_link, R.drawable.msg_delete};
+                        }
+                        nh nhVar = new nh((Object) f0Var, (Object) dtbVar, (byte) 14);
+                        hd hdVar = alertDialog$Builder.a;
+                        hdVar.Q = charSequenceArr;
+                        hdVar.R = iArr;
+                        hdVar.N = nhVar;
+                        themeActivity.showDialog(hdVar);
+                        if (z) {
+                            hdVar.l(hdVar.O0.size() - 1, etb.w0(null, etb.q7, false), etb.w0(null, etb.p7, false));
+                            break;
+                        }
+                    }
+                }
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return super.performAccessibilityAction(i, bundle) || this.b.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    @Override // org.telegram.ui.Cells.f
+    public final void J1() {
+        byte b = this.r3;
+        Object obj = this.s3;
+        switch (b) {
+            case 0:
+                ((f0) obj).e.F0(false);
+                break;
+            default:
+                ((yx0) ((sed) obj).a).w0.run();
+                break;
+        }
     }
 
-    @Override // vsb
-    public final void updateColors() {
-        o3a o3aVar = this.b;
-        if (o3aVar == null) {
-            return;
-        }
-        try {
-            int w0 = ctb.w0(null, ctb.Mj, false);
-            if (w0 != this.n) {
-                this.n = w0;
-                o3aVar.setOuterColor(w0);
-            }
-            invalidate();
-        } catch (Exception e) {
-            ae4.g(e, true);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ttb(Context context, e eVar, ArrayList arrayList, ArrayList arrayList2, sed sedVar) {
+        super(context, eVar, 2, arrayList, arrayList2);
+        this.s3 = sedVar;
     }
 }

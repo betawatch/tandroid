@@ -2,146 +2,46 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class cjc {
-    public final os a;
-    public final os b;
-    public final os c;
+public final class cjc extends c4 {
+    public static final Parcelable.Creator<cjc> CREATOR = new p07((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    public cjc(os osVar, os osVar2, os osVar3) {
-        this.a = osVar;
-        this.b = osVar2;
-        this.c = osVar3;
+    public cjc(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
     }
 
-    public abstract djc a();
-
-    public final Class b(Class cls) {
-        String name = cls.getName();
-        os osVar = this.c;
-        Class cls2 = (Class) osVar.get(name);
-        if (cls2 != null) {
-            return cls2;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Class<?> cls3 = Class.forName(cls.getPackage().getName() + "." + cls.getSimpleName() + "Parcelizer", false, cls.getClassLoader());
-        osVar.put(cls.getName(), cls3);
-        return cls3;
-    }
-
-    public final Method c(String str) {
-        os osVar = this.a;
-        Method method = (Method) osVar.get(str);
-        if (method != null) {
-            return method;
+        if (!(obj instanceof cjc)) {
+            return false;
         }
-        System.currentTimeMillis();
-        Method declaredMethod = Class.forName(str, true, cjc.class.getClassLoader()).getDeclaredMethod("read", cjc.class);
-        osVar.put(str, declaredMethod);
-        return declaredMethod;
+        cjc cjcVar = (cjc) obj;
+        return this.a == cjcVar.a && uu5.a(this.b, cjcVar.b) && this.c == cjcVar.c;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Method d(Class cls) {
-        String name = cls.getName();
-        os osVar = this.b;
-        Method method = (Method) osVar.get(name);
-        if (method != null) {
-            return method;
-        }
-        Class b = b(cls);
-        System.currentTimeMillis();
-        Method declaredMethod = b.getDeclaredMethod("write", cls, cjc.class);
-        osVar.put(cls.getName(), declaredMethod);
-        return declaredMethod;
+    public final int hashCode() {
+        return et2.j(this.a * 31, 31, this.b) + this.c;
     }
 
-    public abstract boolean e(int i);
-
-    public final int f(int i, int i2) {
-        return !e(i2) ? i : ((djc) this).e.readInt();
-    }
-
-    public final Parcelable g(Parcelable parcelable, int i) {
-        if (!e(i)) {
-            return parcelable;
-        }
-        return ((djc) this).e.readParcelable(djc.class.getClassLoader());
-    }
-
-    public final ejc h() {
-        String readString = ((djc) this).e.readString();
-        if (readString == null) {
-            return null;
-        }
-        try {
-            return (ejc) c(readString).invoke(null, a());
-        } catch (ClassNotFoundException e) {
-            kic.g("VersionedParcel encountered ClassNotFoundException", e);
-            return null;
-        } catch (IllegalAccessException e2) {
-            kic.g("VersionedParcel encountered IllegalAccessException", e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            kic.g("VersionedParcel encountered NoSuchMethodException", e3);
-            return null;
-        } catch (InvocationTargetException e4) {
-            if (e4.getCause() instanceof RuntimeException) {
-                throw ((RuntimeException) e4.getCause());
-            }
-            kic.g("VersionedParcel encountered InvocationTargetException", e4);
-            return null;
-        }
-    }
-
-    public abstract void i(int i);
-
-    public final void j(int i, int i2) {
-        i(i2);
-        ((djc) this).e.writeInt(i);
-    }
-
-    public final void k(Parcelable parcelable, int i) {
-        i(i);
-        ((djc) this).e.writeParcelable(parcelable, 0);
-    }
-
-    public final void l(ejc ejcVar) {
-        if (ejcVar == null) {
-            ((djc) this).e.writeString(null);
-            return;
-        }
-        try {
-            ((djc) this).e.writeString(b(ejcVar.getClass()).getName());
-            djc a = a();
-            try {
-                d(ejcVar.getClass()).invoke(null, ejcVar, a);
-                Parcel parcel = a.e;
-                int i = a.i;
-                if (i >= 0) {
-                    int i2 = a.d.get(i);
-                    int dataPosition = parcel.dataPosition();
-                    parcel.setDataPosition(i2);
-                    parcel.writeInt(dataPosition - i2);
-                    parcel.setDataPosition(dataPosition);
-                }
-            } catch (ClassNotFoundException e) {
-                kic.g("VersionedParcel encountered ClassNotFoundException", e);
-            } catch (IllegalAccessException e2) {
-                kic.g("VersionedParcel encountered IllegalAccessException", e2);
-            } catch (NoSuchMethodException e3) {
-                kic.g("VersionedParcel encountered NoSuchMethodException", e3);
-            } catch (InvocationTargetException e4) {
-                if (e4.getCause() instanceof RuntimeException) {
-                    throw ((RuntimeException) e4.getCause());
-                }
-                kic.g("VersionedParcel encountered InvocationTargetException", e4);
-            }
-        } catch (ClassNotFoundException e5) {
-            kic.g(ejcVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        y3f.l(parcel, 2, this.b);
+        y3f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        y3f.s(parcel, r);
     }
 }

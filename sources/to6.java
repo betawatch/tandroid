@@ -1,63 +1,99 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class to6 extends ReplacementSpan {
-    public static final /* synthetic */ int h = 0;
-    public final String a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Paint f;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class to6 {
+    public static final to6 j = new to6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final to6 k = new to6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final to6 l = new to6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final to6 m = new to6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public final double a;
+    public final double b;
+    public final double c;
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final double h;
+    public final double i;
 
-    public to6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        Paint paint = new Paint(3);
-        this.f = paint;
-        this.a = str;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i4;
-        paint.setColor(i3);
+    public to6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
+        this.a = d5;
+        this.b = d6;
+        this.c = d7;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = d8;
+        this.i = d9;
     }
 
-    public static to6 a(String str, int i, float f) {
-        t26 a;
-        if (str == null || str.isEmpty() || (a = t26.a(str, f, true)) == null) {
-            return null;
-        }
-        return new to6(str, a.a, a.b, a.c, i, a.d);
+    public static to6 a(ByteBuffer byteBuffer) {
+        double d = xve.d(byteBuffer);
+        double d2 = xve.d(byteBuffer);
+        double c = xve.c(byteBuffer);
+        return new to6(d, d2, xve.d(byteBuffer), xve.d(byteBuffer), c, xve.c(byteBuffer), xve.c(byteBuffer), xve.d(byteBuffer), xve.d(byteBuffer));
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Bitmap bitmap = this.b;
-        if (bitmap == null) {
-            return;
-        }
-        int color = paint.getColor();
-        Paint paint2 = this.f;
-        paint2.setColor(color);
-        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
+    public final void b(ByteBuffer byteBuffer) {
+        zve.b(byteBuffer, this.d);
+        zve.b(byteBuffer, this.e);
+        zve.a(byteBuffer, this.a);
+        zve.b(byteBuffer, this.f);
+        zve.b(byteBuffer, this.g);
+        zve.a(byteBuffer, this.b);
+        zve.b(byteBuffer, this.h);
+        zve.b(byteBuffer, this.i);
+        zve.a(byteBuffer, this.c);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            int i3 = this.d;
-            int i4 = this.e;
-            int i5 = -(i3 - i4);
-            fontMetricsInt.ascent = i5;
-            fontMetricsInt.top = i5;
-            fontMetricsInt.descent = i4;
-            fontMetricsInt.bottom = i4;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return this.c;
+        if (obj == null || to6.class != obj.getClass()) {
+            return false;
+        }
+        to6 to6Var = (to6) obj;
+        return Double.compare(to6Var.d, this.d) == 0 && Double.compare(to6Var.e, this.e) == 0 && Double.compare(to6Var.f, this.f) == 0 && Double.compare(to6Var.g, this.g) == 0 && Double.compare(to6Var.h, this.h) == 0 && Double.compare(to6Var.i, this.i) == 0 && Double.compare(to6Var.a, this.a) == 0 && Double.compare(to6Var.b, this.b) == 0 && Double.compare(to6Var.c, this.c) == 0;
+    }
+
+    public final int hashCode() {
+        long doubleToLongBits = Double.doubleToLongBits(this.a);
+        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
+        int i = (((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)));
+        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
+        int i2 = (i * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)));
+        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
+        int i3 = (i2 * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)));
+        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
+        int i4 = (i3 * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)));
+        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
+        int i5 = (i4 * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)));
+        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
+        int i6 = (i5 * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)));
+        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
+        int i7 = (i6 * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)));
+        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
+        return (i7 * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
+    }
+
+    public final String toString() {
+        if (equals(j)) {
+            return "Rotate 0°";
+        }
+        if (equals(k)) {
+            return "Rotate 90°";
+        }
+        if (equals(l)) {
+            return "Rotate 180°";
+        }
+        if (equals(m)) {
+            return "Rotate 270°";
+        }
+        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
     }
 }

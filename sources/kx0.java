@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class kx0 extends View {
     public final Paint a;
@@ -14,18 +14,18 @@ public final class kx0 extends View {
     public int c;
     public int d;
     public final RectF e;
-    public final hnc f;
+    public final lnc f;
     public final int h;
     public int n;
     public int r;
 
-    public kx0(Context context, hnc hncVar, int i) {
+    public kx0(Context context, lnc lncVar, int i) {
         super(context);
         this.a = new Paint(1);
         this.e = new RectF();
         this.n = -1;
         this.r = -1;
-        this.f = hncVar;
+        this.f = lncVar;
         this.h = i;
     }
 
@@ -36,9 +36,9 @@ public final class kx0 extends View {
         int i = this.n;
         Paint paint = this.a;
         if (i >= 0) {
-            paint.setColor((ctb.w0(null, i, false) & 16777215) | (-1275068416));
+            paint.setColor((etb.w0(null, i, false) & 16777215) | (-1275068416));
         } else {
-            paint.setColor(ctb.B0().o() ? -11184811 : -4473925);
+            paint.setColor(etb.B0().o() ? -11184811 : -4473925);
         }
         this.d = this.f.getCurrentItem();
         int i2 = 0;
@@ -56,7 +56,7 @@ public final class kx0 extends View {
         }
         int i4 = this.r;
         if (i4 >= 0) {
-            paint.setColor(ctb.w0(null, i4, false));
+            paint.setColor(etb.w0(null, i4, false));
         } else {
             paint.setColor(-14509328);
         }
@@ -66,7 +66,7 @@ public final class kx0 extends View {
         } else if (this.c >= this.d) {
             rectF.set(M, 0.0f, (gl.M(11.0f) * this.b) + gl.M(5.0f) + M, gl.M(5.0f));
         } else {
-            rectF.set(sw6.B(1.0f, this.b, gl.M(11.0f), M), 0.0f, gl.M(5.0f) + M, gl.M(5.0f));
+            rectF.set(rw6.B(1.0f, this.b, gl.M(11.0f), M), 0.0f, gl.M(5.0f) + M, gl.M(5.0f));
         }
         canvas.drawRoundRect(rectF, gl.M(2.5f), gl.M(2.5f), paint);
     }

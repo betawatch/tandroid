@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ai1 extends View {
     public final Paint a;
@@ -40,18 +40,18 @@ public final class ai1 extends View {
     }
 
     public final void a(vf7 vf7Var) {
-        ysb ysbVar = this.x.a;
-        boolean b = ysbVar != null ? ysbVar.b() : ctb.I.o();
+        atb atbVar = this.x.a;
+        boolean b = atbVar != null ? atbVar.b() : etb.I.o();
         Paint paint = this.c;
         Paint paint2 = this.b;
         if (b && vf7Var.g() != vf7Var.f() && vf7Var.i() == vf7Var.f()) {
-            paint2.setColor(vf7Var.e(1, ysbVar));
-            paint.setColor(vf7Var.e(0, ysbVar));
+            paint2.setColor(vf7Var.e(1, atbVar));
+            paint.setColor(vf7Var.e(0, atbVar));
         } else {
-            paint2.setColor(vf7Var.e(0, ysbVar));
-            paint.setColor(vf7Var.e(1, ysbVar));
+            paint2.setColor(vf7Var.e(0, atbVar));
+            paint.setColor(vf7Var.e(1, atbVar));
         }
-        this.d.setColor(vf7Var.e(2, ysbVar));
+        this.d.setColor(vf7Var.e(2, atbVar));
         this.h = vf7Var.g() != vf7Var.f();
         this.n = vf7Var.i() != vf7Var.f();
     }

@@ -2,386 +2,195 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class vq8 extends ViewGroup {
-    public final Paint E;
-    public vq8 F;
-    public int G;
-    public int H;
-    public final Matrix I;
-    public long J;
-    public int K;
-    public float L;
-    public boolean M;
-    public boolean N;
-    public final qh2 a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final byte f;
-    public final byte h;
-    public kq8 n;
-    public final TextView r;
-    public final int s;
-    public final int w;
-    public int x;
-    public LinearGradient y;
+public abstract class vq8 extends ub9 implements kr7, ez7 {
+    public final ArrayList f3;
+    public final a86 g3;
+    public boolean h3;
+    public boolean i3;
+    public final int j3;
+    public boolean k3;
+    public boolean l3;
+    public final f87 m3;
+    public final q53 n3;
+    public final ArrayList o3;
+    public final zp7 p3;
+    public View q3;
+    public boolean r3;
+    public int s3;
+    public int t3;
+    public boolean u3;
+    public boolean v3;
 
-    public vq8(Context context) {
-        super(context);
-        this.f = (byte) 12;
-        this.h = (byte) 8;
-        this.s = ctb.d6;
-        this.w = ctb.a7;
-        this.E = new Paint();
-        this.I = new Matrix();
-        qh2 qh2Var = new qh2(24, null, context);
-        this.a = qh2Var;
-        qh2Var.setDrawBackgroundAsArc(10);
-        int i = ctb.g7;
-        qh2Var.b(i, i, ctb.k7);
-        addView(qh2Var);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 16.0f);
-        aub.X(textView, ctb.G6, null);
-        textView.setTypeface(gl.o());
-        textView.setSingleLine();
-        addView(textView, uxe.d(-2, -2.0f, (ve6.a0 ? 5 : 3) | 48, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.r = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTextColor(-1);
-        textView2.setPadding(gl.M(3.0f), 0, gl.M(3.0f), 0);
-        textView2.setTypeface(gl.o());
-        addView(textView2, uxe.d(-2, -2.0f, (ve6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
-        TextView textView3 = new TextView(context);
-        this.d = textView3;
-        textView3.setTextSize(1, 14.0f);
-        int i2 = ctb.y6;
-        aub.X(textView3, i2, null);
-        textView3.getPaint().setStrikeThruText(true);
-        textView3.setSingleLine();
-        addView(textView3, uxe.d(-2, -2.0f, (ve6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
-        TextView textView4 = new TextView(context);
-        this.e = textView4;
-        textView4.setTextSize(1, 14.0f);
-        aub.X(textView4, i2, null);
-        textView4.setSingleLine();
-        addView(textView4, uxe.d(-2, -2.0f, (ve6.a0 ? 5 : 3) | 80, 0.0f, 0.0f, 0.0f, 8.0f));
-        TextView textView5 = new TextView(context);
-        this.c = textView5;
-        textView5.setTextSize(1, 15.0f);
-        aub.X(textView5, i2, null);
-        textView5.setSingleLine();
-        addView(textView5, uxe.e(-2, -2, 8388613));
-        setPadding(gl.M(4.0f), gl.M(8.0f), gl.M(4.0f), gl.M(8.0f));
-        setClipToPadding(false);
-        setWillNotDraw(false);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0067, code lost:
-    
-        if (r14.g == null) goto L22;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x010f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(kq8 kq8Var, boolean z) {
-        boolean z2;
-        String e;
-        this.n = kq8Var;
-        this.N = z;
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = kq8Var.a;
-        int i = tL_premiumSubscriptionOption.months;
-        TextView textView = this.b;
-        if (i == 1) {
-            textView.setText(ve6.M0(2131746645, null));
-        } else if (i == 6) {
-            textView.setText(ve6.M0(2131746644, null));
-        } else if (i != 12) {
-            textView.setText((i <= 12 || i % 12 != 0) ? ve6.G(i, "Months", new Object[0]) : ve6.G(i / 12, "PremiumTierAnnualYears", new Object[0]));
-        } else {
-            textView.setText(ve6.M0(2131746649, null));
-        }
-        if (!r11.b()) {
-            if (ni0.h().j()) {
-                kq8Var.a();
-            }
-            z2 = true;
-            this.M = z2;
-            TextView textView2 = this.c;
-            TextView textView3 = this.r;
-            TextView textView4 = this.d;
-            TextView textView5 = this.e;
-            if (z2) {
-                if (kq8Var.c() <= 0) {
-                    textView3.setVisibility(8);
-                    textView4.setVisibility(8);
-                    textView5.setVisibility(8);
-                } else {
-                    textView3.setText(ve6.a0(null, null, 2131749445, Integer.valueOf(kq8Var.c())));
-                    textView3.setVisibility(0);
-                    textView4.setVisibility(0);
-                    textView5.setVisibility(0);
-                }
-                if (r11.b() || tL_premiumSubscriptionOption.store_product == null) {
-                    e = ni0.h().e(kq8Var.e, kq8Var.b());
-                } else if (kq8Var.f == null) {
-                    e = "";
-                } else {
-                    ni0.h();
-                    e = ni0.f(kq8Var.b(), 6, kq8Var.e, false);
-                }
-                textView4.setText(e);
-                textView5.setText(ve6.a0(null, null, 2131746593, kq8Var.f()));
-                textView2.setText(ve6.a0(null, null, 2131746594, kq8Var.e()));
-                if (tL_premiumSubscriptionOption.current) {
-                    textView5.setVisibility(0);
-                    textView5.setText(ve6.M0(2131742374, null));
-                }
-            } else {
-                textView3.setText(ve6.a0(null, null, 2131749445, 10));
-                textView3.setVisibility(0);
-                textView4.setVisibility(0);
-                textView5.setVisibility(0);
-                textView4.setText("USD00.00");
-                textView5.setText(ve6.a0(null, null, 2131746593, 1000));
-                textView2.setText(ve6.a0(null, null, 2131746594, 100));
-            }
-            requestLayout();
-        }
-        z2 = false;
-        this.M = z2;
-        TextView textView22 = this.c;
-        TextView textView32 = this.r;
-        TextView textView42 = this.d;
-        TextView textView52 = this.e;
-        if (z2) {
-        }
-        requestLayout();
-    }
-
-    public final void b(View view) {
-        Rect rect = gl.Q;
-        rect.right = view.getMeasuredWidth() + rect.left;
-        rect.bottom = view.getMeasuredHeight() + rect.top;
-        if (ve6.a0) {
-            int i = rect.right;
-            rect.right = getWidth() - rect.left;
-            rect.left = getWidth() - i;
-        }
-        view.layout(rect.left, rect.top, rect.right, rect.bottom);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        this.a.a(z, z2);
-    }
-
-    public final void d() {
-        vq8 vq8Var = this.F;
-        if (vq8Var != null) {
-            vq8Var.d();
-            return;
-        }
-        int w0 = ctb.w0(null, this.s, false);
-        int w02 = ctb.w0(null, this.w, false);
-        if (this.H == w02 && this.G == w0) {
-            return;
-        }
-        this.G = w0;
-        this.H = w02;
-        int M = gl.M(200.0f);
-        this.x = M;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M, 0.0f, new int[]{w02, w0, w0, w02}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
-        this.y = linearGradient;
-        this.E.setShader(linearGradient);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        if (!this.M) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        vq8 vq8Var = this.F;
-        Paint paint = vq8Var != null ? vq8Var.E : this.E;
-        drawChild(canvas, this.a, getDrawingTime());
-        d();
-        e();
-        RectF rectF = gl.P;
-        TextView textView = this.c;
-        rectF.set(textView.getLeft(), gl.M(4.0f) + textView.getTop(), textView.getRight(), textView.getBottom() - gl.M(4.0f));
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), paint);
-        TextView textView2 = this.d;
-        rectF.set(textView2.getLeft(), gl.M(3.0f) + textView2.getTop(), textView2.getRight(), textView2.getBottom() - gl.M(3.0f));
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), paint);
-        TextView textView3 = this.b;
-        rectF.set(textView3.getLeft(), gl.M(4.0f) + textView3.getTop(), textView3.getRight(), textView3.getBottom() - gl.M(4.0f));
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), paint);
+    public vq8(Context context, int i) {
+        super(context, null);
+        ArrayList arrayList = new ArrayList();
+        this.f3 = arrayList;
+        this.h3 = true;
+        this.i3 = true;
+        ip8 ip8Var = (ip8) this;
+        this.m3 = new f87(ip8Var, (byte) 11);
+        this.n3 = new q53(0.0f, 0.5f, 0.5f, 1.0f);
+        this.o3 = new ArrayList();
+        this.p3 = new zp7((byte) 8);
+        this.t3 = -1;
+        this.j3 = i;
+        a86 a86Var = new a86();
+        this.g3 = a86Var;
+        setLayoutManager(a86Var);
+        setAdapter(new sq8(ip8Var));
+        setClipChildren(false);
+        setOnScrollListener(new wt7(ip8Var, (byte) 5));
+        setOnItemClickListener(new aj4(ip8Var, (byte) 23));
+        nv6.d0(i).q1();
+        arrayList.clear();
+        arrayList.addAll(nv6.d0(i).C0);
+        getAdapter().f();
         invalidate();
     }
 
-    public final void e() {
-        vq8 vq8Var = this.F;
-        if (vq8Var != null) {
-            vq8Var.e();
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long abs = Math.abs(this.J - elapsedRealtime);
-        if (abs > 17) {
-            abs = 16;
-        }
-        if (abs < 4) {
-            abs = 0;
-        }
-        int measuredWidth = getMeasuredWidth();
-        this.J = elapsedRealtime;
-        int i = (int) (((abs * measuredWidth) / 400.0f) + this.K);
-        this.K = i;
-        if (i >= (measuredWidth << 2)) {
-            i = (-this.x) << 1;
-            this.K = i;
-        }
-        float f = i + this.L;
-        Matrix matrix = this.I;
-        matrix.setTranslate(f, 0.0f);
-        LinearGradient linearGradient = this.y;
-        if (linearGradient != null) {
-            linearGradient.setLocalMatrix(matrix);
-        }
-    }
-
-    public kq8 getTier() {
-        return this.n;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.N) {
-            boolean z = ve6.a0;
-            TextView textView = this.b;
-            if (z) {
-                canvas.drawLine(0.0f, getHeight() - 1, textView.getRight(), getHeight() - 1, ctb.j0);
+    public final void F1(View view, boolean z) {
+        this.k3 = view != null;
+        for (int i = 0; i < getChildCount(); i++) {
+            uq8 uq8Var = (uq8) getChildAt(i);
+            if (uq8Var == view) {
+                uq8Var.a(true, true, z);
             } else {
-                canvas.drawLine(textView.getLeft(), getHeight() - 1, getWidth(), getHeight() - 1, ctb.j0);
+                uq8Var.a(!this.k3, false, z);
             }
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    public final void G1() {
+        if (this.v3) {
+            f87 f87Var = this.m3;
+            gl.r(f87Var);
+            gl.e3(f87Var, 2700L);
+        }
+    }
+
+    @Override // kr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == or7.o5) {
+            ArrayList arrayList = this.f3;
+            arrayList.clear();
+            arrayList.addAll(nv6.d0(this.j3).C0);
+            getAdapter().f();
+            invalidate();
+        }
+    }
+
+    @Override // ub9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.u3) {
+            ArrayList arrayList = this.o3;
+            arrayList.clear();
+            for (int i = 0; i < getChildCount(); i++) {
+                uq8 uq8Var = (uq8) getChildAt(i);
+                float measuredHeight = ((uq8Var.getMeasuredHeight() + uq8Var.getTop()) + (uq8Var.getMeasuredHeight() >> 1)) / (uq8Var.getMeasuredHeight() + (getMeasuredHeight() >> 1));
+                if (measuredHeight > 1.0f) {
+                    measuredHeight = 2.0f - measuredHeight;
+                }
+                float i2 = Utilities.i(measuredHeight, 1.0f, 0.0f);
+                uq8Var.a = i2;
+                uq8Var.b.setTranslationX((1.0f - this.n3.getInterpolation(i2)) * (-getMeasuredWidth()) * 2.0f);
+                arrayList.add(uq8Var);
+            }
+            Collections.sort(arrayList, this.p3);
+            if ((this.i3 || this.r3) && arrayList.size() > 0 && !this.f3.isEmpty()) {
+                View view = (View) m00.g(1, arrayList);
+                this.q3 = view;
+                F1(view, !this.i3);
+                this.i3 = false;
+                this.r3 = false;
+            } else if (this.q3 != m00.g(1, arrayList)) {
+                this.q3 = (View) m00.g(1, arrayList);
+                if (this.l3) {
+                    try {
+                        performHapticFeedback(3);
+                    } catch (Exception unused) {
+                    }
+                }
+            }
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                canvas.save();
+                canvas.translate(((uq8) arrayList.get(i3)).getX(), ((uq8) arrayList.get(i3)).getY());
+                ((uq8) arrayList.get(i3)).draw(canvas);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return true;
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        or7.f(this.j3).b(this, or7.o5);
+        G1();
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        or7.f(this.j3).n(this, or7.o5);
+    }
+
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        Rect rect = gl.Q;
-        byte b = this.h;
-        int paddingLeft = getPaddingLeft() + gl.M(b);
-        int measuredHeight = getMeasuredHeight();
-        qh2 qh2Var = this.a;
-        rect.set(paddingLeft, (int) ((measuredHeight - qh2Var.getMeasuredHeight()) / 2.0f), 0, 0);
-        b(qh2Var);
-        int measuredHeight2 = getMeasuredHeight();
-        TextView textView = this.c;
-        int measuredHeight3 = (int) ((measuredHeight2 - textView.getMeasuredHeight()) / 2.0f);
-        int i5 = b + this.f;
-        int measuredWidth = qh2Var.getMeasuredWidth() + gl.M(i5 + 24);
-        TextView textView2 = this.d;
-        int measuredWidth2 = measuredWidth + (textView2.getVisibility() == 0 ? textView2.getMeasuredWidth() : 0);
-        TextView textView3 = this.e;
-        int paddingLeft2 = getPaddingLeft() + textView3.getMeasuredWidth() + measuredWidth2;
-        int measuredWidth3 = getMeasuredWidth() - textView.getMeasuredWidth();
-        TextView textView4 = this.r;
-        if (paddingLeft2 > measuredWidth3 && textView4.getVisibility() == 0) {
-            measuredHeight3 = getPaddingTop() + gl.M(2.0f);
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.h3 && !this.f3.isEmpty() && getChildCount() > 0) {
+            this.h3 = false;
+            gl.d3(new bj8(this, (byte) 8));
         }
-        rect.set(((getMeasuredWidth() - textView.getMeasuredWidth()) - gl.M(16.0f)) - getPaddingRight(), measuredHeight3, 0, 0);
-        b(textView);
-        float f = i5;
-        int paddingLeft3 = getPaddingLeft() + qh2Var.getMeasuredWidth() + gl.M(f);
-        int visibility = textView3.getVisibility();
-        TextView textView5 = this.b;
-        rect.set(paddingLeft3, visibility == 8 ? (int) ((getMeasuredHeight() - textView5.getMeasuredHeight()) / 2.0f) : getPaddingTop(), 0, 0);
-        b(textView5);
-        if (textView4.getVisibility() == 0) {
-            rect.set(textView5.getMeasuredWidth() + getPaddingLeft() + qh2Var.getMeasuredWidth() + gl.M(i5 + 6), gl.M(2.0f) + getPaddingTop(), 0, 0);
-            b(textView4);
+        int i5 = this.t3;
+        if (i5 > 0) {
+            zc9 L = L(i5);
+            if (L != null) {
+                F1(L.a, false);
+            }
+            this.t3 = -1;
         }
-        rect.set(getPaddingLeft() + qh2Var.getMeasuredWidth() + gl.M(f), (getMeasuredHeight() - textView2.getMeasuredHeight()) - getPaddingBottom(), 0, 0);
-        b(textView2);
-        rect.set(getPaddingLeft() + qh2Var.getMeasuredWidth() + gl.M(f) + (textView2.getVisibility() == 0 ? gl.M(6.0f) + textView2.getMeasuredWidth() : 0), (getMeasuredHeight() - textView3.getMeasuredHeight()) - getPaddingBottom(), 0, 0);
-        b(textView3);
     }
 
-    @Override // android.view.View
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = gl.M(58.0f);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(gl.M(28.0f), TLObject.FLAG_30);
-        qh2 qh2Var = this.a;
-        qh2Var.measure(makeMeasureSpec, makeMeasureSpec);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size - qh2Var.getMeasuredWidth(), TLObject.FLAG_31);
-        int makeMeasureSpec3 = View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31);
-        TextView textView = this.c;
-        textView.measure(makeMeasureSpec2, makeMeasureSpec3);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec((size - qh2Var.getMeasuredWidth()) - textView.getMeasuredWidth(), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
-        TextView textView2 = this.r;
-        if (textView2.getVisibility() == 0) {
-            textView2.measure(View.MeasureSpec.makeMeasureSpec((size - qh2Var.getMeasuredWidth()) - textView.getMeasuredWidth(), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        if (View.MeasureSpec.getSize(i2) > View.MeasureSpec.getSize(i)) {
+            this.s3 = View.MeasureSpec.getSize(i);
         } else {
-            textView2.measure(TLObject.FLAG_30, TLObject.FLAG_30);
+            this.s3 = View.MeasureSpec.getSize(i2);
         }
-        int makeMeasureSpec4 = View.MeasureSpec.makeMeasureSpec(size - qh2Var.getMeasuredWidth(), TLObject.FLAG_31);
-        int makeMeasureSpec5 = View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31);
-        TextView textView3 = this.d;
-        textView3.measure(makeMeasureSpec4, makeMeasureSpec5);
-        int f = yo8.f(6.0f, (size - qh2Var.getMeasuredWidth()) - (textView3.getVisibility() == 0 ? textView3.getMeasuredWidth() : 0), TLObject.FLAG_31);
-        int makeMeasureSpec6 = View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31);
-        TextView textView4 = this.e;
-        textView4.measure(f, makeMeasureSpec6);
-        if (textView4.getVisibility() != 0) {
-            M -= gl.M(8.0f);
+        super.onMeasure(i, i2);
+    }
+
+    public void setAutoPlayEnabled(boolean z) {
+        if (this.v3 != z) {
+            this.v3 = z;
+            if (!z) {
+                gl.r(this.m3);
+                F1(null, true);
+            } else {
+                G1();
+                this.r3 = true;
+                invalidate();
+            }
         }
-        setMeasuredDimension(size, M);
     }
 
-    public void setCirclePaintProvider(cx4 cx4Var) {
-        this.a.setCirclePaintProvider(cx4Var);
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        this.b.setAlpha(z ? 1.0f : 0.6f);
-        this.c.setAlpha(z ? 1.0f : 0.6f);
-        this.a.setAlpha(z ? 1.0f : 0.6f);
-    }
-
-    public void setGlobalGradientView(vq8 vq8Var) {
-        this.F = vq8Var;
-    }
-
-    public void setParentXOffset(float f) {
-        this.L = f;
-    }
-
-    public void setProgressDelegate(sh2 sh2Var) {
-        this.a.setProgressDelegate(sh2Var);
+    public void setOffset(float f) {
+        boolean z = Math.abs(f / ((float) getMeasuredWidth())) < 1.0f;
+        if (this.u3 != z) {
+            this.u3 = z;
+            invalidate();
+        }
     }
 }

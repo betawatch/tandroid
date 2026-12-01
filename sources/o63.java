@@ -6,18 +6,18 @@ import android.view.MotionEvent;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class o63 extends ImageView {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 1;
     public Object b;
     public final /* synthetic */ ViewGroup c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o63(q63 q63Var, Context context, tq3 tq3Var) {
+    public o63(q63 q63Var, Context context, sq3 sq3Var) {
         super(context);
         this.c = q63Var;
-        this.b = tq3Var;
+        this.b = sq3Var;
     }
 
     @Override // android.view.View
@@ -32,15 +32,15 @@ public final class o63 extends ImageView {
                     removeCallbacks(q63Var.h);
                 }
                 super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((tq3) this.b).a).onTouchEvent(motionEvent);
+                return ((GestureDetector) ((sq3) this.b).a).onTouchEvent(motionEvent);
             default:
                 return super.onTouchEvent(motionEvent);
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o63(y89 y89Var, Context context) {
+    public o63(a99 a99Var, Context context) {
         super(context);
-        this.c = y89Var;
+        this.c = a99Var;
     }
 }

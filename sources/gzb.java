@@ -1,63 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public enum gzb extends v1c {
-    public gzb() {
-        super("TagName", 9);
+public final class gzb extends c4 {
+    public static final Parcelable.Creator<gzb> CREATOR = new vjd((byte) 9);
+    public final ezb a;
+    public final String b;
+
+    static {
+        new gzb("supported", null);
+        new gzb("not-supported", null);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
-    
-        r0 = wk1.c(r2, r14.h, r0, r3 - r0);
-     */
-    @Override // v1c
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(fzb fzbVar, wk1 wk1Var) {
-        char c;
-        wk1Var.b();
-        int i = wk1Var.e;
-        int i2 = wk1Var.c;
-        char[] cArr = wk1Var.a;
-        while (true) {
-            int i3 = wk1Var.e;
-            if (i3 >= i2 || (c = cArr[i3]) == '\t' || c == '\n' || c == '\r' || c == '\f' || c == ' ' || c == '/' || c == '>' || c == 0) {
-                break;
-            } else {
-                wk1Var.e = i3 + 1;
-            }
+    public gzb(String str, String str2) {
+        x1f.h(str);
+        try {
+            this.a = ezb.a(str);
+            this.b = str2;
+        } catch (fzb e) {
+            throw new IllegalArgumentException(e);
         }
-        String str = "";
-        fzbVar.i.y(str);
-        char d = wk1Var.d();
-        if (d == 0) {
-            fzbVar.i.y(v1c.J0);
-            return;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gzb)) {
+            return false;
         }
-        if (d != ' ') {
-            if (d == '/') {
-                fzbVar.c = v1c.f0;
-                return;
-            }
-            qzb qzbVar = v1c.a;
-            if (d == '>') {
-                fzbVar.k();
-                fzbVar.c = qzbVar;
-                return;
-            }
-            if (d == 65535) {
-                fzbVar.l(this);
-                fzbVar.c = qzbVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                azb azbVar = fzbVar.i;
-                azbVar.getClass();
-                azbVar.y(String.valueOf(d));
-                return;
-            }
-        }
-        fzbVar.c = v1c.X;
+        gzb gzbVar = (gzb) obj;
+        return vaf.a(this.a, gzbVar.a) && vaf.a(this.b, gzbVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.l(parcel, 2, this.a.a);
+        y3f.l(parcel, 3, this.b);
+        y3f.s(parcel, r);
     }
 }

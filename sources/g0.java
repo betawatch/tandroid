@@ -7,7 +7,7 @@ import java.util.Iterator;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -62,7 +62,7 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                     if (gbVar.r) {
                         floatValue3 = 1.0f - floatValue3;
                     }
-                    float A = (int) of4.A(1.0f, floatValue3, gbVar.q, gbVar.p * floatValue3);
+                    float A = (int) nf4.A(1.0f, floatValue3, gbVar.q, gbVar.p * floatValue3);
                     if (!(gbVar instanceof q92)) {
                         gbVar.a.setTranslationY(A);
                     }
@@ -110,7 +110,7 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                 s20Var.B1.setCustomPaddingRight(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
             case 11:
-                ((yb0) obj).n0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((yb0) obj).o0(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 12:
                 cc0 cc0Var = (cc0) obj;
@@ -156,7 +156,7 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                 vr0Var.n.setTranslationY(gl.V1(vr0Var.x, 0, gl.M(42.0f)));
                 break;
             case 19:
-                ((cs0) obj).m0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((cs0) obj).n0(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 20:
                 ml mlVar = (ml) obj;

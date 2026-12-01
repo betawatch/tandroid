@@ -1,107 +1,31 @@
 // default package
 
-import java.io.IOException;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class foe extends aqe {
-    public final yvd a;
-    public final int b;
+public final class foe extends c4 {
+    public static final Parcelable.Creator<foe> CREATOR = new a9e((byte) 28);
+    public final int a;
+    public final long b;
+    public final ArrayList c;
 
-    public foe(yvd yvdVar) {
-        yvdVar.getClass();
-        this.a = yvdVar;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            yvd yvdVar2 = this.a;
-            if (i >= yvdVar2.s) {
-                break;
-            }
-            int a = ((aqe) yvdVar2.get(i)).a();
-            if (i2 < a) {
-                i2 = a;
-            }
-            i++;
-        }
-        int i3 = i2 + 1;
-        this.b = i3;
-        if (i3 > 8) {
-            throw new zl2("Exceeded cutoff limit for max depth of cbor value");
-        }
+    public foe(int i, long j, ArrayList arrayList) {
+        this.a = i;
+        this.b = j;
+        this.c = arrayList;
     }
 
-    @Override // aqe
-    public final int a() {
-        return this.b;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        yvd yvdVar = this.a;
-        int i = yvdVar.s;
-        aqe aqeVar = (aqe) obj;
-        int zza = aqeVar.zza();
-        int c = aqe.c(Byte.MIN_VALUE);
-        if (c != zza) {
-            return c - aqeVar.zza();
-        }
-        yvd yvdVar2 = ((foe) aqeVar).a;
-        int i2 = yvdVar2.s;
-        if (i != i2) {
-            return i - i2;
-        }
-        for (int i3 = 0; i3 < i; i3++) {
-            int compareTo = ((aqe) yvdVar.get(i3)).compareTo((aqe) yvdVar2.get(i3));
-            if (compareTo != 0) {
-                return compareTo;
-            }
-        }
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || foe.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((foe) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(aqe.c(Byte.MIN_VALUE)), this.a});
-    }
-
-    public final String toString() {
-        yvd yvdVar = this.a;
-        if (yvdVar.isEmpty()) {
-            return "[]";
-        }
-        ArrayList arrayList = new ArrayList();
-        int i = yvdVar.s;
-        for (int i2 = 0; i2 < i; i2++) {
-            arrayList.add(((aqe) yvdVar.get(i2)).toString().replace("\n", "\n  "));
-        }
-        StringBuilder sb = new StringBuilder("[\n  ");
-        Iterator it = arrayList.iterator();
-        try {
-            if (it.hasNext()) {
-                sb.append(smd.a(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) ",\n  ");
-                    sb.append(smd.a(it.next()));
-                }
-            }
-            sb.append("\n]");
-            return sb.toString();
-        } catch (IOException e) {
-            i27.c(e);
-            return null;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = y3f.r(parcel, 20293);
+        y3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        y3f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        y3f.p(parcel, 4, this.c);
+        y3f.s(parcel, r);
     }
 }

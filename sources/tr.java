@@ -10,7 +10,7 @@ import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class tr implements Application.ActivityLifecycleCallbacks {
     public static tr f;
@@ -33,14 +33,14 @@ public final class tr implements Application.ActivityLifecycleCallbacks {
                 this.b = false;
             }
             if (r11.a) {
-                ae4.b("switch to foreground");
+                zd4.b("switch to foreground");
             }
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
                 try {
-                    ((iq4) it.next()).b();
+                    ((hq4) it.next()).b();
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                 }
             }
         }
@@ -89,14 +89,14 @@ public final class tr implements Application.ActivityLifecycleCallbacks {
             this.c = SystemClock.elapsedRealtime();
             this.b = true;
             if (r11.a) {
-                ae4.b("switch to background");
+                zd4.b("switch to background");
             }
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
                 try {
-                    ((iq4) it.next()).a();
+                    ((hq4) it.next()).a();
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                 }
             }
         }

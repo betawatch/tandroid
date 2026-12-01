@@ -10,7 +10,7 @@ import android.text.TextPaint;
 import android.text.style.ReplacementSpan;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public class zn2 extends ReplacementSpan {
     public int E;
@@ -100,7 +100,7 @@ public class zn2 extends ReplacementSpan {
                             this.c.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
                         }
                     } else {
-                        i6 = ctb.w0(null, this.h, false);
+                        i6 = etb.w0(null, this.h, false);
                     }
                 }
                 z = false;
@@ -115,7 +115,7 @@ public class zn2 extends ReplacementSpan {
             byte b = this.G;
             if (b != 1) {
                 if (b == 2) {
-                    int g = yo8.g(i5, i3, 2, i3);
+                    int g = zo8.g(i5, i3, 2, i3);
                     Drawable drawable2 = this.c;
                     i7 = g - (drawable2 != null ? drawable2.getBounds().height() / 2 : 0);
                 } else if (b == 0) {
@@ -124,7 +124,7 @@ public class zn2 extends ReplacementSpan {
                     if (i9 == 0) {
                         i9 = this.c.getIntrinsicHeight();
                     }
-                    i7 = yo8.g(i8, i9, 2, i3) + gl.M(this.n);
+                    i7 = zo8.g(i8, i9, 2, i3) + gl.M(this.n);
                 }
             }
             canvas.translate(f + this.r, i7 + this.s);

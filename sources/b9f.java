@@ -1,27 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class b9f implements x7f {
-    public final l56 a;
-    public final p6f b;
+public final class b9f implements hv7 {
+    public static final b9f a = new b9f();
 
-    public b9f(Context context, p6f p6fVar) {
-        this.b = p6fVar;
-        c61 c61Var = c61.e;
-        kac.b(context);
-        iac c = kac.a().c(c61Var);
-        if (c61.d.contains(new w44("json"))) {
-            new l56(new r8f(c, (byte) 0));
-        }
-        this.a = new l56(new r8f(c, (byte) 1));
+    static {
+        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
     }
 
-    @Override // x7f
-    public final void a(px pxVar) {
-        this.b.getClass();
-        ((jac) this.a.get()).a(pxVar.b ? z90.a(pxVar.k()) : new z90(null, pxVar.k(), gr8.b, null), new qmb((byte) 21));
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

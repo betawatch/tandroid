@@ -1,26 +1,15 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class lb4 implements LineHeightSpan {
-    public final int a;
-    public final int b;
+public final class lb4 {
+    public final iq5 a;
+    public final TLRPC.PhotoSize b;
 
-    public lb4(Paint.FontMetricsInt fontMetricsInt, int i) {
-        this.a = fontMetricsInt.ascent - i;
-        this.b = fontMetricsInt.top - i;
-    }
-
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (i4 == i3) {
-            return;
-        }
-        int i5 = this.a;
-        fontMetricsInt.ascent = i5;
-        fontMetricsInt.top = Math.min(this.b, i5);
+    public lb4(iq5 iq5Var, TLRPC.PhotoSize photoSize) {
+        this.a = iq5Var;
+        this.b = photoSize;
     }
 }

@@ -6,12 +6,12 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class n38 extends Drawable implements Drawable.Callback {
     public final ul0 a;
     public final RectF b = new RectF();
-    public int c = nr7.d4;
+    public int c = or7.d4;
 
     public n38(ul0 ul0Var) {
         this.a = ul0Var;
@@ -26,8 +26,8 @@ public final class n38 extends Drawable implements Drawable.Callback {
         rectF.set(bounds);
         float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
         float f = this.c / 255.0f;
-        w39.c(canvas, rectF, min, f);
-        w39.a(min, f, 0, canvas, rectF);
+        x39.c(canvas, rectF, min, f);
+        x39.a(min, f, 0, canvas, rectF);
     }
 
     @Override // android.graphics.drawable.Drawable

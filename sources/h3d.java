@@ -1,85 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class h3d {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public cn1 l;
-    public final ArrayList m = new ArrayList();
+public final /* synthetic */ class h3d implements vhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i3d b;
 
-    public h3d(int i) {
-        this.a = i;
+    public /* synthetic */ h3d(i3d i3dVar, byte b) {
+        this.a = b;
+        this.b = i3dVar;
     }
 
-    public final void a() {
-        cn1 cn1Var;
-        if (this.c) {
-            return;
+    @Override // vhc
+    public final void a(Object obj) {
+        byte b = this.a;
+        i3d i3dVar = this.b;
+        k3d k3dVar = (k3d) obj;
+        switch (b) {
+            case 0:
+                i3dVar.l = null;
+                i3dVar.i = true;
+                TLRPC.TL_webPage tL_webPage = i3dVar.j;
+                if (tL_webPage != null) {
+                    k3d.o(tL_webPage);
+                }
+                i3dVar.j = k3dVar.c;
+                i3dVar.c();
+                break;
+            default:
+                i3dVar.l = null;
+                i3dVar.i = true;
+                TLRPC.TL_webPage tL_webPage2 = i3dVar.j;
+                if (tL_webPage2 != null) {
+                    k3d.o(tL_webPage2);
+                }
+                i3dVar.j = k3dVar.c;
+                i3dVar.c();
+                break;
         }
-        this.c = true;
-        if (!this.g) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
-        }
-        if (this.i || (cn1Var = this.l) == null) {
-            return;
-        }
-        cn1Var.run();
-    }
-
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!vja.t0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(yv0 yv0Var) {
-        if (this.c) {
-            return;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            j3d.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = yv0Var.getUrl();
-        this.e = yv0Var.getProgress();
-        this.f = yv0Var.b;
-        cn1 cn1Var = this.l;
-        if (cn1Var != null) {
-            cn1Var.run();
-        }
-        this.l = j3d.e(yv0Var, new g3d(this, (byte) 1));
     }
 }

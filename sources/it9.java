@@ -1,40 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class it9 extends CameraView {
-    private final Path a;
-    public final /* synthetic */ jt9 b;
+public final /* synthetic */ class it9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
+    public final /* synthetic */ kt9 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public it9(jt9 jt9Var, Context context) {
-        super(context, true, false);
-        this.b = jt9Var;
-        this.a = new Path();
+    public /* synthetic */ it9(kt9 kt9Var) {
+        this.a = kt9Var;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
+    public final void onCameraInit() {
+        kt9 kt9Var = this.a;
+        jt9 jt9Var = kt9Var.a;
+        if (kt9Var.c > 0) {
+            return;
+        }
+        CameraController.getInstance().recordVideo(jt9Var.getCameraSessionObject(), kt9Var.b, false, new it9(kt9Var), new ht9(kt9Var, (byte) 1), jt9Var, true);
     }
 
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        ((kc1) this.b).G.setAmplitude(d);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final boolean square() {
-        return true;
+    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
+    public final void onFinishVideoRecording(String str, long j) {
+        long currentTimeMillis = System.currentTimeMillis();
+        kt9 kt9Var = this.a;
+        kt9Var.d = currentTimeMillis;
+        gl.r(kt9Var.h);
+        if (kt9Var.y) {
+            return;
+        }
+        if (j <= 1000) {
+            kt9Var.a(false);
+            return;
+        }
+        kt9Var.a.destroy(true, null);
+        bp0 bp0Var = kt9Var.n;
+        if (bp0Var != null) {
+            bp0Var.a(kt9Var.b, str, Long.valueOf(j));
+        }
     }
 }

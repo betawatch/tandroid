@@ -1,25 +1,7 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final class lw4 implements nw4 {
-    public final /* synthetic */ WeakReference a;
-    public final /* synthetic */ mw4 b;
-
-    public lw4(WeakReference weakReference, mw4 mw4Var) {
-        this.a = weakReference;
-        this.b = mw4Var;
-    }
-
-    @Override // nw4
-    public final void a(kw4 kw4Var, int[] iArr) {
-        Object obj = this.a.get();
-        if (obj == null) {
-            ow4.a().c(this);
-        } else {
-            this.b.d(obj, kw4Var, iArr);
-        }
-    }
+public interface lw4 {
+    void b(Object obj, jw4 jw4Var, int[] iArr);
 }

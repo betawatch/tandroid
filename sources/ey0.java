@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ey0 extends Dialog {
     public final py0 a;
@@ -30,11 +30,11 @@ public final class ey0 extends Dialog {
         qy0 d = py0Var.d();
         cy0 cy0Var = new cy0(this, getContext());
         this.c = cy0Var;
-        paint.setColor(ctb.w0(null, ctb.a7, false));
+        paint.setColor(etb.w0(null, etb.a7, false));
         dy0 dy0Var = new dy0(d);
         this.b = dy0Var;
         setContentView(dy0Var, new ViewGroup.LayoutParams(-1, -1));
-        dy0Var.addView(cy0Var, uxe.e(-1, -2, 80));
+        dy0Var.addView(cy0Var, vxe.e(-1, -2, 80));
         dy0Var.setClipToPadding(false);
     }
 
@@ -47,7 +47,7 @@ public final class ey0 extends Dialog {
                     dy0 dy0Var = ey0Var.b;
                     View view = (View) dy0Var.a;
                     gl.C2(view);
-                    dy0Var.addView(view, uxe.e(-1, -1, nr7.D1));
+                    dy0Var.addView(view, vxe.e(-1, -1, or7.D1));
                 }
             }
         }
@@ -70,7 +70,7 @@ public final class ey0 extends Dialog {
             try {
                 super.dismiss();
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         }
     }

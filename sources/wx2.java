@@ -2,9 +2,9 @@
 
 import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wx2 implements aae {
+public final class wx2 implements bae {
     public final /* synthetic */ byte a;
     public Object b;
     public volatile Object c;
@@ -17,24 +17,24 @@ public final class wx2 implements aae {
     public final String toString() {
         switch (this.a) {
             case 2:
-                Object obj = (aae) this.c;
+                Object obj = (bae) this.c;
                 if (obj == tk2.f) {
-                    obj = sw6.o("<supplier that returned ", String.valueOf(this.b), ">");
+                    obj = rw6.o("<supplier that returned ", String.valueOf(this.b), ">");
                 }
-                return sw6.o("Suppliers.memoize(", String.valueOf(obj), ")");
+                return rw6.o("Suppliers.memoize(", String.valueOf(obj), ")");
             default:
                 return super.toString();
         }
     }
 
-    @Override // aae
+    @Override // bae
     public final Object zza() {
-        aae aaeVar = (aae) this.c;
+        bae baeVar = (bae) this.c;
         tk2 tk2Var = tk2.f;
-        if (aaeVar != tk2Var) {
+        if (baeVar != tk2Var) {
             synchronized (this) {
-                if (((aae) this.c) != tk2Var) {
-                    Object zza = ((aae) this.c).zza();
+                if (((bae) this.c) != tk2Var) {
+                    Object zza = ((bae) this.c).zza();
                     this.b = zza;
                     this.c = tk2Var;
                     return zza;

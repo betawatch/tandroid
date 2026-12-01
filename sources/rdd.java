@@ -1,64 +1,42 @@
 // default package
 
-import android.content.Context;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class rdd extends t25 {
-    public final mpb F;
+public final class rdd implements z25, a35 {
+    public final yn a;
+    public final boolean b;
+    public bcd c;
 
-    public rdd(Context context, Looper looper, ef4 ef4Var, mpb mpbVar, a35 a35Var, b35 b35Var) {
-        super(nr7.s4, ef4Var, a35Var, b35Var, context, looper);
-        this.F = mpbVar;
+    public rdd(yn ynVar, boolean z) {
+        this.a = ynVar;
+        this.b = z;
     }
 
-    @Override // sg0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    @Override // z25
+    public final void onConnected(Bundle bundle) {
+        x1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnected(bundle);
+    }
+
+    @Override // a35
+    public final void onConnectionFailed(zt2 zt2Var) {
+        yn ynVar = this.a;
+        boolean z = this.b;
+        x1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        bcd bcdVar = this.c;
+        bcdVar.a.lock();
+        try {
+            bcdVar.m.A1(zt2Var, ynVar, z);
+        } finally {
+            bcdVar.a.unlock();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        return queryLocalInterface instanceof jdd ? (jdd) queryLocalInterface : new jdd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
     }
 
-    @Override // sg0
-    public final ha4[] f() {
-        return kod.c;
-    }
-
-    @Override // sg0
-    public final Bundle h() {
-        mpb mpbVar = this.F;
-        mpbVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = mpbVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
-        }
-        return bundle;
-    }
-
-    @Override // sg0
-    public final int i() {
-        return 203400000;
-    }
-
-    @Override // sg0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
-    }
-
-    @Override // sg0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
-    }
-
-    @Override // sg0
-    public final boolean p() {
-        return true;
+    @Override // z25
+    public final void onConnectionSuspended(int i) {
+        x1f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnectionSuspended(i);
     }
 }

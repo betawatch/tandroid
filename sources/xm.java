@@ -18,13 +18,13 @@ import android.util.AttributeSet;
 import android.util.StateSet;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class xm extends Drawable implements Drawable.Callback {
     public static final /* synthetic */ int K = 0;
     public boolean E;
     public um F;
-    public kwd G;
+    public lwd G;
     public boolean J;
     public um a;
     public Rect b;
@@ -37,7 +37,7 @@ public final class xm extends Drawable implements Drawable.Callback {
     public long w;
     public in x;
     public um y;
-    public int e = nr7.d4;
+    public int e = or7.d4;
     public int h = -1;
     public int H = -1;
     public int I = -1;
@@ -74,7 +74,7 @@ public final class xm extends Drawable implements Drawable.Callback {
             throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": invalid animated-selector tag " + name);
         }
         xm xmVar = new xm(null, null);
-        TypedArray d = l7f.d(resources2, theme, attributeSet, i69.a);
+        TypedArray d = m7f.d(resources2, theme, attributeSet, k69.a);
         int i = 1;
         xmVar.setVisible(d.getBoolean(1, true), true);
         um umVar = xmVar.F;
@@ -92,7 +92,7 @@ public final class xm extends Drawable implements Drawable.Callback {
             umVar2.b = resources2;
             int i4 = resources2.getDisplayMetrics().densityDpi;
             if (i4 == 0) {
-                i4 = nr7.p2;
+                i4 = or7.p2;
             }
             int i5 = umVar2.c;
             umVar2.c = i4;
@@ -112,7 +112,7 @@ public final class xm extends Drawable implements Drawable.Callback {
             }
             if (next3 == i2 && depth <= depth2) {
                 if (xmlResourceParser.getName().equals("item")) {
-                    TypedArray d2 = l7f.d(resources2, theme, attributeSet, i69.b);
+                    TypedArray d2 = m7f.d(resources2, theme, attributeSet, k69.b);
                     int resourceId = d2.getResourceId(z ? 1 : 0, z ? 1 : 0);
                     int resourceId2 = d2.getResourceId(i, -1);
                     Drawable g = resourceId2 > 0 ? qi9.d().g(context2, resourceId2) : null;
@@ -140,7 +140,7 @@ public final class xm extends Drawable implements Drawable.Callback {
                             throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": <item> tag requires a 'drawable' attribute or child tag defining a drawable");
                         }
                         if (xmlResourceParser.getName().equals("vector")) {
-                            g = new vic();
+                            g = new yic();
                             g.inflate(resources2, xmlResourceParser, attributeSet, theme);
                         } else {
                             g = wq2.a(resources, xmlResourceParser, attributeSet, theme);
@@ -154,7 +154,7 @@ public final class xm extends Drawable implements Drawable.Callback {
                     umVar3.H[a] = trimStateSet;
                     umVar3.J.c(a, Integer.valueOf(resourceId));
                 } else if (xmlResourceParser.getName().equals("transition")) {
-                    TypedArray d3 = l7f.d(resources2, theme, attributeSet, i69.c);
+                    TypedArray d3 = m7f.d(resources2, theme, attributeSet, k69.c);
                     int resourceId3 = d3.getResourceId(2, -1);
                     int resourceId4 = d3.getResourceId(1, -1);
                     int resourceId5 = d3.getResourceId(z ? 1 : 0, -1);
@@ -227,14 +227,14 @@ public final class xm extends Drawable implements Drawable.Callback {
             long j = this.s;
             if (j != 0) {
                 if (j > uptimeMillis) {
-                    drawable2.setAlpha(((255 - (((int) ((j - uptimeMillis) * 255)) / this.a.y)) * this.e) / nr7.d4);
+                    drawable2.setAlpha(((255 - (((int) ((j - uptimeMillis) * 255)) / this.a.y)) * this.e) / or7.d4);
                     z2 = true;
                     drawable = this.d;
                     if (drawable == null) {
                         long j2 = this.w;
                         if (j2 != 0) {
                             if (j2 > uptimeMillis) {
-                                drawable.setAlpha(((((int) ((j2 - uptimeMillis) * 255)) / this.a.z) * this.e) / nr7.d4);
+                                drawable.setAlpha(((((int) ((j2 - uptimeMillis) * 255)) / this.a.z) * this.e) / or7.d4);
                                 if (z && z3) {
                                     scheduleSelf(this.r, uptimeMillis + 16);
                                     return;
@@ -297,7 +297,7 @@ public final class xm extends Drawable implements Drawable.Callback {
             umVar.b = resources;
             int i3 = resources.getDisplayMetrics().densityDpi;
             if (i3 == 0) {
-                i3 = nr7.p2;
+                i3 = or7.p2;
             }
             int i4 = umVar.c;
             umVar.c = i3;
@@ -753,9 +753,9 @@ public final class xm extends Drawable implements Drawable.Callback {
     @Override // android.graphics.drawable.Drawable
     public final void jumpToCurrentState() {
         e();
-        kwd kwdVar = this.G;
-        if (kwdVar != null) {
-            kwdVar.d();
+        lwd lwdVar = this.G;
+        if (lwdVar != null) {
+            lwdVar.d();
             this.G = null;
             h(this.H);
             this.H = -1;
@@ -830,23 +830,23 @@ public final class xm extends Drawable implements Drawable.Callback {
     */
     public final boolean onStateChange(int[] iArr) {
         int i;
-        kwd tmVar;
+        lwd tmVar;
         um umVar = this.F;
         int f = umVar.f(iArr);
         if (f < 0) {
             f = umVar.f(StateSet.WILD_CARD);
         }
         if (f != this.h) {
-            kwd kwdVar = this.G;
-            if (kwdVar != null) {
+            lwd lwdVar = this.G;
+            if (lwdVar != null) {
                 if (f != this.H) {
-                    if (f == this.I && kwdVar.a()) {
-                        kwdVar.b();
+                    if (f == this.I && lwdVar.a()) {
+                        lwdVar.b();
                         this.H = this.I;
                         this.I = f;
                     } else {
                         i = this.H;
-                        kwdVar.d();
+                        lwdVar.d();
                     }
                 }
                 r2 = true;
@@ -997,10 +997,10 @@ public final class xm extends Drawable implements Drawable.Callback {
     @Override // android.graphics.drawable.Drawable
     public final boolean setVisible(boolean z, boolean z2) {
         boolean j = j(z, z2);
-        kwd kwdVar = this.G;
-        if (kwdVar != null && (j || z2)) {
+        lwd lwdVar = this.G;
+        if (lwdVar != null && (j || z2)) {
             if (z) {
-                kwdVar.c();
+                lwdVar.c();
                 return j;
             }
             jumpToCurrentState();

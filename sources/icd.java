@@ -1,22 +1,13 @@
 // default package
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public interface icd {
-    void a();
+    void C0(int i);
 
-    boolean b(eed eedVar);
+    void j1(Bundle bundle);
 
-    ug0 c(ug0 ug0Var);
-
-    void d();
-
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    void v(zt2 zt2Var);
 }

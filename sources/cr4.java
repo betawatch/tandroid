@@ -1,14 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class cr4 {
-    public float[] a;
-    public byte b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+    public final /* synthetic */ fr4 a;
+
+    public cr4(fr4 fr4Var) {
+        this.a = fr4Var;
+    }
+
+    public final void a() {
+        fr4 fr4Var = this.a;
+        fr4Var.h0.f();
+        fnd.b(fr4Var);
+        Bundle bundle = fr4Var.b;
+        fr4Var.h0.g(bundle != null ? bundle.getBundle("registryState") : null);
+    }
 }

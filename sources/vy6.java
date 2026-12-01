@@ -1,16 +1,14 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class vy6 extends yc9 {
-    public final TextView v;
+public final class vy6 {
+    public final Object a;
+    public final byte b;
 
-    public vy6(View view) {
-        super(view);
-        this.v = (TextView) view.findViewById(R.id.mr_cast_header_name);
+    /* JADX WARN: Multi-variable type inference failed */
+    public vy6(Object obj, int i) {
+        this.a = obj;
+        this.b = i;
     }
 }

@@ -1,37 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uwa implements Runnable {
+public final /* synthetic */ class uwa implements vhc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wza b;
-    public final /* synthetic */ wy4 c;
+    public final /* synthetic */ xza b;
+    public final /* synthetic */ vy4 c;
 
-    public /* synthetic */ uwa(wza wzaVar, wy4 wy4Var, byte b) {
+    public /* synthetic */ uwa(xza xzaVar, vy4 vy4Var, byte b) {
         this.a = b;
-        this.b = wzaVar;
-        this.c = wy4Var;
+        this.b = xzaVar;
+        this.c = vy4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // vhc
+    public final void a(Object obj) {
         byte b = this.a;
-        wy4 wy4Var = this.c;
-        wza wzaVar = this.b;
+        vy4 vy4Var = this.c;
+        xza xzaVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                if (wy4Var != null) {
-                    wy4Var.dismiss();
-                    wzaVar.M0 = true;
+                xzaVar.b2.setLoading(bool.booleanValue());
+                if (vy4Var != null) {
+                    vy4Var.A0(bool.booleanValue());
+                    break;
                 }
-                wzaVar.dismiss();
                 break;
             default:
-                if (wy4Var != null) {
-                    wy4Var.dismiss();
-                    wzaVar.M0 = true;
+                xzaVar.b2.setLoading(bool.booleanValue());
+                if (vy4Var != null) {
+                    vy4Var.A0(bool.booleanValue());
+                    break;
                 }
-                wzaVar.dismiss();
                 break;
         }
     }

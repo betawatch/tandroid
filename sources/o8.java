@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o8 implements ed {
     public final /* synthetic */ byte a;
@@ -27,13 +27,13 @@ public final /* synthetic */ class o8 implements ed {
                     u8Var.getParentActivity().startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             default:
-                yk6 yk6Var = new yk6();
-                yk6Var.G = (byte) 2;
-                u8Var.presentFragment(yk6Var, true);
+                xk6 xk6Var = new xk6();
+                xk6Var.G = (byte) 2;
+                u8Var.presentFragment(xk6Var, true);
                 break;
         }
     }

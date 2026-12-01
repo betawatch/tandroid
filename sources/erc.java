@@ -1,30 +1,30 @@
 // default package
 
-import android.media.AudioManager;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class erc implements Runnable {
+public final /* synthetic */ class erc implements ohc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AudioManager b;
+    public final /* synthetic */ VoIPService b;
 
-    public /* synthetic */ erc(AudioManager audioManager, byte b) {
+    public /* synthetic */ erc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = audioManager;
+        this.b = voIPService;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ohc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        AudioManager audioManager = this.b;
+        VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
                 break;
             default:
-                VoipAudioManager.lambda$stopBluetooth$2(audioManager);
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
                 break;
         }
     }

@@ -7,16 +7,16 @@ import android.widget.Button;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ij3 extends pz1 {
     public final /* synthetic */ Object A0;
     public final /* synthetic */ byte z0 = 4;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(mn9 mn9Var, Context context, ysb ysbVar) {
-        super(R.drawable.send_plane_24, ysbVar, context, true);
-        this.A0 = mn9Var;
+    public ij3(nn9 nn9Var, Context context, atb atbVar) {
+        super(R.drawable.send_plane_24, atbVar, context, true);
+        this.A0 = nn9Var;
     }
 
     @Override // pz1
@@ -26,7 +26,7 @@ public final class ij3 extends pz1 {
             case 1:
                 return false;
             case 2:
-                return ((ql9) this.A0).h0();
+                return ((rl9) this.A0).i0();
             default:
                 return super.b();
         }
@@ -38,12 +38,12 @@ public final class ij3 extends pz1 {
         Object obj = this.A0;
         switch (b) {
             case 2:
-                if (((ql9) obj).M0 || this.w > 0) {
+                if (((rl9) obj).M0 || this.w > 0) {
                     break;
                 }
                 break;
             case 3:
-                if (((mn9) obj).a0 || this.w > 0) {
+                if (((nn9) obj).a0 || this.w > 0) {
                     break;
                 }
                 break;
@@ -57,11 +57,11 @@ public final class ij3 extends pz1 {
         Object obj = this.A0;
         switch (b) {
             case 1:
-                int i = ctb.qg;
+                int i = etb.qg;
                 Drawable[] drawableArr = PhotoViewer.e9;
                 return ((PhotoViewer) obj).y0(i);
             case 4:
-                return ctb.v0(ctb.S5, ((ija) obj).H0);
+                return etb.v0(etb.S5, ((jja) obj).H0);
             default:
                 return super.getFillColor();
         }
@@ -86,7 +86,7 @@ public final class ij3 extends pz1 {
         switch (this.z0) {
             case 0:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(ve6.G(((yk3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setText(ue6.G(((yk3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
                 accessibilityNodeInfo.setClassName(Button.class.getName());
                 accessibilityNodeInfo.setLongClickable(true);
                 accessibilityNodeInfo.setClickable(true);
@@ -98,26 +98,26 @@ public final class ij3 extends pz1 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(ql9 ql9Var, Context context, int i, ysb ysbVar) {
-        super(i, ysbVar, context, true);
-        this.A0 = ql9Var;
+    public ij3(rl9 rl9Var, Context context, int i, atb atbVar) {
+        super(i, atbVar, context, true);
+        this.A0 = rl9Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(ija ijaVar, Context context, ysb ysbVar) {
-        super(R.drawable.send_plane_24, ysbVar, context, false);
-        this.A0 = ijaVar;
+    public ij3(jja jjaVar, Context context, atb atbVar) {
+        super(R.drawable.send_plane_24, atbVar, context, false);
+        this.A0 = jjaVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(yk3 yk3Var, Context context, ysb ysbVar) {
-        super(R.drawable.send_plane_24, ysbVar, context, false);
+    public ij3(yk3 yk3Var, Context context, atb atbVar) {
+        super(R.drawable.send_plane_24, atbVar, context, false);
         this.A0 = yk3Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij3(PhotoViewer photoViewer, Context context, ysb ysbVar) {
-        super(R.drawable.send_plane_24, ysbVar, context, false);
+    public ij3(PhotoViewer photoViewer, Context context, atb atbVar) {
+        super(R.drawable.send_plane_24, atbVar, context, false);
         this.A0 = photoViewer;
     }
 }

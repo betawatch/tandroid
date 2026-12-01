@@ -2,9 +2,9 @@
 
 import android.app.Activity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ii3 implements shc {
+public final /* synthetic */ class ii3 implements vhc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Activity b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class ii3 implements shc {
         this.b = activity;
     }
 
-    @Override // shc
+    @Override // vhc
     public final void a(Object obj) {
         byte b = this.a;
         Activity activity = this.b;
@@ -21,8 +21,8 @@ public final /* synthetic */ class ii3 implements shc {
         switch (b) {
             case 0:
                 if (bool.booleanValue()) {
-                    if (!j1f.a()) {
-                        j1f.f();
+                    if (!k1f.a()) {
+                        k1f.f();
                         break;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
@@ -32,8 +32,8 @@ public final /* synthetic */ class ii3 implements shc {
                 break;
             default:
                 if (bool.booleanValue()) {
-                    if (!j1f.a()) {
-                        j1f.f();
+                    if (!k1f.a()) {
+                        k1f.f();
                         break;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);

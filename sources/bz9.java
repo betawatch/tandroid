@@ -1,645 +1,118 @@
 // default package
 
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract class bz9 {
-    public static final Class a;
-    public static final wec b;
-    public static final wec c;
+public final class bz9 extends SQLiteOpenHelper {
+    public static final String c = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
+    public static final byte d = 7;
+    public static final List e = Arrays.asList(new az9((byte) 0), new az9((byte) 1), new az9((byte) 2), new az9((byte) 3), new az9((byte) 4), new az9((byte) 5), new az9((byte) 6));
+    public final int a;
+    public boolean b;
 
-    static {
-        Class<?> cls;
-        Class<?> cls2;
-        g19 g19Var = g19.c;
-        wec wecVar = null;
-        try {
-            cls = Class.forName("androidx.datastore.preferences.protobuf.GeneratedMessage");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            g19 g19Var2 = g19.c;
-            try {
-                cls2 = Class.forName("androidx.datastore.preferences.protobuf.UnknownFieldSetSchema");
-            } catch (Throwable unused2) {
-                cls2 = null;
-            }
-            if (cls2 != null) {
-                wecVar = (wec) cls2.getConstructor(null).newInstance(null);
-            }
-        } catch (Throwable unused3) {
-        }
-        b = wecVar;
-        c = new wec();
+    public bz9(int i, Context context, String str) {
+        super(context, str, (SQLiteDatabase.CursorFactory) null, i);
+        this.b = false;
+        this.a = i;
     }
 
-    public static int a(List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
+    public static void a(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        List list = e;
+        if (i2 > list.size()) {
+            StringBuilder o = et2.o("Migration from ", i, " to ", i2, " was requested, but cannot be performed. Only ");
+            o.append(list.size());
+            o.append(" migrations are provided");
+            throw new IllegalArgumentException(o.toString());
         }
-        if (list instanceof gu5) {
-            if (size <= 0) {
-                return 0;
+        while (i < i2) {
+            switch (((az9) list.get(i)).a) {
+                case 0:
+                    sQLiteDatabase.execSQL("CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)");
+                    sQLiteDatabase.execSQL("CREATE TABLE event_metadata (_id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, name TEXT NOT NULL, value TEXT NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE)");
+                    sQLiteDatabase.execSQL("CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)");
+                    sQLiteDatabase.execSQL("CREATE INDEX events_backend_id on events(context_id)");
+                    sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)");
+                    break;
+                case 1:
+                    sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
+                    sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
+                    sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
+                    break;
+                case 2:
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
+                    break;
+                case 3:
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
+                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+                    sQLiteDatabase.execSQL("CREATE TABLE event_payloads (sequence_num INTEGER NOT NULL, event_id INTEGER NOT NULL, bytes BLOB NOT NULL,FOREIGN KEY (event_id) REFERENCES events(_id) ON DELETE CASCADE,PRIMARY KEY (sequence_num, event_id))");
+                    break;
+                case 4:
+                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+                    sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+                    sQLiteDatabase.execSQL("CREATE TABLE log_event_dropped (log_source VARCHAR(45) NOT NULL,reason INTEGER NOT NULL,events_dropped_count BIGINT NOT NULL,PRIMARY KEY(log_source, reason))");
+                    sQLiteDatabase.execSQL("CREATE TABLE global_log_event_state (last_metrics_upload_ms BIGINT PRIMARY KEY)");
+                    sQLiteDatabase.execSQL(c);
+                    break;
+                case 5:
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
+                    break;
+                default:
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
+                    sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
+                    break;
             }
-            throw null;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += am2.i(((Integer) list.get(i2)).intValue());
-        }
-        return i;
-    }
-
-    public static int b(int i, List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        return (am2.g(i) + 4) * size;
-    }
-
-    public static int c(int i, List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        return (am2.g(i) + 8) * size;
-    }
-
-    public static int d(List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof gu5) {
-            if (size <= 0) {
-                return 0;
-            }
-            throw null;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += am2.i(((Integer) list.get(i2)).intValue());
-        }
-        return i;
-    }
-
-    public static int e(List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof cl6) {
-            if (size <= 0) {
-                return 0;
-            }
-            throw null;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += am2.i(((Long) list.get(i2)).longValue());
-        }
-        return i;
-    }
-
-    public static int f(List list) {
-        int size = list.size();
-        if (size != 0) {
-            if (!(list instanceof gu5)) {
-                int i = 0;
-                for (int i2 = 0; i2 < size; i2++) {
-                    int intValue = ((Integer) list.get(i2)).intValue();
-                    i += am2.h((intValue << 1) ^ (intValue >> 31));
-                }
-                return i;
-            }
-            et2.t(list);
-            if (size > 0) {
-                throw null;
-            }
-        }
-        return 0;
-    }
-
-    public static int g(List list) {
-        int size = list.size();
-        if (size != 0) {
-            if (!(list instanceof cl6)) {
-                int i = 0;
-                for (int i2 = 0; i2 < size; i2++) {
-                    long longValue = ((Long) list.get(i2)).longValue();
-                    i += am2.i((longValue << 1) ^ (longValue >> 63));
-                }
-                return i;
-            }
-            et2.t(list);
-            if (size > 0) {
-                throw null;
-            }
-        }
-        return 0;
-    }
-
-    public static int h(List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof gu5) {
-            if (size <= 0) {
-                return 0;
-            }
-            throw null;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += am2.h(((Integer) list.get(i2)).intValue());
-        }
-        return i;
-    }
-
-    public static int i(List list) {
-        int size = list.size();
-        if (size == 0) {
-            return 0;
-        }
-        if (list instanceof cl6) {
-            if (size <= 0) {
-                return 0;
-            }
-            throw null;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += am2.i(((Long) list.get(i2)).longValue());
-        }
-        return i;
-    }
-
-    public static void k(wec wecVar, Object obj, Object obj2) {
-        wecVar.getClass();
-        yw4 yw4Var = (yw4) obj;
-        vec vecVar = yw4Var.unknownFields;
-        vec vecVar2 = ((yw4) obj2).unknownFields;
-        vec vecVar3 = vec.f;
-        if (!vecVar3.equals(vecVar2)) {
-            if (vecVar3.equals(vecVar)) {
-                int i = vecVar.a + vecVar2.a;
-                int[] copyOf = Arrays.copyOf(vecVar.b, i);
-                System.arraycopy(vecVar2.b, 0, copyOf, vecVar.a, vecVar2.a);
-                Object[] copyOf2 = Arrays.copyOf(vecVar.c, i);
-                System.arraycopy(vecVar2.c, 0, copyOf2, vecVar.a, vecVar2.a);
-                vecVar = new vec(i, copyOf, copyOf2, true);
-            } else {
-                vecVar.getClass();
-                if (!vecVar2.equals(vecVar3)) {
-                    if (!vecVar.e) {
-                        s5d.b();
-                        return;
-                    }
-                    int i2 = vecVar.a + vecVar2.a;
-                    vecVar.a(i2);
-                    System.arraycopy(vecVar2.b, 0, vecVar.b, vecVar.a, vecVar2.a);
-                    System.arraycopy(vecVar2.c, 0, vecVar.c, vecVar.a, vecVar2.a);
-                    vecVar.a = i2;
-                }
-            }
-        }
-        yw4Var.unknownFields = vecVar;
-    }
-
-    public static boolean l(Object obj, Object obj2) {
-        if (obj != obj2) {
-            return obj != null && obj.equals(obj2);
-        }
-        return true;
-    }
-
-    public static void m(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof rm0) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.n(i, ((Boolean) list.get(i2)).booleanValue());
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            ((Boolean) list.get(i4)).getClass();
-            i3++;
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.l(((Boolean) list.get(i2)).booleanValue() ? (byte) 1 : (byte) 0);
-            i2++;
+            i++;
         }
     }
 
-    public static void n(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof wq3) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.s(i, Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            ((Double) list.get(i4)).getClass();
-            i3 += 8;
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.t(Double.doubleToRawLongBits(((Double) list.get(i2)).doubleValue()));
-            i2++;
-        }
+    @Override // android.database.sqlite.SQLiteOpenHelper
+    public final void onConfigure(SQLiteDatabase sQLiteDatabase) {
+        this.b = true;
+        sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
+        sQLiteDatabase.setForeignKeyConstraintsEnabled(true);
     }
 
-    public static void o(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
+    @Override // android.database.sqlite.SQLiteOpenHelper
+    public final void onCreate(SQLiteDatabase sQLiteDatabase) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
         }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof gu5) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.u(i, ((Integer) list.get(i2)).intValue());
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            i3 += am2.i(((Integer) list.get(i4)).intValue());
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.v(((Integer) list.get(i2)).intValue());
-            i2++;
-        }
+        a(sQLiteDatabase, 0, this.a);
     }
 
-    public static void p(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
+    @Override // android.database.sqlite.SQLiteOpenHelper
+    public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        sQLiteDatabase.execSQL("DROP TABLE events");
+        sQLiteDatabase.execSQL("DROP TABLE event_metadata");
+        sQLiteDatabase.execSQL("DROP TABLE transport_contexts");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS event_payloads");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS log_event_dropped");
+        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS global_log_event_state");
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
         }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof gu5) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.q(i, ((Integer) list.get(i2)).intValue());
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            ((Integer) list.get(i4)).getClass();
-            i3 += 4;
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.r(((Integer) list.get(i2)).intValue());
-            i2++;
-        }
+        a(sQLiteDatabase, 0, i2);
     }
 
-    public static void q(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
+    @Override // android.database.sqlite.SQLiteOpenHelper
+    public final void onOpen(SQLiteDatabase sQLiteDatabase) {
+        if (this.b) {
             return;
         }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof cl6) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.s(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            ((Long) list.get(i4)).getClass();
-            i3 += 8;
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.t(((Long) list.get(i2)).longValue());
-            i2++;
-        }
+        onConfigure(sQLiteDatabase);
     }
 
-    public static void r(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
+    @Override // android.database.sqlite.SQLiteOpenHelper
+    public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
+        if (!this.b) {
+            onConfigure(sQLiteDatabase);
         }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof tm4) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.q(i, Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            ((Float) list.get(i4)).getClass();
-            i3 += 4;
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.r(Float.floatToRawIntBits(((Float) list.get(i2)).floatValue()));
-            i2++;
-        }
-    }
-
-    public static void s(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof gu5) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.u(i, ((Integer) list.get(i2)).intValue());
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            i3 += am2.i(((Integer) list.get(i4)).intValue());
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.v(((Integer) list.get(i2)).intValue());
-            i2++;
-        }
-    }
-
-    public static void t(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof cl6) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.D(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            i3 += am2.i(((Long) list.get(i4)).longValue());
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.E(((Long) list.get(i2)).longValue());
-            i2++;
-        }
-    }
-
-    public static void u(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof gu5) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.q(i, ((Integer) list.get(i2)).intValue());
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            ((Integer) list.get(i4)).getClass();
-            i3 += 4;
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.r(((Integer) list.get(i2)).intValue());
-            i2++;
-        }
-    }
-
-    public static void v(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof cl6) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.s(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            ((Long) list.get(i4)).getClass();
-            i3 += 8;
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.t(((Long) list.get(i2)).longValue());
-            i2++;
-        }
-    }
-
-    public static void w(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof gu5) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                int intValue = ((Integer) list.get(i2)).intValue();
-                am2Var.B(i, (intValue << 1) ^ (intValue >> 31));
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            int intValue2 = ((Integer) list.get(i4)).intValue();
-            i3 += am2.h((intValue2 << 1) ^ (intValue2 >> 31));
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            int intValue3 = ((Integer) list.get(i2)).intValue();
-            am2Var.C((intValue3 << 1) ^ (intValue3 >> 31));
-            i2++;
-        }
-    }
-
-    public static void x(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof cl6) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                long longValue = ((Long) list.get(i2)).longValue();
-                am2Var.D(i, (longValue << 1) ^ (longValue >> 63));
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            long longValue2 = ((Long) list.get(i4)).longValue();
-            i3 += am2.i((longValue2 << 1) ^ (longValue2 >> 63));
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            long longValue3 = ((Long) list.get(i2)).longValue();
-            am2Var.E((longValue3 << 1) ^ (longValue3 >> 63));
-            i2++;
-        }
-    }
-
-    public static void y(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof gu5) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.B(i, ((Integer) list.get(i2)).intValue());
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            i3 += am2.h(((Integer) list.get(i4)).intValue());
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.C(((Integer) list.get(i2)).intValue());
-            i2++;
-        }
-    }
-
-    public static void z(int i, List list, m25 m25Var, boolean z) {
-        if (list == null || list.isEmpty()) {
-            return;
-        }
-        am2 am2Var = (am2) m25Var.a;
-        if (list instanceof cl6) {
-            kic.d();
-            return;
-        }
-        int i2 = 0;
-        if (!z) {
-            while (i2 < list.size()) {
-                am2Var.D(i, ((Long) list.get(i2)).longValue());
-                i2++;
-            }
-            return;
-        }
-        am2Var.A(i, 2);
-        int i3 = 0;
-        for (int i4 = 0; i4 < list.size(); i4++) {
-            i3 += am2.i(((Long) list.get(i4)).longValue());
-        }
-        am2Var.C(i3);
-        while (i2 < list.size()) {
-            am2Var.E(((Long) list.get(i2)).longValue());
-            i2++;
-        }
-    }
-
-    public static Object j(Object obj, int i, pu5 pu5Var, Object obj2, wec wecVar) {
-        return obj2;
+        a(sQLiteDatabase, i, i2);
     }
 }

@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public abstract class bh3 {
     public static boolean A(TLRPC.EmojiStatus emojiStatus) {
@@ -54,8 +54,8 @@ public abstract class bh3 {
             return str;
         }
         TLRPC.User user = (TLRPC.User) tLObject;
-        if (ogc.B(user)) {
-            String M0 = ve6.M0(2131745985, null);
+        if (rgc.B(user)) {
+            String M0 = ue6.M0(2131745983, null);
             if (bc0Var != null) {
                 bc0Var.f(12);
             }
@@ -64,8 +64,8 @@ public abstract class bh3 {
             }
             return M0;
         }
-        if (ogc.D(user)) {
-            String M02 = ve6.M0(2131745621, null);
+        if (rgc.D(user)) {
+            String M02 = ue6.M0(2131745619, null);
             if (bc0Var != null) {
                 bc0Var.f(1);
             }
@@ -74,7 +74,7 @@ public abstract class bh3 {
             }
             return M02;
         }
-        String r = ogc.r(user);
+        String r = rgc.r(user);
         if (bc0Var != null) {
             bc0Var.q(user);
         }
@@ -227,7 +227,7 @@ public abstract class bh3 {
     }
 
     public static String l(TLObject tLObject) {
-        return tLObject instanceof TLRPC.User ? gl.D2(gl.B2(ogc.r((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
+        return tLObject instanceof TLRPC.User ? gl.D2(gl.B2(rgc.r((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
     }
 
     public static long m(TLRPC.InputPeer inputPeer) {
@@ -303,11 +303,11 @@ public abstract class bh3 {
     }
 
     public static String s(long j) {
-        return t(fg7.s1(bgc.t0).b2(j));
+        return t(fg7.s1(dgc.t0).b2(j));
     }
 
     public static String t(TLObject tLObject) {
-        return tLObject instanceof TLRPC.User ? gl.D2(gl.B2(ogc.l((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? gl.D2(gl.B2(((TLRPC.Chat) tLObject).title)) : "";
+        return tLObject instanceof TLRPC.User ? gl.D2(gl.B2(rgc.l((TLRPC.User) tLObject))) : tLObject instanceof TLRPC.Chat ? gl.D2(gl.B2(((TLRPC.Chat) tLObject).title)) : "";
     }
 
     public static String u(String str, ArrayList arrayList, String str2) {
@@ -334,21 +334,21 @@ public abstract class bh3 {
     }
 
     public static String v(long j) {
-        int i = bgc.t0;
+        int i = dgc.t0;
         TLObject b2 = fg7.s1(i).b2(j);
         if (b2 instanceof TLRPC.User) {
-            return ve6.d0(i, (TLRPC.User) b2, null, null);
+            return ue6.d0(i, (TLRPC.User) b2, null, null);
         }
         if (!(b2 instanceof TLRPC.Chat)) {
             return "";
         }
         TLRPC.Chat chat = (TLRPC.Chat) b2;
         if (chat.participants_count <= 1) {
-            return ae2.V(chat) ? ve6.M0(2131751347, null) : ve6.M0(2131754872, null);
+            return ae2.V(chat) ? ue6.M0(2131751347, null) : ue6.M0(2131754872, null);
         }
         boolean V = ae2.V(chat);
         int i2 = chat.participants_count;
-        return V ? ve6.H(',', "Subscribers", i2) : ve6.H(',', "Members", i2);
+        return V ? ue6.H(',', "Subscribers", i2) : ue6.H(',', "Members", i2);
     }
 
     public static void w(TLRPC.Dialog dialog) {
@@ -392,7 +392,7 @@ public abstract class bh3 {
     }
 
     public static boolean z() {
-        TLRPC.User X1 = fg7.s1(bgc.t0).X1(0L);
+        TLRPC.User X1 = fg7.s1(dgc.t0).X1(0L);
         if (X1 == null) {
             return false;
         }

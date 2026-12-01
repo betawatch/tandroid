@@ -1,67 +1,68 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qh7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vi7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ int E;
+    public final /* synthetic */ boolean F;
+    public final /* synthetic */ boolean G;
+    public final /* synthetic */ vi7 a;
+    public final /* synthetic */ uxb b;
+    public final /* synthetic */ vxb c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int n;
+    public final /* synthetic */ int r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ int w;
+    public final /* synthetic */ int x;
+    public final /* synthetic */ long y;
 
-    public /* synthetic */ qh7(vi7 vi7Var, ArrayList arrayList, ArrayList arrayList2, byte b) {
-        this.a = b;
-        this.b = vi7Var;
-        this.c = arrayList;
-        this.d = arrayList2;
+    public /* synthetic */ qh7(vi7 vi7Var, uxb uxbVar, vxb vxbVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
+        this.a = vi7Var;
+        this.b = uxbVar;
+        this.c = vxbVar;
+        this.d = j;
+        this.e = j2;
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        this.s = i5;
+        this.w = i6;
+        this.x = i7;
+        this.y = j3;
+        this.E = i8;
+        this.F = z;
+        this.G = z2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.c;
-        vi7 vi7Var = this.b;
-        switch (b) {
-            case 0:
-                if (!arrayList2.isEmpty()) {
-                    vi7Var.getMessagesController().j4(arrayList2, true);
-                }
-                if (arrayList.isEmpty()) {
-                    return;
-                }
-                vi7Var.getMessagesController().c4(arrayList, true);
-                return;
-            default:
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLitePreparedStatement = vi7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
-                        int size = arrayList2.size();
-                        for (int i = 0; i < size; i++) {
-                            sQLitePreparedStatement.requery();
-                            sQLitePreparedStatement.bindInteger(1, ((Integer) arrayList.get(i)).intValue());
-                            sQLitePreparedStatement.bindLong(2, ((Long) arrayList2.get(i)).longValue());
-                            sQLitePreparedStatement.step();
-                        }
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    } catch (Exception e) {
-                        vi7Var.p(e, true);
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        }
-                        return;
-                    }
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-        }
+        vi7 vi7Var = this.a;
+        uxb uxbVar = this.b;
+        vxb vxbVar = this.c;
+        long j = this.d;
+        long j2 = this.e;
+        int i = this.f;
+        int i2 = this.h;
+        int i3 = this.n;
+        int i4 = this.r;
+        int i5 = this.s;
+        int i6 = this.w;
+        int i7 = this.x;
+        long j3 = this.y;
+        int i8 = this.E;
+        boolean z = this.F;
+        boolean z2 = this.G;
+        vxb.a(uxbVar);
+        uxb d = vxb.d(vxbVar, "MessagesStorage.getMessages");
+        yh7 f0 = vi7Var.f0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, vxbVar);
+        vxb.a(d);
+        Utilities.d.c(new dc7(vxb.d(vxbVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), f0, (byte) 19));
     }
 }

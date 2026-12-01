@@ -16,7 +16,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class m70 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,35 +35,35 @@ public final /* synthetic */ class m70 implements Runnable {
         this.e = i2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:138:0x022b, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:138:0x022c, code lost:
     
         if (r12 == null) goto L65;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:139:0x013e, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:139:0x013f, code lost:
     
         r12.dispose();
      */
-    /* JADX WARN: Code restructure failed: missing block: B:156:0x013c, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:156:0x013d, code lost:
     
         if (r6 == 16) goto L64;
      */
-    /* JADX WARN: Removed duplicated region for block: B:102:0x01cf A[Catch: all -> 0x0239, Exception -> 0x023b, TryCatch #10 {Exception -> 0x023b, all -> 0x0239, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0131, B:75:0x0153, B:88:0x01a0, B:89:0x01a4, B:91:0x01a8, B:93:0x01b5, B:94:0x01b7, B:96:0x01bb, B:97:0x01c3, B:99:0x01c7, B:100:0x01cb, B:102:0x01cf, B:103:0x01d3, B:105:0x01d7, B:106:0x01db, B:157:0x012e), top: B:150:0x0115 }] */
-    /* JADX WARN: Removed duplicated region for block: B:105:0x01d7 A[Catch: all -> 0x0239, Exception -> 0x023b, TryCatch #10 {Exception -> 0x023b, all -> 0x0239, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0131, B:75:0x0153, B:88:0x01a0, B:89:0x01a4, B:91:0x01a8, B:93:0x01b5, B:94:0x01b7, B:96:0x01bb, B:97:0x01c3, B:99:0x01c7, B:100:0x01cb, B:102:0x01cf, B:103:0x01d3, B:105:0x01d7, B:106:0x01db, B:157:0x012e), top: B:150:0x0115 }] */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x0242  */
-    /* JADX WARN: Removed duplicated region for block: B:121:0x0247  */
-    /* JADX WARN: Removed duplicated region for block: B:125:0x0250  */
-    /* JADX WARN: Removed duplicated region for block: B:127:0x0255  */
+    /* JADX WARN: Removed duplicated region for block: B:102:0x01d0 A[Catch: all -> 0x023a, Exception -> 0x023c, TryCatch #10 {Exception -> 0x023c, all -> 0x023a, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0132, B:75:0x0154, B:88:0x01a1, B:89:0x01a5, B:91:0x01a9, B:93:0x01b6, B:94:0x01b8, B:96:0x01bc, B:97:0x01c4, B:99:0x01c8, B:100:0x01cc, B:102:0x01d0, B:103:0x01d4, B:105:0x01d8, B:106:0x01dc, B:157:0x012f), top: B:150:0x0115 }] */
+    /* JADX WARN: Removed duplicated region for block: B:105:0x01d8 A[Catch: all -> 0x023a, Exception -> 0x023c, TryCatch #10 {Exception -> 0x023c, all -> 0x023a, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0132, B:75:0x0154, B:88:0x01a1, B:89:0x01a5, B:91:0x01a9, B:93:0x01b6, B:94:0x01b8, B:96:0x01bc, B:97:0x01c4, B:99:0x01c8, B:100:0x01cc, B:102:0x01d0, B:103:0x01d4, B:105:0x01d8, B:106:0x01dc, B:157:0x012f), top: B:150:0x0115 }] */
+    /* JADX WARN: Removed duplicated region for block: B:117:0x0243  */
+    /* JADX WARN: Removed duplicated region for block: B:121:0x0248  */
+    /* JADX WARN: Removed duplicated region for block: B:125:0x0251  */
+    /* JADX WARN: Removed duplicated region for block: B:127:0x0256  */
     /* JADX WARN: Removed duplicated region for block: B:64:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x01a0 A[Catch: all -> 0x0239, Exception -> 0x023b, TRY_ENTER, TryCatch #10 {Exception -> 0x023b, all -> 0x0239, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0131, B:75:0x0153, B:88:0x01a0, B:89:0x01a4, B:91:0x01a8, B:93:0x01b5, B:94:0x01b7, B:96:0x01bb, B:97:0x01c3, B:99:0x01c7, B:100:0x01cb, B:102:0x01cf, B:103:0x01d3, B:105:0x01d7, B:106:0x01db, B:157:0x012e), top: B:150:0x0115 }] */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x01a8 A[Catch: all -> 0x0239, Exception -> 0x023b, TryCatch #10 {Exception -> 0x023b, all -> 0x0239, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0131, B:75:0x0153, B:88:0x01a0, B:89:0x01a4, B:91:0x01a8, B:93:0x01b5, B:94:0x01b7, B:96:0x01bb, B:97:0x01c3, B:99:0x01c7, B:100:0x01cb, B:102:0x01cf, B:103:0x01d3, B:105:0x01d7, B:106:0x01db, B:157:0x012e), top: B:150:0x0115 }] */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x01bb A[Catch: all -> 0x0239, Exception -> 0x023b, TryCatch #10 {Exception -> 0x023b, all -> 0x0239, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0131, B:75:0x0153, B:88:0x01a0, B:89:0x01a4, B:91:0x01a8, B:93:0x01b5, B:94:0x01b7, B:96:0x01bb, B:97:0x01c3, B:99:0x01c7, B:100:0x01cb, B:102:0x01cf, B:103:0x01d3, B:105:0x01d7, B:106:0x01db, B:157:0x012e), top: B:150:0x0115 }] */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x01c7 A[Catch: all -> 0x0239, Exception -> 0x023b, TryCatch #10 {Exception -> 0x023b, all -> 0x0239, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0131, B:75:0x0153, B:88:0x01a0, B:89:0x01a4, B:91:0x01a8, B:93:0x01b5, B:94:0x01b7, B:96:0x01bb, B:97:0x01c3, B:99:0x01c7, B:100:0x01cb, B:102:0x01cf, B:103:0x01d3, B:105:0x01d7, B:106:0x01db, B:157:0x012e), top: B:150:0x0115 }] */
+    /* JADX WARN: Removed duplicated region for block: B:88:0x01a1 A[Catch: all -> 0x023a, Exception -> 0x023c, TRY_ENTER, TryCatch #10 {Exception -> 0x023c, all -> 0x023a, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0132, B:75:0x0154, B:88:0x01a1, B:89:0x01a5, B:91:0x01a9, B:93:0x01b6, B:94:0x01b8, B:96:0x01bc, B:97:0x01c4, B:99:0x01c8, B:100:0x01cc, B:102:0x01d0, B:103:0x01d4, B:105:0x01d8, B:106:0x01dc, B:157:0x012f), top: B:150:0x0115 }] */
+    /* JADX WARN: Removed duplicated region for block: B:91:0x01a9 A[Catch: all -> 0x023a, Exception -> 0x023c, TryCatch #10 {Exception -> 0x023c, all -> 0x023a, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0132, B:75:0x0154, B:88:0x01a1, B:89:0x01a5, B:91:0x01a9, B:93:0x01b6, B:94:0x01b8, B:96:0x01bc, B:97:0x01c4, B:99:0x01c8, B:100:0x01cc, B:102:0x01d0, B:103:0x01d4, B:105:0x01d8, B:106:0x01dc, B:157:0x012f), top: B:150:0x0115 }] */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x01bc A[Catch: all -> 0x023a, Exception -> 0x023c, TryCatch #10 {Exception -> 0x023c, all -> 0x023a, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0132, B:75:0x0154, B:88:0x01a1, B:89:0x01a5, B:91:0x01a9, B:93:0x01b6, B:94:0x01b8, B:96:0x01bc, B:97:0x01c4, B:99:0x01c8, B:100:0x01cc, B:102:0x01d0, B:103:0x01d4, B:105:0x01d8, B:106:0x01dc, B:157:0x012f), top: B:150:0x0115 }] */
+    /* JADX WARN: Removed duplicated region for block: B:99:0x01c8 A[Catch: all -> 0x023a, Exception -> 0x023c, TryCatch #10 {Exception -> 0x023c, all -> 0x023a, blocks: (B:151:0x0115, B:153:0x0126, B:154:0x0132, B:75:0x0154, B:88:0x01a1, B:89:0x01a5, B:91:0x01a9, B:93:0x01b6, B:94:0x01b8, B:96:0x01bc, B:97:0x01c4, B:99:0x01c8, B:100:0x01cc, B:102:0x01d0, B:103:0x01d4, B:105:0x01d8, B:106:0x01dc, B:157:0x012f), top: B:150:0x0115 }] */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        vn3 a0;
+        un3 a0;
         String nativeSessionPush;
         SQLiteCursor sQLiteCursor;
         SQLitePreparedStatement sQLitePreparedStatement;
@@ -121,8 +121,8 @@ public final /* synthetic */ class m70 implements Runnable {
                     xb6Var.p.reset();
                     byteArrayOutputStream.reset();
                 }
-                to3 l = DictationLid.l(DictationLid.h(i3), fArr);
-                vn3 vn3Var = (vn3) xb6Var.d.d;
+                so3 l = DictationLid.l(DictationLid.h(i3), fArr);
+                un3 un3Var = (un3) xb6Var.d.d;
                 StringBuilder sb = new StringBuilder("live captions ");
                 int i10 = xb6Var.a;
                 et2.v(sb, i10, ": tinylid ", i3, " ms speech in ");
@@ -130,18 +130,18 @@ public final /* synthetic */ class m70 implements Runnable {
                 sb.append(" ms: ");
                 sb.append(l);
                 sb.append(" (");
-                sb.append(vn3Var);
+                sb.append(un3Var);
                 sb.append(")");
                 Log.d("Dictation", sb.toString());
                 if (l != null) {
                     String str = l.a;
-                    if (!l.c || (a0 = DictationAsr.a0(str, vn3Var, false)) == null) {
+                    if (!l.c || (a0 = DictationAsr.a0(str, un3Var, false)) == null) {
                         return;
                     }
-                    tn3 tn3Var = (tn3) a0.b;
+                    sn3 sn3Var = (sn3) a0.b;
                     int max = Math.max(0, i3 - xb6Var.o);
                     xb6Var.o = Math.max(xb6Var.o, i3);
-                    if (tn3Var == ((tn3) vn3Var.b) && ((String) a0.c).equals((String) vn3Var.c)) {
+                    if (sn3Var == ((sn3) un3Var.b) && ((String) a0.c).equals((String) un3Var.c)) {
                         xb6Var.v = true;
                         if (!str.equals(xb6Var.k)) {
                             xb6Var.l = 0;
@@ -160,7 +160,7 @@ public final /* synthetic */ class m70 implements Runnable {
                         int min = Math.min(30000, xb6Var.n + max);
                         xb6Var.n = min;
                         if (min < xb6Var.l / 4) {
-                            StringBuilder l2 = mm9.l(i10, "live captions ", ": staying in ");
+                            StringBuilder l2 = nm9.l(i10, "live captions ", ": staying in ");
                             l2.append(xb6Var.k);
                             l2.append(" (");
                             l2.append(xb6Var.l);
@@ -172,40 +172,40 @@ public final /* synthetic */ class m70 implements Runnable {
                             Log.d("Dictation", l2.toString());
                             return;
                         }
-                        if (!DictationAsr.B(tn3Var)) {
-                            gl.d3(new kc5(a0, (byte) 29));
+                        if (!DictationAsr.B(sn3Var)) {
+                            gl.d3(new f96(a0, (byte) 1));
                             return;
                         }
-                        xn3 c = xn3.c(a0, xb6Var);
+                        wn3 c = wn3.c(a0, xb6Var);
                         if (c != null) {
                             xb6Var.v = true;
                             xb6Var.k = str;
                             xb6Var.l = xb6Var.n;
                             xb6Var.m = null;
                             xb6Var.n = 0;
-                            StringBuilder l3 = mm9.l(i10, "live captions ", ": replaying ");
+                            StringBuilder l3 = nm9.l(i10, "live captions ", ": replaying ");
                             l3.append(byteArrayOutputStream.size() / 32);
                             l3.append(" ms in ");
                             l3.append(a0);
                             Log.d("Dictation", l3.toString());
-                            xn3 xn3Var = xb6Var.d;
-                            long j4 = xn3Var.c;
+                            wn3 wn3Var = xb6Var.d;
+                            long j4 = wn3Var.c;
                             if (j4 != 0) {
                                 DictationAsr.nativeSessionFree(j4);
-                                xn3Var.c = 0L;
-                                DictationAsr.V((tn3) xn3Var.e);
+                                wn3Var.c = 0L;
+                                DictationAsr.V((sn3) wn3Var.e);
                             }
                             xb6Var.d = c;
                             xb6Var.h = 0;
                             xb6Var.g = 0;
                             int i11 = xb6Var.w;
                             byte[] byteArray = byteArrayOutputStream.toByteArray();
-                            xn3 xn3Var2 = xb6Var.d;
+                            wn3 wn3Var2 = xb6Var.d;
                             int length = byteArray.length;
-                            long j5 = xn3Var2.c;
+                            long j5 = wn3Var2.c;
                             if (j5 != 0) {
                                 nativeSessionPush = DictationAsr.nativeSessionPush(j5, byteArray, 0, length);
-                                xn3Var2.b(nativeSessionPush);
+                                wn3Var2.b(nativeSessionPush);
                             }
                             if (xb6Var.w != i11 || xb6Var.j.isEmpty()) {
                                 return;
@@ -220,18 +220,18 @@ public final /* synthetic */ class m70 implements Runnable {
                 }
                 return;
             case 3:
-                ov6 ov6Var = (ov6) obj2;
+                nv6 nv6Var = (nv6) obj2;
                 ArrayList arrayList = (ArrayList) obj;
                 try {
                     if (arrayList == null) {
-                        SQLitePreparedStatement executeFast3 = ov6Var.getMessagesStorage().b.executeFast("UPDATE stickers_v2 SET date = ?");
+                        SQLitePreparedStatement executeFast3 = nv6Var.getMessagesStorage().b.executeFast("UPDATE stickers_v2 SET date = ?");
                         executeFast3.requery();
                         executeFast3.bindLong(1, i3);
                         executeFast3.step();
                         executeFast3.dispose();
                         return;
                     }
-                    SQLitePreparedStatement executeFast4 = ov6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickers_v2 VALUES(?, ?, ?, ?)");
+                    SQLitePreparedStatement executeFast4 = nv6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickers_v2 VALUES(?, ?, ?, ?)");
                     executeFast4.requery();
                     int i12 = 4;
                     for (int i13 = 0; i13 < arrayList.size(); i13++) {
@@ -252,7 +252,7 @@ public final /* synthetic */ class m70 implements Runnable {
                     executeFast4.dispose();
                     return;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
             case 4:
@@ -271,8 +271,10 @@ public final /* synthetic */ class m70 implements Runnable {
                         try {
                             vi7Var.p(e, true);
                             if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
                             }
                             if (sQLiteCursor != null) {
+                                sQLiteCursor.dispose();
                             }
                             vi7Var.b.commitTransaction();
                             return;
@@ -387,10 +389,8 @@ public final /* synthetic */ class m70 implements Runnable {
                                     sQLiteCursor = null;
                                     vi7Var.p(e, true);
                                     if (sQLitePreparedStatement != null) {
-                                        sQLitePreparedStatement.dispose();
                                     }
                                     if (sQLiteCursor != null) {
-                                        sQLiteCursor.dispose();
                                     }
                                     vi7Var.b.commitTransaction();
                                     return;
@@ -469,8 +469,8 @@ public final /* synthetic */ class m70 implements Runnable {
                     return;
                 }
                 try {
-                    gl6 gl6Var = new gl6();
-                    gl6 gl6Var2 = new gl6();
+                    fl6 fl6Var = new fl6();
+                    fl6 fl6Var2 = new fl6();
                     SQLiteDatabase sQLiteDatabase2 = vi7Var2.b;
                     Locale locale2 = Locale.US;
                     SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT uid, mid, ttl FROM messages_v2 WHERE mid IN (" + TextUtils.join(",", arrayList2) + ") AND is_channel = 0", new Object[0]);
@@ -480,17 +480,17 @@ public final /* synthetic */ class m70 implements Runnable {
                             int intValue = queryFinalized.intValue(1);
                             int intValue2 = queryFinalized.intValue(2);
                             if (intValue2 <= 0 || intValue2 == Integer.MAX_VALUE || i4 == 0 || (i2 = intValue2 + i4) < i3) {
-                                ArrayList arrayList3 = (ArrayList) gl6Var.f(longValue);
+                                ArrayList arrayList3 = (ArrayList) fl6Var.f(longValue);
                                 if (arrayList3 == null) {
                                     arrayList3 = new ArrayList();
-                                    gl6Var.k(longValue, arrayList3);
+                                    fl6Var.k(longValue, arrayList3);
                                 }
                                 arrayList3.add(Integer.valueOf(intValue));
                             } else {
-                                SparseArray sparseArray = (SparseArray) gl6Var2.f(longValue);
+                                SparseArray sparseArray = (SparseArray) fl6Var2.f(longValue);
                                 if (sparseArray == null) {
                                     sparseArray = new SparseArray();
-                                    gl6Var2.k(longValue, sparseArray);
+                                    fl6Var2.k(longValue, sparseArray);
                                 }
                                 ArrayList arrayList4 = (ArrayList) sparseArray.get(i2);
                                 if (arrayList4 == null) {
@@ -525,13 +525,13 @@ public final /* synthetic */ class m70 implements Runnable {
                         }
                     }
                     queryFinalized.dispose();
-                    int m = gl6Var.m();
+                    int m = fl6Var.m();
                     for (int i17 = 0; i17 < m; i17++) {
-                        vi7Var2.T0(i3, gl6Var.j(i17), (ArrayList) gl6Var.n(i17));
+                        vi7Var2.T0(i3, fl6Var.j(i17), (ArrayList) fl6Var.n(i17));
                     }
-                    int m2 = gl6Var2.m();
+                    int m2 = fl6Var2.m();
                     while (r10 < m2) {
-                        vi7Var2.C(gl6Var2.j(r10), (SparseArray) gl6Var2.n(r10));
+                        vi7Var2.C(fl6Var2.j(r10), (SparseArray) fl6Var2.n(r10));
                         r10++;
                     }
                     return;
@@ -564,9 +564,9 @@ public final /* synthetic */ class m70 implements Runnable {
         this.d = j;
     }
 
-    public /* synthetic */ m70(ov6 ov6Var, ArrayList arrayList, int i, int i2, long j) {
+    public /* synthetic */ m70(nv6 nv6Var, ArrayList arrayList, int i, int i2, long j) {
         this.a = (byte) 3;
-        this.b = ov6Var;
+        this.b = nv6Var;
         this.f = arrayList;
         this.c = i;
         this.e = i2;

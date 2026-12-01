@@ -2,7 +2,7 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class ax3 implements Runnable {
     public final /* synthetic */ int a;
@@ -44,9 +44,9 @@ public final class ax3 implements Runnable {
             if (yc2Var == null || (ov1Var = dx3Var.a) == null) {
                 return;
             }
-            ov1Var.hb(yc2Var);
+            ov1Var.ib(yc2Var);
             String V12 = yc2Var.getMessageObject().V1();
-            if (!ty3.a(V12) && !"🍑".equals(V12) && !"⚰".equals(V12) && !yc2Var.getMessageObject().V3() && !yc2Var.getMessageObject().F2()) {
+            if (!sy3.a(V12) && !"🍑".equals(V12) && !"⚰".equals(V12) && !yc2Var.getMessageObject().V3() && !yc2Var.getMessageObject().F2()) {
                 try {
                     yc2Var.performHapticFeedback(3);
                 } catch (Exception unused) {

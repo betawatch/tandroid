@@ -1,47 +1,43 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class iy5 extends CancellationException {
-    public final transient hy5 a;
+public class iy5 extends uy5 {
+    public final boolean d;
 
-    public iy5(String str, Throwable th, hy5 hy5Var) {
-        super(str);
-        this.a = hy5Var;
-        if (th != null) {
-            initCause(th);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iy5() {
+        super(true);
+        boolean z = true;
+        y(null);
+        Unsafe unsafe = dx.a;
+        long j = uy5.a;
+        zh2 zh2Var = (zh2) unsafe.getObjectVolatile(this, j);
+        ai2 ai2Var = zh2Var instanceof ai2 ? (ai2) zh2Var : null;
+        if (ai2Var != null) {
+            uy5 j2 = ai2Var.j();
+            while (!j2.s()) {
+                zh2 zh2Var2 = (zh2) dx.a.getObjectVolatile(j2, j);
+                ai2 ai2Var2 = zh2Var2 instanceof ai2 ? (ai2) zh2Var2 : null;
+                if (ai2Var2 != null) {
+                    j2 = ai2Var2.j();
+                }
+            }
+            this.d = z;
         }
+        z = false;
+        this.d = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof iy5)) {
-            return false;
-        }
-        iy5 iy5Var = (iy5) obj;
-        return vu5.a(iy5Var.getMessage(), getMessage()) && vu5.a(iy5Var.a, this.a) && vu5.a(iy5Var.getCause(), getCause());
+    @Override // uy5
+    public final boolean s() {
+        return this.d;
     }
 
-    @Override // java.lang.Throwable
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
-
-    public final int hashCode() {
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        return hashCode + (cause != null ? cause.hashCode() : 0);
-    }
-
-    @Override // java.lang.Throwable
-    public final String toString() {
-        return super.toString() + "; job=" + this.a;
+    @Override // uy5
+    public final boolean t() {
+        return true;
     }
 }

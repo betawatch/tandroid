@@ -3,7 +3,7 @@
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zm1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -22,19 +22,19 @@ public final /* synthetic */ class zm1 implements View.OnClickListener {
             case 0:
                 ov1 ov1Var = this.b;
                 if (ov1Var.getParentActivity() != null && ov1Var.getParentActivity() != null) {
-                    new uz3(ov1Var, ov1Var.getParentActivity(), ov1Var.Da, this.c).show();
-                    ov1Var.L5(true);
+                    new tz3(ov1Var, ov1Var.getParentActivity(), ov1Var.Da, this.c).show();
+                    ov1Var.M5(true);
                     break;
                 }
                 break;
             default:
                 ov1 ov1Var2 = this.b;
                 gq1 gq1Var = new gq1(ov1Var2, ov1Var2, ov1Var2.getParentActivity(), ov1Var2.Da, this.c);
-                boolean W7 = ov1Var2.W7();
-                gq1Var.g0 = W7;
-                gq1Var.h = W7;
+                boolean X7 = ov1Var2.X7();
+                gq1Var.g0 = X7;
+                gq1Var.h = X7;
                 gq1Var.n0 = false;
-                ov1Var2.L5(false);
+                ov1Var2.M5(false);
                 ov1Var2.showDialog(gq1Var);
                 break;
         }

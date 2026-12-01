@@ -1,144 +1,141 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Paint;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class xi4 extends ob9 {
-    public final Context r;
-    public final wi4 s = new wi4(this);
-    public final /* synthetic */ aj4 w;
+public final class xi4 extends tb9 {
+    public final Context c;
+    public final /* synthetic */ zi4 d;
 
-    public xi4(aj4 aj4Var, Context context) {
-        this.w = aj4Var;
-        this.r = context;
+    public xi4(zi4 zi4Var, Context context) {
+        this.d = zi4Var;
+        this.c = context;
     }
 
-    @Override // bb9
-    public final String F(int i) {
-        return null;
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
+        return false;
     }
 
-    @Override // bb9
-    public final void G(tb9 tb9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override // ob9
-    public final int M(int i) {
-        aj4 aj4Var = this.w;
-        ArrayList arrayList = aj4Var.n;
-        if (i < arrayList.size()) {
-            return ((ArrayList) aj4Var.r.get(arrayList.get(i))).size() + (i == 0 ? 0 : 1);
-        }
-        return 1;
-    }
-
-    @Override // ob9
-    public final Object O(int i, int i2) {
-        return null;
-    }
-
-    @Override // ob9
-    public final int P(int i, int i2) {
-        if (i < this.w.n.size()) {
-            return (i == 0 || i2 != 0) ? 1 : 0;
-        }
-        return 2;
-    }
-
-    @Override // ob9
-    public final int R() {
-        aj4 aj4Var = this.w;
-        ArrayList arrayList = aj4Var.n;
-        int i = 0;
-        if (aj4Var.f.isEmpty() || (arrayList.isEmpty() && aj4Var.N)) {
+    @Override // cc9
+    public final int b() {
+        zi4 zi4Var = this.d;
+        if (zi4Var.f.isEmpty()) {
             return 0;
         }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty() && !aj4Var.O) {
-            i = 1;
-        }
-        return size + i;
+        return ((int) Math.ceil(r0.size() / zi4Var.s)) + (!zi4Var.O ? 1 : 0);
     }
 
-    @Override // ob9
-    public final View T(int i, View view) {
-        ArrayList arrayList = this.w.n;
-        if (view == null) {
-            view = new n85(this.r, null);
-            view.setBackgroundColor(ctb.w0(null, ctb.e7, false) & (-218103809));
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < arrayList.size()) {
-            view.setAlpha(1.0f);
-            ((n85) view).setText(ve6.e0(((a87) ((ArrayList) r0.r.get((String) arrayList.get(i))).get(0)).k.date, false));
-        }
-        return view;
+    @Override // cc9
+    public final int d(int i) {
+        zi4 zi4Var = this.d;
+        return i < ((int) Math.ceil((double) (((float) zi4Var.f.size()) / ((float) zi4Var.s)))) ? 0 : 1;
     }
 
-    @Override // ob9
-    public final boolean V(int i, int i2, yc9 yc9Var) {
-        return true;
-    }
-
-    @Override // ob9
-    public final void W(int i, int i2, yc9 yc9Var) {
-        aj4 aj4Var = this.w;
-        ArrayList arrayList = aj4Var.n;
-        int i3 = yc9Var.f;
-        View view = yc9Var.a;
-        if (i3 != 2) {
-            ArrayList arrayList2 = (ArrayList) aj4Var.r.get((String) arrayList.get(i));
-            int i4 = yc9Var.f;
-            boolean z = false;
-            if (i4 == 0) {
-                ((n85) view).setText(ve6.e0(((a87) arrayList2.get(0)).k.date, false));
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
+        zi4 zi4Var = this.d;
+        ri4 ri4Var = zi4Var.T;
+        ArrayList arrayList = zi4Var.f;
+        int i2 = zc9Var.f;
+        View view = zc9Var.a;
+        if (i2 != 0) {
+            if (i2 != 3) {
+                if (i2 == 1) {
+                    int ceil = (int) Math.ceil(arrayList.size() / zi4Var.s);
+                    byte b = zi4Var.s;
+                    ((rm4) view).w = b - ((ceil * b) - arrayList.size());
+                    return;
+                }
                 return;
             }
-            if (i4 == 1) {
-                if (i != 0) {
-                    i2--;
-                }
-                aka akaVar = (aka) view;
-                a87 a87Var = (a87) arrayList2.get(i2);
-                boolean z2 = akaVar.getMessage() != null && akaVar.getMessage().e1() == a87Var.e1();
-                if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && aj4Var.N)) {
-                    z = true;
-                }
-                akaVar.E = z;
-                akaVar.e();
-                akaVar.c0 = a87Var;
-                akaVar.requestLayout();
-                akaVar.getViewTreeObserver().addOnPreDrawListener(new n42(this, akaVar, a87Var, z2, (byte) 4));
+            tg3 tg3Var = (tg3) view;
+            tg3Var.t2 = i != b() - 1;
+            z77 z77Var = (z77) arrayList.get(i);
+            boolean z = tg3Var.getMessage() != null && tg3Var.getMessage().e1() == z77Var.e1();
+            tg3Var.P = zi4Var.q0;
+            tg3Var.e0(z77.B0(z77Var.k), z77Var, z77Var.k.date, false, false);
+            if (!zi4Var.p0.j0()) {
+                tg3Var.d0(false, z);
+                return;
             }
+            int e1 = z77Var.e1();
+            ri4Var.a = z77.B0(z77Var.k);
+            ri4Var.b = e1;
+            tg3Var.d0(zi4Var.p0.f(ri4Var), z);
+            return;
+        }
+        koa koaVar = (koa) view;
+        koaVar.setItemsCount(zi4Var.s);
+        koaVar.setIsFirst(i == 0);
+        int i3 = 0;
+        while (true) {
+            byte b2 = zi4Var.s;
+            if (i3 >= b2) {
+                koaVar.requestLayout();
+                return;
+            }
+            int i4 = (b2 * i) + i3;
+            if (i4 < arrayList.size()) {
+                z77 z77Var2 = (z77) arrayList.get(i4);
+                koaVar.c(i3, arrayList.indexOf(z77Var2), z77Var2);
+                if (zi4Var.p0.j0()) {
+                    int e12 = z77Var2.e1();
+                    ri4Var.a = z77.B0(z77Var2.k);
+                    ri4Var.b = e12;
+                    koaVar.b(i3, zi4Var.p0.f(ri4Var), true);
+                } else {
+                    koaVar.b(i3, false, true);
+                }
+            } else {
+                koaVar.c(i3, i4, null);
+            }
+            i3++;
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        n85 n85Var;
-        Context context = this.r;
+    /* JADX WARN: Type inference failed for: r6v10, types: [mi4, rm4] */
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        Context context = this.c;
         if (i == 0) {
-            n85Var = new n85(context, null);
-        } else if (i != 1) {
-            sm4 sm4Var = new sm4(context, null);
-            sm4Var.setViewType(5);
-            sm4Var.setIsSingleCell(true);
-            n85Var = sm4Var;
+            koa koaVar = new koa(context);
+            Paint paint = new Paint();
+            koaVar.n = paint;
+            koaVar.s = dgc.t0;
+            koaVar.r = true;
+            paint.setColor(etb.w0(null, etb.Ci, false));
+            koaVar.b = new z77[6];
+            koaVar.a = new goa[6];
+            koaVar.c = new int[6];
+            for (int i2 = 0; i2 < 6; i2++) {
+                koaVar.a[i2] = new goa(koaVar, context);
+                koaVar.addView(koaVar.a[i2]);
+                koaVar.a[i2].setVisibility(4);
+                koaVar.a[i2].setTag(Integer.valueOf(i2));
+                koaVar.a[i2].setOnClickListener(new is8(koaVar, (byte) 27));
+                koaVar.a[i2].setOnLongClickListener(new xs(koaVar, (byte) 17));
+            }
+            koaVar.setDelegate(new eo3(this, (byte) 3));
+            frameLayout = koaVar;
+        } else if (i != 2) {
+            ?? mi4Var = new mi4((byte) 1, context, this);
+            mi4Var.setIsSingleCell(true);
+            mi4Var.setViewType(2);
+            frameLayout = mi4Var;
         } else {
-            aka akaVar = new aka(1, null, context);
-            akaVar.setDelegate(this.s);
-            n85Var = akaVar;
+            FrameLayout m85Var = new m85(context, null);
+            m85Var.setBackgroundColor(etb.w0(null, etb.e7, false) & (-218103809));
+            frameLayout = m85Var;
         }
-        return sw6.h(n85Var, n85Var, -1, -2);
+        return rw6.h(frameLayout, frameLayout, -1, -2);
     }
 }

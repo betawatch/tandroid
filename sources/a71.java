@@ -8,9 +8,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public class a71 extends FrameLayout implements vsb {
+public class a71 extends FrameLayout implements xsb {
     public final yc a;
     public final gn b;
     public final gn c;
@@ -19,17 +19,17 @@ public class a71 extends FrameLayout implements vsb {
         super(context);
         yc ycVar = new yc((byte) 6, context, this);
         this.a = ycVar;
-        int i = ctb.Fi;
-        ycVar.setBackground(usb.f(i, 24.0f));
+        int i = etb.Fi;
+        ycVar.setBackground(wsb.f(i, 24.0f));
         ycVar.setImportantForAccessibility(1);
-        f4f.b(ycVar, 0.02f, 1.2f);
-        if (ve6.a0) {
+        g4f.b(ycVar, 0.02f, 1.2f);
+        if (ue6.a0) {
             TextView textView = new TextView(context);
-            textView.setText(ve6.M0(2131752055, null));
+            textView.setText(ue6.M0(2131752055, null));
             textView.setGravity(17);
             et2.s(textView, 1, 14.0f);
-            aub.X(textView, ctb.Ji, null);
-            ycVar.addView(textView, uxe.e(-2, -1, 17));
+            cub.X(textView, etb.Ji, null);
+            ycVar.addView(textView, vxe.e(-2, -1, 17));
         }
         gn gnVar = new gn(true, true, true);
         this.b = gnVar;
@@ -37,25 +37,25 @@ public class a71 extends FrameLayout implements vsb {
         gnVar.n(0.25f, 300L, q53Var);
         gnVar.setCallback(ycVar);
         gnVar.w(gl.M(14.0f));
-        gnVar.t(ve6.M0(2131752055, null), true, true);
+        gnVar.t(ue6.M0(2131752055, null), true, true);
         gnVar.b = 5;
         gnVar.x(gl.o());
-        int i2 = ctb.Ji;
-        gnVar.u(ctb.w0(null, i2, false));
+        int i2 = etb.Ji;
+        gnVar.u(etb.w0(null, i2, false));
         gn gnVar2 = new gn(true, true, true);
         this.c = gnVar2;
         gnVar2.n(0.25f, 300L, q53Var);
         gnVar2.setCallback(ycVar);
         gnVar2.w(gl.M(14.0f));
         gnVar2.x(gl.o());
-        gnVar2.u(ctb.v(ctb.w0(null, i, false), ctb.p1(0.7f, ctb.w0(null, i2, false))));
+        gnVar2.u(etb.v(etb.w0(null, i, false), etb.p1(0.7f, etb.w0(null, i2, false))));
         gnVar2.t("", true, true);
         ycVar.setContentDescription(TextUtils.concat(gnVar.i, "\t", gnVar2.i));
-        addView(ycVar, uxe.d(-1, 48.0f, nr7.D1, 16.0f, 16.0f, 16.0f, 16.0f));
+        addView(ycVar, vxe.d(-1, 48.0f, or7.D1, 16.0f, 16.0f, 16.0f, 16.0f));
     }
 
     public final void a(long j, boolean z) {
-        String M0 = z ? ve6.M0(2131752055, null) : ve6.M0(2131752007, null);
+        String M0 = z ? ue6.M0(2131752055, null) : ue6.M0(2131752007, null);
         gn gnVar = this.b;
         gnVar.t(M0, true, true);
         String j0 = j <= 0 ? "" : gl.j0(j, false, false);
@@ -67,9 +67,9 @@ public class a71 extends FrameLayout implements vsb {
         ycVar.setContentDescription(TextUtils.concat(gnVar.i, "\t", gnVar2.i));
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.Fi));
+        hashSet.add(Integer.valueOf(etb.Fi));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -84,23 +84,23 @@ public class a71 extends FrameLayout implements vsb {
         ycVar.setClickable(!z);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         try {
             gn gnVar = this.b;
             if (gnVar != null) {
-                gnVar.u(ctb.w0(null, ctb.Ji, false));
+                gnVar.u(etb.w0(null, etb.Ji, false));
             }
             gn gnVar2 = this.c;
             if (gnVar2 != null) {
-                gnVar2.u(ctb.v(ctb.w0(null, ctb.Fi, false), ctb.p1(0.7f, ctb.w0(null, ctb.Ji, false))));
+                gnVar2.u(etb.v(etb.w0(null, etb.Fi, false), etb.p1(0.7f, etb.w0(null, etb.Ji, false))));
             }
             yc ycVar = this.a;
             if (ycVar != null) {
                 ycVar.invalidate();
             }
         } catch (Exception e) {
-            ae4.g(e, true);
+            zd4.g(e, true);
         }
     }
 }

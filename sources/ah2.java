@@ -12,9 +12,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ah2 extends sb9 {
+public final class ah2 extends tb9 {
     public final Context c;
     public final /* synthetic */ eh2 d;
 
@@ -23,11 +23,11 @@ public final class ah2 extends sb9 {
         this.c = context;
     }
 
-    @Override // bc9
-    public final void A(yc9 yc9Var) {
-        View view = yc9Var.a;
-        if (view instanceof sm6) {
-            ((sm6) view).a();
+    @Override // cc9
+    public final void A(zc9 zc9Var) {
+        View view = zc9Var.a;
+        if (view instanceof rm6) {
+            ((rm6) view).a();
         }
     }
 
@@ -35,24 +35,24 @@ public final class ah2 extends sb9 {
     
         if (r6 != r5.L0) goto L33;
      */
-    @Override // sb9
+    @Override // tb9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean D(yc9 yc9Var) {
-        int i = yc9Var.f;
+    public final boolean D(zc9 zc9Var) {
+        int i = zc9Var.f;
         if (i != 16) {
             eh2 eh2Var = this.d;
             if (i == 7 || i == 14) {
                 return ae2.w(2, eh2Var.n);
             }
             if (i == 0) {
-                Object currentObject = ((sm6) yc9Var.a).getCurrentObject();
+                Object currentObject = ((rm6) zc9Var.a).getCurrentObject();
                 if (eh2Var.O != 1 && (currentObject instanceof TLRPC.User) && ((TLRPC.User) currentObject).self) {
                     return false;
                 }
             } else {
-                int b = yc9Var.b();
+                int b = zc9Var.b();
                 if (i != 0 && i != 2 && i != 6) {
                     if (i == 12) {
                         if (b == eh2Var.x0) {
@@ -88,12 +88,12 @@ public final class ah2 extends sb9 {
         return (TLObject) eh2Var.G.get(i - i4);
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         return this.d.d1;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int d(int i) {
         eh2 eh2Var = this.d;
         if (i == eh2Var.z0 || i == eh2Var.A0 || i == eh2Var.v0 || i == eh2Var.t0) {
@@ -141,7 +141,7 @@ public final class ah2 extends sb9 {
         if (i == eh2Var.x0 || i == eh2Var.J0 || i == eh2Var.L0) {
             return 12;
         }
-        if (eh2Var.p0(i)) {
+        if (eh2Var.q0(i)) {
             return 13;
         }
         if (i == eh2Var.U) {
@@ -171,11 +171,11 @@ public final class ah2 extends sb9 {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:651:0x0bd4  */
     /* JADX WARN: Removed duplicated region for block: B:654:0x0bd6  */
-    @Override // bc9
+    @Override // cc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(yc9 yc9Var, int i) {
+    public final void t(zc9 zc9Var, int i) {
         int i2;
         Object[] objArr;
         long j;
@@ -204,8 +204,8 @@ public final class ah2 extends sb9 {
         TLRPC.ChatFull chatFull;
         TLRPC.ChatFull chatFull2;
         eh2 eh2Var = this.d;
-        int i6 = yc9Var.f;
-        View view = yc9Var.a;
+        int i6 = zc9Var.f;
+        View view = zc9Var.a;
         byte b = 5;
         CharSequence charSequence4 = "";
         int i7 = R.drawable.permission_locked;
@@ -214,8 +214,8 @@ public final class ah2 extends sb9 {
         boolean z7 = true;
         switch (i6) {
             case 0:
-                sm6 sm6Var = (sm6) view;
-                sm6Var.setTag(Integer.valueOf(i));
+                rm6 rm6Var = (rm6) view;
+                rm6Var.setTag(Integer.valueOf(i));
                 TLObject E = E(i);
                 if (i < eh2Var.E0 || i >= (i2 = eh2Var.F0)) {
                     if (i >= eh2Var.U0 && i < (i2 = eh2Var.V0)) {
@@ -245,7 +245,7 @@ public final class ah2 extends sb9 {
                     j4 = 0;
                 } else if (E instanceof TLRPC.ChannelParticipant) {
                     TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
-                    long B1 = a87.B1(channelParticipant.peer);
+                    long B1 = z77.B1(channelParticipant.peer);
                     j = 0;
                     long j6 = channelParticipant.kicked_by;
                     j4 = channelParticipant.promoted_by;
@@ -294,7 +294,7 @@ public final class ah2 extends sb9 {
                         if (i10 != 0) {
                             if (i10 != 1) {
                                 if (i10 == 2) {
-                                    sm6Var.c(M0, null, (!objArr2 == true || i3 == 0) ? null : ve6.B(i3), i != i4 + (-1));
+                                    rm6Var.c(M0, null, (!objArr2 == true || i3 == 0) ? null : ue6.B(i3), i != i4 + (-1));
                                     break;
                                 }
                             } else {
@@ -303,19 +303,19 @@ public final class ah2 extends sb9 {
                                         z5 = false;
                                         charSequence = null;
                                     } else if (X1.id == j3) {
-                                        M02 = ve6.M0(2131752485, null);
+                                        M02 = ue6.M0(2131752485, null);
                                     } else {
                                         z5 = false;
-                                        charSequence = ve6.a0(null, null, 2131751265, ogc.r(X1));
+                                        charSequence = ue6.a0(null, null, 2131751265, rgc.r(X1));
                                     }
-                                    sm6Var.c(M0, null, charSequence, i == i4 + (-1) ? true : z5);
+                                    rm6Var.c(M0, null, charSequence, i == i4 + (-1) ? true : z5);
                                     break;
                                 } else {
-                                    M02 = ve6.M0(2131752389, null);
+                                    M02 = ue6.M0(2131752389, null);
                                 }
                                 charSequence = M02;
                                 z5 = false;
-                                sm6Var.c(M0, null, charSequence, i == i4 + (-1) ? true : z5);
+                                rm6Var.c(M0, null, charSequence, i == i4 + (-1) ? true : z5);
                             }
                         } else {
                             if (!z3 || (X12 = eh2Var.getMessagesController().X1(Long.valueOf(j2))) == null) {
@@ -325,9 +325,9 @@ public final class ah2 extends sb9 {
                             } else {
                                 z6 = true;
                                 charSequence2 = null;
-                                charSequence3 = ve6.a0(null, null, 2131743379, ogc.r(X12));
+                                charSequence3 = ue6.a0(null, null, 2131743377, rgc.r(X12));
                             }
-                            sm6Var.c(M0, charSequence2, charSequence3, i != i4 + (-1) ? z6 : false);
+                            rm6Var.c(M0, charSequence2, charSequence3, i != i4 + (-1) ? z6 : false);
                             break;
                         }
                     } else {
@@ -335,13 +335,13 @@ public final class ah2 extends sb9 {
                             StringBuilder sb = new StringBuilder();
                             boolean z11 = tL_chatBannedRights.view_messages;
                             if (z11 && eh2Var.E.view_messages != z11) {
-                                sb.append(ve6.M0(2131743352, "UserRestrictionsNoRead"));
+                                sb.append(ue6.M0(2131743350, "UserRestrictionsNoRead"));
                             }
                             if (tL_chatBannedRights.send_messages && eh2Var.E.send_plain != tL_chatBannedRights.send_plain) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ve6.M0(2131743342, "UserRestrictionsNoSendText"));
+                                sb.append(ue6.M0(2131743340, "UserRestrictionsNoSendText"));
                             }
                             boolean z12 = tL_chatBannedRights.send_media;
                             if (!z12 || eh2Var.E.send_media == z12) {
@@ -350,104 +350,104 @@ public final class ah2 extends sb9 {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ve6.M0(2131743347, "UserRestrictionsNoSendPhotos"));
+                                    sb.append(ue6.M0(2131743345, "UserRestrictionsNoSendPhotos"));
                                 }
                                 boolean z14 = tL_chatBannedRights.send_videos;
                                 if (z14 && eh2Var.E.send_videos != z14) {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ve6.M0(2131743341, "UserRestrictionsNoSendVideos"));
+                                    sb.append(ue6.M0(2131743339, "UserRestrictionsNoSendVideos"));
                                 }
                                 boolean z15 = tL_chatBannedRights.send_audios;
                                 if (z15 && eh2Var.E.send_audios != z15) {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ve6.M0(2131743348, "UserRestrictionsNoSendMusic"));
+                                    sb.append(ue6.M0(2131743346, "UserRestrictionsNoSendMusic"));
                                 }
                                 boolean z16 = tL_chatBannedRights.send_docs;
                                 if (z16 && eh2Var.E.send_docs != z16) {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ve6.M0(2131743350, "UserRestrictionsNoSendDocs"));
+                                    sb.append(ue6.M0(2131743348, "UserRestrictionsNoSendDocs"));
                                 }
                                 boolean z17 = tL_chatBannedRights.send_voices;
                                 if (z17 && eh2Var.E.send_voices != z17) {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ve6.M0(2131743340, "UserRestrictionsNoSendVoice"));
+                                    sb.append(ue6.M0(2131743338, "UserRestrictionsNoSendVoice"));
                                 }
                                 boolean z18 = tL_chatBannedRights.send_roundvideos;
                                 if (z18 && eh2Var.E.send_roundvideos != z18) {
                                     if (sb.length() != 0) {
                                         sb.append(", ");
                                     }
-                                    sb.append(ve6.M0(2131743344, "UserRestrictionsNoSendRound"));
+                                    sb.append(ue6.M0(2131743342, "UserRestrictionsNoSendRound"));
                                 }
                             } else {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ve6.M0(2131743349, "UserRestrictionsNoSendMedia"));
+                                sb.append(ue6.M0(2131743347, "UserRestrictionsNoSendMedia"));
                             }
                             boolean z19 = tL_chatBannedRights.send_stickers;
                             if (z19 && eh2Var.E.send_stickers != z19) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ve6.M0(2131743343, "UserRestrictionsNoSendStickers"));
+                                sb.append(ue6.M0(2131743341, "UserRestrictionsNoSendStickers"));
                             }
                             boolean z20 = tL_chatBannedRights.send_polls;
                             if (z20 && eh2Var.E.send_polls != z20) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ve6.M0(2131743346, "UserRestrictionsNoSendPolls"));
+                                sb.append(ue6.M0(2131743344, "UserRestrictionsNoSendPolls"));
                             }
                             boolean z21 = tL_chatBannedRights.embed_links;
                             if (z21 && !tL_chatBannedRights.send_plain && eh2Var.E.embed_links != z21) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ve6.M0(2131743355, "UserRestrictionsNoEmbedLinks"));
+                                sb.append(ue6.M0(2131743353, "UserRestrictionsNoEmbedLinks"));
                             }
                             boolean z22 = tL_chatBannedRights.invite_users;
                             if (z22 && eh2Var.E.invite_users != z22) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ve6.M0(2131743354, "UserRestrictionsNoInviteUsers"));
+                                sb.append(ue6.M0(2131743352, "UserRestrictionsNoInviteUsers"));
                             }
                             boolean z23 = tL_chatBannedRights.pin_messages;
                             if (z23 && eh2Var.E.pin_messages != z23) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ve6.M0(2131743353, null));
+                                sb.append(ue6.M0(2131743351, null));
                             }
                             boolean z24 = tL_chatBannedRights.edit_rank;
                             if (z24 && eh2Var.E.edit_rank != z24) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ve6.M0(2131743356, null));
+                                sb.append(ue6.M0(2131743354, null));
                             }
                             boolean z25 = tL_chatBannedRights.send_reactions;
                             if (z25 && eh2Var.E.send_reactions != z25) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ve6.M0(2131743345, null));
+                                sb.append(ue6.M0(2131743343, null));
                             }
                             boolean z26 = tL_chatBannedRights.change_info;
                             if (z26 && eh2Var.E.change_info != z26) {
                                 if (sb.length() != 0) {
                                     sb.append(", ");
                                 }
-                                sb.append(ve6.M0(2131743357, null));
+                                sb.append(ue6.M0(2131743355, null));
                             }
                             if (sb.length() != 0) {
                                 sb.replace(0, 1, sb.substring(0, 1).toUpperCase());
@@ -455,13 +455,13 @@ public final class ah2 extends sb9 {
                             }
                             charSequence4 = sb.toString();
                         }
-                        sm6Var.c(M0, null, charSequence4, i != i4 + (-1));
+                        rm6Var.c(M0, null, charSequence4, i != i4 + (-1));
                         break;
                     }
                 }
                 break;
             case 1:
-                lqb lqbVar = (lqb) view;
+                nqb nqbVar = (nqb) view;
                 if (i != eh2Var.y0) {
                     if (i != eh2Var.b1) {
                         if (i != eh2Var.P0) {
@@ -472,43 +472,43 @@ public final class ah2 extends sb9 {
                                             if (i != eh2Var.u0) {
                                                 if (i != eh2Var.R0) {
                                                     if (i == eh2Var.j1) {
-                                                        lqbVar.setText(ve6.M0(eh2Var.v1 ? 2131752250 : 2131752254, null));
+                                                        nqbVar.setText(ue6.M0(eh2Var.v1 ? 2131752250 : 2131752254, null));
                                                         break;
                                                     }
                                                 } else if (!eh2Var.r1) {
-                                                    lqbVar.setText(ve6.M0(2131749154, null));
+                                                    nqbVar.setText(ue6.M0(2131749154, null));
                                                     break;
                                                 } else {
-                                                    lqbVar.setText(ve6.M0(2131749153, null));
+                                                    nqbVar.setText(ue6.M0(2131749153, null));
                                                     break;
                                                 }
                                             } else {
-                                                lqbVar.setText(ve6.M0(2131752855, null));
+                                                nqbVar.setText(ue6.M0(2131752855, null));
                                                 break;
                                             }
                                         } else {
-                                            lqbVar.setText(ve6.M0(2131752342, null));
+                                            nqbVar.setText(ue6.M0(2131752342, null));
                                             break;
                                         }
                                     } else {
-                                        lqbVar.setText(ve6.M0(2131752368, null));
+                                        nqbVar.setText(ue6.M0(2131752368, null));
                                         break;
                                     }
                                 } else {
-                                    lqbVar.setText(ve6.a0(null, null, 2131749169, bc.I0(eh2Var.getMessagesController().l4.R1.f()), String.valueOf(((int) (eh2Var.getMessagesController().l4.B3.i * ((eh2Var.A1 * (eh2Var.getMessagesController().l4.R1.f() / 1000.0f)) / 1000.0d))) / 100.0d)));
+                                    nqbVar.setText(ue6.a0(null, null, 2131749169, bc.J0(eh2Var.getMessagesController().l4.R1.f()), String.valueOf(((int) (eh2Var.getMessagesController().l4.B3.i * ((eh2Var.A1 * (eh2Var.getMessagesController().l4.R1.f() / 1000.0f)) / 1000.0d))) / 100.0d)));
                                     break;
                                 }
                             } else {
-                                lqbVar.setText(ve6.M0(2131749171, null));
+                                nqbVar.setText(ue6.M0(2131749171, null));
                                 break;
                             }
                         } else {
-                            int m0 = eh2.m0(eh2Var.p1);
-                            if (eh2Var.r != null && m0 != 0) {
-                                lqbVar.setText(ve6.a0(null, null, 2131745027, m0 < 60 ? ve6.G(m0, "Seconds", new Object[0]) : m0 < 3600 ? ve6.G(m0 / 60, "Minutes", new Object[0]) : ve6.G((m0 / 60) / 60, "Hours", new Object[0])));
+                            int n0 = eh2.n0(eh2Var.p1);
+                            if (eh2Var.r != null && n0 != 0) {
+                                nqbVar.setText(ue6.a0(null, null, 2131745025, n0 < 60 ? ue6.G(n0, "Seconds", new Object[0]) : n0 < 3600 ? ue6.G(n0 / 60, "Minutes", new Object[0]) : ue6.G((n0 / 60) / 60, "Hours", new Object[0])));
                                 break;
                             } else {
-                                lqbVar.setText(ve6.M0(2131745028, null));
+                                nqbVar.setText(ue6.M0(2131745026, null));
                                 break;
                             }
                         }
@@ -518,62 +518,62 @@ public final class ah2 extends sb9 {
                             if (i11 != 1) {
                                 if (i11 == 2) {
                                     if (!eh2Var.s || eh2Var.e1 != 0) {
-                                        lqbVar.setText("");
+                                        nqbVar.setText("");
                                         break;
                                     } else {
-                                        lqbVar.setText(ve6.M0(2131752340, "ChannelMembersInfo"));
+                                        nqbVar.setText(ue6.M0(2131752340, "ChannelMembersInfo"));
                                         break;
                                     }
                                 }
                             } else if (eh2Var.z0 == -1) {
-                                lqbVar.setText("");
+                                nqbVar.setText("");
                                 break;
                             } else if (!eh2Var.s) {
-                                lqbVar.setText(ve6.M0(2131748391, "MegaAdminsInfo"));
+                                nqbVar.setText(ue6.M0(2131748391, "MegaAdminsInfo"));
                                 break;
                             } else {
-                                lqbVar.setText(ve6.M0(2131752482, "ChannelAdminsInfo"));
+                                nqbVar.setText(ue6.M0(2131752482, "ChannelAdminsInfo"));
                                 break;
                             }
                         } else if (!eh2Var.s) {
                             if (!eh2Var.w) {
-                                lqbVar.setText(ve6.M0(2131747959, null));
+                                nqbVar.setText(ue6.M0(2131747957, null));
                                 break;
                             } else {
-                                lqbVar.setText(ve6.M0(2131747960, null));
+                                nqbVar.setText(ue6.M0(2131747958, null));
                                 break;
                             }
                         } else {
-                            lqbVar.setText(ve6.M0(2131747961, null));
+                            nqbVar.setText(ue6.M0(2131747959, null));
                             break;
                         }
                     }
                 } else {
-                    lqbVar.setText(ve6.M0(2131752429, "ChannelAntiSpamInfo"));
+                    nqbVar.setText(ue6.M0(2131752429, "ChannelAntiSpamInfo"));
                     break;
                 }
                 break;
             case 2:
-                pm6 pm6Var = (pm6) view;
-                pm6Var.a(ctb.m6, ctb.G6);
+                om6 om6Var = (om6) view;
+                om6Var.a(etb.m6, etb.G6);
                 if (i != eh2Var.z0) {
                     if (i != eh2Var.v0) {
                         if (i != eh2Var.A0) {
                             if (i == eh2Var.t0) {
-                                pm6Var.a(ctb.v6, ctb.u6);
-                                pm6Var.b(R.drawable.msg_channel, 5, ve6.M0(2131752856, "BroadcastGroupConvert"), false);
+                                om6Var.a(etb.v6, etb.u6);
+                                om6Var.b(R.drawable.msg_channel, 5, ue6.M0(2131752856, "BroadcastGroupConvert"), false);
                                 break;
                             }
                         } else {
-                            pm6Var.a(ctb.v6, ctb.u6);
+                            om6Var.a(etb.v6, etb.u6);
                             if ((!eh2Var.Q || eh2Var.R) && eh2Var.Z0 == -1 && !eh2Var.F.isEmpty()) {
                                 r12 = true;
                             }
-                            pm6Var.b(R.drawable.msg_link2, 5, ve6.M0(2131752366, "ChannelInviteViaLink"), r12);
+                            om6Var.b(R.drawable.msg_link2, 5, ue6.M0(2131752366, "ChannelInviteViaLink"), r12);
                             break;
                         }
                     } else {
-                        pm6Var.b(R.drawable.msg_log, 5, ve6.M0(2131751036, null), eh2Var.x0 > eh2Var.v0);
+                        om6Var.b(R.drawable.msg_log, 5, ue6.M0(2131751036, null), eh2Var.x0 > eh2Var.v0);
                         break;
                     }
                 } else {
@@ -582,211 +582,211 @@ public final class ah2 extends sb9 {
                         if (i12 != 0) {
                             if (i12 != 1) {
                                 if (i12 == 2) {
-                                    pm6Var.a(ctb.v6, ctb.u6);
+                                    om6Var.a(etb.v6, etb.u6);
                                     if (eh2Var.A0 != -1 || ((!eh2Var.Q || eh2Var.R) && eh2Var.Z0 == -1 && !eh2Var.F.isEmpty())) {
                                         r12 = true;
                                     }
                                     if (!eh2Var.s) {
-                                        pm6Var.b(R.drawable.msg_contact_add, 5, ve6.M0(2131754394, null), r12);
+                                        om6Var.b(R.drawable.msg_contact_add, 5, ue6.M0(2131754394, null), r12);
                                         break;
                                     } else {
-                                        pm6Var.b(R.drawable.msg_contact_add, 5, ve6.M0(2131754376, null), r12);
+                                        om6Var.b(R.drawable.msg_contact_add, 5, ue6.M0(2131754376, null), r12);
                                         break;
                                     }
                                 }
                             } else {
-                                pm6Var.a(ctb.v6, ctb.u6);
-                                pm6Var.b(R.drawable.msg_admin_add, 5, ve6.M0(2131752501, "ChannelAddAdmin"), !eh2Var.Q || eh2Var.R);
+                                om6Var.a(etb.v6, etb.u6);
+                                om6Var.b(R.drawable.msg_admin_add, 5, ue6.M0(2131752501, "ChannelAddAdmin"), !eh2Var.Q || eh2Var.R);
                                 break;
                             }
                         } else {
-                            pm6Var.b(R.drawable.msg_user_remove, 5, ve6.M0(2131752418, "ChannelBlockUser"), false);
+                            om6Var.b(R.drawable.msg_user_remove, 5, ue6.M0(2131752418, "ChannelBlockUser"), false);
                             break;
                         }
                     } else {
-                        pm6Var.a(ctb.v6, ctb.u6);
-                        pm6Var.b(R.drawable.msg_contact_add, 5, ve6.M0(2131752500, "ChannelAddException"), eh2Var.E0 != -1);
+                        om6Var.a(etb.v6, etb.u6);
+                        om6Var.b(R.drawable.msg_contact_add, 5, ue6.M0(2131752500, "ChannelAddException"), eh2Var.E0 != -1);
                         break;
                     }
                 }
                 break;
             case 5:
-                mi5 mi5Var = (mi5) view;
+                li5 li5Var = (li5) view;
                 if (i != eh2Var.D0) {
                     if (i != eh2Var.S) {
                         if (i != eh2Var.N0) {
                             if (i != eh2Var.s0) {
                                 if (i == eh2Var.p0) {
-                                    mi5Var.setText(ve6.M0(2131749170, null));
+                                    li5Var.setText(ue6.M0(2131749170, null));
                                     break;
                                 }
                             } else {
-                                mi5Var.setText(ve6.M0(2131752857, null));
+                                li5Var.setText(ue6.M0(2131752857, null));
                                 break;
                             }
                         } else {
-                            mi5Var.setText(ve6.M0(2131745030, null));
+                            li5Var.setText(ue6.M0(2131745028, null));
                             break;
                         }
                     } else {
-                        mi5Var.setText(ve6.M0(eh2Var.w ? 2131751842 : 2131752294, null));
+                        li5Var.setText(ue6.M0(eh2Var.w ? 2131751842 : 2131752294, null));
                         break;
                     }
                 } else if (eh2Var.O != 0) {
-                    mi5Var.setText(ve6.M0(2131752266, null));
+                    li5Var.setText(ue6.M0(2131752266, null));
                     break;
                 } else {
                     TLRPC.ChatFull chatFull3 = eh2Var.r;
                     int size = chatFull3 != null ? chatFull3.kicked_count : eh2Var.F.size();
                     if (size == 0) {
-                        mi5Var.setText(ve6.M0(2131752417, null));
+                        li5Var.setText(ue6.M0(2131752417, null));
                         break;
                     } else {
-                        mi5Var.setText(ve6.G(size, "RemovedUser", new Object[0]));
+                        li5Var.setText(ue6.G(size, "RemovedUser", new Object[0]));
                         break;
                     }
                 }
                 break;
             case 6:
-                trb trbVar = (trb) view;
-                String M03 = ve6.M0(2131752419, "ChannelBlacklist");
+                vrb vrbVar = (vrb) view;
+                String M03 = ue6.M0(2131752419, "ChannelBlacklist");
                 TLRPC.ChatFull chatFull4 = eh2Var.r;
-                trbVar.c(M03, String.format("%d", Integer.valueOf(chatFull4 != null ? chatFull4.kicked_count : 0)), false, false);
+                vrbVar.c(M03, String.format("%d", Integer.valueOf(chatFull4 != null ? chatFull4.kicked_count : 0)), false, false);
                 break;
             case 7:
             case 14:
-                ypb ypbVar = (ypb) view;
-                ypbVar.getCheckBox().setDrawIconType(1);
-                Switch checkBox = ypbVar.getCheckBox();
-                int i13 = ctb.r7;
-                int i14 = ctb.V6;
-                int i15 = ctb.d6;
+                aqb aqbVar = (aqb) view;
+                aqbVar.getCheckBox().setDrawIconType(1);
+                Switch checkBox = aqbVar.getCheckBox();
+                int i13 = etb.r7;
+                int i14 = etb.V6;
+                int i15 = etb.d6;
                 checkBox.d(i13, i14, i15, i15);
-                boolean z27 = ypbVar.getTag() != null && ((Integer) ypbVar.getTag()).intValue() == i;
-                ypbVar.setTag(Integer.valueOf(i));
+                boolean z27 = aqbVar.getTag() != null && ((Integer) aqbVar.getTag()).intValue() == i;
+                aqbVar.setTag(Integer.valueOf(i));
                 if (i == eh2Var.g0) {
-                    ypbVar.d(ve6.M0(eh2Var.w ? 2131751924 : 2131743363, null), (eh2Var.E.change_info || ae2.t0(eh2Var.n)) ? false : true, eh2Var.l0 != -1, z27);
+                    aqbVar.d(ue6.M0(eh2Var.w ? 2131751924 : 2131743361, null), (eh2Var.E.change_info || ae2.t0(eh2Var.n)) ? false : true, eh2Var.l0 != -1, z27);
                 } else if (i == eh2Var.m0) {
-                    ypbVar.d(ve6.M0(2131751923, null), !eh2Var.E.manage_linked_peers, false, z27);
+                    aqbVar.d(ue6.M0(2131751923, null), !eh2Var.E.manage_linked_peers, false, z27);
                 } else if (i == eh2Var.h0) {
-                    ypbVar.d(ve6.M0(2131743358, "UserRestrictionsInviteUsers"), !eh2Var.E.invite_users, true, z27);
+                    aqbVar.d(ue6.M0(2131743356, "UserRestrictionsInviteUsers"), !eh2Var.E.invite_users, true, z27);
                 } else if (i == eh2Var.i0) {
-                    ypbVar.d(ve6.M0(2131743339, null), (eh2Var.E.pin_messages || ae2.t0(eh2Var.n)) ? false : true, true, z27);
+                    aqbVar.d(ue6.M0(2131743337, null), (eh2Var.E.pin_messages || ae2.t0(eh2Var.n)) ? false : true, true, z27);
                 } else if (i == eh2Var.j0) {
-                    ypbVar.d(ve6.M0(2131743360, null), !eh2Var.E.edit_rank, true, z27);
+                    aqbVar.d(ue6.M0(2131743358, null), !eh2Var.E.edit_rank, true, z27);
                 } else if (i == eh2Var.T) {
-                    ypbVar.d(ve6.M0(2131743332, "UserRestrictionsSendText"), !eh2Var.E.send_plain, true, z27);
+                    aqbVar.d(ue6.M0(2131743330, "UserRestrictionsSendText"), !eh2Var.E.send_plain, true, z27);
                 } else if (i == eh2Var.Q0) {
-                    ypbVar.d(ve6.M0(2131749155, null), eh2Var.r1, false, z27);
-                    ypbVar.getCheckBox().setDrawIconType(0);
-                    ypbVar.getCheckBox().d(ctb.M6, ctb.N6, i15, i15);
+                    aqbVar.d(ue6.M0(2131749155, null), eh2Var.r1, false, z27);
+                    aqbVar.getCheckBox().setDrawIconType(0);
+                    aqbVar.getCheckBox().d(etb.M6, etb.N6, i15, i15);
                 } else if (i == eh2Var.U) {
-                    int n0 = eh2.n0(eh2Var.E);
-                    ypbVar.d(ve6.M0(2131743337, "UserRestrictionsSendMedia"), n0 > 0, true, z27);
+                    int o0 = eh2.o0(eh2Var.E);
+                    aqbVar.d(ue6.M0(2131743335, "UserRestrictionsSendMedia"), o0 > 0, true, z27);
                     Locale locale = Locale.US;
-                    ypbVar.a(new wu4(this, ypbVar, r12, b), pp1.n(n0, "/10"), !eh2Var.l1);
+                    aqbVar.a(new vu4(this, aqbVar, r12, b), pp1.n(o0, "/10"), !eh2Var.l1);
                 } else if (i == eh2Var.e0) {
-                    ypbVar.d(ve6.M0(2131743333, "UserRestrictionsSendStickers"), !eh2Var.E.send_stickers, true, z27);
+                    aqbVar.d(ue6.M0(2131743331, "UserRestrictionsSendStickers"), !eh2Var.E.send_stickers, true, z27);
                 } else if (i == eh2Var.f0) {
-                    ypbVar.d(ve6.M0(2131743359, "UserRestrictionsEmbedLinks"), !eh2Var.E.embed_links, true, z27);
+                    aqbVar.d(ue6.M0(2131743357, "UserRestrictionsEmbedLinks"), !eh2Var.E.embed_links, true, z27);
                 } else if (i == eh2Var.d0) {
-                    ypbVar.d(ve6.M0(2131743335, "UserRestrictionsSendPollsShort"), !eh2Var.E.send_polls, true, false);
+                    aqbVar.d(ue6.M0(2131743333, "UserRestrictionsSendPollsShort"), !eh2Var.E.send_polls, true, false);
                 } else if (i == eh2Var.l0) {
-                    ypbVar.d(ve6.M0(2131751657, "CreateTopicsPermission"), !eh2Var.E.manage_topics, false, z27);
+                    aqbVar.d(ue6.M0(2131751657, "CreateTopicsPermission"), !eh2Var.E.manage_topics, false, z27);
                 }
                 if (i == eh2Var.i0 || i == eh2Var.g0) {
                     i5 = ((e) eh2Var).currentAccount;
                     if (ae2.Z(i5, eh2Var.N)) {
-                        ypbVar.setIcon(R.drawable.permission_locked);
+                        aqbVar.setIcon(R.drawable.permission_locked);
                         break;
                     }
                 }
                 if (!ae2.w(2, eh2Var.n)) {
-                    ypbVar.setIcon(0);
+                    aqbVar.setIcon(0);
                     break;
                 } else if ((i == eh2Var.h0 && !ae2.y(3, eh2Var.n)) || ((i == eh2Var.i0 && !ae2.y(0, eh2Var.n)) || ((i == eh2Var.g0 && !ae2.y(1, eh2Var.n)) || ((i == eh2Var.l0 && !ae2.y(15, eh2Var.n)) || (ae2.t0(eh2Var.n) && (i == eh2Var.i0 || i == eh2Var.g0)))))) {
-                    ypbVar.setIcon(R.drawable.permission_locked);
+                    aqbVar.setIcon(R.drawable.permission_locked);
                     break;
                 } else {
-                    ypbVar.setIcon(0);
+                    aqbVar.setIcon(0);
                     break;
                 }
                 break;
             case 8:
-                n85 n85Var = (n85) view;
+                m85 m85Var = (m85) view;
                 if (i != eh2Var.Z0) {
                     if (i != eh2Var.W0) {
                         if (i != eh2Var.T0) {
                             if (i == eh2Var.g1) {
-                                n85Var.setText("");
+                                m85Var.setText("");
                                 break;
                             }
                         } else if (ae2.T(eh2Var.n) && !eh2Var.n.megagroup) {
-                            n85Var.setText(ve6.M0(2131752390, "ChannelContacts"));
+                            m85Var.setText(ue6.M0(2131752390, "ChannelContacts"));
                             break;
                         } else {
-                            n85Var.setText(ve6.M0(2131749202, "GroupContacts"));
+                            m85Var.setText(ue6.M0(2131749202, "GroupContacts"));
                             break;
                         }
                     } else {
-                        n85Var.setText(ve6.M0(2131752414, "ChannelBots"));
+                        m85Var.setText(ue6.M0(2131752414, "ChannelBots"));
                         break;
                     }
                 } else if (ae2.T(eh2Var.n) && !eh2Var.n.megagroup) {
-                    n85Var.setText(ve6.M0(2131752296, "ChannelOtherSubscribers"));
+                    m85Var.setText(ue6.M0(2131752296, "ChannelOtherSubscribers"));
                     break;
                 } else {
-                    n85Var.setText(ve6.M0(2131752298, "ChannelOtherMembers"));
+                    m85Var.setText(ue6.M0(2131752298, "ChannelOtherMembers"));
                     break;
                 }
                 break;
             case 11:
-                sm4 sm4Var = (sm4) view;
+                rm4 rm4Var = (rm4) view;
                 if (eh2Var.O != 0) {
-                    sm4Var.setItemsCount(1);
+                    rm4Var.setItemsCount(1);
                     break;
                 } else {
                     TLRPC.ChatFull chatFull5 = eh2Var.r;
-                    sm4Var.setItemsCount(chatFull5 != null ? chatFull5.kicked_count : 1);
+                    rm4Var.setItemsCount(chatFull5 != null ? chatFull5.kicked_count : 1);
                     break;
                 }
             case 12:
-                vpb vpbVar = (vpb) view;
+                xpb xpbVar = (xpb) view;
                 if (i != eh2Var.x0) {
                     if (i != eh2Var.J0) {
                         if (i == eh2Var.L0) {
-                            vpbVar.getCheckBox().setIcon(0);
-                            String M04 = ve6.M0(2131752343, null);
+                            xpbVar.getCheckBox().setIcon(0);
+                            String M04 = ue6.M0(2131752343, null);
                             TLRPC.Chat chat = eh2Var.n;
                             if (chat != null && (tL_chatBannedRights2 = chat.default_banned_rights) != null && tL_chatBannedRights2.edit_rank) {
                                 z7 = false;
                             }
-                            vpbVar.l(M04, z7, false);
+                            xpbVar.l(M04, z7, false);
                             break;
                         }
                     } else {
-                        Switch checkBox2 = vpbVar.getCheckBox();
-                        if (ae2.y(2, eh2Var.n) && ((chatFull = eh2Var.r) == null || chatFull.participants_hidden || eh2Var.l0() >= eh2Var.getMessagesController().l4.A1.f())) {
+                        Switch checkBox2 = xpbVar.getCheckBox();
+                        if (ae2.y(2, eh2Var.n) && ((chatFull = eh2Var.r) == null || chatFull.participants_hidden || eh2Var.m0() >= eh2Var.getMessagesController().l4.A1.f())) {
                             i7 = 0;
                         }
                         checkBox2.setIcon(i7);
-                        String M05 = ve6.M0(2131752369, null);
+                        String M05 = ue6.M0(2131752369, null);
                         TLRPC.ChatFull chatFull6 = eh2Var.r;
-                        vpbVar.l(M05, chatFull6 != null && chatFull6.participants_hidden, false);
+                        xpbVar.l(M05, chatFull6 != null && chatFull6.participants_hidden, false);
                         break;
                     }
                 } else {
-                    Switch checkBox3 = vpbVar.getCheckBox();
-                    if (ae2.y(13, eh2Var.n) && ((chatFull2 = eh2Var.r) == null || chatFull2.antispam || eh2Var.l0() >= eh2Var.getMessagesController().l4.z1.f())) {
+                    Switch checkBox3 = xpbVar.getCheckBox();
+                    if (ae2.y(13, eh2Var.n) && ((chatFull2 = eh2Var.r) == null || chatFull2.antispam || eh2Var.m0() >= eh2Var.getMessagesController().l4.z1.f())) {
                         i7 = 0;
                     }
                     checkBox3.setIcon(i7);
-                    String M06 = ve6.M0(2131752434, "ChannelAntiSpam");
+                    String M06 = ue6.M0(2131752434, "ChannelAntiSpam");
                     TLRPC.ChatFull chatFull7 = eh2Var.r;
                     if (chatFull7 != null && chatFull7.antispam) {
                         r12 = true;
                     }
-                    vpbVar.n(R.drawable.msg_policy, M06, r12);
+                    xpbVar.n(R.drawable.msg_policy, M06, r12);
                     break;
                 }
                 break;
@@ -807,87 +807,87 @@ public final class ah2 extends sb9 {
                                                         vh2Var.setPad(1);
                                                         break;
                                                     } else {
-                                                        vh2Var.e(ve6.M0(2131745322, "SendMediaPolls"), "", !eh2Var.E.send_polls, true, z28);
+                                                        vh2Var.e(ue6.M0(2131745320, "SendMediaPolls"), "", !eh2Var.E.send_polls, true, z28);
                                                         break;
                                                     }
                                                 } else {
-                                                    vh2Var.e(ve6.M0(2131743334, null), "", !eh2Var.E.send_reactions, false, z28);
+                                                    vh2Var.e(ue6.M0(2131743332, null), "", !eh2Var.E.send_reactions, false, z28);
                                                     break;
                                                 }
                                             } else {
-                                                String M07 = ve6.M0(2131745330, "SendMediaEmbededLinks");
+                                                String M07 = ue6.M0(2131745328, "SendMediaEmbededLinks");
                                                 TLRPC.TL_chatBannedRights tL_chatBannedRights4 = eh2Var.E;
                                                 vh2Var.e(M07, "", (tL_chatBannedRights4.embed_links || tL_chatBannedRights4.send_plain) ? false : true, true, z28);
                                                 break;
                                             }
                                         } else {
-                                            vh2Var.e(ve6.M0(2131745326, "SendMediaPermissionRound"), "", !eh2Var.E.send_roundvideos, true, z28);
+                                            vh2Var.e(ue6.M0(2131745324, "SendMediaPermissionRound"), "", !eh2Var.E.send_roundvideos, true, z28);
                                             break;
                                         }
                                     } else {
-                                        vh2Var.e(ve6.M0(2131745323, "SendMediaPermissionVoice"), "", !eh2Var.E.send_voices, true, z28);
+                                        vh2Var.e(ue6.M0(2131745321, "SendMediaPermissionVoice"), "", !eh2Var.E.send_voices, true, z28);
                                         break;
                                     }
                                 } else {
-                                    vh2Var.e(ve6.M0(2131745329, "SendMediaPermissionFiles"), "", !eh2Var.E.send_docs, true, z28);
+                                    vh2Var.e(ue6.M0(2131745327, "SendMediaPermissionFiles"), "", !eh2Var.E.send_docs, true, z28);
                                     break;
                                 }
                             } else {
-                                vh2Var.e(ve6.M0(2131745328, "SendMediaPermissionMusic"), "", !eh2Var.E.send_audios, true, z28);
+                                vh2Var.e(ue6.M0(2131745326, "SendMediaPermissionMusic"), "", !eh2Var.E.send_audios, true, z28);
                                 break;
                             }
                         } else {
-                            vh2Var.e(ve6.M0(2131745325, "SendMediaPermissionStickersGifs"), "", !eh2Var.E.send_stickers, true, z28);
+                            vh2Var.e(ue6.M0(2131745323, "SendMediaPermissionStickersGifs"), "", !eh2Var.E.send_stickers, true, z28);
                             break;
                         }
                     } else {
-                        vh2Var.e(ve6.M0(2131745324, "SendMediaPermissionVideos"), "", !eh2Var.E.send_videos, true, z28);
+                        vh2Var.e(ue6.M0(2131745322, "SendMediaPermissionVideos"), "", !eh2Var.E.send_videos, true, z28);
                         break;
                     }
                 } else {
-                    vh2Var.e(ve6.M0(2131745327, "SendMediaPermissionPhotos"), "", !eh2Var.E.send_photos, true, z28);
+                    vh2Var.e(ue6.M0(2131745325, "SendMediaPermissionPhotos"), "", !eh2Var.E.send_photos, true, z28);
                     break;
                 }
                 break;
             case 16:
-                zpb zpbVar = (zpb) view;
+                bqb bqbVar = (bqb) view;
                 if (i != eh2Var.h1) {
                     if (i != eh2Var.i1) {
                         if (i == eh2Var.n0) {
-                            zpbVar.f(ve6.M0(2131749172, null), eh2Var.y1, false);
+                            bqbVar.f(ue6.M0(2131749172, null), eh2Var.y1, false);
                             break;
                         }
                     } else {
-                        zpbVar.f(ve6.M0(2131752251, null), eh2Var.w1, false);
+                        bqbVar.f(ue6.M0(2131752251, null), eh2Var.w1, false);
                         break;
                     }
                 } else {
-                    String M08 = ve6.M0(2131752253, null);
+                    String M08 = ue6.M0(2131752253, null);
                     boolean z29 = eh2Var.v1;
-                    zpbVar.f(M08, z29, z29);
+                    bqbVar.f(M08, z29, z29);
                     break;
                 }
                 break;
             case 17:
-                asa asaVar = (asa) view;
+                bsa bsaVar = (bsa) view;
                 if (i == eh2Var.q0) {
-                    int[] a = asa.a(new int[]{1, 10, 50, 100, nr7.d3, nr7.Y3, 400, 500, 1000, 2500, 5000, 7500, 9000, 10000}, (int) eh2Var.getMessagesController().l4.Q1.f());
+                    int[] a = bsa.a(new int[]{1, 10, 50, 100, or7.d3, or7.Y3, 400, 500, 1000, 2500, 5000, 7500, 9000, 10000}, (int) eh2Var.getMessagesController().l4.Q1.f());
                     int k = (int) Utilities.k(eh2Var.A1, eh2Var.getMessagesController().l4.Q1.f(), 1L);
                     x22 x22Var = new x22((byte) 10);
-                    zra zraVar = new zra();
-                    zraVar.c = a;
-                    zraVar.d = (byte) 20;
-                    zraVar.e = x22Var;
-                    asaVar.d(k, zraVar, new wf2(this, (byte) 23));
+                    asa asaVar = new asa();
+                    asaVar.c = a;
+                    asaVar.d = (byte) 20;
+                    asaVar.e = x22Var;
+                    bsaVar.d(k, asaVar, new wf2(this, (byte) 23));
                     break;
                 }
                 break;
         }
     }
 
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        ysb ysbVar;
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        atb atbVar;
         View view;
         View view2;
         byte b = 1;
@@ -896,109 +896,109 @@ public final class ah2 extends sb9 {
         switch (i) {
             case 0:
                 int i2 = eh2Var.O;
-                sm6 sm6Var = new sm6(this.c, (i2 == 0 || i2 == 3) ? 7 : 6, (i2 == 0 || i2 == 3) ? (byte) 6 : (byte) 2, eh2Var.e1 == 0, null);
-                sm6Var.setDelegate(new zg2(this, false ? 1 : 0));
-                view2 = sm6Var;
+                rm6 rm6Var = new rm6(this.c, (i2 == 0 || i2 == 3) ? 7 : 6, (i2 == 0 || i2 == 3) ? (byte) 6 : (byte) 2, eh2Var.e1 == 0, null);
+                rm6Var.setDelegate(new zg2(this, false ? 1 : 0));
+                view2 = rm6Var;
                 view = view2;
                 break;
             case 1:
-                view = new lqb(context);
+                view = new nqb(context);
                 break;
             case 2:
-                view = new pm6(context);
+                view = new om6(context);
                 break;
             case 3:
-                view = new oha(context, (mm9) null);
+                view = new pha(context, (nm9) null);
                 break;
             case 4:
-                lqb lqbVar = new lqb(context);
+                nqb nqbVar = new nqb(context);
                 if (!eh2Var.s) {
                     if (!eh2Var.w) {
-                        lqbVar.setText(ve6.M0(2131747959, null));
-                        view = lqbVar;
+                        nqbVar.setText(ue6.M0(2131747957, null));
+                        view = nqbVar;
                         break;
                     } else {
-                        lqbVar.setText(ve6.M0(2131747960, null));
-                        view = lqbVar;
+                        nqbVar.setText(ue6.M0(2131747958, null));
+                        view = nqbVar;
                         break;
                     }
                 } else {
-                    lqbVar.setText(ve6.M0(2131747961, null));
-                    view = lqbVar;
+                    nqbVar.setText(ue6.M0(2131747959, null));
+                    view = nqbVar;
                     break;
                 }
             case 5:
-                mi5 mi5Var = new mi5(this.c, ctb.L6, 21, 11, false, null);
-                mi5Var.setHeight(43);
-                view2 = mi5Var;
+                li5 li5Var = new li5(this.c, etb.L6, 21, 11, false, null);
+                li5Var.setHeight(43);
+                view2 = li5Var;
                 view = view2;
                 break;
             case 6:
-                view = new trb(context);
+                view = new vrb(context);
                 break;
             case 7:
             case 14:
-                view = new ypb(context);
+                view = new aqb(context);
                 break;
             case 8:
-                ysbVar = ((e) eh2Var).resourceProvider;
-                View n85Var = new n85(26, ysbVar, context);
-                n85Var.setBackground(null);
-                view = n85Var;
+                atbVar = ((e) eh2Var).resourceProvider;
+                View m85Var = new m85(26, atbVar, context);
+                m85Var.setBackground(null);
+                view = m85Var;
                 break;
             case 9:
             default:
-                yra yraVar = new yra(context, null);
-                yraVar.b(eh2Var.p1, null, ve6.M0(2131745025, "SlowmodeOff"), ve6.a0(null, null, 2131745024, 5), ve6.a0(null, null, 2131745024, 10), ve6.a0(null, null, 2131745024, 30), ve6.a0(null, null, 2131745026, 1), ve6.a0(null, null, 2131745026, 5), ve6.a0(null, null, 2131745026, 15), ve6.a0(null, null, 2131745029, 1));
-                yraVar.setCallback(new zg2(this, b));
-                view = yraVar;
+                zra zraVar = new zra(context, null);
+                zraVar.b(eh2Var.p1, null, ue6.M0(2131745023, "SlowmodeOff"), ue6.a0(null, null, 2131745022, 5), ue6.a0(null, null, 2131745022, 10), ue6.a0(null, null, 2131745022, 30), ue6.a0(null, null, 2131745024, 1), ue6.a0(null, null, 2131745024, 5), ue6.a0(null, null, 2131745024, 15), ue6.a0(null, null, 2131745027, 1));
+                zraVar.setCallback(new zg2(this, b));
+                view = zraVar;
                 break;
             case 10:
-                view = new ae6(context, gl.M(40.0f), gl.M(120.0f));
+                view = new zd6(context, gl.M(40.0f), gl.M(120.0f));
                 break;
             case 11:
-                sm4 sm4Var = new sm4(context, null);
-                sm4Var.setIsSingleCell(true);
-                sm4Var.setViewType(6);
-                sm4Var.x = false;
-                sm4Var.setUseHeaderOffset(false);
-                sm4Var.setPaddingLeft(gl.M(5.0f));
-                kc9 kc9Var = new kc9(-1, -1);
+                rm4 rm4Var = new rm4(context, null);
+                rm4Var.setIsSingleCell(true);
+                rm4Var.setViewType(6);
+                rm4Var.x = false;
+                rm4Var.setUseHeaderOffset(false);
+                rm4Var.setPaddingLeft(gl.M(5.0f));
+                lc9 lc9Var = new lc9(-1, -1);
                 int M = gl.M(12.0f);
-                ((ViewGroup.MarginLayoutParams) kc9Var).rightMargin = M;
-                ((ViewGroup.MarginLayoutParams) kc9Var).leftMargin = M;
-                ((ViewGroup.MarginLayoutParams) kc9Var).topMargin = gl.M(30.0f);
-                sm4Var.setLayoutParams(kc9Var);
-                view = sm4Var;
+                ((ViewGroup.MarginLayoutParams) lc9Var).rightMargin = M;
+                ((ViewGroup.MarginLayoutParams) lc9Var).leftMargin = M;
+                ((ViewGroup.MarginLayoutParams) lc9Var).topMargin = gl.M(30.0f);
+                rm4Var.setLayoutParams(lc9Var);
+                view = rm4Var;
                 break;
             case 12:
-                vpb vpbVar = new vpb(23, eh2Var.getResourceProvider(), this.c, false, true);
-                vpbVar.w = (byte) 50;
-                view = vpbVar;
+                xpb xpbVar = new xpb(23, eh2Var.getResourceProvider(), this.c, false, true);
+                xpbVar.w = (byte) 50;
+                view = xpbVar;
                 break;
             case 13:
                 vh2 vh2Var = new vh2(this.c, 4, 21, false, eh2Var.getResourceProvider());
                 vh2Var.getCheckBoxRound().setDrawBackgroundAsArc(14);
-                vh2Var.getCheckBoxRound().b(ctb.V6, ctb.g7, ctb.k7);
+                vh2Var.getCheckBoxRound().b(etb.V6, etb.g7, etb.k7);
                 vh2Var.setEnabled(true);
                 view = vh2Var;
                 break;
             case 15:
-                yra yraVar2 = new yra(context, null);
+                zra zraVar2 = new zra(context, null);
                 Drawable[] drawableArr = {eh2Var.getParentActivity().getDrawable(R.drawable.mini_boost_profile_badge), eh2Var.getParentActivity().getDrawable(R.drawable.mini_boost_profile_badge2), eh2Var.getParentActivity().getDrawable(R.drawable.mini_boost_profile_badge2), eh2Var.getParentActivity().getDrawable(R.drawable.mini_boost_profile_badge2), eh2Var.getParentActivity().getDrawable(R.drawable.mini_boost_profile_badge2)};
                 int i3 = eh2Var.s1;
-                yraVar2.b(i3 > 0 ? i3 - 1 : 0, drawableArr, "1", "2", "3", "4", "5");
-                yraVar2.setCallback(new zg2(this, r5));
-                view2 = yraVar2;
+                zraVar2.b(i3 > 0 ? i3 - 1 : 0, drawableArr, "1", "2", "3", "4", "5");
+                zraVar2.setCallback(new zg2(this, r5));
+                view2 = zraVar2;
                 view = view2;
                 break;
             case 16:
-                view = new zpb(context, eh2Var.getResourceProvider());
+                view = new bqb(context, eh2Var.getResourceProvider());
                 break;
             case 17:
-                view = new asa(context, eh2Var.getResourceProvider());
+                view = new bsa(context, eh2Var.getResourceProvider());
                 break;
         }
-        return new db9(view);
+        return new eb9(view);
     }
 }

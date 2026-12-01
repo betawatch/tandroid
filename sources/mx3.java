@@ -8,7 +8,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class mx3 extends View {
     public co2 a;
@@ -18,15 +18,15 @@ public final class mx3 extends View {
     public final nx3 e;
     public ImageReceiver f;
     public long h;
-    public final lq5[] n;
+    public final kq5[] n;
     public ImageReceiver r;
     public final h51 s;
     public boolean w;
 
     public mx3(Context context, nx3 nx3Var) {
         super(context);
-        this.c = bgc.t0;
-        this.n = new lq5[2];
+        this.c = dgc.t0;
+        this.n = new kq5[2];
         this.s = new h51(this);
         setPadding(gl.M(2.0f), gl.M(2.0f), gl.M(2.0f), gl.M(2.0f));
         this.e = nx3Var;
@@ -46,7 +46,7 @@ public final class mx3 extends View {
             }
             this.b = true;
             this.h = document.id;
-            int i = jy3.y1;
+            int i = iy3.y1;
             vl l = vl.l(this.c, mb6.e(z ? 1 : 16388) ? 3 : 13, document);
             this.d = l;
             if (this.w) {
@@ -166,12 +166,12 @@ public final class mx3 extends View {
                 }
             }
             this.f.p0(!this.b ? this : this.e);
-            TLRPC.PhotoSize x = vd4.x(document.thumbs, 90, false, null, false);
+            TLRPC.PhotoSize x = ud4.x(document.thumbs, 90, false, null, false);
             String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
             if (!mb6.e(1)) {
                 str = str.concat("_firstframe");
             }
-            this.f.Z(jq5.b(document), str, jq5.c(x, document), "80_80", null, 0L, null, document, 0);
+            this.f.Z(iq5.b(document), str, iq5.c(x, document), "80_80", null, 0L, null, document, 0);
         }
     }
 }

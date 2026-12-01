@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzr extends alb implements hu4 {
+final class zzr extends blb implements gu4 {
     int zza;
     final /* synthetic */ zzu zzb;
     final /* synthetic */ String zzc;
@@ -22,9 +22,9 @@ final class zzr extends alb implements hu4 {
         return new zzr(this.zzb, this.zzc, dy2Var);
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzr) create((zzhk) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzr) create((zzhk) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:22:0x007d, code lost:
@@ -51,7 +51,7 @@ final class zzr extends alb implements hu4 {
         try {
             try {
                 if (i == 0) {
-                    l3f.b(obj);
+                    m3f.b(obj);
                     ye3Var = this.zzb.zzc;
                     if (ye3Var == null) {
                         ye3Var = null;
@@ -60,10 +60,10 @@ final class zzr extends alb implements hu4 {
                     obj = ye3Var.await(this);
                 } else {
                     if (i != 1) {
-                        l3f.b(obj);
-                        String str2 = ((u64) obj).a;
+                        m3f.b(obj);
+                        String str2 = ((t64) obj).a;
                         if (str2 == null) {
-                            qmb.g("Required value was null.");
+                            rmb.g("Required value was null.");
                             return null;
                         }
                         String str3 = this.zzc;
@@ -74,24 +74,24 @@ final class zzr extends alb implements hu4 {
                         zzf.zzf((zzxj) zzf2.zzk());
                         return new cj9((zzxx) zzf.zzk());
                     }
-                    l3f.b(obj);
+                    m3f.b(obj);
                 }
-                t64 t64Var = new t64();
+                s64 s64Var = new s64();
                 zzu zzuVar = this.zzb;
                 str = zzuVar.zzb;
                 if (str == null) {
                     str = null;
                 }
-                t64Var.a = str;
-                t64Var.b = this.zzc;
+                s64Var.a = str;
+                s64Var.b = this.zzc;
                 Application zzl = zzu.zzl(zzuVar);
                 zzl.getClass();
-                oc4 oc4Var = new oc4(zzl, oc4.s, vn.g, w25.c);
-                zob b = apb.b();
-                b.c = new ha4[]{gpd.a};
-                b.a = new jge(t64Var);
+                nc4 nc4Var = new nc4(zzl, nc4.s, vn.g, v25.c);
+                apb b = bpb.b();
+                b.c = new ga4[]{hpd.a};
+                b.a = new kge(s64Var);
                 b.d = (char) 34002;
-                Task e = oc4Var.e(0, b.a());
+                Task e = nc4Var.e(0, b.a());
                 e.getClass();
                 ye3 zza = zzdf.zza(e);
                 this.zza = 2;

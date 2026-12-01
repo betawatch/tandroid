@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.r;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class bu1 extends gb {
     public final /* synthetic */ cu1 x;
@@ -24,7 +24,7 @@ public final class bu1 extends gb {
         boolean z2;
         boolean z3;
         ov1 ov1Var = this.x.D0;
-        xn5 parentLayout = ov1Var.getParentLayout();
+        wn5 parentLayout = ov1Var.getParentLayout();
         if (ov1Var.ob) {
             return false;
         }
@@ -54,7 +54,7 @@ public final class bu1 extends gb {
     @Override // gb
     public final void e(float f, float f2, boolean z) {
         a aVar;
-        lj5 lj5Var;
+        kj5 kj5Var;
         cu1 cu1Var = this.x;
         ov1 ov1Var = cu1Var.D0;
         if (ov1Var.getParentLayout() == null || !((ActionBarLayout) ov1Var.getParentLayout()).n) {
@@ -68,13 +68,13 @@ public final class bu1 extends gb {
                 if (us1Var != null) {
                     us1Var.setTranslationY(ov1Var.V9 + (ov1Var.D1 != null ? r1.getCurrentHeight() : 0));
                 }
-                lj5 lj5Var2 = ov1Var.L1;
-                if (lj5Var2 != null) {
-                    lj5Var2.setTranslationY(f);
+                kj5 kj5Var2 = ov1Var.L1;
+                if (kj5Var2 != null) {
+                    kj5Var2.setTranslationY(f);
                 }
-                lj5 lj5Var3 = ov1Var.K1;
-                if (lj5Var3 != null) {
-                    lj5Var3.setTranslationY(f);
+                kj5 kj5Var3 = ov1Var.K1;
+                if (kj5Var3 != null) {
+                    kj5Var3.setTranslationY(f);
                 }
                 FrameLayout frameLayout = ov1Var.f1;
                 if (frameLayout != null) {
@@ -96,8 +96,8 @@ public final class bu1 extends gb {
                     hl0Var.d.invalidate();
                 }
                 ov1Var.setFragmentPanTranslationOffset(i);
-                ov1Var.M7();
-                ov1Var.O7();
+                ov1Var.N7();
+                ov1Var.P7();
             } else {
                 cu1Var.setNonNoveTranslation(f);
             }
@@ -111,18 +111,18 @@ public final class bu1 extends gb {
                 if (lastFragment instanceof yk3) {
                     yk3 yk3Var = (yk3) lastFragment;
                     yk3Var.x1 = f;
-                    yk3Var.t5();
+                    yk3Var.u5();
                 }
             }
-            lj5 lj5Var4 = ov1Var.H2;
-            if (lj5Var4 != null && lj5Var4.W) {
-                lj5Var4.y(ov1Var.a0.getAudioVideoButtonContainer(), false);
+            kj5 kj5Var4 = ov1Var.H2;
+            if (kj5Var4 != null && kj5Var4.W) {
+                kj5Var4.y(ov1Var.a0.getAudioVideoButtonContainer(), false);
             }
             ur1 ur1Var = ov1Var.m2;
-            if (ur1Var == null || (lj5Var = ur1Var.B0) == null) {
+            if (ur1Var == null || (kj5Var = ur1Var.B0) == null) {
                 return;
             }
-            lj5Var.z();
+            kj5Var.z();
         }
     }
 
@@ -135,11 +135,11 @@ public final class bu1 extends gb {
             bw1Var.run();
             as1Var.v0 = null;
         }
-        lj5 lj5Var = ov1Var.H2;
-        if (lj5Var == null || !lj5Var.W) {
+        kj5 kj5Var = ov1Var.H2;
+        if (kj5Var == null || !kj5Var.W) {
             return;
         }
-        lj5Var.y(ov1Var.a0.getAudioVideoButtonContainer(), false);
+        kj5Var.y(ov1Var.a0.getAudioVideoButtonContainer(), false);
     }
 
     @Override // gb
@@ -159,13 +159,13 @@ public final class bu1 extends gb {
                 as1Var.a0.run();
             }
         }
-        lj5 lj5Var = ov1Var.u2;
-        if (lj5Var != null) {
-            lj5Var.f(false);
+        kj5 kj5Var = ov1Var.u2;
+        if (kj5Var != null) {
+            kj5Var.f(false);
         }
-        lj5 lj5Var2 = ov1Var.P1;
-        if (lj5Var2 != null) {
-            lj5Var2.f(true);
+        kj5 kj5Var2 = ov1Var.P1;
+        if (kj5Var2 != null) {
+            kj5Var2.f(true);
         }
     }
 

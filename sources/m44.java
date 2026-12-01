@@ -1,93 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.view.ViewGroup;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class m44 extends tec {
-    public final /* synthetic */ byte n3;
+public final /* synthetic */ class m44 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m44(Context context, int i, int i2, boolean z, lhc lhcVar, qhc qhcVar, rhc rhcVar, ysb ysbVar, int i3, int i4) {
-        super(context, i, i2, z, lhcVar, qhcVar, rhcVar, ysbVar, i3, i4);
-        this.n3 = (byte) 9;
+    public /* synthetic */ m44(gma gmaVar, int i, jla jlaVar) {
+        this.a = (byte) 3;
+        this.c = gmaVar;
+        this.b = i;
+        this.d = jlaVar;
     }
 
-    @Override // tb9
-    public final boolean A1(View view) {
-        switch (this.n3) {
-            case 9:
-                if (view instanceof o7c) {
-                    o7c o7cVar = (o7c) view;
-                    if (o7cVar.K > 0.0f || o7cVar.N.d()) {
-                        return false;
-                    }
-                }
-                return true;
-            default:
-                return super.A1(view);
-        }
-    }
-
-    @Override // tb9
-    public final Integer a1(int i) {
-        switch (this.n3) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
+        switch (b) {
             case 0:
-                fdc G = this.g3.G(i);
-                if (G == null || G.d != 2) {
-                    return super.a1(i);
+                o44 o44Var = (o44) obj2;
+                float[] fArr = (float[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i2 = 0;
+                while (i2 < 3) {
+                    o44Var.f[i2] = gl.S1(fArr[i2], i2 == i ? 1.0f : 0.0f, floatValue);
+                    i2++;
                 }
-                return 0;
+                o44Var.a();
+                break;
             case 1:
-            default:
-                return super.a1(i);
-            case 2:
-                return 0;
-        }
-    }
-
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.n3) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                y16 y16Var = (y16) obj2;
+                y16Var.A1.a = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
+                u16 u16Var = y16Var.S0;
+                if (u16Var != null) {
+                    u16Var.invalidate();
+                    break;
+                }
                 break;
             case 2:
+                m18 m18Var = (m18) obj2;
+                m18Var.q1.a = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
+                i18 i18Var = m18Var.J0;
+                if (i18Var != null) {
+                    i18Var.invalidate();
+                    break;
+                }
+                break;
             default:
-                super.onMeasure(i, i2);
-                break;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 4:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 5:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 7:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 8:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                ((gma) obj2).e.S1.put(i, (Float) valueAnimator.getAnimatedValue());
+                ((jla) obj).invalidate();
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m44(Context context, int i, int i2, boolean z, lhc lhcVar, qhc qhcVar, rhc rhcVar, ysb ysbVar, byte b) {
-        super(context, i, i2, z, lhcVar, qhcVar, rhcVar, ysbVar);
-        this.n3 = b;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m44(e eVar, lhc lhcVar, qhc qhcVar, rhc rhcVar, byte b) {
-        super(eVar, lhcVar, qhcVar, rhcVar);
-        this.n3 = b;
+    public /* synthetic */ m44(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.d = serializable;
+        this.b = i;
     }
 }

@@ -1,16 +1,11 @@
 // default package
 
-import android.media.MediaRouter;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class wj8 {
-    public final MediaRouter.RouteInfo a;
-    public final String b;
-    public iy6 c;
-
-    public wj8(MediaRouter.RouteInfo routeInfo, String str) {
-        this.a = routeInfo;
-        this.b = str;
+public final class wj8 extends ak8 {
+    @Override // ak8
+    public void u(yj8 yj8Var, gy6 gy6Var) {
+        super.u(yj8Var, gy6Var);
+        gy6Var.a.putInt("deviceType", yj8Var.a.getDeviceType());
     }
 }

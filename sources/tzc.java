@@ -1,55 +1,40 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class tzc implements wm3, ed {
-    public final /* synthetic */ vzc a;
+public final /* synthetic */ class tzc implements vhc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xzc b;
 
-    public /* synthetic */ tzc(vzc vzcVar) {
-        this.a = vzcVar;
+    public /* synthetic */ tzc(xzc xzcVar, byte b) {
+        this.a = b;
+        this.b = xzcVar;
     }
 
-    @Override // wm3
-    public final void a(gl6 gl6Var, ArrayList arrayList) {
-        vzc vzcVar = this.a;
-        ArrayList arrayList2 = vzcVar.s;
-        if (vzcVar.r) {
-            return;
-        }
-        arrayList2.clear();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            xm3 xm3Var = (xm3) obj;
-            TLObject tLObject = xm3Var.a;
-            if ((tLObject instanceof TLRPC.User) && vzc.d0((TLRPC.User) tLObject)) {
-                arrayList2.add((TLRPC.User) xm3Var.a);
-            }
-        }
-        va vaVar = vzcVar.a;
-        if (vaVar != null) {
-            vaVar.g3.O(true);
-        }
-    }
-
-    @Override // ed
-    public final void r(hd hdVar, int i) {
-        vzc vzcVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            vzcVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            ae4.g(e, true);
+    @Override // vhc
+    public final void a(Object obj) {
+        l7 l7Var;
+        byte b = this.a;
+        xzc xzcVar = this.b;
+        switch (b) {
+            case 0:
+                xzcVar.f0((String) obj);
+                break;
+            default:
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!xzcVar.isFinished && (l7Var = xzcVar.O) != null) {
+                    if (user != null) {
+                        gl.u1(l7Var);
+                        xzcVar.m0(null, user);
+                        break;
+                    } else {
+                        gl.d3(new uzc(xzcVar, (byte) 1));
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

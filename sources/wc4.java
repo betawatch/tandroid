@@ -1,51 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wc4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fd4 b;
-    public final /* synthetic */ gd4 c;
+    public final /* synthetic */ ed4 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ wc4(fd4 fd4Var, gd4 gd4Var, byte b) {
+    public /* synthetic */ wc4(ed4 ed4Var, int i, byte b) {
         this.a = b;
-        this.b = fd4Var;
-        this.c = gd4Var;
+        this.b = ed4Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        int i = this.c;
+        ed4 ed4Var = this.b;
+        switch (b) {
             case 0:
-                fd4 fd4Var = this.b;
-                gd4 gd4Var = this.c;
-                ArrayList arrayList = fd4Var.m;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    fd4Var.m = arrayList;
+                sd4 sd4Var = ed4Var.g0;
+                if (sd4Var != null) {
+                    sd4Var.b(ed4Var, i);
                 }
-                if (gd4Var != null && !arrayList.contains(gd4Var)) {
-                    fd4Var.m.add(gd4Var);
-                }
-                if (!fd4Var.m.isEmpty()) {
-                    Utilities.d.a(fd4Var.f1);
-                }
-                if (gd4Var != null && fd4Var.Y != 1 && fd4Var.Y != 0) {
-                    gd4Var.a();
-                    break;
-                }
+                ed4Var.g();
+                break;
+            case 1:
+                ed4Var.F0.add(Integer.valueOf(i));
+                break;
+            case 2:
+                ed4Var.F0.remove(Integer.valueOf(i));
                 break;
             default:
-                fd4 fd4Var2 = this.b;
-                gd4 gd4Var2 = this.c;
-                if (fd4Var2.m != null) {
-                    ae4.d("FileLoadOperation " + fd4Var2.r + " removing stream listener " + gd4Var2);
-                    fd4Var2.m.remove(gd4Var2);
-                    break;
-                }
+                ed4Var.F0.remove(Integer.valueOf(i));
                 break;
         }
     }

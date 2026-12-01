@@ -6,7 +6,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class tc7 implements Comparator {
     public final /* synthetic */ byte a;
@@ -68,7 +68,7 @@ public final /* synthetic */ class tc7 implements Comparator {
                     return -1;
                 }
                 if (i4 == Integer.MIN_VALUE) {
-                    ov6 mediaDataController = fg7Var.getMediaDataController();
+                    nv6 mediaDataController = fg7Var.getMediaDataController();
                     long i5 = bh3.i(dialog2, mediaDataController.T(dialog2.id, 0L));
                     long i6 = bh3.i(dialog3, mediaDataController.T(dialog3.id, 0L));
                     if (i5 >= i6) {
@@ -101,7 +101,7 @@ public final /* synthetic */ class tc7 implements Comparator {
                     return -1;
                 }
                 if (!dialog5.pinned) {
-                    ov6 mediaDataController2 = fg7Var.getMediaDataController();
+                    nv6 mediaDataController2 = fg7Var.getMediaDataController();
                     long i9 = bh3.i(dialog4, mediaDataController2.T(dialog4.id, 0L));
                     long i10 = bh3.i(dialog5, mediaDataController2.T(dialog5.id, 0L));
                     if (i9 >= i10) {
@@ -124,13 +124,13 @@ public final /* synthetic */ class tc7 implements Comparator {
                 return dialog6 != null ? -1 : 0;
             case 3:
                 SparseIntArray sparseIntArray = fg7Var.F0;
-                i = sparseIntArray.get(((jq8) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                i2 = sparseIntArray.get(((jq8) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                i = sparseIntArray.get(((kq8) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                i2 = sparseIntArray.get(((kq8) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
                 break;
             default:
                 SparseIntArray sparseIntArray2 = fg7Var.E0;
-                i = sparseIntArray2.get(((jq8) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                i2 = sparseIntArray2.get(((jq8) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                i = sparseIntArray2.get(((kq8) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
+                i2 = sparseIntArray2.get(((kq8) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
                 break;
         }
         return i - i2;

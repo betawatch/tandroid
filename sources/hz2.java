@@ -12,7 +12,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class hz2 {
     public float A;
@@ -22,7 +22,7 @@ public final class hz2 {
     public final boolean E;
     public boolean F;
     public View G;
-    public final ysb I;
+    public final atb I;
     public boolean a;
     public Paint d;
     public boolean g;
@@ -46,14 +46,14 @@ public final class hz2 {
     public TextPaint e = new TextPaint(1);
     public final RectF f = new RectF();
     public float l = 1.0f;
-    public int v = ctb.jg;
-    public int w = ctb.kg;
+    public int v = etb.jg;
+    public int w = etb.kg;
     public int z = 17;
     public byte H = 0;
 
-    public hz2(View view, boolean z, ysb ysbVar) {
+    public hz2(View view, boolean z, atb atbVar) {
         this.G = view;
-        this.I = ysbVar;
+        this.I = atbVar;
         this.E = z;
         if (z) {
             Paint paint = new Paint(1);
@@ -71,9 +71,9 @@ public final class hz2 {
         byte b = this.H;
         if (b != 1 && b != 2) {
             int i = this.v;
-            ysb ysbVar = this.I;
-            int v0 = ctb.v0(i, ysbVar);
-            int v02 = ctb.v0(this.w, ysbVar);
+            atb atbVar = this.I;
+            int v0 = etb.v0(i, atbVar);
+            int v02 = etb.v0(this.w, atbVar);
             if (this.u != v0) {
                 this.u = v0;
                 this.e.setColor(v0);
@@ -112,7 +112,7 @@ public final class hz2 {
         float M = (this.x - gl.M(23.0f)) / 2.0f;
         int i4 = this.s;
         int i5 = this.r;
-        float A = i4 == i5 ? i4 : of4.A(1.0f, f6, i5, i4 * f6);
+        float A = i4 == i5 ? i4 : nf4.A(1.0f, f6, i5, i4 * f6);
         e(A);
         if (this.j) {
             float f7 = this.l;
@@ -136,9 +136,9 @@ public final class hz2 {
         if (this.E && (paint = this.d) != null) {
             float f10 = gl.p * 11.5f;
             canvas.drawRoundRect(rectF, f10, f10, paint);
-            if (this.g && ctb.b1()) {
+            if (this.g && etb.b1()) {
                 float f11 = 11.5f * gl.p;
-                canvas.drawRoundRect(rectF, f11, f11, ctb.h2);
+                canvas.drawRoundRect(rectF, f11, f11, etb.h2);
             }
         }
         if (z) {
@@ -154,7 +154,7 @@ public final class hz2 {
             if (!z2) {
                 M3 = -M3;
             }
-            canvas.translate(f12, of4.A(1.0f, f6, M3, M2));
+            canvas.translate(f12, nf4.A(1.0f, f6, M3, M2));
             this.e.setAlpha((int) (f6 * 255.0f));
             this.q.draw(canvas);
             canvas.restore();
@@ -166,7 +166,7 @@ public final class hz2 {
             if (!z2) {
                 M5 = -M5;
             }
-            canvas.translate(f13, of4.A(1.0f, f6, M5, M4));
+            canvas.translate(f13, nf4.A(1.0f, f6, M5, M4));
             this.e.setAlpha((int) (f6 * 255.0f));
             this.n.draw(canvas);
             canvas.restore();
@@ -181,11 +181,11 @@ public final class hz2 {
         if (this.p != null) {
             canvas.save();
             canvas.translate(this.A, M + gl.M(4.0f));
-            this.e.setAlpha(nr7.d4);
+            this.e.setAlpha(or7.d4);
             this.p.draw(canvas);
             canvas.restore();
         }
-        this.e.setAlpha(nr7.d4);
+        this.e.setAlpha(or7.d4);
         canvas.restore();
     }
 
@@ -207,9 +207,9 @@ public final class hz2 {
             }
             float f3 = gl.p * 11.5f;
             canvas.drawRoundRect(rectF, f3, f3, this.d);
-            if (this.g && ctb.b1()) {
+            if (this.g && etb.b1()) {
                 float f4 = 11.5f * gl.p;
-                canvas.drawRoundRect(rectF, f4, f4, ctb.h2);
+                canvas.drawRoundRect(rectF, f4, f4, etb.h2);
             }
             if (z) {
                 canvas.restore();

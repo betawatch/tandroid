@@ -3,45 +3,45 @@
 import android.content.Context;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class m52 extends dg6 {
+public final class m52 extends cg6 {
     public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ jr7 F;
+    public final /* synthetic */ kr7 F;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m52(bg6 bg6Var, Context context, ysb ysbVar, boolean z) {
-        super(ysbVar, context, false, z);
-        this.F = bg6Var;
+    public m52(ag6 ag6Var, Context context, atb atbVar, boolean z) {
+        super(atbVar, context, false, z);
+        this.F = ag6Var;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final void f() {
         byte b = this.E;
-        jr7 jr7Var = this.F;
+        kr7 kr7Var = this.F;
         switch (b) {
             case 0:
-                p52 p52Var = (p52) jr7Var;
+                p52 p52Var = (p52) kr7Var;
                 m52 m52Var = p52Var.i0;
-                rqa rqaVar = p52Var.N;
-                if (rqaVar != null) {
-                    rqaVar.setShowSearchProgress(m52Var.w);
+                sqa sqaVar = p52Var.N;
+                if (sqaVar != null) {
+                    sqaVar.setShowSearchProgress(m52Var.w);
                 }
                 TextView textView = p52Var.M;
                 if (textView != null) {
-                    textView.setText(ve6.a0(null, null, 2131747888, m52Var.h));
+                    textView.setText(ue6.a0(null, null, 2131747886, m52Var.h));
                 }
                 super.f();
                 break;
             default:
-                bg6 bg6Var = (bg6) jr7Var;
-                rqa rqaVar2 = bg6Var.r;
-                if (rqaVar2 != null) {
-                    rqaVar2.setShowSearchProgress(bg6Var.T.w);
+                ag6 ag6Var = (ag6) kr7Var;
+                sqa sqaVar2 = ag6Var.r;
+                if (sqaVar2 != null) {
+                    sqaVar2.setShowSearchProgress(ag6Var.T.w);
                 }
-                TextView textView2 = bg6Var.n;
+                TextView textView2 = ag6Var.n;
                 if (textView2 != null) {
-                    textView2.setText(ve6.a0(null, null, 2131747888, bg6Var.T.h));
+                    textView2.setText(ue6.a0(null, null, 2131747886, ag6Var.T.h));
                 }
                 super.f();
                 break;
@@ -49,8 +49,8 @@ public final class m52 extends dg6 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m52(p52 p52Var, Context context, ysb ysbVar, boolean z) {
-        super(ysbVar, context, z, false);
+    public m52(p52 p52Var, Context context, atb atbVar, boolean z) {
+        super(atbVar, context, z, false);
         this.F = p52Var;
     }
 }

@@ -4,7 +4,7 @@ import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class db7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -43,22 +43,22 @@ public final /* synthetic */ class db7 implements Runnable {
         ?? r6 = this.b;
         switch (b) {
             case 0:
-                nr7.f(r6.currentAccount).k(nr7.H5, Long.valueOf(j));
+                or7.f(r6.currentAccount).k(or7.H5, Long.valueOf(j));
                 return;
             case 1:
-                nr7.f(r6.currentAccount).k(nr7.H5, Long.valueOf(j));
+                or7.f(r6.currentAccount).k(or7.H5, Long.valueOf(j));
                 return;
             case 2:
-                nr7.f(r6.currentAccount).k(nr7.H5, Long.valueOf(j));
+                or7.f(r6.currentAccount).k(or7.H5, Long.valueOf(j));
                 return;
             case 3:
-                nr7.f(r6.currentAccount).k(nr7.H5, Long.valueOf(j));
+                or7.f(r6.currentAccount).k(or7.H5, Long.valueOf(j));
                 return;
             case 4:
-                nr7.f(r6.currentAccount).k(nr7.H5, Long.valueOf(j));
+                or7.f(r6.currentAccount).k(or7.H5, Long.valueOf(j));
                 return;
             case 5:
-                nr7.f(r6.currentAccount).k(nr7.H5, Long.valueOf(j));
+                or7.f(r6.currentAccount).k(or7.H5, Long.valueOf(j));
                 return;
             case 6:
                 r6.e3(0, j, true);
@@ -98,7 +98,7 @@ public final /* synthetic */ class db7 implements Runnable {
                             }
                         } catch (Exception e) {
                             e = e;
-                            ae4.g(e, true);
+                            zd4.g(e, true);
                             r6 = sQLiteCursor;
                             break;
                         }
@@ -120,7 +120,7 @@ public final /* synthetic */ class db7 implements Runnable {
                     }
                 }
                 r6.dispose();
-                gl.d3(new gt6((Object) fg7Var, (Object) messages_savedreactiontags, j3, (byte) 4));
+                gl.d3(new ft6((Object) fg7Var, (Object) messages_savedreactiontags, j3, (byte) 4));
                 return;
             case 10:
                 r6.n.remove(Long.valueOf(j));
@@ -129,7 +129,7 @@ public final /* synthetic */ class db7 implements Runnable {
                 r6.getNotificationCenter().k(28, Long.valueOf(j));
                 return;
             case 12:
-                r6.getNotificationCenter().k(nr7.Z3, Long.valueOf(j));
+                r6.getNotificationCenter().k(or7.Z3, Long.valueOf(j));
                 return;
             case 13:
                 r6.e3(0, j, true);
@@ -141,7 +141,7 @@ public final /* synthetic */ class db7 implements Runnable {
                 gl.d3(new db7(r6, j, (byte) 5));
                 return;
             case 16:
-                r6.getNotificationCenter().k(nr7.a5, Long.valueOf(j), 0L);
+                r6.getNotificationCenter().k(or7.a5, Long.valueOf(j), 0L);
                 return;
             case 17:
                 r6.e3(0, j, true);

@@ -1,58 +1,102 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
+import android.util.SparseIntArray;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bs8 implements shc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ds8 b;
+public final class bs8 extends toe {
+    public int a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final SparseIntArray c = new SparseIntArray();
+    public final /* synthetic */ PrivacyControlActivity d;
 
-    public /* synthetic */ bs8(ds8 ds8Var, byte b) {
-        this.a = b;
-        this.b = ds8Var;
+    public bs8(PrivacyControlActivity privacyControlActivity) {
+        this.d = privacyControlActivity;
     }
 
-    @Override // shc
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
+        }
+    }
+
+    @Override // toe
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override // toe
+    public final boolean b(int i, int i2) {
+        int i3 = this.b.get(i, -1);
+        return i3 == this.c.get(i2, -1) && i3 >= 0;
+    }
+
+    @Override // toe
+    public final int c() {
+        return this.d.t0;
+    }
+
+    @Override // toe
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
         int i;
         int i2;
-        byte b = this.a;
-        ds8 ds8Var = this.b;
-        switch (b) {
-            case 0:
-                PrivacyControlActivity privacyControlActivity = ds8Var.d;
-                privacyControlActivity.N = ((Integer) obj).intValue();
-                gl.V3(privacyControlActivity.l0, privacyControlActivity.c);
-                privacyControlActivity.N0();
-                break;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                PrivacyControlActivity privacyControlActivity2 = ds8Var.d;
-                TLRPC.UserFull Y1 = privacyControlActivity2.getMessagesController().Y1(privacyControlActivity2.getUserConfig().e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                    privacyControlActivity2.getMessagesStorage().l2(Y1, false);
-                } else {
-                    tL_birthday = null;
-                }
-                privacyControlActivity2.getMessagesController().j2();
-                privacyControlActivity2.getConnectionsManager().sendRequest(updatebirthday, new cs8(ds8Var, Y1, tL_birthday, (byte) 0), 1024);
-                i = ((e) privacyControlActivity2).currentAccount;
-                fg7.s1(i).v4(0L, "BIRTHDAY_SETUP");
-                i2 = ((e) privacyControlActivity2).currentAccount;
-                nr7.f(i2).k(nr7.j5, new Object[0]);
-                privacyControlActivity2.P0(true);
-                break;
-        }
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        sparseIntArray.clear();
+        PrivacyControlActivity privacyControlActivity = this.d;
+        f(1, privacyControlActivity.O, sparseIntArray);
+        f(2, privacyControlActivity.P, sparseIntArray);
+        i = privacyControlActivity.everybodyRow;
+        f(3, i, sparseIntArray);
+        f(4, privacyControlActivity.Q, sparseIntArray);
+        i2 = privacyControlActivity.nobodyRow;
+        f(5, i2, sparseIntArray);
+        f(6, privacyControlActivity.i0, sparseIntArray);
+        f(7, privacyControlActivity.R, sparseIntArray);
+        f(8, privacyControlActivity.T, sparseIntArray);
+        f(9, privacyControlActivity.U, sparseIntArray);
+        f(10, privacyControlActivity.V, sparseIntArray);
+        f(11, privacyControlActivity.W, sparseIntArray);
+        f(12, privacyControlActivity.X, sparseIntArray);
+        f(13, privacyControlActivity.Y, sparseIntArray);
+        f(14, privacyControlActivity.Z, sparseIntArray);
+        f(15, privacyControlActivity.a0, sparseIntArray);
+        i3 = privacyControlActivity.photoForRestRow;
+        f(16, i3, sparseIntArray);
+        i4 = privacyControlActivity.currentPhotoForRestRow;
+        f(17, i4, sparseIntArray);
+        f(18, privacyControlActivity.b0, sparseIntArray);
+        f(19, privacyControlActivity.c0, sparseIntArray);
+        f(20, privacyControlActivity.d0, sparseIntArray);
+        f(21, privacyControlActivity.e0, sparseIntArray);
+        i5 = privacyControlActivity.readRow;
+        f(22, i5, sparseIntArray);
+        f(23, privacyControlActivity.f0, sparseIntArray);
+        f(24, privacyControlActivity.g0, sparseIntArray);
+        f(25, privacyControlActivity.h0, sparseIntArray);
+        f(26, privacyControlActivity.j0, sparseIntArray);
+        i6 = privacyControlActivity.priceRow;
+        f(27, i6, sparseIntArray);
+        f(28, privacyControlActivity.l0, sparseIntArray);
+        i7 = privacyControlActivity.showGiftIconRow;
+        f(29, i7, sparseIntArray);
+        f(30, privacyControlActivity.m0, sparseIntArray);
+        i8 = privacyControlActivity.giftTypesHeaderRow;
+        f(31, i8, sparseIntArray);
+        f(32, privacyControlActivity.o0, sparseIntArray);
+        f(33, privacyControlActivity.n0, sparseIntArray);
+        f(34, privacyControlActivity.p0, sparseIntArray);
+        f(35, privacyControlActivity.q0, sparseIntArray);
+        f(36, privacyControlActivity.r0, sparseIntArray);
+        f(37, privacyControlActivity.s0, sparseIntArray);
     }
 }

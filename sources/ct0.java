@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ct0 implements lhc {
+public final /* synthetic */ class ct0 implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ mt0 b;
 
@@ -15,14 +15,14 @@ public final /* synthetic */ class ct0 implements lhc {
         this.b = mt0Var;
     }
 
-    @Override // lhc
+    @Override // ohc
     public final void a(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
-                this.b.o0(false, 0L, (TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj2);
+                this.b.p0(false, 0L, (TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj2);
                 break;
             default:
-                this.b.n0((ArrayList) obj);
+                this.b.o0((ArrayList) obj);
                 break;
         }
     }

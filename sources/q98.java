@@ -1,386 +1,231 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.RectF;
+import android.text.Spannable;
+import android.text.TextPaint;
+import android.view.Menu;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.r;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class q98 implements mz1 {
-    public final /* synthetic */ xa8 a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes3.dex */
+public final class q98 extends ChatActivityEnterView {
+    public ValueAnimator Y7;
+    public int Z7;
+    public int a8;
+    public int b8;
+    public final /* synthetic */ ya8 c8;
 
-    public q98(xa8 xa8Var) {
-        this.a = xa8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q98(ya8 ya8Var, Activity activity, ya8 ya8Var2, bv0 bv0Var) {
+        super(activity, ya8Var2, null, true, bv0Var);
+        this.c8 = ya8Var;
     }
 
-    @Override // mz1
-    public final void A1() {
-        String str;
-        xa8 xa8Var = this.a;
-        if (xa8Var.u1) {
-            xa8Var.Y0();
-            return;
-        }
-        if (xa8Var.M2 == null) {
-            mj5 mj5Var = new mj5(9, xa8Var.r0, xa8Var.getContext(), false);
-            xa8Var.M2 = mj5Var;
-            mj5Var.setVisibility(8);
-            xa8Var.addView(xa8Var.M2, uxe.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
-        }
-        long j = xa8Var.r1;
-        int i = xa8Var.s2;
-        if (j >= 0) {
-            str = ogc.k(fg7.s1(i).X1(Long.valueOf(xa8Var.r1)), true);
-        } else {
-            TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-xa8Var.r1));
-            str = M0 != null ? M0.title : "";
-        }
-        xa8Var.M2.setText(gl.T2(ve6.a0(null, null, xa8Var.R1.d1 ? 2131743241 : 2131743164, str)));
-        xa8Var.M2.c(xa8Var.R1.getAudioVideoButtonContainer());
-    }
-
-    @Override // mz1
-    public final int B0() {
-        return this.a.getHeight();
-    }
-
-    @Override // mz1
-    public final TL_stories.StoryItem C0() {
-        return this.a.E1.a;
-    }
-
-    @Override // mz1
-    public final boolean E0(long j) {
-        xa8 xa8Var = this.a;
-        wa8 wa8Var = xa8Var.E1;
-        TL_stories.StoryItem storyItem = wa8Var.a;
-        if (storyItem != null && (storyItem.media instanceof TLRPC.TL_messageMediaVideoStream)) {
-            TL_phone.saveDefaultSendAs savedefaultsendas = new TL_phone.saveDefaultSendAs();
-            savedefaultsendas.call = ((TLRPC.TL_messageMediaVideoStream) wa8Var.a.media).call;
-            savedefaultsendas.send_as = fg7.s1(xa8Var.s2).j1(j);
-            ConnectionsManager.getInstance(xa8Var.s2).sendRequest(savedefaultsendas, null);
-            dd6 dd6Var = xa8Var.z0.B0;
-            if (dd6Var != null) {
-                TLRPC.Peer y1 = fg7.s1(xa8Var.s2).y1(j);
-                TLRPC.GroupCall groupCall = dd6Var.s;
-                if (groupCall != null) {
-                    groupCall.flags = TLObject.setFlag(groupCall.flags, TLObject.FLAG_21, true);
-                    dd6Var.s.default_send_as = y1;
-                }
-            }
-            xa8Var.h0(true);
-            xa8Var.R1.H2(true);
-            xa8Var.R1.Q(true);
-            xa8Var.c1(false);
-        }
-        return true;
-    }
-
-    @Override // mz1
-    public final void F1(int i, int i2, int i3, long j, long j2, boolean z) {
-        xa8 xa8Var = this.a;
-        boolean z2 = false;
-        if (xa8Var.z2 == null && CameraView.isCameraAllowed()) {
-            xa8Var.z2 = new r(xa8Var.getContext(), new y98(xa8Var), xa8Var.r0, false);
-            xa8Var.addView(xa8Var.z2, Math.min(xa8Var.indexOfChild(xa8Var.R1.getRecordCircle()), xa8Var.indexOfChild(xa8Var.R1.D2)), uxe.e(-1, -1, 51));
-        }
-        r rVar = xa8Var.z2;
-        if (rVar != null) {
-            if (i == 0) {
-                rVar.v();
-                return;
-            }
-            if (i == 1 || i == 3 || i == 4) {
-                rVar.u(i, i2, i3, j, j2, z);
-                return;
-            }
-            if (i == 2) {
-                z2 = true;
-            } else if (i != 5) {
-                return;
-            }
-            rVar.f(z2);
-        }
-    }
-
-    @Override // mz1
-    public final boolean G0() {
-        bu9 bu9Var;
-        r rVar = this.a.z2;
-        if (rVar == null || (bu9Var = rVar.S) == null) {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean E1() {
+        long messageMinPrice;
+        int i;
+        if (this.p2.getAlpha() < 0.5f) {
+            o1();
             return false;
         }
-        int i = bu9Var.a;
-        return i == 4 || i == 5 || i == 6;
-    }
-
-    @Override // mz1
-    public final void H0(CharSequence charSequence, boolean z, boolean z2) {
-        xa8 xa8Var = this.a;
-        if (xa8Var.T2 == null) {
-            r98 r98Var = new r98(xa8Var, xa8Var.getContext(), xa8Var.r1, xa8Var.z0.f, xa8Var.r0);
-            xa8Var.T2 = r98Var;
-            r98Var.p(new s98(xa8Var));
-            xa8Var.addView(xa8Var.T2, uxe.e(-1, -1, 83));
+        ya8 ya8Var = this.c8;
+        if (!ya8Var.E1.f) {
+            return super.E1();
         }
-        if (xa8Var.T2.getAdapter() != null) {
-            xa8Var.T2.setDialogId(xa8Var.r1);
-            boolean z3 = xa8Var.E1.f;
-            r98 r98Var2 = xa8Var.T2;
-            if (z3) {
-                w47 adapter = r98Var2.getAdapter();
-                if (adapter.k0 == 0 && adapter.v0 == 0 && adapter.u0 == 0 && adapter.F0 == 0) {
-                    adapter.x0 = null;
-                    adapter.G = null;
-                    ArrayList arrayList = adapter.B0;
-                    if (arrayList != null) {
-                        arrayList.clear();
-                    }
-                    ArrayList arrayList2 = adapter.S;
-                    if (arrayList2 != null) {
-                        arrayList2.clear();
-                    }
-                    adapter.U = null;
-                    adapter.V = null;
-                    ArrayList arrayList3 = adapter.y;
-                    if (arrayList3 != null) {
-                        arrayList3.clear();
-                    }
-                    ArrayList arrayList4 = adapter.J;
-                    if (arrayList4 != null) {
-                        arrayList4.clear();
-                    }
-                    ArrayList arrayList5 = adapter.K;
-                    if (arrayList5 != null) {
-                        arrayList5.clear();
-                    }
-                    ArrayList arrayList6 = adapter.N;
-                    if (arrayList6 != null) {
-                        arrayList6.clear();
-                    }
-                    ArrayList arrayList7 = adapter.O;
-                    if (arrayList7 != null) {
-                        arrayList7.clear();
-                    }
-                    adapter.f();
+        long j = ya8Var.A3;
+        messageMinPrice = ya8Var.getMessageMinPrice();
+        long max = Math.max(j, messageMinPrice);
+        TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
+        CharSequence j0 = z77.j0(textWithEntities, false, false, new TextPaint());
+        int length = j0.length();
+        int[] iArr = fg7.s1(ya8Var.s2).U3;
+        if (length > ((iArr == null || iArr.length <= 2) ? 400 : iArr[2])) {
+            NumberTextView numberTextView = this.c0;
+            if (numberTextView != null) {
+                gl.B3(3.5f, numberTextView, null);
+                try {
+                    this.c0.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
                 }
+            }
+            return false;
+        }
+        if (!ya8Var.v0(true)) {
+            if (j0 instanceof Spannable) {
+                Spannable spannable = (Spannable) j0;
+                i = ((gm[]) spannable.getSpans(0, j0.length(), gm.class)).length + ((vw3[]) spannable.getSpans(0, j0.length(), vw3.class)).length;
             } else {
-                w47 adapter2 = r98Var2.getAdapter();
-                fg7.s1(xa8Var.s2).X1(Long.valueOf(xa8Var.r1));
-                TLRPC.Chat M0 = fg7.s1(xa8Var.s2).M0(Long.valueOf(-xa8Var.r1));
-                adapter2.getClass();
-                adapter2.m0 = M0;
-                xa8Var.T2.getAdapter().U(charSequence, xa8Var.R1.getCursorPosition(), null, false, false);
+                i = 0;
+            }
+            int i2 = (int) max;
+            if (i > dj5.b(ya8Var.s2, i2, 2) || j0.length() > dj5.b(ya8Var.s2, i2, 1)) {
+                ya8Var.H0();
+                return false;
             }
         }
-        xa8Var.invalidate();
-    }
-
-    @Override // mz1
-    public final void I0() {
-        r rVar = this.a.z2;
-        if (rVar != null) {
-            rVar.y();
-        }
-    }
-
-    @Override // mz1
-    public final dv1 J() {
-        return null;
-    }
-
-    @Override // mz1
-    public final boolean K0() {
-        TLRPC.User X1;
-        xa8 xa8Var = this.a;
-        return (xa8Var.r1 < 0 || (X1 = fg7.s1(xa8Var.s2).X1(Long.valueOf(xa8Var.r1))) == null || ogc.D(X1) || X1.bot) ? false : true;
-    }
-
-    @Override // mz1
-    public final void O0() {
-        this.a.H0();
-    }
-
-    @Override // mz1
-    public final void R1() {
-        this.a.J0();
-    }
-
-    @Override // mz1
-    public final void Y0() {
-        this.a.requestLayout();
-    }
-
-    @Override // mz1
-    public final boolean b0() {
+        ya8Var.B0.n(textWithEntities, max);
+        this.F0.setText("");
+        gl.u1(this);
+        ya8Var.A3 = 0L;
+        ya8Var.h0(true);
+        Q(true);
         return true;
     }
 
-    @Override // mz1
-    public final boolean d1() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void E2(int i, boolean z) {
+        super.E2(i, z);
+        X2();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void F0(Menu menu) {
+        ov1.E6(menu, null, false, !this.c8.E1.f, true, true);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean F1(boolean z, int i, int i2, long j, boolean z2) {
+        ya8 ya8Var = this.c8;
+        if (!fg7.s1(ya8Var.s2).x2()) {
+            return super.F1(z, i, i2, j, z2);
+        }
+        i5.b(ya8Var.s2);
         return false;
     }
 
-    @Override // mz1
-    public final boolean i() {
-        return false;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void I2(boolean z) {
+        ya8 ya8Var = this.c8;
+        J2(ya8Var.v1 || ya8Var.w1, z);
     }
 
-    @Override // mz1
-    public final int j() {
-        return 0;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void S1(float f, float f2, float f3, boolean z) {
+        LinearLayout linearLayout = this.c8.W1;
+        if (linearLayout != null) {
+            linearLayout.setTranslationX((1.0f - f3) * f);
+        }
+        super.S1(f, f2, f3, z);
     }
 
-    @Override // mz1
-    public final TLRPC.Peer k() {
-        dd6 dd6Var;
-        nhb nhbVar = this.a.z0;
-        if (nhbVar == null || (dd6Var = nhbVar.B0) == null) {
-            return null;
-        }
-        if (dd6Var.s == null ? false : !r0.messages_enabled) {
-            return null;
-        }
-        return dd6Var.l();
-    }
-
-    @Override // mz1
-    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        xa8 xa8Var = this.a;
-        if (xa8Var.w2) {
-            gl.e3(new ht(this, j, (byte) 23), 200L);
-        } else {
-            xa8Var.a0(j <= 0);
-        }
-    }
-
-    @Override // mz1
-    public final TLRPC.TL_channels_sendAsPeers x() {
-        dd6 dd6Var;
-        xa8 xa8Var = this.a;
-        if (!xa8Var.E1.f) {
-            return null;
-        }
-        nhb nhbVar = xa8Var.z0;
-        if (nhbVar != null && (dd6Var = nhbVar.B0) != null) {
-            if (dd6Var.s == null ? false : !r0.messages_enabled) {
-                return null;
+    /* JADX WARN: Removed duplicated region for block: B:14:0x002a  */
+    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void X2() {
+        boolean z;
+        gx1 gx1Var;
+        ya8 ya8Var = this.c8;
+        boolean z2 = ya8Var.w2;
+        if (!ya8Var.R1.X0()) {
+            q98 q98Var = ya8Var.R1;
+            if ((q98Var.Z2 || q98Var.d5 <= 0.0f) && ((gx1Var = this.f1) == null || gx1Var.getVisibility() != 0)) {
+                z = false;
+                ya8Var.w2 = z;
+                if (z2 == z) {
+                    if (ya8Var.A1) {
+                        ohb ohbVar = ((fhb) ya8Var.G1).d;
+                        ohbVar.I0 = z;
+                        ohbVar.U();
+                    }
+                    invalidate();
+                    ya8Var.S0.invalidate();
+                    return;
+                }
+                return;
             }
         }
-        return xa8Var.D3;
-    }
-
-    @Override // mz1
-    public final void y(float f, int i) {
-        r rVar = this.a.z2;
-        if (rVar != null) {
-            rVar.h(f, i);
+        z = true;
+        ya8Var.w2 = z;
+        if (z2 == z) {
         }
     }
 
-    @Override // mz1
-    public final void B() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void Y0() {
+        X2();
     }
 
-    @Override // mz1
-    public final void C(boolean z) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        TextView textView;
+        TextView textView2;
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        RectF rectF = gl.P;
+        float width = getWidth();
+        ya8 ya8Var = this.c8;
+        rectF.set(0.0f, 0.0f, width + (ya8Var.Y1 != null ? this.E * 1.5f : 0.0f), getHeight());
+        boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+        if (motionEvent.getAction() == 0) {
+            if (contains && (textView2 = ya8Var.Y1) != null) {
+                textView2.setPressed(true);
+            }
+        } else if (motionEvent.getAction() == 1) {
+            TextView textView3 = ya8Var.Y1;
+            if (textView3 != null) {
+                if (contains && textView3.isPressed()) {
+                    ya8Var.Y0();
+                }
+                ya8Var.Y1.setPressed(false);
+            }
+        } else if (motionEvent.getAction() == 3 && (textView = ya8Var.Y1) != null) {
+            textView.setPressed(false);
+        }
+        TextView textView4 = ya8Var.Y1;
+        return textView4 != null && textView4.isPressed();
     }
 
-    @Override // mz1
-    public final void E1(boolean z) {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final int getMessagesCount() {
+        if (this.c8.E1.f) {
+            return 1;
+        }
+        return super.getMessagesCount();
     }
 
-    @Override // mz1
-    public final void G1() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final long getStarsPrice() {
+        long messageMinPrice;
+        ya8 ya8Var = this.c8;
+        if (!ya8Var.E1.f) {
+            return super.getStarsPrice();
+        }
+        messageMinPrice = ya8Var.getMessageMinPrice();
+        return Math.max(messageMinPrice, ya8Var.A3);
     }
 
-    @Override // mz1
-    public final void H1() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void h1(int i, int i2) {
+        ya8 ya8Var = this.c8;
+        if (ya8Var.R1 != null) {
+            this.c4 = true;
+            this.a8 = this.F0.getMeasuredHeight();
+            this.b8 = this.F0.getScrollY();
+            invalidate();
+            ya8Var.invalidate();
+            this.Z7 = ya8Var.R1.getBackgroundTop();
+        }
     }
 
-    @Override // mz1
-    public final void I() {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean h2(Runnable runnable) {
+        this.c8.d0(runnable);
+        return true;
     }
 
-    @Override // mz1
-    public final void L() {
-    }
-
-    @Override // mz1
-    public final void W0() {
-    }
-
-    @Override // mz1
-    public final void a() {
-    }
-
-    @Override // mz1
-    public final void c0() {
-    }
-
-    @Override // mz1
-    public final void c1(CharSequence charSequence) {
-    }
-
-    @Override // mz1
-    public final void e() {
-    }
-
-    @Override // mz1
-    public final void e1() {
-    }
-
-    @Override // mz1
-    public final void f0() {
-    }
-
-    @Override // mz1
-    public final void j1() {
-    }
-
-    @Override // mz1
-    public final void n() {
-    }
-
-    @Override // mz1
-    public final void n0() {
-    }
-
-    @Override // mz1
-    public final void o(float f) {
-    }
-
-    @Override // mz1
-    public final void p(boolean z) {
-    }
-
-    @Override // mz1
-    public final void r() {
-    }
-
-    @Override // mz1
-    public final void s1() {
-    }
-
-    @Override // mz1
-    public final void v() {
-    }
-
-    @Override // mz1
-    public final void v1(int i) {
-    }
-
-    @Override // mz1
-    public final void z0(int i) {
-    }
-
-    @Override // mz1
-    public final void a1(View view, CharSequence charSequence, boolean z) {
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean w() {
+        return this.c8.v0(true);
     }
 }

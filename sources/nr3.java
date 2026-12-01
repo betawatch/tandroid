@@ -1,162 +1,67 @@
 // default package
 
-import android.app.Activity;
-import android.net.Uri;
-import android.os.Build;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import java.util.Locale;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes3.dex */
-public final class nr3 extends ImageView {
-    public int a;
-    public FrameLayout b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public fj2 f;
-    public efb h;
-    public mr3 n;
-    public cdb r;
-    public kr3 s;
-    public Uri w;
-    public boolean x;
-    public boolean y;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nr3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sr3 b;
+    public final /* synthetic */ z77 c;
 
-    public final void a() {
-        efb efbVar = this.h;
-        int i = Build.VERSION.SDK_INT;
-        if ((i <= 28 || r11.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
-            Activity X = gl.X(getContext());
-            if (X != null) {
-                X.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, nr7.x1);
-                return;
-            }
-            return;
-        }
-        if (this.c || this.r == null) {
-            return;
-        }
-        if (this.w != null) {
-            if (i >= 30) {
-                getContext().getContentResolver().delete(this.w, null);
-                this.w = null;
-            } else if (i < 29) {
+    public /* synthetic */ nr3(sr3 sr3Var, z77 z77Var, byte b) {
+        this.a = b;
+        this.b = sr3Var;
+        this.c = z77Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        z77 z77Var = this.c;
+        sr3 sr3Var = this.b;
+        switch (b) {
+            case 0:
                 try {
-                    new File(this.w.toString()).delete();
+                    SQLitePreparedStatement executeFast = sr3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
+                    executeFast.bindInteger(1, z77Var.F0().dc_id);
+                    executeFast.bindLong(2, z77Var.F0().id);
+                    executeFast.step();
+                    executeFast.dispose();
+                    break;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
+                    return;
                 }
-                this.w = null;
-            }
-        }
-        this.c = true;
-        mr3 mr3Var = this.n;
-        if (mr3Var != null) {
-            mr3Var.a();
-            this.n = null;
-        }
-        kr3 kr3Var = this.s;
-        if (kr3Var != null) {
-            kr3Var.a(true);
-            this.s = null;
-        }
-        if (efbVar != null) {
-            this.e = true;
-            efbVar.a(new hr3(this, (byte) 0));
-        }
-        d();
-        if (efbVar == null) {
-            b();
-        }
-    }
-
-    public final void b() {
-        cdb cdbVar;
-        if (!this.e || (cdbVar = this.r) == null) {
-            return;
-        }
-        byte b = 0;
-        this.e = false;
-        byte b2 = 1;
-        if (cdbVar.D()) {
-            this.d = true;
-            mr3 mr3Var = new mr3(getContext());
-            this.n = mr3Var;
-            mr3Var.setOnCancelListener(new hr3(this, (byte) 1));
-            this.b.addView(this.n);
-            File t0 = gl.t0(false);
-            this.s = new kr3(this.a, this.r, t0, new ir3(this, t0, b), new jr3(this, (byte) 0), new hr3(this, (byte) 2));
-        } else {
-            this.d = false;
-            File r0 = gl.r0("png", false);
-            if (r0 == null) {
-                this.n.b(R.raw.error, 3500, ve6.N0("UnknownError"));
-                this.c = false;
-                d();
-                return;
-            }
-            Utilities.i.c(new ir3(this, r0, b2));
-        }
-        d();
-    }
-
-    public final void c(String str) {
-        mr3 mr3Var = this.n;
-        if (mr3Var != null) {
-            mr3Var.a();
-            this.n = null;
-        }
-        mr3 mr3Var2 = new mr3(getContext());
-        this.n = mr3Var2;
-        mr3Var2.b(R.raw.error, 3500, str);
-        this.b.addView(this.n);
-    }
-
-    public final void d() {
-        boolean z = this.x;
-        boolean z2 = this.c;
-        boolean z3 = false;
-        if (z != (z2 && !this.d)) {
-            boolean z4 = z2 && !this.d;
-            this.x = z4;
-            if (z4) {
-                gl.N3(this, this.f);
-            } else {
-                gl.M3(this, R.drawable.media_download);
-            }
-        }
-        if (this.y != (this.c && this.d)) {
-            clearAnimation();
-            ViewPropertyAnimator animate = animate();
-            if (this.c && this.d) {
-                z3 = true;
-            }
-            this.y = z3;
-            animate.alpha(z3 ? 0.4f : 1.0f).start();
-        }
-    }
-
-    public void setEntry(cdb cdbVar) {
-        this.w = null;
-        this.r = cdbVar;
-        kr3 kr3Var = this.s;
-        if (kr3Var != null) {
-            kr3Var.a(true);
-            this.s = null;
-        }
-        mr3 mr3Var = this.n;
-        if (mr3Var != null) {
-            mr3Var.a();
-            this.n = null;
-        }
-        if (cdbVar == null) {
-            this.c = false;
-            d();
+            case 1:
+                try {
+                    Locale locale = Locale.ENGLISH;
+                    sr3Var.getMessagesStorage().b.executeFast("UPDATE downloading_documents SET state = 1, date = " + System.currentTimeMillis() + " WHERE hash = " + z77Var.F0().dc_id + " AND id = " + z77Var.F0().id).stepThis().dispose();
+                    sr3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    zd4.g(e2, true);
+                }
+            default:
+                try {
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(z77Var.k.getObjectSize());
+                    z77Var.k.serializeToStream(nativeByteBuffer);
+                    SQLitePreparedStatement executeFast2 = sr3Var.getMessagesStorage().b.executeFast("REPLACE INTO downloading_documents VALUES(?, ?, ?, ?, ?)");
+                    executeFast2.bindByteBuffer(1, nativeByteBuffer);
+                    executeFast2.bindInteger(2, z77Var.F0().dc_id);
+                    executeFast2.bindLong(3, z77Var.F0().id);
+                    executeFast2.bindInteger(4, 0);
+                    executeFast2.bindLong(5, System.currentTimeMillis());
+                    executeFast2.step();
+                    executeFast2.dispose();
+                    nativeByteBuffer.reuse();
+                    break;
+                } catch (Exception e3) {
+                    zd4.g(e3, true);
+                    return;
+                }
         }
     }
 }

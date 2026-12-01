@@ -1,35 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ia4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ ka4 a;
+public final class ia4 extends gdc {
+    public static final /* synthetic */ int b = 0;
 
-    public ia4(ka4 ka4Var) {
-        this.a = ka4Var;
+    static {
+        gdc.h(new ia4());
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ka4 ka4Var = this.a;
-        ep8 ep8Var = ka4Var.n;
-        TextView textView = ka4Var.h;
-        m09 m09Var = ka4Var.f;
-        if (ka4Var.x) {
-            m09Var.setVisibility(4);
-            textView.setVisibility(4);
-            ep8Var.setVisibility(0);
-        } else {
-            if (ka4Var.w) {
-                m09Var.setVisibility(4);
-            } else {
-                textView.setVisibility(4);
-            }
-            ep8Var.setVisibility(8);
-        }
+    @Override // gdc
+    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
+        ja4 ja4Var = (ja4) view;
+        ja4Var.a((TLRPC.StickerSetCovered) hdcVar.H, z, hdcVar.u, false);
+        ja4Var.f.a(hdcVar.u, false);
+        ja4Var.setAddOnClickListener(hdcVar.E);
+    }
+
+    @Override // gdc
+    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
+        return new ja4(context, atbVar);
     }
 }

@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class hl7 extends lx5 {
+public final class hl7 extends kx5 {
     public final long e;
     public final ArrayList f;
     public final ArrayList g;
@@ -17,9 +17,9 @@ public final class hl7 extends lx5 {
         this.g = new ArrayList();
     }
 
-    @Override // lx5
+    @Override // kx5
     public final String toString() {
-        return lx5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
+        return kx5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
     }
 
     public final hl7 u(int i) {

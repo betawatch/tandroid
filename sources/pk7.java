@@ -6,7 +6,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class pk7 extends mk7 implements ScheduledExecutorService {
     public final ScheduledExecutorService b;
@@ -23,8 +23,8 @@ public final class pk7 extends mk7 implements ScheduledExecutorService {
 
     @Override // java.util.concurrent.ScheduledExecutorService
     public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        kbc kbcVar = new kbc(Executors.callable(runnable, null));
-        return new nk7(kbcVar, this.b.schedule(kbcVar, j, timeUnit));
+        nbc nbcVar = new nbc(Executors.callable(runnable, null));
+        return new nk7(nbcVar, this.b.schedule(nbcVar, j, timeUnit));
     }
 
     @Override // java.util.concurrent.ScheduledExecutorService
@@ -41,7 +41,7 @@ public final class pk7 extends mk7 implements ScheduledExecutorService {
 
     @Override // java.util.concurrent.ScheduledExecutorService
     public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        kbc kbcVar = new kbc(callable);
-        return new nk7(kbcVar, this.b.schedule(kbcVar, j, timeUnit));
+        nbc nbcVar = new nbc(callable);
+        return new nk7(nbcVar, this.b.schedule(nbcVar, j, timeUnit));
     }
 }

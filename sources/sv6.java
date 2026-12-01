@@ -1,13 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class sv6 {
-    public final byte[] a;
-    public final pd6 b;
+import android.net.Uri;
+import java.io.IOException;
+import java.util.Map;
 
-    public sv6(jl4 jl4Var) {
-        this.a = (byte[]) jl4Var.b;
-        this.b = (pd6) jl4Var.c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes.dex */
+public final class sv6 extends IOException {
+    public final t83 a;
+    public final Uri b;
+    public final Map c;
+    public final long d;
+
+    public sv6(t83 t83Var, Uri uri, Map map, long j, Exception exc) {
+        super(exc);
+        this.a = t83Var;
+        this.b = uri;
+        this.c = map;
+        this.d = j;
     }
 }

@@ -1,23 +1,57 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class bqd extends c4 {
-    public static final Parcelable.Creator<bqd> CREATOR = new ujd((byte) 27);
-    public final int a;
+public final class bqd extends nnd {
+    public final transient rhd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public bqd(int i) {
-        this.a = i;
+    public bqd(rhd rhdVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = rhdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        x3f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // jjd
+    public final int h(Object[] objArr) {
+        zmd zmdVar = this.f;
+        if (zmdVar == null) {
+            zmdVar = new xpd(this);
+            this.f = zmdVar;
+        }
+        return zmdVar.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        zmd zmdVar = this.f;
+        if (zmdVar == null) {
+            zmdVar = new xpd(this);
+            this.f = zmdVar;
+        }
+        return zmdVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

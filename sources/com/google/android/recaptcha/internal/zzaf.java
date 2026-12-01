@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-final class zzaf extends alb implements hu4 {
+final class zzaf extends blb implements gu4 {
     int zza;
     final /* synthetic */ zzaj zzb;
     final /* synthetic */ String zzc;
@@ -28,9 +28,9 @@ final class zzaf extends alb implements hu4 {
         return zzafVar;
     }
 
-    @Override // hu4
+    @Override // gu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaf) create((yy2) obj, (dy2) obj2)).invokeSuspend(jec.a);
+        return ((zzaf) create((yy2) obj, (dy2) obj2)).invokeSuspend(lec.a);
     }
 
     @Override // ag0
@@ -38,7 +38,7 @@ final class zzaf extends alb implements hu4 {
         zzxx zzp;
         List list;
         int i = this.zza;
-        l3f.b(obj);
+        m3f.b(obj);
         if (i == 0) {
             yy2 yy2Var = (yy2) this.zze;
             ArrayList arrayList = new ArrayList();
@@ -55,12 +55,12 @@ final class zzaf extends alb implements hu4 {
             }
             int size = arrayList3.size();
             for (int i2 = 0; i2 < size; i2++) {
-                arrayList2.add(j0e.b(yy2Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
+                arrayList2.add(k0e.b(yy2Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
             }
-            hy5[] hy5VarArr = (hy5[]) arrayList2.toArray(new hy5[0]);
-            hy5[] hy5VarArr2 = (hy5[]) Arrays.copyOf(hy5VarArr, hy5VarArr.length);
+            gy5[] gy5VarArr = (gy5[]) arrayList2.toArray(new gy5[0]);
+            gy5[] gy5VarArr2 = (gy5[]) Arrays.copyOf(gy5VarArr, gy5VarArr.length);
             this.zza = 1;
-            Object c = eyd.c(hy5VarArr2, this);
+            Object c = fyd.c(gy5VarArr2, this);
             zy2 zy2Var = zy2.a;
             if (c == zy2Var) {
                 return zy2Var;

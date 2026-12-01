@@ -1,45 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public class zd6 extends qmc {
-    public static final qi5 d = new qi5(21);
-    public final jta b = new jta();
-    public boolean c = false;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-    @Override // qmc
-    public final void b() {
-        jta jtaVar = this.b;
-        int i = jtaVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            yd6 yd6Var = (yd6) jtaVar.b[i2];
-            eed eedVar = yd6Var.l;
-            eedVar.b();
-            eedVar.c = true;
-            z31 z31Var = yd6Var.n;
-            if (z31Var != null) {
-                yd6Var.h(z31Var);
-            }
-            yd6 yd6Var2 = eedVar.a;
-            if (yd6Var2 == null) {
-                qmb.g("No listener register");
-                return;
-            }
-            if (yd6Var2 != yd6Var) {
-                ue6.j("Attempting to unregister the wrong listener");
-                return;
-            }
-            eedVar.a = null;
-            eedVar.d = true;
-            eedVar.b = false;
-            eedVar.c = false;
-            eedVar.e = false;
-        }
-        int i3 = jtaVar.c;
-        Object[] objArr = jtaVar.b;
-        for (int i4 = 0; i4 < i3; i4++) {
-            objArr[i4] = null;
-        }
-        jtaVar.c = 0;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class zd6 extends FrameLayout {
+    public final int a;
+
+    public zd6(Context context, int i, int i2) {
+        super(context);
+        this.a = i2;
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(i);
+        addView(radialProgressView, vxe.e(-2, -2, 17));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    }
+
+    public zd6(Context context) {
+        this(context, gl.M(40.0f), gl.M(54.0f));
     }
 }

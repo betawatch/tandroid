@@ -6,7 +6,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gb7 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -19,13 +19,13 @@ public final /* synthetic */ class gb7 implements Runnable {
     public final /* synthetic */ Object n;
     public final /* synthetic */ Object r;
 
-    public /* synthetic */ gb7(fg7 fg7Var, ArrayList arrayList, long j, TLRPC.updates_ChannelDifference updates_channeldifference, TLRPC.Chat chat, gl6 gl6Var, int i, long j2) {
+    public /* synthetic */ gb7(fg7 fg7Var, ArrayList arrayList, long j, TLRPC.updates_ChannelDifference updates_channeldifference, TLRPC.Chat chat, fl6 fl6Var, int i, long j2) {
         this.b = fg7Var;
         this.f = arrayList;
         this.c = j;
         this.h = updates_channeldifference;
         this.n = chat;
-        this.r = gl6Var;
+        this.r = fl6Var;
         this.d = i;
         this.e = j2;
     }
@@ -55,7 +55,7 @@ public final /* synthetic */ class gb7 implements Runnable {
                 long j3 = this.c;
                 TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) this.h;
                 TLRPC.Chat chat = (TLRPC.Chat) this.n;
-                gl6 gl6Var = (gl6) this.r;
+                fl6 fl6Var = (fl6) this.r;
                 int i3 = this.d;
                 long j4 = this.e;
                 if (!arrayList.isEmpty()) {
@@ -77,7 +77,7 @@ public final /* synthetic */ class gb7 implements Runnable {
                         gl.d3(new xc7(fg7Var2, sparseArray, (byte) 1));
                     }
                 }
-                Utilities.d.c(new rd7(fg7Var2, updates_channeldifference, j3, chat, gl6Var, i3, j4));
+                Utilities.d.c(new rd7(fg7Var2, updates_channeldifference, j3, chat, fl6Var, i3, j4));
                 break;
         }
     }

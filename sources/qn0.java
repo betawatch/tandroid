@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qn0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -37,10 +37,10 @@ public final /* synthetic */ class qn0 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                gl.d3(new wd7(tL_error, (shc) obj3, tLObject, (fg7) obj, (shc) obj2, (byte) 3));
+                gl.d3(new wd7(tL_error, (vhc) obj3, tLObject, (fg7) obj, (vhc) obj2, (byte) 3));
                 break;
             case 1:
-                gl.d3(new wd7(tL_error, (shc) obj3, tLObject, (fg7) obj, (shc) obj2, (byte) 2));
+                gl.d3(new wd7(tL_error, (vhc) obj3, tLObject, (fg7) obj, (vhc) obj2, (byte) 2));
                 break;
             case 2:
                 eo0 eo0Var = (eo0) obj3;
@@ -101,7 +101,7 @@ public final /* synthetic */ class qn0 implements RequestDelegate {
                                             try {
                                                 hdVar2.dismiss();
                                             } catch (Exception e) {
-                                                ae4.g(e, true);
+                                                zd4.g(e, true);
                                             }
                                             jf1Var2.finishFragment();
                                             break;
@@ -109,9 +109,9 @@ public final /* synthetic */ class qn0 implements RequestDelegate {
                                             try {
                                                 hdVar2.dismiss();
                                             } catch (Exception e2) {
-                                                ae4.g(e2, true);
+                                                zd4.g(e2, true);
                                             }
-                                            jf1Var2.l0();
+                                            jf1Var2.m0();
                                             break;
                                     }
                                 }
@@ -131,7 +131,7 @@ public final /* synthetic */ class qn0 implements RequestDelegate {
                                         try {
                                             hdVar2.dismiss();
                                         } catch (Exception e) {
-                                            ae4.g(e, true);
+                                            zd4.g(e, true);
                                         }
                                         jf1Var2.finishFragment();
                                         break;
@@ -139,9 +139,9 @@ public final /* synthetic */ class qn0 implements RequestDelegate {
                                         try {
                                             hdVar2.dismiss();
                                         } catch (Exception e2) {
-                                            ae4.g(e2, true);
+                                            zd4.g(e2, true);
                                         }
-                                        jf1Var2.l0();
+                                        jf1Var2.m0();
                                         break;
                                 }
                             }
@@ -185,7 +185,7 @@ public final /* synthetic */ class qn0 implements RequestDelegate {
                 gl.r((po1) obj2);
                 ov1Var2.v5.k.voiceTranscriptionRated = true;
                 vi7 messagesStorage = ov1Var2.getMessagesStorage();
-                messagesStorage.a.c(new bb7(messagesStorage, ov1Var2.v5.e1(), a87.B0(ov1Var2.v5.k), (TLObject) ov1Var2.v5.k, (byte) 11));
+                messagesStorage.a.c(new bb7(messagesStorage, ov1Var2.v5.e1(), z77.B0(ov1Var2.v5.k), (TLObject) ov1Var2.v5.k, (byte) 11));
                 gl.e3(new un1(ov1Var2, b2), jArr[0] > 0 ? Math.max(0L, 300 - (SystemClock.elapsedRealtime() - jArr[0])) : 0L);
                 break;
             case 18:
@@ -206,26 +206,26 @@ public final /* synthetic */ class qn0 implements RequestDelegate {
                 gl.d3(new ai3((yk3) obj3, (TLRPC.TL_attachMenuBot) obj2, (LaunchActivity) obj, b4));
                 break;
             case 23:
-                gl.d3(new po1((u24) obj3, (hd[]) obj2, tLObject, (red) obj, false, (byte) 15));
+                gl.d3(new po1((t24) obj3, (hd[]) obj2, tLObject, (sed) obj, false, (byte) 15));
                 break;
             case 24:
-                gl.d3(new po1((r34) obj3, (TLRPC.TL_messages_getStickers) obj2, tLObject, (Runnable) obj, false, (byte) 16));
+                gl.d3(new po1((q34) obj3, (TLRPC.TL_messages_getStickers) obj2, tLObject, (Runnable) obj, false, (byte) 16));
                 break;
             case 25:
-                gl.d3(new ug4((jj4) obj3, (hd) obj2, (lf7) obj, b3));
+                gl.d3(new tg4((ij4) obj3, (hd) obj2, (lf7) obj, b3));
                 break;
             case 26:
-                gl.d3(new ug4(obj3, obj2, obj, (byte) 4));
+                gl.d3(new tg4(obj3, obj2, obj, (byte) 4));
                 break;
             case 27:
-                gl.d3(new iz4(obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 0));
+                gl.d3(new hz4(obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 0));
                 break;
             default:
                 jc5 jc5Var = (jc5) obj3;
                 TLRPC.Chat chat = (TLRPC.Chat) obj2;
                 TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
                 if (tLObject == null) {
-                    gl.d3(new oh4(jc5Var, tL_error, b2));
+                    gl.d3(new nh4(jc5Var, tL_error, b2));
                     break;
                 } else {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
@@ -234,7 +234,7 @@ public final /* synthetic */ class qn0 implements RequestDelegate {
                         if (i < updates.updates.size()) {
                             TLRPC.Update update = updates.updates.get(i);
                             if (update instanceof TL_update.TL_updateGroupCall) {
-                                gl.d3(new f95(jc5Var, chat, inputPeer, (TL_update.TL_updateGroupCall) update, (byte) 0));
+                                gl.d3(new e95(jc5Var, chat, inputPeer, (TL_update.TL_updateGroupCall) update, (byte) 0));
                             } else {
                                 i++;
                             }
@@ -246,11 +246,11 @@ public final /* synthetic */ class qn0 implements RequestDelegate {
         }
     }
 
-    public /* synthetic */ qn0(shc shcVar, fg7 fg7Var, shc shcVar2, byte b) {
+    public /* synthetic */ qn0(vhc vhcVar, fg7 fg7Var, vhc vhcVar2, byte b) {
         this.a = b;
-        this.c = shcVar;
+        this.c = vhcVar;
         this.b = fg7Var;
-        this.d = shcVar2;
+        this.d = vhcVar2;
     }
 
     public /* synthetic */ qn0(Object obj, Object obj2, Object obj3, byte b) {

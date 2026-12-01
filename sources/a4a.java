@@ -1,13 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class a4a {
-    public static final ap4 d = new ap4(new qu8(new qk1(':', (byte) 0), (byte) 15));
-    public static final ap4 e = new ap4(new qu8(new qk1('*', (byte) 0), (byte) 15));
-    public final ArrayList a = new ArrayList();
-    public byte b = 0;
-    public int c;
+    public final long a;
+    public final int b;
+
+    public a4a(long j, int i) {
+        this.a = j;
+        this.b = i;
+    }
 }

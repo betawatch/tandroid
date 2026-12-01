@@ -1,22 +1,153 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class aca implements RequestDelegate {
-    public final /* synthetic */ TLRPC.TL_messages_initHistoryImport a;
-    public final /* synthetic */ eca b;
+public final class aca {
+    public ArrayList A;
+    public ArrayList B;
+    public ArrayList C;
+    public ArrayList D;
+    public HashMap E;
+    public long F;
+    public int G;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public Object K;
+    public final /* synthetic */ oca L;
+    public final long a;
+    public ArrayList b;
+    public TLObject c;
+    public TLObject d;
+    public byte e;
+    public String f;
+    public TLRPC.PhotoSize g;
+    public TLObject h;
+    public TLRPC.PhotoSize i;
+    public TLRPC.InputFile j;
+    public boolean k;
+    public String l;
+    public z77 m;
+    public TLRPC.EncryptedChat n;
+    public vjc o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean[] s;
+    public TLRPC.InputMedia t;
+    public ArrayList u;
+    public ArrayList v;
+    public ArrayList w;
+    public ArrayList x;
+    public ArrayList y;
+    public ArrayList z;
 
-    public aca(eca ecaVar, TLRPC.TL_messages_initHistoryImport tL_messages_initHistoryImport) {
-        this.b = ecaVar;
-        this.a = tL_messages_initHistoryImport;
+    public aca(oca ocaVar, long j) {
+        this.L = ocaVar;
+        this.a = j;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        gl.d3(new du8((Object) this, tLObject, (Object) this.a, tL_error, (byte) 18));
+    public final void a(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, aca acaVar, boolean z) {
+        bca bcaVar = new bca();
+        bcaVar.a = tLObject;
+        bcaVar.c = arrayList;
+        bcaVar.e = arrayList2;
+        bcaVar.g = acaVar;
+        bcaVar.f = arrayList3;
+        bcaVar.i = z;
+        ArrayList arrayList4 = this.b;
+        if (arrayList4 == null) {
+            arrayList4 = new ArrayList();
+            this.b = arrayList4;
+        }
+        arrayList4.add(bcaVar);
+    }
+
+    public final void b(long j) {
+        this.e = (byte) 4;
+        this.F = j;
+        this.x = new ArrayList();
+        this.z = new ArrayList();
+        this.A = new ArrayList();
+        this.B = new ArrayList();
+        this.y = new ArrayList();
+        this.E = new HashMap();
+        this.u = new ArrayList();
+        this.v = new ArrayList();
+        this.w = new ArrayList();
+        this.C = new ArrayList();
+        this.D = new ArrayList();
+    }
+
+    public final void c() {
+        byte b = this.e;
+        int i = or7.L;
+        oca ocaVar = this.L;
+        if (b == 4) {
+            for (int i2 = 0; i2 < this.x.size(); i2++) {
+                z77 z77Var = (z77) this.x.get(i2);
+                ocaVar.getMessagesStorage().N0(z77Var.r1 ? 1 : 0, z77Var.k);
+                TLRPC.Message message = z77Var.k;
+                message.send_state = 2;
+                message.errorAllowedPriceStars = 0L;
+                message.errorNewPriceStars = 0L;
+                ocaVar.getNotificationCenter().k(i, Integer.valueOf(z77Var.e1()));
+                ocaVar.c0(z77Var.e1());
+                ocaVar.i0(z77Var.e1(), this.H);
+            }
+            ocaVar.a.remove("group_" + this.F);
+        } else {
+            vi7 messagesStorage = ocaVar.getMessagesStorage();
+            z77 z77Var2 = this.m;
+            messagesStorage.N0(z77Var2.r1 ? 1 : 0, z77Var2.k);
+            TLRPC.Message message2 = this.m.k;
+            message2.send_state = 2;
+            message2.errorAllowedPriceStars = 0L;
+            message2.errorNewPriceStars = 0L;
+            ocaVar.getNotificationCenter().k(i, Integer.valueOf(this.m.e1()));
+            ocaVar.c0(this.m.e1());
+            ocaVar.i0(this.m.e1(), this.H);
+        }
+        d();
+    }
+
+    public final void d() {
+        ArrayList arrayList = this.b;
+        if (arrayList != null) {
+            byte b = this.e;
+            if (b == 4 || b == 0) {
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    bca bcaVar = (bca) this.b.get(i);
+                    TLObject tLObject = bcaVar.a;
+                    boolean z = tLObject instanceof TLRPC.TL_messages_sendEncryptedMultiMedia;
+                    oca ocaVar = this.L;
+                    if (z) {
+                        ocaVar.getSecretChatHelper().k((TLRPC.TL_messages_sendEncryptedMultiMedia) bcaVar.a, this);
+                    } else if (tLObject instanceof TLRPC.TL_messages_sendMultiMedia) {
+                        ocaVar.O((TLRPC.TL_messages_sendMultiMedia) tLObject, bcaVar.c, bcaVar.e, bcaVar.f, bcaVar.g, bcaVar.i);
+                    } else {
+                        if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+                            TLRPC.TL_messages_sendMedia tL_messages_sendMedia = (TLRPC.TL_messages_sendMedia) tLObject;
+                            if (tL_messages_sendMedia.media instanceof TLRPC.TL_inputMediaPaidMedia) {
+                                ocaVar.O(tL_messages_sendMedia, bcaVar.c, bcaVar.e, bcaVar.f, bcaVar.g, bcaVar.i);
+                            } else {
+                                TLRPC.TL_messages_sendMedia tL_messages_sendMedia2 = (TLRPC.TL_messages_sendMedia) tLObject;
+                                if (tL_messages_sendMedia2.media instanceof TLRPC.TL_inputMediaPoll) {
+                                    ocaVar.O(tL_messages_sendMedia2, bcaVar.c, bcaVar.e, bcaVar.f, bcaVar.g, bcaVar.i);
+                                }
+                            }
+                        }
+                        ocaVar.M(tLObject, bcaVar.b, bcaVar.d, bcaVar.g, bcaVar.h, null, bcaVar.i);
+                    }
+                }
+                this.b = null;
+            }
+        }
     }
 }

@@ -10,9 +10,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class fr0 extends xnc {
+public final class fr0 extends boc {
     public final /* synthetic */ byte W;
     public Object a0;
     public final /* synthetic */ FrameLayout b0;
@@ -25,25 +25,25 @@ public final class fr0 extends xnc {
         this.a0 = obj;
     }
 
-    @Override // xnc
+    @Override // boc
     public final void A(int i) {
         byte b = this.W;
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                ala alaVar = (ala) frameLayout;
-                String currentLang = alaVar.getCurrentLang();
+                bla blaVar = (bla) frameLayout;
+                String currentLang = blaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    alaVar.H.S0();
+                    blaVar.H.S0();
                     break;
                 }
                 break;
             case 1:
-                ((bla) frameLayout).l();
+                ((cla) frameLayout).l();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).V();
+                    ((ProfileActivity) eVar).W();
                     break;
                 }
                 break;
@@ -55,39 +55,39 @@ public final class fr0 extends xnc {
         }
     }
 
-    @Override // xnc
+    @Override // boc
     public final void b() {
         switch (this.W) {
             case 1:
-                bla blaVar = (bla) this.b0;
-                wnc wncVar = blaVar.n;
-                if (blaVar.b() && wncVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = blaVar.K;
+                cla claVar = (cla) this.b0;
+                aoc aocVar = claVar.n;
+                if (claVar.b() && aocVar != null) {
+                    SpannableStringBuilder spannableStringBuilder = claVar.K;
                     if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(ve6.M0(2131750049, null)));
+                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(ue6.M0(2131750049, null)));
                         zn2 zn2Var = new zn2(R.drawable.poll_add_plus, 0);
                         zn2Var.H = 0.8f;
                         spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-                        blaVar.K = spannableStringBuilder;
+                        claVar.K = spannableStringBuilder;
                     }
-                    wncVar.a(-1, spannableStringBuilder);
+                    aocVar.a(-1, spannableStringBuilder);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // xnc
+    @Override // boc
     public final boolean c(MotionEvent motionEvent) {
         boolean z;
         byte b = this.W;
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                z = ((ala) frameLayout).H.F1;
+                z = ((bla) frameLayout).H.F1;
                 break;
             case 1:
-                z = ((bla) frameLayout).g();
+                z = ((cla) frameLayout).g();
                 break;
             default:
                 return super.c(motionEvent);
@@ -95,32 +95,32 @@ public final class fr0 extends xnc {
         return !z;
     }
 
-    @Override // xnc
+    @Override // boc
     public final void v(boolean z) {
         byte b = this.W;
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                ala alaVar = (ala) frameLayout;
-                String currentLang = alaVar.getCurrentLang();
+                bla blaVar = (bla) frameLayout;
+                String currentLang = blaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    alaVar.H.S0();
+                    blaVar.H.S0();
                     break;
                 }
                 break;
             case 1:
-                bla blaVar = (bla) frameLayout;
-                blaVar.l();
+                cla claVar = (cla) frameLayout;
+                claVar.l();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).V();
+                    ((ProfileActivity) eVar).W();
                     View fragmentView = eVar.getFragmentView();
                     if (fragmentView != null) {
                         fragmentView.invalidate();
                     }
                 }
-                blaVar.p();
+                claVar.p();
                 break;
             default:
                 ela elaVar = (ela) this.a0;
@@ -129,33 +129,33 @@ public final class fr0 extends xnc {
         }
     }
 
-    @Override // xnc
+    @Override // boc
     public final void y(int i) {
         switch (this.W) {
             case 0:
-                ala alaVar = (ala) this.b0;
-                String currentLang = alaVar.getCurrentLang();
+                bla blaVar = (bla) this.b0;
+                String currentLang = blaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    alaVar.H.S0();
+                    blaVar.H.S0();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // xnc
+    @Override // boc
     public final void z(int i, boolean z) {
         switch (this.W) {
             case 2:
                 ela elaVar = (ela) this.a0;
                 int i2 = ((fla) this.b0).b.c0.get(i, -1);
-                eoa eoaVar = elaVar.d;
+                foa foaVar = elaVar.d;
                 if (i2 > 0) {
-                    eoaVar.X0(eoaVar.t1(i2).a, z);
+                    foaVar.X0(foaVar.t1(i2).a, z);
                     break;
                 } else {
-                    eoaVar.X0(8, z);
+                    foaVar.X0(8, z);
                     break;
                 }
             default:
@@ -165,9 +165,9 @@ public final class fr0 extends xnc {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fr0(ala alaVar, Context context) {
+    public fr0(bla blaVar, Context context) {
         super(context, null);
         this.W = (byte) 0;
-        this.b0 = alaVar;
+        this.b0 = blaVar;
     }
 }

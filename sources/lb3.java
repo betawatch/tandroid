@@ -5,7 +5,7 @@ import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.os.Build;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class lb3 {
     public final Context a;
@@ -15,11 +15,11 @@ public final class lb3 {
         this.a = context == null ? null : context.getApplicationContext();
     }
 
-    public final v00 a(a00 a00Var, kq4 kq4Var) {
+    public final v00 a(a00 a00Var, jq4 jq4Var) {
         Boolean bool;
         boolean booleanValue;
-        kq4Var.getClass();
-        int i = kq4Var.P;
+        jq4Var.getClass();
+        int i = jq4Var.P;
         a00Var.getClass();
         int i2 = Build.VERSION.SDK_INT;
         if (i2 < 29 || i == -1) {
@@ -40,15 +40,15 @@ public final class lb3 {
             }
             booleanValue = bool.booleanValue();
         }
-        String str = kq4Var.t;
+        String str = jq4Var.t;
         str.getClass();
-        int c = pj7.c(str, kq4Var.l);
-        if (c == 0 || i2 < jhc.s(c)) {
+        int c = pj7.c(str, jq4Var.l);
+        if (c == 0 || i2 < mhc.s(c)) {
             return v00.d;
         }
-        int i3 = kq4Var.O;
+        int i3 = jq4Var.O;
         if (i3 == -1) {
-            i3 = jhc.t(kq4Var.N);
+            i3 = mhc.t(jq4Var.N);
         }
         if (i3 == 0) {
             return v00.d;

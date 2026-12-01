@@ -13,10 +13,10 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public abstract class zq0 extends LinearLayout implements fs5, pf9 {
-    public final ysb a;
+public abstract class zq0 extends LinearLayout implements es5, qf9 {
+    public final atb a;
     public final FrameLayout b;
     public TLRPC.TL_replyKeyboardMarkup c;
     public wq0 d;
@@ -28,14 +28,14 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
     public int s;
     public final GradientDrawable w;
     public int x;
-    public final qf9 y;
+    public final rf9 y;
 
-    public zq0(Context context, ysb ysbVar) {
+    public zq0(Context context, atb atbVar) {
         super(context);
         this.n = new ArrayList();
         this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
-        this.y = new qf9(this, q53.h, 320L);
-        this.a = ysbVar;
+        this.y = new rf9(this, q53.h, 320L);
+        this.a = atbVar;
         setOrientation(1);
         ScrollView scrollView = new ScrollView(context);
         this.r = scrollView;
@@ -47,7 +47,7 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
         c();
     }
 
-    @Override // fs5
+    @Override // es5
     public final void a(int i) {
         if (this.s == i) {
             return;
@@ -61,7 +61,7 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
     }
 
     public final void c() {
-        gl.v3(this.r, ctb.v0(ctb.zf, this.a));
+        gl.v3(this.r, etb.v0(etb.zf, this.a));
         int i = 0;
         while (true) {
             ArrayList arrayList = this.n;
@@ -80,11 +80,11 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
         super.dispatchDraw(canvas);
         float R0 = gl.R0(this.s);
         if (R0 > 0.0f) {
-            int p1 = ctb.p1(R0, ctb.v0(ctb.zf, this.a));
+            int p1 = etb.p1(R0, etb.v0(etb.zf, this.a));
             int i = this.x;
             GradientDrawable gradientDrawable = this.w;
             if (i != p1) {
-                gradientDrawable.setColors(new int[]{p1, ctb.p1(0.66f, p1), yn2.o(p1, 0)});
+                gradientDrawable.setColors(new int[]{p1, etb.p1(0.66f, p1), yn2.o(p1, 0)});
                 this.x = p1;
             }
             gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
@@ -92,8 +92,8 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
         }
     }
 
-    @Override // pf9
-    public final void e(qf9 qf9Var) {
+    @Override // qf9
+    public final void e(rf9 rf9Var) {
         Iterator it = this.y.iterator();
         while (it.hasNext()) {
             ca6 ca6Var = (ca6) it.next();
@@ -114,7 +114,7 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
         if (this.f) {
             return this.e;
         }
-        return mm9.y(4.0f, this.c.rows.size() - 1, gl.M(16.0f) + (gl.M(this.h) * tL_replyKeyboardMarkup.rows.size()));
+        return nm9.y(4.0f, this.c.rows.size() - 1, gl.M(16.0f) + (gl.M(this.h) * tL_replyKeyboardMarkup.rows.size()));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0040, code lost:
@@ -159,7 +159,7 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
                         }
                     }
                 } catch (Throwable th) {
-                    qmb.h(th);
+                    rmb.h(th);
                     return;
                 }
             }
@@ -168,8 +168,8 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
             arrayList.clear();
             ScrollView scrollView = this.r;
             float scrollY = scrollView.getScrollY();
-            qf9 qf9Var = this.y;
-            Iterator it = qf9Var.iterator();
+            rf9 rf9Var = this.y;
+            Iterator it = rf9Var.iterator();
             while (it.hasNext()) {
                 yq0 yq0Var = (yq0) ((ca6) it.next()).a;
                 yq0Var.setTranslationY(yq0Var.getTranslationY() - scrollY);
@@ -177,7 +177,7 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
             int i = 0;
             scrollView.scrollTo(0, 0);
             if (tL_replyKeyboardMarkup == null || this.c.rows.isEmpty()) {
-                qf9Var.a.m(null, true);
+                rf9Var.a.m(null, true);
                 return;
             }
             yq0 yq0Var2 = new yq0(getContext());
@@ -194,7 +194,7 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
                 TL_keyboard.KeyboardButtonRow keyboardButtonRow = tL_replyKeyboardMarkup.rows.get(i2);
                 LinearLayout linearLayout = new LinearLayout(getContext());
                 linearLayout.setOrientation(i);
-                yq0Var2.addView(linearLayout, uxe.k(8.0f, i2 == 0 ? 8.0f : f2, 8.0f, i2 == tL_replyKeyboardMarkup.rows.size() - 1 ? 8.0f : f, -1, this.h));
+                yq0Var2.addView(linearLayout, vxe.k(8.0f, i2 == 0 ? 8.0f : f2, 8.0f, i2 == tL_replyKeyboardMarkup.rows.size() - 1 ? 8.0f : f, -1, this.h));
                 float size = 1.0f / keyboardButtonRow.buttons.size();
                 int i3 = i;
                 while (i3 < keyboardButtonRow.buttons.size()) {
@@ -209,10 +209,10 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
                     xq0Var.h = z5;
                     xq0Var.a();
                     FrameLayout frameLayout = new FrameLayout(getContext());
-                    frameLayout.addView(xq0Var, uxe.c(-1.0f, -1));
-                    linearLayout.addView(frameLayout, uxe.m(size, 0, -1, 0, i3 != keyboardButtonRow.buttons.size() - 1 ? 4 : 0, 0));
+                    frameLayout.addView(xq0Var, vxe.c(-1.0f, -1));
+                    linearLayout.addView(frameLayout, vxe.m(size, 0, -1, 0, i3 != keyboardButtonRow.buttons.size() - 1 ? 4 : 0, 0));
                     xq0Var.setOnClickListener(new k1(this, (byte) 18));
-                    f4f.b(xq0Var, 0.02f, 1.5f);
+                    g4f.b(xq0Var, 0.02f, 1.5f);
                     arrayList.add(xq0Var);
                     xq0Var.a();
                     i3++;
@@ -222,7 +222,7 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
                 f = 0.0f;
                 f2 = 4.0f;
             }
-            qf9Var.h(yq0Var2, true);
+            rf9Var.h(yq0Var2, true);
         }
     }
 
@@ -254,11 +254,11 @@ public abstract class zq0 extends LinearLayout implements fs5, pf9 {
         }
     }
 
-    @Override // fs5
-    public final void b(float f) {
+    @Override // qf9
+    public final void d() {
     }
 
-    @Override // pf9
-    public final void d() {
+    @Override // es5
+    public final void b(float f) {
     }
 }

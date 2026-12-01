@@ -1,31 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes2.dex */
-public final class g0b {
-    public vf7 a;
-    public ysb b;
-    public int c;
-    public int d;
-    public float e;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-    public final void a(vf7 vf7Var) {
-        this.a = vf7Var;
-        if (vf7Var == null) {
-            this.c = ctb.v0(ctb.A8, this.b);
-            this.d = ctb.v0(ctb.s8, this.b);
-            this.c = yn2.f(this.e, this.c, 603979776);
-            this.d = yn2.f(this.e, this.d, -1);
-            return;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g0b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j0b b;
+
+    public /* synthetic */ g0b(j0b j0bVar, byte b) {
+        this.a = b;
+        this.b = j0bVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j0b j0bVar = this.b;
+        switch (b) {
+            case 0:
+                j0bVar.invalidate();
+                gl.d3(new g0b(j0bVar, (byte) 1));
+                break;
+            default:
+                i0b i0bVar = j0bVar.e;
+                if (i0bVar != null) {
+                    j0bVar.getVisibilityFactor();
+                    ProfileActivity profileActivity = ((ut8) i0bVar).b;
+                    RectF rectF = ProfileActivity.Z6;
+                    profileActivity.r.setTranslationX(profileActivity.g2(profileActivity.B6, profileActivity.D6));
+                    profileActivity.r.setTranslationY(profileActivity.h2(profileActivity.E6));
+                    break;
+                }
+                break;
         }
-        int c = vf7Var.c(ctb.I.o());
-        int d = vf7Var.d(ctb.I.o());
-        ysb ysbVar = this.b;
-        int f = yn2.f(0.75f, d, c);
-        int v0 = gl.B(f) > 0.721f ? ctb.v0(ctb.v6, ysbVar) : ctb.a(0.08f, -0.08f, f);
-        this.c = v0;
-        this.d = gl.B(v0) > 0.721f ? -16777216 : -1;
-        this.c = yn2.f(this.e, this.c, 603979776);
-        this.d = yn2.f(this.e, this.d, -1);
     }
 }

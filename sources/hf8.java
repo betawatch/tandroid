@@ -1,36 +1,20 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.ui.PhotoViewer;
+import android.util.FloatProperty;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hf8 implements c25, vl0 {
-    public final im0 a;
-    public final /* synthetic */ PhotoViewer b;
-
-    public hf8(PhotoViewer photoViewer) {
-        this.b = photoViewer;
-        this.a = new im0(photoViewer.c0, photoViewer.f0, 0, false);
+public final class hf8 extends FloatProperty {
+    public hf8() {
+        super("progress");
     }
 
-    @Override // vl0
-    public final ul0 b() {
-        ul0 ul0Var = new ul0(this, this, this);
-        this.b.a0.add(ul0Var);
-        return ul0Var;
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        return Float.valueOf(((xh8) obj).a);
     }
 
-    @Override // c25
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        this.b.Q(canvas, this.a, -14277082, 855638016, false, true, true);
-        canvas.drawColor(637534208);
-        canvas.restore();
-    }
-
-    @Override // vl0
-    public final void c(ul0 ul0Var) {
+    public final void setValue(Object obj, float f) {
+        ((xh8) obj).b(f);
     }
 }

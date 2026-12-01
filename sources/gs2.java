@@ -2,38 +2,38 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class gs2 implements fda {
-    public final fda a;
-    public final pr5 b;
+public final class gs2 implements gda {
+    public final gda a;
+    public final or5 b;
 
-    public gs2(fda fdaVar, List list) {
-        this.a = fdaVar;
-        this.b = pr5.q(list);
+    public gs2(gda gdaVar, List list) {
+        this.a = gdaVar;
+        this.b = or5.q(list);
     }
 
-    @Override // fda
+    @Override // gda
     public final long e() {
         return this.a.e();
     }
 
-    @Override // fda
+    @Override // gda
     public final boolean f() {
         return this.a.f();
     }
 
-    @Override // fda
-    public final boolean r(de6 de6Var) {
-        return this.a.r(de6Var);
+    @Override // gda
+    public final boolean r(ce6 ce6Var) {
+        return this.a.r(ce6Var);
     }
 
-    @Override // fda
+    @Override // gda
     public final long s() {
         return this.a.s();
     }
 
-    @Override // fda
+    @Override // gda
     public final void t(long j) {
         this.a.t(j);
     }

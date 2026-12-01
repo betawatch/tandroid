@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class ahe implements gv7 {
+public final class ahe implements hv7 {
     public static final ahe a = new ahe();
-    public static final qc4 b = new qc4("durationMs", m00.n(nsb.r(uud.class, new mtd(1))));
-    public static final qc4 c = new qc4("errorCode", m00.n(nsb.r(uud.class, new mtd(2))));
-    public static final qc4 d = new qc4("isColdCall", m00.n(nsb.r(uud.class, new mtd(3))));
-    public static final qc4 e = new qc4("autoManageModelOnBackground", m00.n(nsb.r(uud.class, new mtd(4))));
-    public static final qc4 f = new qc4("autoManageModelOnLowMemory", m00.n(nsb.r(uud.class, new mtd(5))));
-    public static final qc4 g = new qc4("isNnApiEnabled", m00.n(nsb.r(uud.class, new mtd(6))));
-    public static final qc4 h = new qc4("eventsCount", m00.n(nsb.r(uud.class, new mtd(7))));
-    public static final qc4 i = new qc4("otherErrors", m00.n(nsb.r(uud.class, new mtd(8))));
-    public static final qc4 j = new qc4("remoteConfigValueForAcceleration", m00.n(nsb.r(uud.class, new mtd(9))));
-    public static final qc4 k = new qc4("isAccelerated", m00.n(nsb.r(uud.class, new mtd(10))));
 
-    @Override // u44
-    public final void a(Object obj, Object obj2) {
-        u1f u1fVar = (u1f) obj;
-        hv7 hv7Var = (hv7) obj2;
-        hv7Var.a(b, u1fVar.a);
-        hv7Var.a(c, u1fVar.b);
-        hv7Var.a(d, u1fVar.c);
-        hv7Var.a(e, u1fVar.d);
-        hv7Var.a(f, u1fVar.e);
-        hv7Var.a(g, null);
-        hv7Var.a(h, null);
-        hv7Var.a(i, null);
-        hv7Var.a(j, null);
-        hv7Var.a(k, null);
+    static {
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

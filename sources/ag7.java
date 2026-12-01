@@ -5,7 +5,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class ag7 {
     public final int a;
@@ -21,12 +21,12 @@ public final class ag7 {
     }
 
     public final TLRPC.Document a() {
-        a87 a87Var;
+        z77 z77Var;
         ArrayList arrayList = this.c;
-        if (arrayList.isEmpty() || (a87Var = (a87) arrayList.get(0)) == null) {
+        if (arrayList.isEmpty() || (z77Var = (z77) arrayList.get(0)) == null) {
             return null;
         }
-        return a87Var.F0();
+        return z77Var.F0();
     }
 
     public final void b() {
@@ -39,22 +39,22 @@ public final class ag7 {
         tL_getSavedMusic.id = fg7.s1(i).o1(this.b);
         tL_getSavedMusic.offset = this.c.size();
         tL_getSavedMusic.limit = 30;
-        ConnectionsManager.getInstance(i).sendRequest(tL_getSavedMusic, new m45(this, (byte) 14));
+        ConnectionsManager.getInstance(i).sendRequest(tL_getSavedMusic, new l45(this, (byte) 14));
     }
 
     public final void c(int i, int i2) {
         TLRPC.Document a = a();
         ArrayList arrayList = this.c;
-        a87 a87Var = (a87) arrayList.get(i2);
-        a87 a87Var2 = (a87) arrayList.get(i);
-        arrayList.set(i, a87Var);
-        arrayList.set(i2, a87Var2);
+        z77 z77Var = (z77) arrayList.get(i2);
+        z77 z77Var2 = (z77) arrayList.get(i);
+        arrayList.set(i, z77Var);
+        arrayList.set(i2, z77Var2);
         if (a() != a) {
             e();
         }
-        a87 a87Var3 = i2 == 0 ? null : (a87) arrayList.get(i2 - 1);
-        TLRPC.Document F0 = a87Var2.F0();
-        TLRPC.Document F02 = a87Var3 == null ? null : a87Var3.F0();
+        z77 z77Var3 = i2 == 0 ? null : (z77) arrayList.get(i2 - 1);
+        TLRPC.Document F0 = z77Var2.F0();
+        TLRPC.Document F02 = z77Var3 == null ? null : z77Var3.F0();
         TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
         if (F0 == null) {
             return;
@@ -84,9 +84,9 @@ public final class ag7 {
         ConnectionsManager.getInstance(this.a).sendRequest(tL_account_saveMusic, null);
     }
 
-    public final a87 d(TLRPC.Document document) {
+    public final z77 d(TLRPC.Document document) {
         TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = vja.p();
+        tL_message.id = wja.p();
         int i = this.a;
         fg7 s1 = fg7.s1(i);
         long j = this.b;
@@ -95,9 +95,9 @@ public final class ag7 {
         TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
         tL_message.media = tL_messageMediaDocument;
         tL_messageMediaDocument.document = document;
-        a87 a87Var = new a87(i, tL_message, false, false);
-        a87Var.K(true);
-        return a87Var;
+        z77 z77Var = new z77(i, tL_message, false, false);
+        z77Var.K(true);
+        return z77Var;
     }
 
     public final void e() {
@@ -118,7 +118,7 @@ public final class ag7 {
             Y1.saved_music = a;
         }
         vi7.a0(i).l2(Y1, false);
-        bgc.h(i).u(true);
-        nr7.f(i).k(nr7.X3, Long.valueOf(j));
+        dgc.h(i).u(true);
+        or7.f(i).k(or7.X3, Long.valueOf(j));
     }
 }

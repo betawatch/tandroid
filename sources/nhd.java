@@ -1,6 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class nhd extends n9d implements xhd {
+public final class nhd implements uid {
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public nhd(int i) {
+        this.a = i;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return uid.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof uid)) {
+            return false;
+        }
+        uid uidVar = (uid) obj;
+        return this.a == uidVar.zza() && oid.a.equals(uidVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (oid.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + oid.a + ')';
+    }
+
+    @Override // uid
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // uid
+    public final oid zzb() {
+        return oid.a;
+    }
 }

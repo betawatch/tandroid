@@ -6,22 +6,22 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class zy1 implements Runnable {
-    public final /* synthetic */ a87 a;
+    public final /* synthetic */ z77 a;
     public final /* synthetic */ long b;
     public final /* synthetic */ TL_keyboard.KeyboardButtonProto c;
-    public final /* synthetic */ a87 d;
+    public final /* synthetic */ z77 d;
     public final /* synthetic */ TLRPC.User e;
     public final /* synthetic */ ChatActivityEnterView f;
 
-    public zy1(ChatActivityEnterView chatActivityEnterView, a87 a87Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, a87 a87Var2, TLRPC.User user) {
+    public zy1(ChatActivityEnterView chatActivityEnterView, z77 z77Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, z77 z77Var2, TLRPC.User user) {
         this.f = chatActivityEnterView;
-        this.a = a87Var;
+        this.a = z77Var;
         this.b = j;
         this.c = keyboardButtonProto;
-        this.d = a87Var2;
+        this.d = z77Var2;
         this.e = user;
     }
 
@@ -41,9 +41,9 @@ public final class zy1 implements Runnable {
             TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
             String text = keyboardButtonProto.getText();
             String url = keyboardButtonProto.getUrl();
-            boolean c = gmb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-            a87 a87Var = this.d;
-            x4d b = x4d.b(i, j, this.b, text, url, c ? 1 : 0, a87Var != null ? a87Var.k.id : 0, ov1Var == null ? 0L : ov1Var.i7(), null, false, null, null, 0, false, false);
+            boolean c = hmb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+            z77 z77Var = this.d;
+            z4d b = z4d.b(i, j, this.b, text, url, c ? 1 : 0, z77Var != null ? z77Var.k.id : 0, ov1Var == null ? 0L : ov1Var.j7(), null, false, null, null, 0, false, false);
             LaunchActivity launchActivity = LaunchActivity.H1;
             if (launchActivity != null && launchActivity.O() != null && LaunchActivity.H1.O().l(b) != null) {
                 pp0 pp0Var = chatActivityEnterView.m0;

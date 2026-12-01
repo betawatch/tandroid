@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class f extends AnimatorListenerAdapter {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -16,18 +16,18 @@ public final class f extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        na9 na9Var = chatActivityEnterView.i1;
-        if (na9Var != null && na9Var.S0 != null) {
+        oa9 oa9Var = chatActivityEnterView.i1;
+        if (oa9Var != null && oa9Var.S0 != null) {
             chatActivityEnterView.A5 = new sy1(this, animator, (byte) 2);
             return;
         }
-        ulc ulcVar = chatActivityEnterView.g1;
-        if (ulcVar != null) {
-            ulcVar.setVisibility(8);
+        ylc ylcVar = chatActivityEnterView.g1;
+        if (ylcVar != null) {
+            ylcVar.setVisibility(8);
         }
-        na9 na9Var2 = chatActivityEnterView.i1;
-        if (na9Var2 != null) {
-            na9Var2.setVisibility(8);
+        oa9 oa9Var2 = chatActivityEnterView.i1;
+        if (oa9Var2 != null) {
+            oa9Var2.setVisibility(8);
         }
         chatActivityEnterView.d5 = 0.0f;
         chatActivityEnterView.Y0();

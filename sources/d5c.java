@@ -1,47 +1,30 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d5c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q5c b;
+public final class d5c extends ja {
+    public final TLRPC.TL_forumTopic c;
 
-    public /* synthetic */ d5c(q5c q5cVar, byte b) {
-        this.a = b;
-        this.b = q5cVar;
+    public d5c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        q5c q5cVar = this.b;
-        switch (b) {
-            case 0:
-                q5cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q5cVar.a0 = floatValue;
-                stb stbVar = q5cVar.S;
-                stbVar.setVisibility(floatValue > 0.0f ? 0 : 8);
-                stbVar.setAlpha(floatValue);
-                stbVar.setTranslationY((1.0f - floatValue) * (-gl.M(8.0f)));
-                q5cVar.b(floatValue);
-                int M = gl.M(100.0f) + gl.m + ((int) (gl.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) q5cVar.r.getLayoutParams()).topMargin = M;
-                View view = q5cVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                q5cVar.h.requestLayout();
-                break;
-            default:
-                q5cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || d5c.class != obj.getClass()) {
+            return false;
+        }
+        d5c d5cVar = (d5c) obj;
+        if (this.a != d5cVar.a) {
+            return false;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        return tL_forumTopic2 == null || (tL_forumTopic = d5cVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id;
     }
 }

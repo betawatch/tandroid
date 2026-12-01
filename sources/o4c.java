@@ -1,28 +1,49 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.view.View;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class o4c extends ja {
-    public final TLRPC.TL_forumTopic c;
+public final class o4c extends View {
+    public final HashMap a;
+    public final /* synthetic */ p4c b;
 
-    public o4c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, true);
-        this.c = tL_forumTopic;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o4c(p4c p4cVar, Activity activity) {
+        super(activity);
+        this.b = p4cVar;
+        this.a = new HashMap();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && o4c.class == obj.getClass()) {
-            o4c o4cVar = (o4c) obj;
-            int i = this.a;
-            if (i == o4cVar.a && i == 0 && this.c.id == o4cVar.c.id) {
-                return true;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        y4c y4cVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = gl.M(64.0f);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < y4cVar.b.size(); i5++) {
+            if (y4cVar.b.get(i5) != null && ((q4c) y4cVar.b.get(i5)).c != null) {
+                String str = ((q4c) y4cVar.b.get(i5)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    bool = Boolean.valueOf(etb.A0[0].measureText(str) <= ((float) (((size - gl.M(ue6.a0 ? 18.0f : (y4cVar.isInPreviewMode() ? 11 : 50) + 4)) - (ue6.a0 ? gl.M((y4cVar.isInPreviewMode() ? 11 : 50) + 13) : gl.M(22.0f))) - ((int) Math.ceil((double) etb.H0.measureText("00:00"))))));
+                    hashMap.put(str, bool);
+                }
+                int M2 = gl.M((!bool.booleanValue() ? 20 : 0) + 64);
+                if (((q4c) y4cVar.b.get(i5)).c.id == 1) {
+                    M = M2;
+                }
+                if (((q4c) y4cVar.b.get(i5)).c.hidden) {
+                    i3++;
+                }
+                i4 += M2;
             }
         }
-        return false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((y4cVar.O.getMeasuredHeight() - y4cVar.O.getPaddingTop()) - y4cVar.O.getPaddingBottom()) - i4) + M : 0), TLObject.FLAG_30));
     }
 }

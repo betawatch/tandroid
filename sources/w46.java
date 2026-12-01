@@ -1,42 +1,78 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class w46 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x46 b;
-    public final /* synthetic */ k5 c;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public final class w46 implements uf7 {
+    public final /* synthetic */ tj5 a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ e c;
     public final /* synthetic */ long d;
-    public final /* synthetic */ e e;
+    public final /* synthetic */ Integer e;
+    public final /* synthetic */ Bundle f;
+    public final /* synthetic */ LaunchActivity h;
 
-    public /* synthetic */ w46(x46 x46Var, k5 k5Var, long j, e eVar, byte b) {
-        this.a = b;
-        this.b = x46Var;
-        this.c = k5Var;
+    public w46(LaunchActivity launchActivity, tj5 tj5Var, String str, e eVar, long j, Integer num, Bundle bundle) {
+        this.h = launchActivity;
+        this.a = tj5Var;
+        this.b = str;
+        this.c = eVar;
         this.d = j;
-        this.e = eVar;
+        this.e = num;
+        this.f = bundle;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                gl.d3(new w46(this.b, this.c, this.d, this.e, (byte) 1));
-                break;
-            default:
-                k5 k5Var = this.c;
-                int i = k5Var.a;
-                fg7 s1 = fg7.s1(i);
-                long j = this.d;
-                long j2 = -j;
-                yd2 g1 = s1.g1(j2, false, null);
-                TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(j2));
-                fg7.s1(i).j1(j);
-                dqc.l(M0, null, false, Boolean.valueOf(g1 == null || !g1.b.rtmp_stream), this.b.h, this.e, k5Var);
-                break;
+    @Override // uf7
+    public final void a() {
+        LaunchActivity launchActivity = this.h;
+        if (!launchActivity.isFinishing()) {
+            ij.r0((e) m00.g(1, launchActivity.e0), null, ue6.M0(2131748821, null), null);
         }
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+    }
+
+    @Override // uf7
+    public final void l(boolean z) {
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            zd4.g(e, true);
+        }
+        LaunchActivity launchActivity = this.h;
+        if (launchActivity.isFinishing()) {
+            return;
+        }
+        String str = this.b;
+        long j = this.d;
+        e eVar = this.c;
+        if (str == null || !(eVar instanceof ov1) || ((ov1) eVar).a() != j) {
+            if (eVar instanceof ov1) {
+                ov1 ov1Var = (ov1) eVar;
+                if (ov1Var.a() == j && this.e == null) {
+                    gl.B3(5.0f, ov1Var.A0, null);
+                    jx0.E.a();
+                    as1 as1Var = ov1Var.a0;
+                    for (int i = 0; i < as1Var.getChildCount(); i++) {
+                        gl.B3(5.0f, as1Var.getChildAt(i), null);
+                    }
+                    a actionBar = ov1Var.getActionBar();
+                    for (int i2 = 0; i2 < actionBar.getChildCount(); i2++) {
+                        gl.B3(5.0f, actionBar.getChildAt(i2), null);
+                    }
+                }
+            }
+            eVar = new ov1(this.f);
+            ((ActionBarLayout) launchActivity.N()).S(eVar);
+        }
+        gl.e3(new md7(this, this.b, this.d, eVar, (byte) 13), 150L);
     }
 }

@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import android.view.View;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class yb2 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -37,9 +37,9 @@ public final class yb2 implements ValueAnimator.AnimatorUpdateListener {
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float measuredHeight3 = cc2Var.G.getMeasuredHeight();
                 ov1 ov1Var2 = cc2Var.F;
-                jgc jgcVar = (jgc) view;
-                float measuredHeight4 = ((((measuredHeight3 - ov1Var2.R9) - ov1Var2.ab) / 2.0f) - (jgcVar.getMeasuredHeight() / 2.0f)) + ov1Var2.R9;
-                jgcVar.setTranslationY(((((float) jgcVar.getTop()) > measuredHeight4 ? measuredHeight4 - jgcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
+                lgc lgcVar = (lgc) view;
+                float measuredHeight4 = ((((measuredHeight3 - ov1Var2.R9) - ov1Var2.ab) / 2.0f) - (lgcVar.getMeasuredHeight() / 2.0f)) + ov1Var2.R9;
+                lgcVar.setTranslationY(((((float) lgcVar.getTop()) > measuredHeight4 ? measuredHeight4 - lgcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
                 break;
         }
     }

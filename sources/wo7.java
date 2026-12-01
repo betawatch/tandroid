@@ -6,31 +6,31 @@ import android.graphics.Paint;
 import android.view.ViewGroup;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes3.dex */
-public class wo7 extends zy0 implements vsb {
-    public oec O1;
+public class wo7 extends zy0 implements xsb {
+    public qec O1;
     public final ViewGroup P1;
     public final Paint Q1;
     public float R1;
 
-    public wo7(Context context, ViewGroup viewGroup, ysb ysbVar) {
-        super(context, null, true, false, ysbVar);
+    public wo7(Context context, ViewGroup viewGroup, atb atbVar) {
+        super(context, null, true, false, atbVar);
         this.Q1 = new Paint();
         this.q1 = 0.1f;
         this.P1 = viewGroup;
-        tb9 tb9Var = this.j1;
+        ub9 ub9Var = this.j1;
         int i = this.s0;
-        tb9Var.setPadding(i, 0, i, 0);
+        ub9Var.setPadding(i, 0, i, 0);
         updateColors();
         this.O1.O(false);
     }
 
     @Override // zy0
-    public final sb9 B0(tb9 tb9Var) {
-        oec oecVar = new oec(tb9Var, getContext(), this.a, 0, true, new fw4((Object) this, (byte) 22), this.H0);
-        this.O1 = oecVar;
-        return oecVar;
+    public final tb9 B0(ub9 ub9Var) {
+        qec qecVar = new qec(ub9Var, getContext(), this.a, 0, true, new ew4((Object) this, (byte) 22), this.H0);
+        this.O1 = qecVar;
+        return qecVar;
     }
 
     @Override // zy0
@@ -62,12 +62,12 @@ public class wo7 extends zy0 implements vsb {
     }
 
     public int T0() {
-        return ctb.v0(ctb.a7, this.H0);
+        return etb.v0(etb.a7, this.H0);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(ctb.a7));
+        hashSet.add(Integer.valueOf(etb.a7));
     }
 
     @Override // yx0, android.app.Dialog
@@ -90,7 +90,7 @@ public class wo7 extends zy0 implements vsb {
         gl.p3(this, 0, false, null);
     }
 
-    @Override // vsb
+    @Override // xsb
     public final void updateColors() {
         int T0 = T0();
         this.Q1.setColor(T0);

@@ -1,15 +1,40 @@
 // default package
 
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class hza extends dza {
-    public final TL_stars.starGiftAttributePattern c;
+public final class hza extends eza {
+    public final boolean c;
+    public final ImageReceiver d;
 
-    public hza(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.a = stargiftattributepattern.name;
-        this.b = stargiftattributepattern.getRarityPermille();
-        this.c = stargiftattributepattern;
+    public hza(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        m4b.e1(imageReceiver, stargiftattributemodel.document, or7.p2);
+    }
+
+    @Override // eza
+    public final void a() {
+        if (this.c) {
+            this.d.K();
+        }
+    }
+
+    @Override // eza
+    public final boolean b() {
+        return this.d.y() != null;
+    }
+
+    public hza(ne0 ne0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = false;
+        this.d = ne0Var.getImageReceiver();
     }
 }

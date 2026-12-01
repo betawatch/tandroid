@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m22 implements lhc {
+public final /* synthetic */ class m22 implements ohc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ t22 b;
     public final /* synthetic */ fg7 c;
@@ -19,7 +19,7 @@ public final /* synthetic */ class m22 implements lhc {
         this.d = i;
     }
 
-    @Override // lhc
+    @Override // ohc
     public final void a(Object obj, Object obj2) {
         TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
         TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2;
@@ -54,7 +54,7 @@ public final /* synthetic */ class m22 implements lhc {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = bgc.h(i).e();
+                                long e = dgc.h(i).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -64,10 +64,10 @@ public final /* synthetic */ class m22 implements lhc {
                                 tL_messageMediaDocument.flags |= 3;
                                 tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
                                 tL_message.flags |= 768;
-                                jr6 jr6Var = new jr6();
-                                a87 a87Var = new a87(i, tL_message, false, true);
-                                jr6Var.e = a87Var;
-                                TLRPC.Document F0 = a87Var.F0();
+                                ir6 ir6Var = new ir6();
+                                z77 z77Var = new z77(i, tL_message, false, true);
+                                ir6Var.e = z77Var;
+                                TLRPC.Document F0 = z77Var.F0();
                                 if (F0 != null) {
                                     int i4 = 0;
                                     while (true) {
@@ -80,10 +80,10 @@ public final /* synthetic */ class m22 implements lhc {
                                         }
                                     }
                                     if (tL_documentAttributeAudio != null) {
-                                        jr6Var.a = tL_documentAttributeAudio.performer;
-                                        jr6Var.b = tL_documentAttributeAudio.title;
-                                        jr6Var.c = (int) tL_documentAttributeAudio.duration;
-                                        t22Var.b0.add(jr6Var);
+                                        ir6Var.a = tL_documentAttributeAudio.performer;
+                                        ir6Var.b = tL_documentAttributeAudio.title;
+                                        ir6Var.c = (int) tL_documentAttributeAudio.duration;
+                                        t22Var.b0.add(ir6Var);
                                     }
                                 }
                             }
@@ -109,10 +109,10 @@ public final /* synthetic */ class m22 implements lhc {
                     while (i5 < size2) {
                         TLRPC.Message message = arrayList3.get(i5);
                         i5++;
-                        jr6 jr6Var2 = new jr6();
-                        a87 a87Var2 = new a87(i, message, false, true);
-                        jr6Var2.e = a87Var2;
-                        TLRPC.Document F02 = a87Var2.F0();
+                        ir6 ir6Var2 = new ir6();
+                        z77 z77Var2 = new z77(i, message, false, true);
+                        ir6Var2.e = z77Var2;
+                        TLRPC.Document F02 = z77Var2.F0();
                         if (F02 != null) {
                             int i6 = 0;
                             while (true) {
@@ -125,10 +125,10 @@ public final /* synthetic */ class m22 implements lhc {
                                 }
                             }
                             if (tL_documentAttributeAudio2 != null) {
-                                jr6Var2.a = tL_documentAttributeAudio2.performer;
-                                jr6Var2.b = tL_documentAttributeAudio2.title;
-                                jr6Var2.c = (int) tL_documentAttributeAudio2.duration;
-                                arrayList2.add(jr6Var2);
+                                ir6Var2.a = tL_documentAttributeAudio2.performer;
+                                ir6Var2.b = tL_documentAttributeAudio2.title;
+                                ir6Var2.c = (int) tL_documentAttributeAudio2.duration;
+                                arrayList2.add(ir6Var2);
                             }
                         }
                     }

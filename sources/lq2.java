@@ -5,7 +5,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class lq2 extends AbstractSet {
     public final /* synthetic */ byte a;
@@ -43,7 +43,7 @@ public final class lq2 extends AbstractSet {
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
                     int f = oq2Var.f(entry.getKey());
-                    if (f != -1 && p0f.a(oq2Var.l(f), entry.getValue())) {
+                    if (f != -1 && q0f.a(oq2Var.l(f), entry.getValue())) {
                         return true;
                     }
                 }
@@ -89,7 +89,7 @@ public final class lq2 extends AbstractSet {
                             Objects.requireNonNull(objArr);
                             Object[] objArr2 = oq2Var.e;
                             Objects.requireNonNull(objArr2);
-                            int c = a4e.c(key, value, e, obj2, iArr, objArr, objArr2);
+                            int c = b4e.c(key, value, e, obj2, iArr, objArr, objArr2);
                             if (c != -1) {
                                 oq2Var.h(c, e);
                                 oq2Var.h--;

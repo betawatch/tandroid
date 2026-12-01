@@ -4,7 +4,7 @@ import android.content.Intent;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class r12 implements f42 {
     public final /* synthetic */ j22 a;
@@ -14,7 +14,7 @@ public final class r12 implements f42 {
     }
 
     @Override // f42
-    public final void S() {
+    public final void T() {
         this.a.J0(true);
     }
 
@@ -31,16 +31,16 @@ public final class r12 implements f42 {
             ((f42) obj).k(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
             return;
         }
-        if (obj instanceof j58) {
-            j58 j58Var = (j58) obj;
+        if (obj instanceof l58) {
+            l58 l58Var = (l58) obj;
             ArrayList arrayList4 = new ArrayList();
             int size = arrayList.size();
             for (int i2 = 0; i2 < size; i2++) {
-                mca mcaVar = new mca();
-                mcaVar.c = (String) arrayList.get(i2);
-                arrayList4.add(mcaVar);
+                nca ncaVar = new nca();
+                ncaVar.c = (String) arrayList.get(i2);
+                arrayList4.add(ncaVar);
             }
-            j58Var.I1(arrayList4);
+            l58Var.J1(arrayList4);
         }
     }
 
@@ -55,8 +55,8 @@ public final class r12 implements f42 {
         e eVar = j22Var.k1;
         if (eVar instanceof ov1) {
             ((ov1) eVar).m(arrayList, z, i, j);
-        } else if (eVar instanceof j58) {
-            ((j58) eVar).I1(arrayList);
+        } else if (eVar instanceof l58) {
+            ((l58) eVar).J1(arrayList);
         }
     }
 
@@ -73,15 +73,15 @@ public final class r12 implements f42 {
             ((f42) obj).z();
             return;
         }
-        if (obj instanceof j58) {
-            j58 j58Var = (j58) obj;
+        if (obj instanceof l58) {
+            l58 l58Var = (l58) obj;
             try {
                 Intent intent = new Intent("android.intent.action.GET_CONTENT");
                 intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
                 intent.setType("*/*");
-                j58Var.startActivityForResult(intent, 21);
+                l58Var.startActivityForResult(intent, 21);
             } catch (Exception e) {
-                ae4.g(e, true);
+                zd4.g(e, true);
             }
         }
     }

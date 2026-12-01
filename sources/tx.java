@@ -6,7 +6,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class tx extends MediaCodec.Callback {
     public final HandlerThread b;
@@ -18,7 +18,7 @@ public final class tx extends MediaCodec.Callback {
     public long l;
     public boolean m;
     public IllegalStateException n;
-    public fo3 o;
+    public eo3 o;
     public final Object a = new Object();
     public final on d = new on((byte) 1);
     public final on e = new on((byte) 1);
@@ -83,19 +83,19 @@ public final class tx extends MediaCodec.Callback {
 
     @Override // android.media.MediaCodec.Callback
     public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        d84 d84Var;
+        c84 c84Var;
         synchronized (this.a) {
             this.d.a(i);
-            fo3 fo3Var = this.o;
-            if (fo3Var != null && (d84Var = ((wp6) fo3Var.b).Y) != null) {
-                d84Var.a();
+            eo3 eo3Var = this.o;
+            if (eo3Var != null && (c84Var = ((vp6) eo3Var.b).Y) != null) {
+                c84Var.a();
             }
         }
     }
 
     @Override // android.media.MediaCodec.Callback
     public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        d84 d84Var;
+        c84 c84Var;
         synchronized (this.a) {
             MediaFormat mediaFormat = this.i;
             if (mediaFormat != null) {
@@ -105,9 +105,9 @@ public final class tx extends MediaCodec.Callback {
             }
             this.e.a(i);
             this.f.add(bufferInfo);
-            fo3 fo3Var = this.o;
-            if (fo3Var != null && (d84Var = ((wp6) fo3Var.b).Y) != null) {
-                d84Var.a();
+            eo3 eo3Var = this.o;
+            if (eo3Var != null && (c84Var = ((vp6) eo3Var.b).Y) != null) {
+                c84Var.a();
             }
         }
     }

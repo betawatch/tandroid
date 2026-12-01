@@ -2,9 +2,9 @@
 
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class st extends lzd {
+public final class st extends mzd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,16 +13,16 @@ public final class st extends lzd {
         this.b = obj;
     }
 
-    @Override // lzd, tx0
+    @Override // mzd, tx0
     public final void a() {
         switch (this.a) {
             case 3:
-                ((ija) this.b).P1 = true;
+                ((jja) this.b).P1 = true;
                 break;
         }
     }
 
-    @Override // lzd, tx0
+    @Override // mzd, tx0
     public final boolean b() {
         boolean z;
         byte b = this.a;
@@ -30,17 +30,17 @@ public final class st extends lzd {
         switch (b) {
             case 0:
                 o oVar = (o) obj;
-                erb erbVar = oVar.R0;
-                if (erbVar == null || !erbVar.w()) {
+                grb grbVar = oVar.R0;
+                if (grbVar == null || !grbVar.w()) {
                     return true;
                 }
                 oVar.R0.e(false);
                 return false;
             case 1:
-                z = ((u75) obj).m;
+                z = ((t75) obj).m;
                 break;
             case 2:
-                z = ((l85) obj).d;
+                z = ((k85) obj).d;
                 break;
             default:
                 return super.b();

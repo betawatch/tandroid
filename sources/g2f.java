@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class g2f extends i1f {
-    @Override // i1f
-    public final void a(wxe wxeVar, wxe wxeVar2, long j) {
-        tze tzeVar = (tze) raf.l(wxeVar, j);
-        tze tzeVar2 = (tze) raf.l(wxeVar2, j);
-        int size = tzeVar.size();
-        int size2 = tzeVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!tzeVar.zza()) {
-                tzeVar = tzeVar.zza(size2 + size);
-            }
-            tzeVar.addAll(tzeVar2);
-        }
-        if (size > 0) {
-            tzeVar2 = tzeVar;
-        }
-        raf.d(j, wxeVar, tzeVar2);
+public final class g2f implements hv7 {
+    public static final g2f a = new g2f();
+
+    static {
+        psb.z(psb.q(rsd.class, new lqd(1)));
     }
 
-    @Override // i1f
-    public final void b(long j, Object obj) {
-        ((tze) raf.l(obj, j)).zzb();
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

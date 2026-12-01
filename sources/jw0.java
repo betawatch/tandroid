@@ -2,9 +2,9 @@
 
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jw0 implements ura {
+public final /* synthetic */ class jw0 implements vra {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,10 +13,10 @@ public final /* synthetic */ class jw0 implements ura {
         this.b = obj;
     }
 
-    @Override // ura
-    public final void L(int i, boolean z) {
-        mk6 mk6Var;
-        u28 u28Var;
+    @Override // vra
+    public final void M(int i, boolean z) {
+        lk6 lk6Var;
+        v28 v28Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -28,31 +28,31 @@ public final /* synthetic */ class jw0 implements ura {
                 }
                 break;
             case 1:
-                yk6 yk6Var = (yk6) obj;
-                if (i > gl.M(20.0f) && yk6Var.r1()) {
-                    gl.u1(yk6Var.fragmentView);
+                xk6 xk6Var = (xk6) obj;
+                if (i > gl.M(20.0f) && xk6Var.s1()) {
+                    gl.u1(xk6Var.fragmentView);
                 }
-                if (i <= gl.M(20.0f) && (mk6Var = yk6Var.U) != null) {
-                    mk6Var.run();
-                    yk6Var.U = null;
+                if (i <= gl.M(20.0f) && (lk6Var = xk6Var.U) != null) {
+                    lk6Var.run();
+                    xk6Var.U = null;
                     break;
                 }
                 break;
             case 2:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= gl.M(20.0f) && (u28Var = passcodeActivity.U) != null) {
-                    u28Var.run();
+                if (i >= gl.M(20.0f) && (v28Var = passcodeActivity.U) != null) {
+                    v28Var.run();
                     passcodeActivity.U = null;
                     break;
                 }
                 break;
             default:
-                j0d j0dVar = (j0d) obj;
+                k0d k0dVar = (k0d) obj;
                 if (i <= gl.M(20.0f)) {
                     i = 0;
                 }
-                j0dVar.n = i;
-                j0dVar.onInsets(j0dVar.r, j0dVar.s, j0dVar.w, j0dVar.x);
+                k0dVar.n = i;
+                k0dVar.onInsets(k0dVar.r, k0dVar.s, k0dVar.w, k0dVar.x);
                 break;
         }
     }

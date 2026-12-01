@@ -10,17 +10,17 @@ import android.view.Window;
 import android.window.OnBackInvokedDispatcher;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public class ur2 extends Dialog implements l66, oy9 {
-    public n66 a;
+public class ur2 extends Dialog implements k66, py9 {
+    public m66 a;
     public final px b;
-    public final cw7 c;
+    public final dw7 c;
 
     public ur2(Context context, int i) {
         super(context, i);
         this.b = new px(this);
-        this.c = new cw7(new od2(this, (byte) 13));
+        this.c = new dw7(new od2(this, (byte) 13));
     }
 
     public static final void b(ur2 ur2Var) {
@@ -52,20 +52,20 @@ public class ur2 extends Dialog implements l66, oy9 {
         super.addContentView(view, layoutParams);
     }
 
-    @Override // oy9
+    @Override // py9
     public final no g() {
         return (no) this.b.d;
     }
 
-    @Override // l66
-    public final n66 m() {
-        n66 n66Var = this.a;
-        if (n66Var != null) {
-            return n66Var;
+    @Override // k66
+    public final m66 m() {
+        m66 m66Var = this.a;
+        if (m66Var != null) {
+            return m66Var;
         }
-        n66 n66Var2 = new n66(this);
-        this.a = n66Var2;
-        return n66Var2;
+        m66 m66Var2 = new m66(this);
+        this.a = m66Var2;
+        return m66Var2;
     }
 
     @Override // android.app.Dialog
@@ -79,18 +79,18 @@ public class ur2 extends Dialog implements l66, oy9 {
         if (Build.VERSION.SDK_INT >= 33) {
             OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
             onBackInvokedDispatcher.getClass();
-            cw7 cw7Var = this.c;
-            cw7Var.getClass();
-            cw7Var.e = onBackInvokedDispatcher;
-            cw7Var.b(cw7Var.g);
+            dw7 dw7Var = this.c;
+            dw7Var.getClass();
+            dw7Var.e = onBackInvokedDispatcher;
+            dw7Var.b(dw7Var.g);
         }
         this.b.g(bundle);
-        n66 n66Var = this.a;
-        if (n66Var == null) {
-            n66Var = new n66(this);
-            this.a = n66Var;
+        m66 m66Var = this.a;
+        if (m66Var == null) {
+            m66Var = new m66(this);
+            this.a = m66Var;
         }
-        n66Var.e(b66.ON_CREATE);
+        m66Var.e(a66.ON_CREATE);
     }
 
     @Override // android.app.Dialog
@@ -104,22 +104,22 @@ public class ur2 extends Dialog implements l66, oy9 {
     @Override // android.app.Dialog
     public final void onStart() {
         super.onStart();
-        n66 n66Var = this.a;
-        if (n66Var == null) {
-            n66Var = new n66(this);
-            this.a = n66Var;
+        m66 m66Var = this.a;
+        if (m66Var == null) {
+            m66Var = new m66(this);
+            this.a = m66Var;
         }
-        n66Var.e(b66.ON_RESUME);
+        m66Var.e(a66.ON_RESUME);
     }
 
     @Override // android.app.Dialog
     public void onStop() {
-        n66 n66Var = this.a;
-        if (n66Var == null) {
-            n66Var = new n66(this);
-            this.a = n66Var;
+        m66 m66Var = this.a;
+        if (m66Var == null) {
+            m66Var = new m66(this);
+            this.a = m66Var;
         }
-        n66Var.e(b66.ON_DESTROY);
+        m66Var.e(a66.ON_DESTROY);
         this.a = null;
         super.onStop();
     }

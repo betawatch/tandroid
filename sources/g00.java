@@ -12,9 +12,9 @@ import android.view.View;
 import java.util.List;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class g00 implements t57 {
+public final class g00 implements s57 {
     public boolean a;
     public final Object b;
     public final Object c;
@@ -33,41 +33,41 @@ public final class g00 implements t57 {
         this.c = m0Var;
         this.w = a00Var;
         this.s = audioDeviceInfo;
-        Handler handler = new Handler(jhc.z(), null);
+        Handler handler = new Handler(mhc.z(), null);
         this.d = handler;
         this.e = new e00(this);
         this.f = new zj(this, (byte) 2);
-        ce9 ce9Var = d00.e;
+        de9 de9Var = d00.e;
         String str = Build.MANUFACTURER;
         Uri uriFor = (str.equals("Amazon") || str.equals("Xiaomi")) ? Settings.Global.getUriFor("external_surround_sound_enabled") : null;
         this.h = uriFor != null ? new f00(this, handler, applicationContext.getContentResolver(), uriFor) : null;
     }
 
-    @Override // t57
+    @Override // s57
     public final boolean a() {
         return false;
     }
 
-    @Override // t57
-    public final void b(tqa tqaVar, r7 r7Var) {
-        boolean z = tqaVar != null;
+    @Override // s57
+    public final void b(uqa uqaVar, r7 r7Var) {
+        boolean z = uqaVar != null;
         this.a = z;
         ((es1) this.b).setCenterMenuVisible(z);
         ((ks1) this.c).E(this.a);
     }
 
-    @Override // t57
+    @Override // s57
     public final boolean c(r7 r7Var, RectF rectF) {
         ((ks1) this.c).G(rectF);
         return true;
     }
 
-    @Override // t57
+    @Override // s57
     public final boolean d() {
         return true;
     }
 
-    @Override // t57
+    @Override // s57
     public final boolean e(r7 r7Var) {
         return false;
     }
@@ -75,126 +75,126 @@ public final class g00 implements t57 {
     public final void f(int i, String str, boolean z, Runnable runnable) {
         int i2;
         int i3;
-        a8 a8Var = new a8(0, (ysb) this.r, ((es1) this.b).getContext(), false, false);
+        a8 a8Var = new a8(0, (atb) this.r, ((es1) this.b).getContext(), false, false);
         a8Var.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
         a8Var.setMinimumWidth(gl.M(232.0f));
         a8Var.j(str, i, null);
         if (z) {
-            i3 = ctb.p7;
+            i3 = etb.p7;
             i2 = i3;
         } else {
-            i2 = ctb.E8;
-            i3 = ctb.F8;
+            i2 = etb.E8;
+            i3 = etb.F8;
         }
         a8Var.c(i2, i3);
-        a8Var.h(0.12f, z ? ctb.p7 : ctb.E8);
+        a8Var.h(0.12f, z ? etb.p7 : etb.E8);
         a8Var.setOnClickListener(new fc1((Object) this, (Object) runnable, (byte) 2));
-        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(a8Var, uxe.o(-1, 48));
+        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(a8Var, vxe.o(-1, 48));
     }
 
-    @Override // t57
+    @Override // s57
     public final boolean g() {
         return true;
     }
 
-    @Override // t57
+    @Override // s57
     public final int getButtonsGlassBackgroundColor() {
         return ((yq1) this.n).K1();
     }
 
-    @Override // t57
+    @Override // s57
     public final ml0 getButtonsGlassColorProvider() {
         return (yq1) this.n;
     }
 
-    @Override // t57
+    @Override // s57
     public final int getMenuAnchorTint() {
         return 0;
     }
 
-    @Override // t57
+    @Override // s57
     public final int getMenuDimAlpha() {
         return -1;
     }
 
-    @Override // t57
+    @Override // s57
     public final int getMenuExtraBelow() {
         return 0;
     }
 
-    @Override // t57
+    @Override // s57
     public final ml0 getMenuGlassColorProvider() {
         return (ml0) this.h;
     }
 
-    @Override // t57
+    @Override // s57
     public final View getMenuHostView() {
         return ((ks1) this.c).a.U;
     }
 
-    @Override // t57
+    @Override // s57
     public final int getMenuMaxHeight() {
         return 0;
     }
 
-    @Override // t57
-    public final ysb getMenuResourcesProvider() {
-        return (ysb) this.r;
+    @Override // s57
+    public final atb getMenuResourcesProvider() {
+        return (atb) this.r;
     }
 
-    @Override // t57
+    @Override // s57
     public final int getMenuRise() {
         return 0;
     }
 
-    @Override // t57
+    @Override // s57
     public final View getMenuView() {
         return ((es1) this.b).getContainer();
     }
 
-    @Override // t57
-    public final tqa getOpenMenuOverlay() {
+    @Override // s57
+    public final uqa getOpenMenuOverlay() {
         if (this.a) {
-            return (tqa) this.d;
+            return (uqa) this.d;
         }
         return null;
     }
 
-    @Override // t57
+    @Override // s57
     public final boolean h() {
         return false;
     }
 
-    @Override // t57
+    @Override // s57
     public final boolean i() {
         return true;
     }
 
-    @Override // t57
+    @Override // s57
     public final boolean j(r7 r7Var) {
         return true;
     }
 
-    @Override // t57
-    public final ul0 k(tqa tqaVar) {
-        ul0 c = ((wl0) this.e).c(tqaVar, null, false);
+    @Override // s57
+    public final ul0 k(uqa uqaVar) {
+        ul0 c = ((wl0) this.e).c(uqaVar, null, false);
         c.q((ml0) this.h);
-        yo8.r(c, gl.M(22.0f), 6.0f);
+        zo8.r(c, gl.M(22.0f), 6.0f);
         return c;
     }
 
-    @Override // t57
+    @Override // s57
     public final boolean l() {
         return false;
     }
 
     public final List m() {
-        lta ltaVar;
-        if (Build.VERSION.SDK_INT >= 32 && (ltaVar = (lta) this.n) != null) {
-            return ltaVar.b();
+        mta mtaVar;
+        if (Build.VERSION.SDK_INT >= 32 && (mtaVar = (mta) this.n) != null) {
+            return mtaVar.b();
         }
-        nr5 nr5Var = pr5.b;
-        return ce9.e;
+        mr5 mr5Var = or5.b;
+        return de9.e;
     }
 
     public final void n(d00 d00Var) {
@@ -220,27 +220,27 @@ public final class g00 implements t57 {
         Context context = (Context) this.b;
         a00 a00Var = (a00) this.w;
         AudioDeviceInfo audioDeviceInfo = (AudioDeviceInfo) this.s;
-        ce9 ce9Var = d00.e;
+        de9 de9Var = d00.e;
         n(d00.b(context, context.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), a00Var, audioDeviceInfo, m));
     }
 
-    @Override // t57
+    @Override // s57
     public final void setMenuGlassFrostedProgress(float f) {
-        f25 f25Var = (f25) this.f;
-        if (f25Var != null) {
-            f25Var.k(f);
+        e25 e25Var = (e25) this.f;
+        if (e25Var != null) {
+            e25Var.k(f);
         }
     }
 
-    public g00(es1 es1Var, ks1 ks1Var, tqa tqaVar, wl0 wl0Var, f25 f25Var, ml0 ml0Var, yq1 yq1Var, ysb ysbVar) {
+    public g00(es1 es1Var, ks1 ks1Var, uqa uqaVar, wl0 wl0Var, e25 e25Var, ml0 ml0Var, yq1 yq1Var, atb atbVar) {
         this.b = es1Var;
         this.c = ks1Var;
-        this.d = tqaVar;
+        this.d = uqaVar;
         this.e = wl0Var;
-        this.f = f25Var;
+        this.f = e25Var;
         this.h = ml0Var;
         this.n = yq1Var;
-        this.r = ysbVar;
-        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(es1Var.getContext(), ysbVar);
+        this.r = atbVar;
+        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(es1Var.getContext(), atbVar);
     }
 }

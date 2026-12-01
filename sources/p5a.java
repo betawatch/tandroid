@@ -1,25 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class p5a extends sp8 {
-    public final /* synthetic */ q5a N;
+public final class p5a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r5a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p5a(q5a q5aVar, Context context) {
-        super(2, null, context);
-        this.N = q5aVar;
+    public /* synthetic */ p5a(r5a r5aVar, byte b) {
+        this.a = b;
+        this.b = r5aVar;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        q5a q5aVar = this.N;
-        if (q5aVar.getParent() instanceof View) {
-            ((View) q5aVar.getParent()).invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        r5a r5aVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                r5aVar.J = null;
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                r5aVar.J = null;
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                r5aVar.O = 0.0f;
+                r5aVar.J = null;
+                r5aVar.N = false;
+                r5aVar.d(true, false);
+                break;
         }
     }
 }

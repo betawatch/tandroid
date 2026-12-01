@@ -1,24 +1,561 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class pe9 extends c4 {
-    public static final Parcelable.Creator<pe9> CREATOR = new q07((byte) 17);
-    public final Bundle a;
-    public os b;
+public final class pe9 {
+    public static final oh6 k = new oh6("RemoteMediaClient", null);
+    public final kjd c;
+    public final is9 d;
+    public final fx6 e;
+    public lpd f;
+    public TaskCompletionSource g;
+    public final CopyOnWriteArrayList h = new CopyOnWriteArrayList();
+    public final CopyOnWriteArrayList i = new CopyOnWriteArrayList();
+    public final ConcurrentHashMap j = new ConcurrentHashMap();
+    public final Object a = new Object();
+    public final vd9 b = new vd9(Looper.getMainLooper(), (byte) 3);
 
-    public pe9(Bundle bundle) {
-        this.a = bundle;
+    static {
+        String str = kjd.v;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.b(parcel, 2, this.a);
-        x3f.s(parcel, r);
+    public pe9(kjd kjdVar) {
+        is9 is9Var = new is9(this);
+        this.d = is9Var;
+        this.c = kjdVar;
+        kjdVar.h = new bc9((Object) this, (byte) 27);
+        kjdVar.c = is9Var;
+        this.e = new fx6(this);
+    }
+
+    public static e7b t() {
+        e7b e7bVar = new e7b(null, (byte) 1);
+        e7bVar.a(new ind(new Status(17, null, null, null), (byte) 0));
+        return e7bVar;
+    }
+
+    public static final void x(znd zndVar) {
+        try {
+            zndVar.p();
+        } catch (IllegalArgumentException e) {
+            throw e;
+        } catch (Throwable unused) {
+            zndVar.a(new ind(new Status(2100, null, null, null), (byte) 1));
+        }
+    }
+
+    public final long a() {
+        long o;
+        synchronized (this.a) {
+            x1f.e("Must be called from the main thread.");
+            o = this.c.o();
+        }
+        return o;
+    }
+
+    public final int b() {
+        int i;
+        synchronized (this.a) {
+            x1f.e("Must be called from the main thread.");
+            m37 e = e();
+            i = e != null ? e.f : 0;
+        }
+        return i;
+    }
+
+    public final ix6 c() {
+        x1f.e("Must be called from the main thread.");
+        m37 e = e();
+        if (e == null) {
+            return null;
+        }
+        Integer num = (Integer) e.O.get(e.x);
+        if (num == null) {
+            return null;
+        }
+        return (ix6) e.H.get(num.intValue());
+    }
+
+    public final MediaInfo d() {
+        MediaInfo mediaInfo;
+        synchronized (this.a) {
+            x1f.e("Must be called from the main thread.");
+            m37 m37Var = this.c.f;
+            mediaInfo = m37Var == null ? null : m37Var.a;
+        }
+        return mediaInfo;
+    }
+
+    public final m37 e() {
+        m37 m37Var;
+        synchronized (this.a) {
+            x1f.e("Must be called from the main thread.");
+            m37Var = this.c.f;
+        }
+        return m37Var;
+    }
+
+    public final int f() {
+        int i;
+        synchronized (this.a) {
+            x1f.e("Must be called from the main thread.");
+            m37 e = e();
+            i = e != null ? e.e : 1;
+        }
+        return i;
+    }
+
+    public final long g() {
+        long j;
+        synchronized (this.a) {
+            x1f.e("Must be called from the main thread.");
+            m37 m37Var = this.c.f;
+            MediaInfo mediaInfo = m37Var == null ? null : m37Var.a;
+            j = mediaInfo != null ? mediaInfo.e : 0L;
+        }
+        return j;
+    }
+
+    public final boolean h() {
+        x1f.e("Must be called from the main thread.");
+        if (i()) {
+            return true;
+        }
+        x1f.e("Must be called from the main thread.");
+        m37 e = e();
+        return (e != null && e.e == 5) || m() || l() || k();
+    }
+
+    public final boolean i() {
+        x1f.e("Must be called from the main thread.");
+        m37 e = e();
+        return e != null && e.e == 4;
+    }
+
+    public final boolean j() {
+        x1f.e("Must be called from the main thread.");
+        MediaInfo d = d();
+        return d != null && d.b == 2;
+    }
+
+    public final boolean k() {
+        x1f.e("Must be called from the main thread.");
+        m37 e = e();
+        return (e == null || e.x == 0) ? false : true;
+    }
+
+    public final boolean l() {
+        x1f.e("Must be called from the main thread.");
+        m37 e = e();
+        if (e == null) {
+            return false;
+        }
+        if (e.e != 3) {
+            return j() && b() == 2;
+        }
+        return true;
+    }
+
+    public final boolean m() {
+        x1f.e("Must be called from the main thread.");
+        m37 e = e();
+        return e != null && e.e == 2;
+    }
+
+    public final boolean n() {
+        x1f.e("Must be called from the main thread.");
+        m37 e = e();
+        return e != null && e.I;
+    }
+
+    public final void o(String str) {
+        char c;
+        int i;
+        m37 m37Var;
+        int[] j;
+        kjd kjdVar = this.c;
+        gkd gkdVar = kjdVar.o;
+        gkd gkdVar2 = kjdVar.n;
+        gkd gkdVar3 = kjdVar.j;
+        List list = kjdVar.d;
+        oh6 oh6Var = kjdVar.a;
+        oh6Var.b("message received: %s", str);
+        String str2 = oh6Var.a;
+        try {
+            JSONObject jSONObject = new JSONObject(str);
+            String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
+            long optLong = jSONObject.optLong("requestId", -1L);
+            c = 1;
+            try {
+                switch (string.hashCode()) {
+                    case -1830647528:
+                        if (string.equals("LOAD_CANCELLED")) {
+                            gkdVar3.b(optLong, 2101, kjd.c(jSONObject));
+                            return;
+                        }
+                        return;
+                    case -1790231854:
+                        if (string.equals("QUEUE_ITEMS")) {
+                            kjdVar.s.b(optLong, 0, null);
+                            kjdVar.e("QUEUE_ITEMS", jSONObject);
+                            if (kjdVar.h != null) {
+                                JSONArray jSONArray = jSONObject.getJSONArray("items");
+                                ix6[] ix6VarArr = new ix6[jSONArray.length()];
+                                for (int i2 = 0; i2 < jSONArray.length(); i2++) {
+                                    ix6VarArr[i2] = new th4(jSONArray.getJSONObject(i2)).c();
+                                }
+                                Iterator it = ((pe9) kjdVar.h.b).i.iterator();
+                                while (it.hasNext()) {
+                                    ((oe9) it.next()).k(ix6VarArr);
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case -1125000185:
+                        if (string.equals("INVALID_REQUEST")) {
+                            Log.w(str2, oh6Var.d("received unexpected error: Invalid Request.", new Object[0]));
+                            Iterator it2 = list.iterator();
+                            while (it2.hasNext()) {
+                                ((gkd) it2.next()).b(optLong, 2001, kjd.c(jSONObject));
+                            }
+                            return;
+                        }
+                        return;
+                    case -262628938:
+                        if (string.equals("LOAD_FAILED")) {
+                            gkdVar3.b(optLong, 2100, kjd.c(jSONObject));
+                            return;
+                        }
+                        return;
+                    case 66247144:
+                        if (string.equals("ERROR")) {
+                            Iterator it3 = list.iterator();
+                            while (it3.hasNext()) {
+                                ((gkd) it3.next()).b(optLong, 2100, kjd.c(jSONObject));
+                            }
+                            if (kjdVar.h != null) {
+                                MediaError b = MediaError.b(jSONObject);
+                                Iterator it4 = ((pe9) kjdVar.h.b).i.iterator();
+                                while (it4.hasNext()) {
+                                    ((oe9) it4.next()).b(b);
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 154411710:
+                        if (string.equals("QUEUE_CHANGE")) {
+                            kjdVar.t.b(optLong, 0, null);
+                            kjdVar.e("QUEUE_CHANGE", jSONObject);
+                            if (kjdVar.h != null) {
+                                String string2 = jSONObject.getString("changeType");
+                                int[] j2 = kjd.j(jSONObject.getJSONArray("itemIds"));
+                                int optInt = jSONObject.optInt("insertBefore", 0);
+                                if (j2 != null) {
+                                    switch (string2.hashCode()) {
+                                        case -2130463047:
+                                            if (string2.equals("INSERT")) {
+                                                Iterator it5 = ((pe9) kjdVar.h.b).i.iterator();
+                                                while (it5.hasNext()) {
+                                                    ((oe9) it5.next()).j(j2, optInt);
+                                                }
+                                                return;
+                                            }
+                                            return;
+                                        case -1881281404:
+                                            if (string2.equals("REMOVE")) {
+                                                Iterator it6 = ((pe9) kjdVar.h.b).i.iterator();
+                                                while (it6.hasNext()) {
+                                                    ((oe9) it6.next()).l(j2);
+                                                }
+                                                return;
+                                            }
+                                            return;
+                                        case -1785516855:
+                                            if (string2.equals("UPDATE")) {
+                                                int[] j3 = kjd.j(jSONObject.getJSONArray("itemIds"));
+                                                x1f.i(j3, "A list of item IDs is expected in a QUEUE UPDATE message.");
+                                                JSONArray optJSONArray = jSONObject.optJSONArray("reorderItemIds");
+                                                if (optJSONArray == null) {
+                                                    Iterator it7 = ((pe9) kjdVar.h.b).i.iterator();
+                                                    while (it7.hasNext()) {
+                                                        ((oe9) it7.next()).i(j3);
+                                                    }
+                                                    return;
+                                                }
+                                                ArrayList c2 = ee1.c(j3);
+                                                int optInt2 = jSONObject.optInt("insertBefore", 0);
+                                                int[] j4 = kjd.j(optJSONArray);
+                                                x1f.h(j4);
+                                                ArrayList c3 = ee1.c(j4);
+                                                Iterator it8 = ((pe9) kjdVar.h.b).i.iterator();
+                                                while (it8.hasNext()) {
+                                                    ((oe9) it8.next()).m(c2, c3, optInt2);
+                                                }
+                                                return;
+                                            }
+                                            return;
+                                        case 1122976047:
+                                            if (string2.equals("ITEMS_CHANGE")) {
+                                                Iterator it9 = ((pe9) kjdVar.h.b).i.iterator();
+                                                while (it9.hasNext()) {
+                                                    ((oe9) it9.next()).n(j2);
+                                                }
+                                                return;
+                                            }
+                                            return;
+                                        default:
+                                            return;
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    case 431600379:
+                        if (string.equals("INVALID_PLAYER_STATE")) {
+                            Log.w(str2, oh6Var.d("received unexpected error: Invalid Player State.", new Object[0]));
+                            Iterator it10 = list.iterator();
+                            while (it10.hasNext()) {
+                                ((gkd) it10.next()).b(optLong, 2100, kjd.c(jSONObject));
+                            }
+                            return;
+                        }
+                        return;
+                    case 823510221:
+                        if (string.equals("MEDIA_STATUS")) {
+                            JSONArray jSONArray2 = jSONObject.getJSONArray("status");
+                            if (jSONArray2.length() > 0) {
+                                JSONObject jSONObject2 = jSONArray2.getJSONObject(0);
+                                boolean c4 = gkdVar3.c(optLong);
+                                int i3 = ((!gkdVar2.d() || gkdVar2.c(optLong)) && (!gkdVar.d() || gkdVar.c(optLong))) ? 0 : 1;
+                                if (c4 || (m37Var = kjdVar.f) == null) {
+                                    m37 m37Var2 = new m37(null, 0L, 0, 0.0d, 0, 0, 0L, 0L, 0.0d, false, null, 0, 0, null, 0, null, false, null, null, null, null);
+                                    m37Var2.b(jSONObject2, 0);
+                                    kjdVar.f = m37Var2;
+                                    kjdVar.e = SystemClock.elapsedRealtime();
+                                    i = or7.K1;
+                                } else {
+                                    i = m37Var.b(jSONObject2, i3);
+                                }
+                                if ((i & 1) != 0) {
+                                    kjdVar.e = SystemClock.elapsedRealtime();
+                                    kjdVar.i = -1;
+                                    kjdVar.i();
+                                }
+                                if ((i & 2) != 0) {
+                                    kjdVar.e = SystemClock.elapsedRealtime();
+                                    kjdVar.i();
+                                }
+                                if ((i & 128) != 0) {
+                                    kjdVar.e = SystemClock.elapsedRealtime();
+                                }
+                                if ((i & 4) != 0) {
+                                    kjdVar.f();
+                                }
+                                if ((i & 8) != 0) {
+                                    kjdVar.h();
+                                }
+                                if ((i & 16) != 0) {
+                                    kjdVar.g();
+                                }
+                                if ((i & 32) != 0) {
+                                    kjdVar.e = SystemClock.elapsedRealtime();
+                                    bc9 bc9Var = kjdVar.h;
+                                    if (bc9Var != null) {
+                                        pe9 pe9Var = (pe9) bc9Var.b;
+                                        Iterator it11 = pe9Var.h.iterator();
+                                        if (it11.hasNext()) {
+                                            throw rw6.l(it11);
+                                        }
+                                        Iterator it12 = pe9Var.i.iterator();
+                                        while (it12.hasNext()) {
+                                            ((oe9) it12.next()).a();
+                                        }
+                                    }
+                                }
+                                if ((i & 64) != 0) {
+                                    kjdVar.e = SystemClock.elapsedRealtime();
+                                    kjdVar.i();
+                                }
+                            } else {
+                                kjdVar.f = null;
+                                kjdVar.i();
+                                kjdVar.f();
+                                kjdVar.h();
+                                kjdVar.g();
+                            }
+                            Iterator it13 = list.iterator();
+                            while (it13.hasNext()) {
+                                ((gkd) it13.next()).b(optLong, 0, null);
+                            }
+                            return;
+                        }
+                        return;
+                    case 2107149050:
+                        if (string.equals("QUEUE_ITEM_IDS")) {
+                            kjdVar.r.b(optLong, 0, null);
+                            kjdVar.e("QUEUE_ITEM_IDS", jSONObject);
+                            if (kjdVar.h == null || (j = kjd.j(jSONObject.getJSONArray("itemIds"))) == null) {
+                                return;
+                            }
+                            Iterator it14 = ((pe9) kjdVar.h.b).i.iterator();
+                            while (it14.hasNext()) {
+                                ((oe9) it14.next()).i(j);
+                            }
+                            return;
+                        }
+                        return;
+                    default:
+                        return;
+                }
+            } catch (JSONException e) {
+                e = e;
+                Object[] objArr = new Object[2];
+                objArr[0] = e.getMessage();
+                objArr[c] = str;
+                Log.w(str2, oh6Var.d("Message is malformed (%s); ignoring: %s", objArr));
+            }
+        } catch (JSONException e2) {
+            e = e2;
+            c = 1;
+        }
+    }
+
+    public final void p(oe9 oe9Var) {
+        x1f.e("Must be called from the main thread.");
+        if (oe9Var != null) {
+            this.i.add(oe9Var);
+        }
+    }
+
+    public final BasePendingResult q(vz6 vz6Var) {
+        x1f.e("Must be called from the main thread.");
+        if (!w()) {
+            return t();
+        }
+        akd akdVar = new akd(this, vz6Var, (byte) 2);
+        x(akdVar);
+        return akdVar;
+    }
+
+    public final void r() {
+        x1f.e("Must be called from the main thread.");
+        int f = f();
+        if (f == 4 || f == 2) {
+            x1f.e("Must be called from the main thread.");
+            if (w()) {
+                x(new jgd(this, (byte) 5));
+                return;
+            } else {
+                t();
+                return;
+            }
+        }
+        x1f.e("Must be called from the main thread.");
+        if (w()) {
+            x(new jgd(this, (byte) 6));
+        } else {
+            t();
+        }
+    }
+
+    public final int s() {
+        ix6 c;
+        if (d() != null && h()) {
+            if (i()) {
+                return 6;
+            }
+            if (m()) {
+                return 3;
+            }
+            if (l()) {
+                return 2;
+            }
+            if (k() && (c = c()) != null && c.a != null) {
+                return 6;
+            }
+        }
+        return 0;
+    }
+
+    public final void u() {
+        lpd lpdVar = this.f;
+        if (lpdVar == null) {
+            return;
+        }
+        x1f.e("Must be called from the main thread.");
+        String str = this.c.b;
+        ee1.b(str);
+        synchronized (lpdVar.D) {
+            lpdVar.D.put(str, this);
+        }
+        apb b = bpb.b();
+        b.a = new kmd(lpdVar, str, this);
+        b.d = (char) 8413;
+        lpdVar.e(1, b.a());
+        x1f.e("Must be called from the main thread.");
+        if (w()) {
+            x(new jgd(this, (byte) 0));
+        } else {
+            t();
+        }
+    }
+
+    public final void v(lpd lpdVar) {
+        pe9 pe9Var;
+        lpd lpdVar2 = this.f;
+        if (lpdVar2 != lpdVar) {
+            if (lpdVar2 != null) {
+                this.c.m();
+                this.e.b();
+                x1f.e("Must be called from the main thread.");
+                String str = this.c.b;
+                if (TextUtils.isEmpty(str)) {
+                    te6.i("Channel namespace cannot be null or empty");
+                    return;
+                }
+                synchronized (lpdVar2.D) {
+                    pe9Var = (pe9) lpdVar2.D.remove(str);
+                }
+                apb b = bpb.b();
+                b.a = new kmd(lpdVar2, pe9Var, str);
+                b.d = (char) 8414;
+                lpdVar2.e(1, b.a());
+                this.d.b = null;
+                this.b.removeCallbacksAndMessages(null);
+            }
+            this.f = lpdVar;
+            if (lpdVar != null) {
+                this.d.b = lpdVar;
+            }
+        }
+    }
+
+    public final boolean w() {
+        return this.f != null;
     }
 }

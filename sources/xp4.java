@@ -1,50 +1,54 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class xp4 implements Callable {
+public final class xp4 implements su2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ xp4(String str, Context context, Object obj, int i, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = context;
-        this.e = obj;
-        this.d = i;
+    public /* synthetic */ xp4(pu2 pu2Var, qu2 qu2Var) {
+        this.a = (byte) 3;
+        this.b = qu2Var;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        byte b = this.a;
-        int i = this.d;
-        Object obj = this.e;
-        Context context = this.c;
-        String str = this.b;
-        switch (b) {
+    @Override // su2
+    public final void accept(Object obj) {
+        switch (this.a) {
             case 0:
-                Object[] objArr = {(up4) obj};
-                ArrayList arrayList = new ArrayList(1);
-                Object obj2 = objArr[0];
-                Objects.requireNonNull(obj2);
-                arrayList.add(obj2);
-                return aq4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
-            default:
-                try {
-                    return aq4.b(str, context, (List) obj, i);
-                } catch (Throwable unused) {
-                    return new zp4(-3);
+                yp4 yp4Var = (yp4) obj;
+                if (yp4Var == null) {
+                    yp4Var = new yp4(-3);
                 }
+                ((t07) this.b).O(yp4Var);
+                return;
+            case 1:
+                yp4 yp4Var2 = (yp4) obj;
+                synchronized (zp4.c) {
+                    vqa vqaVar = zp4.d;
+                    ArrayList arrayList = (ArrayList) vqaVar.get((String) this.b);
+                    if (arrayList == null) {
+                        return;
+                    }
+                    vqaVar.remove((String) this.b);
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ((su2) arrayList.get(i)).accept(yp4Var2);
+                    }
+                    return;
+                }
+            case 2:
+                ArrayList arrayList2 = new ArrayList();
+                ((mi0) ((ng0) this.b).b).f((ri0) obj, arrayList2);
+                return;
+            default:
+                ((qu2) this.b).d((ri0) obj);
+                return;
         }
+    }
+
+    public /* synthetic */ xp4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

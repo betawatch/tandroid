@@ -1,38 +1,27 @@
 // default package
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class yv7 implements OnBackAnimationCallback {
-    public final /* synthetic */ tt4 a;
-    public final /* synthetic */ tt4 b;
-    public final /* synthetic */ rt4 c;
-    public final /* synthetic */ rt4 d;
+public final class yv7 {
+    public static final yv7 a = new yv7();
 
-    public yv7(tt4 tt4Var, tt4 tt4Var2, rt4 rt4Var, rt4 rt4Var2) {
-        this.a = tt4Var;
-        this.b = tt4Var2;
-        this.c = rt4Var;
-        this.d = rt4Var2;
+    public final OnBackInvokedCallback a(qt4 qt4Var) {
+        qt4Var.getClass();
+        return new to(qt4Var, (byte) 1);
     }
 
-    public final void onBackCancelled() {
-        this.d.invoke();
+    public final void b(Object obj, int i, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
     }
 
-    public final void onBackInvoked() {
-        this.c.invoke();
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        backEvent.getClass();
-        this.b.invoke(new rd0(backEvent));
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        backEvent.getClass();
-        this.a.invoke(new rd0(backEvent));
+    public final void c(Object obj, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

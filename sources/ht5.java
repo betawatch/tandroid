@@ -2,48 +2,19 @@
 
 import android.content.ClipDescription;
 import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
-/* loaded from: classes.dex */
-public final class ht5 implements it5 {
-    public final InputContentInfo a;
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
+/* loaded from: classes2.dex */
+public interface ht5 {
+    Uri f();
 
-    public ht5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
-    }
+    ClipDescription getDescription();
 
-    @Override // it5
-    public final Uri g() {
-        return this.a.getContentUri();
-    }
+    void h();
 
-    @Override // it5
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
+    Uri i();
 
-    @Override // it5
-    public final void i() {
-        this.a.requestPermission();
-    }
+    Object k();
 
-    @Override // it5
-    public final Uri j() {
-        return this.a.getLinkUri();
-    }
-
-    @Override // it5
-    public final Object l() {
-        return this.a;
-    }
-
-    @Override // it5
-    public final void n() {
-        this.a.releasePermission();
-    }
-
-    public ht5(Object obj) {
-        this.a = (InputContentInfo) obj;
-    }
+    void n();
 }

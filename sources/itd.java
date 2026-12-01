@@ -1,83 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class itd {
-    public static final /* synthetic */ int a = 0;
+public final class itd implements hv7 {
+    public static final itd a = new itd();
 
     static {
-        int i = ntd.D;
+        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
     }
 
-    public static String a(Exception exc) {
-        if (exc == null) {
-            return null;
+    @Override // t44
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        try {
-            String simpleName = exc.getClass().getSimpleName();
-            String message = exc.getMessage();
-            if (message == null) {
-                message = "";
-            }
-            String str = simpleName + ":" + message;
-            int i = grd.a;
-            return str.length() > 40 ? str.substring(0, 40) : str;
-        } catch (Throwable th) {
-            grd.i("BillingLogger", "Unable to get truncated exception info", th);
-            return null;
-        }
-    }
-
-    public static nre b(int i, int i2, ri0 ri0Var, String str, mue mueVar) {
-        try {
-            use s = nte.s();
-            int i3 = ri0Var.a;
-            s.b();
-            nte.r((nte) s.b, i3);
-            String str2 = ri0Var.c;
-            s.b();
-            nte.o((nte) s.b, str2);
-            int i4 = ri0Var.b;
-            if (i4 != 0) {
-                s.b();
-                nte.p((nte) s.b, i4);
-            }
-            if (i != 0) {
-                s.b();
-                nte.q((nte) s.b, i);
-            }
-            if (str != null) {
-                s.b();
-                nte.n((nte) s.b, str);
-            }
-            bre u = nre.u();
-            u.c(s);
-            u.b();
-            nre.t((nre) u.b, i2);
-            if (!mueVar.equals(mue.b)) {
-                u.b();
-                nre.p((nre) u.b, mueVar);
-            }
-            return (nre) u.a();
-        } catch (Throwable th) {
-            grd.i("BillingLogger", "Unable to create logging payload", th);
-            return null;
-        }
-    }
-
-    public static nse c(int i, mue mueVar) {
-        try {
-            vre s = nse.s();
-            s.b();
-            nse.r((nse) s.b, i);
-            if (!mueVar.equals(mue.b)) {
-                s.b();
-                nse.o((nse) s.b, mueVar);
-            }
-            return (nse) s.a();
-        } catch (Exception e) {
-            grd.i("BillingLogger", "Unable to create logging payload", e);
-            return null;
-        }
+        throw null;
     }
 }

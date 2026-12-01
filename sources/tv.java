@@ -15,14 +15,14 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class tv extends FrameLayout implements bob, drb {
-    public final yl5 a;
+public final class tv extends FrameLayout implements cob, frb {
+    public final xl5 a;
     public final cx b;
     public final sv c;
     public aw d;
-    public final cob e;
+    public final dob e;
     public int f;
     public int h;
     public int n;
@@ -30,33 +30,33 @@ public final class tv extends FrameLayout implements bob, drb {
     public TL_iv.pageBlockTable s;
     public final rv w;
 
-    public tv(Activity activity, yl5 yl5Var, cx cxVar) {
+    public tv(Activity activity, xl5 xl5Var, cx cxVar) {
         super(activity);
         this.w = new rv(this, (byte) 0);
-        this.a = yl5Var;
+        this.a = xl5Var;
         this.b = cxVar;
-        sv svVar = new sv(this, activity, yl5Var);
+        sv svVar = new sv(this, activity, xl5Var);
         this.c = svVar;
         svVar.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
         svVar.setClipToPadding(false);
-        addView(svVar, uxe.c(-2.0f, -1));
-        cob cobVar = new cob(activity, this, ((o) yl5Var).Q0);
-        this.e = cobVar;
-        cobVar.setOrientation(0);
-        cobVar.setRowOrderPreserved(true);
-        svVar.addView(cobVar, new FrameLayout.LayoutParams(-2, -2));
+        addView(svVar, vxe.c(-2.0f, -1));
+        dob dobVar = new dob(activity, this, ((o) xl5Var).Q0);
+        this.e = dobVar;
+        dobVar.setOrientation(0);
+        dobVar.setRowOrderPreserved(true);
+        svVar.addView(dobVar, new FrameLayout.LayoutParams(-2, -2));
         setWillNotDraw(false);
     }
 
     public final void a() {
         int i = this.d == null ? 0 : 1;
-        cob cobVar = this.e;
-        int childCount = cobVar.getChildCount();
+        dob dobVar = this.e;
+        int childCount = dobVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
-            vnb e = cobVar.e(i2);
-            unb unbVar = e.b;
-            if (unbVar != null) {
-                unbVar.l((gl.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
+            wnb e = dobVar.e(i2);
+            vnb vnbVar = e.b;
+            if (vnbVar != null) {
+                vnbVar.l((gl.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
                 e.b.j(e.c() + this.h);
                 e.b.i(e.j + 10);
                 e.r = i;
@@ -65,8 +65,8 @@ public final class tv extends FrameLayout implements bob, drb {
         }
     }
 
-    @Override // bob
-    public final unb c(TL_iv.pageTableCell pagetablecell, int i) {
+    @Override // cob
+    public final vnb c(TL_iv.pageTableCell pagetablecell, int i) {
         if (pagetablecell == null) {
             return null;
         }
@@ -88,48 +88,48 @@ public final class tv extends FrameLayout implements bob, drb {
         return o.v1;
     }
 
-    @Override // bob
+    @Override // cob
     public Paint getHeaderPaint() {
         return o.w1;
     }
 
-    @Override // bob
+    @Override // cob
     public Paint getLinePaint() {
         return o.u1;
     }
 
-    @Override // bob
+    @Override // cob
     public Paint getStripPaint() {
         return o.x1;
     }
 
-    @Override // android.view.View, lrb
+    @Override // android.view.View, nrb
     public final void invalidate() {
         super.invalidate();
         this.e.invalidate();
     }
 
-    @Override // bob
-    public final void j(unb unbVar, int i) {
-        if (!(unbVar instanceof aw)) {
+    @Override // cob
+    public final void j(vnb vnbVar, int i) {
+        if (!(vnbVar instanceof aw)) {
             return;
         }
-        yl5 yl5Var = this.a;
-        if (yl5Var.F.isEmpty() || yl5Var.G == null) {
+        xl5 xl5Var = this.a;
+        if (xl5Var.F.isEmpty() || xl5Var.G == null) {
             return;
         }
-        aw awVar = (aw) unbVar;
+        aw awVar = (aw) vnbVar;
         String lowerCase = awVar.d.getText().toString().toLowerCase();
         int i2 = 0;
         while (true) {
-            int indexOf = lowerCase.indexOf(yl5Var.G, i2);
+            int indexOf = lowerCase.indexOf(xl5Var.G, i2);
             if (indexOf < 0) {
                 return;
             }
-            int length = yl5Var.G.length() + indexOf;
+            int length = xl5Var.G.length() + indexOf;
             if (indexOf == 0 || gl.J1(lowerCase.charAt(indexOf - 1))) {
                 HashMap hashMap = this.b.E;
-                String str = yl5Var.G + this.s + awVar.r + indexOf;
+                String str = xl5Var.G + this.s + awVar.r + indexOf;
                 StaticLayout staticLayout = awVar.d;
                 hashMap.put(str, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
             }
@@ -137,18 +137,18 @@ public final class tv extends FrameLayout implements bob, drb {
         }
     }
 
-    @Override // drb
+    @Override // frb
     public final void k(ArrayList arrayList) {
         aw awVar = this.d;
         if (awVar != null) {
             arrayList.add(awVar);
         }
-        cob cobVar = this.e;
-        int childCount = cobVar.getChildCount();
+        dob dobVar = this.e;
+        int childCount = dobVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            unb unbVar = cobVar.e(i).b;
-            if (unbVar != null) {
-                arrayList.add(unbVar);
+            vnb vnbVar = dobVar.e(i).b;
+            if (vnbVar != null) {
+                arrayList.add(vnbVar);
             }
         }
     }
@@ -160,12 +160,12 @@ public final class tv extends FrameLayout implements bob, drb {
         if (awVar != null) {
             awVar.k(this);
         }
-        cob cobVar = this.e;
-        int childCount = cobVar.getChildCount();
+        dob dobVar = this.e;
+        int childCount = dobVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            unb unbVar = cobVar.e(i).b;
-            if (unbVar != null) {
-                unbVar.k(this);
+            vnb vnbVar = dobVar.e(i).b;
+            if (vnbVar != null) {
+                vnbVar.k(this);
             }
         }
     }
@@ -177,12 +177,12 @@ public final class tv extends FrameLayout implements bob, drb {
         if (awVar != null) {
             awVar.h(this);
         }
-        cob cobVar = this.e;
-        int childCount = cobVar.getChildCount();
+        dob dobVar = this.e;
+        int childCount = dobVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            unb unbVar = cobVar.e(i).b;
-            if (unbVar != null) {
-                unbVar.h(this);
+            vnb vnbVar = dobVar.e(i).b;
+            if (vnbVar != null) {
+                vnbVar.h(this);
             }
         }
     }
@@ -193,22 +193,22 @@ public final class tv extends FrameLayout implements bob, drb {
             return;
         }
         aw awVar = this.d;
-        yl5 yl5Var = this.a;
+        xl5 xl5Var = this.a;
         if (awVar != null) {
             canvas.save();
             canvas.translate(this.n, 0.0f);
-            o.s(yl5Var, canvas, this, 0);
+            o.s(xl5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, yl5Var, this.s, getMeasuredHeight());
+        o.r(canvas, xl5Var, this.s, getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ve6.M0(2131754850, null));
+        StringBuilder sb = new StringBuilder(ue6.M0(2131754850, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -243,15 +243,15 @@ public final class tv extends FrameLayout implements bob, drb {
         TL_iv.pageBlockTable pageblocktable = this.s;
         if (pageblocktable != null) {
             int i5 = pageblocktable.level;
-            yl5 yl5Var = this.a;
+            xl5 xl5Var = this.a;
             if (i5 > 0) {
                 int M2 = gl.M(i5 * 14);
                 this.f = M2;
-                M = yo8.C(yl5Var, 18.0f, M2);
+                M = zo8.C(xl5Var, 18.0f, M2);
                 this.n = M;
             } else {
                 this.f = 0;
-                yl5Var.getClass();
+                xl5Var.getClass();
                 this.n = gl.M(18.0f);
                 M = gl.M(36.0f);
             }
@@ -273,7 +273,7 @@ public final class tv extends FrameLayout implements bob, drb {
             int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size - tvVar.f, TLObject.FLAG_30);
             sv svVar = tvVar.c;
             svVar.measure(makeMeasureSpec, 0);
-            i3 = mm9.v(8.0f, svVar.getMeasuredHeight(), i4);
+            i3 = nm9.v(8.0f, svVar.getMeasuredHeight(), i4);
             TL_iv.pageBlockTable pageblocktable3 = tvVar.s;
             if (pageblocktable3.level > 0 && !pageblocktable3.bottom) {
                 i3 += gl.M(8.0f);
@@ -290,14 +290,14 @@ public final class tv extends FrameLayout implements bob, drb {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         tv tvVar;
         MotionEvent motionEvent2;
-        cob cobVar = this.e;
-        int childCount = cobVar.getChildCount();
+        dob dobVar = this.e;
+        int childCount = dobVar.getChildCount();
         int i = 0;
         while (i < childCount) {
-            vnb e = cobVar.e(i);
-            unb unbVar = e.b;
-            if (unbVar instanceof aw) {
-                aw awVar = (aw) unbVar;
+            wnb e = dobVar.e(i);
+            vnb vnbVar = e.b;
+            if (vnbVar instanceof aw) {
+                aw awVar = (aw) vnbVar;
                 sv svVar = this.c;
                 tv tvVar2 = this;
                 MotionEvent motionEvent3 = motionEvent;
@@ -322,17 +322,17 @@ public final class tv extends FrameLayout implements bob, drb {
     public void setBlock(TL_iv.pageBlockTable pageblocktable) {
         int i;
         this.s = pageblocktable;
-        int i2 = ctb.d6;
+        int i2 = etb.d6;
         ((o) this.a).getClass();
-        gl.u3(this.c, ctb.w0(null, i2, false));
-        cob cobVar = this.e;
-        cobVar.R.clear();
-        cobVar.L.clear();
-        cobVar.i();
-        cobVar.setDrawLines(this.s.bordered);
-        cobVar.setStriped(this.s.striped);
+        gl.u3(this.c, etb.w0(null, i2, false));
+        dob dobVar = this.e;
+        dobVar.R.clear();
+        dobVar.L.clear();
+        dobVar.i();
+        dobVar.setDrawLines(this.s.bordered);
+        dobVar.setStriped(this.s.striped);
         cx cxVar = this.b;
-        cobVar.setRtl(cxVar != null && cxVar.H);
+        dobVar.setRtl(cxVar != null && cxVar.H);
         if (this.s.rows.isEmpty()) {
             i = 0;
         } else {
@@ -363,14 +363,14 @@ public final class tv extends FrameLayout implements bob, drb {
                     i9 = 1;
                 }
                 if (pagetablecell.text != null) {
-                    cobVar.c(pagetablecell, i6, i5, i8);
+                    dobVar.c(pagetablecell, i6, i5, i8);
                 } else {
-                    cobVar.b(i6, i5, i8, i9);
+                    dobVar.b(i6, i5, i8, i9);
                 }
                 i6 += i8;
             }
         }
-        cobVar.setColumnCount(i);
+        dobVar.setColumnCount(i);
         this.r = true;
         requestLayout();
     }

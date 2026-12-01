@@ -1,34 +1,39 @@
 // default package
 
+import android.view.View;
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
-public final class a8d extends z7d {
-    public static final e8d s;
+public class a8d extends z7d {
+    public static final f8d r;
 
     static {
         WindowInsets windowInsets;
         windowInsets = WindowInsets.CONSUMED;
-        s = e8d.h(null, windowInsets);
+        r = f8d.h(null, windowInsets);
     }
 
-    public a8d(e8d e8dVar, WindowInsets windowInsets) {
-        super(e8dVar, windowInsets);
+    public a8d(f8d f8dVar, WindowInsets windowInsets) {
+        super(f8dVar, windowInsets);
     }
 
-    @Override // z7d, v7d, b8d
-    public lt5 f(int i) {
-        return lt5.c(this.c.getInsets(d8d.a(i)));
+    @Override // w7d, c8d
+    public kt5 f(int i) {
+        return kt5.c(this.c.getInsets(d8d.a(i)));
     }
 
-    @Override // z7d, v7d, b8d
-    public lt5 g(int i) {
-        return lt5.c(this.c.getInsetsIgnoringVisibility(d8d.a(i)));
+    @Override // w7d, c8d
+    public kt5 g(int i) {
+        return kt5.c(this.c.getInsetsIgnoringVisibility(d8d.a(i)));
     }
 
-    @Override // z7d, v7d, b8d
+    @Override // w7d, c8d
     public boolean p(int i) {
         return this.c.isVisible(d8d.a(i));
+    }
+
+    @Override // w7d, c8d
+    public final void d(View view) {
     }
 }

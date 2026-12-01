@@ -3,19 +3,19 @@
 import android.app.Activity;
 import android.content.Context;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class va extends tec {
+public final class va extends vec {
     public final /* synthetic */ byte n3 = 3;
     public final /* synthetic */ Object o3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public va(Context context, int i, bn8 bn8Var, ny8 ny8Var, ny8 ny8Var2, ysb ysbVar, bla blaVar) {
-        super(context, i, 0, false, bn8Var, ny8Var, ny8Var2, ysbVar, 3, 1);
-        this.o3 = blaVar;
+    public va(Context context, int i, cn8 cn8Var, oy8 oy8Var, oy8 oy8Var2, atb atbVar, cla claVar) {
+        super(context, i, 0, false, cn8Var, oy8Var, oy8Var2, atbVar, 3, 1);
+        this.o3 = claVar;
     }
 
-    @Override // tb9
+    @Override // ub9
     public final boolean I0(float f) {
         switch (this.n3) {
             case 1:
@@ -26,7 +26,7 @@ public final class va extends tec {
         }
     }
 
-    @Override // tec
+    @Override // vec
     public final void L1() {
         switch (this.n3) {
             case 1:
@@ -36,16 +36,16 @@ public final class va extends tec {
         }
     }
 
-    @Override // tec
+    @Override // vec
     public final void Q1() {
         switch (this.n3) {
             case 2:
-                gl.e0(((qfb) this.o3).b, new vl7(this, (byte) 2));
+                gl.e0(((rfb) this.o3).b, new vl7(this, (byte) 2));
                 break;
         }
     }
 
-    @Override // tb9
+    @Override // ub9
     public final Integer a1(int i) {
         switch (this.n3) {
             case 2:
@@ -68,7 +68,7 @@ public final class va extends tec {
         }
     }
 
-    @Override // tb9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ub9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.n3;
         Object obj = this.o3;
@@ -84,36 +84,36 @@ public final class va extends tec {
                 break;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                ((bla) obj).p();
+                ((cla) obj).p();
                 break;
             case 4:
                 super.onLayout(z, i, i2, i3, i4);
-                ((qec) obj).c = -1;
+                ((sec) obj).c = -1;
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public va(qfb qfbVar, Activity activity, int i, tm7 tm7Var, hp6 hp6Var, d73 d73Var) {
-        super(activity, i, 0, false, tm7Var, hp6Var, null, d73Var, -1, 0);
-        this.o3 = qfbVar;
+    public va(rfb rfbVar, Activity activity, int i, tm7 tm7Var, gp6 gp6Var, d73 d73Var) {
+        super(activity, i, 0, false, tm7Var, gp6Var, null, d73Var, -1, 0);
+        this.o3 = rfbVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public va(eb ebVar, Activity activity, int i, c cVar, ta taVar, vn5 vn5Var) {
-        super(activity, i, 0, false, cVar, taVar, null, vn5Var);
+    public va(eb ebVar, Activity activity, int i, c cVar, ta taVar, un5 un5Var) {
+        super(activity, i, 0, false, cVar, taVar, null, un5Var);
         this.o3 = ebVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public va(t22 t22Var, Context context, int i, c cVar, n22 n22Var, n22 n22Var2, ysb ysbVar) {
-        super(context, i, 0, false, cVar, n22Var, n22Var2, ysbVar);
+    public va(t22 t22Var, Context context, int i, c cVar, n22 n22Var, n22 n22Var2, atb atbVar) {
+        super(context, i, 0, false, cVar, n22Var, n22Var2, atbVar);
         this.o3 = t22Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public va(qec qecVar, qec qecVar2, g9b g9bVar, pec pecVar, pec pecVar2) {
-        super(qecVar2, g9bVar, pecVar, pecVar2);
-        this.o3 = qecVar;
+    public va(sec secVar, sec secVar2, h9b h9bVar, rec recVar, rec recVar2) {
+        super(secVar2, h9bVar, recVar, recVar2);
+        this.o3 = secVar;
     }
 }

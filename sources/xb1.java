@@ -14,29 +14,29 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class xb1 extends uv3 {
+public final class xb1 extends tv3 {
     public im0 d0;
     public ul0 e0;
-    public final /* synthetic */ ysb f0;
+    public final /* synthetic */ atb f0;
     public final /* synthetic */ em0 g0;
     public final /* synthetic */ dc1 h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xb1(dc1 dc1Var, Context context, vra vraVar, int i, d73 d73Var, ysb ysbVar, em0 em0Var) {
-        super(context, vraVar, null, i, true, d73Var);
+    public xb1(dc1 dc1Var, Context context, wra wraVar, int i, d73 d73Var, atb atbVar, em0 em0Var) {
+        super(context, wraVar, null, i, true, d73Var);
         this.h0 = dc1Var;
-        this.f0 = ysbVar;
+        this.f0 = atbVar;
         this.g0 = em0Var;
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void C() {
         this.h0.M.a();
     }
 
-    @Override // uv3
+    @Override // tv3
     public final boolean b() {
         return true;
     }
@@ -50,10 +50,10 @@ public final class xb1 extends uv3 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void g() {
         super.g();
-        x34 emojiView = getEmojiView();
+        w34 emojiView = getEmojiView();
         if (emojiView != null) {
             dc1 dc1Var = this.h0;
             if (dc1Var.getEditTextStyle() == 2 || dc1Var.getEditTextStyle() == 3) {
@@ -74,15 +74,15 @@ public final class xb1 extends uv3 {
         }
     }
 
-    @Override // uv3
-    public final void h(Canvas canvas, ov3 ov3Var) {
+    @Override // tv3
+    public final void h(Canvas canvas, nv3 nv3Var) {
         Bitmap bitmap;
         int i;
         int i2;
         WindowInsets rootWindowInsets;
-        View view = ov3Var;
+        View view = nv3Var;
         dc1 dc1Var = this.h0;
-        vib vibVar = dc1Var.d;
+        wib wibVar = dc1Var.d;
         RectF rectF = dc1Var.z0;
         rectF.set(0.0f, 0.0f, view.getWidth(), gl.M(29.0f) + view.getHeight());
         if (dc1Var.h0 != null) {
@@ -97,7 +97,7 @@ public final class xb1 extends uv3 {
                     i = roundedCorner2 == null ? 0 : roundedCorner2.getRadius();
                 }
                 ul0 c = dc1Var.h0.c(view, null, false);
-                c.q(hzd.i(this.f0));
+                c.q(izd.i(this.f0));
                 this.e0 = c;
                 c.u(gl.M(29.0f), gl.M(29.0f), i, i2, true);
                 ul0 ul0Var = this.e0;
@@ -120,9 +120,9 @@ public final class xb1 extends uv3 {
                 this.d0 = im0Var;
             }
             dc1Var.h(im0Var, canvas, dc1Var.z0, gl.M(29.0f), false, 0.0f, -view.getY(), false);
-            vibVar.m = gl.M(29.0f);
-            vibVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, gl.M(29.0f) + ((int) rectF.bottom));
-            vibVar.draw(canvas);
+            wibVar.m = gl.M(29.0f);
+            wibVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, gl.M(29.0f) + ((int) rectF.bottom));
+            wibVar.draw(canvas);
             return;
         }
         Paint paint = dc1Var.e;
@@ -143,21 +143,21 @@ public final class xb1 extends uv3 {
             dc1Var.u0.setAlpha((int) (dc1Var.o0 * 255.0f * 0.95f));
             canvas.drawRoundRect(rectF, 0.0f, 0.0f, dc1Var.u0);
         }
-        paint.setAlpha((int) (dc1Var.u0 == null ? 128.0f : gl.V1(dc1Var.o0, 128, nr7.i2) * 0.95f));
+        paint.setAlpha((int) (dc1Var.u0 == null ? 128.0f : gl.V1(dc1Var.o0, 128, or7.i2) * 0.95f));
         canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void r() {
         this.h0.M.a();
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void t(int i, int i2) {
         this.h0.s(i, i2);
     }
 
-    @Override // uv3
+    @Override // tv3
     public final boolean w(int i) {
         dc1 dc1Var = this.h0;
         xb1 xb1Var = dc1Var.f;
@@ -182,7 +182,7 @@ public final class xb1 extends uv3 {
             objectAnimator3.cancel();
         }
         xb1Var.getEditText().setScrollY(dc1Var.b0);
-        gv3 editText = xb1Var.getEditText();
+        fv3 editText = xb1Var.getEditText();
         int i2 = dc1Var.b0;
         dc1Var.c0 = i;
         ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", i2, i);
@@ -194,7 +194,7 @@ public final class xb1 extends uv3 {
         return false;
     }
 
-    @Override // uv3
+    @Override // tv3
     public final void x() {
         this.h0.M.e = true;
     }

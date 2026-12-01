@@ -1,50 +1,44 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class ggc extends edc {
-    public static final /* synthetic */ int b = 0;
+public final class ggc extends hv3 {
+    public final /* synthetic */ byte F;
+    public final /* synthetic */ UserInfoActivity G;
 
-    static {
-        edc.h(new ggc());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ggc(UserInfoActivity userInfoActivity, Context context, String str, int i, atb atbVar) {
+        super(context, str, true, false, i, atbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
     }
 
-    @Override // edc
-    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
-        hgc hgcVar = (hgc) view;
-        int i = fdcVar.k;
-        CharSequence charSequence = fdcVar.m;
-        CharSequence charSequence2 = fdcVar.n;
-        boolean z2 = fdcVar.r;
-        boolean z3 = fdcVar.s;
-        int i2 = fdcVar.A;
-        TextView textView = hgcVar.e;
-        hgcVar.h = z2;
-        hgcVar.n = z3;
-        hgcVar.b.setImageResource(i);
-        ImageView imageView = hgcVar.f;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    @Override // hv3
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.f0(true);
+                break;
+            case 1:
+                userInfoActivity.f0(true);
+                break;
+            default:
+                userInfoActivity.f0(true);
+                userInfoActivity.j0();
+                break;
         }
-        hgcVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
-        int M = gl.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
-        hgcVar.c.setPadding(0, M, 0, M);
-        hgcVar.updateColors();
     }
 
-    @Override // edc
-    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
-        return new hgc(context, ysbVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ggc(UserInfoActivity userInfoActivity, Context context, String str, atb atbVar, byte b) {
+        super(context, str, false, false, -1, atbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

@@ -8,25 +8,25 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class sma extends sb9 {
+public final class sma extends tb9 {
     public final Context c;
     public final ArrayList d = new ArrayList();
     public boolean e;
     public boolean f;
     public boolean h;
     public int n;
-    public final /* synthetic */ eoa r;
+    public final /* synthetic */ foa r;
 
-    public sma(eoa eoaVar, Context context) {
-        this.r = eoaVar;
+    public sma(foa foaVar, Context context) {
+        this.r = foaVar;
         this.c = context;
     }
 
-    @Override // sb9
-    public final boolean D(yc9 yc9Var) {
-        int i = yc9Var.f;
+    @Override // tb9
+    public final boolean D(zc9 zc9Var) {
+        int i = zc9Var.f;
         return i == 14 || i == 25;
     }
 
@@ -45,22 +45,22 @@ public final class sma extends sb9 {
         tL_messages_getCommonChats.max_id = j;
         this.e = true;
         f();
-        this.n = eVar.getConnectionsManager().sendRequest(tL_messages_getCommonChats, new ru9(this, (byte) 2));
+        this.n = eVar.getConnectionsManager().sendRequest(tL_messages_getCommonChats, new su9(this, (byte) 2));
         eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
     }
 
     public final long F() {
-        eoa eoaVar = this.r;
-        long j = eoaVar.m1;
-        return bh3.B(j) ? eoaVar.y1.getMessagesController().a1(Integer.valueOf((int) (j & 4294967295L))).user_id : j;
+        foa foaVar = this.r;
+        long j = foaVar.m1;
+        return bh3.B(j) ? foaVar.y1.getMessagesController().a1(Integer.valueOf((int) (j & 4294967295L))).user_id : j;
     }
 
     public final boolean G() {
         TLRPC.User X1;
-        return (this.d.isEmpty() || (X1 = this.r.y1.getMessagesController().X1(Long.valueOf(F()))) == null || X1.bot || X1.self || ogc.z(X1)) ? false : true;
+        return (this.d.isEmpty() || (X1 = this.r.y1.getMessagesController().X1(Long.valueOf(F()))) == null || X1.bot || X1.self || rgc.z(X1)) ? false : true;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int b() {
         ArrayList arrayList = this.d;
         if (arrayList.isEmpty() && !this.e) {
@@ -76,7 +76,7 @@ public final class sma extends sb9 {
         return !this.h ? size + 1 : size;
     }
 
-    @Override // bc9
+    @Override // cc9
     public final int d(int i) {
         ArrayList arrayList = this.d;
         if (arrayList.isEmpty() && !this.e) {
@@ -91,56 +91,56 @@ public final class sma extends sb9 {
         return i < arrayList.size() ? 14 : 16;
     }
 
-    @Override // bc9
-    public final void t(yc9 yc9Var, int i) {
-        int i2 = yc9Var.f;
-        View view = yc9Var.a;
+    @Override // cc9
+    public final void t(zc9 zc9Var, int i) {
+        int i2 = zc9Var.f;
+        View view = zc9Var.a;
         if (i2 != 14) {
-            if (i2 == 25 && (view instanceof pm6)) {
-                ((pm6) view).b(R.drawable.msg_groups_create, 5, ve6.a0(null, null, 2131751702, ogc.k(this.r.y1.getMessagesController().X1(Long.valueOf(F())), true)), true);
+            if (i2 == 25 && (view instanceof om6)) {
+                ((om6) view).b(R.drawable.msg_groups_create, 5, ue6.a0(null, null, 2131751702, rgc.k(this.r.y1.getMessagesController().X1(Long.valueOf(F())), true)), true);
                 return;
             }
             return;
         }
-        if (view instanceof tz8) {
-            tz8 tz8Var = (tz8) view;
+        if (view instanceof uz8) {
+            uz8 uz8Var = (uz8) view;
             if (G()) {
                 i--;
             }
             ArrayList arrayList = this.d;
-            tz8Var.y((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
-            tz8Var.N = (i == arrayList.size() - 1 && this.h) ? false : true;
+            uz8Var.y((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
+            uz8Var.N = (i == arrayList.size() - 1 && this.h) ? false : true;
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // bc9
-    public final yc9 x(ViewGroup viewGroup, int i) {
-        tz8 tz8Var;
-        eoa eoaVar = this.r;
-        ysb ysbVar = eoaVar.I1;
+    @Override // cc9
+    public final zc9 x(ViewGroup viewGroup, int i) {
+        uz8 uz8Var;
+        foa foaVar = this.r;
+        atb atbVar = foaVar.I1;
         Context context = this.c;
         if (i == 14) {
-            tz8Var = new tz8(context, ysbVar);
+            uz8Var = new uz8(context, atbVar);
         } else {
             if (i == 15) {
-                bi G = eoa.G(6, eoaVar.m1, ysbVar, context);
-                G.setLayoutParams(new kc9(-1, -1));
-                return new db9(G);
+                bi G = foa.G(6, foaVar.m1, atbVar, context);
+                G.setLayoutParams(new lc9(-1, -1));
+                return new eb9(G);
             }
             if (i != 25) {
-                sm4 sm4Var = new sm4(context, ysbVar);
-                sm4Var.setIsSingleCell(true);
-                sm4Var.x = false;
-                sm4Var.setViewType(1);
-                tz8Var = sm4Var;
+                rm4 rm4Var = new rm4(context, atbVar);
+                rm4Var.setIsSingleCell(true);
+                rm4Var.x = false;
+                rm4Var.setViewType(1);
+                uz8Var = rm4Var;
             } else {
-                pm6 pm6Var = new pm6(context);
-                pm6Var.a(ctb.v6, ctb.u6);
-                pm6Var.setTextLeft(gl.C);
-                tz8Var = pm6Var;
+                om6 om6Var = new om6(context);
+                om6Var.a(etb.v6, etb.u6);
+                om6Var.setTextLeft(gl.C);
+                uz8Var = om6Var;
             }
         }
-        return sw6.h(tz8Var, tz8Var, -1, -2);
+        return rw6.h(uz8Var, uz8Var, -1, -2);
     }
 }

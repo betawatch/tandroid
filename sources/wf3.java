@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class wf3 {
-    public final a59 a;
+    public final c59 a;
     public final byte b;
     public final byte c;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public wf3(a59 a59Var, int i, int i2) {
-        y1f.a(a59Var, "Null dependency anInterface.");
-        this.a = a59Var;
+    public wf3(c59 c59Var, int i, int i2) {
+        z1f.a(c59Var, "Null dependency anInterface.");
+        this.a = c59Var;
         this.b = i;
         this.c = i2;
     }
 
-    public static wf3 a(a59 a59Var) {
-        return new wf3(a59Var, 1, 0);
+    public static wf3 a(c59 c59Var) {
+        return new wf3(c59Var, 1, 0);
     }
 
     public static wf3 b(Class cls) {
@@ -50,7 +50,7 @@ public final class wf3 {
             str = "provider";
         } else {
             if (b2 != 2) {
-                i27.c(mm9.j(b2, "Unsupported injection: "));
+                h27.c(nm9.j(b2, "Unsupported injection: "));
                 return null;
             }
             str = "deferred";
@@ -59,6 +59,6 @@ public final class wf3 {
     }
 
     public wf3(int i, int i2, Class cls) {
-        this(a59.a(cls), i, i2);
+        this(c59.a(cls), i, i2);
     }
 }

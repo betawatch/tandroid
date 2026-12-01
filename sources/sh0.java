@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public final class sh0 extends c4 {
-    public static final Parcelable.Creator<sh0> CREATOR = new kbd((byte) 17);
+    public static final Parcelable.Creator<sh0> CREATOR = new lbd((byte) 17);
     public final rh0 a;
     public final oh0 b;
     public final String c;
@@ -18,9 +18,9 @@ public final class sh0 extends c4 {
     public final boolean n;
 
     public sh0(rh0 rh0Var, oh0 oh0Var, String str, boolean z, int i, qh0 qh0Var, ph0 ph0Var, boolean z2) {
-        w1f.h(rh0Var);
+        x1f.h(rh0Var);
         this.a = rh0Var;
-        w1f.h(oh0Var);
+        x1f.h(oh0Var);
         this.b = oh0Var;
         this.c = str;
         this.d = z;
@@ -35,7 +35,7 @@ public final class sh0 extends c4 {
             return false;
         }
         sh0 sh0Var = (sh0) obj;
-        return r0f.a(this.a, sh0Var.a) && r0f.a(this.b, sh0Var.b) && r0f.a(this.f, sh0Var.f) && r0f.a(this.h, sh0Var.h) && r0f.a(this.c, sh0Var.c) && this.d == sh0Var.d && this.e == sh0Var.e && this.n == sh0Var.n;
+        return s0f.a(this.a, sh0Var.a) && s0f.a(this.b, sh0Var.b) && s0f.a(this.f, sh0Var.f) && s0f.a(this.h, sh0Var.h) && s0f.a(this.c, sh0Var.c) && this.d == sh0Var.d && this.e == sh0Var.e && this.n == sh0Var.n;
     }
 
     public final int hashCode() {
@@ -44,18 +44,18 @@ public final class sh0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = x3f.r(parcel, 20293);
-        x3f.k(parcel, 1, this.a, i);
-        x3f.k(parcel, 2, this.b, i);
-        x3f.l(parcel, 3, this.c);
-        x3f.q(parcel, 4, 4);
+        int r = y3f.r(parcel, 20293);
+        y3f.k(parcel, 1, this.a, i);
+        y3f.k(parcel, 2, this.b, i);
+        y3f.l(parcel, 3, this.c);
+        y3f.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        x3f.q(parcel, 5, 4);
+        y3f.q(parcel, 5, 4);
         parcel.writeInt(this.e);
-        x3f.k(parcel, 6, this.f, i);
-        x3f.k(parcel, 7, this.h, i);
-        x3f.q(parcel, 8, 4);
+        y3f.k(parcel, 6, this.f, i);
+        y3f.k(parcel, 7, this.h, i);
+        y3f.q(parcel, 8, 4);
         parcel.writeInt(this.n ? 1 : 0);
-        x3f.s(parcel, r);
+        y3f.s(parcel, r);
     }
 }

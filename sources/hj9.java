@@ -4,11 +4,11 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public class hj9 implements Parcelable {
-    public static final Parcelable.Creator<hj9> CREATOR = new q07(18);
-    public do5 a;
+    public static final Parcelable.Creator<hj9> CREATOR = new p07(18);
+    public co5 a;
 
     @Override // android.os.Parcelable
     public final int describeContents() {
@@ -18,12 +18,12 @@ public class hj9 implements Parcelable {
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         synchronized (this) {
-            do5 do5Var = this.a;
-            if (do5Var == null) {
-                do5Var = new gj9(this);
-                this.a = do5Var;
+            co5 co5Var = this.a;
+            if (co5Var == null) {
+                co5Var = new gj9(this);
+                this.a = co5Var;
             }
-            parcel.writeStrongBinder(do5Var.asBinder());
+            parcel.writeStrongBinder(co5Var.asBinder());
         }
     }
 

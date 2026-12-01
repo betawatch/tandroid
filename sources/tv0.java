@@ -5,7 +5,7 @@ import android.view.View;
 import android.webkit.JsPromptResult;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final class tv0 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
@@ -37,20 +37,20 @@ public final class tv0 implements TextView.OnEditorActionListener {
                 boolean[] zArr = (boolean[]) obj4;
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    ((JsPromptResult) obj3).confirm(((gv3) obj2).getText().toString());
+                    ((JsPromptResult) obj3).confirm(((fv3) obj2).getText().toString());
                     ((hd) obj).dismiss();
                 }
                 return true;
             default:
-                hy8 hy8Var = (hy8) obj4;
+                iy8 iy8Var = (iy8) obj4;
                 if (i != 6) {
                     return false;
                 }
-                String obj5 = hy8Var.getText().toString();
+                String obj5 = iy8Var.getText().toString();
                 if (obj5.length() <= 0 || obj5.length() > 12) {
-                    gl.A3(hy8Var);
+                    gl.A3(iy8Var);
                 } else {
-                    ((shc) obj3).a(obj5);
+                    ((vhc) obj3).a(obj5);
                     hd hdVar = ((hd[]) obj2)[0];
                     if (hdVar != null) {
                         hdVar.dismiss();

@@ -1,44 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class egc extends iv3 {
-    public final /* synthetic */ byte F;
-    public final /* synthetic */ UserInfoActivity G;
+public final /* synthetic */ class egc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UserInfoActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public egc(UserInfoActivity userInfoActivity, Context context, String str, int i, ysb ysbVar) {
-        super(context, str, true, false, i, ysbVar);
-        this.F = (byte) 2;
-        this.G = userInfoActivity;
+    public /* synthetic */ egc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
-    @Override // iv3
-    public final void b(Editable editable) {
-        byte b = this.F;
-        UserInfoActivity userInfoActivity = this.G;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
         switch (b) {
             case 0:
-                userInfoActivity.e0(true);
+                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
                 break;
             case 1:
-                userInfoActivity.e0(true);
+                va vaVar = userInfoActivity.y;
+                if (vaVar != null) {
+                    vaVar.g3.O(true);
+                    break;
+                }
+                break;
+            case 2:
+                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
                 break;
             default:
-                userInfoActivity.e0(true);
-                userInfoActivity.i0();
+                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ egc(UserInfoActivity userInfoActivity, Context context, String str, ysb ysbVar, byte b) {
-        super(context, str, false, false, -1, ysbVar);
-        this.F = b;
-        this.G = userInfoActivity;
     }
 }

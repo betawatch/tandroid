@@ -17,9 +17,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.PopupNotificationActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class k91 extends vra {
+public final class k91 extends wra {
     public final /* synthetic */ byte m0;
     public Object n0;
 
@@ -30,7 +30,7 @@ public final class k91 extends vra {
         this.n0 = obj;
     }
 
-    @Override // vra
+    @Override // wra
     public final boolean O() {
         switch (this.m0) {
             case 3:
@@ -41,7 +41,7 @@ public final class k91 extends vra {
         }
     }
 
-    @Override // vra
+    @Override // wra
     public final boolean P() {
         switch (this.m0) {
             case 9:
@@ -55,8 +55,8 @@ public final class k91 extends vra {
     public final void addView(View view) {
         switch (this.m0) {
             case 2:
-                if (view instanceof x34) {
-                    ViewGroup.LayoutParams layoutParams = ((x34) view).getLayoutParams();
+                if (view instanceof w34) {
+                    ViewGroup.LayoutParams layoutParams = ((w34) view).getLayoutParams();
                     if (layoutParams == null) {
                         layoutParams = new FrameLayout.LayoutParams(-1, -2);
                     }
@@ -73,18 +73,18 @@ public final class k91 extends vra {
         }
     }
 
-    @Override // vra, android.view.ViewGroup, android.view.View
+    @Override // wra, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        k15 k15Var;
+        j15 j15Var;
         switch (this.m0) {
             case 8:
-                qga qgaVar = (qga) this.n0;
-                qgaVar.o0();
+                rga rgaVar = (rga) this.n0;
+                rgaVar.p0();
                 super.dispatchDraw(canvas);
-                k15Var = ((e) qgaVar).glassEngine;
-                k15Var.g();
-                if (!qgaVar.O) {
-                    gl.P(canvas, this, qgaVar.getThemedColor(ctb.d6), qgaVar.d0, 1.0f);
+                j15Var = ((e) rgaVar).glassEngine;
+                j15Var.g();
+                if (!rgaVar.O) {
+                    gl.P(canvas, this, rgaVar.getThemedColor(etb.d6), rgaVar.d0, 1.0f);
                     break;
                 }
                 break;
@@ -98,7 +98,7 @@ public final class k91 extends vra {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.m0) {
             case 6:
-                if (motionEvent.getY() < ((w87) this.n0).U) {
+                if (motionEvent.getY() < ((v87) this.n0).U) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -107,14 +107,14 @@ public final class k91 extends vra {
         }
     }
 
-    @Override // vra
+    @Override // wra
     public final Drawable getNewDrawable() {
         switch (this.m0) {
             case 3:
-                if (!vja.D0) {
+                if (!wja.D0) {
                     break;
                 } else {
-                    int w0 = ctb.w0(null, ctb.ua, false);
+                    int w0 = etb.w0(null, etb.ua, false);
                     ColorDrawable colorDrawable = (ColorDrawable) this.n0;
                     if (colorDrawable == null || colorDrawable.getColor() != w0) {
                         this.n0 = new ColorDrawable(w0);
@@ -122,7 +122,7 @@ public final class k91 extends vra {
                     break;
                 }
             case 6:
-                Drawable l = ((mv1) ((w87) this.n0).d0.G).l();
+                Drawable l = ((mv1) ((v87) this.n0).d0.G).l();
                 if (l == null) {
                     break;
                 }
@@ -131,21 +131,21 @@ public final class k91 extends vra {
         return super.getNewDrawable();
     }
 
-    @Override // vra
+    @Override // wra
     public final boolean getNewDrawableMotion() {
         switch (this.m0) {
             case 3:
-                return !vja.D0 && super.getNewDrawableMotion();
+                return !wja.D0 && super.getNewDrawableMotion();
             default:
                 return super.getNewDrawableMotion();
         }
     }
 
-    @Override // vra
-    public final ysb getResourceProvider() {
+    @Override // wra
+    public final atb getResourceProvider() {
         switch (this.m0) {
             case 9:
-                return ((vob) this.n0).c;
+                return ((wob) this.n0).c;
             default:
                 return super.getResourceProvider();
         }
@@ -156,7 +156,7 @@ public final class k91 extends vra {
     /* JADX WARN: Removed duplicated region for block: B:62:0x0191  */
     /* JADX WARN: Removed duplicated region for block: B:70:0x01b7  */
     /* JADX WARN: Removed duplicated region for block: B:89:0x01a6  */
-    @Override // vra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // wra, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -165,7 +165,7 @@ public final class k91 extends vra {
         int i6;
         int i7;
         int i8;
-        hh4 hh4Var;
+        gh4 gh4Var;
         int i9;
         int i10;
         int i11;
@@ -178,18 +178,18 @@ public final class k91 extends vra {
         switch (this.m0) {
             case 0:
                 super.onLayout(z, i, i2, i3, i4);
-                ((w91) this.n0).a0();
+                ((w91) this.n0).b0();
                 break;
             case 1:
                 super.onLayout(z, i, i2, i3, i4);
                 ContactsActivity contactsActivity = (ContactsActivity) this.n0;
-                contactsActivity.c0();
-                rqa rqaVar = contactsActivity.n;
-                if (rqaVar != null) {
-                    mv2 mv2Var = contactsActivity.b;
-                    rqaVar.Y((mv2Var == null || mv2Var.J) ? false : true, true);
-                }
                 contactsActivity.d0();
+                sqa sqaVar = contactsActivity.n;
+                if (sqaVar != null) {
+                    mv2 mv2Var = contactsActivity.b;
+                    sqaVar.Y((mv2Var == null || mv2Var.J) ? false : true, true);
+                }
+                contactsActivity.e0();
                 break;
             case 2:
                 int childCount = getChildCount();
@@ -211,7 +211,7 @@ public final class k91 extends vra {
                             i20 = 51;
                         }
                         int absoluteGravity = Gravity.getAbsoluteGravity(i20, getLayoutDirection());
-                        int i21 = i20 & nr7.w1;
+                        int i21 = i20 & or7.w1;
                         int i22 = absoluteGravity & 7;
                         if (i22 == i17) {
                             i5 = (((paddingRight - paddingLeft) - measuredWidth) / 2) + paddingLeft + layoutParams.leftMargin;
@@ -230,11 +230,11 @@ public final class k91 extends vra {
                             } else {
                                 i8 = (((((paddingBottom - paddingTop) - measuredHeight) / 2) + paddingTop) + layoutParams.topMargin) - layoutParams.bottomMargin;
                             }
-                            if (childAt instanceof x34) {
-                                WeakHashMap weakHashMap = lmc.a;
-                                e8d a = emc.a(this);
+                            if (childAt instanceof w34) {
+                                WeakHashMap weakHashMap = pmc.a;
+                                f8d a = imc.a(this);
                                 int i23 = a != null ? a.a.f(8).d : 0;
-                                i8 = (i23 <= 0 || (hh4Var = ((mh4) this.n0).L) == null || !hh4Var.b.y) ? gl.P1() ? i18 - measuredHeight : (i18 + Q) - measuredHeight : (i18 - i23) - gl.M(200.0f);
+                                i8 = (i23 <= 0 || (gh4Var = ((lh4) this.n0).L) == null || !gh4Var.b.y) ? gl.P1() ? i18 - measuredHeight : (i18 + Q) - measuredHeight : (i18 - i23) - gl.M(200.0f);
                             }
                             childAt.layout(i7, i8, measuredWidth + i7, i8 + measuredHeight);
                         } else {
@@ -244,7 +244,7 @@ public final class k91 extends vra {
                         i7 = i5 - i6;
                         if (i21 == i13) {
                         }
-                        if (childAt instanceof x34) {
+                        if (childAt instanceof w34) {
                         }
                         childAt.layout(i7, i8, measuredWidth + i7, i8 + measuredHeight);
                     }
@@ -261,13 +261,13 @@ public final class k91 extends vra {
                 super.onLayout(z, i, i2, i3, i4);
                 break;
             case 4:
-                z86 z86Var = (z86) this.n0;
-                int scrollY = z86Var.K.getScrollY();
+                y86 y86Var = (y86) this.n0;
+                int scrollY = y86Var.K.getScrollY();
                 super.onLayout(z, i, i2, i3, i4);
-                if (scrollY != z86Var.K.getScrollY()) {
-                    z86Var.K.setTranslationY(r0.getScrollY() - scrollY);
-                    z86Var.K.animate().cancel();
-                    z86Var.K.animate().translationY(0.0f).setDuration(250L).setInterpolator(gb.w).start();
+                if (scrollY != y86Var.K.getScrollY()) {
+                    y86Var.K.setTranslationY(r0.getScrollY() - scrollY);
+                    y86Var.K.animate().cancel();
+                    y86Var.K.animate().translationY(0.0f).setDuration(250L).setInterpolator(gb.w).start();
                     break;
                 }
                 break;
@@ -286,7 +286,7 @@ public final class k91 extends vra {
                         if (i25 == i15) {
                             i25 = 51;
                         }
-                        int i26 = i25 & nr7.w1;
+                        int i26 = i25 & or7.w1;
                         int i27 = i25 & 7;
                         int i28 = i27 != 1 ? i27 != i14 ? layoutParams2.leftMargin : (i3 - measuredWidth2) - layoutParams2.rightMargin : ((((i3 - i) - measuredWidth2) / 2) + layoutParams2.leftMargin) - layoutParams2.rightMargin;
                         if (i26 == 16) {
@@ -305,7 +305,7 @@ public final class k91 extends vra {
                             }
                             childAt2.layout(i28, i12, i28 + measuredWidth2, measuredHeight2 + i12);
                         } else {
-                            i10 = of4.f(i4, emojiPadding, i2, measuredHeight2);
+                            i10 = nf4.f(i4, emojiPadding, i2, measuredHeight2);
                             i11 = layoutParams2.bottomMargin;
                         }
                         i12 = i10 - i11;
@@ -325,20 +325,20 @@ public final class k91 extends vra {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        kqa kqaVar;
-        kqa kqaVar2;
+        lqa lqaVar;
+        lqa lqaVar2;
         switch (this.m0) {
             case 0:
-                ((w91) this.n0).b0();
+                ((w91) this.n0).c0();
                 super.onMeasure(i, i2);
                 break;
             case 1:
                 ContactsActivity contactsActivity = (ContactsActivity) this.n0;
-                kqaVar = ((e) contactsActivity).simpleActionBar;
-                measureChildWithMargins(kqaVar, i, 0, i2, 0);
+                lqaVar = ((e) contactsActivity).simpleActionBar;
+                measureChildWithMargins(lqaVar, i, 0, i2, 0);
                 ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) contactsActivity.c.getLayoutParams();
-                kqaVar2 = ((e) contactsActivity).simpleActionBar;
-                marginLayoutParams.topMargin = kqaVar2.getMeasuredHeight();
+                lqaVar2 = ((e) contactsActivity).simpleActionBar;
+                marginLayoutParams.topMargin = lqaVar2.getMeasuredHeight();
                 super.onMeasure(i, i2);
                 break;
             case 2:
@@ -349,21 +349,21 @@ public final class k91 extends vra {
                 super.onMeasure(i, i2);
                 break;
             case 4:
-                z86 z86Var = (z86) this.n0;
+                y86 y86Var = (y86) this.n0;
                 super.onMeasure(i, i2);
                 Q();
                 int i3 = this.f;
                 if (i3 != 0 && i3 < gl.M(20.0f)) {
-                    z86Var.G.clearFocus();
-                    z86Var.L.clearFocus();
+                    y86Var.G.clearFocus();
+                    y86Var.L.clearFocus();
                 }
-                z86Var.I.setVisibility(this.f <= gl.M(20.0f) ? 0 : 8);
+                y86Var.I.setVisibility(this.f <= gl.M(20.0f) ? 0 : 8);
                 break;
             case 5:
-                yk6 yk6Var = (yk6) this.n0;
-                ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) yk6Var.O.getLayoutParams();
-                int M = yk6Var.r1() ? gl.M(226.0f) : 0;
-                if (yk6Var.r1() && Q() > gl.M(20.0f)) {
+                xk6 xk6Var = (xk6) this.n0;
+                ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) xk6Var.O.getLayoutParams();
+                int M = xk6Var.s1() ? gl.M(226.0f) : 0;
+                if (xk6Var.s1() && Q() > gl.M(20.0f)) {
                     M -= Q();
                 }
                 h31 h31Var = h31.x;
@@ -374,22 +374,22 @@ public final class k91 extends vra {
                     marginLayoutParams2.bottomMargin = m00.A(10.0f, h31.x.e.getMeasuredHeight() + gl.M(14.0f), M);
                 }
                 int i4 = gl.P1() ? 0 : gl.m;
-                ((ViewGroup.MarginLayoutParams) yk6Var.V.getLayoutParams()).topMargin = gl.M(16.0f) + i4;
-                ((ViewGroup.MarginLayoutParams) yk6Var.X.getLayoutParams()).topMargin = gl.M(16.0f) + i4;
-                ((ViewGroup.MarginLayoutParams) yk6Var.W.getLayoutParams()).topMargin = gl.M(16.0f) + i4;
-                TextView textView = yk6Var.g0;
+                ((ViewGroup.MarginLayoutParams) xk6Var.V.getLayoutParams()).topMargin = gl.M(16.0f) + i4;
+                ((ViewGroup.MarginLayoutParams) xk6Var.X.getLayoutParams()).topMargin = gl.M(16.0f) + i4;
+                ((ViewGroup.MarginLayoutParams) xk6Var.W.getLayoutParams()).topMargin = gl.M(16.0f) + i4;
+                TextView textView = xk6Var.g0;
                 if (textView != null) {
                     ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).topMargin = gl.M(16.0f) + i4;
                 }
-                if (yk6Var.n0.getMinimumHeight() != i4) {
-                    yk6Var.n0.setMinimumHeight(i4);
+                if (xk6Var.n0.getMinimumHeight() != i4) {
+                    xk6Var.n0.setMinimumHeight(i4);
                 }
-                if (Q() > gl.M(20.0f) && yk6Var.c.getVisibility() != 8 && !gl.B1() && !yk6Var.b0) {
-                    ValueAnimator valueAnimator = yk6Var.d;
+                if (Q() > gl.M(20.0f) && xk6Var.c.getVisibility() != 8 && !gl.B1() && !xk6Var.b0) {
+                    ValueAnimator valueAnimator = xk6Var.d;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
-                    yk6Var.c.setVisibility(8);
+                    xk6Var.c.setVisibility(8);
                 }
                 super.onMeasure(i, i2);
                 break;
@@ -420,28 +420,28 @@ public final class k91 extends vra {
                 break;
             case 9:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), ((vob) this.n0).d.getMeasuredHeight() + gl.M(24.0f));
+                setMeasuredDimension(View.MeasureSpec.getSize(i), ((wob) this.n0).d.getMeasuredHeight() + gl.M(24.0f));
                 break;
         }
     }
 
-    @Override // vra, vsb
+    @Override // wra, xsb
     public final void updateColors() {
         switch (this.m0) {
             case 8:
                 try {
-                    ((qga) this.n0).p0();
+                    ((rga) this.n0).q0();
                     break;
                 } catch (Exception e) {
-                    ae4.g(e, true);
+                    zd4.g(e, true);
                     return;
                 }
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ k91(Context context, xn5 xn5Var) {
-        super(context, xn5Var);
+    public /* synthetic */ k91(Context context, wn5 wn5Var) {
+        super(context, wn5Var);
         this.m0 = (byte) 3;
     }
 }

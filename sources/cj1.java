@@ -4,7 +4,7 @@ import android.text.SpannableStringBuilder;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cj1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final /* synthetic */ class cj1 implements Runnable {
         wj1 wj1Var = this.b;
         switch (b) {
             case 0:
-                y01.u(wj1Var.getContext(), ve6.M0(i, null));
+                y01.u(wj1Var.getContext(), ue6.M0(i, null));
                 break;
             case 1:
                 cj1 cj1Var = wj1Var.f1;
@@ -54,10 +54,10 @@ public final /* synthetic */ class cj1 implements Runnable {
                 lj1Var.setEnabled(wj1Var.N0 > 0 || wj1Var.B0 > currentTime);
                 if (currentTime >= wj1Var.B0) {
                     lj1Var.g(null, true);
-                    lj1Var.i(l4b.Y0(false, wj1Var.M0 ? ve6.M0(2131748114, null) : ve6.H(' ', "MonetizationStarsWithdraw", (int) wj1Var.N0), wj1Var.H0), true, true);
+                    lj1Var.i(m4b.Z0(false, wj1Var.M0 ? ue6.M0(2131748114, null) : ue6.H(' ', "MonetizationStarsWithdraw", (int) wj1Var.N0), wj1Var.H0), true, true);
                     break;
                 } else {
-                    lj1Var.i(ve6.M0(2131748113, null), true, true);
+                    lj1Var.i(ue6.M0(2131748113, null), true, true);
                     if (wj1Var.e1 == null) {
                         wj1Var.e1 = new SpannableStringBuilder("l");
                         zn2 zn2Var = new zn2(R.drawable.mini_switch_lock, 0);
@@ -65,13 +65,13 @@ public final /* synthetic */ class cj1 implements Runnable {
                         wj1Var.e1.setSpan(zn2Var, 0, 1, 33);
                     }
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) wj1Var.e1).append((CharSequence) mt0.w0(wj1Var.B0 - currentTime));
+                    spannableStringBuilder.append((CharSequence) wj1Var.e1).append((CharSequence) mt0.x0(wj1Var.B0 - currentTime));
                     lj1Var.g(spannableStringBuilder, true);
                     h31 h31Var = wj1Var.P0;
                     if (h31Var != null) {
                         l21 l21Var = h31Var.e;
                         if ((l21Var instanceof o21) && l21Var.isAttachedToWindow()) {
-                            mm9.q(null, null, 2131752925, new Object[]{mt0.w0(wj1Var.B0 - currentTime)}, ((o21) wj1Var.P0.e).b);
+                            nm9.q(null, null, 2131752925, new Object[]{mt0.x0(wj1Var.B0 - currentTime)}, ((o21) wj1Var.P0.e).b);
                         }
                     }
                     gl.r(cj1Var2);

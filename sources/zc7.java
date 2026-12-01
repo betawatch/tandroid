@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zc7 implements RequestDelegate {
     public final /* synthetic */ byte a = 0;
@@ -23,11 +23,11 @@ public final /* synthetic */ class zc7 implements RequestDelegate {
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object i;
 
-    public /* synthetic */ zc7(fg7 fg7Var, Context context, hd hdVar, qi7 qi7Var, long j, kb2 kb2Var, e eVar, TLRPC.TL_messages_migrateChat tL_messages_migrateChat) {
+    public /* synthetic */ zc7(fg7 fg7Var, Context context, hd hdVar, pi7 pi7Var, long j, kb2 kb2Var, e eVar, TLRPC.TL_messages_migrateChat tL_messages_migrateChat) {
         this.d = fg7Var;
         this.c = context;
         this.e = hdVar;
-        this.f = qi7Var;
+        this.f = pi7Var;
         this.b = j;
         this.g = kb2Var;
         this.h = eVar;
@@ -47,7 +47,7 @@ public final /* synthetic */ class zc7 implements RequestDelegate {
             case 0:
                 fg7 fg7Var = (fg7) obj6;
                 hd hdVar = (hd) obj5;
-                qi7 qi7Var = (qi7) obj4;
+                pi7 pi7Var = (pi7) obj4;
                 kb2 kb2Var = (kb2) obj3;
                 e eVar = (e) obj2;
                 TLRPC.TL_messages_migrateChat tL_messages_migrateChat = (TLRPC.TL_messages_migrateChat) obj;
@@ -56,7 +56,7 @@ public final /* synthetic */ class zc7 implements RequestDelegate {
                     if (kb2Var != null) {
                         kb2Var.run();
                     }
-                    gl.d3(new ce7((Object) fg7Var, (Object) qi7Var, (Object) context, (Object) hdVar, (Object) tL_error, (Object) eVar, (Object) tL_messages_migrateChat, (byte) 0));
+                    gl.d3(new ce7((Object) fg7Var, (Object) pi7Var, (Object) context, (Object) hdVar, (Object) tL_error, (Object) eVar, (Object) tL_messages_migrateChat, (byte) 0));
                     break;
                 } else {
                     if (context != null) {
@@ -64,30 +64,30 @@ public final /* synthetic */ class zc7 implements RequestDelegate {
                     }
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     fg7Var.Y3(updates, false);
-                    gl.d3(new gt6((Object) qi7Var, (Object) updates, this.b, (byte) 6));
+                    gl.d3(new ft6((Object) pi7Var, (Object) updates, this.b, (byte) 6));
                     break;
                 }
             default:
-                final i2b i2bVar = (i2b) obj6;
-                final lhc lhcVar = (lhc) obj5;
+                final j2b j2bVar = (j2b) obj6;
+                final ohc ohcVar = (ohc) obj5;
                 final String str = (String) obj4;
-                final ysb ysbVar = (ysb) obj3;
+                final atb atbVar = (atb) obj3;
                 final TLRPC.ChatInvite chatInvite = (TLRPC.ChatInvite) obj2;
                 final String str2 = (String) obj;
                 final long j = this.b;
                 final Context context2 = this.c;
-                gl.d3(new Runnable() { // from class: y0b
+                gl.d3(new Runnable() { // from class: z0b
                     @Override // java.lang.Runnable
                     public final void run() {
-                        b56 b56Var;
-                        i2b i2bVar2 = i2b.this;
+                        a56 a56Var;
+                        j2b j2bVar2 = j2b.this;
                         TLObject tLObject2 = tLObject;
-                        lhc lhcVar2 = lhcVar;
+                        ohc ohcVar2 = ohcVar;
                         long j2 = j;
                         String str3 = str;
                         TLRPC.TL_error tL_error2 = tL_error;
                         Context context3 = context2;
-                        ysb ysbVar2 = ysbVar;
+                        atb atbVar2 = atbVar;
                         TLRPC.ChatInvite chatInvite2 = chatInvite;
                         String str4 = str2;
                         e Q = LaunchActivity.Q();
@@ -95,23 +95,23 @@ public final /* synthetic */ class zc7 implements RequestDelegate {
                         byte b2 = 1;
                         if (!(tLObject2 instanceof TLRPC.TL_payments_paymentResult)) {
                             if (tL_error2 == null || !"BALANCE_TOO_LOW".equals(tL_error2.text)) {
-                                lhcVar2.a(0L, Boolean.FALSE);
-                                b0.Q(R.raw.error, 36, ve6.a0(null, null, 2131743525, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
+                                ohcVar2.a(0L, Boolean.FALSE);
+                                b0.Q(R.raw.error, 36, ue6.a0(null, null, 2131743523, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
                                 return;
-                            } else if (!fg7.s1(i2bVar2.a).i5()) {
-                                lhcVar2.a(0L, Boolean.FALSE);
-                                i2b.d0(context3, ysbVar2);
+                            } else if (!fg7.s1(j2bVar2.a).i5()) {
+                                ohcVar2.a(0L, Boolean.FALSE);
+                                j2b.d0(context3, atbVar2);
                                 return;
                             } else {
                                 boolean[] zArr = {false};
-                                b4b b4bVar = new b4b(context3, ysbVar2, j2, 1, chatInvite2.title, new it7(i2bVar2, zArr, str4, chatInvite2, lhcVar2, (byte) 27), 0L);
-                                b4bVar.setOnDismissListener(new f1b((byte) 0, lhcVar2, zArr));
-                                b4bVar.show();
+                                c4b c4bVar = new c4b(context3, atbVar2, j2, 1, chatInvite2.title, new jt7(j2bVar2, zArr, str4, chatInvite2, ohcVar2, (byte) 27), 0L);
+                                c4bVar.setOnDismissListener(new g1b((byte) 0, ohcVar2, zArr));
+                                c4bVar.show();
                                 return;
                             }
                         }
                         TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
-                        Utilities.d.c(new e1b(i2bVar2, tL_payments_paymentResult, b2));
+                        Utilities.d.c(new f1b(j2bVar2, tL_payments_paymentResult, b2));
                         TLRPC.Updates updates2 = tL_payments_paymentResult.updates;
                         TLRPC.Update update = updates2.update;
                         long j3 = update instanceof TL_update.TL_updateChannel ? -((TL_update.TL_updateChannel) update).channel_id : 0L;
@@ -122,29 +122,29 @@ public final /* synthetic */ class zc7 implements RequestDelegate {
                                 }
                             }
                         }
-                        lhcVar2.a(Long.valueOf(j3), Boolean.TRUE);
+                        ohcVar2.a(Long.valueOf(j3), Boolean.TRUE);
                         if (j3 == 0) {
-                            b0.I(R.raw.stars_send, ve6.M0(2131744643, null), gl.T2(ve6.G((int) j2, "StarsSubscriptionCompletedText", str3))).j();
+                            b0.I(R.raw.stars_send, ue6.M0(2131744641, null), gl.T2(ue6.G((int) j2, "StarsSubscriptionCompletedText", str3))).j();
                         }
                         LaunchActivity launchActivity = LaunchActivity.H1;
-                        if (launchActivity != null && (b56Var = launchActivity.w0) != null) {
-                            b56Var.c(true);
+                        if (launchActivity != null && (a56Var = launchActivity.w0) != null) {
+                            a56Var.c(true);
                         }
-                        i2bVar2.Q(true);
-                        i2bVar2.P();
+                        j2bVar2.Q(true);
+                        j2bVar2.P();
                     }
                 });
                 break;
         }
     }
 
-    public /* synthetic */ zc7(i2b i2bVar, lhc lhcVar, long j, String str, Context context, ysb ysbVar, TLRPC.ChatInvite chatInvite, String str2) {
-        this.d = i2bVar;
-        this.e = lhcVar;
+    public /* synthetic */ zc7(j2b j2bVar, ohc ohcVar, long j, String str, Context context, atb atbVar, TLRPC.ChatInvite chatInvite, String str2) {
+        this.d = j2bVar;
+        this.e = ohcVar;
         this.b = j;
         this.f = str;
         this.c = context;
-        this.g = ysbVar;
+        this.g = atbVar;
         this.h = chatInvite;
         this.i = str2;
     }

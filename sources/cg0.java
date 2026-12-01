@@ -4,25 +4,25 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes.dex */
 public abstract class cg0 implements n83 {
     private t83 dataSpec;
     private final boolean isNetwork;
     private int listenerCount;
-    private final ArrayList<y7c> listeners = new ArrayList<>(1);
+    private final ArrayList<a8c> listeners = new ArrayList<>(1);
 
     public cg0(boolean z) {
         this.isNetwork = z;
     }
 
     @Override // n83
-    public final void addTransferListener(y7c y7cVar) {
-        y7cVar.getClass();
-        if (this.listeners.contains(y7cVar)) {
+    public final void addTransferListener(a8c a8cVar) {
+        a8cVar.getClass();
+        if (this.listeners.contains(a8cVar)) {
             return;
         }
-        this.listeners.add(y7cVar);
+        this.listeners.add(a8cVar);
         this.listenerCount++;
     }
 
@@ -35,11 +35,11 @@ public abstract class cg0 implements n83 {
     */
     public final void bytesTransferred(int i) {
         t83 t83Var = this.dataSpec;
-        String str = jhc.a;
+        String str = mhc.a;
         for (int i2 = 0; i2 < this.listenerCount; i2++) {
-            y7c y7cVar = this.listeners.get(i2);
+            a8c a8cVar = this.listeners.get(i2);
             boolean z = this.isNetwork;
-            rb3 rb3Var = (rb3) y7cVar;
+            rb3 rb3Var = (rb3) a8cVar;
             synchronized (rb3Var) {
                 if (z) {
                     if (t83Var != null) {
@@ -57,7 +57,7 @@ public abstract class cg0 implements n83 {
 
     public final void transferEnded() {
         t83 t83Var = this.dataSpec;
-        String str = jhc.a;
+        String str = mhc.a;
         for (int i = 0; i < this.listenerCount; i++) {
             ((rb3) this.listeners.get(i)).g(t83Var, this.isNetwork);
         }

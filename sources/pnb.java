@@ -2,30 +2,47 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
-public final class pnb extends tnb {
-    public int d;
+public final class pnb {
+    public final /* synthetic */ byte a;
 
-    @Override // tnb
-    public final int a(cob cobVar, vnb vnbVar, onb onbVar, int i, boolean z) {
-        return Math.max(0, this.a - onbVar.a(vnbVar, i));
+    public /* synthetic */ pnb(byte b) {
+        this.a = b;
     }
 
-    @Override // tnb
-    public final void b(int i, int i2) {
-        super.b(i, i2);
-        this.d = Math.max(this.d, i + i2);
+    public final int a(wnb wnbVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return TLObject.FLAG_31;
+            case 1:
+                return 0;
+            case 2:
+                return i;
+        }
     }
 
-    @Override // tnb
-    public final void c() {
-        super.c();
-        this.d = TLObject.FLAG_31;
+    public final int b(wnb wnbVar, int i) {
+        switch (this.a) {
+            case 0:
+                return TLObject.FLAG_31;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
+        }
     }
 
-    @Override // tnb
-    public final int d(boolean z) {
-        return Math.max(super.d(z), this.d);
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
+        }
     }
 }

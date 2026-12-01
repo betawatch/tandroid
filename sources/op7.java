@@ -1,32 +1,35 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-b7ab7978c5247e0ba4008a25dbc657d01230195c7ee0560c9ee47190a62151a4 */
+/* compiled from: r8-map-id-5b625a3610b181cdf59d3cd9b9c75780af53ee9d3a888e2f456980d6bde5d1b0 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class op7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gq7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ a87 d;
-    public final /* synthetic */ ArrayList e;
+    public final /* synthetic */ hq7 b;
+    public final /* synthetic */ eq7 c;
 
-    public /* synthetic */ op7(gq7 gq7Var, int i, a87 a87Var, ArrayList arrayList, byte b) {
+    public /* synthetic */ op7(hq7 hq7Var, eq7 eq7Var, byte b) {
         this.a = b;
-        this.b = gq7Var;
-        this.c = i;
-        this.d = a87Var;
-        this.e = arrayList;
+        this.b = hq7Var;
+        this.c = eq7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        eq7 eq7Var = this.c;
+        hq7 hq7Var = this.b;
+        switch (b) {
             case 0:
-                this.b.r0(this.c, this.d, this.e);
+                hq7Var.R0(eq7Var);
                 break;
             default:
-                this.b.r0(this.c, this.d, this.e);
+                hq7Var.getClass();
+                eq7Var.H = null;
+                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
+                tL_feed_readFeed.max_position = eq7Var.G;
+                hq7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new np7(hq7Var, (byte) 1));
                 break;
         }
     }
